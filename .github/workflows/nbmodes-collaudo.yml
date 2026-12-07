@@ -31,7 +31,8 @@ jobs:
       hamlib_branch: ${{ inputs.hamlib_branch || 'Hamlib-4.7' }}
       artifact_retention_days: 30
 
-  # IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»)
+  # IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»,
+  # «Arch, Manjaro, EndeavourOS (x86_64)», «sia come installatore, sia come zip/archivio senza installare»)
   archlinuxarm:
     uses: ./.github/workflows/nbmodes-archlinuxarm.yml
     with:
@@ -58,7 +59,8 @@ jobs:
         if: needs.archlinuxarm.result == 'success'
         continue-on-error: true
         with:
-          name: nbmodes-ic8tem-archlinuxarm-aarch64
+          pattern: nbmodes-ic8tem-arch-*
+          merge-multiple: true
           path: out
       - name: Draft release (owner only)
         env:
@@ -69,8 +71,11 @@ jobs:
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
           1.4.1 (7/12 pomeriggio). Nuovo dalla 1.4.0:
-          - ARCH LINUX ARM (aarch64): pacchetto nbmodes-ic8tem-*.pkg.tar.zst (sudo pacman -U ...), tutto in
-            /opt/nbmodes-ic8tem con la sua Hamlib 4.7; avvio con «nbmodes» o dal menu. Prima prova, da collaudare.
+          - LINUX: Arch Linux ARM (aarch64) e Arch/Manjaro/EndeavourOS (x86_64), prima prova da collaudare.
+            Installatore nbmodes-ic8tem-*-<arch>.pkg.tar.zst (sudo pacman -U ...; tutto in /opt/nbmodes-ic8tem con
+            la sua Hamlib 4.7, avvio con «nbmodes» o dal menu) oppure archivio senza installazione
+            *-<arch>-portatile.tar.gz (estrarre e lanciare ./nbmodes.sh; i pacchetti di sistema necessari sono
+            scritti in LEGGIMI.txt).
           - HAMLIB 4.7.3 in prova (ramo 4.7 dopo la 4.7.2): correzioni per Elecraft K3/K3S (passi del VFO, AGC,
             noise blanker, banda passante dopo il cambio di modo) e K4, piu' altre correzioni generali.
           - NOTIFICHE come JTDX: due serie di colori (tema chiaro / scuro) da scegliere nella scheda, «Colori
@@ -324,7 +329,7 @@ jobs:
           gh release create "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
             --target "$GITHUB_SHA" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
             --notes-file notes.md \
-            out/*.exe out/*.nbmpkg out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt $(ls out/*.pkg.tar.zst 2>/dev/null) \
+            out/*.exe out/*.nbmpkg out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt $(ls out/*.pkg.tar.zst out/*-portatile.tar.gz 2>/dev/null) \
           || gh release create "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
             --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg out/*.sha256 \
           || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"

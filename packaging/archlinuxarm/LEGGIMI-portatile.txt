@@ -1,0 +1,18 @@
+NBMODES-IC8TEM - versione portatile per Arch Linux, Manjaro, EndeavourOS (x86_64) e Arch Linux ARM (aarch64)
+
+Senza installazione:
+  tar xzf nbmodes-ic8tem-<versione>-<arch>-portatile.tar.gz
+  cd nbmodes-ic8tem
+  ./nbmodes.sh
+
+Servono questi pacchetti del sistema (una volta sola):
+  sudo pacman -S --needed qt5-base qt5-serialport qt5-multimedia qt5-websockets fftw boost-libs libusb portaudio gcc-libs
+
+Hamlib 4.7 e' gia' dentro (cartella lib). Le impostazioni vanno in ~/.config/NBMODES-IC8TEM come per la
+versione installata.
+
+Con l'installatore invece:
+  sudo pacman -U nbmodes-ic8tem-<versione>-<arch>.pkg.tar.zst
+  poi «nbmodes» dal terminale o NBMODES-IC8TEM dal menu.
+
+Per la porta seriale (CAT) l'utente deve stare nel gruppo uucp:  sudo usermod -aG uucp $USER  (poi rientrare)
