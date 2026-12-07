@@ -79,7 +79,7 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
-| 63 | X8 collaboratori l-papadopol e IZ0JNY (in attesa della loro conferma su GitHub; niente codice finche' non rispondono) | breve | — |
+| 63 | ~~X8 collaboratori l-papadopol e IZ0JNY~~ CHIUSA 7/12 da IC8TEM: «non risponderanno»; niente da fare | — | — |
 
 Resti di voci gia' fatte, senza collaudo in aria: voce 30 (controllo degli indirizzi a fine modifica), voce 60
 (vista compatta: i punti di «Vista compatta: cosa manca»).
@@ -934,5 +934,5 @@ Verificate in `git log`:
   DXSummit;
 - T4 VKVSkimmer: chiusa da IC8TEM il 5/12, niente codice.
 
-Escluse per decisione di IC8TEM: V13 FlexRadio («ESCLUSO finche' IC8TEM non lo chiede»), gruppo C di VU2CPL («non
+Escluse per decisione di IC8TEM: X8 collaboratori l-papadopol e IZ0JNY (7/12: «non risponderanno», voce 63 chiusa); V13 FlexRadio («ESCLUSO finche' IC8TEM non lo chiede»), gruppo C di VU2CPL («non
 riproporlo»).
