@@ -2,6 +2,8 @@
 # IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»).
 # Tutto sotto /opt/nbmodes-ic8tem (cosi' non si scontra col pacchetto wsjtx), con Hamlib del ramo 4.7 compilata
 # accanto (stessa Hamlib della versione Windows), /usr/bin/nbmodes e la voce nel menu.
+# IC8TEM (7/12): «le distro linux le fai sia come installatore, sia come zip/archivio senza installare»: oltre al
+# pacchetto, package() lascia accanto al PKGBUILD nbmodes-ic8tem-<ver>-<arch>-portatile.tar.gz (./nbmodes.sh).
 # Uso: makepkg -si    (sorgente: il tar.gz della release vX.Y.Z su GitHub, oppure lo stesso nome gia' qui accanto)
 # Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
 
@@ -19,8 +21,9 @@ makedepends=('cmake' 'ninja' 'gcc-fortran' 'qt5-tools' 'boost' 'git' 'python' 'a
 options=('!lto' '!debug')
 _hamlib_branch=Hamlib-4.7
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ic8tem/NBMODES-IC8TEM/archive/refs/tags/v$pkgver.tar.gz"
-        "hamlib::git+https://github.com/Hamlib/Hamlib.git#branch=$_hamlib_branch")
-sha256sums=('SKIP' 'SKIP')
+        "hamlib::git+https://github.com/Hamlib/Hamlib.git#branch=$_hamlib_branch"
+        "nbmodes.sh" "LEGGIMI-portatile.txt")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
 _prefix=/opt/nbmodes-ic8tem
 
 build() {
@@ -74,4 +77,14 @@ EOF
   local src
   src=$(find . -maxdepth 1 -type d -iname 'NBMODES-IC8TEM-*' | head -1)
   install -Dm644 "$src/icons/Unix/wsjtx_icon.png" "$pkgdir/usr/share/pixmaps/nbmodes-ic8tem.png"
+
+  # archivio portatile: la stessa cartella del programma, con l'avvio da li' e le istruzioni
+  local port="$srcdir/portatile/nbmodes-ic8tem"
+  rm -rf "$srcdir/portatile"
+  mkdir -p "$port"
+  cp -a "$pkgdir$_prefix/." "$port/"
+  install -m755 "$srcdir/nbmodes.sh" "$port/nbmodes.sh"
+  install -m644 "$srcdir/LEGGIMI-portatile.txt" "$port/LEGGIMI.txt"
+  tar -C "$srcdir/portatile" --owner=0 --group=0 -czf \
+    "$startdir/$pkgname-${NBM_VERSION:-$pkgver}-$CARCH-portatile.tar.gz" nbmodes-ic8tem
 }

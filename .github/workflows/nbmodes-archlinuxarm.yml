@@ -1,7 +1,11 @@
-# NBMODES-IC8TEM - pacchetto Arch Linux ARM aarch64 (IC8TEM, 7/12: «devi preparare la 1.4.1 anche per la
-# distribuzione Arch Linux ARM (aarch64)»). Compila packaging/archlinuxarm/PKGBUILD in un contenitore Arch Linux ARM
-# su una macchina GitHub arm64 e lascia il .pkg.tar.zst negli artefatti della run (nbmodes-collaudo lo mette nella bozza).
-name: NBMODES-IC8TEM Arch Linux ARM
+# NBMODES-IC8TEM - pacchetti Arch Linux (IC8TEM, 7/12: «devi preparare la 1.4.1 anche per la distribuzione Arch
+# Linux ARM (aarch64)», «Arch, Manjaro, EndeavourOS (x86_64) compili pure questa per 1.4.1», «le distro linux le fai
+# sia come installatore, sia come zip/archivio senza installare»).
+# Compila packaging/archlinuxarm/PKGBUILD in un contenitore Arch (aarch64: Arch Linux ARM su macchina GitHub arm64;
+# x86_64: immagine ufficiale archlinux) e lascia negli artefatti:
+#   - nbmodes-ic8tem-<ver>-<arch>.pkg.tar.zst        installatore (sudo pacman -U ...)
+#   - nbmodes-ic8tem-<ver>-<arch>-portatile.tar.gz   archivio senza installazione (./nbmodes.sh)
+name: NBMODES-IC8TEM Arch Linux
 
 on:
   # prova da sola quando cambia il pacchetto (il dispatch manuale vale solo dal ramo principale)
@@ -23,45 +27,68 @@ permissions:
   contents: read
 
 jobs:
-  aarch64:
-    runs-on: ubuntu-24.04-arm
+  arch:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            image: gomasy/archlinuxarm:latest
+            platform: linux/arm64
+            keyring: archlinuxarm
+          - arch: x86_64
+            runner: ubuntu-24.04
+            image: archlinux:base-devel
+            platform: linux/amd64
+            keyring: archlinux
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Sorgente per makepkg
-        env:
-          NBM_VERSION: ${{ inputs.version || '1.4.1-prova' }}
         run: |
           set -euo pipefail
           pkgver=$(sed -n 's/^pkgver=//p' packaging/archlinuxarm/PKGBUILD)
           mkdir -p pkg
-          cp packaging/archlinuxarm/PKGBUILD pkg/
+          cp packaging/archlinuxarm/PKGBUILD packaging/archlinuxarm/nbmodes.sh packaging/archlinuxarm/LEGGIMI-portatile.txt pkg/
           # stesso nome del sorgente del PKGBUILD: makepkg usa il file gia' presente e non scarica
           git archive --format=tar.gz --prefix="NBMODES-IC8TEM-${pkgver}/" -o "pkg/nbmodes-ic8tem-${pkgver}.tar.gz" HEAD
           ls -l pkg
-      - name: makepkg in Arch Linux ARM
+      - name: makepkg
         env:
           NBM_VERSION: ${{ inputs.version || '1.4.1-prova' }}
+          IMAGE: ${{ matrix.image }}
+          PLATFORM: ${{ matrix.platform }}
+          KEYRING: ${{ matrix.keyring }}
         run: |
           set -euo pipefail
-          docker run --rm --platform linux/arm64 -e NBM_VERSION -v "$PWD/pkg:/pkg" gomasy/archlinuxarm:latest bash -euo pipefail -c '
+          docker run --rm --platform "$PLATFORM" -e NBM_VERSION -e KEYRING -v "$PWD/pkg:/pkg" "$IMAGE" bash -euo pipefail -c '
             uname -m
-            # pacman 7 nel contenitore: il sandbox (Landlock, utente alpm) non e' permesso da Docker
-            grep -q "^DisableSandbox" /etc/pacman.conf || sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf
+            # pacman 7 nel contenitore: il sandbox (Landlock, utente alpm) non e permesso da Docker
+            printf "#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox \"\$@\"\n" > /usr/local/bin/pacman-ns
+            chmod +x /usr/local/bin/pacman-ns
             pacman-key --init >/dev/null 2>&1 || true
-            pacman-key --populate archlinuxarm >/dev/null 2>&1 || true
-            pacman -Syu --noconfirm --needed base-devel sudo git
+            pacman-key --populate "$KEYRING" >/dev/null 2>&1 || true
+            pacman-ns -Syu --noconfirm --needed base-devel sudo git
             useradd -m builder
             echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
             chown -R builder /pkg
             cd /pkg
-            sudo -u builder -E env MAKEFLAGS="-j$(nproc)" makepkg --syncdeps --noconfirm --needed
-            ls -l /pkg/*.pkg.tar.*
+            sudo -u builder env PACMAN=/usr/local/bin/pacman-ns NBM_VERSION="$NBM_VERSION" MAKEFLAGS="-j$(nproc)" \
+              makepkg --syncdeps --noconfirm --needed
+            ls -l /pkg/*.pkg.tar.* /pkg/*-portatile.tar.gz
           '
+      - name: File da consegnare
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp pkg/*.pkg.tar.zst pkg/*-portatile.tar.gz out/
+          ls -l out
       - uses: actions/upload-artifact@v7
         with:
-          name: nbmodes-ic8tem-archlinuxarm-aarch64
-          path: pkg/*.pkg.tar.zst
+          name: nbmodes-ic8tem-arch-${{ matrix.arch }}
+          path: out/*
           if-no-files-found: error
