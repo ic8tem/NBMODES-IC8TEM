@@ -1,0 +1,77 @@
+# NBMODES-IC8TEM - pacchetto per Arch Linux ARM (aarch64) e Arch Linux (x86_64)
+# IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»).
+# Tutto sotto /opt/nbmodes-ic8tem (cosi' non si scontra col pacchetto wsjtx), con Hamlib del ramo 4.7 compilata
+# accanto (stessa Hamlib della versione Windows), /usr/bin/nbmodes e la voce nel menu.
+# Uso: makepkg -si    (sorgente: il tar.gz della release vX.Y.Z su GitHub, oppure lo stesso nome gia' qui accanto)
+# Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
+
+pkgname=nbmodes-ic8tem
+pkgver=1.4.1
+pkgrel=1
+pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, meteor scatter), based on WSJT-X"
+arch=('aarch64' 'x86_64')
+url="https://github.com/ic8tem/NBMODES-IC8TEM"
+license=('GPL-3.0-or-later')
+depends=('qt5-base' 'qt5-serialport' 'qt5-multimedia' 'qt5-websockets' 'fftw' 'boost-libs' 'libusb'
+         'portaudio' 'gcc-libs' 'libgfortran' 'readline' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja' 'gcc-fortran' 'qt5-tools' 'boost' 'git' 'python' 'autoconf' 'automake' 'libtool'
+             'texinfo' 'pkgconf')
+options=('!lto' '!debug')
+_hamlib_branch=Hamlib-4.7
+source=("$pkgname-$pkgver.tar.gz::https://github.com/ic8tem/NBMODES-IC8TEM/archive/refs/tags/v$pkgver.tar.gz"
+        "hamlib::git+https://github.com/Hamlib/Hamlib.git#branch=$_hamlib_branch")
+sha256sums=('SKIP' 'SKIP')
+_prefix=/opt/nbmodes-ic8tem
+
+build() {
+  # Hamlib 4.7.x dentro /opt/nbmodes-ic8tem (anche per la compilazione di NBMODES qui sotto)
+  cd "$srcdir/hamlib"
+  ./bootstrap
+  ./configure --prefix="$_prefix" --enable-shared --disable-static --without-cxx-binding --without-readline \
+    --without-perl-binding --without-python-binding --without-tcl-binding --without-lua-binding
+  make
+  make DESTDIR="$srcdir/hamlib-stage" install
+
+  cd "$srcdir"
+  local src
+  src=$(find . -maxdepth 1 -type d -iname 'NBMODES-IC8TEM-*' | head -1)
+  cmake -S "$src" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$_prefix" \
+    -DCMAKE_PREFIX_PATH="$srcdir/hamlib-stage$_prefix" \
+    -DCMAKE_INSTALL_RPATH="$_prefix/lib" \
+    -DNBM_VERSION="${NBM_VERSION:-$pkgver}" \
+    -DWSJT_ENABLE_TESTS=OFF \
+    -DWSJT_GENERATE_DOCS=OFF \
+    -DWSJT_SKIP_MANPAGES=ON \
+    -DWSJT_BUILD_UTILS=OFF \
+    -DWSJT_SKIP_QMAP=ON \
+    -DWSJT_SKIP_BUNDLE_FIXUP=ON
+  cmake --build build
+}
+
+package() {
+  cd "$srcdir"
+  make -C hamlib DESTDIR="$pkgdir" install
+  DESTDIR="$pkgdir" cmake --install build
+  # niente intestazioni e librerie statiche di Hamlib nel pacchetto
+  rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
+  find "$pkgdir$_prefix/lib" -name '*.la' -delete
+  install -d "$pkgdir/usr/bin"
+  ln -s "$_prefix/bin/nbmodes" "$pkgdir/usr/bin/nbmodes"
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/nbmodes-ic8tem.desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Name=NBMODES-IC8TEM
+Comment=Narrow band digital modes for Amateur Radio (based on WSJT-X)
+Exec=$_prefix/bin/nbmodes
+Icon=nbmodes-ic8tem
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;HamRadio;
+StartupNotify=true
+EOF
+  local src
+  src=$(find . -maxdepth 1 -type d -iname 'NBMODES-IC8TEM-*' | head -1)
+  install -Dm644 "$src/icons/Unix/wsjtx_icon.png" "$pkgdir/usr/share/pixmaps/nbmodes-ic8tem.png"
+}

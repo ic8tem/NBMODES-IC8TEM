@@ -1,0 +1,61 @@
+# NBMODES-IC8TEM - pacchetto Arch Linux ARM aarch64 (IC8TEM, 7/12: «devi preparare la 1.4.1 anche per la
+# distribuzione Arch Linux ARM (aarch64)»). Compila packaging/archlinuxarm/PKGBUILD in un contenitore Arch Linux ARM
+# su una macchina GitHub arm64 e lascia il .pkg.tar.zst negli artefatti della run (nbmodes-collaudo lo mette nella bozza).
+name: NBMODES-IC8TEM Arch Linux ARM
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "versione mostrata dal programma (es. 1.4.1 o 1.4.1-prova)"
+        default: "1.4.1"
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  aarch64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: Sorgente per makepkg
+        env:
+          NBM_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          pkgver=$(sed -n 's/^pkgver=//p' packaging/archlinuxarm/PKGBUILD)
+          mkdir -p pkg
+          cp packaging/archlinuxarm/PKGBUILD pkg/
+          # stesso nome del sorgente del PKGBUILD: makepkg usa il file gia' presente e non scarica
+          git archive --format=tar.gz --prefix="NBMODES-IC8TEM-${pkgver}/" -o "pkg/nbmodes-ic8tem-${pkgver}.tar.gz" HEAD
+          ls -l pkg
+      - name: makepkg in Arch Linux ARM
+        env:
+          NBM_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          docker run --rm --platform linux/arm64 -e NBM_VERSION -v "$PWD/pkg:/pkg" gomasy/archlinuxarm:latest bash -euo pipefail -c '
+            uname -m
+            pacman-key --init >/dev/null 2>&1 || true
+            pacman-key --populate archlinuxarm >/dev/null 2>&1 || true
+            pacman -Syu --noconfirm --needed base-devel sudo git
+            useradd -m builder
+            echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
+            chown -R builder /pkg
+            cd /pkg
+            sudo -u builder -E env MAKEFLAGS="-j$(nproc)" makepkg --syncdeps --noconfirm --needed
+            ls -l /pkg/*.pkg.tar.*
+          '
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nbmodes-ic8tem-archlinuxarm-aarch64
+          path: pkg/*.pkg.tar.zst
+          if-no-files-found: error
