@@ -23034,6 +23034,11 @@ Kopija dnevnika se čuva.</translation>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>Stari dnevnik nije moguće kopirati: ništa nije promijenjeno.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Prikaži i računaj kao odrađene samo QSO-e od ovog UTC datuma i vremena (GGGGMMDDhhmmss): stariji QSO-i ponovno se prikazuju kao novi u dekodiranjima. Sam dnevnik se ne mijenja</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

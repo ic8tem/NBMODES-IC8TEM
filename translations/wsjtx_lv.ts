@@ -22731,6 +22731,11 @@ A copy of the log is kept.</source>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>Neizdevās nokopēt veco žurnālu: nekas netika mainīts.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Rādīt un uzskatīt par nostrādātiem tikai QSO no šī UTC datuma un laika (GGGGMMDDhhmmss): vecāki QSO dekodējumos atkal parādās kā jauni. Pats žurnāls netiek mainīts</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

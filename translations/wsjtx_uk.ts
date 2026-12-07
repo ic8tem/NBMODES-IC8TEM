@@ -22913,6 +22913,11 @@ A copy of the log is kept.</source>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>Не вдалося скопіювати старий журнал: нічого не змінено.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Показувати й вважати проведеними лише QSO починаючи з цієї дати й часу UTC (РРРРММДДггххсс): давніші QSO в декодуваннях знову вважаються новими. Сам журнал не змінюється</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

@@ -23014,6 +23014,11 @@ Logun bir kopyası saklanır.</translation>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>Eski log kopyalanamadı: hiçbir şey değişmedi.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Yalnızca bu UTC tarih ve saatinden (YYYYAAGGssddss) itibaren yapılan QSO&apos;ları göster ve çalışılmış say: daha eski QSO&apos;lar çözümlemelerde yeniden yeni görünür. Kaydın kendisi değiştirilmez</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

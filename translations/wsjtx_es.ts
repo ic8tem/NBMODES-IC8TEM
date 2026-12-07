@@ -24376,6 +24376,11 @@ Se conserva una copia del log.</translation>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>No se pudo copiar el log anterior: no ha cambiado nada.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Muestra y cuenta como trabajados solo los QSO desde esta fecha y hora UTC (AAAAMMDDhhmmss): los QSO anteriores vuelven a aparecer como nuevos en las decodificaciones. El log no se modifica</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

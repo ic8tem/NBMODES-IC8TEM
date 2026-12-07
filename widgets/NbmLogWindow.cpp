@@ -108,7 +108,8 @@ namespace nbm
     find_->setClearButtonEnabled (true);
     head->addWidget (find_, 1);
     fictOn_ = new QCheckBox {tr ("Fictitious log reset (UTC):"), this};
-    fictOn_->setToolTip (tr ("Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed"));
+    // IC8TEM-Claude (7/12, IC8TEM: «deve valere anche per il gia' lavorato? si soprattutto»)
+    fictOn_->setToolTip (tr ("Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed"));
     fictWhen_ = new QLineEdit {this};
     fictWhen_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHmmSS"));
     fictWhen_->setMaximumWidth (130);
@@ -154,8 +155,16 @@ namespace nbm
     connect (sort, &QPushButton::clicked, this, [this] {table_->sortItems (0, Qt::DescendingOrder);});
     connect (close, &QPushButton::clicked, this, &QDialog::close);
     connect (find_, &QLineEdit::textChanged, this, [this] {fill ();});
-    connect (fictOn_, &QCheckBox::toggled, this, [this] (bool on) {settings_->setValue ("NBM/Log/FictOn", on); fill ();});
-    connect (fictWhen_, &QLineEdit::editingFinished, this, [this] {settings_->setValue ("NBM/Log/FictWhen", fictWhen_->text ().trimmed ()); fill ();});
+    connect (fictOn_, &QCheckBox::toggled, this, [this] (bool on) {
+        settings_->setValue ("NBM/Log/FictOn", on);
+        fill ();
+        if (hooks_.fictChanged) hooks_.fictChanged ();
+      });
+    connect (fictWhen_, &QLineEdit::editingFinished, this, [this] {
+        settings_->setValue ("NBM/Log/FictWhen", fictWhen_->text ().trimmed ());
+        fill ();
+        if (hooks_.fictChanged) hooks_.fictChanged ();
+      });
     reload ();
   }
 

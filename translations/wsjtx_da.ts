@@ -24320,6 +24320,11 @@ En kopi af loggen gemmes.</translation>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>Kunne ikke kopiere den gamle log: intet er ændret.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Vis og tæl kun QSO&apos;er fra denne UTC-dato og -tid som kørt (ÅÅÅÅMMDDttmmss): ældre QSO&apos;er vises igen som nye i dekodningerne. Selve loggen ændres ikke</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

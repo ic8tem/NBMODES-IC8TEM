@@ -3876,6 +3876,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           if (m_nbmLogWindow) {m_nbmLogWindow->reload (); m_nbmLogWindow->show (); m_nbmLogWindow->raise (); m_nbmLogWindow->activateWindow (); return;}
           nbm::LogWindow::Hooks h;
           h.logChanged = [this] {m_logBook.rescan (); LOG_INFO ("Log cambiato dalla finestra Log: «gia' lavorato» riletto");};
+          h.fictChanged = [this] {nbmApplyLogFilter ();};
           h.importOther = [this] (int) {
               if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuImportQso"))) m->exec (QCursor::pos ());
             };
@@ -4096,6 +4097,19 @@ void MainWindow::nbmApplyLogFilter ()
       while (t.size () < 14) t += '0';
       from = QDateTime::fromString (t, "yyyyMMddHHmmss");
       from.setTimeSpec (Qt::UTC);
+    }
+  // IC8TEM-Claude (7/12, IC8TEM: azzeramento fittizio della finestra Log «si soprattutto» anche per il gia' lavorato):
+  // vale la data piu' recente fra il filtro di Impostazioni › Generale e l'azzeramento fittizio acceso nella finestra Log
+  if (m_settings->value ("NBM/Log/FictOn", false).toBool ())
+    {
+      auto t = m_settings->value ("NBM/Log/FictWhen").toString ().trimmed ().left (14);
+      if (t.size () >= 8)
+        {
+          while (t.size () < 14) t += '0';
+          auto fict = QDateTime::fromString (t, "yyyyMMddHHmmss");
+          fict.setTimeSpec (Qt::UTC);
+          if (fict.isValid () && (!from.isValid () || fict > from)) from = fict;
+        }
     }
   if (nbm::setWorkedFilter (call, from))
     {

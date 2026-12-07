@@ -23044,6 +23044,11 @@ Logist jääb koopia alles.</translation>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>Vana logi ei õnnestunud kopeerida: midagi ei muutunud.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
+        <translation>Näita ja loe töötatuks ainult QSO-sid alates sellest UTC kuupäevast ja kellaajast (AAAAKKPPttmmss): vanemad QSO-d paistavad dekodeeringutes jälle uutena. Logi ennast ei muudeta</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
