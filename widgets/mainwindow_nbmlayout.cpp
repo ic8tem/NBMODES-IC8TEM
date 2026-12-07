@@ -1508,7 +1508,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * txBox = new QLabel {qso};
     txBox->setObjectName ("nbmTxBox");
     txBox->setAlignment (Qt::AlignCenter);
-    txBox->setToolTip (tr ("Seconds of the minute at which I transmit (Tx even/1st sets them)"));
+    txBox->setToolTip (tr ("Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)"));
+    // IC8TEM-Claude (7/12, IC8TEM: «che sia cliccato tx 00/30 o 15/45 per definire se vado primo o secondo, come
+    // jtdx»): un clic cambia Tx pari/1o (MainWindow::eventFilter)
+    txBox->setProperty ("nbmTxToggle", true);
+    txBox->setCursor (Qt::PointingHandCursor);
+    txBox->installEventFilter (this);
     bigClock->setToolTip (tr ("UTC time of this PC"));
     {
       QFont f {QStringLiteral ("Courier New")};
@@ -1527,19 +1532,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (tick, &QTimer::timeout, this, [this, bigClock, txBox] {
         auto const t = QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss");
         if (bigClock->text () != t) bigClock->setText (t);
-        double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
-        bool const first = ui->txFirstCheckBox->isChecked ();
-        QString secs;
-        if (trp >= 60.0)
-          secs = first ? tr ("even min") : tr ("odd min");
-        else
-          {
-            QStringList l;
-            for (double x = first ? 0.0 : trp; x < 59.999; x += 2 * trp)
-              l << (std::fmod (x, 1.0) > 0.01 ? QString::number (x, 'f', 1) : QStringLiteral ("%1").arg (int (x), 2, 10, QChar ('0')));
-            secs = l.join ('/');
-          }
-        auto const txt = QStringLiteral ("TX ") + secs;
+        auto const txt = nbmTxSecsText ();
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
         auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 4px 10px;}")
             .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
@@ -4793,10 +4786,21 @@ void MainWindow::nbmBuildCompact ()
       l->addWidget (lab);
       return lab;
     };
+  // IC8TEM-Claude (7/12, IC8TEM: «nella vista compatta ti porto orologio e frequenza sopra»): frequenza e orologio
+  // grandi come nella scheda dei comandi, poi il riquadro «TX 00/30» che si clicca per andare primo o secondo
   mk.compactFreq = info (tr ("Dial frequency of the radio"));
-  {QFont f = mk.compactFreq->font (); f.setBold (true); mk.compactFreq->setFont (f);}
+  mk.compactFreq->setTextFormat (Qt::PlainText);
+  mk.compactFreq->setStyleSheet (QStringLiteral ("QLabel {font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700;"
+                                                 " border: 1px solid #5a6478; border-radius: 5px; padding: 0px 10px;}"));
   mk.compactClock = info (tr ("UTC time"));
-  mk.compactPeriod = info (tr ("TX period"));
+  mk.compactClock->setTextFormat (Qt::PlainText);
+  mk.compactClock->setStyleSheet (QStringLiteral ("QLabel {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
+                                                  " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 0px 8px;}"));
+  mk.compactPeriod = info (tr ("Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)"));
+  mk.compactPeriod->setTextFormat (Qt::PlainText);
+  mk.compactPeriod->setProperty ("nbmTxToggle", true);
+  mk.compactPeriod->setCursor (Qt::PointingHandCursor);
+  mk.compactPeriod->installEventFilter (this);
   l->addStretch (1);
   mk.compactAudio = info (tr ("Audio level"));
   mk.compactCat = info (tr ("CAT"));
@@ -5101,14 +5105,39 @@ void MainWindow::nbmFillCompactCombos (bool force)
 }
 
 // riga dei comandi: frequenza, ora, periodo, audio e CAT (ogni 500 ms, solo nella vista compatta)
+// «TX 00/30», «TX 15/45», «TX pari min»...: i secondi del minuto in cui trasmetto (Tx pari/1o)
+QString MainWindow::nbmTxSecsText () const
+{
+  double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
+  bool const first = ui->txFirstCheckBox->isChecked ();
+  QString secs;
+  if (trp >= 60.0)
+    secs = first ? tr ("even min") : tr ("odd min");
+  else
+    {
+      QStringList l;
+      for (double x = first ? 0.0 : trp; x < 59.999; x += 2 * trp)
+        l << (std::fmod (x, 1.0) > 0.01 ? QString::number (x, 'f', 1) : QStringLiteral ("%1").arg (int (x), 2, 10, QChar ('0')));
+      secs = l.join ('/');
+    }
+  return QStringLiteral ("TX ") + secs;
+}
+
 void MainWindow::nbmRefreshCompactBar ()
 {
   if (!m_nbmMock || !m_nbmMock->compactView || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
   auto set = [] (QLabel * lab, QString const& t) {if (lab && lab->text () != t) lab->setText (t);};
-  set (mk.compactFreq, ui->labDialFreq->text ().toHtmlEscaped ());
-  set (mk.compactClock, QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")) + QStringLiteral (" UTC"));
-  set (mk.compactPeriod, tr ("TX %1 s").arg (m_TRperiod));
+  set (mk.compactFreq, ui->labDialFreq->text ());
+  set (mk.compactClock, QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")));
+  set (mk.compactPeriod, nbmTxSecsText ());
+  if (mk.compactPeriod)
+    {
+      bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+      auto const css = QStringLiteral ("QLabel {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 3px 10px;}")
+          .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
+      if (mk.compactPeriod->styleSheet () != css) mk.compactPeriod->setStyleSheet (css);
+    }
   // dal riquadro Stato: solo «● NN dB» (il consiglio resta nel suggerimento)
   if (mk.statusAudio)
     {

@@ -5091,6 +5091,14 @@ void MainWindow::statusChanged()
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
 {
+  // IC8TEM-Claude (7/12, come JTDX): un clic sul riquadro «TX 00/30» / «TX 15/45» cambia Tx pari/1o
+  if (event->type () == QEvent::MouseButtonRelease && object->property ("nbmTxToggle").toBool ()
+      && static_cast<QMouseEvent *> (event)->button () == Qt::LeftButton)
+    {
+      ui->txFirstCheckBox->click ();
+      LOG_INFO ("Periodo TX cambiato col clic sul riquadro: " << (ui->txFirstCheckBox->isChecked () ? "primo" : "secondo"));
+      return true;
+    }
   if (object == ui->labDialFreq && event->type () == QEvent::MouseButtonPress)
     {
       auto * me = static_cast<QMouseEvent *> (event);

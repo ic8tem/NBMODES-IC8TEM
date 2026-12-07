@@ -16000,6 +16000,11 @@ Operação split desligada: transmissão recusada</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>já no log do NBMODES, não regravados: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Segundos do minuto em que transmito: um clique alterna entre o primeiro e o segundo período (como o JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

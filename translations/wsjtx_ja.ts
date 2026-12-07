@@ -17031,6 +17031,11 @@ Split operation is off: transmission refused</source>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>NBMODES のログに既にあり、書き直していません:%1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>送信する分内の秒:クリックで第1・第2周期を切り替え(JTDX と同じ)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

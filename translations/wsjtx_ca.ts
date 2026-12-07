@@ -16380,6 +16380,11 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>ja al registre de NBMODES, no s&apos;han tornat a escriure: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Segons del minut en què transmeto: un clic canvia entre el primer i el segon període (com JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

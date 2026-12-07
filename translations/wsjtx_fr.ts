@@ -15991,6 +15991,11 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>déjà dans le journal NBMODES, non réécrits : %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Secondes de la minute où j&apos;émets : un clic bascule entre la première et la seconde période (comme JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

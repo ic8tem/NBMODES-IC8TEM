@@ -15998,6 +15998,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>juba NBMODESi logis, uuesti ei kirjutatud: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Minuti sekundid, mil saadan: klõps vahetab esimese ja teise perioodi (nagu JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

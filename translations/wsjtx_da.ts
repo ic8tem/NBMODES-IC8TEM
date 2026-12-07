@@ -17166,6 +17166,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>allerede i NBMODES-loggen, ikke skrevet igen: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Sekunderne i minuttet hvor jeg sender: klik for at skifte mellem første og anden periode (som JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

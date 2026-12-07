@@ -16212,6 +16212,11 @@ Split operation is off: transmission refused</source>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>уже в журнале NBMODES, повторно не записаны: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Секунды минуты, в которые я передаю: щелчок переключает первый и второй период (как в JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

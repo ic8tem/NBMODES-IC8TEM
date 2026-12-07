@@ -15993,6 +15993,11 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>NBMODES kaydında zaten var, yeniden yazılmadı: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Gönderdiğim dakikanın saniyeleri: tıklamak birinci ve ikinci periyot arasında geçiş yapar (JTDX gibi)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

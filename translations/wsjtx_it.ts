@@ -17824,6 +17824,11 @@ Controlla l&apos;antenna</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>già nel log di NBMODES, non riscritti: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Secondi del minuto in cui trasmetto: un clic passa dal primo al secondo periodo (come JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

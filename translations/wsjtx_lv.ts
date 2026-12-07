@@ -15872,6 +15872,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>jau ir NBMODES žurnālā, netika ierakstīti vēlreiz: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Minūtes sekundes, kad raidu: klikšķis pārslēdz pirmo un otro periodu (kā JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

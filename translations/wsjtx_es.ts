@@ -17174,6 +17174,11 @@ Operación en split desactivada: transmisión rechazada</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>ya en el registro de NBMODES, no se escriben de nuevo: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Segundos del minuto en que transmito: un clic cambia entre el primer y el segundo periodo (como JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

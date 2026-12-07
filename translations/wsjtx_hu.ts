@@ -16193,6 +16193,11 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>már benne van az NBMODES naplóban, nem írtuk újra: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>A perc másodpercei, amikor adok: kattintás vált az első és a második periódus között (mint a JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

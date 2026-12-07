@@ -15984,6 +15984,11 @@ Split-drift är av: sändning nekad</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>redan i NBMODES-loggen, inte skrivna igen: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Sekunderna i minuten då jag sänder: klicka för att växla mellan första och andra perioden (som JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

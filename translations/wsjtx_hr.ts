@@ -16000,6 +16000,11 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>već u NBMODES dnevniku, nisu ponovno zapisani: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Sekunde u minuti kad odašiljem: klik mijenja prvo i drugo razdoblje (kao JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

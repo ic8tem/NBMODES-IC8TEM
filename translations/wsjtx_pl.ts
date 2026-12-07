@@ -16533,6 +16533,11 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>już w logu NBMODES, nie zapisane ponownie: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
+        <translation>Sekundy minuty, w których nadaję: kliknięcie przełącza pierwszy i drugi okres (jak JTDX)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

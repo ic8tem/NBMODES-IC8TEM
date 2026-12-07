@@ -1572,6 +1572,7 @@ private:
   void nbmActivityCheckWindow ();                     // FT8 Activity: stop a fine orario con riassunto
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyDefaults ();   // IC8TEM-Claude (7/12): impostazioni di serie
+  QString nbmTxSecsText () const;   // IC8TEM-Claude (7/12): «TX 00/30» / «TX 15/45»
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
