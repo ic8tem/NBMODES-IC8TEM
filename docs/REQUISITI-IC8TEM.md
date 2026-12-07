@@ -895,3 +895,11 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   notifica e dentro il pallino LoTW; poi il paese DXCC e la sigla a priori (a1..a9, q, d, (L)).
 - La riga resta leggibile dal doppio clic e dal menu del tasto destro: si rimettono gli spazi tolti
   (proprieta' del blocco) prima della lettura a colonne fisse.
+
+## Decoder da JTDX 2.2.160 rc9 e finestra Log (7/12 sera)
+- JTDX e' GPL come NBMODES: il codice si puo' copiare (sorgente pubblico del 2022; le aggiunte della rc9 non sono pubblicate).
+- FT8: compensazione AGC (AGCc) e DT center automatico fatti (34e6fdc) ma vanno nella versione DOPO la 1.4.1.
+- Da fare e compilare (senza pubblicare): decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) col
+  benchmark contro il FT4 attuale; passate SWL separate; avviso dei blocchi audio persi.
+- Azzeramento fittizio del log: deve valere «soprattutto» anche per il «gia' lavorato».
+- Finestra Log: aggiungere l'invio a Club Log, LoTW ed eQSL.
