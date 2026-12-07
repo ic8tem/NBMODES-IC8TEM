@@ -15995,6 +15995,11 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Primijenjena je revizija %1 zadanih postavki: promijenjeno %2 stavki (boje i izbori kartice Obavijesti). Kopija prethodne datoteke postavki ostala je pokraj nje.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>već u NBMODES dnevniku, nisu ponovno zapisani: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

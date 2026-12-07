@@ -16188,6 +16188,11 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Az alapbeállítások %1. változata alkalmazva: %2 tétel módosult (az Értesítések lap színei és beállításai). Az előző beállításfájl másolata mellette maradt.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>már benne van az NBMODES naplóban, nem írtuk újra: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

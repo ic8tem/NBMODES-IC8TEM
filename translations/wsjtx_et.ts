@@ -15993,6 +15993,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Rakendati vaikeseadete versioon %1: muudeti %2 kirjet (teavituste vahekaardi värvid ja valikud). Eelmise seadefaili koopia jäi selle kõrvale.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>juba NBMODESi logis, uuesti ei kirjutatud: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

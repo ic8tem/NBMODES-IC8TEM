@@ -16375,6 +16375,11 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>S&apos;ha aplicat la revisió %1 de la configuració de sèrie: %2 elements canviats (colors i opcions de la pestanya Notificacions). S&apos;ha desat una còpia del fitxer anterior al costat.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>ja al registre de NBMODES, no s&apos;han tornat a escriure: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

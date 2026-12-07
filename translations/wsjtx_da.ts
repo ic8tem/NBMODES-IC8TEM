@@ -17161,6 +17161,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Revision %1 af standardindstillingerne er anvendt: %2 punkter ændret (farver og valg på fanen Notifikationer). En kopi af den tidligere indstillingsfil er gemt ved siden af.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>allerede i NBMODES-loggen, ikke skrevet igen: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

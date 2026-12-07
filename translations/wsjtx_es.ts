@@ -17169,6 +17169,11 @@ Operación en split desactivada: transmisión rechazada</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Se ha aplicado la revisión %1 de los ajustes de serie: %2 elementos cambiados (colores y opciones de la pestaña Notificaciones). Se guardó al lado una copia del archivo anterior.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>ya en el registro de NBMODES, no se escriben de nuevo: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

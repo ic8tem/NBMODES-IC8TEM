@@ -16207,6 +16207,11 @@ Split operation is off: transmission refused</source>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Применена редакция %1 стандартных настроек: изменено %2 пунктов (цвета и выбор на вкладке «Уведомления»). Рядом сохранена копия прежнего файла настроек.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>уже в журнале NBMODES, повторно не записаны: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

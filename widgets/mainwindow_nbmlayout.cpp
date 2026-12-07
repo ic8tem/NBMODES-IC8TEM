@@ -6657,7 +6657,9 @@ void MainWindow::nbmImportQsosDialog (int kind)
   m_logBook.rescan ();
   MessageBox::information_message (this, tr ("QSO import"),
                                    tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
-                                   .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped));
+                                   .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
+                                   // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
+                                   + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
 }
 
 // #18: riconfigurazione guidata a step (non azzera niente: accompagna fra Generale, Radio, Audio, Import)

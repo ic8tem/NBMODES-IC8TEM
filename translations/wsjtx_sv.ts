@@ -15979,6 +15979,11 @@ Split-drift är av: sändning nekad</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Revision %1 av standardinställningarna har tillämpats: %2 poster ändrade (färger och val på fliken Aviseringar). En kopia av den tidigare inställningsfilen sparades bredvid.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>redan i NBMODES-loggen, inte skrivna igen: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

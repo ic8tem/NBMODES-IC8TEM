@@ -15867,6 +15867,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Pielietota noklusējuma iestatījumu revīzija %1: mainīti %2 vienumi (cilnes Paziņojumi krāsas un izvēles). Iepriekšējā iestatījumu faila kopija saglabāta blakus.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>jau ir NBMODES žurnālā, netika ierakstīti vēlreiz: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

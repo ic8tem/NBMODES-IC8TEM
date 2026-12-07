@@ -16528,6 +16528,11 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Zastosowano rewizję %1 ustawień domyślnych: zmieniono %2 pozycji (kolory i wybory karty Powiadomienia). Obok zachowano kopię poprzedniego pliku ustawień.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>już w logu NBMODES, nie zapisane ponownie: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

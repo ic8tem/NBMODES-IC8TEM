@@ -769,3 +769,13 @@ target_include_directories (test_nbm_jtdx_line PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_jtdx_line wsjt_qt wsjt_fort_common Qt5::Test)
 add_test (NAME test_nbm_jtdx_line COMMAND test_nbm_jtdx_line)
 set_tests_properties (test_nbm_jtdx_line PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (7/12): importazione QSO che si somma al log senza doppioni
+add_executable (test_nbm_import_dupes
+  test_nbm_import_dupes.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_include_directories (test_nbm_import_dupes PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_import_dupes wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Test Boost::log_setup)
+add_test (NAME test_nbm_import_dupes COMMAND test_nbm_import_dupes)

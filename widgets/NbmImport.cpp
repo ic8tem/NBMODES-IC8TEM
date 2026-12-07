@@ -4,6 +4,8 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QRegularExpression>
+#include <QSet>
 #include <QHash>
 #include <QSqlDatabase>
 #include <QSqlError>
@@ -146,6 +148,28 @@ namespace
   }
 }
 
+QString nbm::qsoKey (QString const& rec)
+{
+  auto field = [&rec] (char const * name) -> QString {
+      QRegularExpression const re {QStringLiteral ("<%1:(\\d+)(?::[^>]*)?>").arg (QLatin1String (name)), QRegularExpression::CaseInsensitiveOption};
+      auto const m = re.match (rec);
+      return m.hasMatch () ? rec.mid (m.capturedEnd (), m.captured (1).toInt ()).trimmed ().toUpper () : QString {};
+    };
+  auto const call = field ("CALL");
+  auto const date = field ("QSO_DATE");
+  if (call.isEmpty () || date.isEmpty ()) return {};
+  auto band = field ("BAND").toLower ();
+  if (band.isEmpty ())
+    {
+      double const f = field ("FREQ").toDouble ();
+      if (f > 0) band = QString::number (qRound (f * 10) / 10.0, 'f', 1);   // senza banda: la frequenza a 100 kHz
+    }
+  auto mode = field ("SUBMODE");
+  if (mode.isEmpty ()) mode = field ("MODE");
+  auto const time = field ("TIME_ON").left (4);   // al minuto, come MSHV
+  return call + '|' + band + '|' + mode + '|' + date + '|' + time;
+}
+
 nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, QString const& nbmLogPath)
 {
   ImportResult r;
@@ -235,6 +259,34 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
       return r;
     }
 
+  // IC8TEM-Claude (7/12): si somma al log che c'e', senza i QSO gia' presenti ne' quelli ripetuti nella sorgente
+  {
+    QSet<QString> seen;
+    QFile old {nbmLogPath};
+    if (old.open (QIODevice::ReadOnly))
+      {
+        auto const text = QString::fromUtf8 (old.readAll ());
+        int pos = qMax (0, text.indexOf ("<EOH>", 0, Qt::CaseInsensitive));
+        while (true)
+          {
+            auto const end = text.indexOf ("<EOR>", pos, Qt::CaseInsensitive);
+            if (end < 0) break;
+            auto const k = qsoKey (text.mid (pos, end - pos));
+            if (!k.isEmpty ()) seen.insert (k);
+            pos = end + 5;
+          }
+      }
+    QStringList fresh;
+    for (auto const& rec : records)
+      {
+        auto const k = qsoKey (rec);
+        if (!k.isEmpty () && seen.contains (k)) {++r.duplicates; continue;}
+        if (!k.isEmpty ()) seen.insert (k);
+        fresh << rec;
+      }
+    records = fresh;
+  }
+
   // aggiunta in coda al log di NBMODES (che si crea con l'intestazione se non c'e')
   QFile out {nbmLogPath};
   bool const fresh = !out.exists () || out.size () == 0;
@@ -248,7 +300,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
   if (fresh) ts << "NBMODES-IC8TEM ADIF Export\n<ADIF_VER:5>3.1.4\n<PROGRAMID:14>NBMODES-IC8TEM\n<EOH>\n";
   for (auto const& rec : records) ts << rec << '\n';
   r.written = records.size ();
-  LOG_INFO ("Importazione QSO: " << r.written << " scritti, " << r.skipped << " saltati, letti " << r.read
+  LOG_INFO ("Importazione QSO: " << r.written << " scritti, " << r.duplicates << " gia' nel log, " << r.skipped << " saltati, letti " << r.read
             << " da " << r.source.toStdString ());
   return r;
 }

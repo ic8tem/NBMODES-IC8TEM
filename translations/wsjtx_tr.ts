@@ -15988,6 +15988,11 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>Varsayılan ayarların %1. revizyonu uygulandı: %2 öğe değişti (Bildirimler sekmesinin renkleri ve seçimleri). Önceki ayar dosyasının bir kopyası yanında tutuldu.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>NBMODES kaydında zaten var, yeniden yazılmadı: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

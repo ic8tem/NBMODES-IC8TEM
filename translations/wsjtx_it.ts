@@ -17819,6 +17819,11 @@ Controlla l&apos;antenna</translation>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation>È stata applicata la revisione %1 delle impostazioni di serie: %2 voci cambiate (colori e scelte della scheda Notifiche). Accanto al file delle impostazioni è rimasta una copia di quello di prima.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>already in the NBMODES log, not written again: %1</source>
+        <translation>già nel log di NBMODES, non riscritti: %1</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>
