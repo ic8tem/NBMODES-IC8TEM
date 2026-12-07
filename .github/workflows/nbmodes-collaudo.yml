@@ -14,6 +14,9 @@ on:
       suffix:
         description: "suffisso della versione per le compilazioni di prova (es. -h5)"
         default: ""
+      bozza:
+        description: "crea la bozza della release (false = solo compilazione e test, artefatti nella run)"
+        default: "true"
 
 permissions:
   contents: write
@@ -30,6 +33,8 @@ jobs:
 
   draft:
     needs: windows
+    # IC8TEM-Claude (7/12): «compila senza pubblicare» = dispatch con bozza=false (nessuna bozza, niente aggiornamento)
+    if: inputs.bozza != 'false'
     runs-on: ubuntu-latest
     env:
       NBM_VERSION: 1.4.1${{ inputs.suffix }}

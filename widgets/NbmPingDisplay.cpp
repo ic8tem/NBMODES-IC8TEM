@@ -431,6 +431,8 @@ namespace nbm
             if (!showPrevious_) selT0_ = selT1_ = -1;
           }
         current_.clear ();
+        liveTried_.clear ();
+        liveCols_ = 0;
         current_.utc = utc;
         current_.trPeriod = trPeriod;
         lastK_ = 0;
@@ -447,6 +449,57 @@ namespace nbm
     if (!showPrevious_ && isVisible ()) {zoom_->update (); full_->update ();}
     // IC8TEM-Claude (6/12, voce 9d): i ping nuovi del periodo compaiono nell'elenco (al piu' una volta al secondo)
     if (isVisible () && current_.columns - current_.segColumns >= 100) refreshList ();
+    // IC8TEM-Claude (7/12): ogni secondo, i ping appena finiti si decodificano subito come col clic
+    if (current_.columns - liveCols_ >= 100) {liveCols_ = current_.columns; runLive ();}
+  }
+
+  // IC8TEM-Claude (7/12, IC8TEM: «in msk144 i ping che rilevi col metodo wsjt-x li voglio vedere subito»; dal registro
+  // del 7/12: il ping a 6,1 s del periodo 194730 l'ha trovato solo il clic destro alle 19:47:43, il decoder in tempo
+  // reale no, e le righe di fine periodo sono arrivate alle 19:48:01). Un ping sopra il rumore, appena finito, si
+  // decodifica col metodo del clic (WSJT-X, msk144 sul tratto): prima la finestra stretta del clic sinistro, poi, se
+  // non e' uscito niente, la finestra doppia del clic destro appena l'audio la copre. Al piu' 12 ping per periodo.
+  void PingDisplay::runLive ()
+  {
+    auto & p = current_;
+    if (msMode_ != "MSK144" || p.samples.size () < 7168) return;
+    double const now = p.samples.size () / 12000.0;
+    double const T = p.trPeriod > 0 ? p.trPeriod : 30.0;
+    for (auto const& g : pingSegments (p.samples.constData (), p.samples.size (), 4.0))
+      {
+        if (g.t1 > now - 0.3) continue;   // ping ancora in corso
+        bool decoded = false;
+        for (auto const& d : p.decodes) decoded = decoded || (d.t > g.t0 - 0.5 && d.t < g.t1 + 0.5);
+        if (decoded) continue;
+        LiveTry * lt = nullptr;
+        for (auto & l : liveTried_) if (std::fabs (l.t0 - g.t0) < 0.3) lt = &l;
+        if (!lt)
+          {
+            if (liveTried_.size () >= 12) continue;
+            liveTried_ << LiveTry {g.t0, 0};
+            lt = &liveTried_.last ();
+          }
+        double t0 = 0, t1 = 0;
+        bool wide = false;
+        if (lt->stage == 0)
+          {
+            t0 = std::max (0.0, g.t0 - 0.24);
+            t1 = std::min (T, std::max (g.t1 + 0.1, g.t0 + 0.96));
+          }
+        else if (lt->stage == 1 && now >= std::min (T, g.t0 + 4.08))
+          {
+            t0 = std::max (0.0, g.t0 - 0.72);
+            t1 = std::min (T, g.t0 + 4.08);
+            wide = true;
+          }
+        else continue;
+        if (t1 > now) t1 = now;
+        ++lt->stage;
+        autoPeriod_ = &p;
+        livePicking_ = true;
+        Q_EMIT pick (t0, t1, wide);
+        livePicking_ = false;
+        autoPeriod_ = nullptr;
+      }
   }
 
   void PingDisplay::compute (PingPeriod & p, int upTo)
