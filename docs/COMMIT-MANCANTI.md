@@ -57,6 +57,86 @@ Fatte nella 1.4.1 senza un numero proprio (richieste del 7/12), anch'esse da col
 - MSK144: ping di WSJT-X subito, decodifica automatica dei ping appena finiti, decodifiche dei clic in Attivita' di
   banda, pannello «Periodo precedente», 0 dB mobile sulla barra MS (MSK144, FSK441).
 
+Dal tracker Excel `NBMODES-commit-tracker-2026-12-04.xlsx` (foglio «Compilati», fermo al 5/12 ore 13:50, 1.3.20-local):
+commit gia' compilati nelle 1.3.x e mai segnati come provati. Accanto: il residuo stimato nel tracker e
+[RX]/[TX] = collaudo in ricezione / in trasmissione.
+
+Da provare in aria:
+- **doppia passata** – MSK144 WSJT-X+MSHV, marcatori; — (compilato, da provare) [RX]
+- **B1** – 4m FT4 70194; — (fatto) [RX+TX]
+- **#8** – chat KST ON4KST; ~2 h (rifiniture + taratura comandi) [RX]
+- **#9** – validazione PSKReporter su richiesta; ~1 h [RX]
+- **#13** – chat EME emechat + finestra Luna/Dgrd; ~1 h (taratura URL/spot) [RX]
+- **D9** – FT8/FT4 in tre tempi; ~0 (solo prova in aria) [RX]
+- **D9-FT4** – fase tardiva anche FT4; ~0 (solo prova in aria) [RX]
+- **W1** – Caccia W&P+; ~0 (solo prova in aria) [RX+TX]
+- **HOT A/B** – angoli hot-spot meteor scatter; ~0 (solo prova in aria) [RX]
+- **M1/M2/M4** – Multi Answer; ~0 (prova in aria: R+rapporto, CQ a coda vuota in seriale, «Rispondi subito» col tasto des [RX+TX]
+- **MAP-73** – Multi Answer MAP: niente disable-TX-su-73 con slot simultanei; ~0 (solo prova in aria, guarda il log verboso) [RX+TX]
+- **PSK-20** – validazione PSKReporter; ~0 (solo prova in aria) [RX]
+- **COLL MA-MAP** – build di collaudo mirato Multi Answer + MAP: si installa accanto; — (build 1.3.1-collaudo) [RX+TX]
+- **IK0NHT** – correzioni dal log di IK0NHT; prova in aria: Multi Answer con 2 risposte e coda vuota; Caccia con Halt, watchdog e DX oc [RX+TX]
+- **N7** – «chi mi sente»; ~0 (solo prova in aria) [RX]
+- **N8** – avviso apertura tropo/Es; ~0 (solo prova in aria) [RX]
+- **R12** – rotore rotctld; ~0 (solo prova con il rotore) [RX]
+- **MA collaudo 4/12** – Multi Answer: CQ a coda vuota, niente QSO doppi, una riga TX per slot, card Decodifica; ~0 (prova in aria) [RX+TX]
+- **Filtri UDP** – come JTDX: niente decodifiche incerte, solo CQ e messaggi per me verso gli altri programmi; ~0 (prova con JTAlert/GridTracker) [RX]
+- **MA pomeriggio 4/12** – Multi Answer: niente doppi log, timeout Wait ignorati, clic azzera watchdog e riabilita TX, Abilita TX serve l; ~0 (prova in aria) [RX+TX]
+- **MA doppio log** – Multi Answer: niente doppio log dello stesso nominativo per 10 minuti; ~0 (prova in aria) [RX+TX]
+- **Finestra TX** – SMSG scomposto su due righe come le decodifiche composte; ~0 (prova a vista) [TX]
+- **Fase tardiva** – le righe per me si vedono; ~0 (prova in aria) [RX+TX]
+- **TX 1/6 periodo** – FT8/FT4: niente partenza della TX oltre 1/6 del periodo; ~0 (prova in aria) [TX]
+- **Testo bianco** – righe delle decodifiche mai bianche su fondo bianco; ~0 (prova a vista) [RX]
+- **Decodium crash** – nessuna finestra «Errore di applicazione» quando il jt9 di Decodium va in crash all'uscita; ~0 (prova a vista) [RX]
+- **Verboso T1/C16** – righe T1 MSHV / T1 LOG / T1 CALL3, picchi RAM in RISORSE; C16 GRUPPO BANDE; ~0 (leggere il verboso) [RX]
+- **Risorse %** – Aiuto › Risorse e riga RISORSE: RAM e CPU in % del PC, riga totale, rosso dal 30%; allarme RISORSE ALLARME sul; ~0 (prova a vista + verboso) [RX]
+- **Ricercati locatori** – JTDX-2: elenco Ricercati anche con locatori di 4 caratteri; voci; ~0 (prova in aria o simulata) [RX]
+- **Bande programmate** – JTDX-2: tabella 24 ore UTC -> banda FT8, cambio al minuto mai in TX/QSO/Monitor spento; motivo dei rinvii nel ; ~0 (prova con radio o CAT finto) [RX]
+- **b026758d9 + 298f8b1e7** – T2 segnalazione: scheda DX sentiti, spot cluster/DXSummit con conferma, PSK Reporter facoltativo; 0 (prova con SDR) [RX]
+- **ae35b7c07 + b35d2372e** – Tx1 dal clic destro: «Chiama con il locatore; ~0 (prova in aria) [RX+TX]
+- **C15** – rete dei locatori cambiati: il neurone si addestra da solo sugli esiti veri; ~0 (prova in aria, righe LOCATORI nel verboso) [RX]
+- **MS-dB** – doppia passata MSK144: dB di MSHV sulla scala di WSJT-X; ~0 (prova in aria MSK144) [RX]
+- **D11** – riduzione candidati FT8; ~0 (prova su PC lento vero) [RX]
+- **B2 + V9** – crossband RX/TX; ~0 (prova in aria via satellite / 160 m) [RX+TX]
+- **Prove simulate MA/RR73** – banco di prove con decodifiche finte: Multi Answer e RR73 tardivo; ~0 [RX+TX]
+- **S4** – sorgente SDR rtl_tcp; ~0 (prova con RTL-SDR vero) [RX]
+- **T3** – ascolto a banda larga: blocco MSHV corretto, multimodo FT8+FT4; ~0 (prova con l'SDR vero) [RX]
+- **Filtro a priori** – decodifiche a priori trattenute finché PSKReporter; ~0 (prova in aria) [RX]
+- **D2 ±5 Hz/s** – recupero del drift FT8 fino a ±5 Hz/s; ~0 (prova in aria VHF) [RX]
+
+Da provare a vista (senza aria):
+- **Ripara Edge** – voce di menu «Ripara Edge / WebView2…»; — (compilato, da provare)
+- **Menu Accessori** – menù unico con sottomenù tematici; — (compilato, da provare)
+- **Barre volumi** – valore dB editabile + larghezza minima; ~1 h (eventuale scorrimento)
+- **L7** – log a QRZ Logbook + Club Log; ~0 (solo prova con le credenziali)
+- **T1** – meno RAM/CPU; misura sul PC vecchio: RAM e CPU con 2 core; le decodifiche devono restare uguali
+- **Layout 2** – due layout alternativi: pillole bande/modi in alto OPPURE a destra; — (compilato, da provare)
+- **Menu FT8/FT4** – menu FT8/FT4, FT8 Activity nel menu, pillola opzioni Multi Answer; — (compilato, da provare)
+- **Stato griglia** – card Stato a griglia; — (compilato, da provare)
+- **Filtri trad.** – Stato «Ricevendo, filtri accesi/scavalcati» tradotto; — (compilato)
+- **Rig avvio** – Rig: la lettura di frequenza all'avvio non fa più chiudere il controllo CAT; ~0 (riaprire il programma con la radio accesa)
+- **Opzioni JTDX** – tre opzioni da JTDX, spente di default: distanza in km/mi nel commento del QSO registrato; doppio clic copia i; ~0 (prova a vista: salvare un QSO, doppio clic, uscire e riaprire)
+- **Filtri messaggi** – nascondi messaggi liberi, di contest; ~0 (prova a vista: accendere i tre filtri in banda)
+- **Layout B** – bande e modi a destra in colonna, stessi pulsanti della barra in alto; ~0 (prova a vista)
+- **Grafica 4/12** – legenda segni rosso/blu; Impostazioni › Registro e LoTW a tutta altezza; ~0 (prova a vista)
+- **Cerca CAT** – ricerca automatica impostazioni CAT; ~0 (prova con radio vera)
+- **Colonna unica** – layout B: pillole Modo e Banda una per riga, colonna stretta, scorre con la rotellina; ~0 (prova a vista)
+- **Spot DXSummit** – JTDX-2: tasto destro su una decodifica › Spot su DXSummit, con conferma; spento di serie. Indirizzo e campi de; ~1 h (verificare il modulo di dxsummit.fi)
+- **JTDX-2** – altre funzioni da JTDX 2.2.160-rc9: filtri sui messaggi; ~0 (prove)
+- **2936b3347** – Colonna: scelta di quali pillole di Modo e Banda mostrare; 0 (prova a vista)
+- **b0d41ddd6** – #14 Impostazioni: finestra sempre dentro lo schermo, pagine scorrevoli, Notifiche più strette; 0 (prova a vista 1366x768 / 150%)
+- **6c0c3a32d + 7183113d8** – Import impostazioni da WSJT-X / JTDX / MSHV al primo avvio e da File; 0 (prova con i propri ini)
+- **e1f5057e2** – Prove simulate: banco QtTest senza radio; 0
+- **8d2050e73 + fc4bfc8d3** – Layout 1.3.14: disposizione scelta per larghezza e altezza, scheda del bozzetto; ~0 (prova a vista + riga «Disposizione finestra»)
+- **Traduzioni 5/12** – 20 lingue: voci non finite tradotte e tutte le voci ripassate; 0 (prova a vista nelle varie lingue)
+- **Tune tr()** – pulsante «Tune» traducibile; 0 (prova a vista in un'altra lingua)
+- **Disposizione: scelta dal menu** – la scelta da Vista › Disposizione finestra vale davvero; ~0 (prova a vista)
+- **Colonna destra** – colonna Modo/Banda scura nei temi scuri, striscia trascinabile per allargare/restringere le card Stato/Code/De; ~0 (prova a vista)
+- **Menu ad albero** – menu corti con sottomenu per argomento; ~0 (prova a vista)
+- **Tema scuro 1.3.20** – barra del periodo, Nominativo DX, Caccia W&P+; ~0 (prova a vista in onda)
+- **rtl_tcp nome** – nome leggibile «RTL-SDR via rete; ~0
+- **test_displaytext** – prova corretta; 0
+
 ## Capitolo 2 – commit da scrivere che non richiedono collaudo in aria
 
 Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --rig-name=laytest`) o a vista.
@@ -110,7 +190,7 @@ e, dove serve, sul PC vecchio).
 | 24 | N5 decodifiche false nei modi MS | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
-| 42 | R8 QMAP/MAP65 con I/Q TCI | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
+| 42 | R8 QMAP/MAP65 con I/Q TCI — stima del tracker: settimane | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
 | 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
