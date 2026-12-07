@@ -16025,6 +16025,16 @@ Operação split desligada: transmissão recusada</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Como no JTDX (AGCc): equilibra o início e o fim do período FT8 quando o AGC do rádio os abaixou (sinais fortes, fim da sua própria transmissão). Deixe desligada se o AGC do rádio estiver desligado.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>Só escuta (TX desligada)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Como acima</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

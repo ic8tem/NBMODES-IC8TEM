@@ -15897,6 +15897,16 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Kā JTDX (AGCc): izlīdzina FT8 perioda sākumu un beigas, ja radio AGC tos ir pazeminājis (spēcīgi signāli, savas raidīšanas beigas). Atstājiet izslēgtu, ja radio AGC ir izslēgts.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>Tikai klausīšanās (TX izslēgts)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Kā augstāk</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

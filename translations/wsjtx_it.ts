@@ -17849,6 +17849,16 @@ Controlla l&apos;antenna</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Come in JTDX (AGCc): riequilibra l&apos;inizio e la fine del periodo FT8 quando l&apos;AGC della radio li ha abbassati (segnali forti, fine della propria trasmissione). Lasciala spenta se l&apos;AGC della radio è spento.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>In solo ascolto (TX spenta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Come sopra</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

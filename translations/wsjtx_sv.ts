@@ -16009,6 +16009,16 @@ Split-drift är av: sändning nekad</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Som i JTDX (AGCc): jämnar ut början och slutet av FT8-perioden när radions AGC har sänkt dem (starka signaler, slutet av din egen sändning). Lämna den avstängd om radions AGC är avstängd.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>Endast lyssning (TX av)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Som ovan</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

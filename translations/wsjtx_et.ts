@@ -16023,6 +16023,16 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Nagu JTDX-is (AGCc): ühtlustab FT8 perioodi algust ja lõppu, kui raadio AGC on neid alandanud (tugevad signaalid, oma saate lõpp). Jäta välja, kui raadio AGC on välja lülitatud.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>Ainult kuulamine (TX väljas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Nagu ülal</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

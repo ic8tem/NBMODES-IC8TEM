@@ -1226,6 +1226,26 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionDecFT8cycles1->setActionGroup(FT8CyclesGroup);
   ui->actionDecFT8cycles2->setActionGroup(FT8CyclesGroup);
   ui->actionDecFT8cycles3->setActionGroup(FT8CyclesGroup);
+  // IC8TEM-Claude (7/12, voce 54, JTDX «SWL cycles»): cicli FT8 a parte quando si e' solo in ascolto (TX spenta)
+  if (auto * cyclesMenu = ui->menuDecoding_cycles)
+    {
+      cyclesMenu->addSeparator ();
+      auto * swl = cyclesMenu->addMenu (tr ("When only listening (TX off)"));
+      swl->setObjectName (QStringLiteral ("nbmMenuSwlCycles"));
+      auto * grp = new QActionGroup {swl};
+      int const cur = m_settings->value ("NBM/Ft8SwlCycles", 0).toInt ();
+      for (int v : {0, 1, 2, 3})
+        {
+          auto * a = swl->addAction (v ? QString::number (v) : tr ("Same as above"));
+          a->setCheckable (true);
+          a->setChecked (cur == v);
+          grp->addAction (a);
+          connect (a, &QAction::triggered, this, [this, v] {
+              m_settings->setValue ("NBM/Ft8SwlCycles", v);
+              LOG_INFO ("OPZIONE cicli FT8 in solo ascolto: " << (v ? std::to_string (v) : std::string {"come sopra"}));
+            });
+        }
+    }
 
   QActionGroup* FT8RXfreqSensitivityGroup = new QActionGroup(this);
   ui->actionRXfLow->setActionGroup(FT8RXfreqSensitivityGroup);
@@ -6608,17 +6628,21 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     // IC8TEM-Claude (7/12, JTDX «DT center»): nella riduzione dei candidati pesa la distanza dal DT medio delle
     // decodifiche (in JTDX lo si scrive a mano; qui segue da solo il DT medio dei periodi FT8), non piu' da DT 0
     dec_data.params.ndtcenter=qBound (-200, qRound (100. * m_nbmDtCenter), 250);
+    // IC8TEM-Claude (7/12, voce 54, JTDX «SWL cycles»): con la TX spenta (solo ascolto) valgono i cicli scelti per
+    // l'ascolto, se impostati; il regolatore del carico del PC li limita come gli altri
+    int const swlCycles = m_settings->value ("NBM/Ft8SwlCycles", 0).toInt ();
+    int const userCycles = (!m_auto && !m_transmitting && swlCycles >= 1 && swlCycles <= 3) ? swlCycles : m_nFT8Cycles;
     if (m_ihsym==m_earlyDecode or m_ihsym==m_earlyDecode2) {
       dec_data.params.nft8cycles=2;
     } else {
-      dec_data.params.nft8cycles=m_nFT8Cycles;
+      dec_data.params.nft8cycles=userCycles;
     }
     // NBMODES-IC8TEM: cicli e sensibilità effettivi secondo il carico del PC
     // IC8TEM-Claude (5/12, D11): con la riduzione dei candidati fissata il regolatore salta i suoi gradini dei candidati
     int const fixedThin = m_settings->value ("NBM/CandThin", 0).toInt ();   // 0 = automatico
-    auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, m_nbmLoad.level (),
+    auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (userCycles, m_ft8Sensitivity, m_nbmLoad.level (),
                                                                nbm::ft8_thin_steps (fixedThin))
-                                           : nbm::Ft8Work {m_nFT8Cycles, m_ft8Sensitivity};
+                                           : nbm::Ft8Work {userCycles, m_ft8Sensitivity};
     dec_data.params.nft8cycles = std::min<int> (dec_data.params.nft8cycles, nbmWork.cycles);
     // 1.1.0: candidate list thinning (JTDX): Automatico = gradini del regolatore; oppure valore fisso scelto
     dec_data.params.ncandthin = nbm::ft8_thin_steps (fixedThin) ? nbmWork.candthin : fixedThin;

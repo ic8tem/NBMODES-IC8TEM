@@ -16218,6 +16218,16 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Mint a JTDX-ben (AGCc): kiegyenlíti az FT8 periódus elejét és végét, ha a rádió AGC-je lenyomta őket (erős jelek, a saját adás vége). Hagyja kikapcsolva, ha a rádió AGC-je ki van kapcsolva.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>Csak vétel (TX ki)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Mint fent</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

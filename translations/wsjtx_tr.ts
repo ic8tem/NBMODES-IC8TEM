@@ -16018,6 +16018,16 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>JTDX&apos;teki gibi (AGCc): telsizin AGC&apos;si FT8 periyodunun başını ve sonunu düşürdüğünde (güçlü sinyaller, kendi yayınınızın sonu) bunları dengeler. Telsizin AGC&apos;si kapalıysa kapalı bırakın.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>Yalnızca dinleme (TX kapalı)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>Yukarıdaki gibi</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

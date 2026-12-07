@@ -16962,6 +16962,16 @@ Split operation is off: transmission refused</source>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>与 JTDX 相同 (AGCc):当电台的 AGC 压低了 FT8 周期的开头和结尾(强信号、自己发射结束)时进行均衡。如果电台的 AGC 已关闭,请保持关闭。</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>When only listening (TX off)</source>
+        <translation>仅收听(发射关闭)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Same as above</source>
+        <translation>同上</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
