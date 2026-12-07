@@ -71,6 +71,9 @@ jobs:
           - IMPORTAZIONE QSO: si somma al log senza doppioni (stesso nominativo, banda, modo e minuto, come MSHV-IC8TEM).
           - VISTA COMPATTA: frequenza e orologio grandi in alto; il riquadro «TX 00/30» / «TX 15/45» si clicca per
             andare primo o secondo, come JTDX (anche nella vista normale).
+          - FINESTRA LOG come MSHV-IC8TEM (File > Log..., Ctrl+Maiusc+G): tabella ordinabile, ricerca, modifica,
+            aggiunta a mano, eliminazione con copia del log, doppi, statistica, esportazione ADIF/Cabrillo/EDI,
+            azzeramento fittizio della vista; sullo stesso file ADIF di NBMODES.
 
           1.4.0 (6/12 sera). Nuovo dalla 1.3.32:
           - TRADUZIONI delle stringhe nuove in 19 lingue; MANUALE NBMODES dentro il programma (Aiuto > Manuale

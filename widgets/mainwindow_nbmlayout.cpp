@@ -23,6 +23,7 @@
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
 #include "NbmNotifyPage.hpp"
+#include "NbmLogWindow.hpp"
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
@@ -3828,6 +3829,27 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (sub->addAction (tr ("From another SQLite logbook…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (6);});
     connect (sub->addAction (tr ("From an ADIF file (any logbook)…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
+    // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «puoi copiare il sistema di log di mshv-ic8tem»): finestra Log
+    {
+      auto * logAct = new QAction {tr ("Log…"), this};
+      logAct->setObjectName (QStringLiteral ("nbmActLogWindow"));
+      logAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+G")});
+      logAct->setToolTip (tr ("QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export"));
+      connect (logAct, &QAction::triggered, this, [this] {
+          if (m_nbmLogWindow) {m_nbmLogWindow->reload (); m_nbmLogWindow->show (); m_nbmLogWindow->raise (); m_nbmLogWindow->activateWindow (); return;}
+          nbm::LogWindow::Hooks h;
+          h.logChanged = [this] {m_logBook.rescan (); LOG_INFO ("Log cambiato dalla finestra Log: «gia' lavorato» riletto");};
+          h.importOther = [this] (int) {
+              if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuImportQso"))) m->exec (QCursor::pos ());
+            };
+          h.myCall = [this] {return m_config.my_callsign ();};
+          h.myGrid = [this] {return m_config.my_grid ();};
+          m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
+          m_nbmLogWindow->show ();
+        });
+      ui->menuFile->insertAction (ui->menuFile->actions ().value (1), logAct);
+      addAction (logAct);
+    }
     // #18: riconfigurazione guidata a step (non azzera niente)
     auto * wiz = new QAction {tr ("Guided reconfiguration…"), this};
     wiz->setObjectName (QStringLiteral ("nbmActGuidedReconfig"));   // IC8TEM-Claude (5/12, menu ad albero)

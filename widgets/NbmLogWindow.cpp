@@ -1,0 +1,464 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (7/12, bozzetto approvato): finestra Log come MSHV-IC8TEM. Vedi NbmLogWindow.hpp.
+#include "NbmLogWindow.hpp"
+#include "NbmLogBook.hpp"
+#include "NbmAircraft.hpp"
+#include "NbmImport.hpp"
+
+#include <QCheckBox>
+#include <QDateTime>
+#include <QDialogButtonBox>
+#include <QDir>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QFormLayout>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QInputDialog>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMenu>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QRadioButton>
+#include <QSaveFile>
+#include <QSettings>
+#include <QSpinBox>
+#include <QTableWidget>
+#include <QTextStream>
+#include <QToolButton>
+#include <QVBoxLayout>
+
+#include "Logger.hpp"
+
+namespace
+{
+  using nbm::logbook::field;
+  // colonne della tabella (come il bozzetto): titolo, campo ADIF (vuoto = calcolato)
+  struct Col {char const * title; char const * adif;};
+  Col const kCols[] = {
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Date"), "QSO_DATE"}, {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Start"), "TIME_ON"},
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "End"), "TIME_OFF"}, {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Callsign"), "CALL"},
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Locator"), "GRIDSQUARE"}, {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Sent"), "RST_SENT"},
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Rcvd"), "RST_RCVD"}, {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Mode"), "MODE"},
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Band"), "BAND"}, {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Freq kHz"), "FREQ"},
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Prop"), "PROP_MODE"}, {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Distance"), ""},
+    {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Comment"), "COMMENT"}};
+  int const kNCols = int (sizeof kCols / sizeof kCols[0]);
+  int const kRecordRole = Qt::UserRole + 1;
+
+  QString niceDate (QString const& d) {return d.size () == 8 ? d.left (4) + '-' + d.mid (4, 2) + '-' + d.mid (6, 2) : d;}
+  QString niceTime (QString const& t) {return t.size () >= 4 ? t.left (2) + ':' + t.mid (2, 2) + (t.size () >= 6 ? ':' + t.mid (4, 2) : QString {}) : t;}
+}
+
+namespace nbm
+{
+  LogWindow::LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent)
+    : QDialog {parent}
+    , path_ {adifPath}
+    , settings_ {settings}
+    , hooks_ {std::move (hooks)}
+  {
+    setWindowTitle (tr ("NBMODES-IC8TEM log"));
+    setAttribute (Qt::WA_DeleteOnClose);
+    resize (1100, 640);
+    auto * v = new QVBoxLayout {this};
+
+    auto * head = new QHBoxLayout;
+    auto * menuBtn = new QToolButton {this};
+    menuBtn->setText (tr ("☰ Menu"));
+    menuBtn->setPopupMode (QToolButton::InstantPopup);
+    auto * menu = new QMenu {menuBtn};
+    connect (menu->addAction (tr ("Create new log (with a copy of the old one)")), &QAction::triggered, this, [this] {newLog (true);});
+    connect (menu->addAction (tr ("Create a copy of the log")), &QAction::triggered, this, [this] {
+        auto const copy = path_ + QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("'.copia-'yyyyMMdd-HHmmss"));
+        if (QFile::copy (path_, copy))
+          QMessageBox::information (this, windowTitle (), tr ("Copy saved:\n%1").arg (QDir::toNativeSeparators (copy)));
+      });
+    menu->addSeparator ();
+    connect (menu->addAction (tr ("Add ADIF to the log (without duplicates)…")), &QAction::triggered, this, [this] {
+        auto const src = QFileDialog::getOpenFileName (this, tr ("Add ADIF to the log"), QDir::homePath (), tr ("ADIF (*.adi *.adif)"));
+        if (src.isEmpty ()) return;
+        auto const r = nbm::importQsos (nbm::ImportKind::Adif, src, path_);
+        if (!r.error.isEmpty ()) {QMessageBox::warning (this, windowTitle (), r.error); return;}
+        reload ();
+        if (hooks_.logChanged) hooks_.logChanged ();
+        QMessageBox::information (this, windowTitle (), tr ("QSOs read: %1\nadded: %2\nalready in the log: %3\nwithout callsign or date: %4")
+                                  .arg (r.read).arg (r.written).arg (r.duplicates).arg (r.skipped));
+      });
+    if (hooks_.importOther)
+      connect (menu->addAction (tr ("Add from QLog / Log4OM / CQRLOG / KLog…")), &QAction::triggered, this, [this] {
+          hooks_.importOther (0);
+          reload ();
+        });
+    menu->addSeparator ();
+    connect (menu->addAction (tr ("Export selected in ADIF…")), &QAction::triggered, this, [this] {exportAdif (true);});
+    connect (menu->addAction (tr ("Export all in ADIF…")), &QAction::triggered, this, [this] {exportAdif (false);});
+    connect (menu->addAction (tr ("Export in Cabrillo…")), &QAction::triggered, this, [this] {exportCabrillo ();});
+    connect (menu->addAction (tr ("Export in EDI (VHF/UHF contests)…")), &QAction::triggered, this, [this] {exportEdi ();});
+    menu->addSeparator ();
+    connect (menu->addAction (tr ("Find and delete duplicate QSOs…")), &QAction::triggered, this, [this] {findDuplicates ();});
+    connect (menu->addAction (tr ("Log statistics by band and mode")), &QAction::triggered, this, [this] {showStatistics ();});
+    menuBtn->setMenu (menu);
+    head->addWidget (menuBtn);
+    head->addWidget (new QLabel {tr ("Find:"), this});
+    find_ = new QLineEdit {this};
+    find_->setPlaceholderText (tr ("callsign, locator, comment…"));
+    find_->setClearButtonEnabled (true);
+    head->addWidget (find_, 1);
+    fictOn_ = new QCheckBox {tr ("Fictitious log reset (UTC):"), this};
+    fictOn_->setToolTip (tr ("Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed"));
+    fictWhen_ = new QLineEdit {this};
+    fictWhen_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHmmSS"));
+    fictWhen_->setMaximumWidth (130);
+    fictOn_->setChecked (settings_->value ("NBM/Log/FictOn", false).toBool ());
+    fictWhen_->setText (settings_->value ("NBM/Log/FictWhen").toString ());
+    head->addWidget (fictOn_);
+    head->addWidget (fictWhen_);
+    count_ = new QLabel {this};
+    head->addWidget (count_);
+    v->addLayout (head);
+
+    table_ = new QTableWidget {this};
+    table_->setColumnCount (kNCols);
+    QStringList titles;
+    for (auto const& c : kCols) titles << tr (c.title);
+    table_->setHorizontalHeaderLabels (titles);
+    table_->setSelectionBehavior (QAbstractItemView::SelectRows);
+    table_->setEditTriggers (QAbstractItemView::NoEditTriggers);
+    table_->verticalHeader ()->setVisible (false);
+    table_->setSortingEnabled (true);
+    v->addWidget (table_, 1);
+    connect (table_, &QTableWidget::cellDoubleClicked, this, [this] (int row, int) {
+        if (auto * it = table_->item (row, 0)) editQso (it->data (kRecordRole).toInt (), false);
+      });
+
+    auto * buttons = new QHBoxLayout;
+    auto * edit = new QPushButton {tr ("Edit QSO"), this};
+    auto * add = new QPushButton {tr ("Add QSO manually"), this};
+    auto * del = new QPushButton {tr ("Delete selected"), this};
+    auto * sort = new QPushButton {tr ("Default sort"), this};
+    auto * close = new QPushButton {tr ("Close"), this};
+    for (auto * b : {edit, add, del, sort}) buttons->addWidget (b);
+    buttons->addStretch (1);
+    buttons->addWidget (close);
+    v->addLayout (buttons);
+    connect (edit, &QPushButton::clicked, this, [this] {
+        auto const sel = selectedRecords ();
+        if (sel.size () != 1) {QMessageBox::information (this, windowTitle (), tr ("Select one QSO to edit.")); return;}
+        editQso (sel.first (), false);
+      });
+    connect (add, &QPushButton::clicked, this, [this] {editQso (-1, true);});
+    connect (del, &QPushButton::clicked, this, [this] {deleteSelected ();});
+    connect (sort, &QPushButton::clicked, this, [this] {table_->sortItems (0, Qt::DescendingOrder);});
+    connect (close, &QPushButton::clicked, this, &QDialog::close);
+    connect (find_, &QLineEdit::textChanged, this, [this] {fill ();});
+    connect (fictOn_, &QCheckBox::toggled, this, [this] (bool on) {settings_->setValue ("NBM/Log/FictOn", on); fill ();});
+    connect (fictWhen_, &QLineEdit::editingFinished, this, [this] {settings_->setValue ("NBM/Log/FictWhen", fictWhen_->text ().trimmed ()); fill ();});
+    reload ();
+  }
+
+  void LogWindow::reload ()
+  {
+    QFile f {path_};
+    QString text;
+    if (f.open (QIODevice::ReadOnly)) text = QString::fromUtf8 (f.readAll ());
+    auto const b = nbm::logbook::parse (text);
+    header_ = b.header;
+    records_ = b.records;
+    fill ();
+  }
+
+  void LogWindow::fill ()
+  {
+    auto const my = hooks_.myGrid ? nbm::GeoPoint::fromLocator (hooks_.myGrid ()) : nbm::GeoPoint {};
+    auto const needle = find_->text ().trimmed ();
+    QString const from = fictOn_->isChecked () ? fictWhen_->text ().trimmed () : QString {};
+    table_->setSortingEnabled (false);
+    table_->setRowCount (0);
+    int shown = 0;
+    for (int i = 0; i < records_.size (); ++i)
+      {
+        auto const& r = records_[i];
+        if (!needle.isEmpty () && !r.contains (needle, Qt::CaseInsensitive)) continue;
+        if (!from.isEmpty ())
+          {
+            auto const when = field (r, QStringLiteral ("QSO_DATE")) + field (r, QStringLiteral ("TIME_ON")).leftJustified (6, '0');
+            if (when < from.leftJustified (14, '0').left (14)) continue;
+          }
+        int const row = table_->rowCount ();
+        table_->insertRow (row);
+        for (int c = 0; c < kNCols; ++c)
+          {
+            QString t;
+            QString const name = QLatin1String (kCols[c].adif);
+            if (name == QLatin1String ("QSO_DATE")) t = niceDate (field (r, name));
+            else if (name == QLatin1String ("TIME_ON") || name == QLatin1String ("TIME_OFF")) t = niceTime (field (r, name));
+            else if (name == QLatin1String ("MODE"))
+              {
+                t = field (r, QStringLiteral ("SUBMODE"));
+                if (t.isEmpty ()) t = field (r, name);
+              }
+            else if (name == QLatin1String ("FREQ"))
+              {
+                double const mhz = field (r, name).toDouble ();
+                t = mhz > 0 ? QString::number (mhz * 1000.0, 'f', 1) : QString {};
+              }
+            else if (name.isEmpty ())
+              {
+                auto const g = nbm::GeoPoint::fromLocator (field (r, QStringLiteral ("GRIDSQUARE")));
+                if (my.valid && g.valid) t = QStringLiteral ("%1 km").arg (qRound (nbm::aircraft::distanceKm (my, g)));
+              }
+            else t = field (r, name);
+            auto * it = new QTableWidgetItem {t};
+            if (c == 0) it->setData (kRecordRole, i);
+            table_->setItem (row, c, it);
+          }
+        ++shown;
+      }
+    table_->setSortingEnabled (true);
+    table_->sortItems (0, Qt::DescendingOrder);
+    table_->resizeColumnsToContents ();
+    count_->setText (tr ("QSOs in the log: %1").arg (records_.size ()) + (shown != records_.size () ? tr (" (shown %1)").arg (shown) : QString {}));
+  }
+
+  bool LogWindow::save (QString const& why)
+  {
+    // copia del log prima di ogni scrittura (come MSHV: «Create Log Backup»)
+    auto const copy = path_ + QStringLiteral (".prima-di-modifica");
+    QFile::remove (copy);
+    QFile::copy (path_, copy);
+    QSaveFile out {path_};
+    if (!out.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        QMessageBox::warning (this, windowTitle (), out.errorString ());
+        return false;
+      }
+    out.write (nbm::logbook::serialize ({header_, records_}).toUtf8 ());
+    if (!out.commit ())
+      {
+        QMessageBox::warning (this, windowTitle (), out.errorString ());
+        return false;
+      }
+    LOG_INFO ("Log: " << why.toStdString () << " (" << records_.size () << " QSO; copia in " << QFileInfo {copy}.fileName ().toStdString () << ")");
+    fill ();
+    if (hooks_.logChanged) hooks_.logChanged ();
+    return true;
+  }
+
+  QList<int> LogWindow::selectedRecords () const
+  {
+    QList<int> out;
+    for (auto const& idx : table_->selectionModel ()->selectedRows ())
+      if (auto * it = table_->item (idx.row (), 0)) out << it->data (kRecordRole).toInt ();
+    return out;
+  }
+
+  void LogWindow::exportAdif (bool selectedOnly)
+  {
+    QStringList recs;
+    if (selectedOnly) {for (int i : selectedRecords ()) recs << records_.value (i);}
+    else recs = records_;
+    if (recs.isEmpty ()) {QMessageBox::information (this, windowTitle (), tr ("No QSO selected.")); return;}
+    auto const dst = QFileDialog::getSaveFileName (this, tr ("Export in ADIF"), QDir::homePath () + "/nbmodes-export.adi", tr ("ADIF (*.adi)"));
+    if (dst.isEmpty ()) return;
+    QSaveFile out {dst};
+    if (out.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        out.write (nbm::logbook::serialize ({QString {}, recs}).toUtf8 ());
+        if (out.commit ()) QMessageBox::information (this, windowTitle (), tr ("%1 QSOs exported.").arg (recs.size ()));
+      }
+  }
+
+  void LogWindow::exportCabrillo ()
+  {
+    bool ok = false;
+    auto const contest = QInputDialog::getText (this, tr ("Export in Cabrillo"), tr ("Contest name:"), QLineEdit::Normal, QString {}, &ok);
+    if (!ok) return;
+    auto recs = records_;
+    if (!selectedRecords ().isEmpty ()) {recs.clear (); for (int i : selectedRecords ()) recs << records_.value (i);}
+    auto const dst = QFileDialog::getSaveFileName (this, tr ("Export in Cabrillo"), QDir::homePath () + "/nbmodes.log", tr ("Cabrillo (*.log *.cbr)"));
+    if (dst.isEmpty ()) return;
+    QSaveFile out {dst};
+    if (out.open (QIODevice::WriteOnly))
+      {
+        out.write (nbm::logbook::cabrillo (recs, hooks_.myCall ? hooks_.myCall () : QString {}, contest).toUtf8 ());
+        out.commit ();
+      }
+  }
+
+  void LogWindow::exportEdi ()
+  {
+    bool ok = false;
+    auto const band = QInputDialog::getItem (this, tr ("Export in EDI"), tr ("Band:"),
+                                             {QStringLiteral ("2m"), QStringLiteral ("70cm"), QStringLiteral ("23cm"), QStringLiteral ("6m"), QStringLiteral ("4m")}, 0, false, &ok);
+    if (!ok) return;
+    auto const contest = QInputDialog::getText (this, tr ("Export in EDI"), tr ("Contest name:"), QLineEdit::Normal, QString {}, &ok);
+    if (!ok) return;
+    auto recs = records_;
+    if (!selectedRecords ().isEmpty ()) {recs.clear (); for (int i : selectedRecords ()) recs << records_.value (i);}
+    auto const myGrid = hooks_.myGrid ? hooks_.myGrid () : QString {};
+    auto const my = nbm::GeoPoint::fromLocator (myGrid);
+    auto const dst = QFileDialog::getSaveFileName (this, tr ("Export in EDI"), QDir::homePath () + "/nbmodes-" + band + ".edi", tr ("EDI (*.edi)"));
+    if (dst.isEmpty ()) return;
+    QSaveFile out {dst};
+    if (out.open (QIODevice::WriteOnly))
+      {
+        out.write (nbm::logbook::edi (recs, hooks_.myCall ? hooks_.myCall () : QString {}, myGrid, band, contest,
+                                      [my] (QString const& g) {
+                                        auto const p = nbm::GeoPoint::fromLocator (g);
+                                        return my.valid && p.valid ? qRound (nbm::aircraft::distanceKm (my, p)) : 0;
+                                      }).toLatin1 ());
+        out.commit ();
+      }
+  }
+
+  void LogWindow::findDuplicates ()
+  {
+    QDialog d {this};
+    d.setWindowTitle (tr ("Duplicate QSOs"));
+    auto * v = new QVBoxLayout {&d};
+    v->addWidget (new QLabel {tr ("Duplicates are QSOs with the same callsign, band and mode, and:"), &d});
+    auto * same = new QRadioButton {tr ("the same start time (identical QSOs)"), &d};
+    auto * win = new QRadioButton {tr ("start within (minutes):"), &d};
+    auto * mins = new QSpinBox {&d};
+    mins->setRange (1, 240);
+    mins->setValue (10);
+    auto * day = new QRadioButton {tr ("the same UTC day"), &d};
+    same->setChecked (true);
+    v->addWidget (same);
+    auto * h = new QHBoxLayout;
+    h->addWidget (win);
+    h->addWidget (mins);
+    h->addStretch (1);
+    v->addLayout (h);
+    v->addWidget (day);
+    auto * note = new QLabel {tr ("In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation."), &d};
+    note->setWordWrap (true);
+    v->addWidget (note);
+    auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+    v->addWidget (bb);
+    connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+    connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    if (d.exec () != QDialog::Accepted) return;
+    int const mode = same->isChecked () ? 0 : win->isChecked () ? 1 : 2;
+    auto const groups = nbm::logbook::duplicateGroups (records_, mode, mins->value ());
+    QList<int> drop;
+    for (auto const& g : groups) drop << g.mid (1);
+    if (drop.isEmpty ()) {QMessageBox::information (this, windowTitle (), tr ("No duplicate QSOs found.")); return;}
+    if (QMessageBox::question (this, windowTitle (), tr ("%1 duplicate QSOs in %2 groups: delete them from the log?\nA copy of the log is kept.")
+                               .arg (drop.size ()).arg (groups.size ())) != QMessageBox::Yes) return;
+    std::sort (drop.begin (), drop.end (), std::greater<int> ());
+    for (int i : drop) records_.removeAt (i);
+    save (QStringLiteral ("%1 QSO doppi tolti").arg (drop.size ()));
+  }
+
+  void LogWindow::showStatistics ()
+  {
+    auto const s = nbm::logbook::statistics (records_);
+    QStringList modes;
+    for (auto const& m : s) for (auto const& k : m.keys ()) if (!modes.contains (k)) modes << k;
+    modes.sort ();
+    QDialog d {this};
+    d.setWindowTitle (tr ("Log statistics"));
+    auto * v = new QVBoxLayout {&d};
+    auto * t = new QTableWidget {s.size () + 1, modes.size () + 2, &d};
+    QStringList heads {tr ("Band")};
+    heads << modes << tr ("Total");
+    t->setHorizontalHeaderLabels (heads);
+    t->verticalHeader ()->setVisible (false);
+    t->setEditTriggers (QAbstractItemView::NoEditTriggers);
+    int row = 0;
+    QMap<QString, int> colTotal;
+    int grand = 0;
+    for (auto b = s.constBegin (); b != s.constEnd (); ++b, ++row)
+      {
+        t->setItem (row, 0, new QTableWidgetItem {b.key ()});
+        int sum = 0;
+        for (int c = 0; c < modes.size (); ++c)
+          {
+            int const n = b.value ().value (modes[c]);
+            sum += n;
+            colTotal[modes[c]] += n;
+            if (n) t->setItem (row, c + 1, new QTableWidgetItem {QString::number (n)});
+          }
+        grand += sum;
+        t->setItem (row, modes.size () + 1, new QTableWidgetItem {QString::number (sum)});
+      }
+    t->setItem (row, 0, new QTableWidgetItem {tr ("Total")});
+    for (int c = 0; c < modes.size (); ++c) t->setItem (row, c + 1, new QTableWidgetItem {QString::number (colTotal[modes[c]])});
+    t->setItem (row, modes.size () + 1, new QTableWidgetItem {QString::number (grand)});
+    t->resizeColumnsToContents ();
+    v->addWidget (t);
+    d.resize (640, 360);
+    d.exec ();
+  }
+
+  void LogWindow::editQso (int record, bool isNew)
+  {
+    QString rec = isNew ? QString {} : records_.value (record);
+    if (isNew)
+      {
+        auto const now = QDateTime::currentDateTimeUtc ();
+        rec = nbm::logbook::setField (rec, QStringLiteral ("QSO_DATE"), now.toString (QStringLiteral ("yyyyMMdd")));
+        rec = nbm::logbook::setField (rec, QStringLiteral ("TIME_ON"), now.toString (QStringLiteral ("HHmmss")));
+      }
+    QDialog d {this};
+    d.setWindowTitle (isNew ? tr ("Add QSO manually") : tr ("Edit QSO"));
+    auto * form = new QFormLayout {&d};
+    QList<QPair<QString, QLineEdit *>> edits;
+    for (char const * f : {"CALL", "QSO_DATE", "TIME_ON", "TIME_OFF", "GRIDSQUARE", "RST_SENT", "RST_RCVD", "MODE", "SUBMODE",
+                           "BAND", "FREQ", "PROP_MODE", "STX", "SRX", "COMMENT"})
+      {
+        auto * e = new QLineEdit {field (rec, QLatin1String (f)), &d};
+        form->addRow (QLatin1String (f), e);
+        edits << qMakePair (QString {QLatin1String (f)}, e);
+      }
+    auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+    form->addRow (bb);
+    connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+    connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    if (d.exec () != QDialog::Accepted) return;
+    for (auto const& e : edits)
+      {
+        auto value = e.second->text ().trimmed ();
+        if (e.first != QLatin1String ("COMMENT") && e.first != QLatin1String ("BAND")) value = value.toUpper ();
+        rec = nbm::logbook::setField (rec, e.first, value);
+      }
+    if (field (rec, QStringLiteral ("CALL")).isEmpty () || field (rec, QStringLiteral ("QSO_DATE")).size () != 8)
+      {
+        QMessageBox::warning (this, windowTitle (), tr ("Callsign and date (YYYYMMDD) are needed."));
+        return;
+      }
+    if (isNew) records_ << rec; else records_[record] = rec;
+    save (isNew ? QStringLiteral ("QSO aggiunto a mano: %1").arg (field (rec, QStringLiteral ("CALL")))
+                : QStringLiteral ("QSO modificato: %1").arg (field (rec, QStringLiteral ("CALL"))));
+  }
+
+  void LogWindow::deleteSelected ()
+  {
+    auto sel = selectedRecords ();
+    if (sel.isEmpty ()) {QMessageBox::information (this, windowTitle (), tr ("No QSO selected.")); return;}
+    QStringList calls;
+    for (int i : sel.mid (0, 8)) calls << field (records_.value (i), QStringLiteral ("CALL"));
+    if (QMessageBox::question (this, windowTitle (), tr ("Delete %1 QSOs from the log?\n%2\nA copy of the log is kept.")
+                               .arg (sel.size ()).arg (calls.join (QStringLiteral (", ")) + (sel.size () > 8 ? QStringLiteral ("…") : QString {})))
+        != QMessageBox::Yes) return;
+    std::sort (sel.begin (), sel.end (), std::greater<int> ());
+    for (int i : sel) records_.removeAt (i);
+    save (QStringLiteral ("%1 QSO eliminati").arg (sel.size ()));
+  }
+
+  void LogWindow::newLog (bool keepOld)
+  {
+    if (QMessageBox::question (this, windowTitle (), tr ("Start a new empty log? The current one is kept as a copy next to it.")) != QMessageBox::Yes) return;
+    if (keepOld)
+      {
+        auto const copy = path_ + QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("'.vecchio-'yyyyMMdd-HHmmss"));
+        if (!QFile::copy (path_, copy)) {QMessageBox::warning (this, windowTitle (), tr ("Could not copy the old log: nothing changed.")); return;}
+      }
+    records_.clear ();
+    save (QStringLiteral ("log nuovo (il vecchio resta come copia)"));
+  }
+}

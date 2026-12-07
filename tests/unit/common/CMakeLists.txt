@@ -779,3 +779,10 @@ add_executable (test_nbm_import_dupes
 target_include_directories (test_nbm_import_dupes PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_import_dupes wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Test Boost::log_setup)
 add_test (NAME test_nbm_import_dupes COMMAND test_nbm_import_dupes)
+
+# IC8TEM-Claude (7/12): finestra Log come MSHV-IC8TEM (parte pura)
+add_executable (test_nbm_logbook test_nbm_logbook.cpp)
+target_include_directories (test_nbm_logbook PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_logbook Qt5::Test)
+add_test (NAME test_nbm_logbook COMMAND test_nbm_logbook)
+set_tests_properties (test_nbm_logbook PROPERTIES TIMEOUT 30)

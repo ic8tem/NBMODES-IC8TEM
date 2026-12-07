@@ -195,6 +195,7 @@ namespace DecodedMessageReaction
 }
 class EqualizationToolsDialog;
 class DecodedText;
+namespace nbm {class LogWindow;}
 class Cloudlog;
 
 #include "Audio/TxAudioQueue.hpp"
@@ -1573,6 +1574,7 @@ private:
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyDefaults ();   // IC8TEM-Claude (7/12): impostazioni di serie
   QString nbmTxSecsText () const;   // IC8TEM-Claude (7/12): «TX 00/30» / «TX 15/45»
+  QPointer<nbm::LogWindow> m_nbmLogWindow;   // IC8TEM-Claude (7/12): finestra Log come MSHV-IC8TEM
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta

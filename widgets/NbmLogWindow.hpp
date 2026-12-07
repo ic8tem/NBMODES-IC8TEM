@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (7/12, bozzetto approvato): finestra Log come quella di MSHV-IC8TEM (HvLogW), sul file ADIF di
+// NBMODES. Menu (log nuovo, copia, aggiungi ADIF/altri log senza doppioni, esporta selezionati/tutto in ADIF,
+// Cabrillo, EDI, doppi, statistica), ricerca, azzeramento fittizio (vista dalla data scelta), tabella ordinabile,
+// modifica, aggiunta a mano, eliminazione con conferma. Ogni scrittura fa prima una copia del log.
+#ifndef NBM_LOG_WINDOW_HPP
+#define NBM_LOG_WINDOW_HPP
+
+#include <QDialog>
+#include <QStringList>
+#include <functional>
+
+class QCheckBox;
+class QLabel;
+class QLineEdit;
+class QSettings;
+class QTableWidget;
+
+namespace nbm
+{
+  class LogWindow final : public QDialog
+  {
+    Q_OBJECT
+  public:
+    struct Hooks
+    {
+      std::function<void ()> logChanged;                 // dopo ogni scrittura (il programma rilegge «gia' lavorato»)
+      std::function<void (int kind)> importOther;        // Aggiungi da QLog/Log4OM/CQRLOG/KLog (kind come nbmImportQsosDialog)
+      std::function<QString ()> myCall;
+      std::function<QString ()> myGrid;
+    };
+    LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);
+    void reload ();
+
+  private:
+    void fill ();
+    bool save (QString const& why);
+    QList<int> selectedRecords () const;
+    void exportAdif (bool selectedOnly);
+    void exportCabrillo ();
+    void exportEdi ();
+    void findDuplicates ();
+    void showStatistics ();
+    void editQso (int record, bool isNew);
+    void deleteSelected ();
+    void newLog (bool keepOld);
+
+    QString path_;
+    QSettings * settings_;
+    Hooks hooks_;
+    QString header_;
+    QStringList records_;
+    QTableWidget * table_;
+    QLineEdit * find_;
+    QCheckBox * fictOn_;
+    QLineEdit * fictWhen_;
+    QLabel * count_;
+  };
+}
+
+#endif
