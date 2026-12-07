@@ -48,6 +48,8 @@ jobs:
           set -euo pipefail
           docker run --rm --platform linux/arm64 -e NBM_VERSION -v "$PWD/pkg:/pkg" gomasy/archlinuxarm:latest bash -euo pipefail -c '
             uname -m
+            # pacman 7 nel contenitore: il sandbox (Landlock, utente alpm) non e' permesso da Docker
+            grep -q "^DisableSandbox" /etc/pacman.conf || sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf
             pacman-key --init >/dev/null 2>&1 || true
             pacman-key --populate archlinuxarm >/dev/null 2>&1 || true
             pacman -Syu --noconfirm --needed base-devel sudo git
