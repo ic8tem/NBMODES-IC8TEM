@@ -15857,6 +15857,16 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Medības W&amp;&amp;P+</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>Noklusējuma iestatījumi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>Pielietota noklusējuma iestatījumu revīzija %1: mainīti %2 vienumi (cilnes Paziņojumi krāsas un izvēles). Iepriekšējā iestatījumu faila kopija saglabāta blakus.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22,6 +22,8 @@
 #include <QInputDialog>
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
+#include "NbmNotifyPage.hpp"
+#include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
 #include "NbmNtp.hpp"
@@ -97,6 +99,7 @@
 #include <QDateTimeEdit>
 #include <QPainter>
 #include <QMessageBox>
+#include <QMetaEnum>
 #include <QTime>
 #include <QTimeEdit>
 #include <QIcon>
@@ -3131,6 +3134,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   if (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     nbmApplyDecodeColors (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
+    nbmApplyDefaults ();   // IC8TEM-Claude (7/12): impostazioni di serie (defaults/nbmodes-defaults.ini)
 
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
   {
@@ -6079,6 +6083,119 @@ void MainWindow::nbmArrangeTxGrid ()
       if (i < 5) QWidget::setTabOrder (tx[i], tb[i + 1]);
     }
   ui->tabWidget->tabBar ()->hide ();   // le pagine si scelgono da Altri comandi
+}
+
+// IC8TEM-Claude (7/12, IC8TEM: «studia un modo per revisionare il file ini, che poi diviene operativo quando si
+// installa una versione nuova»; «anche chi aggiorna da file vecchi»). Regole in widgets/NbmDefaults.hpp.
+// Una volta per revisione: copia dell'ini, voci applicate (colori delle due serie, caselle, chiavi NBM/...),
+// NBM/Defaults/Applied/<chiave> per sapere poi se l'operatore le ha cambiate, elenco mostrato una volta.
+void MainWindow::nbmApplyDefaults ()
+{
+  QFile in {QStringLiteral (":/nbm/defaults/nbmodes-defaults.ini")};
+  if (!in.open (QIODevice::ReadOnly | QIODevice::Text)) return;
+  auto const file = nbm::defaults::parse (QString::fromUtf8 (in.readAll ()));
+  int const done = m_settings->value ("NBM/Defaults/Revision", 0).toInt ();
+  if (file.revision <= done) return;
+  for (auto const& e : file.errors) LOG_WARN ("Impostazioni di serie: riga non capita " << e.toStdString ());
+  m_settings->sync ();
+  {
+    auto const ini = m_settings->fileName ();
+    auto const copy = ini + QStringLiteral (".prima-di-serie-r%1").arg (file.revision);
+    if (!QFile::exists (copy) && QFile::copy (ini, copy))
+      LOG_INFO ("Impostazioni di serie: copia dell'ini in " << QFileInfo {copy}.fileName ().toStdString ());
+  }
+  auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+  bool const liveDark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  using Items = DecodeHighlightingModel::HighlightItems;
+  Items sets[2];
+  sets[liveDark] = m_config.decode_highlighting ().items ();
+  {
+    auto const stored = m_settings->value (nbm::notifyColors::setKey (!liveDark) + "Items").value<Items> ();
+    sets[!liveDark] = !stored.isEmpty () ? nbm::notifyColors::withColors (sets[liveDark], stored)
+      : nbm::notifyColors::withPreset (sets[liveDark], DecodeHighlightingModel::nbm_color_preset (!liveDark));
+  }
+  auto const me = QMetaEnum::fromType<DecodeHighlightingModel::Highlight> ();
+  QStringList changed;
+  for (auto const& e : file.entries)
+    {
+      QVariant const want = nbm::defaults::typed (e.value);
+      QString const appliedKey = QStringLiteral ("NBM/Defaults/Applied/") + e.key;
+      QVariant const last = m_settings->value (appliedKey);
+      auto const parts = e.key.split (QLatin1Char ('.'));
+      QVariant current;
+      std::function<void ()> apply;
+      if (parts.size () >= 3 && parts[0] == QLatin1String ("colore"))
+        {
+          bool const dark = parts[1] == QLatin1String ("scuro");
+          if (parts.size () == 3)
+            {
+              // colore.<serie>.Lavorato / AltriStandard
+              bool const worked = parts[2] == QLatin1String ("Lavorato");
+              QString const setKey = nbm::notifyColors::setKey (dark) + (worked ? "WorkedColor" : "OtherStdColor");
+              QString const liveKey = worked ? QStringLiteral ("NBM/WorkedColor") : QStringLiteral ("NBM/Notify/OtherStdColor");
+              current = m_settings->value (dark == liveDark ? liveKey : setKey);
+              apply = [=] {
+                  m_settings->setValue (setKey, want);
+                  if (dark == liveDark) m_settings->setValue (liveKey, want);
+                };
+            }
+          else
+            {
+              bool ok = false;
+              int const t = me.keyToValue (parts[2].toLatin1 ().constData (), &ok);
+              if (!ok) {LOG_WARN ("Impostazioni di serie: tipo sconosciuto " << e.key.toStdString ()); continue;}
+              bool const bg = parts.value (3) != QLatin1String ("testo");
+              for (auto const& i : sets[dark])
+                if (int (i.type_) == t)
+                  {
+                    auto const& b = bg ? i.background_ : i.foreground_;
+                    if (b.style () != Qt::NoBrush) current = b.color ();
+                  }
+              apply = [=, &sets] {
+                  for (auto& i : sets[dark])
+                    if (int (i.type_) == t) (bg ? i.background_ : i.foreground_) = QBrush {want.value<QColor> ()};
+                };
+            }
+        }
+      else if (parts.size () == 2 && parts[0] == QLatin1String ("acceso"))
+        {
+          bool ok = false;
+          int const t = me.keyToValue (parts[1].toLatin1 ().constData (), &ok);
+          if (!ok) {LOG_WARN ("Impostazioni di serie: tipo sconosciuto " << e.key.toStdString ()); continue;}
+          for (auto const& i : sets[liveDark]) if (int (i.type_) == t) current = i.enabled_;
+          apply = [=, &sets] {
+              for (int d : {0, 1}) for (auto& i : sets[d]) if (int (i.type_) == t) i.enabled_ = want.toBool ();
+            };
+        }
+      else
+        {
+          current = m_settings->value (e.key);
+          apply = [=] {m_settings->setValue (e.key, want);};
+        }
+      if (!nbm::defaults::shouldApply (e, current, last)) continue;
+      if (!current.isValid () || !nbm::defaults::same (current, want))
+        changed << QStringLiteral ("%1 = %2").arg (e.key, e.value);
+      apply ();
+      m_settings->setValue (appliedKey, want);
+    }
+  sets[0] = nbm::notifyColors::noWhiteText (sets[0]);   // tema chiaro: testo nero sulle righe colorate
+  m_config.nbm_set_decode_items (QVariant::fromValue (sets[liveDark]));
+  m_settings->setValue (nbm::notifyColors::setKey (liveDark) + "Items", QVariant::fromValue (sets[liveDark]));
+  m_settings->setValue (nbm::notifyColors::setKey (!liveDark) + "Items", QVariant::fromValue (sets[!liveDark]));
+  m_settings->setValue ("NBM/Defaults/Revision", file.revision);
+  nbm::NotifyPage::loadRules (m_settings);
+  nbmApplyWorkedStyle ();
+  LOG_INFO ("Impostazioni di serie: revisione " << file.revision << " applicata, " << changed.size () << " voci cambiate");
+  for (auto const& c : changed) LOG_INFO ("  " << c.toStdString ());
+  if (!changed.isEmpty ())
+    QTimer::singleShot (1500, this, [this, changed, rev = file.revision] {
+        QMessageBox box {QMessageBox::Information, tr ("Standard settings"),
+                         tr ("Revision %1 of the standard settings has been applied: %2 items changed (colours and choices "
+                             "of the Notifications tab). A copy of the previous settings file was kept next to it.")
+                           .arg (rev).arg (changed.size ()), QMessageBox::Ok, this};
+        box.setDetailedText (changed.join (QLatin1Char ('\n')));
+        box.exec ();
+      });
 }
 
 void MainWindow::nbmApplyDecodeColors (QString const& theme)

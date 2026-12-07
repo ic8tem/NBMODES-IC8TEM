@@ -16922,6 +16922,16 @@ Split operation is off: transmission refused</source>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>狩猎 W&amp;&amp;P+</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>默认设置</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>已应用默认设置第 %1 版:更改了 %2 项(通知选项卡的颜色和选项)。旧设置文件的副本保存在旁边。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -754,3 +754,11 @@ target_include_directories (test_nbm_notify_colors PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_notify_colors wsjt_qt Qt5::Test)
 add_test (NAME test_nbm_notify_colors COMMAND test_nbm_notify_colors)
 set_tests_properties (test_nbm_notify_colors PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (7/12): impostazioni di serie
+add_executable (test_nbm_defaults test_nbm_defaults.cpp)
+target_include_directories (test_nbm_defaults PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_defaults PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_defaults Qt5::Gui Qt5::Test)
+add_test (NAME test_nbm_defaults COMMAND test_nbm_defaults)
+set_tests_properties (test_nbm_defaults PROPERTIES TIMEOUT 30)

@@ -17809,6 +17809,16 @@ Controlla l&apos;antenna</translation>
         <source>Hunt W&amp;&amp;P+ options…</source>
         <translation>Opzioni Caccia W&amp;&amp;P+…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>Impostazioni di serie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>È stata applicata la revisione %1 delle impostazioni di serie: %2 voci cambiate (colori e scelte della scheda Notifiche). Accanto al file delle impostazioni è rimasta una copia di quello di prima.</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

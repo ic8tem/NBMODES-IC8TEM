@@ -874,3 +874,15 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   testo, Tx e le novità come sfondo, «già lavorato» e «altri messaggi standard» nelle chiavi NBM. Scelte: controlla,
   per banda, per modo, bip, stile del già lavorato, marcatori. Il profilo `JTDX_contest\...` non si legge.
 - Tutto finisce nella scheda Notifiche già compilata: si salva con OK, Annulla scarta.
+
+## Impostazioni di serie (7/12)
+
+- IC8TEM: «vedo più semplice l'uso del file jtdx.ini come sintesi … revisionare il file ini, che poi diviene
+  operativo quando si installa una versione nuova»; «tutto quello che memorizzi come dati»; «anche chi aggiorna
+  da file vecchi».
+- File `defaults/nbmodes-defaults.ini` (dentro il programma), leggibile e commentato, revisione numerata. Si
+  applica una volta per revisione: copia dell'ini, voci mai cambiate dall'operatore oppure obbligatorie («!»),
+  elenco mostrato una volta. Revisione 1: colori (due serie) e scelte della scheda Notifiche dal JTDX.ini di
+  IC8TEM, tutte obbligatorie (valgono anche per chi aggiorna).
+- Da fare nelle revisioni dopo: le altre impostazioni lette all'avvio dai controlli (filtri, menu): vanno
+  applicate prima della lettura delle impostazioni, se no l'uscita del programma le riscrive.

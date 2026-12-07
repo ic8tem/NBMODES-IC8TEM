@@ -15969,6 +15969,16 @@ Split-drift är av: sändning nekad</translation>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Jakt W&amp;&amp;P+</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>Standardinställningar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>Revision %1 av standardinställningarna har tillämpats: %2 poster ändrade (färger och val på fliken Aviseringar). En kopia av den tidigare inställningsfilen sparades bredvid.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

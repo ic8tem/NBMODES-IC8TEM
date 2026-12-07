@@ -1,0 +1,57 @@
+// IC8TEM-Claude (7/12): file delle impostazioni di serie (defaults/nbmodes-defaults.ini)
+#include <QtTest>
+#include <QFile>
+#include "widgets/NbmDefaults.hpp"
+
+using namespace nbm::defaults;
+
+class TestNbmDefaults : public QObject
+{
+  Q_OBJECT
+private Q_SLOTS:
+  void parsesFile ()
+  {
+    auto const f = parse (QStringLiteral ("; commento\n[Revisione]\nnumero = 3\n\n[Colori]\n!colore.chiaro.DXCC.sfondo = #ff6fff ; nuovo DXCC\n"
+                                          "NBM/Notify/DXCC/Beep = false\nriga senza uguale\n"));
+    QCOMPARE (f.revision, 3);
+    QCOMPARE (f.entries.size (), 2);
+    QCOMPARE (f.entries[0].key, QStringLiteral ("colore.chiaro.DXCC.sfondo"));
+    QVERIFY (f.entries[0].forced);
+    QCOMPARE (f.entries[0].value, QStringLiteral ("#ff6fff"));
+    QVERIFY (!f.entries[1].forced);
+    QCOMPARE (f.errors.size (), 1);
+  }
+  void typedValues ()
+  {
+    QCOMPARE (typed ("true").toBool (), true);
+    QCOMPARE (typed ("#00ff00").value<QColor> (), QColor (0, 0xff, 0));
+    QCOMPARE (typed ("12").toInt (), 12);
+    QCOMPARE (typed ("FT8,FT4").toString (), QStringLiteral ("FT8,FT4"));
+  }
+  void applyRule ()
+  {
+    Entry e; e.key = "NBM/X"; e.value = "true";
+    QVERIFY (shouldApply (e, {}, {}));                               // mai scelta: si applica
+    QVERIFY (!shouldApply (e, QVariant {"false"}, {}));             // scelta dall'operatore: resta
+    QVERIFY (shouldApply (e, QVariant {"false"}, QVariant {false}));   // ancora quella di serie: si aggiorna
+    QVERIFY (!shouldApply (e, QVariant {"true"}, QVariant {false}));   // cambiata dopo la serie: resta
+    e.forced = true;
+    QVERIFY (shouldApply (e, QVariant {"false"}, {}));              // obbligatoria
+    QVERIFY (same (QVariant {QColor {"#ff6fff"}}, typed ("#FF6FFF")));
+  }
+  void shippedFileIsValid ()
+  {
+    QFile in {QStringLiteral (NBM_SOURCE_DIR "/defaults/nbmodes-defaults.ini")};
+    QVERIFY (in.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const f = parse (QString::fromUtf8 (in.readAll ()));
+    QVERIFY (f.revision >= 1);
+    QVERIFY (f.errors.isEmpty ());
+    QVERIFY (f.entries.size () > 40);
+    for (auto const& e : f.entries)
+      if (e.key.startsWith ("colore."))
+        QVERIFY2 (typed (e.value).value<QColor> ().isValid (), qPrintable (e.key));
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmDefaults)
+#include "test_nbm_defaults.moc"

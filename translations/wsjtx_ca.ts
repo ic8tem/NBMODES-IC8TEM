@@ -16365,6 +16365,16 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Caça W&amp;&amp;P+</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>Configuració de sèrie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>S&apos;ha aplicat la revisió %1 de la configuració de sèrie: %2 elements canviats (colors i opcions de la pestanya Notificacions). S&apos;ha desat una còpia del fitxer anterior al costat.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

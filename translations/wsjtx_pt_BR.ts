@@ -15985,6 +15985,16 @@ Operação split desligada: transmissão recusada</translation>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Caça W&amp;&amp;P+</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>Configurações padrão</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>Foi aplicada a revisão %1 das configurações padrão: %2 itens alterados (cores e opções da aba Notificações). Uma cópia do arquivo anterior ficou ao lado.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

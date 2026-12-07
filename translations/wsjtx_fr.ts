@@ -15976,6 +15976,16 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Chasse W&amp;&amp;P+</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Standard settings</source>
+        <translation>Réglages d&apos;origine</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
+        <translation>La révision %1 des réglages d&apos;origine a été appliquée : %2 éléments modifiés (couleurs et choix de l&apos;onglet Notifications). Une copie du fichier de réglages précédent a été gardée à côté.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
