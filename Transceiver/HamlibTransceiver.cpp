@@ -1348,6 +1348,10 @@ void HamlibTransceiver::do_poll ()
           update_power (strength.f*1000);
       } else {
           CAT_TRACE ("rig_get_level RFPOWER_METER_WATTS failed with rc:" << rc << "ignoring");
+          // IC8TEM-Claude (7/12, test_hamlib_transceiver «transmitPowerRequiresWattmeter(wattmeter)»): come il
+          // ROS, una lettura fallita torna a 0 invece di tenere l'ultima potenza; il riquadro Stato tiene gia'
+          // l'ultimo valore buono (updateRigMeters ignora lo 0)
+          update_power (0);
       }
     } else  update_power (0);
     if (meterOk || !meterTried) nbm::cat::meterFailStreak () = 0;

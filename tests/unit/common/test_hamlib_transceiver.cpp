@@ -1,10 +1,7 @@
 #include "wsjtx_config.h"
 
 #include <algorithm>
-#include <csignal>
 #include <cstdio>
-#include <cstdlib>
-#include <exception>
 #include <cmath>
 #include <memory>
 #include <vector>
@@ -123,14 +120,10 @@ namespace
     ~RigFixture ()
     {
       // Hamlib workers must finish before their capabilities and callback context die.
-      std::fprintf (stderr, "NBM-DIAG: ~RigFixture stop\n"); std::fflush (stderr);
       if (transceiver) transceiver->stop ();
-      std::fprintf (stderr, "NBM-DIAG: ~RigFixture reset\n"); std::fflush (stderr);
       transceiver.reset ();
-      std::fprintf (stderr, "NBM-DIAG: ~RigFixture rig_unregister %d\n", int (model)); std::fflush (stderr);
       if (registered) rig_unregister (model);
       active = nullptr;
-      std::fprintf (stderr, "NBM-DIAG: ~RigFixture fatto\n"); std::fflush (stderr);
     }
 
     void start (bool read_meters = false)
@@ -214,7 +207,6 @@ private:
 
   Q_SLOT void cleanupTestCase ()
   {
-    std::fprintf (stderr, "NBM-DIAG: cleanupTestCase\n"); std::fflush (stderr);
     QVERIFY (QDir::setCurrent (previous_directory_));
   }
 
@@ -594,34 +586,12 @@ private:
   }
 };
 
-// IC8TEM-Claude (7/12, IC8TEM: «cerco prima la causa vera»): nella CI Windows il test finisce «Failed» dopo che
-// tutte le 23 radio finte sono state fermate, senza una riga di QtTest (ne' PASS ne' Totals) e senza messaggi
-// d'errore: l'uscita standard va persa, quindi il processo termina in modo anomalo. Diagnosi: uscita standard
-// senza buffer e segnali su stderr in ogni passo della chiusura, per vedere dove si ferma.
-namespace
-{
-  extern "C" void nbm_diag_signal (int sig)
-  {
-    std::fprintf (stderr, "\nNBM-DIAG: segnale %d\n", sig);
-    std::fflush (stderr);
-    std::signal (sig, SIG_DFL);
-    std::raise (sig);
-  }
-}
-
+// IC8TEM-Claude (7/12, IC8TEM: «cerco prima la causa vera»): la CI Windows non mostra l'uscita standard di QtTest
+// e il test risultava «Failed» senza spiegazione; il rapporto va anche in un file e viene ristampato su stderr.
+// Cosi' si e' trovata la prova che falliva (transmitPowerRequiresWattmeter: potenza non azzerata dopo una
+// lettura fallita, corretta in HamlibTransceiver::poll).
 int main (int argc, char * argv[])
 {
-  std::setvbuf (stdout, nullptr, _IONBF, 0);
-  std::signal (SIGABRT, nbm_diag_signal);
-  std::signal (SIGSEGV, nbm_diag_signal);
-  std::signal (SIGILL, nbm_diag_signal);
-  std::signal (SIGFPE, nbm_diag_signal);
-  std::set_terminate ([] {
-      std::fprintf (stderr, "\nNBM-DIAG: std::terminate\n");
-      std::fflush (stderr);
-      std::abort ();
-    });
-  std::atexit ([] {std::fprintf (stderr, "NBM-DIAG: atexit\n"); std::fflush (stderr);});
   int rc = -1;
   {
     QCoreApplication app {argc, argv};
@@ -633,19 +603,16 @@ int main (int argc, char * argv[])
     for (int i = 0; i < argc; ++i) args << QString::fromLocal8Bit (argv[i]);
     args << QStringLiteral ("-o") << report + QStringLiteral (",txt") << QStringLiteral ("-o") << QStringLiteral ("-,txt");
     rc = QTest::qExec (&tc, args);
-    std::fprintf (stderr, "NBM-DIAG: qExec=%d\n", rc);
     QFile file {report};
     if (file.open (QIODevice::ReadOnly))
       {
         auto const text = file.readAll ();
-        std::fprintf (stderr, "NBM-DIAG: rapporto QtTest\n%s\nNBM-DIAG: fine rapporto\n", text.constData ());
+        std::fprintf (stderr, "Rapporto QtTest\n%s\n", text.constData ());
       }
     else
-      std::fprintf (stderr, "NBM-DIAG: rapporto QtTest non trovato (%s)\n", qPrintable (report));
+      std::fprintf (stderr, "Rapporto QtTest non trovato (%s)\n", qPrintable (report));
     std::fflush (stderr);
   }
-  std::fprintf (stderr, "NBM-DIAG: QCoreApplication chiusa, uscita %d\n", rc);
-  std::fflush (stderr);
   return rc;
 }
 #include "test_hamlib_transceiver.moc"
