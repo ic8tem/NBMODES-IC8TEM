@@ -14,19 +14,30 @@ pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, m
 arch=('aarch64' 'x86_64')
 url="https://github.com/ic8tem/NBMODES-IC8TEM"
 license=('GPL-3.0-or-later')
-depends=('qt5-base' 'qt5-serialport' 'qt5-multimedia' 'qt5-websockets' 'fftw' 'boost-libs' 'libusb'
-         'portaudio' 'gcc-libs' 'libgfortran' 'readline' 'hicolor-icon-theme')
-makedepends=('cmake' 'ninja' 'gcc-fortran' 'qt5-tools' 'boost' 'git' 'python' 'autoconf' 'automake' 'libtool'
-             'texinfo' 'pkgconf')
+# Qt5 non c'e' piu' nei repository di Arch: la porta il pacchetto (qt5-build.sh, in /opt/nbmodes-ic8tem/qt5)
+depends=('fftw' 'boost-libs' 'libusb' 'portaudio' 'gcc-libs' 'libgfortran' 'zlib' 'openssl' 'dbus'
+         'libxcb' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libxkbcommon-x11'
+         'fontconfig' 'freetype2' 'libpulse' 'alsa-lib' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja' 'gcc-fortran' 'boost' 'git' 'python' 'perl' 'autoconf' 'automake' 'libtool'
+             'texinfo' 'pkgconf' 'libxkbcommon' 'xcb-proto' 'xorgproto')
 options=('!lto' '!debug')
 _hamlib_branch=Hamlib-4.7
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ic8tem/NBMODES-IC8TEM/archive/refs/tags/v$pkgver.tar.gz"
         "hamlib::git+https://github.com/Hamlib/Hamlib.git#branch=$_hamlib_branch"
-        "nbmodes.sh" "LEGGIMI-portatile.txt")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+        "nbmodes.sh" "LEGGIMI-portatile.txt" "qt5-build.sh")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 _prefix=/opt/nbmodes-ic8tem
 
 build() {
+  # Qt 5.15 propria: gia' pronta in NBM_QT5_PREFIX (la CI la tiene in cache) oppure compilata qui (1-2 ore)
+  if [ -n "${NBM_QT5_PREFIX:-}" ] && [ -x "$NBM_QT5_PREFIX/bin/qmake" ]; then
+    _qt="$NBM_QT5_PREFIX"
+  else
+    _qt="$srcdir/qt5-stage$_prefix/qt5"
+    bash "$srcdir/qt5-build.sh" "$_qt" "$srcdir/qt5-src"
+  fi
+  echo "$_qt" > "$srcdir/qt5-path"
+
   # Hamlib 4.7.x dentro /opt/nbmodes-ic8tem (anche per la compilazione di NBMODES qui sotto)
   cd "$srcdir/hamlib"
   ./bootstrap
@@ -41,8 +52,8 @@ build() {
   cmake -S "$src" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$_prefix" \
-    -DCMAKE_PREFIX_PATH="$srcdir/hamlib-stage$_prefix" \
-    -DCMAKE_INSTALL_RPATH="$_prefix/lib" \
+    -DCMAKE_PREFIX_PATH="$_qt;$srcdir/hamlib-stage$_prefix" \
+    -DCMAKE_INSTALL_RPATH="$_prefix/lib;$_prefix/qt5/lib" \
     -DNBM_VERSION="${NBM_VERSION:-$pkgver}" \
     -DWSJT_ENABLE_TESTS=OFF \
     -DWSJT_GENERATE_DOCS=OFF \
@@ -56,6 +67,15 @@ build() {
 package() {
   cd "$srcdir"
   make -C hamlib DESTDIR="$pkgdir" install
+  # la Qt5 del programma (senza intestazioni ne' strumenti di sviluppo)
+  local _qt
+  _qt=$(cat "$srcdir/qt5-path")
+  install -d "$pkgdir$_prefix/qt5"
+  cp -a "$_qt/lib" "$_qt/plugins" "$pkgdir$_prefix/qt5/"
+  [ -d "$_qt/translations" ] && cp -a "$_qt/translations" "$pkgdir$_prefix/qt5/"
+  rm -rf "$pkgdir$_prefix/qt5/lib/cmake" "$pkgdir$_prefix/qt5/lib/pkgconfig"
+  find "$pkgdir$_prefix/qt5/lib" \( -name '*.prl' -o -name '*.la' -o -name '*.a' \) -delete
+  printf '[Paths]\nPrefix = ../qt5\n' > "$pkgdir$_prefix/bin/qt.conf"
   DESTDIR="$pkgdir" cmake --install build
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
