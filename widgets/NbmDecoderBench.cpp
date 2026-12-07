@@ -14,11 +14,15 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QPushButton>
+#include <QScrollBar>
 #include <QTableWidget>
 #include <QTextStream>
+#include <QTimer>
 #include <QUrl>
 #include <QVector>
 #include <QVBoxLayout>
+
+#include <memory>
 
 #include "Logger.hpp"
 
@@ -148,6 +152,27 @@ namespace nbm
           summary->setText (QCoreApplication::translate ("nbm::DecoderBench", "%1 periods · %2").arg (rows.size ()).arg (parts.join (QStringLiteral (" · "))));
         };
       load ();
+      // IC8TEM-Claude (7/12, IC8TEM: «deve avere aggiornamento automatico»): ogni 2 s, se il CSV e' cambiato
+      // (dimensione o ora), la tabella si ricarica; la riga scelta e lo scorrimento restano dove sono
+      {
+        auto * timer = new QTimer {dlg};
+        auto stamp = std::make_shared<QPair<qint64, QDateTime>> ();
+        auto readStamp = [path] {QFileInfo const i {path}; return qMakePair (i.exists () ? i.size () : -1, i.lastModified ());};
+        *stamp = readStamp ();
+        QObject::connect (timer, &QTimer::timeout, dlg, [table, load, stamp, readStamp] {
+            auto const now = readStamp ();
+            if (now == *stamp) return;
+            *stamp = now;
+            int const selected = table->currentRow ();
+            int const shown = table->rowCount ();
+            int const scroll = table->verticalScrollBar ()->value ();
+            load ();
+            int const added = table->rowCount () - shown;   // le nuove entrano in alto
+            if (selected >= 0 && added >= 0) table->selectRow (selected + added);
+            if (scroll > 0 && added >= 0) table->verticalScrollBar ()->setValue (scroll + added * table->verticalHeader ()->defaultSectionSize ());
+          });
+        timer->start (2000);
+      }
       QObject::connect (refresh, &QPushButton::clicked, dlg, load);
       QObject::connect (openCsv, &QPushButton::clicked, dlg, [path] {QDesktopServices::openUrl (QUrl::fromLocalFile (path));});
       QObject::connect (close, &QPushButton::clicked, dlg, &QDialog::close);
