@@ -2799,8 +2799,19 @@ void MainWindow::set_application_font (QFont const& font)
   }
 }
 
-void MainWindow::applyApplicationStyle (QFont const& font, bool dark)
+void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
 {
+  // IC8TEM-Claude (7/12, IC8TEM: «metti di default nella versione compatta il carattere ms shell dlg»): nella
+  // vista compatta il carattere dell'interfaccia e' NBM/Layout/CompactFont (di serie MS Shell Dlg 2 a 8 punti,
+  // quello delle finestre di dialogo di Windows); fuori resta quello scelto nelle Impostazioni
+  QFont font = chosenFont;
+  if (m_settings && m_settings->value ("NBM/Layout/Compact", false).toBool ())
+    {
+      QFont compactFont;
+      if (compactFont.fromString (m_settings->value ("NBM/Layout/CompactFont",
+                                                     QFont {QStringLiteral ("MS Shell Dlg 2"), 8}.toString ()).toString ()))
+        font = compactFont;
+    }
   QString darkStyleSheet;
   if (dark)
     {

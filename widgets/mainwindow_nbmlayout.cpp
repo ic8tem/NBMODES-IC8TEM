@@ -4797,6 +4797,8 @@ void MainWindow::nbmBuildCompact ()
   connect (act, &QAction::toggled, this, [this] (bool on) {
       m_settings->setValue ("NBM/Layout/Compact", on);
       LOG_INFO ("Vista compatta " << (on ? "accesa" : "spenta") << " dall'operatore");
+      // IC8TEM-Claude (7/12): carattere della vista compatta (MS Shell Dlg 2) acceso/spento con la vista
+      applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
       nbmApplyCompact (on);
     });
   ui->menuView->addAction (act);

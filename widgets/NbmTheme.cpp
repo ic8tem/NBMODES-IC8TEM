@@ -239,6 +239,8 @@ namespace nbm
 QMainWindow QPushButton, QDialog QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; font-size: 8pt; }
 QMainWindow QToolButton, QDialog QToolButton { min-height: 0px; max-height: 17px; padding: 0px 16px 0px 7px; font-size: 8pt; }
 QMainWindow QPushButton[nbmPill="true"] { padding: 1px 7px; min-height: 0px; max-height: 16px; padding-top: 0px; padding-bottom: 0px; }
+QDialog QPushButton[nbmPill="true"] { padding: 0px 8px; min-height: 16px; max-height: 18px; border-radius: 8px; font-size: 8pt; }
+QDialog QPushButton[nbmPill="true"]:checked { padding: 0px 8px; }
 QMainWindow QPushButton[nbmBig="true"], QMainWindow QToolButton#nbmTuneMenu { min-height: 0px; max-height: 20px; padding: 0px 8px; font-size: 8pt; }
 QMainWindow QPushButton[nbmBig="true"][nbmLow="true"], QMainWindow QToolButton#nbmTuneMenu[nbmLow="true"] { max-height: 17px; padding: 0px 7px; }
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }

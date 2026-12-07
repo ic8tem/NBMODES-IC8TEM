@@ -856,3 +856,12 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Voce 16 (scelta di Claude, da confermare): durante la FT8 Activity un modo fuori regolamento su 144/432 dà solo un
   **avviso** (barra di stato e registro), la TX **non** viene fermata. A fine orario l'estratto ADIF della serata va in
   `FT8Activity_<data>.adi` nella cartella dei dati; il log vero si legge soltanto.
+
+## Vista compatta: carattere e pillole (7/12 pomeriggio)
+
+- IC8TEM: «metti di default nella versione compatta il carattere ms shell dlg». Nella vista compatta il carattere
+  dell'interfaccia è `NBM/Layout/CompactFont` (di serie MS Shell Dlg 2, 8 punti); fuori dalla vista compatta resta
+  quello delle Impostazioni.
+- IC8TEM: «riformula le pillole». Sugli schermi piccoli le pillole delle finestre di dialogo (Filtri) erano tagliate
+  a metà (max-height 17 px dei pulsanti dei dialoghi con l'imbottitura 3 px delle pillole): regola propria per
+  `QDialog QPushButton[nbmPill]`.
