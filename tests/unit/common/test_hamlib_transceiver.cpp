@@ -14,6 +14,8 @@
 #include <hamlib/rig_state.h>
 #endif
 #include <QDir>
+#include <QFile>
+#include <QStringList>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QtTest>
@@ -625,8 +627,21 @@ int main (int argc, char * argv[])
     QCoreApplication app {argc, argv};
     TestHamlibTransceiver tc;
     QTEST_SET_MAIN_SOURCE_PATH
-    rc = QTest::qExec (&tc, argc, argv);
+    // la CI non mostra l'uscita standard di QtTest (neanche senza buffer): il rapporto va in un file e poi su stderr
+    auto const report = QDir::temp ().absoluteFilePath (QStringLiteral ("nbm_test_hamlib_transceiver.txt"));
+    QStringList args;
+    for (int i = 0; i < argc; ++i) args << QString::fromLocal8Bit (argv[i]);
+    args << QStringLiteral ("-o") << report + QStringLiteral (",txt") << QStringLiteral ("-o") << QStringLiteral ("-,txt");
+    rc = QTest::qExec (&tc, args);
     std::fprintf (stderr, "NBM-DIAG: qExec=%d\n", rc);
+    QFile file {report};
+    if (file.open (QIODevice::ReadOnly))
+      {
+        auto const text = file.readAll ();
+        std::fprintf (stderr, "NBM-DIAG: rapporto QtTest\n%s\nNBM-DIAG: fine rapporto\n", text.constData ());
+      }
+    else
+      std::fprintf (stderr, "NBM-DIAG: rapporto QtTest non trovato (%s)\n", qPrintable (report));
     std::fflush (stderr);
   }
   std::fprintf (stderr, "NBM-DIAG: QCoreApplication chiusa, uscita %d\n", rc);
