@@ -451,7 +451,13 @@ private slots:
     // La prova cercava " a1" con lo spazio normale e falliva da quando e' nata (ea5d42fa8), con la
     // sigla correttamente visibile: si controlla che «a1» ci sia come parola a se', dopo lo spazio
     // non separabile.
-    QVERIFY (lastBlockOf (display).block ().text ().contains (QString {QChar::Nbsp} + QStringLiteral ("a1")));
+    // IC8TEM-Claude (7/12, stile JTDX): la sigla sta dopo il carattere di controllo e il paese, nella parte
+    // aggiunta (dopo il primo nbsp)
+    {
+      auto const t = lastBlockOf (display).block ().text ();
+      QVERIFY (t.indexOf (QChar::Nbsp) > 0);
+      QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains (QStringLiteral (" a1")));
+    }
     style.hideHint = true;
     QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  K1ABC VK2XYZ -12 a1"},
                                          "W1AAA", "FT4", true, logbook, "20m"));

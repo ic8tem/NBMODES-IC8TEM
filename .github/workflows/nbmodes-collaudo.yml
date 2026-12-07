@@ -66,6 +66,8 @@ jobs:
             JTDX.ini di IC8TEM), applicate una volta anche a chi aggiorna, con copia dell'ini e elenco delle voci.
           - RX SEGUE IL DX che si sposta (FT8/FT4/Q65/FST4): la sua riga va sempre a destra.
           - VISTA COMPATTA: pulsanti grandi in una griglia 2x3.
+          - DECODIFICHE IN STILE JTDX: carattere di controllo col colore della notifica e pallino LoTW, poi paese e
+            sigla a priori (a1..a9, (L)); un solo spazio fra dB e DT e dopo il segno del modo.
 
           1.4.0 (6/12 sera). Nuovo dalla 1.3.32:
           - TRADUZIONI delle stringhe nuove in 19 lingue; MANUALE NBMODES dentro il programma (Aiuto > Manuale
