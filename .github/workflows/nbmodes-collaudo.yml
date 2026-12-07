@@ -71,6 +71,12 @@ jobs:
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
           1.4.1 (7/12 pomeriggio). Nuovo dalla 1.4.0:
+          - MSK144 e DISPLAY MS: i ping trovati col metodo di WSJT-X compaiono subito (prima, con la doppia passata,
+            aspettavano la fine del periodo); i ping appena finiti si decodificano da soli come col clic; le
+            decodifiche dei clic vanno in Attivita' di banda e nell'auto-sequenza; MSHV cambia solo il segno in (WM).
+            Nuovo pannello «Periodo precedente» sempre visibile e cliccabile.
+          - BARRA MS (MSK144, FSK441...): la linea dello 0 dB si trascina col mouse (doppio clic: torna di serie),
+            ricordata per modo.
           - LINUX: Arch Linux ARM (aarch64) e Arch/Manjaro/EndeavourOS (x86_64), prima prova da collaudare.
             Installatore nbmodes-ic8tem-*-<arch>.pkg.tar.zst (sudo pacman -U ...; tutto in /opt/nbmodes-ic8tem con
             la sua Hamlib 4.7, avvio con «nbmodes» o dal menu) oppure archivio senza installazione
