@@ -10,9 +10,13 @@
 #include <QTextStream>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
+#include <QtGui/qtguiglobal.h>
+// NBMODES-IC8TEM (7/12): la Qt 5.15 dei pacchetti Linux e' senza OpenGL: li' la prova dice «niente OpenGL»
+#if QT_CONFIG(opengl)
 #include <QOffscreenSurface>
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
+#endif
 #include <QSettings>
 #include <QThread>
 
@@ -95,6 +99,9 @@ namespace nbm
     // prova reale di un contesto OpenGL nel processo corrente
     void probeOpenGl (GpuInfo & g)
     {
+#if !QT_CONFIG(opengl)
+      g.glOk = false;
+#else
       QOffscreenSurface surface;
       surface.create ();
       QOpenGLContext ctx;
@@ -111,6 +118,7 @@ namespace nbm
           g.glOk = ctx.isValid () && (fmt.majorVersion () >= 2 || ctx.isOpenGLES ());
           ctx.doneCurrent ();
         }
+#endif
     }
   }
 
