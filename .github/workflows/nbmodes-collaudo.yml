@@ -298,11 +298,11 @@ jobs:
             cat "out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt"
             echo '```'
           } >> notes.md
-          gh release delete "v${NBM_VERSION}" --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
-            --target "${{ github.sha }}" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
+          gh release delete "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+            --target "$GITHUB_SHA" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
             --notes-file notes.md \
             out/*.exe out/*.nbmpkg out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt \
-          || gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
+          || gh release create "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
             --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg out/*.sha256 \
           || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"
