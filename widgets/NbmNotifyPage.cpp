@@ -504,8 +504,8 @@ namespace nbm
       auto const stored = settings_->value (notifyColors::setKey (od) + "Items").value<DecodeHighlightingModel::HighlightItems> ();
       otherItems_ = !stored.isEmpty () ? notifyColors::withColors (items_, stored)
         : notifyColors::withPreset (items_, DecodeHighlightingModel::nbm_color_preset (od));
-      if (!od) otherItems_ = notifyColors::noWhiteText (otherItems_);
-      if (!liveDark_) items_ = notifyColors::noWhiteText (items_);
+      // revisione: il testo bianco si toglie solo dai colori di serie, non da quelli scelti dall'operatore
+      if (!od && stored.isEmpty ()) otherItems_ = notifyColors::noWhiteText (otherItems_);
       workedSet_[liveDark_] = settings_->value ("NBM/WorkedColor").value<QColor> ();
       workedSet_[od] = settings_->value (notifyColors::setKey (od) + "WorkedColor").value<QColor> ();
       for (int d : {0, 1}) if (!workedSet_[d].isValid ()) workedSet_[d] = notifyColors::defaultWorked (d);
@@ -572,8 +572,16 @@ namespace nbm
     set ("NBM/HideWorked", hide_->isChecked ());
     set ("NBM/WorkedColor", workedSet_[liveDark_]);
     // IC8TEM-Claude (7/12): le due serie salvate (quella in uso anche qui, per tornarci dopo un cambio di tema)
-    set (notifyColors::setKey (liveDark_) + "Items", QVariant::fromValue (items_));
-    set (notifyColors::setKey (!liveDark_) + "Items", QVariant::fromValue (otherItems_));
+    // revisione: QList<HighlightInfo> nel QVariant non si confronta per valore: confronto sugli elenchi
+    auto setItems = [this, &changed] (QString const& key, DecodeHighlightingModel::HighlightItems const& v) {
+        if (settings_->value (key).value<DecodeHighlightingModel::HighlightItems> () != v)
+          {
+            settings_->setValue (key, QVariant::fromValue (v));
+            changed = true;
+          }
+      };
+    setItems (notifyColors::setKey (liveDark_) + "Items", items_);
+    setItems (notifyColors::setKey (!liveDark_) + "Items", otherItems_);
     for (int d : {0, 1})
       {
         set (notifyColors::setKey (d) + "WorkedColor", workedSet_[d]);

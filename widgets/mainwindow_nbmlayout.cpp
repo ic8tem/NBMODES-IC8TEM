@@ -3133,8 +3133,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     });
 
   if (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
-    nbmApplyDecodeColors (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
-    nbmApplyDefaults ();   // IC8TEM-Claude (7/12): impostazioni di serie (defaults/nbmodes-defaults.ini)
+    {
+      nbmApplyDecodeColors (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
+      // IC8TEM-Claude (7/12): impostazioni di serie; non sul tema «WSJT-X classico» (colori di WSJT-X)
+      if (!nbm::themeStyleSheet (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()).isEmpty ())
+        nbmApplyDefaults ();
+    }
 
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
   {
@@ -4700,10 +4704,11 @@ void MainWindow::nbmBuildCompact ()
   // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «multi answer e wait-pounce si chiama dal menù a tre
   // barrette orizzontali»): in cima a ☰ Multi Answer e Caccia W&P+ (accesi/spenti) con le loro opzioni; la
   // barra in basso della vista compatta (riquadro Multi Answer, pulsante Caccia e ⚙) non c'e' piu'
-  auto * huntAct = new QAction {tr ("Hunt W&&P+"), menu};
+  // revisione: genitore il pulsante, non il menu (menu->clear () cancella le azioni che appartengono al menu)
+  auto * huntAct = new QAction {tr ("Hunt W&&P+"), menuBtn};
   huntAct->setCheckable (true);
   connect (huntAct, &QAction::triggered, this, [this] (bool on) {if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on) m_nbmHuntBtn->setChecked (on);});
-  auto * huntOpts = new QAction {tr ("Hunt W&&P+ options…"), menu};
+  auto * huntOpts = new QAction {tr ("Hunt W&&P+ options…"), menuBtn};
   connect (huntOpts, &QAction::triggered, this, [this] {
       if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->click ();
     });
@@ -6222,7 +6227,11 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // si salva per il suo tema e si ricarica quella salvata del tema nuovo (se c'e'), altrimenti i colori di serie
   if (had.startsWith (dark ? QLatin1String ("chiaro") : QLatin1String ("scuro")))
     {
-      m_settings->setValue (nbm::notifyColors::setKey (!dark) + "Items", QVariant::fromValue (m_config.decode_highlighting ().items ()));
+      {
+        auto leaving = m_config.decode_highlighting ().items ();
+        if (!(had.endsWith ("-v6")) && dark) leaving = nbm::notifyColors::noWhiteText (leaving);   // chiaro-v5: via il bianco
+        m_settings->setValue (nbm::notifyColors::setKey (!dark) + "Items", QVariant::fromValue (leaving));
+      }
       m_settings->setValue (nbm::notifyColors::setKey (!dark) + "WorkedColor", m_settings->value ("NBM/WorkedColor"));
       m_settings->setValue (nbm::notifyColors::setKey (!dark) + "OtherStdColor", m_settings->value ("NBM/Notify/OtherStdColor"));
       auto const stored = m_settings->value (nbm::notifyColors::setKey (dark) + "Items").value<DecodeHighlightingModel::HighlightItems> ();

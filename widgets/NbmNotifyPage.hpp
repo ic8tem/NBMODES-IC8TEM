@@ -16,6 +16,7 @@ class QCheckBox;
 class QGridLayout;
 class QLabel;
 class QPushButton;
+class QRadioButton;
 class QSettings;
 
 namespace nbm
@@ -95,8 +96,8 @@ namespace nbm
     DecodeHighlightingModel::HighlightItems otherItems_;   // serie dell'altro tema
     QColor workedSet_[2];                         // [0] chiaro, [1] scuro
     QColor otherStdSet_[2];
-    class QRadioButton * lightSet_ {nullptr};
-    class QRadioButton * darkSet_ {nullptr};
+    QRadioButton * lightSet_ {nullptr};
+    QRadioButton * darkSet_ {nullptr};
     DecodeHighlightingModel::HighlightItems& editItems () {return editDark_ == liveDark_ ? items_ : otherItems_;}
     DecodeHighlightingModel::HighlightItems const& editItems () const {return editDark_ == liveDark_ ? items_ : otherItems_;}
     void switchSet (bool dark);
