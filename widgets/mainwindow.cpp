@@ -3751,39 +3751,41 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // doppia passata MSK144: invece di mostrare subito, si bufferizza il periodo e si fondono le righe
   // W/M a tolleranza (una riga per ping, marcatore (W)/(M)/(WM)). Il flush rientra qui con
   // m_nbmDualFlushing=true per il display vero.
-  if (m_nbmMsk144Dual && m_mode == "MSK144" && source && !m_nbmDualFlushing)
+  // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito»): prima, con la doppia
+  // passata, la riga di WSJT-X aspettava la fine del periodo (o 1,5 s di silenzio) per fondersi con MSHV. Ora (W) si
+  // mostra subito; lo stesso ping riletto (decoder in tempo reale o decodifica automatica del display MS: stesso
+  // messaggio e periodo, T entro 0,6 s) non fa una seconda riga. MSHV, che arriva dopo, cambia solo il segno in (WM)
+  // senza ripassare da auto-sequenza, ALL.TXT e PSK Reporter; i ping solo MSHV passano ancora dal buffer (M).
+  if (m_mode == "MSK144" && source && !m_nbmDualFlushing)
     {
       auto const parts = message.trimmed ().split (QRegularExpression {"\\s+"});
       int const amp = parts.indexOf ("&");
       if (parts.size () >= 6 && amp >= 4)
         {
           QString const msg = parts.mid (amp + 1).join (' ');
-          // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito»): prima la
-          // riga di WSJT-X aspettava la fine del periodo (o 1,5 s di silenzio) per fondersi con MSHV. Ora (W) si mostra
-          // subito; MSHV, che arriva dopo, cambia solo il segno in (WM) se e' lo stesso ping (stesso messaggio e
-          // periodo, T entro 0,6 s) senza ripassare da auto-sequenza, ALL.TXT e PSK Reporter; i ping solo MSHV
-          // passano ancora dal buffer (M).
           double const T = parts[2].toDouble ();
+          auto const seen = [&] {
+              for (auto const& w : m_nbmDualShown)
+                if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) return true;
+              return false;
+            };
           if (source == 'W')
             {
-              // lo stesso ping riletto dal decoder in tempo reale (stesso messaggio, T entro 0,6 s): una riga sola
-              for (auto const& w : m_nbmDualShown)
-                if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) return;
+              if (seen ()) return;
               m_nbmDualShown.append ({parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, 'W'});
               while (m_nbmDualShown.size () > 200) m_nbmDualShown.removeFirst ();
-              // e cade nel display normale qui sotto, col segno (W)
+              // e cade nel display normale qui sotto, col segno (W) se la doppia passata e' accesa
             }
-          else
+          else if (m_nbmMsk144Dual)
             {
-              for (auto const& w : m_nbmDualShown)
-                if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6)
-                  {
-                    bool up = ui->decodedTextBrowser->nbmUpgradeSourceMark (parts[0], msg);
-                    up = ui->decodedTextBrowser2->nbmUpgradeSourceMark (parts[0], msg) || up;
-                    LOG_INFO ("MSK144 ping confermato da MSHV: " << parts[0].toStdString () << " " << msg.toStdString ()
-                              << (up ? " (W)->(WM)" : " (riga non trovata)"));
-                    return;
-                  }
+              if (seen ())
+                {
+                  bool up = ui->decodedTextBrowser->nbmUpgradeSourceMark (parts[0], msg);
+                  up = ui->decodedTextBrowser2->nbmUpgradeSourceMark (parts[0], msg) || up;
+                  LOG_INFO ("MSK144 ping confermato da MSHV: " << parts[0].toStdString () << " " << msg.toStdString ()
+                            << (up ? " (W)->(WM)" : " (riga non trovata)"));
+                  return;
+                }
               nbmDualAdd (parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, source);
               return;
             }

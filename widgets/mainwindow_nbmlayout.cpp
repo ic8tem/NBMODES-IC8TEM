@@ -4548,6 +4548,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       return;
     }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) return;
+  if (m_nbmPing->livePicking () && (m_transmitting || m_diskData)) return;   // niente decodifica automatica in TX
   auto const& per = m_nbmPing->pickSource ();
   if (per.samples.size () < 7168) return;
   QVector<short> audio = per.samples;
@@ -4572,8 +4573,11 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   for (int i = 0; i < n; ++i)
     {
       auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
-      LOG_INFO ("Display MS, decodifica dal clic: " << l.trimmed ());
-      m_nbmPing->addDecodeLine (l, true);
+      LOG_INFO ("Display MS, decodifica " << (m_nbmPing->livePicking () ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
+      m_nbmPing->addDecodeLine (l, !m_nbmPing->livePicking ());
+      // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito»): il ping decodificato
+      // da solo appena finito va subito in Attivita' di banda e nell'auto-sequenza, come una riga di WSJT-X (W)
+      if (m_nbmPing->livePicking ()) nbmFastDecodeLine (l.trimmed (), 'W');
     }
 }
 

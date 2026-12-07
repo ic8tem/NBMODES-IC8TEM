@@ -74,6 +74,7 @@ namespace nbm
     Q_SIGNAL void autoChanged (bool on);
     PingPeriod const& shown () const;
     PingPeriod const& pickSource () const {return autoPeriod_ ? *autoPeriod_ : shown ();}
+    bool livePicking () const {return livePicking_;}   // IC8TEM-Claude (7/12): decodifica automatica del ping appena finito
     static constexpr int kHop = 120;      // 10 ms
     static constexpr int kFft = 512;
     static constexpr int kBins = 128;     // 0-3000 Hz
@@ -112,6 +113,13 @@ namespace nbm
     QCheckBox * auto_;
     QString msMode_ {"MSK144"};
     void runAuto (PingPeriod & p);
+    // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi … li voglio vedere subito»): ping del periodo in corso
+    // decodificati appena finiti (finestra stretta), poi con la finestra doppia appena c'e' l'audio, senza clic
+    struct LiveTry {double t0; int stage;};
+    QList<LiveTry> liveTried_;
+    int liveCols_ {0};
+    bool livePicking_ {false};
+    void runLive ();
     PingPeriod const * autoPeriod_ {nullptr};
     friend class PingPanel;
   };
