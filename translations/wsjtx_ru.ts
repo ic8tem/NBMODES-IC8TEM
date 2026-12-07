@@ -16247,6 +16247,11 @@ Split operation is off: transmission refused</source>
         <source>Same as above</source>
         <translation>Как выше</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log upload %1</source>
+        <translation>Отправка журнала %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22880,6 +22885,109 @@ Choose Retry after closing the other instance.</source>
     </message>
 </context>
 <context>
+    <name>nbm::LogBatchUpload</name>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Credentials (system keychain)</source>
+        <translation>Учётные данные (связка ключей системы)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>no QSO to send</source>
+        <translation>нет QSO для отправки</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log e-mail:</source>
+        <translation>E-mail Club Log:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log password:</source>
+        <translation>Пароль Club Log:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log application API key:</source>
+        <translation>API-ключ приложения Club Log:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>credentials missing</source>
+        <translation>нет учётных данных</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>QRZ Logbook API key:</source>
+        <translation>API-ключ QRZ Logbook:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>API key missing</source>
+        <translation>нет API-ключа</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>%1 QSOs added, %2 refused or already present</source>
+        <translation>добавлено QSO: %1, отклонено или уже есть: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL user (callsign):</source>
+        <translation>Пользователь eQSL (позывной):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL password:</source>
+        <translation>Пароль eQSL:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Где находится TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL not found</source>
+        <translation>TQSL не найден</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL station location name:</source>
+        <translation>Имя местоположения станции в TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>station location missing</source>
+        <translation>нет местоположения станции</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>cannot write the temporary file</source>
+        <translation>не удаётся записать временный файл</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>all QSOs were already on LoTW</source>
+        <translation>все QSO уже были в LoTW</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>sent (some QSOs were already on LoTW)</source>
+        <translation>отправлено (часть QSO уже была в LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>signed and sent</source>
+        <translation>подписано и отправлено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL error %1: %2</source>
+        <translation>ошибка TQSL %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::LogUpload</name>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
@@ -23237,6 +23345,16 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
         <translation>Показывать и считать проведёнными только QSO начиная с этой даты и времени UTC (ГГГГММДДччммсс): более ранние QSO в декодах снова считаются новыми. Сам журнал не изменяется</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Send selected QSOs to</source>
+        <translation>Отправить выбранные QSO в</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
+        <translation>QSO не выбраны: отправить все %1 QSO журнала в %2?</translation>
     </message>
 </context>
 <context>

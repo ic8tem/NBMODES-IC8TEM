@@ -17201,6 +17201,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>Same as above</source>
         <translation>Som ovenfor</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log upload %1</source>
+        <translation>Log-upload %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23977,6 +23982,109 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::LogBatchUpload</name>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Credentials (system keychain)</source>
+        <translation>Legitimationsoplysninger (systemets nøglering)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>no QSO to send</source>
+        <translation>ingen QSO at sende</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log e-mail:</source>
+        <translation>Club Log e-mail:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log password:</source>
+        <translation>Club Log adgangskode:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log application API key:</source>
+        <translation>Club Log program-API-nøgle:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>credentials missing</source>
+        <translation>legitimation mangler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>QRZ Logbook API key:</source>
+        <translation>QRZ Logbook API-nøgle:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>API key missing</source>
+        <translation>API-nøgle mangler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>%1 QSOs added, %2 refused or already present</source>
+        <translation>%1 QSO&apos;er tilføjet, %2 afvist eller allerede til stede</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL user (callsign):</source>
+        <translation>eQSL-bruger (kaldesignal):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL password:</source>
+        <translation>eQSL-adgangskode:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Hvor er TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL not found</source>
+        <translation>TQSL ikke fundet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL station location name:</source>
+        <translation>Navn på stationsplacering i TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>station location missing</source>
+        <translation>stationsplacering mangler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>cannot write the temporary file</source>
+        <translation>kan ikke skrive den midlertidige fil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>all QSOs were already on LoTW</source>
+        <translation>alle QSO&apos;er var allerede på LoTW</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>sent (some QSOs were already on LoTW)</source>
+        <translation>sendt (nogle QSO&apos;er var allerede på LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>signed and sent</source>
+        <translation>signeret og sendt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL-fejl %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::LogUpload</name>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
@@ -24334,6 +24442,16 @@ En kopi af loggen gemmes.</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
         <translation>Vis og tæl kun QSO&apos;er fra denne UTC-dato og -tid som kørt (ÅÅÅÅMMDDttmmss): ældre QSO&apos;er vises igen som nye i dekodningerne. Selve loggen ændres ikke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Send selected QSOs to</source>
+        <translation>Send valgte QSO&apos;er til</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
+        <translation>Ingen QSO valgt: send alle %1 QSO&apos;er i loggen til %2?</translation>
     </message>
 </context>
 <context>

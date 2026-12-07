@@ -16662,6 +16662,11 @@ Split operation is off: transmission refused</source>
         <source>Same as above</source>
         <translation>同上</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log upload %1</source>
+        <translation>日誌上傳 %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23422,6 +23427,109 @@ Choose Retry after closing the other instance.</source>
     </message>
 </context>
 <context>
+    <name>nbm::LogBatchUpload</name>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Credentials (system keychain)</source>
+        <translation>憑證(系統鑰匙圈)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>no QSO to send</source>
+        <translation>沒有要傳送的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log e-mail:</source>
+        <translation>Club Log 電子郵件:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log password:</source>
+        <translation>Club Log 密碼:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log application API key:</source>
+        <translation>Club Log 應用程式 API 金鑰:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>credentials missing</source>
+        <translation>缺少憑證</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>QRZ Logbook API key:</source>
+        <translation>QRZ Logbook API 金鑰:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>API key missing</source>
+        <translation>缺少 API 金鑰</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>%1 QSOs added, %2 refused or already present</source>
+        <translation>已新增 %1 個 QSO,%2 個被拒絕或已存在</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL user (callsign):</source>
+        <translation>eQSL 使用者(呼號):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL password:</source>
+        <translation>eQSL 密碼:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>TQSL (TrustedQSL) 在哪裡?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL not found</source>
+        <translation>找不到 TQSL</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL station location name:</source>
+        <translation>TQSL 中的電台位置名稱:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>station location missing</source>
+        <translation>缺少電台位置</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>cannot write the temporary file</source>
+        <translation>無法寫入暫存檔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>all QSOs were already on LoTW</source>
+        <translation>所有 QSO 都已在 LoTW 上</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>sent (some QSOs were already on LoTW)</source>
+        <translation>已傳送(部分 QSO 已在 LoTW 上)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>signed and sent</source>
+        <translation>已簽署並傳送</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL 錯誤 %1:%2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::LogUpload</name>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
@@ -23779,6 +23887,16 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
         <translation>僅顯示並計為已通聯從此 UTC 日期時間 (YYYYMMDDHHmmSS) 起的 QSO:更早的 QSO 在解碼中重新顯示為新的。日誌本身不會被修改</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Send selected QSOs to</source>
+        <translation>將所選 QSO 傳送到</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
+        <translation>未選擇 QSO:將日誌中全部 %1 個 QSO 傳送到 %2?</translation>
     </message>
 </context>
 <context>

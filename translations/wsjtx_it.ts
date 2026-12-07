@@ -17859,6 +17859,11 @@ Controlla l&apos;antenna</translation>
         <source>Same as above</source>
         <translation>Come sopra</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log upload %1</source>
+        <translation>Invio del log a %1</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>
@@ -24758,6 +24763,109 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
 </context>
 <context>
+    <name>nbm::LogBatchUpload</name>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Credentials (system keychain)</source>
+        <translation>Credenziali (portachiavi del sistema)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>no QSO to send</source>
+        <translation>nessun QSO da inviare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log e-mail:</source>
+        <translation>E-mail di Club Log:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log password:</source>
+        <translation>Password di Club Log:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log application API key:</source>
+        <translation>Chiave API dell&apos;applicazione Club Log:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>credentials missing</source>
+        <translation>credenziali mancanti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>QRZ Logbook API key:</source>
+        <translation>Chiave API di QRZ Logbook:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>API key missing</source>
+        <translation>chiave API mancante</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>%1 QSOs added, %2 refused or already present</source>
+        <translation>%1 QSO aggiunti, %2 rifiutati o già presenti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL user (callsign):</source>
+        <translation>Utente eQSL (nominativo):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL password:</source>
+        <translation>Password eQSL:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Dov&apos;è TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL not found</source>
+        <translation>TQSL non trovato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL station location name:</source>
+        <translation>Nome della posizione di stazione in TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>station location missing</source>
+        <translation>posizione di stazione mancante</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>cannot write the temporary file</source>
+        <translation>impossibile scrivere il file temporaneo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>all QSOs were already on LoTW</source>
+        <translation>tutti i QSO erano già su LoTW</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>sent (some QSOs were already on LoTW)</source>
+        <translation>inviati (alcuni QSO erano già su LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>signed and sent</source>
+        <translation>firmati e inviati</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL error %1: %2</source>
+        <translation>errore TQSL %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::LogUpload</name>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
@@ -25115,6 +25223,16 @@ Resta una copia del log.</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
         <translation>Mostra e conta come già lavorati solo i QSO da questa data e ora UTC (AAAAMMGGhhmmss): i QSO precedenti tornano a risultare nuovi nelle decodifiche. Il log non viene modificato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Send selected QSOs to</source>
+        <translation>Invia i QSO selezionati a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
+        <translation>Nessun QSO selezionato: inviare tutti i %1 QSO del log a %2?</translation>
     </message>
 </context>
 <context>

@@ -17066,6 +17066,11 @@ Split operation is off: transmission refused</source>
         <source>Same as above</source>
         <translation>上と同じ</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log upload %1</source>
+        <translation>ログのアップロード %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23838,6 +23843,109 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
     </message>
 </context>
 <context>
+    <name>nbm::LogBatchUpload</name>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Credentials (system keychain)</source>
+        <translation>認証情報(システムのキーチェーン)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>no QSO to send</source>
+        <translation>送信する QSO がありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log e-mail:</source>
+        <translation>Club Log のメール:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log password:</source>
+        <translation>Club Log のパスワード:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Club Log application API key:</source>
+        <translation>Club Log アプリケーション API キー:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>credentials missing</source>
+        <translation>認証情報がありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>QRZ Logbook API key:</source>
+        <translation>QRZ Logbook API キー:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>API key missing</source>
+        <translation>API キーがありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>%1 QSOs added, %2 refused or already present</source>
+        <translation>%1 件の QSO を追加、%2 件は拒否または登録済み</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL user (callsign):</source>
+        <translation>eQSL ユーザー(コールサイン):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>eQSL password:</source>
+        <translation>eQSL パスワード:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>TQSL (TrustedQSL) はどこにありますか?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL not found</source>
+        <translation>TQSL が見つかりません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL station location name:</source>
+        <translation>TQSL のステーションロケーション名:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>station location missing</source>
+        <translation>ステーションロケーションがありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>cannot write the temporary file</source>
+        <translation>一時ファイルを書き込めません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>all QSOs were already on LoTW</source>
+        <translation>すべての QSO はすでに LoTW にありました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>sent (some QSOs were already on LoTW)</source>
+        <translation>送信しました(一部の QSO はすでに LoTW にありました)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>signed and sent</source>
+        <translation>署名して送信しました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogBatchUpload.cpp" line="1"/>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL エラー %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::LogUpload</name>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
@@ -24195,6 +24303,16 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
         <translation>このUTC日時(YYYYMMDDHHmmSS)以降のQSOだけを表示し、交信済みとして数えます。それ以前のQSOはデコードで再び新規として表示されます。ログ自体は変更されません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Send selected QSOs to</source>
+        <translation>選択した QSO の送信先</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
+        <translation>QSO が選択されていません: ログの全 %1 件の QSO を %2 に送信しますか?</translation>
     </message>
 </context>
 <context>

@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM - invio di un gruppo di QSO dalla finestra Log a Club Log, QRZ Logbook, eQSL e LoTW.
+// IC8TEM-Claude (7/12, voce 57, IC8TEM: «Invio a Club Log, LoTW ed eQSL dalla finestra Log … ok inserisci»).
+// Club Log: putlogs.php (l'interfaccia per i gruppi; realtime.php e' solo per un QSO alla volta).
+// QRZ Logbook: un INSERT per QSO. eQSL: ImportADIF.cfm con EQSL_USER/EQSL_PSWD nell'intestazione.
+// LoTW: TQSL da riga di comando (firma e invio con la posizione di stazione scelta).
+// Credenziali solo nel portachiavi del sistema (nbm::keychain), mai nel registro.
+#ifndef NBM_LOG_BATCH_UPLOAD_HPP
+#define NBM_LOG_BATCH_UPLOAD_HPP
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
+class QNetworkAccessManager;
+class QSettings;
+class QWidget;
+
+namespace nbm
+{
+  class LogBatchUpload final : public QObject
+  {
+    Q_OBJECT
+  public:
+    enum class Target {ClubLog, Qrz, Eqsl, Lotw};
+    LogBatchUpload (QNetworkAccessManager * nam, QSettings * settings, QObject * parent = nullptr);
+    // records: record ADIF completi (con <EOR>); dialog: finestra per chiedere le credenziali che mancano
+    void upload (Target t, QStringList const& records, QString const& myCall, QWidget * dialog);
+    static QString name (Target t);
+    // il file ADIF da inviare (intestazione NBMODES e record); extraHeader per eQSL
+    static QString adif (QStringList const& records, QString const& extraHeader = {});
+    Q_SIGNAL void finished (QString target, bool ok, QString detail);
+  private:
+    QString secret (QString const& service, QString const& account, QString const& prompt, bool password, QWidget * dialog);
+    void clubLog (QStringList const& records, QString const& myCall, QWidget * dialog);
+    void qrz (QStringList const& records, QWidget * dialog);
+    void eqsl (QStringList const& records, QWidget * dialog);
+    void lotw (QStringList const& records, QWidget * dialog);
+    QNetworkAccessManager * nam_;
+    QSettings * settings_;
+  };
+}
+
+#endif

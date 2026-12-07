@@ -24,6 +24,7 @@
 #include "Network/MessageClient.hpp"
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
+#include "NbmLogBatchUpload.hpp"
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
@@ -3877,6 +3878,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbm::LogWindow::Hooks h;
           h.logChanged = [this] {m_logBook.rescan (); LOG_INFO ("Log cambiato dalla finestra Log: «gia' lavorato» riletto");};
           h.fictChanged = [this] {nbmApplyLogFilter ();};
+          // IC8TEM-Claude (7/12, voce 57): invio dei QSO scelti a Club Log, QRZ, eQSL o LoTW
+          h.upload = [this] (int target, QStringList records) {
+              if (!m_nbmBatchUpload)
+                {
+                  m_nbmBatchUpload = new nbm::LogBatchUpload {&m_network_manager, m_settings, this};
+                  connect (m_nbmBatchUpload.data (), &nbm::LogBatchUpload::finished, this, [this] (QString t, bool ok, QString d) {
+                      showStatusMessage (tr ("Log upload %1: %2").arg (t, ok ? tr ("ok") + " — " + d : tr ("failed — %1").arg (d)));
+                      QMessageBox::information (m_nbmLogWindow ? static_cast<QWidget *> (m_nbmLogWindow.data ()) : this,
+                                                tr ("Log upload %1").arg (t), ok ? d : tr ("failed — %1").arg (d));
+                    });
+                }
+              m_nbmBatchUpload->upload (nbm::LogBatchUpload::Target (qBound (0, target, 3)), records, m_config.my_callsign (),
+                                        m_nbmLogWindow ? static_cast<QWidget *> (m_nbmLogWindow.data ()) : this);
+            };
           h.importOther = [this] (int) {
               if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuImportQso"))) m->exec (QCursor::pos ());
             };

@@ -28,6 +28,7 @@ namespace nbm
       std::function<void (int kind)> importOther;        // Aggiungi da QLog/Log4OM/CQRLOG/KLog (kind come nbmImportQsosDialog)
       std::function<QString ()> myCall;
       std::function<QString ()> myGrid;
+      std::function<void (int target, QStringList records)> upload;   // 0 Club Log, 1 QRZ, 2 eQSL, 3 LoTW (voce 57)
       std::function<void ()> fictChanged;                // azzeramento fittizio cambiato (vale anche per il «gia' lavorato»)
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);

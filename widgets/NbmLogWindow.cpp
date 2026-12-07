@@ -97,6 +97,30 @@ namespace nbm
     connect (menu->addAction (tr ("Export all in ADIF…")), &QAction::triggered, this, [this] {exportAdif (false);});
     connect (menu->addAction (tr ("Export in Cabrillo…")), &QAction::triggered, this, [this] {exportCabrillo ();});
     connect (menu->addAction (tr ("Export in EDI (VHF/UHF contests)…")), &QAction::triggered, this, [this] {exportEdi ();});
+    // IC8TEM-Claude (7/12, voce 57, IC8TEM: «invio a Club Log, LoTW ed eQSL dalla finestra Log … ok inserisci»):
+    // i QSO selezionati (o tutti, dopo conferma) al servizio scelto
+    if (hooks_.upload)
+      {
+        menu->addSeparator ();
+        auto * send = menu->addMenu (tr ("Send selected QSOs to"));
+        int target = 0;
+        for (auto const& t : {QStringLiteral ("Club Log"), QStringLiteral ("QRZ Logbook"), QStringLiteral ("eQSL"),
+                              QStringLiteral ("LoTW (TQSL)")})
+          {
+            connect (send->addAction (t), &QAction::triggered, this, [this, target, t] {
+                QStringList recs;
+                for (int i : selectedRecords ()) recs << records_.value (i);
+                if (recs.isEmpty ())
+                  {
+                    if (QMessageBox::question (this, windowTitle (), tr ("No QSO selected: send all %1 QSOs of the log to %2?")
+                                               .arg (records_.size ()).arg (t)) != QMessageBox::Yes) return;
+                    recs = records_;
+                  }
+                hooks_.upload (target, recs);
+              });
+            ++target;
+          }
+      }
     menu->addSeparator ();
     connect (menu->addAction (tr ("Find and delete duplicate QSOs…")), &QAction::triggered, this, [this] {findDuplicates ();});
     connect (menu->addAction (tr ("Log statistics by band and mode")), &QAction::triggered, this, [this] {showStatistics ();});
