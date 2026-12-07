@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.4.0${{ inputs.suffix }}
+      version: 1.4.1${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.4.0${{ inputs.suffix }}
+      NBM_VERSION: 1.4.1${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.4.0${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.4.1${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.4.0${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.4.1${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,19 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.4.1 (7/12 pomeriggio). Nuovo dalla 1.4.0:
+          - NOTIFICHE come JTDX: due serie di colori (tema chiaro / scuro) da scegliere nella scheda, «Colori
+            predefiniti», testo nero sulle righe colorate col tema chiaro; importazione da JTDX anche dei colori
+            e delle scelte della scheda Notifications.
+          - VISTA COMPATTA: Multi Answer e Caccia W&P+ nel menu ☰, niente barra in basso; carattere MS Shell Dlg 2;
+            pillole dei dialoghi non piu' tagliate sugli schermi piccoli.
+          - BENCHMARK DEI DECODER: colonne nell'ordine in cui intervengono i decoder, software di provenienza,
+            «—» per il decoder non in uso, aggiornamento automatico.
+          - PILLOLA EME (solo Q65 e JT65, aircraft scatter spento); FT8 Activity: avviso per i modi fuori
+            regolamento ed estratto ADIF della serata; errori di rete (UDP, N1MM, PSK Reporter, cluster, rigctld,
+            TCI) nella riga Rete del riquadro Stato con «Riconnetti», senza popup; frequenze nuove di serie
+            aggiunte una volta sola; potenza azzerata se la lettura dalla radio fallisce; JTTY tolto dall'ini.
 
           1.4.0 (6/12 sera). Nuovo dalla 1.3.32:
           - TRADUZIONI delle stringhe nuove in 19 lingue; MANUALE NBMODES dentro il programma (Aiuto > Manuale
