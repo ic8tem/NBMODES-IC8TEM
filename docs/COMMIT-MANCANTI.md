@@ -3,6 +3,9 @@
 Elenco di tutti i commit ancora da fare (aggiornato 7/12 sera: voci 16, 17, 30, 33 fatte nella 1.4.0/1.4.1, voci 52-58 nuove dal confronto con JTDX 2.2.160 rc9 e dalle richieste del 7/12; prima: 6/12 sera voci 14, 15, 32, 35 fatte e 29, 46 in parte; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
 `git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
 
+Codici: tutte le voci hanno un numero, in ordine (7/12: la voce «B» del benchmark dei decoder e' diventata 59, la voce
+«VC» della vista compatta e' diventata 60; gli altri numeri restano quelli citati nei commit).
+
 Come leggere i riferimenti:
 - i numeri di riga sono **indicativi** («~riga»). Un'altra sessione sta modificando adesso
   `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp`, `widgets/mainwindow_nbmlayout.cpp`,
@@ -21,8 +24,6 @@ codice) e quelle già fatte, tolte dall'elenco.
 
 | N. | Titolo | Dimensione | File principali |
 |---|---|---|---|
-| B | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
-| VC | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; restano i punti elencati sotto «Vista compatta: cosa manca» | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
 | 0 | (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX | media | `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`, `widgets/NbmMaLogic.hpp` `lateLine`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`/`auto_sequence`, `Modulator/Modulator.cpp` |
 | 1 | FT8: più decodifiche deboli e più leggero sui PC vecchi | lunga | `widgets/mainwindow.cpp` `decode`, `NbmDecodeLoad.hpp`, `widgets/mainwindow_late.cpp`, `lib/ft8_decode.f90`, `lib/ft8var/` |
 | 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
@@ -82,6 +83,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 56 | ~~Azzeramento fittizio del log valido anche per il «gia' lavorato»~~ FATTA 7/12 (d97cab3, cloud-claude) | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
 | 57 | ~~Finestra Log: invio a Club Log, LoTW ed eQSL~~ FATTA 7/12 (cloud-claude; anche QRZ Logbook) | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
 | 58 | Linux: Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e archivio portatile con Qt 5.15 e OpenSSL 3.5 propri — IN COMPILAZIONE 7/12 (1.4.1) | lunga | `packaging/archlinuxarm/`, `.github/workflows/nbmodes-archlinuxarm.yml` |
+| 59 | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
+| 60 | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; restano i punti elencati sotto «Vista compatta: cosa manca» (voce 60) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
 
 ---
 
@@ -829,7 +832,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 
 ---
 
-## Vista compatta: cosa manca (dopo il commit del 6/12)
+## Vista compatta: cosa manca (dopo il commit del 6/12) — voce 60
 
 Bozzetto `docs/bozzetti/Istanze-compatte-proposta.html` (nella copia locale di IC8TEM, non nel repository).
 Fatto: Vista › Compatta (Ctrl+Maiusc+P, `NBM/Layout/Compact`), riga dei comandi con ☰ (tutti i menu, Ctrl+Maiusc+M),
