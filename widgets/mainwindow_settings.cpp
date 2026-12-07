@@ -91,10 +91,19 @@ void MainWindow::writeSettings()
   m_settings->setValue("FoxNlist",ui->sbNlist->value());
   m_settings->setValue("FoxNslots",m_Nslots0);
   m_settings->setValue("SerialNumber",ui->sbSerialNumber->value ());
-  m_settings->setValue("SerialNumberJTTY",ui->sbSerialNumber_2->value ());
-  m_settings->setValue ("JTTY_EnterSendsMessage", ui->cbJttyEnterSends->isChecked ());
-  m_settings->setValue ("JTTY_FontZoom", m_jttyFontZoom);
-  m_jttyMacros.save (*m_settings);
+  // IC8TEM-Claude (7/12, IC8TEM: «se lo hai tolto dai modi, va tolto pure nell'ini»): JTTY non e' fra i modi di
+  // NBMODES (29/11): le sue chiavi non si scrivono piu' e quelle vecchie si tolgono; restano solo per le prove
+  // automatiche (modo test), che usano ancora JTTY
+  bool const nbmJtty = QStandardPaths::isTestModeEnabled ();
+  if (nbmJtty) {
+    m_settings->setValue("SerialNumberJTTY",ui->sbSerialNumber_2->value ());
+    m_settings->setValue ("JTTY_EnterSendsMessage", ui->cbJttyEnterSends->isChecked ());
+    m_settings->setValue ("JTTY_FontZoom", m_jttyFontZoom);
+    m_jttyMacros.save (*m_settings);
+  } else {
+    for (auto const* k : {"SerialNumberJTTY", "JTTY_EnterSendsMessage", "JTTY_FontZoom", "JTTY_LowerCase", "JttyMacroSets"})
+      m_settings->remove (QLatin1String (k));
+  }
   // Superseded by the macro sets above.
   m_settings->remove ("JTTY_MessageStyle");
   for (int i = 1; i <= 8; ++i) {
@@ -104,7 +113,7 @@ void MainWindow::writeSettings()
   }
   m_settings->setValue("FoxTextMsg", m_freeTextMsg0);
   m_settings->setValue("WorkDupes", ui->cbWorkDupes->isChecked());
-  m_settings->setValue("JTTY_LowerCase",ui->cbLowerCase->isChecked());
+  if (nbmJtty) m_settings->setValue("JTTY_LowerCase",ui->cbLowerCase->isChecked());
   m_settings->remove ("JTTY_IncludeTime");
   m_settings->endGroup();
 
@@ -154,7 +163,8 @@ void MainWindow::writeSettings()
   m_settings->setValue("WSPRfreq",ui->WSPRfreqSpinBox->value());
   m_settings->setValue("FST4W_RxFreq",ui->sbFST4W_RxFreq->value());
   m_settings->setValue("FST4W_FTol",ui->sbFST4W_FTol->value());
-  m_settings->setValue("JTTY_FTol",ui->sbFtol_2->value());
+  if (QStandardPaths::isTestModeEnabled ()) m_settings->setValue("JTTY_FTol",ui->sbFtol_2->value());
+  else m_settings->remove ("JTTY_FTol");   // IC8TEM-Claude (7/12): JTTY non e' fra i modi
   m_settings->setValue("FST4_FLow",ui->sbF_Low->value());
   m_settings->setValue("FST4_FHigh",ui->sbF_High->value());
   m_settings->setValue("EchoToneSpacing",ui->sbToneSpacing->value());
