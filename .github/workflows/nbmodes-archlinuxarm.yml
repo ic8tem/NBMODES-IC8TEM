@@ -73,6 +73,10 @@ jobs:
             pacman-key --init >/dev/null 2>&1 || true
             pacman-key --populate "$KEYRING" >/dev/null 2>&1 || true
             pacman-ns -Syu --noconfirm --needed base-devel sudo git
+            # quali Qt5 ci sono ancora nei repository (Arch toglie i moduli Qt5 man mano)
+            for q in qt5-base qt5-serialport qt5-multimedia qt5-websockets qt5-tools qt5-svg hamlib fftw boost portaudio libusb; do
+              printf "%-16s %s\n" "$q" "$(pacman -Si "$q" 2>/dev/null | sed -n "s/^Version *: //p" | head -1)"
+            done
             useradd -m builder
             echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
             chown -R builder /pkg
