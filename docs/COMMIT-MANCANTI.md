@@ -80,7 +80,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 54 | ~~Passate SWL separate quando si e' solo in ascolto~~ FATTA 7/12 (cloud-claude) | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
 | 55 | Avviso dei blocchi audio persi (JTDX: decodifica comunque con almeno 46 blocchi su 52) | media | `Detector/Detector.cpp`, `widgets/mainwindow.cpp` `dataSink` |
 | 56 | ~~Azzeramento fittizio del log valido anche per il «gia' lavorato»~~ FATTA 7/12 (d97cab3, cloud-claude) | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
-| 57 | Finestra Log: invio a Club Log, LoTW ed eQSL (7/12: «ok inserisci») | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
+| 57 | ~~Finestra Log: invio a Club Log, LoTW ed eQSL~~ FATTA 7/12 (cloud-claude; anche QRZ Logbook) | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
 | 58 | Linux: Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e archivio portatile con Qt 5.15 e OpenSSL 3.5 propri — IN COMPILAZIONE 7/12 (1.4.1) | lunga | `packaging/archlinuxarm/`, `.github/workflows/nbmodes-archlinuxarm.yml` |
 
 ---
