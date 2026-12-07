@@ -47,6 +47,15 @@ private Q_SLOTS:
     QCOMPARE (st.text.at (st.marker), QChar::Nbsp);
     QVERIFY (st.text.endsWith (QStringLiteral ("Germany (L)")));
   }
+  // la sigla gia' nella parte aggiunta (dopo il nbsp, da sola o dopo il paese) va dopo il paese con uno spazio
+  void hintInAppendage ()
+  {
+    auto st = style (QStringLiteral ("060522 -10  0.3  815 ~  K1ABC VK2XYZ -12") + QChar::Nbsp + QStringLiteral ("a1"), false);
+    QVERIFY (st.text.endsWith (QStringLiteral (" a1")));
+    QVERIFY (st.text.mid (st.text.indexOf (QChar::Nbsp)).contains (QStringLiteral (" a1")));
+    st = style (QStringLiteral ("060522 -10  0.3  815 ~  K1ABC VK2XYZ -12") + QChar::Nbsp + QStringLiteral ("Australia a2"), false);
+    QVERIFY (st.text.endsWith (QStringLiteral ("Australia a2")));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmJtdxLine)
