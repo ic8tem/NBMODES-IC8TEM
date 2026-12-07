@@ -16696,6 +16696,11 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>coming in the next versions</source>
         <translation>disponible dans les prochaines versions</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>pas encore de période précédente</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

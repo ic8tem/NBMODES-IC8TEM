@@ -16701,6 +16701,11 @@ Operação split desligada: transmissão recusada</translation>
         <source>coming in the next versions</source>
         <translation>disponível nas próximas versões</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>ainda não há período anterior</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

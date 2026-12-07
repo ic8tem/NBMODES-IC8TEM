@@ -272,22 +272,50 @@ namespace
       setMinimumSize (240, 30);
       setMaximumWidth (300);
       setMaximumHeight (34);
+      setCursor (Qt::SizeHorCursor);
       setToolTip (QObject::tr ("Receive level in MS modes: adjust Vol RX (or the radio's volume) until the noise sits at 0 dB, with the radio's AGC off"));
     }
     void set (float rel, float peakRel) {m_rel = rel; m_peak = peakRel; update ();}
+    // IC8TEM-Claude (7/12, IC8TEM: «la linea di riferimento dello 0 dB deve essere mobile in msk144 e fsk441»):
+    // la linea dello 0 dB si trascina col mouse (doppio clic: torna al punto di serie); la zona verde la segue
+    void setZero (float z) {m_zero = qBound (-15.f, z, 25.f); update ();}
+    float zero () const {return m_zero;}
+    std::function<void (float)> zeroMoved;
   protected:
+    QRectF barRect () const {return QRectF {14, 4, width () - 28.0, 12};}
+    float dbAt (double px) const
+    {
+      auto const bar = barRect ();
+      return float ((px - bar.left ()) / bar.width () * 50.0 - 20.0);
+    }
+    void mousePressEvent (QMouseEvent * e) override {if (e->button () == Qt::LeftButton) moveZero (e->pos ().x ());}
+    void mouseMoveEvent (QMouseEvent * e) override {if (e->buttons () & Qt::LeftButton) moveZero (e->pos ().x ());}
+    void mouseReleaseEvent (QMouseEvent * e) override
+    {
+      if (e->button () == Qt::LeftButton && zeroMoved) zeroMoved (m_zero);
+    }
+    void mouseDoubleClickEvent (QMouseEvent *) override
+    {
+      setZero (0.f);
+      if (zeroMoved) zeroMoved (m_zero);
+    }
+    void moveZero (double px) {setZero (std::round (dbAt (px)));}
     void paintEvent (QPaintEvent *) override
     {
       QPainter p {this};
       p.setRenderHint (QPainter::Antialiasing);
       // IC8TEM-Claude (4/12, layout 1.3.13): 14 px ai lati, cosi' le etichette «-20» e «30» non escono dal widget
-      QRectF bar {14, 4, width () - 28.0, 12};
+      QRectF const bar = barRect ();
       auto x = [&bar] (float db) {return bar.left () + (qBound (-20.f, db, 30.f) + 20.f) / 50.f * bar.width ();};
+      float const z = m_zero;
       p.fillRect (bar, palette ().color (QPalette::Base));
-      p.fillRect (QRectF {QPointF {x (-20), bar.top ()}, QPointF {x (-6), bar.bottom ()}}, QColor {0x9a, 0xb8, 0xd8});
-      p.fillRect (QRectF {QPointF {x (-6), bar.top ()}, QPointF {x (6), bar.bottom ()}}, QColor {0x3c, 0xc0, 0x5a});
-      p.fillRect (QRectF {QPointF {x (6), bar.top ()}, QPointF {x (15), bar.bottom ()}}, QColor {0xe8, 0xc0, 0x30});
-      p.fillRect (QRectF {QPointF {x (15), bar.top ()}, QPointF {x (30), bar.bottom ()}}, QColor {0xe0, 0x40, 0x30});
+      p.fillRect (QRectF {QPointF {x (-20), bar.top ()}, QPointF {x (z - 6), bar.bottom ()}}, QColor {0x9a, 0xb8, 0xd8});
+      p.fillRect (QRectF {QPointF {x (z - 6), bar.top ()}, QPointF {x (z + 6), bar.bottom ()}}, QColor {0x3c, 0xc0, 0x5a});
+      p.fillRect (QRectF {QPointF {x (z + 6), bar.top ()}, QPointF {x (z + 15), bar.bottom ()}}, QColor {0xe8, 0xc0, 0x30});
+      p.fillRect (QRectF {QPointF {x (z + 15), bar.top ()}, QPointF {x (30), bar.bottom ()}}, QColor {0xe0, 0x40, 0x30});
+      // linea di riferimento dello 0 dB (mobile)
+      p.setPen (QPen {QColor {0xff, 0xff, 0xff}, 2});
+      p.drawLine (QPointF {x (z), bar.top () - 3}, QPointF {x (z), bar.bottom () + 3});
       // livello attuale come cursore nero, picco come trattino
       p.setPen (QPen {Qt::black, 3});
       p.drawLine (QPointF {x (m_rel), bar.top () - 2}, QPointF {x (m_rel), bar.bottom () + 2});
@@ -295,16 +323,20 @@ namespace
       p.drawLine (QPointF {x (m_peak), bar.top ()}, QPointF {x (m_peak), bar.bottom ()});
       p.setPen (palette ().color (QPalette::WindowText));
       auto f = font (); f.setPointSizeF (f.pointSizeF () * 0.8); p.setFont (f);
-      for (int db : {-20, -10, 0, 10, 20, 30})
+      // tacche relative alla linea dello 0 dB
+      for (int db = -40; db <= 40; db += 10)
         {
-          p.drawLine (QPointF {x (db), bar.bottom ()}, QPointF {x (db), bar.bottom () + 3});
-          p.drawText (QRectF {x (db) - 15, bar.bottom () + 2, 30, 12}, Qt::AlignCenter,
+          float const at = z + db;
+          if (at < -20.f || at > 30.f) continue;
+          p.drawLine (QPointF {x (at), bar.bottom ()}, QPointF {x (at), bar.bottom () + 3});
+          p.drawText (QRectF {x (at) - 15, bar.bottom () + 2, 30, 12}, Qt::AlignCenter,
                       db == 0 ? QStringLiteral ("0 dB") : QString::number (db));
         }
     }
   private:
     float m_rel {-20.f};
     float m_peak {-20.f};
+    float m_zero {0.f};
   };
 }
 
@@ -2028,6 +2060,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // barra di livello MS (al posto dello strumento di WSJT-X nei modi meteor scatter)
     mk.msBar = new MsLevelBar {qso};
     mk.msBar->hide ();
+    // IC8TEM-Claude (7/12): 0 dB mobile, memorizzato per modo (MSK144, FSK441, ...)
+    mk.msBar->zeroMoved = [this] (float z) {
+        m_settings->setValue ("NBM/MsZeroRef/" + m_mode, z);
+        LOG_INFO ("Barra MS: 0 dB spostato a " << z << " dB per " << m_mode.toStdString ());
+      };
     volRow->addWidget (mk.msBar);
     volRow->addSpacing (14);
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
@@ -4171,6 +4208,7 @@ void MainWindow::nbmRefreshMockup ()
     {
       bool const ms = nbmIsMsMode ();
       if (mk.msBar) mk.msBar->setVisible (ms);
+      if (mk.msBar && ms) mk.msBar->setZero (m_settings->value ("NBM/MsZeroRef/" + m_mode, 0.).toFloat ());
       // G1: lo strumento verticale di WSJT-X lascia il posto alla barretta verde/rossa compatta
       ui->signal_meter_widget->setVisible (false);
       if (mk.wsprLevel) mk.wsprLevel->setVisible (!ms);
@@ -4575,9 +4613,11 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
       LOG_INFO ("Display MS, decodifica " << (m_nbmPing->livePicking () ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
       m_nbmPing->addDecodeLine (l, !m_nbmPing->livePicking ());
-      // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito»): il ping decodificato
-      // da solo appena finito va subito in Attivita' di banda e nell'auto-sequenza, come una riga di WSJT-X (W)
-      if (m_nbmPing->livePicking ()) nbmFastDecodeLine (l.trimmed (), 'W');
+      // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
+      // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del
+      // ping appena finito, clic sul periodo corrente o sul precedente) va subito in Attivita' di banda e
+      // nell'auto-sequenza come una riga di WSJT-X (W); lo stesso ping gia' mostrato non fa una seconda riga
+      nbmFastDecodeLine (l.trimmed (), 'W');
     }
 }
 

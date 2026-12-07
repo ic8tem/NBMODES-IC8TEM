@@ -17236,6 +17236,11 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>coming in the next versions</source>
         <translation>w kolejnych wersjach</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>brak jeszcze poprzedniego okresu</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

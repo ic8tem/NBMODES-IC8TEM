@@ -16690,6 +16690,11 @@ Split-drift är av: sändning nekad</translation>
         <source>coming in the next versions</source>
         <translation>kommer i nästa versioner</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>ingen föregående period ännu</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

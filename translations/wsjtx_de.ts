@@ -17141,6 +17141,11 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>coming in the next versions</source>
         <translation>kommt in den nächsten Versionen</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>noch keine vorherige Periode</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

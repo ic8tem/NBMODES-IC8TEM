@@ -82,10 +82,11 @@ namespace nbm
   class PingPanel final : public QWidget
   {
   public:
-    PingPanel (PingDisplay * owner, bool zoom)
+    PingPanel (PingDisplay * owner, bool zoom, bool prev = false)
       : QWidget {owner}
       , owner_ {owner}
       , zoom_ {zoom}
+      , prev_ {prev}
     {
       setMinimumHeight (zoom ? 190 : 190);
       setMouseTracking (true);
@@ -97,7 +98,7 @@ namespace nbm
     {
       QPainter p {this};
       p.fillRect (rect (), QColor {0x0c, 0x10, 0x1c});
-      auto const& per = owner_->shown ();
+      auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
       double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
       double a = 0, b = T;
       if (zoom_)
@@ -187,24 +188,27 @@ namespace nbm
                         QString {"%1 %2"}.arg (z.cls == Meteor ? QObject::tr ("met.") : QObject::tr ("air.")).arg (z.p, 0, 'f', 2));
         }
       // finestra scelta: verde = stretta (clic sinistro), azzurra tratteggiata = doppia (clic destro)
-      if (!zoom_ && owner_->selT0_ >= 0)
+      double const s0 = prev_ ? owner_->prevSelT0_ : owner_->selT0_, s1 = prev_ ? owner_->prevSelT1_ : owner_->selT1_;
+      bool const sw = prev_ ? owner_->prevSelWide_ : owner_->selWide_;
+      if (!zoom_ && s0 >= 0)
         {
-          QRectF const r {X (owner_->selT0_), double (wfTop), X (owner_->selT1_) - X (owner_->selT0_), double (height () - wfTop - 3)};
-          p.setPen (owner_->selWide_ ? QPen {QColor {0xb4, 0xc8, 0xff}, 2, Qt::DashLine} : QPen {QColor {0x3c, 0xd0, 0x6e}, 2});
+          QRectF const r {X (s0), double (wfTop), X (s1) - X (s0), double (height () - wfTop - 3)};
+          p.setPen (sw ? QPen {QColor {0xb4, 0xc8, 0xff}, 2, Qt::DashLine} : QPen {QColor {0x3c, 0xd0, 0x6e}, 2});
           p.setBrush (Qt::NoBrush);
           p.drawRect (r);
         }
       if (per.columns == 0)
         {
           p.setPen (QColor {0xc8, 0xd0, 0xe0});
-          p.drawText (wf, Qt::AlignCenter, QObject::tr ("waiting for audio (MSK144, monitor on)"));
+          p.drawText (wf, Qt::AlignCenter, prev_ ? QObject::tr ("no previous period yet")
+                                                 : QObject::tr ("waiting for audio (MSK144, monitor on)"));
         }
     }
 
     void mousePressEvent (QMouseEvent * e) override
     {
       if (zoom_) return;
-      auto const& per = owner_->shown ();
+      auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
       if (per.columns == 0) return;
       int const left = 44, right = width () - 14;
       double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
@@ -212,12 +216,15 @@ namespace nbm
       if (t < 0 || t > T) return;
       bool const wide = e->button () == Qt::RightButton;
       double const half = wide ? 2.4 : 0.6;   // stretta ~1,2 s, doppia ~4,8 s come nel bozzetto
-      owner_->select (std::max (0.0, t - half * (wide ? 0.3 : 0.4)), std::min (T, t + half * (wide ? 1.7 : 1.6)), wide);
+      double const t0 = std::max (0.0, t - half * (wide ? 0.3 : 0.4)), t1 = std::min (T, t + half * (wide ? 1.7 : 1.6));
+      if (prev_) owner_->selectPrevious (t0, t1, wide);
+      else owner_->select (t0, t1, wide);
     }
 
   private:
     PingDisplay * owner_;
     bool zoom_;
+    bool prev_;
   };
 
   // ---------------------------------------------------------------- finestra
@@ -232,7 +239,7 @@ namespace nbm
     // restava grigio chiaro di sistema con le scritte chiare del tema scuro (illeggibili); ora prende @back@
     setObjectName ("nbmPingDisplay");
     setAttribute (Qt::WA_StyledBackground);
-    resize (1240, 680);
+    resize (1240, 880);
     auto * v = new QVBoxLayout {this};
     v->setSpacing (8);
     auto * head = new QHBoxLayout;
@@ -310,6 +317,12 @@ namespace nbm
              .arg (tr ("left click: narrow window"), tr ("right click: double window")));
     full_ = new PingPanel {this, false};
     v->addWidget (full_, 1);
+    // IC8TEM-Claude (7/12, IC8TEM: «oltre al periodo corrente anche lo spettrogramma del periodo precedente, cosi' posso
+    // verificare pure sul periodo precedente se ci siano delle decodifiche»): sempre visibile, clic come sopra
+    section (prevTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
+             .arg (tr ("left click: narrow window"), tr ("right click: double window")));
+    prev_ = new PingPanel {this, false, true};
+    v->addWidget (prev_, 1);
     auto * lh = new QHBoxLayout;
     auto * lt = new QLabel {QString {"<b>%1</b>"}.arg (tr ("Ping decodes")), this};
     lh->addWidget (lt);
@@ -408,6 +421,7 @@ namespace nbm
     refreshList ();
     zoom_->update ();
     full_->update ();
+    prev_->update ();
   }
 
   void PingDisplay::setMode (QString const& mode)
@@ -429,6 +443,9 @@ namespace nbm
             accountPeriod (previous_);
             previous_ = current_;
             if (!showPrevious_) selT0_ = selT1_ = -1;
+            prevSelT0_ = prevSelT1_ = -1;
+            prev_->update ();
+            refreshList ();
           }
         current_.clear ();
         liveTried_.clear ();
@@ -580,6 +597,21 @@ namespace nbm
     refreshList ();
     zoom_->update ();
     full_->update ();
+    prev_->update ();
+  }
+
+  // IC8TEM-Claude (7/12): clic sullo spettrogramma del periodo precedente: si decodifica quel periodo, la vista sopra resta
+  void PingDisplay::selectPrevious (double t0, double t1, bool wide)
+  {
+    if (previous_.columns == 0) return;
+    prevSelT0_ = t0;
+    prevSelT1_ = t1;
+    prevSelWide_ = wide;
+    prev_->update ();
+    autoPeriod_ = &previous_;
+    Q_EMIT pick (t0, t1, wide);
+    autoPeriod_ = nullptr;
+    prev_->update ();
   }
 
   void PingDisplay::select (double t0, double t1, bool wide)
@@ -590,6 +622,7 @@ namespace nbm
     refreshList ();
     zoom_->update ();
     full_->update ();
+    prev_->update ();
     Q_EMIT pick (t0, t1, wide);
   }
 
@@ -602,6 +635,7 @@ namespace nbm
                              tr ("zoom of the area clicked below (%1–%2 s)").arg (selT0_, 0, 'f', 1).arg (selT1_, 0, 'f', 1)));
     else
       zoomTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Selected ping"), tr ("click on a ping below")));
+    prevTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Previous period"), previous_.utc.isEmpty () ? "—" : previous_.utc));
     fullTitle_->setText (QString {"<b>%1</b> · %2 · 0–%3 s%4"}.arg (tr ("Whole period"), per.utc.isEmpty () ? "—" : per.utc)
                          .arg (T, 0, 'f', 0).arg (showPrevious_ ? QString {" · "} + tr ("previous") : QString {}));
     // IC8TEM-Claude (6/12, voce 9d): righe in ordine di tempo, decodifiche e ping non decodificati insieme
@@ -680,6 +714,7 @@ namespace nbm
         refreshList ();
         zoom_->update ();
         full_->update ();
+        prev_->update ();
         return;
       }
     select (r.x (), r.y (), wide);

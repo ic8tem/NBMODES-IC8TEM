@@ -16896,6 +16896,11 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>coming in the next versions</source>
         <translation>a következő verziókban érkezik</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>még nincs előző periódus</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

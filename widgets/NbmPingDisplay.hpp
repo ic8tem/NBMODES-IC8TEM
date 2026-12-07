@@ -96,6 +96,11 @@ namespace nbm
     bool selWide_ {false};
     PingPanel * zoom_;
     PingPanel * full_;
+    PingPanel * prev_;   // IC8TEM-Claude (7/12): spettrogramma del periodo precedente, sempre visibile
+    QLabel * prevTitle_;
+    double prevSelT0_ {-1}, prevSelT1_ {-1};
+    bool prevSelWide_ {false};
+    void selectPrevious (double t0, double t1, bool wide);
     QLabel * fullTitle_;
     QLabel * zoomTitle_;
     QListWidget * list_;

@@ -16706,6 +16706,11 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>coming in the next versions</source>
         <translation>dolazi u sljedećim inačicama</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>još nema prethodnog razdoblja</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

@@ -17087,6 +17087,11 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>coming in the next versions</source>
         <translation>arribarà en properes versions</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>encara no hi ha període anterior</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

@@ -16705,6 +16705,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>coming in the next versions</source>
         <translation>tuleb järgmistes versioonides</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>eelmist perioodi veel pole</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
