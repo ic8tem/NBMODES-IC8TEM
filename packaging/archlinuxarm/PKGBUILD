@@ -15,7 +15,7 @@ arch=('aarch64' 'x86_64')
 url="https://github.com/ic8tem/NBMODES-IC8TEM"
 license=('GPL-3.0-or-later')
 # Qt5 non c'e' piu' nei repository di Arch: la porta il pacchetto (qt5-build.sh, in /opt/nbmodes-ic8tem/qt5)
-depends=('fftw' 'boost-libs' 'libusb' 'portaudio' 'gcc-libs' 'libgfortran' 'zlib' 'openssl' 'dbus'
+depends=('fftw' 'boost-libs' 'libusb' 'portaudio' 'gcc-libs' 'libgfortran' 'zlib' 'dbus'
          'libxcb' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libxkbcommon-x11'
          'fontconfig' 'freetype2' 'libpulse' 'alsa-lib' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja' 'gcc-fortran' 'boost' 'git' 'python' 'perl' 'autoconf' 'automake' 'libtool'
@@ -71,9 +71,10 @@ package() {
   local _qt
   _qt=$(cat "$srcdir/qt5-path")
   install -d "$pkgdir$_prefix/qt5"
-  cp -a "$_qt/lib" "$_qt/plugins" "$pkgdir$_prefix/qt5/"
+  cp -a "$_qt/lib" "$_qt/plugins" "$pkgdir$_prefix/qt5/"   # con libssl/libcrypto 3.5 per HTTPS
   [ -d "$_qt/translations" ] && cp -a "$_qt/translations" "$pkgdir$_prefix/qt5/"
-  rm -rf "$pkgdir$_prefix/qt5/lib/cmake" "$pkgdir$_prefix/qt5/lib/pkgconfig"
+  rm -rf "$pkgdir$_prefix/qt5/lib/cmake" "$pkgdir$_prefix/qt5/lib/pkgconfig" "$pkgdir$_prefix/qt5/lib/engines-3" \
+    "$pkgdir$_prefix/qt5/lib/ossl-modules"
   find "$pkgdir$_prefix/qt5/lib" \( -name '*.prl' -o -name '*.la' -o -name '*.a' \) -delete
   printf '[Paths]\nPrefix = ../qt5\n' > "$pkgdir$_prefix/bin/qt.conf"
   DESTDIR="$pkgdir" cmake --install build
