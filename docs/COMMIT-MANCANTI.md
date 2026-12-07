@@ -79,7 +79,6 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
-
 | 63 | X8 collaboratori l-papadopol e IZ0JNY (in attesa della loro conferma su GitHub; niente codice finche' non rispondono) | breve | — |
 
 Resti di voci gia' fatte, senza collaudo in aria: voce 30 (controllo degli indirizzi a fine modifica), voce 60
@@ -118,7 +117,6 @@ e, dove serve, sul PC vecchio).
 | 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
-
 | 61 | Portare NBMODES a Qt6 (Arch e altre distribuzioni non hanno piu' Qt5; oggi Linux porta la sua Qt 5.15) — stima: settimane; Windows 7 non funzionerebbe piu' | lunga | tutto il programma: `CMakeLists.txt`, `widgets/`, `Audio/`, `Network/` (QAudio, QRegExp, QTextCodec...) |
 | 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX» (REQUISITI T3 0%, T2 manca la segnalazione) — stima: settimane | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
 
