@@ -16408,6 +16408,21 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>Network: %1: %2</source>
         <translation>Netzwerk: %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>Betrieb</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>Jagd-W&amp;&amp;P+-Optionen…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>Jagd W&amp;&amp;P+</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

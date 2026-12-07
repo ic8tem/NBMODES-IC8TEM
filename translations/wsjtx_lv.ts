@@ -15842,6 +15842,21 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Network: %1: %2</source>
         <translation>Tīkls: %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>Darbība</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>Medību W&amp;&amp;P+ opcijas…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>Medības W&amp;&amp;P+</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

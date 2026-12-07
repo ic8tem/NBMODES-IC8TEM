@@ -16163,6 +16163,21 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>Network: %1: %2</source>
         <translation>Hálózat: %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>Forgalmazás</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>W&amp;&amp;P+ vadászat beállításai…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>W&amp;&amp;P+ vadászat</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

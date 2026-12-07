@@ -15970,6 +15970,21 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>Network: %1: %2</source>
         <translation>Mreža: %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>Rad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>Opcije lova W&amp;&amp;P+…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>Lov W&amp;&amp;P+</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -15915,6 +15915,21 @@ Split operation is off: transmission refused</source>
         <source>Network: %1: %2</source>
         <translation>Мережа: %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>Робота</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>Параметри полювання W&amp;&amp;P+…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>Полювання W&amp;&amp;P+</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

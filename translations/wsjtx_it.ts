@@ -17799,6 +17799,16 @@ Controlla l&apos;antenna</translation>
         <source>Network: %1: %2</source>
         <translation>Rete: %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>Operativi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>Opzioni Caccia W&amp;&amp;P+…</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

@@ -16597,6 +16597,21 @@ Split operation is off: transmission refused</source>
         <source>Network: %1: %2</source>
         <translation>網路:%1:%2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Operating</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hunt W&amp;&amp;P+ options…</source>
+        <translation>狩獵 W&amp;&amp;P+ 選項…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>狩獵 W&amp;&amp;P+</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

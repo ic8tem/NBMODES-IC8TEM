@@ -3689,6 +3689,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         d->show ();
       });
     m_nbmFt8Menu->addAction (maOpts);   // menù FT8/FT4 (prima in Decodifica)
+    maOpts->setObjectName (QStringLiteral ("nbmActMaOptions"));   // IC8TEM-Claude (7/12): anche nel menu ☰ della vista compatta
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
@@ -4276,7 +4277,7 @@ void MainWindow::nbmRefreshMockup ()
         bool const any = fox || pileup || ma;
         bool moved = false;
         if (mk.listsCard && mk.listsCard->isHidden () == any) {mk.listsCard->setVisible (any); moved = true;}
-        bool const off = !any && (m_mode == "FT8" || m_mode == "FT4");
+        bool const off = false;   // IC8TEM-Claude (7/12, bozzetto approvato): Multi Answer si accende da ☰
         if (mk.maOffCard && mk.maOffCard->isHidden () == off) {mk.maOffCard->setVisible (off); moved = true;}
         if (moved) nbmFitMainArrangementSoon ();   // la colonna destra ha cambiato altezza
       }
@@ -4683,8 +4684,30 @@ void MainWindow::nbmBuildCompact ()
   auto * menu = new QMenu {menuBtn};
   // i menu della barra (anche quelli aggiunti dopo, Accessori, Aiuto...) presi al momento dell'apertura;
   // clear() non cancella le voci, che appartengono ai loro menu
-  connect (menu, &QMenu::aboutToShow, this, [this, menu] {
+  // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «multi answer e wait-pounce si chiama dal menù a tre
+  // barrette orizzontali»): in cima a ☰ Multi Answer e Caccia W&P+ (accesi/spenti) con le loro opzioni; la
+  // barra in basso della vista compatta (riquadro Multi Answer, pulsante Caccia e ⚙) non c'e' piu'
+  auto * huntAct = new QAction {tr ("Hunt W&&P+"), menu};
+  huntAct->setCheckable (true);
+  connect (huntAct, &QAction::triggered, this, [this] (bool on) {if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on) m_nbmHuntBtn->setChecked (on);});
+  auto * huntOpts = new QAction {tr ("Hunt W&&P+ options…"), menu};
+  connect (huntOpts, &QAction::triggered, this, [this] {
+      if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->click ();
+    });
+  connect (menu, &QMenu::aboutToShow, this, [this, menu, huntAct, huntOpts] {
       menu->clear ();
+      auto * head = menu->addSection (tr ("Operating"));
+      Q_UNUSED (head);
+      if (m_nbmMaAct) menu->addAction (m_nbmMaAct);
+      if (auto * o = findChild<QAction *> (QStringLiteral ("nbmActMaOptions"))) menu->addAction (o);
+      if (m_nbmHuntBtn)
+        {
+          huntAct->setChecked (m_nbmHuntBtn->isChecked ());
+          huntAct->setToolTip (m_nbmHuntBtn->toolTip ());
+          menu->addAction (huntAct);
+          menu->addAction (huntOpts);
+        }
+      menu->addSeparator ();
       if (auto * mb = menuBar ())
         for (auto * a : mb->actions ())
           if (a->isVisible ()) menu->addAction (a);
@@ -4893,6 +4916,10 @@ void MainWindow::nbmApplyCompact (bool on)
       mk.listsInRight = narrow;
     }
   if (!narrow && mk.maOffCard) mk.maOffCard->hide ();
+  // IC8TEM-Claude (7/12, bozzetto approvato): Caccia W&P+ e ⚙ nel menu ☰, non sotto i comandi; pulsanti piu' vicini
+  if (m_nbmHuntBtn) m_nbmHuntBtn->setVisible (!on);
+  if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->setVisible (!on);
+  if (mk.bigRow) mk.bigRow->setSpacing (on ? 4 : 8);
 
   if (changed)
     {
