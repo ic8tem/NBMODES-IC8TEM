@@ -8513,6 +8513,27 @@ void MainWindow::readFromStdout()                             //readFromStdout
         }
       }
 
+// IC8TEM-Claude (7/12, IC8TEM: «la stazione che io copio va seguita se si sposta, e va scritta a destra pure se
+// si sposta, perche' ti sposti con lei»): se il DX (Nominativo DX) trasmette lontano dalla frequenza RX, la
+// frequenza RX lo segue prima di decidere la finestra di destra: la sua riga va a destra e i periodi dopo si
+// ascolta li'. La frequenza TX non cambia (la decide l'operatore, Blocca la Freq Tx compreso).
+      if (!m_hisCall.isEmpty () && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp
+          && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "Q65" || m_mode == "FST4")
+          && m_settings->value ("NBM/FollowDx", true).toBool ())
+        {
+          QString deCall, deGrid;
+          decodedtext0.deCallAndGrid (deCall, deGrid);
+          int const f = decodedtext0.frequencyOffset ();
+          int const tolerance = m_mode == "Q65" ? ui->sbFtol->value () : 10;
+          int const rx = ui->RxFreqSpinBox->value ();
+          if (!deCall.isEmpty () && Radio::base_callsign (deCall) == Radio::base_callsign (m_hisCall)
+              && f > 0 && qAbs (f - rx) > tolerance)
+            {
+              LOG_INFO ("Segue il DX " << m_hisCall.toStdString () << ": RX da " << rx << " a " << f << " Hz (" << decodedtext0.message ().trimmed ().toStdString () << ")");
+              ui->RxFreqSpinBox->setValue (f);
+            }
+        }
+
 //Right (Rx Frequency) window
       DecodeOutputPlan::RoutingContext routingContext;
       routingContext.mode = decodeContext.mode;
