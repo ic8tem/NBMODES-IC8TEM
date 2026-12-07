@@ -740,3 +740,10 @@ target_include_directories (test_nbm_band_rules PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_band_rules Qt5::Test)
 add_test (NAME test_nbm_band_rules COMMAND test_nbm_band_rules)
 set_tests_properties (test_nbm_band_rules PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (7/12): colori e scelte della scheda Notifications di JTDX
+add_executable (test_nbm_jtdx_notify_import test_nbm_jtdx_notify_import.cpp)
+target_include_directories (test_nbm_jtdx_notify_import PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_jtdx_notify_import Qt5::Gui Qt5::Test)
+add_test (NAME test_nbm_jtdx_notify_import COMMAND test_nbm_jtdx_notify_import)
+set_tests_properties (test_nbm_jtdx_notify_import PROPERTIES TIMEOUT 30)

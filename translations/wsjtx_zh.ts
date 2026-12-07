@@ -24731,6 +24731,36 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>副本：%1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Notifications: colours and choices</source>
+        <translation>通知:颜色与选项</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>NBMODES ones</source>
+        <translation>NBMODES 自带的</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>%1 colours, %2 choices (%3 set)</source>
+        <translation>%1 种颜色,%2 项选择(%3 套)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>dark</source>
+        <translation>深色</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>light</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Macros, log uploads, passwords</source>
+        <translation>宏、日志上传、密码</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

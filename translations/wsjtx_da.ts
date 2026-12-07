@@ -25011,6 +25011,36 @@ Radioen forbindes igen, når du trykker OK: kontroller PTT før du sender.</tran
         <source>Copies: %1</source>
         <translation>Kopier: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Notifications: colours and choices</source>
+        <translation>Notifikationer: farver og valg</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>NBMODES ones</source>
+        <translation>NBMODES&apos; egne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>%1 colours, %2 choices (%3 set)</source>
+        <translation>%1 farver, %2 valg (%3 sæt)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>dark</source>
+        <translation>mørkt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>light</source>
+        <translation>lyst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Macros, log uploads, passwords</source>
+        <translation>Makroer, log-upload, adgangskoder</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

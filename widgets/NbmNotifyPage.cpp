@@ -4,6 +4,7 @@
 
 #include <QCheckBox>
 #include <QColorDialog>
+#include <QMetaEnum>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -365,6 +366,55 @@ namespace nbm
   void NotifyPage::bindRr73 (QCheckBox * target)
   {
     mirror (rr73_, target);
+  }
+
+  void NotifyPage::applyImport (QVariantMap const& pack)
+  {
+    auto const me = QMetaEnum::fromType<H> ();
+    for (auto i = pack.constBegin (); i != pack.constEnd (); ++i)
+      {
+        auto const& key = i.key ();
+        bool const bg = key.startsWith (QLatin1String ("bg/")), fg = key.startsWith (QLatin1String ("fg/"));
+        if (!bg && !fg) continue;
+        bool ok = false;
+        int const v = me.keyToValue (key.mid (3).toLatin1 ().constData (), &ok);
+        if (ok && i.value ().value<QColor> ().isValid ()) setColor (static_cast<H> (v), bg, i.value ().value<QColor> ());
+      }
+    for (int k = 0; k < rows_.size (); ++k)
+      {
+        auto const n = QLatin1String (kCats[k].key);
+        auto const& row = rows_[k];
+        auto set = [&pack] (QCheckBox * b, QString const& key) {if (pack.contains (key)) b->setChecked (pack.value (key).toBool ());};
+        set (row.on, "on/" + n);
+        set (row.perBand, "band/" + n);
+        set (row.perMode, "mode/" + n);
+        set (row.beep, "beep/" + n);
+        row.perBand->setEnabled (row.on->isChecked ());
+        row.perMode->setEnabled (row.on->isChecked ());
+        row.beep->setEnabled (row.on->isChecked ());
+      }
+    auto set = [&pack] (QCheckBox * b, char const * key) {if (pack.contains (key)) b->setChecked (pack.value (key).toBool ());};
+    set (workedOn_, "worked/on");
+    set (hide_, "worked/hide");
+    set (underline_, "worked/underline");
+    set (strike_, "worked/strike");   // dopo «sottolinea»: barrato e sottolineato non vanno insieme
+    set (beepMyCall_, "beepMyCall");
+    set (beepFirst_, "beepFirst");
+    set (inverse_, "inverse");
+    set (markRed_, "markRed");
+    set (markBlue_, "markBlue");
+    set (hideHint_, "hideHint");
+    set (potential_, "potential");
+    set (markOther_, "markOther");
+    markBlue_->setEnabled (markRed_->isChecked ());
+    markOther_->setEnabled (potential_->isChecked ());
+    if (pack.value ("worked/color").value<QColor> ().isValid ()) workedColor_ = pack.value ("worked/color").value<QColor> ();
+    if (pack.value ("otherStd").value<QColor> ().isValid ())
+      {
+        otherStd_ = pack.value ("otherStd").value<QColor> ();
+        otherStdChosen_ = true;
+      }
+    refreshPreview ();
   }
 
   void NotifyPage::load ()

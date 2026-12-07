@@ -23685,6 +23685,36 @@ Radion ansluts på nytt när du trycker på OK: kontrollera PTT innan du sänder
         <source>Copies: %1</source>
         <translation>Kopior: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Notifications: colours and choices</source>
+        <translation>Aviseringar: färger och val</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>NBMODES ones</source>
+        <translation>NBMODES egna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>%1 colours, %2 choices (%3 set)</source>
+        <translation>%1 färger, %2 val (%3 uppsättning)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>dark</source>
+        <translation>mörk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>light</source>
+        <translation>ljus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Macros, log uploads, passwords</source>
+        <translation>Makron, logguppladdning, lösenord</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

@@ -23604,6 +23604,36 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>Копії: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Notifications: colours and choices</source>
+        <translation>Сповіщення: кольори та налаштування</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>NBMODES ones</source>
+        <translation>кольори NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>%1 colours, %2 choices (%3 set)</source>
+        <translation>%1 кольорів, %2 налаштувань (набір: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>dark</source>
+        <translation>темний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>light</source>
+        <translation>світлий</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Macros, log uploads, passwords</source>
+        <translation>Макроси, вивантаження журналів, паролі</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

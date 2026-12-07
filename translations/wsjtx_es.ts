@@ -25067,6 +25067,36 @@ La radio se vuelve a conectar al pulsar OK: comprueba el PTT antes de transmitir
         <source>Copies: %1</source>
         <translation>Copias: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Notifications: colours and choices</source>
+        <translation>Notificaciones: colores y opciones</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>NBMODES ones</source>
+        <translation>los de NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>%1 colours, %2 choices (%3 set)</source>
+        <translation>%1 colores, %2 opciones (serie %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>dark</source>
+        <translation>oscura</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>light</source>
+        <translation>clara</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1"/>
+        <source>Macros, log uploads, passwords</source>
+        <translation>Macros, envío de registros, contraseñas</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

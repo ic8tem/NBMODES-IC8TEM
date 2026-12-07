@@ -2,6 +2,8 @@
 // IC8TEM-Claude (4/12, import impostazioni): importazione delle impostazioni da WSJT-X, JTDX e MSHV.
 // Vedi NbmSettingsImport.hpp per le regole (sola lettura, copie di sicurezza, niente in silenzio).
 #include "NbmSettingsImport.hpp"
+#include "NbmJtdxNotifyImport.hpp"
+#include "NbmTheme.hpp"
 
 #include <QAudioDeviceInfo>
 #include <QBrush>
@@ -360,7 +362,11 @@ namespace
         L.error = err;
         return L;
       }
-    auto const scan = filterIni (L.copy, kWsjtKeys, &err);
+    // IC8TEM-Claude (7/12): da JTDX si leggono anche colori e scelte della scheda Notifications
+    bool const jtdx = src.program == QLatin1String ("JTDX");
+    QStringList keys = kWsjtKeys;
+    if (jtdx) keys << nbm::jtdxNotify::iniKeys ();
+    auto const scan = filterIni (L.copy, keys, &err);
     if (scan.parsePath.isEmpty ())
       {
         L.error = err;
@@ -370,7 +376,7 @@ namespace
     {
       QSettings s {scan.parsePath, QSettings::IniFormat};
       s.beginGroup ("Configuration");
-      for (auto const& k : kWsjtKeys) if (s.contains (k)) vals[k] = s.value (k);
+      for (auto const& k : keys) if (s.contains (k)) vals[k] = s.value (k);
     }
     auto text = [&] (QString const& k) {return vals.value (k).toString ().trimmed ();};
     auto oldv = [&] (QString const& k, QVariant const& def = {}) {return settings->value ("Configuration/" + k, def);};
@@ -666,9 +672,31 @@ namespace
         it.note = warn (nbm::SettingsImportDialog::tr ("not read: only the configuration in use is imported"));
         L.items << it;
       }
+    // IC8TEM-Claude (7/12, IC8TEM: «devi studiare pure come si importano i colori della linguetta notifications»):
+    // colori (serie chiara o _dark secondo il tema di NBMODES) e scelte della scheda Notifications di JTDX; vanno
+    // nella scheda Notifiche delle Impostazioni gia' compilata, si salvano con OK
+    if (jtdx)
+      {
+        bool const dark = nbm::isDarkTheme (settings->value ("NBM/Theme").toString ());
+        int colours = 0, choices = 0;
+        auto const pack = nbm::jtdxNotify::payload (vals, dark, &colours, &choices);
+        if (!pack.isEmpty ())
+          {
+            Item it;
+            it.label = nbm::SettingsImportDialog::tr ("Notifications: colours and choices");
+            it.oldText = nbm::SettingsImportDialog::tr ("NBMODES ones");
+            it.newText = nbm::SettingsImportDialog::tr ("%1 colours, %2 choices (%3 set)")
+              .arg (colours).arg (choices).arg (dark ? nbm::SettingsImportDialog::tr ("dark") : nbm::SettingsImportDialog::tr ("light"));
+            it.safe = true;
+            it.prefillKey = "jtdx_notify";
+            it.prefillValue = pack;
+            add (it);
+          }
+      }
     {
       Item it;
-      it.label = nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
+      it.label = jtdx ? nbm::SettingsImportDialog::tr ("Macros, log uploads, passwords")
+                      : nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
       it.importable = false;
       it.note = nbm::SettingsImportDialog::tr ("never imported");
       L.items << it;

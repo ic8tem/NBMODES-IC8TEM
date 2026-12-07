@@ -5616,6 +5616,8 @@ void Configuration::impl::nbm_apply_prefill ()
   if (v.contains ("autolog")) ui_->cbAutoLog->setChecked (v["autolog"].toBool ());
   // IC8TEM-Claude (4/12, import impostazioni): va con autolog, ne decide il significato (logqso.cpp)
   if (v.contains ("contesting_only")) ui_->cbContestingOnly->setChecked (v["contesting_only"].toBool ());
+  // IC8TEM-Claude (7/12): colori e scelte della scheda Notifications di JTDX nella scheda Notifiche
+  if (v.contains ("jtdx_notify") && notify_page_) notify_page_->applyImport (v["jtdx_notify"].toMap ());
   if (v.contains ("rig") && ui_->rig_combo_box->findText (v["rig"].toString (), Qt::MatchFixedString) < 0)
     LOG_INFO ("Impostazioni: radio importata \"" << v["rig"].toString () << "\" non presente nell'elenco, lasciata com'era");
   LOG_INFO ("Impostazioni: valori importati gia' compilati (" << v.keys ().join (", ") << "), da confermare con OK");

@@ -865,3 +865,12 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - IC8TEM: «riformula le pillole». Sugli schermi piccoli le pillole delle finestre di dialogo (Filtri) erano tagliate
   a metà (max-height 17 px dei pulsanti dei dialoghi con l'imbottitura 3 px delle pillole): regola propria per
   `QDialog QPushButton[nbmPill]`.
+
+## Importazione da JTDX: scheda Notifications (7/12)
+
+- IC8TEM: «nell'importazione delle opzioni da jtdx devi studiare pure come si importano i colori della linguetta
+  notifications» (con il suo JTDX.ini per il confronto, letto solo dalla copia).
+- Colori: serie chiara (`colorX`) o scura (`colorX_dark`) secondo il tema di NBMODES; CQ e MyCall come colore del
+  testo, Tx e le novità come sfondo, «già lavorato» e «altri messaggi standard» nelle chiavi NBM. Scelte: controlla,
+  per banda, per modo, bip, stile del già lavorato, marcatori. Il profilo `JTDX_contest\...` non si legge.
+- Tutto finisce nella scheda Notifiche già compilata: si salva con OK, Annulla scarta.

@@ -9,6 +9,7 @@
 #include <QWidget>
 #include <QColor>
 #include <QMap>
+#include <QVariantMap>
 #include "models/DecodeHighlightingModel.hpp"
 
 class QCheckBox;
@@ -35,6 +36,10 @@ namespace nbm
     // IC8TEM-Claude (4/12, C13): casella RR73/73 accanto al pulsante CQ, specchio di
     // «Highlight also messages with 73 or RR73» (scheda Registro e LoTW)
     void bindRr73 (QCheckBox * target);
+
+    // IC8TEM-Claude (7/12): colori e scelte importati dalla scheda Notifications di JTDX (pacchetto di
+    // nbm::jtdxNotify::payload). Cambia solo la pagina: si salva con OK, Annulla scarta.
+    void applyImport (QVariantMap const& pack);
 
   private:
     static void mirror (QCheckBox * mine, QCheckBox * target);   // due caselle sempre uguali, nei due sensi
