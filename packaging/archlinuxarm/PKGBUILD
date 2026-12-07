@@ -60,7 +60,8 @@ build() {
     -DWSJT_SKIP_MANPAGES=ON \
     -DWSJT_BUILD_UTILS=OFF \
     -DWSJT_SKIP_QMAP=ON \
-    -DWSJT_SKIP_BUNDLE_FIXUP=ON
+    -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+    -DNBM_WERROR=OFF
   cmake --build build
 }
 

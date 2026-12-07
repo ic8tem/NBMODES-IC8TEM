@@ -10,7 +10,13 @@
 #
 set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
-set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror -Wall -Wextra -fexceptions -frtti")
+# NBMODES-IC8TEM (7/12): i pacchetti Linux compilano con GCC e Hamlib piu' nuovi (avvisi nuovi, funzioni Hamlib
+# deprecate): li' gli avvisi restano avvisi (-DNBM_WERROR=OFF). Windows e la CI restano con -Werror.
+option (NBM_WERROR "Treat C++ warnings as errors" ON)
+if (NBM_WERROR)
+  set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror")
+endif ()
+set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -fexceptions -frtti")
 
 if (NOT APPLE)
   set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-pragmas")
