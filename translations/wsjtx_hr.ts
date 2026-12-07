@@ -16040,6 +16040,11 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>Log upload %1</source>
         <translation>Slanje dnevnika %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Zvuk izgubljen: posljednje razdoblje stiglo je kasno i nije dekodirano (primljeno %1%). Uzroci: zvučna kartica ili USB, preopterećeno računalo ili promjena moda/razdoblja</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

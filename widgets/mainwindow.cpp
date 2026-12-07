@@ -1009,6 +1009,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                      "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
                                      "passo %2 di %3: la decodifica finale non e' partita"}
                             .arg (block->start).arg (m_ihsym).arg (m_hsymStop));
+                  // IC8TEM-Claude (7/12, voce 55, JTDX «blocchi audio persi»): avviso anche a video, non solo nel registro
+                  int const pct = m_hsymStop > 0 ? qBound (0, 100 * m_ihsym / m_hsymStop, 100) : 0;
+                  QMetaObject::invokeMethod (this, [this, pct] {
+                      showStatusMessage (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
+                                             "Causes: sound card or USB, PC too busy, or a mode/period change").arg (pct));
+                    }, Qt::QueuedConnection);
                 }
             }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)

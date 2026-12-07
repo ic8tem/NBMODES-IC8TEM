@@ -16667,6 +16667,11 @@ Split operation is off: transmission refused</source>
         <source>Log upload %1</source>
         <translation>日誌上傳 %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>音訊遺失:上一週期到達太晚,未被解碼(已接收 %1%)。原因:音效卡或 USB、電腦負載過高,或模式/週期切換</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

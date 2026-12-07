@@ -17864,6 +17864,11 @@ Controlla l&apos;antenna</translation>
         <source>Log upload %1</source>
         <translation>Invio del log a %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Audio perso: l&apos;ultimo periodo è arrivato in ritardo e non è stato decodificato (%1% ricevuto). Cause: scheda audio o USB, PC troppo carico, oppure cambio di modo/periodo</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

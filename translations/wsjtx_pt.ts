@@ -16034,6 +16034,11 @@ Operação split desligada: transmissão recusada</translation>
         <source>Log upload %1</source>
         <translation>Envio do log %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Áudio perdido: o último período chegou atrasado e não foi descodificado (%1% recebido). Causas: placa de som ou USB, PC demasiado ocupado, ou mudança de modo/período</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

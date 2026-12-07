@@ -16420,6 +16420,11 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>Log upload %1</source>
         <translation>Enviament del registre a %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Àudio perdut: l&apos;últim període ha arribat tard i no s&apos;ha descodificat (%1% rebut). Causes: targeta de so o USB, PC massa ocupat, o canvi de mode/període</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

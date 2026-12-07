@@ -16252,6 +16252,11 @@ Split operation is off: transmission refused</source>
         <source>Log upload %1</source>
         <translation>Отправка журнала %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Потеря звука: последний период пришёл с опозданием и не был декодирован (получено %1%). Причины: звуковая карта или USB, перегруженный ПК или смена режима/периода</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

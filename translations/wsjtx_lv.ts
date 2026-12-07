@@ -15912,6 +15912,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Log upload %1</source>
         <translation>Žurnāla augšupielāde %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Audio pazudis: pēdējais periods pienāca par vēlu un netika dekodēts (saņemti %1%). Iemesli: skaņas karte vai USB, pārslogots dators vai režīma/perioda maiņa</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

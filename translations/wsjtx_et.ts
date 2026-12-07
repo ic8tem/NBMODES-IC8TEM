@@ -16038,6 +16038,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>Log upload %1</source>
         <translation>Logi üleslaadimine %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Heli kadus: viimane periood saabus hilja ja seda ei dekodeeritud (%1% vastu võetud). Põhjused: helikaart või USB, liiga koormatud arvuti või režiimi/perioodi vahetus</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

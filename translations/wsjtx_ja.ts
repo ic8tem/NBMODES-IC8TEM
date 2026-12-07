@@ -17071,6 +17071,11 @@ Split operation is off: transmission refused</source>
         <source>Log upload %1</source>
         <translation>ログのアップロード %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>音声が失われました: 直前の周期が遅れて届き、デコードされませんでした(受信 %1%)。原因: サウンドカードまたは USB、PC の負荷過多、またはモード/周期の変更</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

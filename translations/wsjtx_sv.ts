@@ -16024,6 +16024,11 @@ Split-drift är av: sändning nekad</translation>
         <source>Log upload %1</source>
         <translation>Logguppladdning %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
+        <translation>Ljud förlorat: den senaste perioden kom för sent och avkodades inte (%1% mottaget). Orsaker: ljudkort eller USB, för belastad dator eller byte av mod/period</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
