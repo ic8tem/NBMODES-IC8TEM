@@ -16015,6 +16015,16 @@ Operação split desligada: transmissão recusada</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Log de QSOs como no MSHV-IC8TEM: busca, edição, inclusão, exclusão, duplicatas, estatísticas, exportação ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>Compensação AGC FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Como no JTDX (AGCc): equilibra o início e o fim do período FT8 quando o AGC do rádio os abaixou (sinais fortes, fim da sua própria transmissão). Deixe desligada se o AGC do rádio estiver desligado.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

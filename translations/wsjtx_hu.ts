@@ -16208,6 +16208,16 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO-napló, mint az MSHV-IC8TEM-ben: keresés, szerkesztés, hozzáadás, törlés, duplikátumok, statisztika, ADIF/Cabrillo/EDI export</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8 AGC-kompenzáció</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Mint a JTDX-ben (AGCc): kiegyenlíti az FT8 periódus elejét és végét, ha a rádió AGC-je lenyomta őket (erős jelek, a saját adás vége). Hagyja kikapcsolva, ha a rádió AGC-je ki van kapcsolva.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

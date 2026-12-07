@@ -16453,6 +16453,16 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO-Log wie in MSHV-IC8TEM: Suchen, Bearbeiten, Hinzufügen, Löschen, Duplikate, Statistik, Export ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8-AGC-Kompensation</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Wie in JTDX (AGCc): gleicht Anfang und Ende der FT8-Periode aus, wenn die AGC des Funkgeräts sie abgesenkt hat (starke Signale, Ende der eigenen Sendung). Ausgeschaltet lassen, wenn die AGC des Funkgeräts aus ist.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

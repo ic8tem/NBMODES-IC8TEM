@@ -16548,6 +16548,16 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Log QSO jak w MSHV-IC8TEM: wyszukiwanie, edycja, dodawanie, usuwanie, duplikaty, statystyki, eksport ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>Kompensacja AGC FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Jak w JTDX (AGCc): wyrównuje początek i koniec okresu FT8, gdy AGC radia je obniżyło (silne sygnały, koniec własnej transmisji). Pozostaw wyłączone, jeśli AGC radia jest wyłączone.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

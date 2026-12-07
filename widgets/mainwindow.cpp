@@ -2104,6 +2104,19 @@ MainWindow::MainWindow(QDir const& temp_directory,
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
+    // IC8TEM-Claude (7/12, IC8TEM: «per ft8/ft4 mi serve», JTDX 2.2.160 rc9 «AGCc»): compensazione AGC del FT8.
+    // Corregge i livelli di inizio e fine periodo abbassati dall'AGC della radio (segnali forti, fine della propria
+    // trasmissione); se la differenza e' sotto 2 dB il decoder la lascia stare. Spenta di serie come in JTDX.
+    m_nbmAgcc = new QAction {tr ("FT8 AGC compensation"), this};
+    m_nbmAgcc->setObjectName (QStringLiteral ("nbmActAgcc"));
+    m_nbmAgcc->setCheckable (true);
+    m_nbmAgcc->setToolTip (tr ("As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio's AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio's AGC is off."));
+    m_nbmAgcc->setChecked (m_settings->value ("NBM/AgcCompensation", false).toBool ());
+    connect (m_nbmAgcc, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/AgcCompensation", on);
+        LOG_INFO ("OPZIONE compensazione AGC FT8: " << (on ? "accesa" : "spenta"));
+      });
+    if (auto * m = menu_of (ui->actionDeepestDecode)) m->addAction (m_nbmAgcc);
     // 1.1.0: candidate list thinning di JTDX (FT8 multithread): Automatico = primi gradini del regolatore
     // (60%, 40%, 25% dei candidati prima di togliere sensibilita' e cicli), oppure un valore fisso per PC lenti
     if (auto * m = menu_of (ui->actionDeepestDecode))
@@ -6543,6 +6556,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(m_config.single_decode()) dec_data.params.nexp_decode += 32;
   if(m_config.enable_VHF_features()) dec_data.params.nexp_decode += 64;
   if(m_mode.startsWith("FST4")) dec_data.params.nexp_decode += 256*(ui->sbNB->value()+3);
+  // IC8TEM-Claude (7/12): compensazione AGC del FT8 (bit 24, letto in ft8_engine_kernel)
+  if(m_mode=="FT8" && m_nbmAgcc && m_nbmAgcc->isChecked()) dec_data.params.nexp_decode |= (1 << 24);
   dec_data.params.max_drift=ui->sbMaxDrift->value();
   QString hisGrid;
   hisGrid=ui->dxGridEntry->text ();
@@ -6561,7 +6576,9 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.nmt = m_ft8threads ? m_ft8threads : nbm::autoFt8Threads ();   // NBMODES-IC8TEM: Auto secondo la RAM
     if (m_nbmLowRam >= 2) dec_data.params.nmt = 1;   // RAM libera scarsa: un solo thread
     dec_data.params.ncandthin=m_ncandthin;
-    dec_data.params.ndtcenter=0;  // ft8mod was 100 * ui->DTCenterSpinBox->value();
+    // IC8TEM-Claude (7/12, JTDX «DT center»): nella riduzione dei candidati pesa la distanza dal DT medio delle
+    // decodifiche (in JTDX lo si scrive a mano; qui segue da solo il DT medio dei periodi FT8), non piu' da DT 0
+    dec_data.params.ndtcenter=qBound (-200, qRound (100. * m_nbmDtCenter), 250);
     if (m_ihsym==m_earlyDecode or m_ihsym==m_earlyDecode2) {
       dec_data.params.nft8cycles=2;
     } else {

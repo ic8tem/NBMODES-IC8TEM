@@ -15960,6 +15960,16 @@ Split operation is off: transmission refused</source>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Журнал QSO як у MSHV-IC8TEM: пошук, редагування, додавання, видалення, повтори, статистика, експорт ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>Компенсація АРП FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Як у JTDX (AGCc): вирівнює початок і кінець періоду FT8, коли АРП радіостанції їх знизила (сильні сигнали, кінець власної передачі). Залиште вимкненою, якщо АРП радіостанції вимкнена.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

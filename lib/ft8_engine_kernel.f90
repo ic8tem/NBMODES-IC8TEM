@@ -24,7 +24,8 @@ module ft8_engine_kernel
        nfawide,nfbwide,mycall,hiscall,lhound,mybcall,hisbcall,lenabledxcsearch, &
        lwidedxcsearch,hisgrid4,lmultinst,dd8,nft8cycles,lskiptx1,ncandallthr,   &
        nincallthr,incall,msgincall,xdtincall,maskincallthr,ltxing,hisgrid,      &
-       prepare_ft8_qso_history,begin_ft8_result_attempt,report_ft8_result_overflow
+       prepare_ft8_qso_history,begin_ft8_result_attempt,report_ft8_result_overflow, &
+       lagcc,lagccbail
   include 'jt9com.f90'
 
   private
@@ -280,6 +281,15 @@ contains
                  dd8(1:nsamplesdel)=0.
               endif
            endif
+
+           ! IC8TEM-Claude (7/12, IC8TEM: «scarto/AGC: questo per ft8/ft4 mi serve»): compensazione AGC come JTDX
+           ! (pulsante AGCc): bit 24 di nexp_decode. Corregge i livelli di inizio e fine periodo abbassati dall'AGC
+           ! della radio; sotto 2 dB di differenza agccft8 rinuncia (lagccbail) e la sync resta quella normale.
+           ! Solo sull'audio nuovo del periodo intero: le riprove sul residuo e le decodifiche anticipate non la usano.
+           lagcc=iand(params%nexp_decode,16777216).ne.0
+           lagccbail=.true.
+           if(lagcc .and. params%nzhsym.ge.50 .and. &
+                .not.(params%ndiskdat.and.params%nagain.and.state%mtd_residual_ready)) call agccft8(params%nfa,params%nfb)
 
            if(.not.params%nagain) nutc=params%nutc
 

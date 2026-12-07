@@ -17181,6 +17181,16 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO-log som i MSHV-IC8TEM: søg, redigér, tilføj, slet, dubletter, statistik, ADIF/Cabrillo/EDI-eksport</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8 AGC-kompensering</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Som i JTDX (AGCc): udjævner starten og slutningen af FT8-perioden, når radioens AGC har sænket dem (stærke signaler, slutningen af din egen udsendelse). Lad den være slået fra, hvis radioens AGC er slået fra.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

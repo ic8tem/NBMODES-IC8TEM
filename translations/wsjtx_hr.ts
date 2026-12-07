@@ -16015,6 +16015,16 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Dnevnik QSO-a kao u MSHV-IC8TEM: traženje, uređivanje, dodavanje, brisanje, duplikati, statistika, izvoz ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8 AGC kompenzacija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Kao u JTDX-u (AGCc): izjednačuje početak i kraj FT8 razdoblja kada ih je AGC radija spustio (jaki signali, kraj vlastitog odašiljanja). Ostavite isključeno ako je AGC radija isključen.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
