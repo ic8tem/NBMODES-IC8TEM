@@ -1,6 +1,6 @@
 # NBMODES-IC8TEM – commit mancanti
 
-Elenco di tutti i commit ancora da fare (aggiornato 6/12 sera: voci 14, 15, 32, 35 fatte e 29, 46 in parte sul ramo `cloud-claude`; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
+Elenco di tutti i commit ancora da fare (aggiornato 7/12 sera: voci 16, 17, 30, 33 fatte nella 1.4.0/1.4.1, voci 52-58 nuove dal confronto con JTDX 2.2.160 rc9 e dalle richieste del 7/12; prima: 6/12 sera voci 14, 15, 32, 35 fatte e 29, 46 in parte; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
 `git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
 
 Come leggere i riferimenti:
@@ -39,8 +39,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
 | 14 | ~~Traduzioni delle stringhe nuove nelle 19 lingue straniere~~ FATTA 6/12 (2af220b, cloud-claude) | media | `translations/wsjtx_*.ts`, `tools/update-translations.py` |
 | 15 | ~~FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero~~ FATTA 6/12 (13dbbd3 + 32d089f) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmSetFt8Activity`/`nbmSetupAircraft`/`nbmActivityCheckWindow` |
-| 16 | Modi per regolamento applicati davvero + estratto ADIF del mercoledì | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun`, `widgets/mainwindow.cpp` `set_mode`, `widgets/mainwindow_band.cpp` |
-| 17 | Pillola EME nelle bande (solo Q65/JT65, airscatter spento) | breve | `widgets/NbmStrips.cpp`, `widgets/mainwindow.cpp` (pillole), `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft` |
+| 16 | ~~Modi per regolamento applicati davvero + estratto ADIF del mercoledì~~ FATTA 7/12 (1.4.0): avviso all'avvio della TX ed estratto FT8Activity_<data>.adi; aperta la domanda «solo avviso o blocco» | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun`, `widgets/mainwindow.cpp` `set_mode`, `widgets/mainwindow_band.cpp` |
+| 17 | ~~Pillola EME nelle bande (solo Q65/JT65, airscatter spento)~~ FATTA 7/12 (1.4.0) | breve | `widgets/NbmStrips.cpp`, `widgets/mainwindow.cpp` (pillole), `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft` |
 | 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
 | 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
 | 20 | Margini vuoti ai lati di Attività di banda | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
@@ -53,10 +53,10 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
 | 28 | V1 impostazioni che non perdono chiavi (verifica) | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
 | 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
-| 30 | V4 errori di rete nel riquadro Stato, niente popup | media | `widgets/mainwindow.cpp` `networkError`, `Network/PSKReporter.*`, `widgets/mainwindow_nbmlayout.cpp` |
+| 30 | ~~V4 errori di rete nel riquadro Stato, niente popup~~ FATTA 7/12 (84016b6 + d7abd35, 1.4.0/1.4.1); resta il controllo degli indirizzi a fine modifica | media | `widgets/mainwindow.cpp` `networkError`, `Network/PSKReporter.*`, `widgets/mainwindow_nbmlayout.cpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 32 | ~~V6 rotella sui campi solo dopo un clic~~ FATTA 6/12 (7fed7bf + 32d089f) | breve | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` `register_settings_focus_page` |
-| 33 | V7 righe nuove di serie aggiunte una volta sola | media | `models/FrequencyList.cpp`, `models/FrequencySuggestions.hpp`, `Configuration.cpp` |
+| 33 | ~~V7 righe nuove di serie aggiunte una volta sola~~ FATTA 7/12 (8dc3152, 1.4.0) | media | `models/FrequencyList.cpp`, `models/FrequencySuggestions.hpp`, `Configuration.cpp` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
 | 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
@@ -75,6 +75,13 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
 | 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
+| 52 | FT8 da JTDX rc9: compensazione AGC (AGCc) e DT center automatico — FATTA 7/12 (34e6fdc, cloud-claude), esce DOPO la 1.4.1 | media | `lib/ft8_engine_kernel.f90`, `lib/ft8var/agccft8.f90`, `widgets/mainwindow.cpp` |
+| 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
+| 54 | Passate SWL separate quando si e' solo in ascolto (JTDX nft8swlcycles) | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
+| 55 | Avviso dei blocchi audio persi (JTDX: decodifica comunque con almeno 46 blocchi su 52) | media | `Detector/Detector.cpp`, `widgets/mainwindow.cpp` `dataSink` |
+| 56 | Azzeramento fittizio del log valido anche per il «gia' lavorato» (7/12: «si soprattutto») | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
+| 57 | Finestra Log: invio a Club Log, LoTW ed eQSL (7/12: «ok inserisci») | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
+| 58 | Linux: Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e archivio portatile con Qt 5.15 e OpenSSL 3.5 propri — IN COMPILAZIONE 7/12 (1.4.1) | lunga | `packaging/archlinuxarm/`, `.github/workflows/nbmodes-archlinuxarm.yml` |
 
 ---
 
@@ -874,6 +881,11 @@ Non sono commit: restano da provare in aria, con hardware o a vista. Elencate pe
 ## Parte D – voci in coda già fatte (tolte da questo elenco)
 
 Verificate in `git log`:
+- 7/12 (1.4.1, ramo collaudo): Hamlib ramo 4.7 (4.7.3 in prova, correzioni K3/K3S); Notifiche come JTDX con serie
+  chiara/scura; vista compatta 2x3 con ☰ Operativi; righe di decodifica in stile JTDX con «Mostra DX»; finestra Log
+  come MSHV-IC8TEM; importazione ADIF senza doppioni; RX che segue il DX; file delle impostazioni di serie; JTTY tolto
+  dall'ini; MSK144: ping di WSJT-X subito, decodifica automatica dei ping appena finiti, decodifiche dei clic in
+  Attivita' di banda, pannello «Periodo precedente», 0 dB mobile sulla barra MS;
 - voci brevi del 5/12: ripetizioni poi CQ, avvisi sonori mai, F Tol MSK144 al massimo (a7f89c534); fase tardiva
   automatica, periodo MSK144 per banda e Sh spenti erano già nel codice;
 - schermi piccoli sotto 1600x900 (72505caec, 836f0b0b2) e scelta Schermo automatico/piccolo/normale (70dc37546);
