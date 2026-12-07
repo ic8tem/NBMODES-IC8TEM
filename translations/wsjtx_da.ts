@@ -17887,6 +17887,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>coming in the next versions</source>
         <translation>kommer i de næste versioner</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>ingen tidligere periode endnu</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

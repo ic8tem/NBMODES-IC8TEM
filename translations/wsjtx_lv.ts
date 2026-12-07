@@ -16582,6 +16582,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>coming in the next versions</source>
         <translation>būs nākamajās versijās</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>iepriekšējā perioda vēl nav</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

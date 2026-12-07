@@ -16709,6 +16709,11 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>coming in the next versions</source>
         <translation>sonraki sürümlerde gelecek</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>henüz önceki periyot yok</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

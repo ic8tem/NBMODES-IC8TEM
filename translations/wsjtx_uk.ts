@@ -16657,6 +16657,11 @@ Split operation is off: transmission refused</source>
         <source>coming in the next versions</source>
         <translation>з&apos;явиться в наступних версіях</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>попереднього періоду ще немає</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>

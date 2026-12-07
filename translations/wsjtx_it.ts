@@ -18545,6 +18545,11 @@ Controlla l&apos;antenna</translation>
         <source>aircraft aligned with the path but not high enough</source>
         <translation>aerei allineati col percorso ma non abbastanza alti</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>no previous period yet</source>
+        <translation>nessun periodo precedente ancora</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
