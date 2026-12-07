@@ -45,6 +45,8 @@ build() {
     --without-perl-binding --without-python-binding --without-tcl-binding --without-lua-binding
   make
   make DESTDIR="$srcdir/hamlib-stage" install
+  # il hamlib.pc installato punta a /opt/... (dove sara' dopo l'installazione): per compilare deve puntare alla copia qui
+  sed -i "s|^prefix=.*|prefix=$srcdir/hamlib-stage$_prefix|" "$srcdir/hamlib-stage$_prefix/lib/pkgconfig/hamlib.pc"
 
   cd "$srcdir"
   local src
