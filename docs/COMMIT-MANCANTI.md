@@ -3,7 +3,8 @@
 Elenco di tutti i commit ancora da fare (aggiornato 7/12 sera: voci 16, 17, 30, 33 fatte nella 1.4.0/1.4.1, voci 52-58 nuove dal confronto con JTDX 2.2.160 rc9 e dalle richieste del 7/12; prima: 6/12 sera voci 14, 15, 32, 35 fatte e 29, 46 in parte; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
 `git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
 
-Codici: tutte le voci hanno un numero, in ordine (7/12: la voce «B» del benchmark dei decoder e' diventata 59, la voce
+Codici: tutte le voci hanno un numero, in ordine (7/12 sera: aggiunte 61 Qt6, 62 segnalazione DX HF multimodo, 63 X8, i
+lavori lunghi rimasti fuori dall'elenco; 7/12: la voce «B» del benchmark dei decoder e' diventata 59, la voce
 «VC» della vista compatta e' diventata 60; gli altri numeri restano quelli citati nei commit).
 
 Come leggere i riferimenti:
@@ -79,6 +80,8 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
 
+| 63 | X8 collaboratori l-papadopol e IZ0JNY (in attesa della loro conferma su GitHub; niente codice finche' non rispondono) | breve | — |
+
 Resti di voci gia' fatte, senza collaudo in aria: voce 30 (controllo degli indirizzi a fine modifica), voce 60
 (vista compatta: i punti di «Vista compatta: cosa manca»).
 
@@ -115,6 +118,9 @@ e, dove serve, sul PC vecchio).
 | 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
+
+| 61 | Portare NBMODES a Qt6 (Arch e altre distribuzioni non hanno piu' Qt5; oggi Linux porta la sua Qt 5.15) — stima: settimane; Windows 7 non funzionerebbe piu' | lunga | tutto il programma: `CMakeLists.txt`, `widgets/`, `Audio/`, `Network/` (QAudio, QRegExp, QTextCodec...) |
+| 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX» (REQUISITI T3 0%, T2 manca la segnalazione) — stima: settimane | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
 
 Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con 46 blocchi audio su 52, come JTDX).
 
