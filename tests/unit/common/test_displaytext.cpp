@@ -21,6 +21,7 @@
 #include <QToolButton>
 #include <QTranslator>
 
+#include <cstdio>
 #include <memory>
 
 #include "commons.h"
@@ -568,8 +569,12 @@ private slots:
     QVERIFY (page.save ());
     QCOMPARE (settings_->value ("NBM/Notify/Inverse").toBool (), true);
     QCOMPARE (settings_->value ("NBM/Notify/MarkMyCall").toBool (), true);
-    // revisione C13: il colore «altro messaggio standard» non scelto non si salva (segue il tema)
-    QVERIFY (!settings_->contains ("NBM/Notify/OtherStdColor"));
+    // IC8TEM-Claude (7/12, serie chiara/scura come JTDX): il colore «altro messaggio standard» segue il tema
+    // attraverso le due serie (al cambio di tema la serie giusta torna nella chiave in uso), quindi ora si salvano
+    // tutte e due e la chiave in uso; prima (revisione C13) quella in uso restava vuota
+    QVERIFY (settings_->contains ("NBM/Notify/Set/light/OtherStdColor"));
+    QVERIFY (settings_->contains ("NBM/Notify/Set/dark/OtherStdColor"));
+    QVERIFY (settings_->contains ("NBM/Notify/OtherStdColor"));
   }
 
   void japaneseCatalogPreservesDecodeFacts ()
@@ -1279,6 +1284,29 @@ private slots:
   }
 };
 
-QTEST_MAIN (TestDisplayText)
+// IC8TEM-Claude (7/12): la CI Windows non mostra l'uscita standard di QtTest (test «Failed» senza spiegazione):
+// come test_hamlib_transceiver, il rapporto va anche in un file e viene ristampato su stderr
+int main (int argc, char * argv[])
+{
+  int rc = -1;
+  {
+    QApplication app {argc, argv};
+    app.setAttribute (Qt::AA_Use96Dpi, true);
+    TestDisplayText tc;
+    QTEST_SET_MAIN_SOURCE_PATH
+    auto const report = QDir::temp ().absoluteFilePath (QStringLiteral ("nbm_test_displaytext.txt"));
+    QStringList args;
+    for (int i = 0; i < argc; ++i) args << QString::fromLocal8Bit (argv[i]);
+    args << QStringLiteral ("-o") << report + QStringLiteral (",txt") << QStringLiteral ("-o") << QStringLiteral ("-,txt");
+    rc = QTest::qExec (&tc, args);
+    QFile file {report};
+    if (file.open (QIODevice::ReadOnly))
+      std::fprintf (stderr, "Rapporto QtTest\n%s\n", file.readAll ().constData ());
+    else
+      std::fprintf (stderr, "Rapporto QtTest non trovato (%s)\n", qPrintable (report));
+    std::fflush (stderr);
+  }
+  return rc;
+}
 
 #include "test_displaytext.moc"
