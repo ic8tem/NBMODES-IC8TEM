@@ -70,6 +70,7 @@ namespace nbm
     connect (socket_, &QAbstractSocket::errorOccurred, this, [this] (QAbstractSocket::SocketError) {
         LOG_INFO ("DX cluster " << current_ << ": " << socket_->errorString ());
         Q_EMIT stateChanged (tr ("error: %1").arg (socket_->errorString ()));
+        Q_EMIT problem (socket_->errorString ());
         if (socket_->state () == QAbstractSocket::UnconnectedState) onDisconnected ();
       });
     connect (retry_, &QTimer::timeout, this, [this] {
@@ -117,6 +118,7 @@ namespace nbm
     if (isConnected ()) socket_->write ("bye\r\n");
     socket_->disconnectFromHost ();
     Q_EMIT stateChanged (tr ("disconnected"));
+    Q_EMIT healthy ();   // IC8TEM-Claude (7/12, voce 30): scollegato a mano = nessun errore da mostrare
   }
 
   void ClusterClient::onConnected ()
@@ -149,6 +151,7 @@ namespace nbm
                       << " volte). Se un altro programma usa lo stesso nominativo su questo cluster, i due si scalzano a vicenda: "
                          "usa un SSID diverso (es. " << settings_.callsign.toStdString () << "-2)");
             Q_EMIT stateChanged (tr ("closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)").arg (settings_.callsign));
+            Q_EMIT problem (tr ("closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)").arg (settings_.callsign));
           }
         LOG_INFO ("DX cluster: nuovo tentativo tra " << wait << " s (tentativo " << failures_ << ")");
         retry_->start (int (wait * 1000));
@@ -197,6 +200,7 @@ namespace nbm
             for (auto const& c : queued) sendCommand (c);
           });
         Q_EMIT stateChanged (tr ("connected as %1").arg (settings_.callsign));
+        Q_EMIT healthy ();
         return;
       }
     if (pending.contains ("password:") && !settings_.password.isEmpty ())
@@ -230,6 +234,7 @@ namespace nbm
         bannedUntilMs_ = until;
         LOG_WARN ("DX cluster " << current_ << ": il server blocca gli accessi per " << secs << " s (troppi collegamenti ravvicinati): si riprova dopo");
         Q_EMIT stateChanged (tr ("the server blocks logins for %1 s: retrying later").arg (secs));
+        Q_EMIT problem (tr ("the server blocks logins for %1 s: retrying later").arg (secs));
       }
   }
 }

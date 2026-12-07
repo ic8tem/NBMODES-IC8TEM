@@ -624,8 +624,10 @@ codice) e quelle già fatte, tolte dall'elenco.
 
 ### 30. V4 errori di rete nel riquadro Stato, mai un popup a ogni invio
 - **FATTA in parte 7/12** (cloud-claude): UDP, N1MM e PSK Reporter vanno nella riga Rete (ora, ultimo riuscito per
-  N1MM, «Riconnetti»), niente popup; `nbmNetProblem`/`nbmNetOk`/`nbmNetReconnect`. Restano: cluster e server rigctld
-  nella riga Rete, controllo degli indirizzi con editingFinished.
+  N1MM, «Riconnetti»), niente popup; `nbmNetProblem`/`nbmNetOk`/`nbmNetReconnect`.
+- **Seconda parte FATTA 7/12**: DX cluster (segnali `ClusterClient::problem`/`healthy`), server rigctld e TCI nella
+  riga Rete; all'avvio una porta occupata non apre piu' il popup; «Riconnetti» riprova rigctld/TCI accesi e il
+  cluster. Resta: controllo degli indirizzi con editingFinished.
 - **Fonte**: «nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante Riconnetti, mai un popup a ogni
   invio; indirizzi e porte controllati … (editingFinished)».
 - **Situazione**:

@@ -3229,17 +3229,30 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setChecked (m_settings->value ("NBM/RigctldServer", false).toBool ());
     act->setToolTip (tr ("Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: "
                          "they read and set NBMODES' frequency without opening the radio's CAT port. PTT stays with NBMODES."));
-    connect (act, &QAction::toggled, this, [this, port, act] (bool on) {
+    // IC8TEM-Claude (7/12, voce 30 seconda parte): l'esito va anche nella riga Rete; all'avvio niente popup
+    auto const source = QStringLiteral ("rigctld 127.0.0.1:%1").arg (port);
+    connect (act, &QAction::toggled, this, [this, port, act, source] (bool on) {
         m_settings->setValue ("NBM/RigctldServer", on);
-        if (!on) {m_nbmRigctl->stop (); return;}
+        if (!on) {m_nbmRigctl->stop (); m_nbmNetIssues.remove (source); nbmRefreshMockup (); return;}
         if (!m_nbmRigctl->start (port))
           {
             act->setChecked (false);
+            nbmNetProblem (source, tr ("Port %1 is already in use (is another rigctld running?)").arg (port));
             nbmShowError (tr ("rigctld server"), tr ("Port %1 is already in use (is another rigctld running?)").arg (port));
           }
+        else nbmNetOk (source);
       });
     ui->menuTools->addAction (act);
-    if (act->isChecked ()) m_nbmRigctl->start (port);
+    if (act->isChecked ())
+      {
+        if (m_nbmRigctl->start (port)) nbmNetOk (source);
+        else
+          {
+            // la voce si spegne (la scelta salvata resta accesa: «Riconnetti» riprova la porta)
+            {QSignalBlocker b {act}; act->setChecked (false);}
+            nbmNetProblem (source, tr ("Port %1 is already in use (is another rigctld running?)").arg (port));
+          }
+      }
   }
 
   // R7: server TCI per i programmi che parlano solo TCI (Strumenti), spento di serie.
@@ -3261,17 +3274,29 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setChecked (m_settings->value ("NBM/TciServer", false).toBool ());
     act->setToolTip (tr ("Programs that only speak TCI connect here: they read and set NBMODES' frequency. "
                          "Transmission stays with NBMODES."));
-    connect (act, &QAction::toggled, this, [this, port, act] (bool on) {
+    auto const source = QStringLiteral ("TCI 127.0.0.1:%1").arg (port);   // IC8TEM-Claude (7/12, voce 30)
+    connect (act, &QAction::toggled, this, [this, port, act, source] (bool on) {
         m_settings->setValue ("NBM/TciServer", on);
-        if (!on) {m_nbmTciServer->stop (); return;}
+        if (!on) {m_nbmTciServer->stop (); m_nbmNetIssues.remove (source); nbmRefreshMockup (); return;}
         if (!m_nbmTciServer->start (port))
           {
             act->setChecked (false);
+            nbmNetProblem (source, tr ("Port %1 is already in use").arg (port));
             nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (port));
           }
+        else nbmNetOk (source);
       });
     ui->menuTools->addAction (act);
-    if (act->isChecked ()) m_nbmTciServer->start (port);
+    if (act->isChecked ())
+      {
+        if (m_nbmTciServer->start (port)) nbmNetOk (source);
+        else
+          {
+            // la voce si spegne (la scelta salvata resta accesa: «Riconnetti» riprova la porta)
+            {QSignalBlocker b {act}; act->setChecked (false);}
+            nbmNetProblem (source, tr ("Port %1 is already in use").arg (port));
+          }
+      }
   }
 
   // G4 popup 5, 10, 11: DX cluster
@@ -4549,6 +4574,14 @@ void MainWindow::nbmNetReconnect ()
   m_nbmNetIssues.clear ();
   // stessa ricerca del server UDP del vecchio «Riprova»; PSK Reporter riapre la connessione al prossimo spot
   m_messageClient->set_server (m_config.udp_server_name (), m_config.udp_interface_names ());
+  // IC8TEM-Claude (7/12, voce 30 seconda parte): i server rigctld e TCI accesi ma non partiti riprovano la porta;
+  // il cluster si ricollega se doveva essere collegato
+  if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActRigctld")))
+    if (m_settings->value ("NBM/RigctldServer", false).toBool () && !a->isChecked ()) a->setChecked (true);
+  if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActTci")))
+    if (m_settings->value ("NBM/TciServer", false).toBool () && !a->isChecked ()) a->setChecked (true);
+  if (m_nbmCluster && m_settings->value ("NBM/Cluster/Connected", false).toBool () && !m_nbmCluster->isConnected ())
+    m_nbmCluster->connectToCluster ();
   nbmRefreshMockup ();
 }
 
@@ -7573,6 +7606,12 @@ void MainWindow::nbmApplyClusterSettings ()
 void MainWindow::nbmSetupCluster ()
 {
   m_nbmCluster = new nbm::ClusterClient {this};
+  // IC8TEM-Claude (7/12, voce 30 seconda parte, IC8TEM: «errori di rete nel riquadro Stato»): il cluster nella riga
+  // Rete (prima lo stato si vedeva solo nella sua finestra); il cluster riprova da solo, «Riconnetti» toglie la riga
+  connect (m_nbmCluster, &nbm::ClusterClient::problem, this, [this] (QString const& e) {
+      nbmNetProblem (QStringLiteral ("DX cluster"), e);
+    });
+  connect (m_nbmCluster, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DX cluster"));});
   nbmApplyClusterSettings ();
   connect (m_nbmCluster, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});

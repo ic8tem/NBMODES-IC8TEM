@@ -59,6 +59,9 @@ namespace nbm
     Q_SIGNAL void spot (nbm::ClusterSpot const&);
     Q_SIGNAL void line (QString const&);
     Q_SIGNAL void stateChanged (QString const& state);
+    // IC8TEM-Claude (7/12, voce 30 seconda parte): per la riga Rete del riquadro Stato (senza leggere i testi tradotti)
+    Q_SIGNAL void problem (QString const& error);
+    Q_SIGNAL void healthy ();
 
   private:
     void onReadyRead ();
