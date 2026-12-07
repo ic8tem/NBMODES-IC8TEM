@@ -21,6 +21,7 @@
 #include <QSpinBox>
 #include <QInputDialog>
 #include <QLineEdit>
+#include "Network/MessageClient.hpp"
 #include "NbmBandRules.hpp"
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
@@ -4529,7 +4530,6 @@ void MainWindow::nbmNetProblem (QString const& source, QString const& error)
       LOG_WARN ("Rete: " << source.toStdString () << ": " << error.toStdString () << " (riga Rete del riquadro Stato)");
       showStatusMessage (tr ("Network: %1: %2").arg (source, error));
     }
-  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   nbmRefreshMockup ();
 }
 
