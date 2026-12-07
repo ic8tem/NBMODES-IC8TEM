@@ -317,6 +317,32 @@ QString DisplayText::nbmLineText (QTextBlock const& block)
   return nbm::jtdxLine::expand (t, block.blockFormat ().property (kNbmCompactProperty).toInt ());
 }
 
+// IC8TEM-Claude (7/12, IC8TEM: «in msk144 i ping che rilevi col metodo wsjt-x li voglio vedere subito»): le righe
+// di WSJT-X si mostrano appena decodificate col segno (W); quando MSHV (che decodifica il periodo dopo) trova lo
+// stesso ping, il segno della riga gia' scritta diventa (WM), senza una seconda riga. Si cercano le ultime e le
+// prime righe (anche con le decodifiche dall'alto).
+bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
+{
+  auto const tryBlock = [&] (QTextBlock const& b) {
+      auto const t = b.text ();
+      if (!t.startsWith (hms) || !t.contains (msg)) return false;
+      int const at = t.lastIndexOf (QStringLiteral ("(W)"));
+      if (at < 0) return false;
+      QTextCursor c {b};
+      c.setPosition (b.position () + at + 1);
+      c.setPosition (b.position () + at + 2, QTextCursor::KeepAnchor);
+      c.insertText (QStringLiteral ("WM"));
+      return true;
+    };
+  int n = 0;
+  for (auto b = document ()->lastBlock (); b.isValid () && n < 300; b = b.previous (), ++n)
+    if (tryBlock (b)) return true;
+  n = 0;
+  for (auto b = document ()->firstBlock (); b.isValid () && n < 300; b = b.next (), ++n)
+    if (tryBlock (b)) return true;
+  return false;
+}
+
 void DisplayText::captureClick (QMouseEvent const * event)
 {
   auto cursor = cursorForPosition (event->pos ());

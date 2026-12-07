@@ -1718,6 +1718,7 @@ private:
   struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};
   QList<NbmDualPing> m_nbmDualBuf;
   QString m_nbmDualUtc;
+  QList<NbmDualPing> m_nbmDualShown;   // IC8TEM-Claude (7/12): righe (W) gia' mostrate, per il segno (WM)
   QTimer * m_nbmDualTimer {nullptr};
   bool m_nbmDualFlushing {false};
   void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
