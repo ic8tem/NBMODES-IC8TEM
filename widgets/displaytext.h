@@ -3,6 +3,8 @@
 #define DISPLAYTEXT_H
 
 #include <QTextEdit>
+#include <QTextBlock>
+#include <QTextFormat>
 #include <QFont>
 #include <QHash>
 #include <QPair>
@@ -118,6 +120,14 @@ private:
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
   int m_nbmBlockMark {0};
+  // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
+  int m_nbmMarkerAt {-1};
+  QColor m_nbmMarkerBg;
+  int m_nbmCompact {0};
+  static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
+public:
+  static QString nbmLineText (QTextBlock const& block);
+private:
   QColor m_nbmMarkColor;   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32)
   // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)
   struct NbmLastLine {QString period; int freq; QTextCursor at;};

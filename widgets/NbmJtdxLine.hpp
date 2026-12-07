@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (7/12, IC8TEM: «la stampa delle decodifiche non deve essere secondo lo stile di wsjtx, ma secondo
+// lo stile di jtdx»): riga di decodifica come JTDX.
+//   - un solo spazio fra livello del segnale e DT, e uno solo dopo il segno del modo (~, +, #...);
+//   - dopo il messaggio: un carattere di controllo (sfondo = colore della notifica, dentro il pallino LoTW),
+//     poi il paese DXCC, poi la sigla a priori (a1..a9, q.., d, (L)) che WSJT-X scrive in fondo al messaggio.
+// La riga resta divisa dal separatore (nbsp) fra messaggio e aggiunte, come prima: il doppio clic legge solo la
+// parte prima del separatore. La riga compattata si riallarga con expand () prima di essere letta a colonne
+// fisse (DecodedText). Funzioni pure, provate da test_nbm_jtdx_line.
+#ifndef NBM_JTDX_LINE_HPP
+#define NBM_JTDX_LINE_HPP
+
+#include <QChar>
+#include <QRegularExpression>
+#include <QString>
+
+namespace nbm
+{
+  namespace jtdxLine
+  {
+    inline int padding (QString const& head) {return head.indexOf (QLatin1Char (' ')) > 4 ? 2 : 0;}
+
+    // un solo spazio fra dB e DT (solo col DT positivo: col segno meno i due campi si toccherebbero) e dopo il
+    // segno del modo. Torna i pezzi tolti: 1 = spazio prima del DT, 2 = spazio dopo il modo (0 = riga non di WSJT-X)
+    inline int compactHeader (QString * head)
+    {
+      int const p = padding (*head);
+      int const a = 8 + p, b = 21 + p;   // colonne di WSJT-X: spazio prima del DT, secondo spazio dopo il modo
+      if (head->size () <= b + 1 || head->at (a) != QLatin1Char (' ') || head->at (a - 1) == QLatin1Char (' ')
+          || head->at (b) != QLatin1Char (' ') || head->at (b - 1) != QLatin1Char (' ') || head->at (b + 1) == QLatin1Char (' '))
+        return 0;
+      int mask = 2;
+      head->remove (b, 1);
+      if (head->at (a + 1) == QLatin1Char (' ')) {head->remove (a, 1); mask |= 1;}
+      return mask;
+    }
+
+    // la riga compattata torna nelle colonne di WSJT-X (per DecodedText)
+    inline QString expand (QString line, int mask)
+    {
+      int const p = padding (line);
+      if (mask & 1) line.insert (8 + p, QLatin1Char (' '));
+      if ((mask & 2) && line.size () > 20 + p) line.insert (21 + p, QLatin1Char (' '));
+      return line;
+    }
+
+    struct Styled
+    {
+      QString text;
+      int marker {-1};   // posizione del carattere di controllo (-1 = nessuno)
+      int compact {0};   // pezzi tolti (compactHeader)
+    };
+
+    // line: riga come la prepara DisplayText (messaggio, poi nbsp e le aggiunte: paese, ✓PSK, ⊘ CQ…);
+    // lotw: pallino LoTW nel carattere di controllo
+    inline Styled style (QString const& line, bool lotw)
+    {
+      static QRegularExpression const hintRe {
+        QStringLiteral (R"(\s+((?:a[0-9]|q[0-9][0-9]?|d|\(L\))(?:\s+(?:a[0-9]|q[0-9][0-9]?|d|\(L\)))*)\s*$)")};
+      Styled out;
+      int const sep = line.indexOf (QChar::Nbsp);
+      QString head = (sep < 0 ? line : line.left (sep));
+      QString tail = sep < 0 ? QString {} : line.mid (sep + 1).trimmed ();
+      // pallino LoTW messo prima in fondo: ora sta nel carattere di controllo
+      if (tail.endsWith (QChar {0x25CF})) {tail.chop (1); tail = tail.trimmed (); lotw = true;}
+      QString hint;
+      auto const m = hintRe.match (head);
+      if (m.hasMatch () && m.capturedStart () > 22)
+        {
+          hint = m.captured (1).simplified ();
+          head = head.left (m.capturedStart ());
+        }
+      head = head.trimmed ();
+      out.compact = compactHeader (&head);
+      // il carattere di controllo in colonna, come JTDX: il messaggio occupa 37 caratteri (larghezza di WSJT-X)
+      int const width = (out.compact ? 20 : 22) + padding (head) + 37;   // stessa colonna anche col DT negativo
+      if (head.size () < width) head = head.leftJustified (width, QLatin1Char (' '));
+      out.text = head + QChar::Nbsp;
+      out.marker = out.text.size ();
+      out.text += lotw ? QChar {0x25CF} : QChar::Nbsp;
+      if (!tail.isEmpty ()) out.text += tail;
+      if (!hint.isEmpty ()) out.text += QLatin1Char (' ') + hint;
+      return out;
+    }
+  }
+}
+
+#endif

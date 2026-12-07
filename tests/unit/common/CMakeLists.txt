@@ -762,3 +762,10 @@ target_compile_definitions (test_nbm_defaults PRIVATE NBM_SOURCE_DIR="${CMAKE_SO
 target_link_libraries (test_nbm_defaults Qt5::Gui Qt5::Test)
 add_test (NAME test_nbm_defaults COMMAND test_nbm_defaults)
 set_tests_properties (test_nbm_defaults PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (7/12): riga di decodifica in stile JTDX
+add_executable (test_nbm_jtdx_line test_nbm_jtdx_line.cpp)
+target_include_directories (test_nbm_jtdx_line PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_jtdx_line wsjt_qt wsjt_fort_common Qt5::Test)
+add_test (NAME test_nbm_jtdx_line COMMAND test_nbm_jtdx_line)
+set_tests_properties (test_nbm_jtdx_line PROPERTIES TIMEOUT 30)

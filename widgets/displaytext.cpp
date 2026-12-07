@@ -1,4 +1,5 @@
 #include "displaytext.h"
+#include "NbmJtdxLine.hpp"
 #include <QAbstractTextDocumentLayout>
 #include <QPainter>
 
@@ -99,7 +100,7 @@ DisplayText::DisplayText(QWidget *parent)
       // IC8TEM-Claude (5/12, Tx1 dal clic destro): prima le voci «Chiama con...», poi quelle del cluster
       if (nbm_call_menu_hook_)
         {
-          auto const line = cursorForPosition (position).block ().text ();
+          auto const line = nbmLineText (cursorForPosition (position).block ());
           auto const before = menu->actions ().size ();
           auto * sep = menu->addSeparator ();
           nbm_call_menu_hook_ (menu, line);
@@ -111,7 +112,7 @@ DisplayText::DisplayText(QWidget *parent)
         }
       if (nbm_context_hook_)
         {
-          auto const line = cursorForPosition (position).block ().text ();
+          auto const line = nbmLineText (cursorForPosition (position).block ());
           menu->addSeparator ();
           nbm_context_hook_ (menu, line);
         }
@@ -308,11 +309,26 @@ void DisplayText::setContentFont(QFont const& font)
   updateReturnToLiveButton ();
 }
 
+// IC8TEM-Claude (7/12, stile JTDX): le righe compattate (un solo spazio fra dB e DT e dopo il segno del modo) si
+// rileggono nelle colonne di WSJT-X, cosi' doppio clic e menu del tasto destro le capiscono come prima
+QString DisplayText::nbmLineText (QTextBlock const& block)
+{
+  auto const t = block.text ();
+  return nbm::jtdxLine::expand (t, block.blockFormat ().property (kNbmCompactProperty).toInt ());
+}
+
 void DisplayText::captureClick (QMouseEvent const * event)
 {
   auto cursor = cursorForPosition (event->pos ());
-  pressed_line_ = cursor.block ().text ();
-  auto const click_position = cursor.position () - cursor.block ().position ();
+  pressed_line_ = nbmLineText (cursor.block ());
+  auto click_position = cursor.position () - cursor.block ().position ();
+  if (int const mask = cursor.block ().blockFormat ().property (kNbmCompactProperty).toInt ())
+    {
+      int const p = nbm::jtdxLine::padding (cursor.block ().text ());
+      if ((mask & 1) && click_position >= 8 + p) ++click_position;    // spazio rimesso prima del DT
+      if ((mask & 2) && click_position >= 21 + p) ++click_position;   // spazio rimesso dopo il segno del modo
+      click_position = std::min (click_position, int (pressed_line_.size ()));
+    }
   cursor.select (QTextCursor::WordUnderCursor);
   pressed_word_ = cursor.selectedText ();
   auto token_start = click_position;
@@ -525,6 +541,30 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
         }
     }
   cursor.insertText(text.mid (text_index), format);
+  // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo col colore della notifica e riga compattata
+  if (m_nbmMarkerAt >= 0 || m_nbmCompact)
+    {
+      auto block = cursor.block ();
+      if (m_nbmCompact)
+        {
+          QTextCursor bc {block};
+          auto bf = block.blockFormat ();
+          bf.setProperty (kNbmCompactProperty, m_nbmCompact);
+          bc.setBlockFormat (bf);
+        }
+      if (m_nbmMarkerAt >= 0 && m_nbmMarkerAt < block.length () - 1 && m_nbmMarkerBg.isValid ())
+        {
+          QTextCursor mc {block};
+          mc.setPosition (block.position () + m_nbmMarkerAt);
+          mc.setPosition (block.position () + m_nbmMarkerAt + 1, QTextCursor::KeepAnchor);
+          QTextCharFormat mf;
+          mf.setBackground (m_nbmMarkerBg);
+          mc.mergeCharFormat (mf);
+        }
+    }
+  m_nbmMarkerAt = -1;
+  m_nbmCompact = 0;
+  m_nbmMarkerBg = QColor {};
 
   // position so viewport scrolled to left
   cursor.movePosition (QTextCursor::StartOfLine);
@@ -1119,12 +1159,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             }
         }
     }
-  if (nbmLotwDot)
+  // IC8TEM-Claude (7/12, IC8TEM: «la stampa delle decodifiche … secondo lo stile di jtdx»): il pallino LoTW sta
+  // nel carattere di controllo (nbm::jtdxLine::style, piu' sotto); fuori dai modi di stile JTDX resta in fondo
+  bool const nbmJtdxStyle = mode == "FT8" || mode == "FT4" || mode == "Q65" || mode == "JT65" || mode == "FST4";
+  if (nbmLotwDot && !nbmJtdxStyle)
     {
-      // pallino in fondo alla riga, subito dopo il testo: con una colonna fissa finiva oltre il
-      // bordo del pannello e serviva la barra di scorrimento (rc4d)
-      // il pallino deve stare dopo il separatore (nbsp) delle aggiunte, altrimenti il doppio clic
-      // lo legge come parola del messaggio e non ricopia nominativo e locatore (30/11)
+      // pallino in fondo alla riga, dopo il separatore (nbsp) delle aggiunte (30/11)
       message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ●") : QString {QChar::Nbsp} + QStringLiteral (" ●"));
     }
   // stesso mittente nello stesso periodo e sulla stessa frequenza (±10 Hz): due decodifiche diverse
@@ -1206,7 +1246,17 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         return true;
       }
   }
-  insertText (message.trimmed (), bg, fg, decodedText.call (), dxCall);
+  if (nbmJtdxStyle)
+    {
+      // carattere di controllo dopo il messaggio: sfondo col colore della notifica, dentro il pallino LoTW;
+      // poi paese DXCC e sigla a priori (a1..a9, (L)); un solo spazio fra dB e DT e dopo il segno del modo
+      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot);
+      message = st.text;
+      m_nbmMarkerAt = st.marker;
+      m_nbmMarkerBg = bg;
+      m_nbmCompact = st.compact;
+    }
+  insertText (nbmJtdxStyle ? message : message.trimmed (), bg, fg, decodedText.call (), dxCall);
   if (!decodesFromTop ()) nbmRemember ();
   return true;
 }

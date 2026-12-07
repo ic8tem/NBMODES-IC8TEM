@@ -886,3 +886,12 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   IC8TEM, tutte obbligatorie (valgono anche per chi aggiorna).
 - Da fare nelle revisioni dopo: le altre impostazioni lette all'avvio dai controlli (filtri, menu): vanno
   applicate prima della lettura delle impostazioni, se no l'uscita del programma le riscrive.
+
+## Righe di decodifica in stile JTDX (7/12)
+
+- IC8TEM: «la stampa delle decodifiche non deve essere secondo lo stile di wsjtx, ma secondo lo stile di jtdx».
+- FT8, FT4, Q65, JT65, FST4: un solo spazio fra dB e DT (col DT negativo resta uno spazio prima del segno meno) e
+  dopo il segno del modo; dopo il messaggio, in colonna, un carattere di controllo con lo sfondo del colore della
+  notifica e dentro il pallino LoTW; poi il paese DXCC e la sigla a priori (a1..a9, q, d, (L)).
+- La riga resta leggibile dal doppio clic e dal menu del tasto destro: si rimettono gli spazi tolti
+  (proprieta' del blocco) prima della lettura a colonne fisse.
