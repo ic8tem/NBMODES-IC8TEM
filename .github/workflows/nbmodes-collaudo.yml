@@ -62,6 +62,10 @@ jobs:
             regolamento ed estratto ADIF della serata; errori di rete (UDP, N1MM, PSK Reporter, cluster, rigctld,
             TCI) nella riga Rete del riquadro Stato con «Riconnetti», senza popup; frequenze nuove di serie
             aggiunte una volta sola; potenza azzerata se la lettura dalla radio fallisce; JTTY tolto dall'ini.
+          - IMPOSTAZIONI DI SERIE (defaults/nbmodes-defaults.ini, revisione 1: colori e scelte delle Notifiche dal
+            JTDX.ini di IC8TEM), applicate una volta anche a chi aggiorna, con copia dell'ini e elenco delle voci.
+          - RX SEGUE IL DX che si sposta (FT8/FT4/Q65/FST4): la sua riga va sempre a destra.
+          - VISTA COMPATTA: pulsanti grandi in una griglia 2x3.
 
           1.4.0 (6/12 sera). Nuovo dalla 1.3.32:
           - TRADUZIONI delle stringhe nuove in 19 lingue; MANUALE NBMODES dentro il programma (Aiuto > Manuale
