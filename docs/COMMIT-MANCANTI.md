@@ -79,7 +79,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
 | 54 | Passate SWL separate quando si e' solo in ascolto (JTDX nft8swlcycles) | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
 | 55 | Avviso dei blocchi audio persi (JTDX: decodifica comunque con almeno 46 blocchi su 52) | media | `Detector/Detector.cpp`, `widgets/mainwindow.cpp` `dataSink` |
-| 56 | Azzeramento fittizio del log valido anche per il «gia' lavorato» (7/12: «si soprattutto») | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
+| 56 | ~~Azzeramento fittizio del log valido anche per il «gia' lavorato»~~ FATTA 7/12 (d97cab3, cloud-claude) | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
 | 57 | Finestra Log: invio a Club Log, LoTW ed eQSL (7/12: «ok inserisci») | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
 | 58 | Linux: Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e archivio portatile con Qt 5.15 e OpenSSL 3.5 propri — IN COMPILAZIONE 7/12 (1.4.1) | lunga | `packaging/archlinuxarm/`, `.github/workflows/nbmodes-archlinuxarm.yml` |
 
