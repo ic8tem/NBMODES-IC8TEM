@@ -4,6 +4,10 @@
 name: NBMODES-IC8TEM Arch Linux ARM
 
 on:
+  # prova da sola quando cambia il pacchetto (il dispatch manuale vale solo dal ramo principale)
+  push:
+    branches: [cloud-claude]
+    paths: ['packaging/archlinuxarm/**', '.github/workflows/nbmodes-archlinuxarm.yml']
   workflow_dispatch:
     inputs:
       version:
@@ -28,7 +32,7 @@ jobs:
           fetch-depth: 1
       - name: Sorgente per makepkg
         env:
-          NBM_VERSION: ${{ inputs.version }}
+          NBM_VERSION: ${{ inputs.version || '1.4.1-prova' }}
         run: |
           set -euo pipefail
           pkgver=$(sed -n 's/^pkgver=//p' packaging/archlinuxarm/PKGBUILD)
@@ -39,7 +43,7 @@ jobs:
           ls -l pkg
       - name: makepkg in Arch Linux ARM
         env:
-          NBM_VERSION: ${{ inputs.version }}
+          NBM_VERSION: ${{ inputs.version || '1.4.1-prova' }}
         run: |
           set -euo pipefail
           docker run --rm --platform linux/arm64 -e NBM_VERSION -v "$PWD/pkg:/pkg" gomasy/archlinuxarm:latest bash -euo pipefail -c '
