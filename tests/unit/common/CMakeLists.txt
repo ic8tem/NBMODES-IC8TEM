@@ -747,3 +747,10 @@ target_include_directories (test_nbm_jtdx_notify_import PRIVATE ${CMAKE_SOURCE_D
 target_link_libraries (test_nbm_jtdx_notify_import Qt5::Gui Qt5::Test)
 add_test (NAME test_nbm_jtdx_notify_import COMMAND test_nbm_jtdx_notify_import)
 set_tests_properties (test_nbm_jtdx_notify_import PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (7/12): due serie di colori della scheda Notifiche
+add_executable (test_nbm_notify_colors test_nbm_notify_colors.cpp)
+target_include_directories (test_nbm_notify_colors PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_notify_colors wsjt_qt Qt5::Test)
+add_test (NAME test_nbm_notify_colors COMMAND test_nbm_notify_colors)
+set_tests_properties (test_nbm_notify_colors PROPERTIES TIMEOUT 30)

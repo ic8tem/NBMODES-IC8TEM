@@ -24390,6 +24390,36 @@ Elija Reintentar después de cerrar la otra instancia.</translation>
         <source>Worked one</source>
         <translation>Ya trabajado</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Serie de colores a modificar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>tema claro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>tema oscuro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES usa por sí solo la serie del tema en uso; la otra se guarda para cuando cambies de tema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Colores predeterminados</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Vuelve a los colores de serie de la serie elegida (Cancelar descarta)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

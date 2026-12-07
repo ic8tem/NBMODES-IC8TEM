@@ -23599,6 +23599,36 @@ Po zamknięciu drugiej instancji wybierz Ponów.</translation>
         <source>Worked one</source>
         <translation>Zrobiony</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Zestaw kolorów do edycji:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>jasny motyw</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>ciemny motyw</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES sam używa zestawu bieżącego motywu; drugi zostaje na zmianę motywu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Kolory domyślne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Powrót do domyślnych kolorów wybranego zestawu (Anuluj odrzuca)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

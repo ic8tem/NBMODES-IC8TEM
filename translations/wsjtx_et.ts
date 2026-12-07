@@ -23058,6 +23058,36 @@ Vali Proovi uuesti pärast teise eksemplari sulgemist.</translation>
         <source>Worked one</source>
         <translation>Töötatud</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Muudetav värvikomplekt:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>hele teema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>tume teema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES kasutab ise kasutusel oleva teema komplekti; teine jääb teema vahetamiseks alles</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Vaikevärvid</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Tagasi valitud komplekti vaikevärvidele (Loobu tühistab)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

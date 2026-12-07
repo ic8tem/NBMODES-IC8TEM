@@ -89,6 +89,18 @@ namespace nbm
     QMap<int, QLabel *> otherSwatches_;   // tipo -> anteprima «altro messaggio standard»
     QLabel * workedOther_;
     QColor otherStd_;
+    // IC8TEM-Claude (7/12, bozzetto approvato): due serie di colori (tema chiaro / tema scuro) come JTDX
+    bool liveDark_ {false};                       // tema in uso: la sua serie e' items_
+    bool editDark_ {false};                       // serie che si sta modificando
+    DecodeHighlightingModel::HighlightItems otherItems_;   // serie dell'altro tema
+    QColor workedSet_[2];                         // [0] chiaro, [1] scuro
+    QColor otherStdSet_[2];
+    class QRadioButton * lightSet_ {nullptr};
+    class QRadioButton * darkSet_ {nullptr};
+    DecodeHighlightingModel::HighlightItems& editItems () {return editDark_ == liveDark_ ? items_ : otherItems_;}
+    DecodeHighlightingModel::HighlightItems const& editItems () const {return editDark_ == liveDark_ ? items_ : otherItems_;}
+    void switchSet (bool dark);
+    void resetSet ();
     bool otherStdChosen_ {false};   // colore scelto dall'operatore (se no segue il tema)
   };
 }

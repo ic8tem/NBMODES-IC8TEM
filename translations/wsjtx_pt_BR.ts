@@ -23076,6 +23076,36 @@ Escolha Tentar novamente depois de fechar a outra instância.</translation>
         <source>Worked one</source>
         <translation>Já trabalhado</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Conjunto de cores a editar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>tema claro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>tema escuro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>O NBMODES usa sozinho o conjunto do tema em uso; o outro fica guardado para quando você mudar de tema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Cores padrão</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Volta às cores padrão do conjunto escolhido (Cancelar descarta)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

@@ -24195,6 +24195,36 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <source>Worked one</source>
         <translation>交信済み</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>編集する色セット:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>ライトテーマ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>ダークテーマ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES は使用中のテーマのセットを自動で使います。もう一方はテーマを変えたときのために保存されます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>標準の色</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>選んだセットの標準色に戻します(キャンセルで破棄)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmNotifyPage.hpp"
 #include "logbook/NbmNotify.hpp"
+#include "NbmNotifyColors.hpp"
 
 #include <QCheckBox>
 #include <QColorDialog>
@@ -10,6 +11,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QRadioButton>
 #include <QSettings>
 #include <QVBoxLayout>
 #include <algorithm>
@@ -177,6 +179,24 @@ namespace nbm
     g->setColumnStretch (4, 1);
     outer->addWidget (box);
 
+    // IC8TEM-Claude (7/12, bozzetto approvato): quale serie di colori si modifica (chiaro/scuro) e predefiniti
+    {
+      auto * h = new QHBoxLayout;
+      h->addWidget (new QLabel {tr ("Colour set to edit:"), this});
+      lightSet_ = new QRadioButton {tr ("light theme"), this};
+      darkSet_ = new QRadioButton {tr ("dark theme"), this};
+      lightSet_->setToolTip (tr ("NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme"));
+      darkSet_->setToolTip (lightSet_->toolTip ());
+      auto * reset = new QPushButton {tr ("Default colours"), this};
+      reset->setToolTip (tr ("Back to the standard colours of the chosen set (Cancel discards)"));
+      h->addWidget (lightSet_);
+      h->addWidget (darkSet_);
+      h->addStretch (1);
+      h->addWidget (reset);
+      outer->addLayout (h);
+      connect (darkSet_, &QRadioButton::toggled, this, [this] (bool dark) {switchSet (dark);});
+      connect (reset, &QPushButton::clicked, this, [this] {resetSet ();});
+    }
     // tabella dei colori: pulsante (sceglie il colore) e due anteprime come in JTDX
     auto * tips = new QLabel {tr ("Configuration tips: click a button to choose its colour"), this};
     tips->setWordWrap (true);   // IC8TEM-Claude (4/12, #14): va a capo sugli schermi stretti
@@ -269,7 +289,7 @@ namespace nbm
 
   QColor NotifyPage::colorOf (H type, bool background) const
   {
-    for (auto const& i : items_)
+    for (auto const& i : editItems ())
       if (i.type_ == type)
         {
           auto const& b = background ? i.background_ : i.foreground_;
@@ -280,7 +300,7 @@ namespace nbm
 
   void NotifyPage::setColor (H type, bool background, QColor const& c)
   {
-    for (auto& i : items_)
+    for (auto& i : editItems ())
       if (i.type_ == type) (background ? i.background_ : i.foreground_) = QBrush {c};
   }
 
@@ -295,22 +315,25 @@ namespace nbm
 
   void NotifyPage::refreshPreview ()
   {
-    QColor const cqFg = colorOf (H::CQ, false).isValid () ? colorOf (H::CQ, false) : palette ().text ().color ();
+    // IC8TEM-Claude (7/12): anteprime sul fondo della serie che si modifica (bianco o scuro), non della finestra
+    QColor const base = editDark_ ? QColor {0x1b, 0x1b, 0x1b} : QColor {Qt::white};
+    QColor const text = editDark_ ? QColor {0xe8, 0xe8, 0xe8} : QColor {Qt::black};
+    QColor const cqFg = colorOf (H::CQ, false).isValid () ? colorOf (H::CQ, false) : text;
     QColor const myFg = colorOf (H::MyCall, false).isValid () ? colorOf (H::MyCall, false) : QColor {Qt::red};
     // IC8TEM-Claude (4/12, C13): «inverti» scambia testo e sfondo (stessi ripieghi di displaytext);
     // le righe trasmesse non si invertono
-    auto sty = [this] (QColor bg, QColor fg, bool strike) {
+    auto sty = [this, base, text] (QColor bg, QColor fg, bool strike) {
         if (inverse_->isChecked ())
           {
-            QColor const nbg = fg.isValid () ? fg : palette ().text ().color ();
-            fg = bg.isValid () ? bg : palette ().base ().color ();
+            QColor const nbg = fg.isValid () ? fg : text;
+            fg = bg.isValid () ? bg : base;
             bg = nbg;
           }
-        return swatchStyle (bg, fg, strike);
+        return swatchStyle (bg.isValid () ? bg : base, fg, strike);
       };
     bool const potential = potential_->isChecked ();
     bool const asMarker = markOther_->isChecked ();
-    txSwatch_->setStyleSheet (swatchStyle (colorOf (H::Tx, true), colorOf (H::Tx, false).isValid () ? colorOf (H::Tx, false) : cqFg, false));
+    txSwatch_->setStyleSheet (swatchStyle (colorOf (H::Tx, true).isValid () ? colorOf (H::Tx, true) : base, colorOf (H::Tx, false).isValid () ? colorOf (H::Tx, false) : cqFg, false));
     cqText_->setStyleSheet (sty ({}, cqFg, false));
     myText_->setStyleSheet (sty ({}, myFg, false));
     otherText_->setVisible (potential);
@@ -366,6 +389,28 @@ namespace nbm
   void NotifyPage::bindRr73 (QCheckBox * target)
   {
     mirror (rr73_, target);
+  }
+
+  void NotifyPage::switchSet (bool dark)
+  {
+    if (dark == editDark_) return;
+    workedSet_[editDark_] = workedColor_;
+    otherStdSet_[editDark_] = otherStd_;
+    editDark_ = dark;
+    workedColor_ = workedSet_[dark];
+    otherStd_ = otherStdSet_[dark];
+    refreshPreview ();
+  }
+
+  void NotifyPage::resetSet ()
+  {
+    auto& items = editItems ();
+    items = notifyColors::withPreset (items, DecodeHighlightingModel::nbm_color_preset (editDark_));
+    if (!editDark_) items = notifyColors::noWhiteText (items);
+    workedColor_ = notifyColors::defaultWorked (editDark_);
+    otherStd_ = notifyColors::defaultOtherStd (editDark_);
+    otherStdChosen_ = true;
+    refreshPreview ();
   }
 
   void NotifyPage::applyImport (QVariantMap const& pack)
@@ -446,8 +491,29 @@ namespace nbm
     hide_->setChecked (settings_->value ("NBM/HideWorked", settings_->value ("HideB4", false)).toBool ());
     beepMyCall_->setChecked (settings_->value (kGroup + "BeepMyCall", false).toBool ());
     beepFirst_->setChecked (settings_->value (kGroup + "BeepFirst", false).toBool ());
-    workedColor_ = settings_->value ("NBM/WorkedColor").value<QColor> ();
-    if (!workedColor_.isValid ()) workedColor_ = dark_ ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};
+    // IC8TEM-Claude (7/12): tema in uso e serie dell'altro tema (salvata, o i colori di serie di NBMODES)
+    {
+      liveDark_ = dark_;
+      if (settings_->contains ("NBM/Theme"))
+        {
+          auto const theme = settings_->value ("NBM/Theme").toString ();
+          liveDark_ = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+        }
+      editDark_ = liveDark_;
+      bool const od = !liveDark_;
+      auto const stored = settings_->value (notifyColors::setKey (od) + "Items").value<DecodeHighlightingModel::HighlightItems> ();
+      otherItems_ = !stored.isEmpty () ? notifyColors::withColors (items_, stored)
+        : notifyColors::withPreset (items_, DecodeHighlightingModel::nbm_color_preset (od));
+      if (!od) otherItems_ = notifyColors::noWhiteText (otherItems_);
+      if (!liveDark_) items_ = notifyColors::noWhiteText (items_);
+      workedSet_[liveDark_] = settings_->value ("NBM/WorkedColor").value<QColor> ();
+      workedSet_[od] = settings_->value (notifyColors::setKey (od) + "WorkedColor").value<QColor> ();
+      for (int d : {0, 1}) if (!workedSet_[d].isValid ()) workedSet_[d] = notifyColors::defaultWorked (d);
+      QSignalBlocker b {darkSet_};
+      darkSet_->setChecked (liveDark_);
+      lightSet_->setChecked (!liveDark_);
+    }
+    workedColor_ = workedSet_[liveDark_];
     // IC8TEM-Claude (4/12, C13): voci JTDX; la casella RR73/73 segue da sola la scheda Registro e LoTW
     QSignalBlocker b3 {potential_}, b4 {inverse_}, b5 {markRed_}, b6 {markBlue_}, b7 {hideHint_}, b8 {markOther_};
     potential_->setChecked (settings_->value ("NBM/ColorEveryLine", false).toBool ());
@@ -471,6 +537,9 @@ namespace nbm
           }
         otherStd_ = dark ? QColor {0x96, 0xac, 0xa2} : QColor {0x80, 0x80, 0x80};
       }
+    otherStdSet_[liveDark_] = otherStd_;
+    otherStdSet_[!liveDark_] = settings_->value (notifyColors::setKey (!liveDark_) + "OtherStdColor").value<QColor> ();
+    if (!otherStdSet_[!liveDark_].isValid ()) otherStdSet_[!liveDark_] = notifyColors::defaultOtherStd (!liveDark_);
     refreshPreview ();
   }
 
@@ -482,6 +551,9 @@ namespace nbm
           if (i.type_ == row.base) i.enabled_ = row.on->isChecked ();
           if (i.type_ == row.band) i.enabled_ = row.on->isChecked () && row.perBand->isChecked ();
         }
+    // IC8TEM-Claude (7/12): la serie che si stava modificando torna nei suoi posti prima di salvare
+    workedSet_[editDark_] = workedColor_;
+    otherStdSet_[editDark_] = otherStd_;
     auto const ordered = jtdxOrder (items_, false);
     bool changed = ordered != model_->items ();
     model_->items (ordered);
@@ -498,7 +570,19 @@ namespace nbm
     set ("NBM/WorkedStrike", strike_->isChecked ());
     set ("NBM/WorkedUnderline", underline_->isChecked ());
     set ("NBM/HideWorked", hide_->isChecked ());
-    set ("NBM/WorkedColor", workedColor_);
+    set ("NBM/WorkedColor", workedSet_[liveDark_]);
+    // IC8TEM-Claude (7/12): le due serie salvate (quella in uso anche qui, per tornarci dopo un cambio di tema)
+    set (notifyColors::setKey (liveDark_) + "Items", QVariant::fromValue (items_));
+    set (notifyColors::setKey (!liveDark_) + "Items", QVariant::fromValue (otherItems_));
+    for (int d : {0, 1})
+      {
+        set (notifyColors::setKey (d) + "WorkedColor", workedSet_[d]);
+        set (notifyColors::setKey (d) + "OtherStdColor", otherStdSet_[d]);
+      }
+    otherStd_ = otherStdSet_[liveDark_];
+    otherStdChosen_ = true;
+    workedColor_ = workedSet_[liveDark_];
+    editDark_ = liveDark_;
     set (kGroup + "BeepMyCall", beepMyCall_->isChecked ());
     set (kGroup + "BeepFirst", beepFirst_->isChecked ());
     // IC8TEM-Claude (4/12, C13): voci JTDX

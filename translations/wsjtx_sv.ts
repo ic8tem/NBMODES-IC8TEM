@@ -23008,6 +23008,36 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
         <source>Worked one</source>
         <translation>Körd</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Färguppsättning att ändra:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>ljust tema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>mörkt tema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES använder själv uppsättningen för temat som används; den andra sparas till när du byter tema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Standardfärger</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Tillbaka till standardfärgerna för den valda uppsättningen (Avbryt kastar)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

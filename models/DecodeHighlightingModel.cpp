@@ -535,6 +535,9 @@ auto DecodeHighlightingModel::monochrome_color_preset () -> ColorPreset const&
 // trasmissione ha lo sfondo giallo. Valori = tavolozza predefinita di JTDX (chiara e _dark).
 auto DecodeHighlightingModel::nbm_color_preset (bool dark) -> ColorPreset const&
 {
+  // IC8TEM-Claude (7/12, IC8TEM: «con tema chiaro il colore del testo delle decodifiche deve essere nero e non
+  // bianco»): sul tema chiaro le righe colorate tengono il colore normale del testo (CQ, nero), come JTDX;
+  // prima avevano il testo bianco
   static ColorPreset const light {
     {Highlight::MyCall, {QColor {0x00, 0x80, 0x00}}, {}}
     , {Highlight::Continent, {}, {QColor {0xb0, 0x80, 0xff}}}
@@ -543,24 +546,24 @@ auto DecodeHighlightingModel::nbm_color_preset (bool dark) -> ColorPreset const&
     , {Highlight::CQZoneBand, {}, {QColor {0xc0, 0xa0, 0x80}}}
     , {Highlight::ITUZone, {}, {QColor {0x90, 0xb0, 0x00}}}
     , {Highlight::ITUZoneBand, {}, {QColor {0xc0, 0xd0, 0xa0}}}
-    , {Highlight::DXCC, {QColor {0xff, 0xff, 0xff}}, {QColor {0xff, 0x99, 0x73}}}
-    , {Highlight::DXCCBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0xd7, 0xcf, 0x20}}}
-    , {Highlight::Grid, {QColor {0xff, 0xff, 0xff}}, {QColor {0x00, 0x96, 0xff}}}
-    , {Highlight::GridBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x70, 0xc8, 0xe0}}}
-    , {Highlight::Call, {QColor {0xff, 0xff, 0xff}}, {QColor {0xb6, 0x5f, 0x9e}}}
+    , {Highlight::DXCC, {}, {QColor {0xff, 0x99, 0x73}}}
+    , {Highlight::DXCCBand, {}, {QColor {0xd7, 0xcf, 0x20}}}
+    , {Highlight::Grid, {}, {QColor {0x00, 0x96, 0xff}}}
+    , {Highlight::GridBand, {}, {QColor {0x70, 0xc8, 0xe0}}}
+    , {Highlight::Call, {}, {QColor {0xb6, 0x5f, 0x9e}}}
     , {Highlight::CallBand, {}, {QColor {0xe0, 0xe0, 0x70}}}
     , {Highlight::LotW, {QColor {0x99, 0x00, 0x00}}, {}}
     , {Highlight::CQ, {QColor {0x00, 0x00, 0x00}}, {}}
-    , {Highlight::Tx, {QColor {0xff, 0xff, 0xff}}, {QColor {0x5f, 0x58, 0x00}}}
+    , {Highlight::Tx, {}, {QColor {0x5f, 0x58, 0x00}}}
     , {Highlight::DXCCGroup, {}, {QColor {0xc8, 0x50, 0xc8}}}
-    , {Highlight::State, {QColor {0xff, 0xff, 0xff}}, {QColor {0xbf, 0x48, 0x48}}}
-    , {Highlight::StateBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0xd8, 0x8c, 0x80}}}
+    , {Highlight::State, {}, {QColor {0xbf, 0x48, 0x48}}}
+    , {Highlight::StateBand, {}, {QColor {0xd8, 0x8c, 0x80}}}
     , {Highlight::PrefixBand, {}, {QColor {0xc8, 0x50, 0xc8}}}
     , {Highlight::GridGroup, {}, {QColor {0x40, 0xb8, 0xb8}}}
     , {Highlight::CallGroup, {}, {QColor {0xc0, 0xc0, 0x50}}}
     , {Highlight::NewPrefix, {}, {QColor {0x00, 0xa0, 0x40}}}
-    , {Highlight::Wanted, {QColor {0xff, 0xff, 0xff}}, {QColor {0xe0, 0x50, 0x00}}}
-    , {Highlight::DXpedition, {QColor {0xff, 0xff, 0xff}}, {QColor {0x70, 0x30, 0xc0}}}
+    , {Highlight::Wanted, {}, {QColor {0xe0, 0x50, 0x00}}}
+    , {Highlight::DXpedition, {}, {QColor {0x70, 0x30, 0xc0}}}
     , {Highlight::Uncertain, {QColor {0x80, 0x80, 0x80}}, {}}
   };
   // tavolozza scura di JTDX (colorXxx_dark)

@@ -23505,6 +23505,36 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <source>Worked one</source>
         <translation>Bereits gearbeitet</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Zu bearbeitender Farbsatz:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>helles Design</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>dunkles Design</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES verwendet selbst den Satz des aktiven Designs; der andere bleibt für einen Designwechsel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Standardfarben</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Zurück zu den Standardfarben des gewählten Satzes (Abbrechen verwirft)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

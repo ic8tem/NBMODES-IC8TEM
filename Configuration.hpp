@@ -306,6 +306,8 @@ public:
   // NBMODES (C5): regole e colori per la banda (gruppo HF/VHF/UHF/Up se ha colori propri)
   DecodeHighlightingModel const& decode_highlighting_for_band (QString const& band) const;
   // NBMODES-IC8TEM: applica e salva i colori delle decodifiche del bozzetto (tema chiaro o scuro)
+  // IC8TEM-Claude (7/12): colori delle decodifiche gia' pronti (serie di un tema), salvati e applicati
+  void nbm_set_decode_items (QVariant const& items);   // DecodeHighlightingModel::HighlightItems
   void apply_nbm_decode_colors (bool dark);
   bool highlight_by_mode () const;
   bool best_sp_new_dxcc () const;

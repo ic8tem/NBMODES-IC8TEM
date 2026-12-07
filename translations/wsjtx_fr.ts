@@ -23044,6 +23044,36 @@ Choisissez Réessayer après avoir fermé l&apos;autre instance.</translation>
         <source>Worked one</source>
         <translation>Déjà contacté</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Jeu de couleurs à modifier :</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>thème clair</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>thème sombre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES utilise de lui-même le jeu du thème en cours ; l&apos;autre est gardé pour un changement de thème</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Couleurs par défaut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Revenir aux couleurs d&apos;origine du jeu choisi (Annuler abandonne)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

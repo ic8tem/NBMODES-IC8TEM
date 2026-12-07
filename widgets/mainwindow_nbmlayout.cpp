@@ -22,6 +22,7 @@
 #include <QInputDialog>
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
+#include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
@@ -6003,9 +6004,41 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
   // v5 (1/12, IC8TEM: «colori solo per le cose da lavorare, altrimenti e' un arlecchino»): colori solo sulle
   // righe lavorabili (CQ, 73, chi mi chiama), «nuovo nominativo» spento, gia' lavorato senza sfondo (solo barrato)
-  QString const want = dark ? QStringLiteral ("scuro-v5") : QStringLiteral ("chiaro-v5");
-  if (m_settings->value ("NBM/DecodeColors").toString () == want) return;
-  if (!m_settings->value ("NBM/DecodeColors").toString ().endsWith ("-v5"))
+  QString const want = dark ? QStringLiteral ("scuro-v6") : QStringLiteral ("chiaro-v6");
+  auto const had = m_settings->value ("NBM/DecodeColors").toString ();
+  if (had == want) return;
+  // IC8TEM-Claude (7/12, IC8TEM: «con tema chiaro il colore del testo delle decodifiche deve essere nero e non
+  // bianco»): v6 = stesso tema di prima: solo via il testo bianco sul tema chiaro, i colori scelti restano
+  if (had == (dark ? QStringLiteral ("scuro-v5") : QStringLiteral ("chiaro-v5")))
+    {
+      if (!dark) m_config.nbm_set_decode_items (QVariant::fromValue (nbm::notifyColors::noWhiteText (m_config.decode_highlighting ().items ())));
+      m_settings->setValue ("NBM/DecodeColors", want);
+      LOG_INFO ("Colori v6: " << (dark ? "tema scuro, niente da cambiare" : "tema chiaro, testo delle righe colorate nero"));
+      return;
+    }
+  // IC8TEM-Claude (7/12, due serie di colori come JTDX): passando da chiaro a scuro (o viceversa) la serie in uso
+  // si salva per il suo tema e si ricarica quella salvata del tema nuovo (se c'e'), altrimenti i colori di serie
+  if (had.startsWith (dark ? QLatin1String ("chiaro") : QLatin1String ("scuro")))
+    {
+      m_settings->setValue (nbm::notifyColors::setKey (!dark) + "Items", QVariant::fromValue (m_config.decode_highlighting ().items ()));
+      m_settings->setValue (nbm::notifyColors::setKey (!dark) + "WorkedColor", m_settings->value ("NBM/WorkedColor"));
+      m_settings->setValue (nbm::notifyColors::setKey (!dark) + "OtherStdColor", m_settings->value ("NBM/Notify/OtherStdColor"));
+      auto const stored = m_settings->value (nbm::notifyColors::setKey (dark) + "Items").value<DecodeHighlightingModel::HighlightItems> ();
+      if (!stored.isEmpty ())
+        {
+          m_config.nbm_set_decode_items (QVariant::fromValue (nbm::notifyColors::withColors (m_config.decode_highlighting ().items (), stored)));
+          for (char const * k : {"WorkedColor", "OtherStdColor"})
+            {
+              auto const v = m_settings->value (nbm::notifyColors::setKey (dark) + k);
+              auto const dst = QString {k} == QLatin1String ("WorkedColor") ? QStringLiteral ("NBM/WorkedColor") : QStringLiteral ("NBM/Notify/OtherStdColor");
+              if (v.isValid ()) m_settings->setValue (dst, v); else m_settings->remove (dst);
+            }
+          m_settings->setValue ("NBM/DecodeColors", want);
+          LOG_INFO ("Colori: ricaricata la serie salvata del tema " << (dark ? "scuro" : "chiaro"));
+          return;
+        }
+    }
+  if (!had.endsWith ("-v5") && !had.endsWith ("-v6"))
     {
       m_settings->setValue ("NBM/ColorEveryLine", false);
       m_settings->setValue ("NBM/WorkedBackground", false);

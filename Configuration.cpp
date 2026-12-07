@@ -1550,6 +1550,20 @@ DecodeHighlightingModel const& Configuration::decode_highlighting_for_band (QStr
   return m_->decode_highlighing_model_;
 }
 
+// IC8TEM-Claude (7/12): mette un elenco di colori gia' pronto (serie salvata di un tema, testo bianco tolto)
+void Configuration::nbm_set_decode_items (QVariant const& v)
+{
+  auto const items = v.value<DecodeHighlightingModel::HighlightItems> ();
+  if (items.isEmpty ()) return;
+  m_->decode_highlighing_model_.items (items);
+  m_->next_decode_highlighing_model_.items (items);
+  {
+    SettingsGroup g {m_->settings_, "Configuration"};
+    m_->settings_->setValue ("DecodeHighlighting", QVariant::fromValue (items));
+  }
+  Q_EMIT decode_highlighting_changed (m_->decode_highlighing_model_);
+}
+
 void Configuration::apply_nbm_decode_colors (bool dark)
 {
   if (!m_->decode_highlighing_model_.apply_color_preset (DecodeHighlightingModel::nbm_color_preset (dark)))

@@ -23484,6 +23484,36 @@ Trieu Torna-ho a provar després de tancar l&apos;altra instància.</translation
         <source>Worked one</source>
         <translation>Ja treballat</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Colour set to edit:</source>
+        <translation>Sèrie de colors a modificar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>light theme</source>
+        <translation>tema clar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>dark theme</source>
+        <translation>tema fosc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
+        <translation>NBMODES fa servir sol la sèrie del tema en ús; l&apos;altra es guarda per quan canviïs de tema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Default colours</source>
+        <translation>Colors predeterminats</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Back to the standard colours of the chosen set (Cancel discards)</source>
+        <translation>Torna als colors de sèrie de la sèrie triada (Cancel·la descarta)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>
