@@ -71,6 +71,17 @@ namespace nbm
           hint = m.captured (1).simplified ();
           head = head.left (m.capturedStart ());
         }
+      // IC8TEM-Claude (7/12, test_displaytext hideHintChar): la sigla a priori puo' arrivare gia' nella parte aggiunta
+      // (dopo il nbsp, anche da sola): si toglie da li' e va dopo il paese con uno spazio, come quella nel messaggio
+      if (hint.isEmpty () && !tail.isEmpty ())
+        {
+          auto const mt = hintRe.match (QLatin1Char (' ') + tail);
+          if (mt.hasMatch ())
+            {
+              hint = mt.captured (1).simplified ();
+              tail = (QLatin1Char (' ') + tail).left (mt.capturedStart ()).trimmed ();
+            }
+        }
       head = head.trimmed ();
       out.compact = compactHeader (&head);
       // il carattere di controllo in colonna, come JTDX: il messaggio occupa 37 caratteri (larghezza di WSJT-X)
