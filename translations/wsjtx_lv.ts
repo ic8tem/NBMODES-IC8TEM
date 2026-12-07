@@ -15877,6 +15877,16 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
         <translation>Minūtes sekundes, kad raidu: klikšķis pārslēdz pirmo un otro periodu (kā JTDX)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log…</source>
+        <translation>Žurnāls…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
+        <translation>QSO žurnāls kā MSHV-IC8TEM: meklēšana, rediģēšana, pievienošana, dzēšana, dublikāti, statistika, ADIF/Cabrillo/EDI eksports</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22366,6 +22376,348 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
     </message>
 </context>
 <context>
+    <name>nbm::LogWindow</name>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Date</source>
+        <translation>Datums</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start</source>
+        <translation>Sākums</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>End</source>
+        <translation>Beigas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Locator</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Sent</source>
+        <translation>Nos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Rcvd</source>
+        <translation>Saņ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Mode</source>
+        <translation>Režīms</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Josla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Freq kHz</source>
+        <translation>Freq kHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Prop</source>
+        <translation>Prop</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Distance</source>
+        <translation>Attālums</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Comment</source>
+        <translation>Komentārs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>NBMODES-IC8TEM log</source>
+        <translation>NBMODES-IC8TEM žurnāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>☰ Menu</source>
+        <translation>☰ Izvēlne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create new log (with a copy of the old one)</source>
+        <translation>Izveidot jaunu žurnālu (ar vecā kopiju)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create a copy of the log</source>
+        <translation>Izveidot žurnāla kopiju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy saved:
+%1</source>
+        <translation>Kopija saglabāta:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log (without duplicates)…</source>
+        <translation>Pievienot ADIF žurnālam (bez dublikātiem)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log</source>
+        <translation>Pievienot ADIF žurnālam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi *.adif)</source>
+        <translation>ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs read: %1
+added: %2
+already in the log: %3
+without callsign or date: %4</source>
+        <translation>Nolasīti QSO: %1
+pievienoti: %2
+jau žurnālā: %3
+bez izsaukuma signāla vai datuma: %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
+        <translation>Pievienot no QLog / Log4OM / CQRLOG / KLog…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export selected in ADIF…</source>
+        <translation>Eksportēt atlasītos ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export all in ADIF…</source>
+        <translation>Eksportēt visu ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo…</source>
+        <translation>Eksportēt Cabrillo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI (VHF/UHF contests)…</source>
+        <translation>Eksportēt EDI (VHF/UHF sacensības)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find and delete duplicate QSOs…</source>
+        <translation>Atrast un dzēst dublētos QSO…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics by band and mode</source>
+        <translation>Žurnāla statistika pa joslām un režīmiem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find:</source>
+        <translation>Meklēt:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>callsign, locator, comment…</source>
+        <translation>izsaukuma signāls, lokators, komentārs…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Fictitious log reset (UTC):</source>
+        <translation>Fiktīva žurnāla atiestatīšana (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation>Rādīt tikai QSO no šī UTC datuma un laika (GGGGMMDDhhmmss); pats žurnāls netiek mainīts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Edit QSO</source>
+        <translation>Rediģēt QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add QSO manually</source>
+        <translation>Pievienot QSO manuāli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete selected</source>
+        <translation>Dzēst atlasītos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Default sort</source>
+        <translation>Noklusējuma kārtošana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Select one QSO to edit.</source>
+        <translation>Izvēlieties vienu QSO rediģēšanai.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs in the log: %1</source>
+        <translation>QSO žurnālā: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source> (shown %1)</source>
+        <translation> (parādīti %1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected.</source>
+        <translation>Nav atlasīts neviens QSO.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in ADIF</source>
+        <translation>Eksportēt ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi)</source>
+        <translation>ADIF (*.adi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs exported.</source>
+        <translation>Eksportēti QSO: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo</source>
+        <translation>Eksportēt Cabrillo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Contest name:</source>
+        <translation>Sacensību nosaukums:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Cabrillo (*.log *.cbr)</source>
+        <translation>Cabrillo (*.log *.cbr)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI</source>
+        <translation>Eksportēt EDI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Josla:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>EDI (*.edi)</source>
+        <translation>EDI (*.edi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicate QSOs</source>
+        <translation>Dublētie QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
+        <translation>Dublikāti ir QSO ar vienādu izsaukuma signālu, joslu un režīmu, un:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same start time (identical QSOs)</source>
+        <translation>vienāds sākuma laiks (identiski QSO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>start within (minutes):</source>
+        <translation>sākums (minūšu) robežās:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same UTC day</source>
+        <translation>tā pati UTC diena</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
+        <translation>Katrā grupā paliek pilnīgākais QSO (lokators, raporti, komentārs); pārējie tiek dzēsti pēc apstiprinājuma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No duplicate QSOs found.</source>
+        <translation>Dublēti QSO netika atrasti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 duplicate QSOs in %2 groups: delete them from the log?
+A copy of the log is kept.</source>
+        <translation>Dublēti QSO: %1, grupas: %2. Dzēst tos no žurnāla?
+Žurnāla kopija tiek saglabāta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics</source>
+        <translation>Žurnāla statistika</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Total</source>
+        <translation>Kopā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign and date (YYYYMMDD) are needed.</source>
+        <translation>Nepieciešams izsaukuma signāls un datums (GGGGMMDD).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete %1 QSOs from the log?
+%2
+A copy of the log is kept.</source>
+        <translation>Dzēst no žurnāla QSO: %1?
+%2
+Žurnāla kopija tiek saglabāta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start a new empty log? The current one is kept as a copy next to it.</source>
+        <translation>Sākt jaunu tukšu žurnālu? Pašreizējais tiek saglabāts kā kopija blakus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Could not copy the old log: nothing changed.</source>
+        <translation>Neizdevās nokopēt veco žurnālu: nekas netika mainīts.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::ManualWindow</name>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
@@ -22809,6 +23161,16 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
         <translation>Atpakaļ uz izvēlētā komplekta noklusējuma krāsām (Atcelt atmet)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show DX</source>
+        <translation>Rādīt DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
+        <translation>Rādīt DX valsts nosaukumu/prefiksu ziņojumā ar krāsu «Mans izsaukums ziņojumā»</translation>
     </message>
 </context>
 <context>

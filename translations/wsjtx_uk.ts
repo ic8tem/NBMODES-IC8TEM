@@ -15950,6 +15950,16 @@ Split operation is off: transmission refused</source>
         <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
         <translation>Секунди хвилини, коли я передаю: клацання перемикає перший і другий період (як у JTDX)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log…</source>
+        <translation>Журнал…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
+        <translation>Журнал QSO як у MSHV-IC8TEM: пошук, редагування, додавання, видалення, повтори, статистика, експорт ADIF/Cabrillo/EDI</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22548,6 +22558,348 @@ Choose Retry after closing the other instance.</source>
     </message>
 </context>
 <context>
+    <name>nbm::LogWindow</name>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Date</source>
+        <translation>Дата</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start</source>
+        <translation>Початок</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>End</source>
+        <translation>Кінець</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Позивний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Locator</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Sent</source>
+        <translation>Відпр.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Rcvd</source>
+        <translation>Прийн.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Діапазон</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Freq kHz</source>
+        <translation>Част. kHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Prop</source>
+        <translation>Prop</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Distance</source>
+        <translation>Відстань</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Comment</source>
+        <translation>Коментар</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>NBMODES-IC8TEM log</source>
+        <translation>Журнал NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>☰ Menu</source>
+        <translation>☰ Меню</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create new log (with a copy of the old one)</source>
+        <translation>Створити новий журнал (з копією старого)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create a copy of the log</source>
+        <translation>Створити копію журналу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy saved:
+%1</source>
+        <translation>Копію збережено:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log (without duplicates)…</source>
+        <translation>Додати ADIF до журналу (без дублікатів)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log</source>
+        <translation>Додати ADIF до журналу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi *.adif)</source>
+        <translation>ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs read: %1
+added: %2
+already in the log: %3
+without callsign or date: %4</source>
+        <translation>Прочитано QSO: %1
+додано: %2
+вже в журналі: %3
+без позивного або дати: %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
+        <translation>Додати з QLog / Log4OM / CQRLOG / KLog…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export selected in ADIF…</source>
+        <translation>Експорт вибраних в ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export all in ADIF…</source>
+        <translation>Експорт усіх в ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo…</source>
+        <translation>Експорт у Cabrillo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI (VHF/UHF contests)…</source>
+        <translation>Експорт в EDI (контести VHF/UHF)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find and delete duplicate QSOs…</source>
+        <translation>Знайти й видалити повторні QSO…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics by band and mode</source>
+        <translation>Статистика журналу за діапазонами й режимами</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find:</source>
+        <translation>Пошук:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>callsign, locator, comment…</source>
+        <translation>позивний, локатор, коментар…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Fictitious log reset (UTC):</source>
+        <translation>Фіктивне скидання журналу (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation>Показувати лише QSO від цієї дати й часу UTC (РРРРММДДггххсс); сам журнал не змінюється</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Edit QSO</source>
+        <translation>Редагувати QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add QSO manually</source>
+        <translation>Додати QSO вручну</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete selected</source>
+        <translation>Видалити вибрані</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Default sort</source>
+        <translation>Типове сортування</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Select one QSO to edit.</source>
+        <translation>Виберіть одне QSO для редагування.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs in the log: %1</source>
+        <translation>QSO в журналі: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source> (shown %1)</source>
+        <translation> (показано %1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected.</source>
+        <translation>Не вибрано жодного QSO.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in ADIF</source>
+        <translation>Експорт в ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi)</source>
+        <translation>ADIF (*.adi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs exported.</source>
+        <translation>Експортовано QSO: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo</source>
+        <translation>Експорт у Cabrillo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Contest name:</source>
+        <translation>Назва контесту:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Cabrillo (*.log *.cbr)</source>
+        <translation>Cabrillo (*.log *.cbr)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI</source>
+        <translation>Експорт в EDI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Діапазон:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>EDI (*.edi)</source>
+        <translation>EDI (*.edi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicate QSOs</source>
+        <translation>Повторні QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
+        <translation>Повторними вважаються QSO з тим самим позивним, діапазоном і режимом, і:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same start time (identical QSOs)</source>
+        <translation>той самий час початку (однакові QSO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>start within (minutes):</source>
+        <translation>початок у межах (хвилин):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same UTC day</source>
+        <translation>той самий день UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
+        <translation>У кожній групі залишається найповніше QSO (локатор, рапорти, коментар); решта видаляються після підтвердження.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No duplicate QSOs found.</source>
+        <translation>Повторних QSO не знайдено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 duplicate QSOs in %2 groups: delete them from the log?
+A copy of the log is kept.</source>
+        <translation>Повторних QSO: %1, груп: %2. Видалити їх із журналу?
+Копія журналу зберігається.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics</source>
+        <translation>Статистика журналу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Total</source>
+        <translation>Усього</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign and date (YYYYMMDD) are needed.</source>
+        <translation>Потрібні позивний і дата (РРРРММДД).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete %1 QSOs from the log?
+%2
+A copy of the log is kept.</source>
+        <translation>Видалити з журналу QSO: %1?
+%2
+Копія журналу зберігається.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start a new empty log? The current one is kept as a copy next to it.</source>
+        <translation>Почати новий порожній журнал? Поточний зберігається як копія поруч.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Could not copy the old log: nothing changed.</source>
+        <translation>Не вдалося скопіювати старий журнал: нічого не змінено.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::ManualWindow</name>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
@@ -22991,6 +23343,16 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
         <translation>Повернути типові кольори вибраного набору (Скасувати відкидає)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show DX</source>
+        <translation>Показати DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
+        <translation>Показувати країну/префікс DX у повідомленні кольором «Мій позивний у повідомленні»</translation>
     </message>
 </context>
 <context>

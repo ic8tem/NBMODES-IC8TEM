@@ -6333,6 +6333,10 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.otherStd = m_settings->value ("NBM/Notify/OtherStdColor").value<QColor> ();
   if (!st.otherStd.isValid ()) st.otherStd = dark ? QColor {0x96, 0xac, 0xa2} : QColor {0x80, 0x80, 0x80};
   st.inverse = m_settings->value ("NBM/Notify/Inverse", false).toBool ();
+  // IC8TEM-Claude (7/12, JTDX rc9: «Show DX Country Name/Prefix in message with My Call in message color»)
+  st.showDx = m_settings->value ("NBM/Notify/ShowDx", false).toBool ();
+  for (auto const& i : m_config.decode_highlighting ().items ())
+    if (i.type_ == DecodeHighlightingModel::Highlight::MyCall && i.foreground_.style () != Qt::NoBrush) st.myCallColor = i.foreground_.color ();
   st.markMyCall = m_settings->value ("NBM/Notify/MarkMyCall", true).toBool ();
   st.markPartner = st.markMyCall && m_settings->value ("NBM/Notify/MarkQsoPartner", false).toBool ();
   st.hideHint = m_settings->value ("NBM/Notify/HideHint", false).toBool ();

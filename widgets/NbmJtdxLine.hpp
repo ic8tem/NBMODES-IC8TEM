@@ -49,6 +49,7 @@ namespace nbm
       QString text;
       int marker {-1};   // posizione del carattere di controllo (-1 = nessuno)
       int compact {0};   // pezzi tolti (compactHeader)
+      int countryEnd {-1};   // fine delle aggiunte (paese...) prima della sigla a priori
     };
 
     // line: riga come la prepara DisplayText (messaggio, poi nbsp e le aggiunte: paese, ✓PSK, ⊘ CQ…);
@@ -79,6 +80,7 @@ namespace nbm
       out.marker = out.text.size ();
       out.text += lotw ? QChar {0x25CF} : QChar::Nbsp;
       if (!tail.isEmpty ()) out.text += tail;
+      out.countryEnd = out.text.size ();
       if (!hint.isEmpty ()) out.text += QLatin1Char (' ') + hint;
       return out;
     }

@@ -57,7 +57,7 @@ namespace nbm
         }
       k << "workedColor" << "workedStriked" << "workedUnderlined" << "workedDontShow" << "BeepOnMyCall"
         << "BeepOnFirstMsg" << "txtColor" << "redMarker" << "blueMarker" << "hidehintMarker"
-        << "OtherStandardMessagesMarker" << "newPotential";
+        << "OtherStandardMessagesMarker" << "newPotential" << "ShowDX";
       return k;
     }
 
@@ -110,6 +110,7 @@ namespace nbm
       flag ("hidehintMarker", "hideHint");
       flag ("OtherStandardMessagesMarker", "markOther");
       flag ("newPotential", "potential");
+      flag ("ShowDX", "showDx");
       if (colours) *colours = nc;
       if (choices) *choices = nb;
       return out;

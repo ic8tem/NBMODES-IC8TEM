@@ -16443,6 +16443,16 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
         <translation>Sekunden der Minute, in denen ich sende: Klick wechselt zwischen erster und zweiter Periode (wie JTDX)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log…</source>
+        <translation>Log…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
+        <translation>QSO-Log wie in MSHV-IC8TEM: Suchen, Bearbeiten, Hinzufügen, Löschen, Duplikate, Statistik, Export ADIF/Cabrillo/EDI</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23126,6 +23136,348 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::LogWindow</name>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start</source>
+        <translation>Beginn</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>End</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Rufzeichen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Sent</source>
+        <translation>Ges.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Rcvd</source>
+        <translation>Empf.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Band</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Freq kHz</source>
+        <translation>Freq kHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Prop</source>
+        <translation>Prop</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Distance</source>
+        <translation>Entfernung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Comment</source>
+        <translation>Kommentar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>NBMODES-IC8TEM log</source>
+        <translation>NBMODES-IC8TEM-Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>☰ Menu</source>
+        <translation>☰ Menü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create new log (with a copy of the old one)</source>
+        <translation>Neues Log anlegen (mit Kopie des alten)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create a copy of the log</source>
+        <translation>Kopie des Logs anlegen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy saved:
+%1</source>
+        <translation>Kopie gespeichert:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log (without duplicates)…</source>
+        <translation>ADIF zum Log hinzufügen (ohne Duplikate)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log</source>
+        <translation>ADIF zum Log hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi *.adif)</source>
+        <translation>ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs read: %1
+added: %2
+already in the log: %3
+without callsign or date: %4</source>
+        <translation>Gelesene QSOs: %1
+hinzugefügt: %2
+bereits im Log: %3
+ohne Rufzeichen oder Datum: %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
+        <translation>Aus QLog / Log4OM / CQRLOG / KLog hinzufügen…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export selected in ADIF…</source>
+        <translation>Auswahl als ADIF exportieren…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export all in ADIF…</source>
+        <translation>Alle als ADIF exportieren…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo…</source>
+        <translation>Als Cabrillo exportieren…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI (VHF/UHF contests)…</source>
+        <translation>Als EDI exportieren (VHF/UHF-Conteste)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find and delete duplicate QSOs…</source>
+        <translation>Doppelte QSOs suchen und löschen…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics by band and mode</source>
+        <translation>Log-Statistik nach Band und Modus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find:</source>
+        <translation>Suchen:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>callsign, locator, comment…</source>
+        <translation>Rufzeichen, Locator, Kommentar…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Fictitious log reset (UTC):</source>
+        <translation>Fiktives Zurücksetzen des Logs (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation>Nur QSOs ab diesem UTC-Datum und dieser Uhrzeit zeigen (JJJJMMTThhmmss); das Log selbst bleibt unverändert</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Edit QSO</source>
+        <translation>QSO bearbeiten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add QSO manually</source>
+        <translation>QSO manuell hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete selected</source>
+        <translation>Auswahl löschen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Default sort</source>
+        <translation>Standardsortierung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Select one QSO to edit.</source>
+        <translation>Ein einzelnes QSO zum Bearbeiten wählen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs in the log: %1</source>
+        <translation>QSOs im Log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source> (shown %1)</source>
+        <translation> (angezeigt %1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected.</source>
+        <translation>Kein QSO ausgewählt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in ADIF</source>
+        <translation>Als ADIF exportieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi)</source>
+        <translation>ADIF (*.adi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs exported.</source>
+        <translation>%1 QSOs exportiert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo</source>
+        <translation>Als Cabrillo exportieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Contest name:</source>
+        <translation>Contest-Name:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Cabrillo (*.log *.cbr)</source>
+        <translation>Cabrillo (*.log *.cbr)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI</source>
+        <translation>Als EDI exportieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Band:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>EDI (*.edi)</source>
+        <translation>EDI (*.edi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicate QSOs</source>
+        <translation>Doppelte QSOs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
+        <translation>Doppelt sind QSOs mit gleichem Rufzeichen, Band und Modus, und:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same start time (identical QSOs)</source>
+        <translation>gleiche Startzeit (identische QSOs)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>start within (minutes):</source>
+        <translation>Start innerhalb von (Minuten):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same UTC day</source>
+        <translation>gleicher UTC-Tag</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
+        <translation>In jeder Gruppe bleibt das vollständigste QSO erhalten (Locator, Rapporte, Kommentar); die anderen werden nach Bestätigung gelöscht.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No duplicate QSOs found.</source>
+        <translation>Keine doppelten QSOs gefunden.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 duplicate QSOs in %2 groups: delete them from the log?
+A copy of the log is kept.</source>
+        <translation>%1 doppelte QSOs in %2 Gruppen: aus dem Log löschen?
+Eine Kopie des Logs bleibt erhalten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics</source>
+        <translation>Log-Statistik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Total</source>
+        <translation>Gesamt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign and date (YYYYMMDD) are needed.</source>
+        <translation>Rufzeichen und Datum (JJJJMMTT) sind erforderlich.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete %1 QSOs from the log?
+%2
+A copy of the log is kept.</source>
+        <translation>%1 QSOs aus dem Log löschen?
+%2
+Eine Kopie des Logs bleibt erhalten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start a new empty log? The current one is kept as a copy next to it.</source>
+        <translation>Ein neues leeres Log beginnen? Das aktuelle bleibt als Kopie daneben erhalten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Could not copy the old log: nothing changed.</source>
+        <translation>Das alte Log konnte nicht kopiert werden: nichts geändert.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::ManualWindow</name>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
@@ -23569,6 +23921,16 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
         <translation>Zurück zu den Standardfarben des gewählten Satzes (Abbrechen verwirft)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show DX</source>
+        <translation>DX anzeigen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
+        <translation>Land/Präfix des DX in der Meldung in der Farbe von «Mein Rufzeichen in der Meldung» anzeigen</translation>
     </message>
 </context>
 <context>

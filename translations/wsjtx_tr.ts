@@ -15998,6 +15998,16 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
         <translation>Gönderdiğim dakikanın saniyeleri: tıklamak birinci ve ikinci periyot arasında geçiş yapar (JTDX gibi)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Log…</source>
+        <translation>Log…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
+        <translation>MSHV-IC8TEM&apos;deki gibi QSO logu: arama, düzenleme, ekleme, silme, tekrarlar, istatistikler, ADIF/Cabrillo/EDI dışa aktarma</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22649,6 +22659,348 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::LogWindow</name>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Date</source>
+        <translation>Tarih</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start</source>
+        <translation>Başlangıç</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>End</source>
+        <translation>Bitiş</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Locator</source>
+        <translation>Lokatör</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Sent</source>
+        <translation>Gön.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Rcvd</source>
+        <translation>Alın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Bant</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Freq kHz</source>
+        <translation>Freq kHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Prop</source>
+        <translation>Prop</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Distance</source>
+        <translation>Mesafe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Comment</source>
+        <translation>Yorum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>NBMODES-IC8TEM log</source>
+        <translation>NBMODES-IC8TEM logu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>☰ Menu</source>
+        <translation>☰ Menü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create new log (with a copy of the old one)</source>
+        <translation>Yeni log oluştur (eskisinin kopyasıyla)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Create a copy of the log</source>
+        <translation>Logun kopyasını oluştur</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy saved:
+%1</source>
+        <translation>Kopya kaydedildi:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log (without duplicates)…</source>
+        <translation>Loga ADIF ekle (tekrarlar olmadan)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add ADIF to the log</source>
+        <translation>Loga ADIF ekle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi *.adif)</source>
+        <translation>ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs read: %1
+added: %2
+already in the log: %3
+without callsign or date: %4</source>
+        <translation>Okunan QSO: %1
+eklenen: %2
+zaten logda: %3
+çağrı işareti veya tarihi olmayan: %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
+        <translation>QLog / Log4OM / CQRLOG / KLog&apos;dan ekle…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export selected in ADIF…</source>
+        <translation>Seçilenleri ADIF olarak dışa aktar…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export all in ADIF…</source>
+        <translation>Tümünü ADIF olarak dışa aktar…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo…</source>
+        <translation>Cabrillo olarak dışa aktar…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI (VHF/UHF contests)…</source>
+        <translation>EDI olarak dışa aktar (VHF/UHF yarışmaları)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find and delete duplicate QSOs…</source>
+        <translation>Tekrarlanan QSO&apos;ları bul ve sil…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics by band and mode</source>
+        <translation>Bant ve moda göre log istatistikleri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Find:</source>
+        <translation>Bul:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>callsign, locator, comment…</source>
+        <translation>çağrı işareti, lokatör, yorum…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Fictitious log reset (UTC):</source>
+        <translation>Logun sanal sıfırlanması (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation>Yalnızca bu UTC tarih ve saatinden (YYYYAAGGssddss) itibaren QSO&apos;ları göster; logun kendisi değişmez</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Edit QSO</source>
+        <translation>QSO&apos;yu düzenle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Add QSO manually</source>
+        <translation>Elle QSO ekle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete selected</source>
+        <translation>Seçilenleri sil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Default sort</source>
+        <translation>Varsayılan sıralama</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Select one QSO to edit.</source>
+        <translation>Düzenlemek için tek bir QSO seçin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs in the log: %1</source>
+        <translation>Logdaki QSO: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source> (shown %1)</source>
+        <translation> (gösterilen %1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO selected.</source>
+        <translation>Hiçbir QSO seçilmedi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in ADIF</source>
+        <translation>ADIF olarak dışa aktar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>ADIF (*.adi)</source>
+        <translation>ADIF (*.adi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs exported.</source>
+        <translation>%1 QSO dışa aktarıldı.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in Cabrillo</source>
+        <translation>Cabrillo olarak dışa aktar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Contest name:</source>
+        <translation>Yarışma adı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Cabrillo (*.log *.cbr)</source>
+        <translation>Cabrillo (*.log *.cbr)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Export in EDI</source>
+        <translation>EDI olarak dışa aktar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Bant:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>EDI (*.edi)</source>
+        <translation>EDI (*.edi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicate QSOs</source>
+        <translation>Tekrarlanan QSO&apos;lar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
+        <translation>Tekrar sayılan QSO&apos;lar aynı çağrı işareti, bant ve moda sahip olup ayrıca:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same start time (identical QSOs)</source>
+        <translation>aynı başlangıç saatine sahip olanlar (özdeş QSO&apos;lar)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>start within (minutes):</source>
+        <translation>başlangıç farkı (dakika) en fazla:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>the same UTC day</source>
+        <translation>aynı UTC günü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
+        <translation>Her grupta en eksiksiz QSO korunur (lokatör, raporlar, yorum); diğerleri onaydan sonra silinir.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No duplicate QSOs found.</source>
+        <translation>Tekrarlanan QSO bulunamadı.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 duplicate QSOs in %2 groups: delete them from the log?
+A copy of the log is kept.</source>
+        <translation>%2 grupta %1 tekrarlanan QSO: logdan silinsin mi?
+Logun bir kopyası saklanır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Log statistics</source>
+        <translation>Log istatistikleri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Total</source>
+        <translation>Toplam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign and date (YYYYMMDD) are needed.</source>
+        <translation>Çağrı işareti ve tarih (YYYYAAGG) gerekli.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Delete %1 QSOs from the log?
+%2
+A copy of the log is kept.</source>
+        <translation>%1 QSO logdan silinsin mi?
+%2
+Logun bir kopyası saklanır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Start a new empty log? The current one is kept as a copy next to it.</source>
+        <translation>Yeni boş bir log başlatılsın mı? Mevcut olan yanında kopya olarak saklanır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Could not copy the old log: nothing changed.</source>
+        <translation>Eski log kopyalanamadı: hiçbir şey değişmedi.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::ManualWindow</name>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
@@ -23092,6 +23444,16 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
         <translation>Seçilen takımın varsayılan renklerine dön (İptal vazgeçer)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show DX</source>
+        <translation>DX göster</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="1"/>
+        <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
+        <translation>DX&apos;in ülke adını/önekini mesajda «Mesajdaki çağrı işaretim» rengiyle gösterir</translation>
     </message>
 </context>
 <context>

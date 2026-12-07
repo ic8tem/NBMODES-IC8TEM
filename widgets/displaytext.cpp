@@ -552,6 +552,16 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           bf.setProperty (kNbmCompactProperty, m_nbmCompact);
           bc.setBlockFormat (bf);
         }
+      // IC8TEM-Claude (7/12, JTDX «Show DX»): paese/prefisso nel colore «mio nominativo nel messaggio»
+      if (m_nbmMarkerAt >= 0 && m_nbmShowDxEnd > m_nbmMarkerAt + 1 && m_nbmShowDxEnd <= block.length () - 1)
+        {
+          QTextCursor dc {block};
+          dc.setPosition (block.position () + m_nbmMarkerAt + 1);
+          dc.setPosition (block.position () + m_nbmShowDxEnd, QTextCursor::KeepAnchor);
+          QTextCharFormat df;
+          df.setForeground (nbm::workedStyle ().myCallColor);
+          dc.mergeCharFormat (df);
+        }
       if (m_nbmMarkerAt >= 0 && m_nbmMarkerAt < block.length () - 1 && m_nbmMarkerBg.isValid ())
         {
           QTextCursor mc {block};
@@ -563,6 +573,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
         }
     }
   m_nbmMarkerAt = -1;
+  m_nbmShowDxEnd = -1;
   m_nbmCompact = 0;
   m_nbmMarkerBg = QColor {};
 
@@ -1255,6 +1266,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       m_nbmMarkerAt = st.marker;
       m_nbmMarkerBg = bg;
       m_nbmCompact = st.compact;
+      // Show DX: fino alla fine del paese (prima della sigla a priori, se c'e')
+      if (nbm::workedStyle ().showDx && st.countryEnd > st.marker + 1) m_nbmShowDxEnd = st.countryEnd;
     }
   insertText (nbmJtdxStyle ? message : message.trimmed (), bg, fg, decodedText.call (), dxCall);
   if (!decodesFromTop ()) nbmRemember ();

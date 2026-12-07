@@ -44,6 +44,8 @@ namespace nbm
     bool markPartner {false};           // JTDX blueMarker: segno blu se chi mi chiama e' il DX del QSO in corso
     bool hideHint {false};              // JTDX hidehintMarker: niente sigla AP (a1..a9, q..) a fine riga; resta il "?"
     bool markOther {false};             // JTDX OtherStandardMessagesMarker: novita' sugli altri messaggi come segno, non sfondo
+    bool showDx {false};                // IC8TEM-Claude (7/12): JTDX ShowDX: paese/prefisso del DX nel colore «mio nominativo nel messaggio»
+    QColor myCallColor {0xc0, 0x00, 0x00};   // colore «mio nominativo nel messaggio» (testo di MyCall)
   };
   WorkedStyle& workedStyle ();
   QString& colourBand ();      // C5: banda della riga in corso (colori del suo gruppo)
@@ -124,6 +126,7 @@ private:
   int m_nbmMarkerAt {-1};
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};
+  int m_nbmShowDxEnd {-1};   // fine del paese da colorare (Show DX)
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
 public:
   static QString nbmLineText (QTextBlock const& block);

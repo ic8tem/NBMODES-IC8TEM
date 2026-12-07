@@ -135,6 +135,10 @@ namespace nbm
     connect (workedOn_, &QCheckBox::toggled, this, [this] {refreshPreview ();});
     beepMyCall_ = new QCheckBox {tr ("Beep on my call"), box};
     beepFirst_ = new QCheckBox {tr ("Beep on 1st decoded message"), box};
+    // IC8TEM-Claude (7/12, da JTDX 2.2.160 rc9): «Show DX» accanto ai bip, come JTDX
+    showDx_ = new QCheckBox {tr ("Show DX"), box};
+    showDx_->setToolTip (tr ("Show the DX country name/prefix in the message with the colour of «My Call in message»"));
+    g->addWidget (showDx_, r, 1);
     g->addWidget (beepMyCall_, r, 2);
     g->addWidget (beepFirst_, r, 3);
     // IC8TEM-Claude (4/12, C13): voci JTDX «altri messaggi standard», «inverti», segni a fine riga
@@ -445,6 +449,7 @@ namespace nbm
     set (strike_, "worked/strike");   // dopo «sottolinea»: barrato e sottolineato non vanno insieme
     set (beepMyCall_, "beepMyCall");
     set (beepFirst_, "beepFirst");
+    set (showDx_, "showDx");
     set (inverse_, "inverse");
     set (markRed_, "markRed");
     set (markBlue_, "markBlue");
@@ -491,6 +496,7 @@ namespace nbm
     hide_->setChecked (settings_->value ("NBM/HideWorked", settings_->value ("HideB4", false)).toBool ());
     beepMyCall_->setChecked (settings_->value (kGroup + "BeepMyCall", false).toBool ());
     beepFirst_->setChecked (settings_->value (kGroup + "BeepFirst", false).toBool ());
+    showDx_->setChecked (settings_->value (kGroup + "ShowDx", false).toBool ());
     // IC8TEM-Claude (7/12): tema in uso e serie dell'altro tema (salvata, o i colori di serie di NBMODES)
     {
       liveDark_ = dark_;
@@ -593,6 +599,7 @@ namespace nbm
     editDark_ = liveDark_;
     set (kGroup + "BeepMyCall", beepMyCall_->isChecked ());
     set (kGroup + "BeepFirst", beepFirst_->isChecked ());
+    set (kGroup + "ShowDx", showDx_->isChecked ());
     // IC8TEM-Claude (4/12, C13): voci JTDX
     set ("NBM/ColorEveryLine", potential_->isChecked ());
     set (kGroup + "Inverse", inverse_->isChecked ());

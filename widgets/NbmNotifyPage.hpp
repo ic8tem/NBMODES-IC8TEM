@@ -70,6 +70,7 @@ namespace nbm
     QCheckBox * hide_;
     QCheckBox * beepMyCall_;
     QCheckBox * beepFirst_;
+    QCheckBox * showDx_ {nullptr};   // IC8TEM-Claude (7/12): JTDX «Show DX»
     QColor workedColor_;
     QGridLayout * table_;
     QMap<int, QPair<QLabel *, QLabel *>> swatches_;   // tipo -> (anteprima CQ, anteprima mio nominativo)
