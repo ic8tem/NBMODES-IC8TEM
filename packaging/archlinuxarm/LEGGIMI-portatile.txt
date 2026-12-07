@@ -8,7 +8,7 @@ Senza installazione:
 Qt 5.15 (con OpenSSL 3.5) e Hamlib 4.7 sono gia' dentro (cartelle qt5 e lib). Servono solo queste librerie del sistema, di
 solito gia' presenti (una volta sola):
   sudo pacman -S --needed fftw boost-libs libusb portaudio gcc-libs libgfortran libpulse alsa-lib \
-    libxcb xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil libxkbcommon-x11 fontconfig freetype2
+    libxcb libx11 libxext libxrender xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil libxkbcommon-x11 fontconfig freetype2
 
  Le impostazioni vanno in ~/.config/NBMODES-IC8TEM come per la
 versione installata.

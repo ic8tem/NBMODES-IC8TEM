@@ -47,7 +47,7 @@ jobs:
     env:
       DEPS: >-
         base-devel sudo git python perl cmake ninja gcc-fortran boost fftw libusb portaudio openssl dbus zstd
-        libxcb xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil libxkbcommon libxkbcommon-x11
+        libxcb libx11 libxext libxrender xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil libxkbcommon libxkbcommon-x11
         fontconfig freetype2 libpulse alsa-lib xcb-proto xorgproto autoconf automake libtool texinfo pkgconf
       # pacman 7 nel contenitore: il sandbox (Landlock, utente alpm) non e' permesso da Docker
       PREP: |

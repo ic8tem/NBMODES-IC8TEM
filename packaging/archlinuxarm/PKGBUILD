@@ -16,7 +16,7 @@ url="https://github.com/ic8tem/NBMODES-IC8TEM"
 license=('GPL-3.0-or-later')
 # Qt5 non c'e' piu' nei repository di Arch: la porta il pacchetto (qt5-build.sh, in /opt/nbmodes-ic8tem/qt5)
 depends=('fftw' 'boost-libs' 'libusb' 'portaudio' 'gcc-libs' 'libgfortran' 'zlib' 'dbus'
-         'libxcb' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libxkbcommon-x11'
+         'libxcb' 'libx11' 'libxext' 'libxrender' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libxkbcommon-x11'
          'fontconfig' 'freetype2' 'libpulse' 'alsa-lib' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja' 'gcc-fortran' 'boost' 'git' 'python' 'perl' 'autoconf' 'automake' 'libtool'
              'texinfo' 'pkgconf' 'libxkbcommon' 'xcb-proto' 'xorgproto')
