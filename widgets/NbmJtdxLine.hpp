@@ -56,7 +56,9 @@ namespace nbm
     // lotw: pallino LoTW nel carattere di controllo
     // column: colonna (nelle colonne di WSJT-X) del separatore prima del pallino: 44 = 22 caratteri di messaggio,
     // quanti ne servono a quasi tutti i messaggi standard (piu' l'allineamento scelto in Impostazioni)
-    inline Styled style (QString const& line, bool lotw, int column = 44)
+    // markerCol (se > 1): posizione esatta del pallino nella riga mostrata, cioe' il primo carattere dopo la riga
+    // grigia del periodo (8/12); la colonna 44 resta solo quando la riga grigia non c'e'
+    inline Styled style (QString const& line, bool lotw, int column = 44, int markerCol = -1)
     {
       static QRegularExpression const hintRe {
         QStringLiteral (R"(\s+((?:a[0-9]|q[0-9][0-9]?|d|\(L\))(?:\s+(?:a[0-9]|q[0-9][0-9]?|d|\(L\)))*)\s*$)")};
@@ -102,7 +104,7 @@ namespace nbm
       // il carattere di controllo in colonna, come JTDX
       // IC8TEM-Claude (8/12, IC8TEM: «serve riaccorciare lo spazio tra il testo della decodifica ed il pallino»): 22 caratteri
       // di messaggio e non piu' 37; i messaggi piu' lunghi spingono il pallino a destra
-      int const width = column - (out.compact ? 1 : 0) + padding (head);
+      int const width = markerCol > 1 ? markerCol - 1 : column - (out.compact ? 1 : 0) + padding (head);
       if (head.size () < width) head = head.leftJustified (width, QLatin1Char (' '));
       out.text = head + QChar::Nbsp;
       out.marker = out.text.size ();

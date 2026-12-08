@@ -447,6 +447,9 @@ namespace
 void DisplayText::insertText(QString const& text, QColor bg, QColor fg
                              , QString const& call1, QString const& call2, QTextCursor::MoveOperation location)
 {
+  // IC8TEM-Claude (8/12, IC8TEM: «il pallino non può andare nel primo carattere utile dopo il rigo grigio?»): si
+  // ricorda quanto e' lunga la riga grigia del periodo; il pallino delle righe stile JTDX va subito dopo
+  if (text.startsWith (QLatin1String ("------ ")) && text.contains (QLatin1String (" UTC - "))) m_nbmSepLen = text.size ();
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
   QTextCursor view_anchor;
   int anchor_offset {0};
@@ -1302,7 +1305,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       // carattere di controllo dopo il messaggio: sfondo col colore della notifica, dentro il pallino LoTW;
       // poi paese DXCC e sigla a priori (a1..a9, (L)); un solo spazio fra dB e DT e dopo il segno del modo
-      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot, 44 + m_config->align_steps ());
+      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot, 44 + m_config->align_steps (),
+                                           m_nbmSepLen > 0 ? m_nbmSepLen + m_config->align_steps () : -1);
       message = st.text;
       m_nbmMarkerAt = st.marker;
       m_nbmMarkerBg = bg;

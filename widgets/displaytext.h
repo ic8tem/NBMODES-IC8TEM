@@ -124,6 +124,7 @@ private:
   int m_nbmBlockMark {0};
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};
+  int m_nbmSepLen {0};   // IC8TEM-Claude (8/12): lunghezza dell'ultima riga grigia «------ data ora UTC - banda - modo ------»
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};
   int m_nbmShowDxEnd {-1};   // fine del paese da colorare (Show DX)
