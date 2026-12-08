@@ -16186,6 +16186,16 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Viens logs kā MSHV-IC8TEM: komandu rinda augšā, meteoru izkliedes displejs logā, režīmu un joslu pogas, abi dekodēšanas logi blakus un zem tiem vadības karte</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>JTDX skats</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Izkārtojums kā JTDX: joslas aktivitāte kreisajā pusē pilnā augstumā, vadīklas virs un zem RX frekvences loga, šaura kolonna labajā pusē ar jaudu, Skaņot, Monitors un Apturēt</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

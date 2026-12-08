@@ -16314,6 +16314,16 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Jedan prozor kao MSHV-IC8TEM: red naredbi gore, meteor scatter prikaz u prozoru, gumbi načina i opsega, dva prozora dekodiranja jedan pokraj drugog i ispod kartica naredbi</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>JTDX prikaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Raspored kao u JTDX-u: aktivnost na pojasu lijevo po cijeloj visini, naredbe iznad i ispod prozora RX frekvencije, uski stupac desno sa snagom, ugađanjem, monitorom i zaustavljanjem</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

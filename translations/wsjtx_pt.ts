@@ -16308,6 +16308,16 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Janela única como no MSHV-IC8TEM: linha de comandos em cima, ecrã de meteor scatter dentro da janela, botões de modos e bandas, as duas janelas de descodificação lado a lado e o cartão de comandos por baixo</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>Vista JTDX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Disposição como no JTDX: Atividade da banda à esquerda em toda a altura, os comandos acima e abaixo da janela de frequência RX, uma coluna estreita à direita com potência, Sintonizar, Monitor e Parar</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

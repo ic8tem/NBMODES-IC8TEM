@@ -628,6 +628,28 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewCompactAct;
   QPointer<QAction> viewMshvAct;
   QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
+  // IC8TEM-Claude (8/12, bozzetto JTDX-approvato, fase 1): disposizione JTDX. I widget di sempre (frequenza, DX, Tx1-Tx6,
+  // pulsanti...) vengono prestati a tre contenitori (sopra Frequenza RX, sotto Frequenza RX, colonna stretta a destra)
+  // e tornano esattamente al loro posto uscendo: layout, posizione, stretch, misure, genitore
+  struct Borrowed
+  {
+    QPointer<QWidget> w;
+    QPointer<QWidget> parent;
+    QPointer<QLayout> layout;
+    int index {-1}, row {-1}, col {-1}, rowSpan {1}, colSpan {1}, stretch {0};
+    Qt::Alignment align;
+    QSize minS, maxS;
+    QSizePolicy pol;
+  };
+  bool jtdxView {false};                   // NBM/Layout/Jtdx
+  QPointer<QAction> viewJtdxAct;
+  QPointer<QWidget> jtdxTop;               // comandi sopra Frequenza RX
+  QPointer<QWidget> jtdxBottom;            // pulsanti, Tx1-Tx6 e livello sotto Frequenza RX
+  QPointer<QWidget> jtdxSide;              // colonna stretta a destra: potenza, Accorda, Monitor, Ferma
+  QList<Borrowed> jtdxBorrowed;            // in ordine di prestito: si rendono al contrario
+  bool qsoWant {true};                     // scheda dei comandi da mostrare uscendo (vista SWL)
+  QSize bandMin, bandMax;                  // misure del pannello Attivita' di banda prima della vista
+  QList<int> jtdxSplit;
 };
 
 namespace
@@ -3056,10 +3078,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               // IC8TEM-Claude (6/12, vista compatta): nella vista compatta vale «banda»; la scelta si salva e vale
               // all'uscita dalla vista
               // IC8TEM-Claude (8/12, voce 67): idem nella disposizione MSHV (vale «classica»)
-              if (m_nbmMock->compactView || m_nbmMock->mshvView)
+              if (m_nbmMock->compactView || m_nbmMock->mshvView || m_nbmMock->jtdxView)
                 {
                   m_settings->setValue ("NBM/Layout/Arrangement", id);
-                  LOG_INFO ("Disposizione finestra scelta nella vista " << (m_nbmMock->mshvView ? "MSHV" : "compatta")
+                  LOG_INFO ("Disposizione finestra scelta nella vista " << (m_nbmMock->mshvView ? "MSHV" : m_nbmMock->jtdxView ? "JTDX" : "compatta")
                             << " (vale all'uscita): " << id.toStdString ());
                   return;
                 }
@@ -4250,6 +4272,7 @@ void MainWindow::nbmApplyTooltips ()
                   if (!m_nbmMock) return;
                   QAction * a = id == QLatin1String ("mshv") ? m_nbmMock->viewMshvAct.data ()
                       : id == QLatin1String ("compact") ? m_nbmMock->viewCompactAct.data ()
+                      : id == QLatin1String ("jtdx") ? m_nbmMock->viewJtdxAct.data ()
                       : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data () : nullptr;
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
@@ -4294,7 +4317,7 @@ void MainWindow::nbmRefreshMockup ()
       if (mk.msBar) mk.msBar->setVisible (ms);
       if (mk.msBar && ms) mk.msBar->setZero (m_settings->value ("NBM/MsZeroRef/" + m_mode, 0.).toFloat ());
       // G1: lo strumento verticale di WSJT-X lascia il posto alla barretta verde/rossa compatta
-      ui->signal_meter_widget->setVisible (false);
+      ui->signal_meter_widget->setVisible (mk.jtdxView && !ms);   // vista JTDX: lo strumento di WSJT-X come in JTDX
       if (mk.wsprLevel) mk.wsprLevel->setVisible (!ms);
       if (mk.wsprLevelLabel) mk.wsprLevelLabel->setVisible (!ms);
       bool const changedToMs = ms && !mk.lastMode.isEmpty () && !(mk.lastMode == m_mode);
@@ -4562,7 +4585,8 @@ void MainWindow::nbmSyncLowerPanel ()
   // stanno nella scheda del bozzetto, che quindi prende il suo posto.
   if (!m_nbmMock || !m_nbmMock->qsoCard) return;
   bool const want = ui->lower_panel_widget->isVisibleTo (this) || !ui->lower_panel_widget->isHidden ();
-  m_nbmMock->qsoCard->setVisible (want);
+  m_nbmMock->qsoWant = want;
+  m_nbmMock->qsoCard->setVisible (want && !m_nbmMock->jtdxView);   // vista JTDX: la scheda resta nascosta (i comandi sono prestati)
   ui->lower_panel_widget->hide ();
   nbmFitMainArrangementSoon ();   // IC8TEM-Claude (4/12, layout banda a tutta altezza): vista SWL
 }
@@ -4826,7 +4850,8 @@ void MainWindow::nbmApplyLayout ()
   // IC8TEM-Claude (8/12, voce 67): nella disposizione MSHV le pillole stanno sempre in alto, sotto il display MS
   bool const mshv = m_nbmMock && m_nbmMock->mshvView;
   bool const side = m_settings->value ("NBM/Layout/Side", false).toBool () && !mshv;
-  bool const compact = m_nbmMock && m_nbmMock->compactView;
+  // IC8TEM-Claude (8/12, vista JTDX): come nella compatta niente pillole (la banda e' la tendina sopra Frequenza RX)
+  bool const compact = m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView);
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   if (bars && m_nbmPillStrip)
     {
@@ -5093,6 +5118,12 @@ void MainWindow::nbmBuildCompact ()
           m_settings->setValue ("NBM/Layout/Mshv", false);
           nbmApplyMshvLayout (false);
         }
+      // IC8TEM-Claude (8/12, vista JTDX): idem per la disposizione JTDX (i widget prestati tornano prima)
+      if (on && m_nbmMock && m_nbmMock->jtdxView)
+        {
+          m_settings->setValue ("NBM/Layout/Jtdx", false);
+          nbmApplyJtdxLayout (false);
+        }
       // IC8TEM-Claude (7/12): carattere della vista compatta (MS Shell Dlg 2) acceso/spento con la vista
       applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
       nbmApplyCompact (on);
@@ -5145,23 +5176,40 @@ void MainWindow::nbmBuildCompact ()
                             tr ("Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, "
                                 "mode and band pills, the two decode windows side by side and the command card below"),
                             "nbmActViewMshv");
+      // IC8TEM-Claude (8/12, bozzetto JTDX-approvato): quarta scelta, la disposizione di JTDX
+      mk.viewJtdxAct = add (tr ("JTDX view"),
+                            tr ("Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX "
+                                "frequency window, a narrow column on the right with power, Tune, Monitor and Stop"),
+                            "nbmActViewJtdx");
+      auto setJtdx = [this] (bool on) {
+          if (!m_nbmMock || m_nbmMock->jtdxView == on) return;
+          m_settings->setValue ("NBM/Layout/Jtdx", on);
+          LOG_INFO ("Disposizione JTDX " << (on ? "accesa" : "spenta") << " dall'operatore");
+          nbmApplyJtdxLayout (on);
+        };
       auto setMshv = [this] (bool on) {
           if (!m_nbmMock || m_nbmMock->mshvView == on) return;
           m_settings->setValue ("NBM/Layout/Mshv", on);
           LOG_INFO ("Disposizione MSHV " << (on ? "accesa" : "spenta") << " dall'operatore");
           nbmApplyMshvLayout (on);
         };
-      connect (mk.viewNormalAct.data (), &QAction::triggered, this, [this, setMshv] {
+      connect (mk.viewNormalAct.data (), &QAction::triggered, this, [this, setMshv, setJtdx] {
           if (m_nbmMock && m_nbmMock->compactView && m_nbmMock->compactAct) m_nbmMock->compactAct->setChecked (false);
           setMshv (false);
+          setJtdx (false);
           nbmSyncViewActions ();
         });
       connect (mk.viewCompactAct.data (), &QAction::triggered, this, [this] {
           if (m_nbmMock && m_nbmMock->compactAct) m_nbmMock->compactAct->setChecked (true);
           nbmSyncViewActions ();
         });
-      connect (mk.viewMshvAct.data (), &QAction::triggered, this, [setMshv, this] {
+      connect (mk.viewMshvAct.data (), &QAction::triggered, this, [setMshv, setJtdx, this] {
+          setJtdx (false);
           setMshv (true);
+          nbmSyncViewActions ();
+        });
+      connect (mk.viewJtdxAct.data (), &QAction::triggered, this, [setJtdx, this] {
+          setJtdx (true);   // esce da sola dalla compatta e dalla MSHV (nbmApplyJtdxLayout)
           nbmSyncViewActions ();
         });
       nbmSyncViewActions ();
@@ -5180,6 +5228,12 @@ void MainWindow::nbmBuildCompact ()
       nbmApplyMshvLayout (true);
       QTimer::singleShot (0, this, [this] {if (m_nbmMock && m_nbmMock->mshvView) nbmApplyCompact (false);});
     }
+  else if (m_settings->value ("NBM/Layout/Jtdx", false).toBool ())
+    {
+      // a costruzione finita: i widget da prestare devono essere gia' tutti al loro posto
+      LOG_INFO ("Disposizione JTDX all'avvio");
+      QTimer::singleShot (0, this, [this] {if (m_nbmMock && !m_nbmMock->compactView && !m_nbmMock->mshvView) nbmApplyJtdxLayout (true);});
+    }
 }
 
 // IC8TEM-Claude (8/12, voce 67): spunta di Normale / Compatta / MSHV nel sottomenu «Disposizione finestra»
@@ -5188,9 +5242,10 @@ void MainWindow::nbmSyncViewActions ()
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
   auto set = [] (QAction * a, bool on) {if (a && a->isChecked () != on) {QSignalBlocker b {a}; a->setChecked (on);}};
-  set (mk.viewNormalAct, !mk.compactView && !mk.mshvView);
+  set (mk.viewNormalAct, !mk.compactView && !mk.mshvView && !mk.jtdxView);
   set (mk.viewCompactAct, mk.compactView);
   set (mk.viewMshvAct, mk.mshvView && !mk.compactView);
+  set (mk.viewJtdxAct, mk.jtdxView && !mk.compactView && !mk.mshvView);
 }
 
 // IC8TEM-Claude (8/12, voce 67, bozzetto docs/bozzetti/MSHV-approvato.*, IC8TEM: «si va bene, inizia a compilare»).
@@ -5211,6 +5266,11 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   auto& mk = *m_nbmMock;
   // una vista sola: entrando si esce dalla compatta (carattere e impostazione li sistema la sua voce)
   if (on && mk.compactView && mk.compactAct) mk.compactAct->setChecked (false);
+  if (on && mk.jtdxView)   // IC8TEM-Claude (8/12): ... e dalla disposizione JTDX
+    {
+      m_settings->setValue ("NBM/Layout/Jtdx", false);
+      nbmApplyJtdxLayout (false);
+    }
   bool const changed = mk.mshvView != on;
   mk.mshvView = on;
   if (on)
@@ -5283,6 +5343,309 @@ void MainWindow::nbmApplyMshvLayout (bool on)
                                          : "tolta: finestra normale"));
 }
 
+// IC8TEM-Claude (8/12, bozzetto docs/bozzetti/JTDX-approvato.*, IC8TEM: «Approvato»). Disposizione JTDX, FASE 1 (solo
+// disposizione, con i widget che NBMODES ha gia'):
+//  - barra dei menu come sempre, niente pillole, niente fascia della vista compatta, niente colonna Stato/Code;
+//  - Attivita' di banda a sinistra a tutta altezza, larga 49 caratteri; pallino e paese subito dopo 45 caratteri
+//    (un messaggio piu' lungo continua sullo stesso rigo e li spinge a destra solo nella sua riga);
+//  - al centro, sopra Frequenza RX, i comandi fitti: S, frequenza, ora UTC, TX 15/45; banda, Menu, Tx Hz, Rapporto;
+//    DX Call, Locatore DX, Hound; nominativo e locatore DX, Rx Hz; Cerca, Aggiungi, AutoSeq;
+//  - sotto Frequenza RX: Abilita TX/Ferma TX, Registra QSO/Cancella, Sync/SWL, Filtri, Decodifica; Genera messaggi,
+//    Tx1-Tx6 con i pallini; lo strumento del livello;
+//  - colonna stretta a destra: Vol TX in verticale, Accorda, Monitor, Ferma; in fondo la barra di stato di WSJT-X.
+// Gli elementi del bozzetto che NBMODES non ha ancora (Spot, ▲▼, CL, DT, Auto TX, Tx/Rx split, Ricercati, le quattro
+// righe dei filtri, AGCc, Pulisci DX, SkipTx1, Bypass, 1 QSO, Risp. B4) non ci sono: fasi 2 e 3. Il loro posto resta
+// vuoto nella griglia. Uscendo ogni widget torna nel suo layout, alla sua posizione, con le sue misure.
+void MainWindow::nbmApplyJtdxLayout (bool on)
+{
+  if (!m_nbmMock || !m_nbmMock->compactBar || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard) return;
+  auto& mk = *m_nbmMock;
+  // una vista sola: entrando si esce dalla compatta e dalla MSHV
+  if (on && mk.compactView && mk.compactAct) mk.compactAct->setChecked (false);
+  if (on && mk.mshvView)
+    {
+      m_settings->setValue ("NBM/Layout/Mshv", false);
+      nbmApplyMshvLayout (false);
+    }
+  if (mk.jtdxView == on)
+    {
+      nbmSyncViewActions ();
+      return;
+    }
+
+  // layout (anche annidato) che contiene il widget
+  std::function<QLayout * (QLayout *, QWidget *)> findIn = [&findIn] (QLayout * l, QWidget * w) -> QLayout * {
+      if (!l || !w) return nullptr;
+      if (l->indexOf (w) >= 0) return l;
+      for (int i = 0; i < l->count (); ++i)
+        if (auto * r = findIn (l->itemAt (i)->layout (), w)) return r;
+      return nullptr;
+    };
+  auto * sp = ui->decodes_splitter;
+  auto * band = sp->widget (0);
+  QWidget * const rb[] {ui->txrb1, ui->txrb2, ui->txrb3, ui->txrb4, ui->txrb5, ui->txrb6};
+  QWidget * const tb[] {ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6};
+  QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
+
+  if (on)
+    {
+      mk.jtdxView = true;
+      nbmApplyCompact (false);   // parti in comune: barra dei menu, pillole via, colonna destra stretta
+
+      auto borrow = [&] (QWidget * w) -> QWidget * {
+          if (!w) return nullptr;
+          NbmMockup::Borrowed b;
+          b.w = w;
+          b.parent = w->parentWidget ();
+          b.minS = w->minimumSize ();
+          b.maxS = w->maximumSize ();
+          b.pol = w->sizePolicy ();
+          if (auto * l = findIn (b.parent ? b.parent->layout () : nullptr, w))
+            {
+              b.layout = l;
+              b.index = l->indexOf (w);
+              if (auto * it = l->itemAt (b.index)) b.align = it->alignment ();
+              if (auto * g = qobject_cast<QGridLayout *> (l)) g->getItemPosition (b.index, &b.row, &b.col, &b.rowSpan, &b.colSpan);
+              else if (auto * bx = qobject_cast<QBoxLayout *> (l)) b.stretch = bx->stretch (b.index);
+              l->removeWidget (w);
+            }
+          mk.jtdxBorrowed << b;
+          return w;
+        };
+      auto box = [] (QWidget * parent, char const * name, bool vertical) {
+          auto * w = new QWidget {parent};
+          w->setObjectName (QString::fromLatin1 (name));
+          if (vertical) new QVBoxLayout {w}; else new QHBoxLayout {w};
+          w->layout ()->setContentsMargins (0, 0, 0, 0);
+          w->layout ()->setSpacing (3);
+          return w;
+        };
+      if (!mk.jtdxTop)
+        {
+          mk.jtdxTop = new QWidget {mk.rightCol};
+          mk.jtdxTop->setObjectName ("nbmJtdxTop");
+          auto * g = new QGridLayout {mk.jtdxTop};
+          g->setContentsMargins (0, 0, 0, 0);
+          g->setHorizontalSpacing (3);
+          g->setVerticalSpacing (3);
+          for (int c = 0; c < 5; ++c) g->setColumnStretch (c, 1);
+          mk.jtdxBottom = box (mk.rightCol, "nbmJtdxBottom", false);
+          mk.jtdxSide = box (mk.body, "nbmJtdxSide", true);
+        }
+      auto * g = static_cast<QGridLayout *> (mk.jtdxTop->layout ());
+      auto put = [&] (QWidget * w, int r, int c, int cs = 1) {if (borrow (w)) g->addWidget (w, r, c, 1, cs);};
+      // riga 0: S, frequenza (due colonne), ora UTC, TX 15/45
+      put (ui->readFreq, 0, 0);
+      put (ui->labDialFreq, 0, 1, 2);
+      put (findChild<QWidget *> (QStringLiteral ("nbmBigClock")), 0, 3);
+      put (findChild<QWidget *> (QStringLiteral ("nbmTxBox")), 0, 4);
+      // riga 1: banda, [Spot: fase 2], Menu, Tx Hz, Rapporto
+      put (ui->bandComboBox, 1, 0);
+      put (ui->cbMenus, 1, 2);
+      put (ui->TxFreqSpinBox, 1, 3);
+      put (ui->rptSpinBox, 1, 4);
+      // riga 2: DX Call, Locatore DX, [▲▼: fase 2], [CL: fase 3], Hound
+      put (ui->DX_Call_Button, 2, 0);
+      put (ui->label_4, 2, 1);
+      put (ui->houndButton, 2, 4);
+      // riga 3: nominativo DX, locatore DX, Rx Hz, [DT: fase 3], [Auto TX: fase 2]
+      put (ui->dxCallEntry, 3, 0);
+      put (ui->dxGridEntry, 3, 1);
+      put (ui->RxFreqSpinBox, 3, 2);
+      // riga 4: Cerca, Aggiungi, [Tx/Rx split, Ricercati: fase 2], AutoSeq
+      put (ui->lookupButton, 4, 0);
+      put (ui->addButton, 4, 1);
+      put (ui->cbAutoSeq, 4, 4);
+      for (QWidget * w : std::initializer_list<QWidget *> {ui->readFreq, ui->bandComboBox, ui->TxFreqSpinBox, ui->rptSpinBox,
+                                                          ui->dxCallEntry, ui->dxGridEntry, ui->RxFreqSpinBox, ui->lookupButton,
+                                                          ui->addButton, ui->houndButton, ui->DX_Call_Button})
+        {
+          w->setMinimumWidth (0);
+          w->setSizePolicy (QSizePolicy::Expanding, w->sizePolicy ().verticalPolicy ());
+        }
+      ui->readFreq->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);   // la «S» verde resta tonda
+
+      // sotto Frequenza RX: pulsanti 2x5, Genera messaggi e Tx1-Tx6, livello
+      auto * bl = static_cast<QBoxLayout *> (mk.jtdxBottom->layout ());
+      bl->setSpacing (6);
+      auto * gridW = new QWidget {mk.jtdxBottom};
+      gridW->setObjectName ("nbmJtdxButtons");
+      auto * bg = new QGridLayout {gridW};
+      bg->setContentsMargins (0, 0, 0, 0);
+      bg->setSpacing (3);
+      auto putB = [&] (QWidget * w, int r, int c) {
+          if (!borrow (w)) return;
+          w->setMinimumWidth (0);
+          w->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
+          bg->addWidget (w, r, c);
+        };
+      putB (ui->autoButton, 0, 0);
+      putB (ui->stopTxButton, 0, 1);
+      putB (ui->logQSOButton, 1, 0);
+      putB (ui->EraseButton, 1, 1);
+      putB (ui->syncSpinBox, 2, 0);
+      putB (ui->cbSWL, 2, 1);
+      putB (mk.compactFilter.data (), 3, 1);   // [AGCc: fase 3] | Filtri
+      putB (ui->DecodeButton, 4, 0);           // Decodifica | [Pulisci DX: fase 2]
+      for (int r = 0; r < 5; ++r) bg->setRowStretch (r, 1);
+      bl->addWidget (gridW, 0);
+      auto * txCol = new QWidget {mk.jtdxBottom};
+      txCol->setObjectName ("nbmJtdxTx");
+      auto * tv = new QVBoxLayout {txCol};
+      tv->setContentsMargins (0, 0, 0, 0);
+      tv->setSpacing (3);
+      auto * gen = new QHBoxLayout;
+      gen->setSpacing (6);
+      if (borrow (ui->genStdMsgsPushButton)) gen->addWidget (ui->genStdMsgsPushButton);
+      if (borrow (ui->comboBoxCQ)) gen->addWidget (ui->comboBoxCQ);
+      if (borrow (ui->cbCQTx)) gen->addWidget (ui->cbCQTx);   // [SkipTx1: fase 2]
+      gen->addStretch (1);
+      tv->addLayout (gen);
+      if (borrow (ui->controls_stack_widget)) tv->addWidget (ui->controls_stack_widget, 1);
+      bl->addWidget (txCol, 1);
+      if (borrow (ui->signal_meter_widget)) bl->addWidget (ui->signal_meter_widget, 0);
+      ui->signal_meter_widget->show ();   // fuori dalla vista JTDX resta nascosto (G1)
+      // Tx1-Tx6 in colonna come JTDX: messaggio, pallino, Tx n (fuori dalla vista li rimette nbmPlaceTxRows)
+      {
+        auto * tg = ui->gridLayout_6;
+        for (int i = 0; i < 6; ++i) {tg->removeWidget (rb[i]); tg->removeWidget (tb[i]); tg->removeWidget (tx[i]);}
+        for (int c = 0; c < 8; ++c) tg->setColumnStretch (c, 0);
+        for (int r = 0; r < 8; ++r) tg->setRowStretch (r, 0);
+        for (int i = 0; i < 6; ++i)
+          {
+            tg->addWidget (tx[i], i, 0);
+            tg->addWidget (rb[i], i, 1);
+            tg->addWidget (tb[i], i, 2);
+            rb[i]->show ();
+          }
+        tg->setColumnStretch (0, 1);
+        tg->setVerticalSpacing (3);
+      }
+
+      // colonna stretta a destra: Vol TX in verticale (come Pwr di JTDX), Accorda, Monitor, Ferma
+      // [Bypass, 1 QSO, Risp. B4: fase 3]
+      auto * sl = static_cast<QBoxLayout *> (mk.jtdxSide->layout ());
+      if (borrow (ui->label)) sl->addWidget (ui->label, 0, Qt::AlignHCenter);
+      if (borrow (ui->outAttenuation))
+        {
+          ui->outAttenuation->setOrientation (Qt::Vertical);
+          ui->outAttenuation->setMinimumSize (0, 80);
+          ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
+          sl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
+        }
+      for (QWidget * w : std::initializer_list<QWidget *> {mk.tuneW.data (), ui->monitorButton, ui->stopButton})
+        if (borrow (w))
+          {
+            w->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+            sl->addWidget (w, 0);
+          }
+
+      // al loro posto: sopra e sotto Frequenza RX, colonna a destra del corpo
+      int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
+      mk.rightLayout->insertWidget (std::max (rh, 0), mk.jtdxTop, 0);
+      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget) + 1, mk.jtdxBottom, 0);
+      if (auto * bodyL = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr) bodyL->addWidget (mk.jtdxSide, 0);
+      mk.jtdxTop->show ();
+      mk.jtdxBottom->show ();
+      mk.jtdxSide->show ();
+
+      // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)
+      mk.qsoWant = !mk.qsoCard->isHidden ();
+      mk.qsoCard->hide ();
+      statusBar ()->show ();
+
+      // Attivita' di banda larga 49 caratteri (piu' cornice e barra di scorrimento), pallino dopo 45
+      mk.jtdxSplit = sp->sizes ();
+      if (band)
+        {
+          mk.bandMin = band->minimumSize ();
+          mk.bandMax = band->maximumSize ();
+          auto * b = ui->decodedTextBrowser;
+          QFontMetrics const fm {b->contentFont ()};
+          int w = fm.horizontalAdvance (QString {49, QLatin1Char ('0')}) + 2 * b->frameWidth ()
+              + 2 * int (b->document ()->documentMargin ()) + b->verticalScrollBar ()->sizeHint ().width () + 4;
+          if (auto * l = band->layout ()) w += l->contentsMargins ().left () + l->contentsMargins ().right ();
+          band->setMinimumWidth (w);
+          band->setMaximumWidth (w);
+          // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
+          for (int ms : {0, 300})
+            QTimer::singleShot (ms, this, [this, w] {
+                if (!m_nbmMock || !m_nbmMock->jtdxView) return;
+                auto * s = ui->decodes_splitter;
+                s->setSizes ({w, std::max (s->width () - s->handleWidth () - w, 100)});
+              });
+        }
+      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (45);
+      sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
+      mk.fitKey.clear ();
+      nbmFitMainArrangementSoon ();
+      LOG_INFO ("Disposizione JTDX applicata: Attivita' di banda a sinistra (49 caratteri, pallino dopo 45), comandi"
+                " sopra e sotto Frequenza RX, colonna stretta a destra; " << mk.jtdxBorrowed.size () << " widget prestati");
+    }
+  else
+    {
+      // si rende al contrario dell'ordine di prestito: le posizioni nei layout restano giuste
+      int returned = 0;
+      for (int i = mk.jtdxBorrowed.size () - 1; i >= 0; --i)
+        {
+          auto const b = mk.jtdxBorrowed[i];
+          QWidget * w = b.w;
+          if (!w) continue;
+          bool const hidden = w->isHidden ();
+          if (auto * cur = findIn (w->parentWidget () ? w->parentWidget ()->layout () : nullptr, w)) cur->removeWidget (w);
+          if (auto * g = qobject_cast<QGridLayout *> (b.layout.data ()))
+            g->addWidget (w, b.row, b.col, b.rowSpan, b.colSpan, b.align);
+          else if (auto * bx = qobject_cast<QBoxLayout *> (b.layout.data ()))
+            bx->insertWidget (std::max (0, std::min (b.index, bx->count ())), w, b.stretch, b.align);
+          else if (b.layout)
+            b.layout->addWidget (w);
+          if (w->parentWidget () != b.parent) w->setParent (b.parent);
+          w->setMinimumSize (b.minS);
+          w->setMaximumSize (b.maxS);
+          w->setSizePolicy (b.pol);
+          if (w->isHidden () != hidden) w->setVisible (!hidden);
+          ++returned;
+        }
+      mk.jtdxBorrowed.clear ();
+      ui->outAttenuation->setOrientation (Qt::Horizontal);
+      ui->signal_meter_widget->hide ();
+      // contenitori vuoti: via dal layout (si riusano la prossima volta)
+      for (QWidget * c : {mk.jtdxTop.data (), mk.jtdxBottom.data (), mk.jtdxSide.data ()})
+        if (c)
+          {
+            if (auto * pl = findIn (c->parentWidget () ? c->parentWidget ()->layout () : nullptr, c)) pl->removeWidget (c);
+            c->hide ();
+          }
+      if (mk.jtdxBottom)   // griglia dei pulsanti e colonna dei Tx: si rifanno ogni volta
+        for (auto * child : mk.jtdxBottom->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly)) delete child;
+      mk.jtdxView = false;
+      for (int i = 0; i < 6; ++i) rb[i]->hide ();   // NBMODES: niente pallini fuori dalla vista JTDX
+      nbmPlaceTxRows (mk.txColumn);
+      mk.qsoCard->setVisible (mk.qsoWant);
+      statusBar ()->hide ();
+      if (band)
+        {
+          band->setMinimumSize (mk.bandMin);
+          band->setMaximumSize (mk.bandMax);
+        }
+      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (0);
+      sp->setProperty ("nbmMshv", mk.mshvView);
+      if (mk.jtdxSplit.size () == 2 && mk.jtdxSplit[0] > 0 && mk.jtdxSplit[1] > 0)
+        {
+          auto const split = mk.jtdxSplit;
+          QTimer::singleShot (300, this, [this, split] {
+              if (!m_nbmMock || m_nbmMock->jtdxView) return;
+              ui->decodes_splitter->setSizes (split);   // la disposizione non e' cambiata: la scheda era solo nascosta
+            });
+        }
+      mk.jtdxSplit.clear ();
+      mk.fitKey.clear ();
+      nbmApplyCompact (mk.compactView);
+      LOG_INFO ("Disposizione JTDX tolta: " << returned << " widget tornati al loro posto");
+    }
+  nbmSyncViewActions ();
+}
+
 void MainWindow::nbmApplyCompact (bool on)
 {
   if (!m_nbmMock || !m_nbmMock->compactBar) return;
@@ -5316,11 +5679,12 @@ void MainWindow::nbmApplyCompact (bool on)
     }
   mk.compactBar->setVisible (bar);
   if (mk.compactMenuAct) mk.compactMenuAct->setEnabled (bar);   // fuori dalla vista il tasto resta libero
-  if (mk.legendNormal) mk.legendNormal->setVisible (!bar && !mk.wspr);
-  if (mk.legendWspr) mk.legendWspr->setVisible (!bar && mk.wspr);
+  // IC8TEM-Claude (8/12, vista JTDX): niente legenda e colonna destra stretta anche li' (la barra dei menu resta)
+  if (mk.legendNormal) mk.legendNormal->setVisible (!bar && !mk.jtdxView && !mk.wspr);
+  if (mk.legendWspr) mk.legendWspr->setVisible (!bar && !mk.jtdxView && mk.wspr);
 
   // colonna destra stretta: senza la colonna delle schede; «Code e liste» (Multi Answer) sotto i comandi
-  bool const narrow = bar && !mk.wspr;
+  bool const narrow = (bar || mk.jtdxView) && !mk.wspr;
   if (mk.asideScroll) mk.asideScroll->setVisible (!narrow);
   if (mk.listsCard && mk.rightLayout && mk.asideLayout && narrow != mk.listsInRight)
     {
@@ -5740,6 +6104,15 @@ void MainWindow::nbmFitMainArrangement ()
       if (leftCol) {leftCol->setMinWidthHint (-1); leftCol->setWidthHint (-1);}
       if (auto * bs = dynamic_cast<NbmBodySplitter *> (mk.bodySplit.data ())) bs->setLeftNeed (0);   // IC8TEM-Claude (5/12, colonna destra)
       nbmSetMainArrangement (mk.qsoRight, mk.txColumn);
+      // IC8TEM-Claude (8/12, vista JTDX): Attivita' di banda resta larga 49 caratteri a ogni ridimensionamento
+      if (mk.jtdxView)
+        if (auto * band = sp->widget (0))
+          {
+            int const w = band->minimumWidth ();
+            auto const s = sp->sizes ();
+            if (w > 0 && band->maximumWidth () == w && s.size () == 2 && s[0] != w)
+              sp->setSizes ({w, std::max (s[0] + s[1] - w, 100)});
+          }
       return;
     }
   int const W = left->width ();
@@ -5751,7 +6124,7 @@ void MainWindow::nbmFitMainArrangement ()
   if (auto * txBox = qso->findChild<QLabel *> (QStringLiteral ("nbmTxBox"))) txBoxW = txBox->sizeHint ().width ();
   QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
                           .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
-                          .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1%2").arg (int (mk.compactView)).arg (int (mk.mshvView));
+                          .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1%2%3").arg (int (mk.compactView)).arg (int (mk.mshvView)).arg (int (mk.jtdxView));
   int const huge = std::numeric_limits<int>::max () / 4;
   if (key != mk.fitKey)
     {
@@ -6431,6 +6804,8 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
 
 void MainWindow::nbmPlaceTxRows (bool column)
 {
+  // IC8TEM-Claude (8/12, vista JTDX): Tx1-Tx6 li sistema la vista (messaggio, pallino, Tx n); uscendo si torna qui
+  if (m_nbmMock && m_nbmMock->jtdxView) return;
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): Tx1-Tx6 in colonna (1..6) oppure nella griglia
   // 2x3 di prima; si spostano soltanto nella griglia, quindi segnali, scorciatoie Alt+N, pulsanti
   // prossimo/ora e nomi restano quelli di WSJT-X.
@@ -11250,7 +11625,8 @@ void MainWindow::nbmHuntUpdate ()
 
 void MainWindow::nbmRefreshStatusCard ()
 {
-  if (statusBar ()->isVisible ()) statusBar ()->hide ();
+  // IC8TEM-Claude (8/12, vista JTDX): li' la barra di stato di WSJT-X c'e', come in JTDX
+  if (statusBar ()->isVisible () && !(m_nbmMock && m_nbmMock->jtdxView)) statusBar ()->hide ();
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
   if (mk.statusRig)

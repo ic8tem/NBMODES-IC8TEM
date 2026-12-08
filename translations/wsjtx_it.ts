@@ -18122,6 +18122,16 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Finestra singola come MSHV-IC8TEM: riga dei comandi in alto, display meteor scatter dentro la finestra, pillole dei modi e delle bande, le due finestre delle decodifiche affiancate e sotto la scheda dei comandi</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>Vista JTDX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Disposizione come JTDX: Attività di banda a sinistra a tutta altezza, i comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a destra con potenza, Accorda, Monitor e Ferma</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

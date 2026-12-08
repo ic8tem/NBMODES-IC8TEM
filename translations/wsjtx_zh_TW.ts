@@ -16941,6 +16941,16 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>與 MSHV-IC8TEM 相同的單一視窗：頂部為命令列，視窗內為流星散射顯示，模式與波段按鈕，兩個解碼視窗並排，下方為命令卡片</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>JTDX 檢視</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>與 JTDX 相同的版面：左側全高的波段活動，RX 頻率視窗上下的控制，右側窄欄含功率、調諧、監聽和停止</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16307,6 +16307,16 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>MSHV-IC8TEM gibi tek pencere: üstte komut satırı, pencere içinde meteor scatter ekranı, mod ve bant düğmeleri, yan yana iki çözme penceresi ve altta komut kartı</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>JTDX görünümü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>JTDX gibi düzen: bant etkinliği solda tam yükseklikte, komutlar RX frekans penceresinin üstünde ve altında, sağda güç, Ayar, Monitör ve Durdur içeren dar bir sütun</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
