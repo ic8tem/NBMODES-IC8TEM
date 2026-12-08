@@ -14,6 +14,7 @@
 #include <QPlainTextEdit>
 #include <QScreen>
 #include <QDialogButtonBox>
+#include <QHeaderView>
 #include "RoundRobinSelection.hpp"
 #include "FastDecode.hpp"
 
@@ -2903,7 +2904,35 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
     dark && nbm::themeStyleSheet (nbmTheme).isEmpty (), font), nbmTheme);
   if (qApp->font () != font) qApp->setFont (font);
   ui->outAttenuation->setProperty ("wsjtxDarkStyle", dark);
-  if (qApp->styleSheet () != styleSheet) qApp->setStyleSheet (styleSheet);
+  if (qApp->styleSheet () != styleSheet)
+    {
+      // IC8TEM-Claude (8/12, vista compatta lenta): cambiare il foglio di stile dell'applicazione (il carattere
+      // della vista compatta sta li') manda il cambio di stile a ogni widget, piu' volte a quelli dentro
+      // contenitori con un loro stile; le tabelle «adatta al contenuto» delle finestre nascoste (Impostazioni ›
+      // Frequenze e Stazioni) si rimisuravano su tutte le righe a ogni passata: ~4 s degli ~8 di ogni cambio.
+      // Durante il cambio le tabelle delle finestre nascoste restano ferme, poi tornano come prima (una misura sola)
+      struct Frozen {QPointer<QHeaderView> header; QVector<QHeaderView::ResizeMode> modes;};
+      QVector<Frozen> frozen;
+      for (auto * header : findChildren<QHeaderView *> ())
+        {
+          if (header->window ()->isVisible () || !header->count ()) continue;
+          QVector<QHeaderView::ResizeMode> modes;
+          bool fit = false;
+          for (int i = 0; i < header->count (); ++i)
+            {
+              modes << header->sectionResizeMode (i);
+              fit = fit || modes.back () == QHeaderView::ResizeToContents;
+            }
+          if (!fit) continue;
+          header->setSectionResizeMode (QHeaderView::Interactive);
+          frozen.push_back ({header, modes});
+        }
+      qApp->setStyleSheet (styleSheet);
+      for (auto const& f : frozen)
+        if (f.header)
+          for (int i = 0; i < f.modes.size () && i < f.header->count (); ++i)
+            f.header->setSectionResizeMode (i, f.modes[i]);
+    }
   m_useDarkStyle = dark;
   // IC8TEM-Claude (5/12, colonna destra): collegamenti delle fasce Modo/Banda col colore del tema
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) bars->setLinkColor (nbm::themeColor (nbmTheme, "muted"));
