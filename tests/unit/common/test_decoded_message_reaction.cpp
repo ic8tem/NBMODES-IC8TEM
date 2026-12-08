@@ -304,6 +304,39 @@ private slots:
     }
   }
 
+  // IC8TEM-Claude (8/12, osservazione O1): «R + locatore» -> Tx4 con RR73; «R-10» lascia la scelta salvata
+  void rogerGridForcesRr73_data()
+  {
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<bool>("forced");
+    QTest::newRow("r-grid") << "K1ABC G4ABC R IO91" << true;
+    QTest::newRow("r-report") << "K1ABC G4ABC R-10" << false;
+  }
+
+  void rogerGridForcesRr73()
+  {
+    QFETCH(QString, text);
+    QFETCH(bool, forced);
+    auto context = baseContext();
+    context.dxCall = "G4ABC";
+    context.hisCall = "G4ABC";
+    context.qsoProgress = QsoProgress::Report;
+    context.sendRr73 = false;
+    auto const message = decode(text);
+    QVERIFY(message.isStandardMessage());
+    auto const plan = DecodedMessageReaction::planProcessMessage(message, context);
+    QCOMPARE(hasEffect(plan, Effect::Kind::ForceRr73ForPartner), forced);
+    QCOMPARE(intEffect(plan, Effect::Kind::SetTxMessage,
+                       intEffect(plan, Effect::Kind::SetTxMessageIndex)), 4);
+    if (forced)
+      {
+        // il testo di Tx4 si rifà prima di sceglierlo
+        int const select = effectIndex(plan, Effect::Kind::SetTxMessageIndex) >= 0
+          ? effectIndex(plan, Effect::Kind::SetTxMessageIndex) : effectIndex(plan, Effect::Kind::SetTxMessage);
+        QVERIFY(effectIndex(plan, Effect::Kind::ForceRr73ForPartner) < select);
+      }
+  }
+
   void udpDirectedRepliesRespectPartnerSelection_data()
   {
     QTest::addColumn<QString>("previousPartner");

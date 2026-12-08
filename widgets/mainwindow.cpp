@@ -11287,6 +11287,14 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
   case Effect::Kind::RecordRr73Received:
     m_dateTimeRcvdRR73 = QDateTime::currentDateTimeUtc();
     break;
+  case Effect::Kind::ForceRr73ForPartner:
+    m_nbmRr73Partner = Radio::base_callsign (m_hisCall);
+    if (send_rr73_for_tx4 ())
+      {
+        LOG_INFO ("Auto-sequenza: " << m_hisCall.toStdString () << " ha mandato R + locatore, Tx4 = RR73");
+        genStdMsgs (QString::number (ui->rptSpinBox->value ()));
+      }
+    break;
   case Effect::Kind::RecordFinalConfirmation:
     recordFinalConfirmation ();
     break;
@@ -11584,7 +11592,8 @@ bool MainWindow::rr73_tx4_allowed () const
 
 bool MainWindow::send_rr73_for_tx4 () const
 {
-  return rr73_tx4_allowed () && ("FT4" == m_mode || m_send_RR73);
+  return rr73_tx4_allowed () && ("FT4" == m_mode || m_send_RR73
+                                  || (!m_nbmRr73Partner.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmRr73Partner));
 }
 
 void MainWindow::set_rr73_tx4 (bool enabled)

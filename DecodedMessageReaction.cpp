@@ -664,6 +664,12 @@ namespace DecodedMessageReaction
             static QRegularExpression const leadingRReport {"^R(?!R73|RR)"};
             static QRegularExpression const rogerAck {"^RR(?:R|73)$"};
             if (word3.contains(leadingRReport) && progress != QsoProgress::RogerReport) {
+              // IC8TEM-Claude (8/12, osservazione O1 di IC8TEM): a «MIOCALL DXCALL R JN35» si risponde
+              // subito RR73, qualunque sia la scelta RRR/RR73 salvata per Tx4
+              if (word3 == "R" && analysis.messageWords.size() > 5
+                  && analysis.messageWords.at(5).contains(gridExpression())) {
+                appendEffect(plan, QsoReactionEffect::Kind::ForceRr73ForPartner);
+              }
               selectMessage(plan, 4);
             } else if ((progress > QsoProgress::Calling && progress < QsoProgress::Rogers)
                        || word3.contains(rogerAck)) {

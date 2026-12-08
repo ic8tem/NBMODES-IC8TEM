@@ -170,6 +170,7 @@ namespace DecodedMessageReaction
       ExtractReceivedReport,
       GenerateStandardMessages,
       RecordRr73Received,
+      ForceRr73ForPartner,   // IC8TEM-Claude (8/12, O1): «R + locatore» ricevuto -> Tx4 RR73 per questo DX
       RecordFinalConfirmation,
       RequestLogQso,
       RequestLogQsoUnlessSuppressed,

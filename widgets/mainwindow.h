@@ -1834,6 +1834,7 @@ private:
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale
+  QString m_nbmRr73Partner;   // IC8TEM-Claude (8/12, O1): DX (base) che ha mandato «R + locatore»: Tx4 = RR73
   QString m_nbmQsoReportFirstCall;   // IC8TEM-Claude (5/12, revisione): DX (base) del QSO aperto con «Chiama col rapporto (Tx2)»
   bool    m_auto;
   bool    m_restart;
