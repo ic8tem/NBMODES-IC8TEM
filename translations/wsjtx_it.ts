@@ -6702,6 +6702,36 @@ Estratto del log: i QSO del mercoledì nel tuo log ADIF e in ALL.TXT.</translati
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Clic: accende o spegne i filtri · Clic destro: solo LoTW, nascondi già lavorati, gruppi di bande, solo nuovi e la finestra Filtri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Finestra Filtri…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Lavorati:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Solo nuovi DXCC o quadrati sulla banda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Con i filtri accesi si vedono solo le stazioni che sono un DXCC nuovo o un quadrato nuovo sulla banda: con molti paesi lavorati può nascondere quasi tutto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Finestra Locatori e DXCC: quadrati e paesi lavorati e confermati sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>MSHV in parallel (comparison)</source>
         <translation>MSHV in parallelo (confronto)</translation>
     </message>

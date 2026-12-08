@@ -2527,7 +2527,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       connect (fbox, &QCheckBox::toggled, this, [this] (bool on) {
           m_settings->setValue ("NBM/Filter/On", on);
           m_nbmFilter.enabled = on;
-          LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti"));
+          LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
         });
       auto * fbtn = new QPushButton {tr ("Filters…"), c};
       fbtn->setToolTip (tr ("Hide, ignore or highlight stations by continent, worked status and lists"));
@@ -2556,6 +2556,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         l->addWidget (b4);
         // 1.1.0 (2/12 08:39): «gia' lavorato» per gruppi di bande: HF 1,8-28 MHz e VHF-up da 50 MHz in su
         auto * grp = new QCheckBox {tr ("Worked = whole band group (HF / VHF-up)"), c};
+        grp->setObjectName (QStringLiteral ("nbmWorkedByGroupBox"));   // la ritrovano il menu di Filtri e la finestra Filtri
         grp->setToolTip (tr ("A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for "
                              "50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a "
                              "new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band."));
@@ -5082,7 +5083,7 @@ void MainWindow::nbmBuildCompact ()
     fb->setCheckable (true);
     fb->setChecked (m_nbmFilter.enabled);
     fb->setCursor (Qt::PointingHandCursor);
-    fb->setToolTip (tr ("Click: turn the filters on or off · Right click: open the filters window"));
+    fb->setToolTip (tr ("Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window"));
     fb->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactFilter {font-weight: 700; padding: 4px 10px;}"
                                        "QPushButton#nbmCompactFilter:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
     fb->setContextMenuPolicy (Qt::CustomContextMenu);
@@ -5092,12 +5093,31 @@ void MainWindow::nbmBuildCompact ()
           {
             m_settings->setValue ("NBM/Filter/On", on);
             m_nbmFilter.enabled = on;
-            LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti"));
+            LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
           }
       });
-    connect (fb, &QWidget::customContextMenuRequested, this, [this] (QPoint const&) {nbmFilterDialog ();});
+    // IC8TEM-Claude (9/12, IC8TEM, urgenza massima: «queste altre opzioni esterne al bottone filtri le metti nel pulsante
+    // "filtri" quando visualizzo la vista compatta, così io posso controllare»): col tasto destro le opzioni generali che
+    // nella vista normale stanno sotto la casella Filtri, piu' «solo nuovi» (che da solo puo' nascondere quasi tutto)
+    connect (fb, &QWidget::customContextMenuRequested, this, [this, fb] (QPoint const& pos) {
+        QMenu menu {this};
+        menu.addAction (tr ("Filters window…"), this, [this] {nbmFilterDialog ();});
+        menu.addSeparator ();
+        nbmAddGeneralFilterActions (&menu);
+        menu.exec (fb->mapToGlobal (pos));
+      });
     l->addWidget (fb);
     mk.compactFilter = fb;
+    // IC8TEM-Claude (9/12, IC8TEM: «il pulsante locatori e dxcc lo metti nella vista compatta affianco a filtri»)
+    {
+      auto * gw = new QPushButton {tr ("Locators and DXCC…"), bar};
+      gw->setObjectName ("nbmCompactGrid");
+      gw->setCursor (Qt::PointingHandCursor);
+      gw->setToolTip (tr ("Locators and DXCC window: worked and confirmed grids and countries on the map"));
+      gw->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactGrid {padding: 4px 8px;}"));
+      connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
+      l->addWidget (gw);
+    }
   }
   l->addStretch (1);
   mk.compactAudio = info (tr ("Audio level"));
@@ -8908,6 +8928,49 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
                              id.name, id.primary_prefix, newOnBand);
 }
 
+// IC8TEM-Claude (9/12, IC8TEM): opzioni generali dei filtri come voci spuntabili (menu del pulsante Filtri della vista
+// compatta, riga «Generali» della finestra Filtri). Solo stazioni LoTW e Nascondi gia' lavorati sono le voci di sempre;
+// Lavorato = gruppo di bande passa dalla casella del riquadro Decodifica (stesso registro e stesse impostazioni);
+// withOnlyNew aggiunge «solo nuovi (banda)» dei Filtri, che la finestra ha gia' tra le sue pillole
+void MainWindow::nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew)
+{
+  if (m_nbmHideNonLotw)
+    {
+      auto * a = menu->addAction (tr ("Only LoTW stations"));
+      a->setCheckable (true);
+      a->setChecked (m_nbmHideNonLotw->isChecked ());
+      a->setToolTip (m_nbmHideNonLotw->toolTip ());
+      connect (a, &QAction::toggled, m_nbmHideNonLotw, [this] (bool on) {if (m_nbmHideNonLotw->isChecked () != on) m_nbmHideNonLotw->setChecked (on);});
+    }
+  {
+    auto * a = menu->addAction (tr ("Hide worked before"));
+    a->setCheckable (true);
+    a->setChecked (ui->actionHideB4->isChecked ());
+    a->setToolTip (tr ("Hides stations already worked on this band (same option as in the Filters window)."));
+    connect (a, &QAction::toggled, this, [this] (bool on) {if (ui->actionHideB4->isChecked () != on) ui->actionHideB4->trigger ();});
+  }
+  if (auto * grp = findChild<QCheckBox *> (QStringLiteral ("nbmWorkedByGroupBox")))
+    {
+      auto * a = menu->addAction (grp->text ());
+      a->setCheckable (true);
+      a->setChecked (grp->isChecked ());
+      a->setToolTip (grp->toolTip ());
+      connect (a, &QAction::toggled, grp, &QCheckBox::setChecked);
+    }
+  if (withOnlyNew)
+    {
+      auto * a = menu->addAction (tr ("Only new DXCC or grids on the band"));
+      a->setCheckable (true);
+      a->setChecked (m_nbmFilter.onlyNew);
+      a->setToolTip (tr ("With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything"));
+      connect (a, &QAction::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/Filter/OnlyNew", on);
+          m_nbmFilter.onlyNew = on;
+          LOG_INFO ("Filtri: solo nuovi DXCC o quadrati sulla banda " << (on ? "acceso" : "spento") << " dal pulsante Filtri");
+        });
+    }
+}
+
 void MainWindow::nbmFilterDialog ()
 {
   // Impaginazione come YA-NEC: schede (riquadri arrotondati) con titolo, continenti come pillole
@@ -8979,6 +9042,29 @@ void MainWindow::nbmFilterDialog ()
   og2->addWidget (wpOnly);
   og2->addStretch (1);
   optV->addLayout (og2);
+  // IC8TEM-Claude (9/12, IC8TEM: «inserisci pure quelle opzioni generali che non stanno nella casella filtri»): le
+  // opzioni che nella vista normale stanno sotto la casella Filtri, qui con effetto immediato
+  {
+    auto * og3 = new QHBoxLayout;
+    og3->setSpacing (6);
+    og3->addWidget (new QLabel {tr ("Worked:"), optBox});
+    QMenu * proxy = new QMenu {optBox};
+    proxy->hide ();
+    nbmAddGeneralFilterActions (proxy, false);
+    // solo LoTW e lavorati prima ci sono gia' qui sotto («Nascondi: lavorati prima, non su LoTW»): qui solo quella che mancava
+    auto const* grpBox = findChild<QCheckBox *> (QStringLiteral ("nbmWorkedByGroupBox"));
+    for (auto * a : proxy->actions ())
+      {
+        if (!grpBox || a->text () != grpBox->text ()) continue;
+        auto * b = pillButton (a->text (), optBox);
+        b->setToolTip (a->toolTip ());
+        b->setChecked (a->isChecked ());
+        connect (b, &QAbstractButton::toggled, a, &QAction::setChecked);
+        og3->addWidget (b);
+      }
+    og3->addStretch (1);
+    optV->addLayout (og3);
+  }
   optV->addStretch (1);
   row1->addWidget (optBox, 1);
 

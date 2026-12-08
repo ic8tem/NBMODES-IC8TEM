@@ -1516,6 +1516,7 @@ private:
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};
   void nbmJtdxParallel (bool on, bool interactive);
+  void nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew = true);   // 9/12: opzioni generali dei filtri
   // IC8TEM-Claude (8/12, osservazione O9): MSHV in parallelo, gemella di JTDX in parallelo
   nbm::MshvCompanion * m_nbmMshvCmp {nullptr};
   QAction * m_nbmMshvAct {nullptr};
