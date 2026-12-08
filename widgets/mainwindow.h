@@ -1546,6 +1546,7 @@ private:
   void nbmBuildMockupLayout (nbm::TopBars * bars);
   void nbmRefreshMockup ();
   void nbmShowMsDisplaySoon ();
+  void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
   void nbmArrangeMenus ();
@@ -1737,6 +1738,8 @@ private:
   // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale»): Vista › Compatta, due istanze affiancate
   void nbmBuildCompact ();
   void nbmApplyCompact (bool on);
+  void nbmApplyMshvLayout (bool on);      // IC8TEM-Claude (8/12, voce 67): disposizione MSHV a finestra singola
+  void nbmSyncViewActions ();
   void nbmFillCompactCombos (bool force);
   void nbmRefreshCompactBar ();
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)

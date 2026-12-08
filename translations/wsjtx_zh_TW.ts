@@ -16820,6 +16820,26 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>The choices apply from the next start</source>
         <translation>所選項目自下次啟動起生效</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Normal view</source>
+        <translation>一般檢視</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Menus, band and mode pills, decode windows and the command card as usual</source>
+        <translation>選單、波段與模式按鈕、解碼視窗和命令卡片照常顯示</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV view</source>
+        <translation>MSHV檢視</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
+        <translation>與 MSHV-IC8TEM 相同的單一視窗：頂部為命令列，視窗內為流星散射顯示，模式與波段按鈕，兩個解碼視窗並排，下方為命令卡片</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24987,6 +25007,136 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
         <source>Back to 0 dB</source>
         <translation>恢復 0 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Tone · Contrast</source>
+        <translation>色調 · 對比</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
+        <translation>色調：瀑布圖更亮或更暗（僅影響顯示，不影響解碼）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
+        <translation>對比：弱訊號多快變成黃色（僅影響顯示，不影響解碼）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>2D: current period and previous period one under the other</source>
+        <translation>2D：目前週期與上一週期上下排列</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>1D: one display only, twice as tall (D1 or D2)</source>
+        <translation>1D：只顯示一個，高度加倍（D1 或 D2）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>D1: with one display, show the current period</source>
+        <translation>D1：單顯示時顯示目前週期</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>D2: with one display, show the previous period</source>
+        <translation>D2：單顯示時顯示上一週期</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
+        <translation>接收週期時顯示的重繪頻率：9 = 每個音訊區塊，1 = 最慢（佔用 CPU 較少）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Start</source>
+        <translation>起始</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Lowest audio frequency shown on the display</source>
+        <translation>顯示的最低音訊頻率</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Width</source>
+        <translation>寬度</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
+        <translation>顯示的音訊頻寬（總共最高 6000 Hz）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save 1</source>
+        <translation>儲存 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save the current period (display 1) as a WAV file in the Save folder</source>
+        <translation>將目前週期（顯示 1）儲存為 Save 資料夾中的 WAV 檔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save 2</source>
+        <translation>儲存 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
+        <translation>將上一週期（顯示 2）儲存為 Save 資料夾中的 WAV 檔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
+        <translation>接收中的流星散射模式（用模式按鈕選擇）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode all</source>
+        <translation>全部解碼</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
+        <translation>每個週期結束時，顯示上找到的流星和飛機 ping 會像左鍵點擊一樣自動解碼（N1 神經網路；與流星散射視窗中的 «Auto» 為同一開關）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Real time</source>
+        <translation>即時</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
+        <translation>每個高於雜訊的 ping 一結束就解碼，不等待週期結束（MSK144）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Message being sent or about to be sent</source>
+        <translation>正在傳送或即將傳送的訊息</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Nothing to save yet: the display is empty</source>
+        <translation>尚無可儲存的內容：顯示為空</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Saved: %1</source>
+        <translation>已儲存：%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Could not save: %1</source>
+        <translation>無法儲存：%1</translation>
     </message>
 </context>
 <context>

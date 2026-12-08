@@ -121,7 +121,8 @@ void MainWindow::writeSettings()
   // disposizione a cui valgono (la vecchia Common/SplitterState resta per compatibilita' con WSJT-X)
   {
     auto const right = ui->decodes_splitter->property ("nbmRightCol");
-    if (right.isValid ())
+    // IC8TEM-Claude (8/12, voce 67): nella vista MSHV il divisore e' a meta' per la vista: restano le misure di prima
+    if (right.isValid () && !ui->decodes_splitter->property ("nbmMshv").toBool ())
       {
         m_settings->setValue ("NBM/Layout/MainSplitV2", ui->decodes_splitter->saveState ());
         m_settings->setValue ("NBM/Layout/MainSplitV2Right", right.toBool ());

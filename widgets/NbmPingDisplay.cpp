@@ -6,6 +6,11 @@
 #include <cmath>
 #include <complex>
 #include <QCheckBox>
+#include <QDataStream>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QSpinBox>
 #include <QFontDatabase>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -73,6 +78,7 @@ namespace nbm
     samples.clear ();
     waterfall = QImage {};
     power.clear ();
+    rel.clear ();
     columns = 0;
     decodes.clear ();
     noiseDb = 0.f;
@@ -136,7 +142,12 @@ namespace nbm
           int const c0 = std::max (0, int (a * 100)), c1 = std::min (per.columns, int (b * 100));
           if (c1 > c0)
             {
-              QRect src {c0, 0, c1 - c0, per.waterfall.height ()};
+              // voce 67: righe della banda scelta (Inizio, Banda); di serie 0-3000 Hz come prima
+              double const binHz = 12000.0 / PingDisplay::kFft;
+              int const rows = per.waterfall.height ();
+              int const lo = std::max (0, std::min (rows - 1, int (owner_->startHz_ / binHz)));
+              int const hi = std::max (lo + 1, std::min (rows, int (std::ceil ((owner_->startHz_ + owner_->bandHz_) / binHz))));
+              QRect src {c0, rows - hi, c1 - c0, hi - lo};
               QRectF dst {X (c0 / 100.0), double (wfTop), X (c1 / 100.0) - X (c0 / 100.0), double (wfH)};
               p.drawImage (dst, per.waterfall, src);
             }
@@ -244,7 +255,12 @@ namespace nbm
     resize (1240, 880);
     auto * v = new QVBoxLayout {this};
     v->setSpacing (8);
-    auto * head = new QHBoxLayout;
+    v_ = v;
+    // la riga in alto (titolo, modi, pulizie, periodo, finestra principale) sta in un widget: nella disposizione MSHV
+    // (voce 67) si nasconde tutta insieme
+    head_ = new QWidget {this};
+    auto * head = new QHBoxLayout {head_};
+    head->setContentsMargins (0, 0, 0, 0);
     auto * title = new QLabel {tr ("Meteor scatter display"), this};
     title->setObjectName ("nbmCardTitle");
     head->addWidget (title);
@@ -260,6 +276,7 @@ namespace nbm
         connect (b, &QPushButton::toggled, this, [this, m] (bool on) {
             if (!on) return;
             msMode_ = QString {m} == "ISCAT" ? QString {"ISCAT-B"} : QString {m};
+            if (modeLab_) modeLab_->setText (msMode_);
             Q_EMIT msModeChanged (msMode_);
           });
         // IC8TEM-Claude (6/12): pillole dei modi con i colori del tema (come la striscia dei modi), non piu' blu fisso
@@ -285,7 +302,10 @@ namespace nbm
     auto_->setToolTip (tr ("N1: at the end of each period a small neural network finds meteor and aircraft pings "
                            "(not sparks or carriers) and decodes those areas by itself, as with a left click."));
     head->addWidget (auto_);
-    connect (auto_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT autoChanged (on);});
+    connect (auto_, &QCheckBox::toggled, this, [this] (bool on) {
+        if (decodeAll_ && decodeAll_->isChecked () != on) {QSignalBlocker b {decodeAll_}; decodeAll_->setChecked (on);}
+        Q_EMIT autoChanged (on);
+      });
     periodBtn_ = new QPushButton {tr ("Previous period"), this};
     periodBtn_->setCheckable (true);
     connect (periodBtn_, &QPushButton::toggled, this, [this] (bool on) {
@@ -298,19 +318,31 @@ namespace nbm
     auto * mainBtn = new QPushButton {tr ("Main window"), this};
     connect (mainBtn, &QPushButton::clicked, this, &PingDisplay::mainWindowRequested);
     head->addWidget (mainBtn);
-    v->addLayout (head);
+    v->addWidget (head_);
 
-    auto section = [this, v] (QLabel *& titleOut, QString const& right) {
-        auto * h = new QHBoxLayout;
-        titleOut = new QLabel {this};
+    // pannelli del periodo intero e del precedente; a destra (solo nella disposizione MSHV) Tono/Contrasto, 2D/1D, D1/D2
+    auto * display = new QWidget {this};
+    auto * dh = new QHBoxLayout {display};
+    dh->setContentsMargins (0, 0, 0, 0);
+    dh->setSpacing (6);
+    auto * panels = new QWidget {display};
+    auto * pv = new QVBoxLayout {panels};
+    pv->setContentsMargins (0, 0, 0, 0);
+    pv->setSpacing (v->spacing ());
+    auto section = [this, pv] (QLabel *& titleOut, QString const& right) {
+        auto * row = new QWidget {this};
+        auto * h = new QHBoxLayout {row};
+        h->setContentsMargins (0, 0, 0, 0);
+        titleOut = new QLabel {row};
         titleOut->setTextFormat (Qt::RichText);
         h->addWidget (titleOut);
         h->addStretch (1);
-        auto * r = new QLabel {right, this};
+        auto * r = new QLabel {right, row};
         r->setTextFormat (Qt::RichText);
         r->setObjectName ("nbmMuted");
         h->addWidget (r);
-        v->addLayout (h);
+        pv->addWidget (row);
+        return row;
       };
     // IC8TEM-Claude (8/12, IC8TEM: «lo spettrogramma del ping selezionato non lo voglio vedere»): l'ingrandimento resta
     // come oggetto (titolo e aggiornamenti) ma non si mostra; al suo posto il livello della riga bianca
@@ -319,18 +351,21 @@ namespace nbm
     zoom_ = new PingPanel {this, true};
     zoom_->hide ();
     {
-      auto * lv = new QHBoxLayout;
-      auto * ll = new QLabel {QString {"<b>%1</b>"}.arg (tr ("White line level")), this};
+      levelW_ = new QWidget {this};
+      auto * lv = new QHBoxLayout {levelW_};
+      lv->setContentsMargins (0, 0, 0, 0);
+      auto * ll = new QLabel {QString {"<b>%1</b>"}.arg (tr ("White line level")), levelW_};
       ll->setToolTip (tr ("Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it."));
       lv->addWidget (ll);
-      auto * sl = new QSlider {Qt::Horizontal, this};
+      auto * sl = new QSlider {Qt::Horizontal, levelW_};
       sl->setRange (-20, 20);
       sl->setPageStep (2);
       sl->setFixedWidth (260);
       sl->setToolTip (ll->toolTip ());
+      sl->setObjectName ("nbmPingCurveLevel");
       curveLevelDb_ = QSettings {}.value ("NBM/PingDisplay/CurveLevelDb", 0).toInt ();
       sl->setValue (int (curveLevelDb_));
-      auto * val = new QLabel {this};
+      auto * val = new QLabel {levelW_};
       val->setMinimumWidth (54);
       auto show = [val] (int db) {val->setText (QString {"%1%2 dB"}.arg (db > 0 ? "+" : "").arg (db));};
       show (sl->value ());
@@ -341,25 +376,110 @@ namespace nbm
           if (full_) full_->update ();
           if (prev_) prev_->update ();
         });
-      auto * zero = new QPushButton {QStringLiteral ("0 dB"), this};
+      auto * zero = new QPushButton {QStringLiteral ("0 dB"), levelW_};
       zero->setToolTip (tr ("Back to 0 dB"));
       connect (zero, &QPushButton::clicked, sl, [sl] {sl->setValue (0);});
       lv->addWidget (sl);
       lv->addWidget (val);
       lv->addWidget (zero);
       lv->addStretch (1);
-      v->addLayout (lv);
+      v->addWidget (levelW_);
     }
-    section (fullTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
-             .arg (tr ("left click: narrow window"), tr ("right click: double window")));
+    fullRow_ = section (fullTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
+                        .arg (tr ("left click: narrow window"), tr ("right click: double window")));
     full_ = new PingPanel {this, false};
-    v->addWidget (full_, 1);
+    pv->addWidget (full_, 1);
     // IC8TEM-Claude (7/12, IC8TEM: «oltre al periodo corrente anche lo spettrogramma del periodo precedente, cosi' posso
     // verificare pure sul periodo precedente se ci siano delle decodifiche»): sempre visibile, clic come sopra
-    section (prevTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
-             .arg (tr ("left click: narrow window"), tr ("right click: double window")));
+    prevRow_ = section (prevTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
+                        .arg (tr ("left click: narrow window"), tr ("right click: double window")));
     prev_ = new PingPanel {this, false, true};
-    v->addWidget (prev_, 1);
+    pv->addWidget (prev_, 1);
+    dh->addWidget (panels, 1);
+
+    // ---- voce 67: colonna a destra del display (come «TUNE DISP» di MSHV)
+    {
+      QSettings st;
+      tone_ = qBound (0, st.value ("NBM/PingDisplay/Tone", 50).toInt (), 100);
+      contrast_ = qBound (0, st.value ("NBM/PingDisplay/Contrast", 50).toInt (), 100);
+      startHz_ = qBound (0, st.value ("NBM/PingDisplay/StartHz", 0).toInt (), 3000);
+      bandHz_ = qBound (2000, st.value ("NBM/PingDisplay/BandHz", 3000).toInt (), 5000);
+      speed_ = qBound (1, st.value ("NBM/PingDisplay/Speed", 9).toInt (), 9);
+      liveOn_ = st.value ("NBM/PingDisplay/Live", true).toBool ();
+      side_ = new QWidget {display};
+      side_->setObjectName ("nbmPingSide");
+      side_->setAttribute (Qt::WA_StyledBackground);
+      side_->setFixedWidth (112);
+      auto * sv = new QVBoxLayout {side_};
+      sv->setContentsMargins (6, 4, 6, 4);
+      sv->setSpacing (4);
+      auto * tl = new QLabel {tr ("Tone · Contrast"), side_};
+      tl->setObjectName ("nbmMuted");
+      tl->setAlignment (Qt::AlignCenter);
+      sv->addWidget (tl);
+      auto * sliders = new QHBoxLayout;
+      sliders->setSpacing (8);
+      auto slider = [this, sliders] (int value, QString const& tip, char const * key, int * target) {
+          auto * s = new QSlider {Qt::Vertical, side_};
+          s->setRange (0, 100);
+          s->setValue (value);
+          s->setToolTip (tip);
+          s->setMinimumHeight (60);
+          connect (s, &QSlider::valueChanged, this, [this, key, target] (int x) {
+              *target = x;
+              QSettings {}.setValue (QString::fromLatin1 (key), x);
+              rebuildImage (current_);
+              rebuildImage (previous_);
+              full_->update ();
+              prev_->update ();
+            });
+          sliders->addWidget (s, 0, Qt::AlignHCenter);
+          return s;
+        };
+      slider (tone_, tr ("Tone: brighter or darker waterfall (drawing only, decoding does not change)"),
+              "NBM/PingDisplay/Tone", &tone_);
+      slider (contrast_, tr ("Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)"),
+              "NBM/PingDisplay/Contrast", &contrast_);
+      sv->addLayout (sliders, 1);
+      auto pair = [this, sv] (QString const& a, QString const& b, QPushButton *& outA, QPushButton *& outB) {
+          auto * h = new QHBoxLayout;
+          h->setSpacing (4);
+          outA = new QPushButton {a, side_};
+          outB = new QPushButton {b, side_};
+          for (auto * x : {outA, outB})
+            {
+              x->setCheckable (true);
+              x->setAutoExclusive (true);
+              x->setObjectName ("nbmPingSideBtn");
+              x->setMinimumWidth (40);
+              h->addWidget (x);
+            }
+          sv->addLayout (h);
+        };
+      pair (QStringLiteral ("2D"), QStringLiteral ("1D"), b2D_, b1D_);
+      pair (QStringLiteral ("D1"), QStringLiteral ("D2"), bD1_, bD2_);
+      b2D_->setToolTip (tr ("2D: current period and previous period one under the other"));
+      b1D_->setToolTip (tr ("1D: one display only, twice as tall (D1 or D2)"));
+      bD1_->setToolTip (tr ("D1: with one display, show the current period"));
+      bD2_->setToolTip (tr ("D2: with one display, show the previous period"));
+      bool const one = st.value ("NBM/PingDisplay/OneDisplay", false).toBool ();
+      bool const second = st.value ("NBM/PingDisplay/SecondDisplay", false).toBool ();
+      (one ? b1D_ : b2D_)->setChecked (true);
+      (second ? bD2_ : bD1_)->setChecked (true);
+      for (auto * x : {b2D_, b1D_, bD1_, bD2_})
+        connect (x, &QPushButton::toggled, this, [this] (bool on) {
+            if (!on) return;
+            QSettings {}.setValue ("NBM/PingDisplay/OneDisplay", b1D_->isChecked ());
+            QSettings {}.setValue ("NBM/PingDisplay/SecondDisplay", bD2_->isChecked ());
+            applyPanels ();
+          });
+      side_->setStyleSheet (QStringLiteral ("QPushButton#nbmPingSideBtn {padding: 2px 4px;}"
+                                            "QPushButton#nbmPingSideBtn:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
+      side_->hide ();
+      dh->addWidget (side_, 0);
+    }
+    v->addWidget (display, 1);
+
     auto * lh = new QHBoxLayout;
     auto * lt = new QLabel {QString {"<b>%1</b>"}.arg (tr ("Ping decodes")), this};
     lh->addWidget (lt);
@@ -397,6 +517,119 @@ namespace nbm
     stats_->setObjectName ("nbmMuted");
     stats_->setWordWrap (true);
     v->addWidget (stats_);
+
+    // ---- voce 67: riga sotto il display (Velocita', Inizio, Banda, Salva 1/2; il livello della riga bianca, ZAP e NB2
+    // ci entrano nella disposizione MSHV)
+    {
+      controls_ = new QWidget {this};
+      controls_->setObjectName ("nbmPingControls");
+      auto * h = new QHBoxLayout {controls_};
+      h->setContentsMargins (0, 0, 0, 0);
+      h->setSpacing (6);
+      controlsL_ = h;
+      auto spin = [this, h] (QString const& label, int lo, int hi, int step, int value, QString const& suffix, QString const& tip) {
+          auto * l = new QLabel {label, controls_};
+          l->setObjectName ("nbmMuted");
+          h->addWidget (l);
+          auto * s = new QSpinBox {controls_};
+          s->setRange (lo, hi);
+          s->setSingleStep (step);
+          s->setValue (value);
+          s->setSuffix (suffix);
+          s->setToolTip (tip);
+          l->setToolTip (tip);
+          h->addWidget (s);
+          return s;
+        };
+      auto * speed = spin (tr ("Speed"), 1, 9, 1, speed_, QString {},
+                           tr ("How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)"));
+      connect (speed, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {
+          speed_ = x;
+          QSettings {}.setValue ("NBM/PingDisplay/Speed", x);
+        });
+      auto * start = spin (tr ("Start"), 0, 3000, 100, startHz_, QStringLiteral (" Hz"),
+                           tr ("Lowest audio frequency shown on the display"));
+      auto * band = spin (tr ("Width"), 2000, 5000, 100, bandHz_, QStringLiteral (" Hz"),
+                          tr ("Audio bandwidth shown on the display (up to 6000 Hz in all)"));
+      connect (start, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {
+          startHz_ = x;
+          QSettings {}.setValue ("NBM/PingDisplay/StartHz", x);
+          full_->update ();
+          prev_->update ();
+        });
+      connect (band, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {
+          bandHz_ = x;
+          QSettings {}.setValue ("NBM/PingDisplay/BandHz", x);
+          full_->update ();
+          prev_->update ();
+        });
+      save1_ = new QPushButton {tr ("Save 1"), controls_};
+      save1_->setToolTip (tr ("Save the current period (display 1) as a WAV file in the Save folder"));
+      save2_ = new QPushButton {tr ("Save 2"), controls_};
+      save2_->setToolTip (tr ("Save the previous period (display 2) as a WAV file in the Save folder"));
+      connect (save1_, &QPushButton::clicked, this, [this] {savePeriod (current_, save1_);});
+      connect (save2_, &QPushButton::clicked, this, [this] {savePeriod (previous_, save2_);});
+      h->addWidget (save1_);
+      h->addWidget (save2_);
+      h->addSpacing (8);
+      h->addStretch (1);   // il livello della riga bianca, ZAP e NB2 entrano prima di qui (setEmbedded)
+      controls_->hide ();
+      v->addWidget (controls_);
+    }
+    // ---- voce 67: riga del modo (come MSHV: modo, Decodifica tutto, Tempo reale, testo TX, livello)
+    {
+      status_ = new QWidget {this};
+      status_->setObjectName ("nbmPingStatus");
+      auto * h = new QHBoxLayout {status_};
+      h->setContentsMargins (0, 0, 0, 0);
+      h->setSpacing (8);
+      modeLab_ = new QLabel {msMode_, status_};
+      modeLab_->setObjectName ("nbmPingModeBox");
+      modeLab_->setToolTip (tr ("Meteor scatter mode in reception (choose it with the mode pills)"));
+      h->addWidget (modeLab_);
+      auto toggle = [this, h] (QString const& text, QString const& tip, bool on) {
+          auto * b = new QPushButton {text, status_};
+          b->setCheckable (true);
+          b->setChecked (on);
+          b->setToolTip (tip);
+          b->setObjectName ("nbmPingToggle");
+          h->addWidget (b);
+          return b;
+        };
+      decodeAll_ = toggle (tr ("Decode all"),
+                           tr ("At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, "
+                               "as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)"),
+                           auto_->isChecked ());
+      connect (decodeAll_, &QPushButton::toggled, this, [this] (bool on) {if (auto_->isChecked () != on) auto_->setChecked (on);});
+      live_ = toggle (tr ("Real time"),
+                      tr ("Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)"),
+                      liveOn_);
+      connect (live_, &QPushButton::toggled, this, [this] (bool on) {
+          liveOn_ = on;
+          QSettings {}.setValue ("NBM/PingDisplay/Live", on);
+          Q_EMIT liveChanged (on);
+        });
+      auto * txl = new QLabel {QStringLiteral ("TX:"), status_};
+      txl->setObjectName ("nbmMuted");
+      h->addWidget (txl);
+      txLab_ = new QLabel {status_};
+      txLab_->setObjectName ("nbmPingTxBox");
+      txLab_->setTextFormat (Qt::PlainText);
+      txLab_->setToolTip (tr ("Message being sent or about to be sent"));
+      txLab_->setMinimumWidth (QFontMetrics {txLab_->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 20);
+      h->addWidget (txLab_);
+      h->addStretch (1);
+      levelLab_ = new QLabel {status_};
+      levelLab_->setTextFormat (Qt::RichText);
+      h->addWidget (levelLab_);
+      status_->setStyleSheet (QStringLiteral (
+          "QLabel#nbmPingModeBox, QLabel#nbmPingTxBox {border: 1px solid #5a6478; border-radius: 4px; padding: 2px 10px;}"
+          "QLabel#nbmPingTxBox {font-family: \"Courier New\", \"Liberation Mono\", monospace; font-weight: 700;}"
+          "QPushButton#nbmPingToggle {padding: 3px 10px;}"
+          "QPushButton#nbmPingToggle:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
+      status_->hide ();
+      v->addWidget (status_);
+    }
     refreshList ();
   }
 
@@ -411,6 +644,7 @@ namespace nbm
   {
     QSignalBlocker b {auto_};
     auto_->setChecked (on);
+    if (decodeAll_) {QSignalBlocker b2 {decodeAll_}; decodeAll_->setChecked (on);}
   }
 
   bool PingDisplay::autoOn () const {return auto_->isChecked ();}
@@ -469,6 +703,7 @@ namespace nbm
   void PingDisplay::setMode (QString const& mode)
   {
     if (auto * b = findChild<QPushButton *> ("nbmPingMode_MSK144")) b->setChecked (mode == "MSK144");
+    if (modeLab_) modeLab_->setText (msMode_);
   }
 
   void PingDisplay::feed (short const * d2, int k, QString const& utc, double trPeriod)
@@ -505,11 +740,13 @@ namespace nbm
       }
     lastK_ = k;
     compute (current_, n);
-    if (!showPrevious_ && isVisible ()) {zoom_->update (); full_->update ();}
+    // voce 67: Velocita' 9 = ridisegno a ogni blocco audio (come prima), 1 = ogni 9 blocchi
+    if (!showPrevious_ && isVisible () && ++feedN_ % std::max (1, 10 - speed_) == 0) {zoom_->update (); full_->update ();}
     // IC8TEM-Claude (6/12, voce 9d): i ping nuovi del periodo compaiono nell'elenco (al piu' una volta al secondo)
     if (isVisible () && current_.columns - current_.segColumns >= 100) refreshList ();
     // IC8TEM-Claude (7/12): ogni secondo, i ping appena finiti si decodificano subito come col clic
-    if (current_.columns - liveCols_ >= 100) {liveCols_ = current_.columns; runLive ();}
+    // voce 67: «Tempo reale» spento = niente decodifica del ping appena finito (resta quella di fine periodo e del clic)
+    if (current_.columns - liveCols_ >= 100) {liveCols_ = current_.columns; if (liveOn_) runLive ();}
   }
 
   // IC8TEM-Claude (7/12, IC8TEM: «in msk144 i ping che rilevi col metodo wsjt-x li voglio vedere subito»; dal registro
@@ -566,22 +803,23 @@ namespace nbm
     int const total = int (p.trPeriod * 100);
     if (p.waterfall.isNull ())
       {
-        p.waterfall = QImage {total, kBins, QImage::Format_RGB32};
+        p.waterfall = QImage {total, kBinsAll, QImage::Format_RGB32};
         p.waterfall.fill (colour (0.f));
         p.power.fill (-200.f, total);
+        p.rel.fill (-100.f, total * kBinsAll);
       }
     std::vector<std::complex<float>> buf (kFft);
     static std::vector<float> window;
     if (window.empty ())
       for (int i = 0; i < kFft; ++i) window.push_back (0.5f - 0.5f * std::cos (2 * float (M_PI) * i / (kFft - 1)));
-    std::vector<float> col (kBins);
+    std::vector<float> col (kBinsAll);
     while (p.columns < total && p.columns * kHop + kFft <= upTo)
       {
         int const s0 = p.columns * kHop;
         for (int i = 0; i < kFft; ++i) buf[i] = {p.samples[s0 + i] * window[i], 0.f};
         fft (buf);
         double sum = 0;
-        for (int b = 0; b < kBins; ++b)
+        for (int b = 0; b < kBinsAll; ++b)
           {
             float const pw = std::norm (buf[b]) + 1e-3f;
             col[b] = 10.f * std::log10 (pw);
@@ -596,10 +834,131 @@ namespace nbm
             p.noiseDb = pv[pv.size () / 2];
           }
         float const binNoise = p.noiseDb - 10.f * std::log10 (111.f);
-        for (int b = 0; b < kBins; ++b)
-          p.waterfall.setPixel (p.columns, kBins - 1 - b, colour ((col[b] - binNoise - 3.f) / 22.f));
+        float * rel = p.rel.data () + p.columns * kBinsAll;
+        for (int b = 0; b < kBinsAll; ++b)
+          {
+            rel[b] = col[b] - binNoise;
+            p.waterfall.setPixel (p.columns, kBinsAll - 1 - b, mapColour (rel[b]));
+          }
         ++p.columns;
       }
+  }
+
+  // voce 67: Tono sposta il nero (+/-15 dB), Contrasto cambia la scala (22 dB di serie, da 88 a 5,5 dB).
+  // A 50/50 il colore e' quello di prima: (rel - 3) / 22
+  QRgb PingDisplay::mapColour (float rel) const
+  {
+    float const offset = 3.f - (tone_ - 50) * 0.3f;
+    float const scale = 22.f * std::pow (2.f, (50 - contrast_) / 25.f);
+    return colour ((rel - offset) / scale);
+  }
+
+  void PingDisplay::rebuildImage (PingPeriod & p) const
+  {
+    if (p.waterfall.isNull () || p.rel.size () < p.columns * kBinsAll) return;
+    for (int b = 0; b < kBinsAll; ++b)
+      {
+        auto * line = reinterpret_cast<QRgb *> (p.waterfall.scanLine (kBinsAll - 1 - b));
+        for (int c = 0; c < p.columns; ++c) line[c] = mapColour (p.rel[c * kBinsAll + b]);
+      }
+  }
+
+  void PingDisplay::setEmbedded (bool on)
+  {
+    if (embedded_ == on) return;
+    embedded_ = on;
+    head_->setVisible (!on);
+    stats_->setVisible (!on);
+    side_->setVisible (on);
+    controls_->setVisible (on);
+    status_->setVisible (on);
+    // livello della riga bianca, ZAP e NB2: nella riga sotto il display; fuori tornano al loro posto
+    auto * headL = qobject_cast<QHBoxLayout *> (head_->layout ());
+    if (on)
+      {
+        v_->removeWidget (levelW_);
+        headL->removeWidget (zap_);
+        headL->removeWidget (nb_);
+        int at = controlsL_->count () - 1;   // prima del riempitivo finale
+        controlsL_->insertWidget (at++, levelW_);
+        controlsL_->insertWidget (at++, zap_);
+        controlsL_->insertWidget (at, nb_);
+      }
+    else
+      {
+        controlsL_->removeWidget (levelW_);
+        controlsL_->removeWidget (zap_);
+        controlsL_->removeWidget (nb_);
+        v_->insertWidget (1, levelW_);
+        int const at = headL->indexOf (auto_);
+        headL->insertWidget (at, nb_);
+        headL->insertWidget (at, zap_);
+      }
+    for (auto * w : {levelW_, static_cast<QWidget *> (zap_), static_cast<QWidget *> (nb_)}) w->show ();
+    if (on && periodBtn_->isChecked ()) periodBtn_->setChecked (false);   // D1/D2 al posto di «Periodo precedente»
+    applyPanels ();
+  }
+
+  // voce 67: 2D = periodo corrente e precedente uno sotto l'altro; 1D = un display solo, alto il doppio, D1 corrente o
+  // D2 precedente (come MSHV). Fuori dalla disposizione MSHV sempre i due pannelli di prima
+  void PingDisplay::applyPanels ()
+  {
+    bool const one = embedded_ && b1D_->isChecked ();
+    bool const second = one && bD2_->isChecked ();
+    fullRow_->setVisible (!second);
+    full_->setVisible (!second);
+    prevRow_->setVisible (!one || second);
+    prev_->setVisible (!one || second);
+    bD1_->setEnabled (one);
+    bD2_->setEnabled (one);
+    for (auto * pn : {full_, prev_})
+      if (embedded_)
+        pn->setFixedHeight (one ? 236 : 112);
+      else
+        {
+          pn->setMinimumHeight (190);
+          pn->setMaximumHeight (QWIDGETSIZE_MAX);
+        }
+  }
+
+  void PingDisplay::setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip)
+  {
+    if (!embedded_) return;
+    if (txLab_->text () != txMessage) txLab_->setText (txMessage);
+    if (levelLab_->text () != levelHtml) levelLab_->setText (levelHtml);
+    if (levelLab_->toolTip () != levelTip) levelLab_->setToolTip (levelTip);
+  }
+
+  // voce 67: «Salva 1/2» come «SAVE DISPLAY 1/2» di MSHV: il periodo del display in un file WAV (12000 Hz, 16 bit, mono)
+  void PingDisplay::savePeriod (PingPeriod const& p, QPushButton * button)
+  {
+    QString const path = savePath && !p.samples.isEmpty () ? savePath (p) : QString {};
+    if (path.isEmpty ())
+      {
+        button->setToolTip (tr ("Nothing to save yet: the display is empty"));
+        Q_EMIT saved (QString {}, false);
+        return;
+      }
+    QDir {}.mkpath (QFileInfo {path}.absolutePath ());
+    QFile f {path};
+    bool ok = f.open (QIODevice::WriteOnly);
+    if (ok)
+      {
+        quint32 const n = quint32 (p.samples.size ());
+        QDataStream ds {&f};
+        ds.setByteOrder (QDataStream::LittleEndian);
+        ds.writeRawData ("RIFF", 4);
+        ds << quint32 (36 + n * 2);
+        ds.writeRawData ("WAVEfmt ", 8);
+        ds << quint32 (16) << quint16 (1) << quint16 (1) << quint32 (12000) << quint32 (24000) << quint16 (2) << quint16 (16);
+        ds.writeRawData ("data", 4);
+        ds << quint32 (n * 2);
+        for (short x : p.samples) ds << qint16 (x);
+        ok = ds.status () == QDataStream::Ok;
+        f.close ();
+      }
+    button->setToolTip ((ok ? tr ("Saved: %1") : tr ("Could not save: %1")).arg (QDir::toNativeSeparators (path)));
+    Q_EMIT saved (path, ok);
   }
 
   int PingDisplay::pingDurationMs (PingPeriod const& p, double t) const

@@ -617,6 +617,16 @@ struct MainWindow::NbmMockup
   QStringList compactBandSig;              // elenco mostrato nella tendina delle bande (si rifa' solo se cambia)
   QStringList compactModeSig;
   QColor instColor;
+  // IC8TEM-Claude (8/12, voce 67, bozzetto MSHV-approvato): disposizione MSHV a finestra singola. Stessa fascia della
+  // vista compatta, sotto il display MS dentro la finestra, poi pillole dei modi e delle bande, le due finestre delle
+  // decodifiche affiancate (disposizione classica) e la scheda dei comandi
+  bool mshvView {false};                   // NBM/Layout/Mshv
+  QPointer<QWidget> mshvTop;               // contenitore del display MS (fra la fascia e le pillole)
+  bool pingWasOpen {false};                // il display MS era aperto in una finestra sua prima di entrare
+  QPointer<QAction> viewNormalAct;         // Vista › Disposizione finestra: Normale / Compatta / MSHV
+  QPointer<QAction> viewCompactAct;
+  QPointer<QAction> viewMshvAct;
+  QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
 };
 
 namespace
@@ -3044,10 +3054,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (!m_nbmMock) return;
               // IC8TEM-Claude (6/12, vista compatta): nella vista compatta vale «banda»; la scelta si salva e vale
               // all'uscita dalla vista
-              if (m_nbmMock->compactView)
+              // IC8TEM-Claude (8/12, voce 67): idem nella disposizione MSHV (vale «classica»)
+              if (m_nbmMock->compactView || m_nbmMock->mshvView)
                 {
                   m_settings->setValue ("NBM/Layout/Arrangement", id);
-                  LOG_INFO ("Disposizione finestra scelta nella vista compatta (vale all'uscita): " << id.toStdString ());
+                  LOG_INFO ("Disposizione finestra scelta nella vista " << (m_nbmMock->mshvView ? "MSHV" : "compatta")
+                            << " (vale all'uscita): " << id.toStdString ());
                   return;
                 }
               if (m_nbmMock->arrangement == id) return;
@@ -4225,7 +4237,25 @@ void MainWindow::nbmApplyTooltips ()
               LOG_INFO ("Prova NBM_GRAB: scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
               if (a && !a->isChecked ()) a->trigger ();
             });
-        QTimer::singleShot (8000, this, [this] {
+        // IC8TEM-Claude (8/12, voce 67): solo per le prove (NBM_TEST_GUI), NBM_GRAB_VIEW=mshv,normal,... sceglie le voci
+        // Vista › Disposizione finestra › Vista normale/compatta/MSHV una dopo l'altra (ogni 2 s, dalla prima a 1 s), come
+        // farebbe l'operatore; la foto arriva 4 s dopo l'ultima
+        int grabAt = 8000;
+        if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_VIEW"))
+          {
+            auto const views = qEnvironmentVariable ("NBM_GRAB_VIEW").split (QLatin1Char (','), Qt::SkipEmptyParts);
+            for (int i = 0; i < views.size (); ++i)
+              QTimer::singleShot (1000 + 2000 * i, this, [this, id = views[i].trimmed ()] {
+                  if (!m_nbmMock) return;
+                  QAction * a = id == QLatin1String ("mshv") ? m_nbmMock->viewMshvAct.data ()
+                      : id == QLatin1String ("compact") ? m_nbmMock->viewCompactAct.data ()
+                      : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data () : nullptr;
+                  LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
+                  if (a) a->trigger ();
+                });
+            grabAt = std::max (grabAt, 1000 + 2000 * int (views.size ()) + 3000);
+          }
+        QTimer::singleShot (grabAt, this, [this] {
             auto const file = qEnvironmentVariable ("NBM_GRAB");
             auto const ok = grab ().save (file);
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
@@ -4538,6 +4568,20 @@ void MainWindow::nbmSyncLowerPanel ()
 
 void MainWindow::nbmShowMsDisplaySoon ()
 {
+  nbmEnsurePingDisplay ();
+  // IC8TEM-Claude (8/12, voce 67): nella disposizione MSHV il display e' gia' dentro la finestra principale
+  if (m_nbmPing->embedded ())
+    {
+      LOG_INFO ("Display MS: gia' nella finestra principale (disposizione MSHV)");
+      return;
+    }
+  LOG_INFO ("Apri display MS (bozzetto PingMS)");
+  m_nbmPing->showNormal ();
+  m_nbmPing->raise ();
+}
+
+void MainWindow::nbmEnsurePingDisplay ()
+{
   // G3: display meteor scatter del bozzetto PingMS (ping cliccabili, finestra stretta/doppia)
   if (!m_nbmPing)
     {
@@ -4623,10 +4667,22 @@ void MainWindow::nbmShowMsDisplaySoon ()
         });
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
+      // IC8TEM-Claude (8/12, voce 67): Salva 1/2 nella cartella Save, nome come MSHV (nominativo e modo) piu' data e ora
+      m_nbmPing->savePath = [this] (nbm::PingPeriod const& p) {
+          QString call = m_hisCall.trimmed ().isEmpty () ? QStringLiteral ("NOCALL") : m_hisCall.trimmed ();
+          call.replace ('/', '_');
+          QString const mode = m_nbmPing ? m_nbmPing->msMode () : m_mode;
+          return m_config.save_directory ().absoluteFilePath (
+              QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("yyMMdd_")) + p.utc + '_' + call + '_' + mode + QStringLiteral (".wav"));
+        };
+      connect (m_nbmPing.data (), &nbm::PingDisplay::saved, this, [] (QString const& path, bool ok) {
+          if (path.isEmpty ()) LOG_INFO ("Display MS: niente da salvare (display vuoto)");
+          else LOG_INFO ("Display MS: periodo salvato " << (ok ? "in " : "NON riuscito in ") << QDir::toNativeSeparators (path).toStdString ());
+        });
+      connect (m_nbmPing.data (), &nbm::PingDisplay::liveChanged, this, [] (bool on) {
+          LOG_INFO ("Display MS: decodifica in tempo reale dei ping " << (on ? "accesa" : "spenta"));
+        });
     }
-  LOG_INFO ("Apri display MS (bozzetto PingMS)");
-  m_nbmPing->showNormal ();
-  m_nbmPing->raise ();
 }
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
@@ -4766,7 +4822,9 @@ void MainWindow::nbmApplyLayout ()
   // Due layout alternativi (richiesta IC8TEM 3/12): pillole di bande e modi IN ALTO (fasce
   // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
   // Mai entrambi: niente doppione/sovrapposizione.
-  bool const side = m_settings->value ("NBM/Layout/Side", false).toBool ();
+  // IC8TEM-Claude (8/12, voce 67): nella disposizione MSHV le pillole stanno sempre in alto, sotto il display MS
+  bool const mshv = m_nbmMock && m_nbmMock->mshvView;
+  bool const side = m_settings->value ("NBM/Layout/Side", false).toBool () && !mshv;
   bool const compact = m_nbmMock && m_nbmMock->compactView;
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   if (bars && m_nbmPillStrip)
@@ -4785,6 +4843,15 @@ void MainWindow::nbmApplyLayout ()
           if (strip) strip->removeWidget (bars);
           bars->setParent (ui->centralWidget);
           ui->verticalLayout_6->insertWidget (0, bars);
+        }
+      if (mshv && !side && m_nbmMock->mshvTop)
+        {
+          auto * vl = ui->verticalLayout_6;
+          if (vl->indexOf (bars) != vl->indexOf (m_nbmMock->mshvTop) + 1)
+            {
+              vl->removeWidget (bars);
+              vl->insertWidget (vl->indexOf (m_nbmMock->mshvTop) + 1, bars);
+            }
         }
       bars->setSide (side);        // una pillola per riga, larghezza dalla pillola più larga
       // IC8TEM-Claude (6/12, vista compatta): niente pillole, bande e modi sono tendine nella riga dei comandi
@@ -5019,6 +5086,12 @@ void MainWindow::nbmBuildCompact ()
   connect (act, &QAction::toggled, this, [this] (bool on) {
       m_settings->setValue ("NBM/Layout/Compact", on);
       LOG_INFO ("Vista compatta " << (on ? "accesa" : "spenta") << " dall'operatore");
+      // IC8TEM-Claude (8/12, voce 67): una vista sola: la compatta toglie la disposizione MSHV
+      if (on && m_nbmMock && m_nbmMock->mshvView)
+        {
+          m_settings->setValue ("NBM/Layout/Mshv", false);
+          nbmApplyMshvLayout (false);
+        }
       // IC8TEM-Claude (7/12): carattere della vista compatta (MS Shell Dlg 2) acceso/spento con la vista
       applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
       nbmApplyCompact (on);
@@ -5049,6 +5122,50 @@ void MainWindow::nbmBuildCompact ()
   addAction (menuAct);
   mk.compactMenuAct = menuAct;
 
+  // IC8TEM-Claude (8/12, voce 67, IC8TEM: «scelta in Vista › Disposizione finestra, accanto a normale e compatta»):
+  // tre voci esclusive in fondo al sottomenu; «Vista compatta» (Ctrl+Maiusc+P) resta dov'era e va d'accordo con queste
+  if (auto * arr = findChild<QMenu *> (QStringLiteral ("nbmMenuArrangement")))
+    {
+      arr->addSection (tr ("View"));
+      auto * grp = new QActionGroup {arr};
+      grp->setExclusive (true);
+      auto add = [&] (QString const& text, QString const& tip, char const * name) {
+          auto * a = arr->addAction (text);
+          a->setObjectName (QString::fromLatin1 (name));
+          a->setToolTip (tip);
+          a->setCheckable (true);
+          grp->addAction (a);
+          return a;
+        };
+      mk.viewNormalAct = add (tr ("Normal view"), tr ("Menus, band and mode pills, decode windows and the command card as usual"),
+                              "nbmActViewNormal");
+      mk.viewCompactAct = add (tr ("Compact view"), act->toolTip (), "nbmActViewCompact");
+      mk.viewMshvAct = add (tr ("MSHV view"),
+                            tr ("Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, "
+                                "mode and band pills, the two decode windows side by side and the command card below"),
+                            "nbmActViewMshv");
+      auto setMshv = [this] (bool on) {
+          if (!m_nbmMock || m_nbmMock->mshvView == on) return;
+          m_settings->setValue ("NBM/Layout/Mshv", on);
+          LOG_INFO ("Disposizione MSHV " << (on ? "accesa" : "spenta") << " dall'operatore");
+          nbmApplyMshvLayout (on);
+        };
+      connect (mk.viewNormalAct.data (), &QAction::triggered, this, [this, setMshv] {
+          if (m_nbmMock && m_nbmMock->compactView && m_nbmMock->compactAct) m_nbmMock->compactAct->setChecked (false);
+          setMshv (false);
+          nbmSyncViewActions ();
+        });
+      connect (mk.viewCompactAct.data (), &QAction::triggered, this, [this] {
+          if (m_nbmMock && m_nbmMock->compactAct) m_nbmMock->compactAct->setChecked (true);
+          nbmSyncViewActions ();
+        });
+      connect (mk.viewMshvAct.data (), &QAction::triggered, this, [setMshv, this] {
+          setMshv (true);
+          nbmSyncViewActions ();
+        });
+      nbmSyncViewActions ();
+    }
+
   if (m_settings->value ("NBM/Layout/Compact", false).toBool ())
     {
       LOG_INFO ("Vista compatta all'avvio (istanza " << (inst.isEmpty () ? std::string {"senza nome"} : inst.toStdString ()) << ")");
@@ -5056,6 +5173,113 @@ void MainWindow::nbmBuildCompact ()
       // di nuovo a costruzione finita: le voci con scorciatoia aggiunte ai menu dopo di qui
       QTimer::singleShot (0, this, [this] {if (m_nbmMock && m_nbmMock->compactView) nbmApplyCompact (true);});
     }
+  else if (m_settings->value ("NBM/Layout/Mshv", false).toBool ())
+    {
+      LOG_INFO ("Disposizione MSHV all'avvio");
+      nbmApplyMshvLayout (true);
+      QTimer::singleShot (0, this, [this] {if (m_nbmMock && m_nbmMock->mshvView) nbmApplyCompact (false);});
+    }
+}
+
+// IC8TEM-Claude (8/12, voce 67): spunta di Normale / Compatta / MSHV nel sottomenu «Disposizione finestra»
+void MainWindow::nbmSyncViewActions ()
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  auto set = [] (QAction * a, bool on) {if (a && a->isChecked () != on) {QSignalBlocker b {a}; a->setChecked (on);}};
+  set (mk.viewNormalAct, !mk.compactView && !mk.mshvView);
+  set (mk.viewCompactAct, mk.compactView);
+  set (mk.viewMshvAct, mk.mshvView && !mk.compactView);
+}
+
+// IC8TEM-Claude (8/12, voce 67, bozzetto docs/bozzetti/MSHV-approvato.*, IC8TEM: «si va bene, inizia a compilare»).
+// Disposizione MSHV a finestra singola, come MSHV-IC8TEM ma con i colori del tema di adesso:
+//  - in alto la fascia della vista compatta (☰ con tutti i menu, banda, modo, frequenza, ora UTC, TX 1st/odd, Filtri,
+//    audio, CAT); la barra dei menu sparisce;
+//  - sotto, dentro la finestra, il display MS (periodo corrente e precedente) con Tono/Contrasto, 2D/1D, D1/D2 a
+//    destra e la riga Velocita', Inizio, Banda, Salva 1/2, livello della riga bianca, ZAP, NB2; poi la riga del modo
+//    (Decodifica tutto, Tempo reale, TX, livello audio);
+//  - pillole dei modi e delle bande in alto (mai nella colonna destra), Attivita' di banda e Frequenza RX affiancate
+//    con la scheda dei comandi sotto (disposizione classica); frequenza, orologio e TX 00/30 della scheda non si
+//    ripetono (sono nella fascia); niente colonna Stato/Code/Decodifica, Multi Answer sotto Frequenza RX come nella
+//    vista compatta.
+// Uscendo tutto torna com'era: il display MS torna una finestra a se' (aperta solo se lo era prima).
+void MainWindow::nbmApplyMshvLayout (bool on)
+{
+  if (!m_nbmMock || !m_nbmMock->compactBar) return;
+  auto& mk = *m_nbmMock;
+  // una vista sola: entrando si esce dalla compatta (carattere e impostazione li sistema la sua voce)
+  if (on && mk.compactView && mk.compactAct) mk.compactAct->setChecked (false);
+  bool const changed = mk.mshvView != on;
+  mk.mshvView = on;
+  if (on)
+    {
+      if (!mk.mshvTop)
+        {
+          auto * top = new QWidget {ui->centralWidget};
+          top->setObjectName ("nbmMshvTop");
+          auto * l = new QVBoxLayout {top};
+          l->setContentsMargins (6, 2, 6, 2);
+          l->setSpacing (0);
+          ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (mk.compactBar) + 1, top, 0);
+          mk.mshvTop = top;
+        }
+      nbmEnsurePingDisplay ();
+      if (m_nbmPing && !m_nbmPing->embedded ())
+        {
+          mk.pingWasOpen = m_nbmPing->isVisible ();
+          m_nbmPing->hide ();
+          m_nbmPing->setParent (mk.mshvTop, Qt::Widget);
+          mk.mshvTop->layout ()->addWidget (m_nbmPing);
+          m_nbmPing->setEmbedded (true);
+          m_nbmPing->show ();
+        }
+      mk.mshvTop->show ();
+    }
+  else
+    {
+      if (m_nbmPing && m_nbmPing->embedded ())
+        {
+          if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (m_nbmPing);
+          m_nbmPing->hide ();
+          m_nbmPing->setEmbedded (false);
+          m_nbmPing->setParent (this, Qt::Window);
+          m_nbmPing->resize (1240, 880);
+          auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
+          if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
+          if (mk.pingWasOpen) m_nbmPing->showNormal ();
+          mk.pingWasOpen = false;
+        }
+      if (mk.mshvTop) mk.mshvTop->hide ();
+    }
+  nbmApplyCompact (mk.compactView);   // parti in comune con la vista compatta: barra dei menu, fascia, colonna destra
+  // Attivita' di banda e Frequenza RX a meta' come nel bozzetto; uscendo tornano le misure dell'operatore (dopo che la
+  // disposizione si e' assestata: nbmFitMainArrangementSoon gira al giro successivo del ciclo degli eventi)
+  if (changed)
+    {
+      if (on) mk.mshvSplit = ui->decodes_splitter->sizes ();
+      ui->decodes_splitter->setProperty ("nbmMshv", on);
+      QTimer::singleShot (300, this, [this, on] {
+          if (!m_nbmMock || m_nbmMock->mshvView != on) return;
+          auto& m = *m_nbmMock;
+          auto * sp = ui->decodes_splitter;
+          if (on)
+            {
+              if (m.qsoRight) return;   // classica non entra: resta la disposizione che entra
+              int const tot = std::max (sp->width () - sp->handleWidth (), 2);
+              sp->setSizes ({tot / 2, tot - tot / 2});
+            }
+          else if (m.mshvSplit.size () == 2 && m.mshvSplit[0] > 0 && m.mshvSplit[1] > 0)
+            {
+              if (m.qsoRight) m.sizesLeft = m.mshvSplit;   // valgono quando si torna alla classica
+              else sp->setSizes (m.mshvSplit);
+              m.mshvSplit.clear ();
+            }
+        });
+    }
+  if (changed)
+    LOG_INFO ("Disposizione MSHV " << (on ? "applicata: fascia in alto, display MS nella finestra, decodifiche affiancate"
+                                         : "tolta: finestra normale"));
 }
 
 void MainWindow::nbmApplyCompact (bool on)
@@ -5069,9 +5293,12 @@ void MainWindow::nbmApplyCompact (bool on)
       QSignalBlocker b {mk.compactAct.data ()};
       mk.compactAct->setChecked (on);
     }
+  // IC8TEM-Claude (8/12, voce 67): fascia in alto, barra dei menu nascosta e colonna destra stretta valgono anche
+  // nella disposizione MSHV (bar); griglia 2x3, Tx1-Tx6 stretti e niente pillole solo nella compatta (on)
+  bool const bar = on || mk.mshvView;
   if (auto * mb = menuBar ())
     {
-      if (on)
+      if (bar)
         {
           // con la barra nascosta Qt non fa scattare le scorciatoie delle voci che stanno solo nei menu:
           // le voci con una scorciatoia si legano anche alla finestra (stessa azione, nessun doppione)
@@ -5084,15 +5311,15 @@ void MainWindow::nbmApplyCompact (bool on)
             };
           for (auto * a : mb->actions ()) if (a->menu ()) bind (a->menu ());
         }
-      mb->setVisible (!on);
+      mb->setVisible (!bar);
     }
-  mk.compactBar->setVisible (on);
-  if (mk.compactMenuAct) mk.compactMenuAct->setEnabled (on);   // fuori dalla vista il tasto resta libero
-  if (mk.legendNormal) mk.legendNormal->setVisible (!on && !mk.wspr);
-  if (mk.legendWspr) mk.legendWspr->setVisible (!on && mk.wspr);
+  mk.compactBar->setVisible (bar);
+  if (mk.compactMenuAct) mk.compactMenuAct->setEnabled (bar);   // fuori dalla vista il tasto resta libero
+  if (mk.legendNormal) mk.legendNormal->setVisible (!bar && !mk.wspr);
+  if (mk.legendWspr) mk.legendWspr->setVisible (!bar && mk.wspr);
 
   // colonna destra stretta: senza la colonna delle schede; «Code e liste» (Multi Answer) sotto i comandi
-  bool const narrow = on && !mk.wspr;
+  bool const narrow = bar && !mk.wspr;
   if (mk.asideScroll) mk.asideScroll->setVisible (!narrow);
   if (mk.listsCard && mk.rightLayout && mk.asideLayout && narrow != mk.listsInRight)
     {
@@ -5115,8 +5342,8 @@ void MainWindow::nbmApplyCompact (bool on)
     }
   if (!narrow && mk.maOffCard) mk.maOffCard->hide ();
   // IC8TEM-Claude (7/12, bozzetto approvato): Caccia W&P+ e ⚙ nel menu ☰, non sotto i comandi; pulsanti piu' vicini
-  if (m_nbmHuntBtn) m_nbmHuntBtn->setVisible (!on);
-  if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->setVisible (!on);
+  if (m_nbmHuntBtn) m_nbmHuntBtn->setVisible (!bar);
+  if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->setVisible (!bar);
   if (mk.bigRow) mk.bigRow->setSpacing (on ? 4 : 8);
   // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «la vista compatta la voglio organizzata come vedi dalla
   // foto»): i sei pulsanti grandi in una griglia 2x3 stretta (Abilita TX | Ferma TX, Monitor | Decodifica,
@@ -5194,7 +5421,9 @@ void MainWindow::nbmApplyCompact (bool on)
     if (qso)
       for (char const * n : {"nbmBigClock", "nbmTxBox", "nbmPeriodBar"})
         if (auto * w = qso->findChild<QWidget *> (QString::fromLatin1 (n))) dup << w;
-    for (auto * w : dup) if (w && w->isHidden () != top) w->setVisible (!top);
+    // voce 67: nella disposizione MSHV i doppioni spariscono anche (la fascia li mostra), la griglia no
+    bool const noDup = bar && !mk.wspr && mk.infoW && mk.infoW->layout ();
+    for (auto * w : dup) if (w && w->isHidden () != noDup) w->setVisible (!noDup);
     // campi Tx1-Tx6 stretti: un rapporto lungo («JL2TAW/P IC8TEM R-15») piu' cornice e tendina di Tx5
     int const cap = top ? QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 44
                         : QWIDGETSIZE_MAX;
@@ -5203,16 +5432,20 @@ void MainWindow::nbmApplyCompact (bool on)
     if (mk.infoRowLayout) mk.infoRowLayout->setStretchFactor (ui->controls_stack_widget, top ? 0 : 1);
   }
 
-  if (changed)
-    {
-      if (on) mk.arrangement = QStringLiteral ("band");
-      else
-        {
-          QString saved = m_settings->value ("NBM/Layout/Arrangement", QStringLiteral ("auto")).toString ();
-          if (saved != QLatin1String ("band") && saved != QLatin1String ("classic")) saved = QStringLiteral ("auto");
-          mk.arrangement = saved;
-        }
-    }
+  // voce 67: si ricalcola sempre (anche quando cambia solo la disposizione MSHV): compatta = banda a tutta altezza,
+  // MSHV = classica (le due decodifiche affiancate, la scheda sotto), altrimenti la scelta salvata
+  {
+    QString want;
+    if (on) want = QStringLiteral ("band");
+    else if (mk.mshvView) want = QStringLiteral ("classic");
+    else
+      {
+        want = m_settings->value ("NBM/Layout/Arrangement", QStringLiteral ("auto")).toString ();
+        if (want != QLatin1String ("band") && want != QLatin1String ("classic")) want = QStringLiteral ("auto");
+      }
+    if (changed || mk.arrangement != want) mk.arrangement = want;
+  }
+  nbmSyncViewActions ();
   nbmApplyLayout ();          // pillole via (o di nuovo al loro posto); ricontrolla la disposizione
   nbmFillCompactCombos (false);
   nbmRefreshCompactBar ();
@@ -5261,7 +5494,7 @@ void MainWindow::nbmFillCompactCombos (bool force)
 {
   if (!m_nbmMock || !m_nbmMock->compactBand || !m_nbmMock->compactMode) return;
   auto& mk = *m_nbmMock;
-  if (!mk.compactView && !force) return;
+  if (!mk.compactView && !mk.mshvView && !force) return;
   // bande
   {
     QList<QPushButton *> list;
@@ -5340,7 +5573,7 @@ QString MainWindow::nbmTxSecsText () const
 
 void MainWindow::nbmRefreshCompactBar ()
 {
-  if (!m_nbmMock || !m_nbmMock->compactView || !m_nbmMock->compactBar) return;
+  if (!m_nbmMock || (!m_nbmMock->compactView && !m_nbmMock->mshvView) || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
   auto set = [] (QLabel * lab, QString const& t) {if (lab && lab->text () != t) lab->setText (t);};
   set (mk.compactFreq, ui->labDialFreq->text ());
@@ -5368,6 +5601,23 @@ void MainWindow::nbmRefreshCompactBar ()
     }
   if (mk.statusCat) set (mk.compactCat, mk.statusCat->text ());
   nbmFillCompactCombos (false);
+  // IC8TEM-Claude (8/12, voce 67): riga del modo sotto il display MS: messaggio in trasmissione (o quello scelto) e
+  // livello audio in ricezione a barrette (NBMODES non legge lo S-meter della radio: e' il livello della scheda audio)
+  if (mk.mshvView && m_nbmPing && m_nbmPing->embedded ())
+    {
+      QString tx = (m_transmitting && !m_currentMessage.trimmed ().isEmpty ()) ? m_currentMessage.trimmed () : selectedTxMessage ().trimmed ();
+      QString level;
+      if (mk.audioAvg >= 0.f)
+        {
+          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
+          int const st = std::max (0, std::min (4, mk.audioState));
+          int const n = std::max (0, std::min (9, int (mk.audioAvg / 10.f + 0.5f)));
+          level = QStringLiteral ("<span style='color:#94a3b8'>RX</span> <b style='color:%1'>%2 dB %3</b><span style='color:#5a6478'>%4</span>")
+              .arg (col[st]).arg (int (mk.audioAvg + 0.5f)).arg (QString {n, QChar (0x25AE)}).arg (QString {9 - n, QChar (0x25AF)});
+        }
+      QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
+      m_nbmPing->setStatusInfo (tx, level, tip);
+    }
 }
 
 // IC8TEM-Claude (4/12, layout banda a tutta altezza) -------------------------------------------------
@@ -5500,7 +5750,7 @@ void MainWindow::nbmFitMainArrangement ()
   if (auto * txBox = qso->findChild<QLabel *> (QStringLiteral ("nbmTxBox"))) txBoxW = txBox->sizeHint ().width ();
   QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
                           .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
-                          .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1").arg (int (mk.compactView));
+                          .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1%2").arg (int (mk.compactView)).arg (int (mk.mshvView));
   int const huge = std::numeric_limits<int>::max () / 4;
   if (key != mk.fitKey)
     {
@@ -7429,7 +7679,7 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
-      if (mk.compactView) nbmApplyCompact (true);
+      if (mk.compactView || mk.mshvView) nbmApplyCompact (mk.compactView);   // voce 67: anche nella disposizione MSHV
       ui->DecodeButton->setVisible (!wspr);
       if (mk.rxGainValue) mk.rxGainValue->setVisible (!wspr);
       ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));
