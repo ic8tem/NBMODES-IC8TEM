@@ -22162,6 +22162,11 @@ Choisissez Réessayer après avoir fermé l&apos;autre instance.</translation>
         <source>no server</source>
         <translation>aucun serveur</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>pas de réponse en %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

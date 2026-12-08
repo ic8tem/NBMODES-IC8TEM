@@ -23452,6 +23452,11 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>serveren blokerer login i %1 s: prøver igen senere</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>intet svar på %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

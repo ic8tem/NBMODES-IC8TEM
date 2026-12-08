@@ -110,6 +110,9 @@ namespace nbm
     // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.
     void observe (QString const& call, QString const& grid, QString const& period, int snr, bool lowConfidence);
     void rememberLearned (QString const& call, QString const& grid);
+    // IC8TEM-Claude (8/12, da LIVETROPOVHF CallDb.SetCluster): locatore a 6 caratteri dichiarato dalla stazione stessa negli
+    // spot automatici (DM4X): se e' diverso da quello noto lo sostituisce in CALL3.TXT. true = cambiato
+    bool clusterCorrection (QString const& call, QString const& grid6);
   private:
     void tick ();
     // IC8TEM-Claude (5/12, C15): esito di un caso in attesa dalla decodifica appena arrivata

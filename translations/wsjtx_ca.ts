@@ -22602,6 +22602,11 @@ Trieu Torna-ho a provar després de tancar l&apos;altra instància.</translation
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>el servidor bloqueja els inicis de sessió durant %1 s: es tornarà a provar més tard</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>cap resposta en %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

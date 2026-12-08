@@ -1586,6 +1586,8 @@ private:
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
   nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
+  nbm::ClusterClient * m_nbmDm4x {nullptr};      // IC8TEM-Claude (8/12): cluster PSKReporter DM4X (sottolineature gialle, CALL3)
+  void nbmDm4xApply (bool on);
   nbm::DxSummit * m_nbmDxSummit {nullptr};       // IC8TEM-Claude (4/12, JTDX-2): spot su DXSummit, creato al primo uso
 
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia

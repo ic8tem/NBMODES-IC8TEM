@@ -813,6 +813,23 @@ namespace nbm
       }
   }
 
+  bool G7Locator::clusterCorrection (QString const& call0, QString const& grid0)
+  {
+    auto const call = call0.trimmed ().toUpper ();
+    auto const grid = grid0.trimmed ().toUpper ();
+    static QRegularExpression const g6 {"^[A-R]{2}[0-9]{2}[A-X]{2}$"};
+    if (call.size () < 3 || !g6.match (grid).hasMatch ()) return false;
+    if (grid.endsWith ("LL") || grid.endsWith ("MM")) return false;   // centro del quadrato messo per riempire
+    auto const have = known (call);
+    if (have == grid) return false;
+    learned_.insert (call, QLatin1Char ('!') + grid);
+    overlay_.insert (call, grid);
+    LOG_INFO ("LOCATORI dal cluster DM4X: " << call.toStdString () << " " << (have.isEmpty () ? "assente" : have.toStdString ())
+              << " -> " << grid.toStdString ());
+    rememberLearned (call, grid);
+    return true;
+  }
+
   void G7Locator::tick ()
   {
     if (!enabled_ || busy_ || queue_.isEmpty ()) return;

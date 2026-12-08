@@ -24205,6 +24205,11 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <source>no server</source>
         <translation>nessun server</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>nessuna risposta in %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

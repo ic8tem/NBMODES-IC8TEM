@@ -22203,6 +22203,11 @@ Escolha Repetir depois de fechar a outra instância.</translation>
         <source>no server</source>
         <translation>sem servidor</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>sem resposta em %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

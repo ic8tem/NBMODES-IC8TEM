@@ -22146,6 +22146,11 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <source>no server</source>
         <translation>sunucu yok</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>%1 sn içinde yanıt yok</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

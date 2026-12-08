@@ -264,7 +264,7 @@ namespace nbm
     auto * timer = new QTimer {reply};
     timer->setSingleShot (true);
     connect (timer, &QTimer::timeout, reply, &QNetworkReply::abort);
-    timer->start (120000);
+    timer->start (300000);   // IC8TEM-Claude (8/12, «allunga i tempi di timeout»): 5 minuti per fonte, come LIVETROPOVHF
     connect (reply, &QNetworkReply::finished, this, [this, reply] {
         data_ << (reply->error () == QNetworkReply::NoError ? reply->readAll () : QByteArray {});
         reply->deleteLater ();

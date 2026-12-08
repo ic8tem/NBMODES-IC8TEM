@@ -23508,6 +23508,11 @@ Elija Reintentar después de cerrar la otra instancia.</translation>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>el servidor bloquea los inicios de sesión durante %1 s: se reintentará más tarde</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>sin respuesta en %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>
