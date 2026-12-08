@@ -392,9 +392,16 @@ private slots:
                                          "W1AAA", "FT4", true, logbook, "20m"));
     auto const c = lastBlockOf (display);
     QCOMPARE (c.blockFormat ().background ().style (), Qt::NoBrush);
+    // IC8TEM-Claude (8/12): nelle righe in stile JTDX (FT4) il colore della novita' sta nel carattere di controllo
+    // (sfondo del carattere dopo il separatore), non piu' nel segno a fine riga (bit 32)
+    auto const text = c.block ().text ();
+    int const marker = text.indexOf (QChar::Nbsp) + 1;
+    QVERIFY (marker > 0 && marker < text.size ());
+    QTextCursor mc {c.block ()};
+    mc.setPosition (c.block ().position () + marker + 1);   // il formato e' quello del carattere prima del cursore
+    QVERIFY (mc.charFormat ().background ().style () != Qt::NoBrush);
     int const st = c.block ().userState ();
-    QVERIFY (st > 0 && (st & 32));
-    QVERIFY (c.block ().userData ());
+    QVERIFY (st <= 0 || !(st & 32));
     style = nbm::WorkedStyle {};
   }
 
