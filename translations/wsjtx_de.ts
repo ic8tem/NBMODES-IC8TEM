@@ -14083,6 +14083,11 @@ Log-Auszug: die Mittwochs-QSOs in Ihrem ADIF-Log und in ALL.TXT.</translation>
         <translation>Nur öffentliche Versionen</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Nur Entwicklungsversionen (Releases mit -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versionen:</translation>

@@ -12278,6 +12278,11 @@ Om andra WSJT-X-instanser delar denna logg förlorar de också dessa kontakter.<
         <translation>Endast publika versioner</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Endast utvecklingsversioner (utgåvor märkta -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versioner:</translation>

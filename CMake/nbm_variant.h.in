@@ -1,7 +1,8 @@
-// Generato da CMake (CMakeLists.txt, opzione NBM_COLLAUDO). Non modificare.
+// Generato da CMake (CMakeLists.txt, opzioni NBM_COLLAUDO e NBM_SVILUPPO). Non modificare.
 #ifndef NBM_VARIANT_H
 #define NBM_VARIANT_H
 @NBM_COLLAUDO_DEFINE@
+@NBM_SVILUPPO_DEFINE@
 #define NBM_APP_NAME "@NBM_APP_NAME@"
 #define NBM_APP_LABEL "@NBM_APP_LABEL@"
 #endif

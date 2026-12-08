@@ -14076,6 +14076,11 @@ Extracte del registre: els QSO del dimecres del teu registre ADIF i d&apos;ALL.T
         <translation>Només versions públiques</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Només compilacions de desenvolupament (versions amb -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versions:</translation>

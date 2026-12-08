@@ -12288,6 +12288,11 @@ Se outras instâncias do WSJT-X partilharem este log, também perdem estes conta
         <translation>Apenas versões públicas</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Apenas versões de desenvolvimento (lançamentos com -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versões:</translation>

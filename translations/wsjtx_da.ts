@@ -11897,6 +11897,11 @@ Logudtræk: onsdagens QSO&apos;er i din ADIF-log og i ALL.TXT.</translation>
         <translation>Kun offentlige versioner</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Kun udviklingsversioner (udgivelser mærket -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versioner:</translation>

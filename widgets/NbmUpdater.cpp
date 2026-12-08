@@ -3,6 +3,7 @@
 #include "NbmKeychain.hpp"
 #include "NbmVersionCompare.hpp"
 #include "Logger.hpp"
+#include "nbm_variant.h"   // voce 29: NBM_SVILUPPO
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -61,9 +62,20 @@ namespace nbm
   void Updater::setEnabled (bool on) {settings_->setValue ("NBM/Update/Enabled", on); Q_EMIT stateChanged ();}
   QString Updater::channel () const
   {
+#ifdef NBM_SVILUPPO
+    return QStringLiteral ("sviluppo");   // voce 29: la build di sviluppo resta sul suo canale
+#endif
     return settings_->value ("NBM/Update/Channel", "collaudo").toString ();
   }
-  void Updater::setChannel (QString const& c) {settings_->setValue ("NBM/Update/Channel", c); Q_EMIT stateChanged ();}
+  void Updater::setChannel (QString const& c)
+  {
+#ifdef NBM_SVILUPPO
+    Q_UNUSED (c);   // il canale della build di sviluppo non si cambia (e non tocca quello salvato)
+#else
+    settings_->setValue ("NBM/Update/Channel", c);
+#endif
+    Q_EMIT stateChanged ();
+  }
 
   QString Updater::token () const
   {
@@ -141,9 +153,9 @@ namespace nbm
         return;
       }
     if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
-    bool const collaudo = channel () == "collaudo";
+    QString const chan = channel ();
+    bool const collaudo = chan != "stabile";   // collaudo e sviluppo vedono anche le bozze (serve il token)
     bool const haveToken = !token ().isEmpty ();
-    QString const mySuffix = suffixOf (current_);
     auto const failed = settings_->value ("NBM/Update/Failed").toStringList ();
     QString bestVersion, bestUrl, bestDigest;
     int drafts = 0;
@@ -153,10 +165,10 @@ namespace nbm
         bool const draft = r["draft"].toBool ();
         bool const pre = r["prerelease"].toBool ();
         if (draft) ++drafts;
-        if (!collaudo && (draft || pre)) continue;
         QString version = r["tag_name"].toString ();
         if (version.startsWith ('v')) version.remove (0, 1);
-        if (version.isEmpty () || suffixOf (version) != mySuffix || failed.contains (version)) continue;
+        // voce 29: canale (stabile / collaudo / sviluppo) e suffisso in version::channelAccepts
+        if (version.isEmpty () || !version::channelAccepts (chan, current_, version, draft, pre) || failed.contains (version)) continue;
         if (compareVersions (version, current_) <= 0) continue;
         if (!bestVersion.isEmpty () && compareVersions (version, bestVersion) <= 0) continue;
         for (auto const& a : r["assets"].toArray ())

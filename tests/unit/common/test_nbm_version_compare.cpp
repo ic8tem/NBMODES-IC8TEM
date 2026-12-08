@@ -5,6 +5,9 @@
 
 using nbm::version::compare;
 using nbm::version::suffixOf;
+using nbm::version::isDev;
+using nbm::version::channelSuffix;
+using nbm::version::channelAccepts;
 
 class TestNbmVersionCompare : public QObject
 {
@@ -57,6 +60,67 @@ private Q_SLOTS:
     QCOMPARE (suffixOf ("1.0.4-rc1-h5"), QString {"-h5"});
     QCOMPARE (suffixOf ("1.3.32-local"), QString {"-local"});
     QCOMPARE (suffixOf ("v1.3.3-collaudo"), QString {"-collaudo"});
+  }
+
+  // voce 29 (V2, decisione IC8TEM 8/12: «canale sviluppo»): le build di sviluppo vedono solo le release -dev,
+  // le altre build non le vedono mai; il suffisso (-local, -h5) resta separato come prima
+  void dev_releases ()
+  {
+    QVERIFY (isDev ("1.5.1-dev"));
+    QVERIFY (isDev ("v1.5.1-rc2-dev"));
+    QVERIFY (isDev ("1.5.1-rc2-local-dev"));
+    QVERIFY (isDev ("1.5.1-RC2-DEV"));
+    QVERIFY (!isDev ("1.5.1"));
+    QVERIFY (!isDev ("1.5.1-rc2"));
+    QVERIFY (!isDev ("1.5.1-local"));
+    QVERIFY (!isDev ("1.5.1-devel"));
+    QCOMPARE (channelSuffix ("1.5.1-rc2-local-dev"), QString {"-local"});
+    QCOMPARE (channelSuffix ("1.5.1-dev"), QString {});
+    QCOMPARE (channelSuffix ("1.5.1-local"), QString {"-local"});
+    // l'ordine non cambia con -dev
+    QVERIFY (compare ("1.5.1-rc1-dev", "1.5.1-rc2-dev") < 0);
+    QVERIFY (compare ("1.5.1-rc2-dev", "1.5.1-dev") < 0);
+  }
+
+  void channels_data ()
+  {
+    QTest::addColumn<QString> ("channel");
+    QTest::addColumn<QString> ("current");
+    QTest::addColumn<QString> ("tag");
+    QTest::addColumn<bool> ("draft");
+    QTest::addColumn<bool> ("pre");
+    QTest::addColumn<bool> ("accepted");
+    // stabile: solo pubbliche, mai -dev
+    QTest::newRow ("stabile pubblica") << "stabile" << "1.5.0" << "1.5.1" << false << false << true;
+    QTest::newRow ("stabile bozza") << "stabile" << "1.5.0" << "1.5.1-rc1" << true << false << false;
+    QTest::newRow ("stabile pre") << "stabile" << "1.5.0" << "1.5.1-rc1" << false << true << false;
+    QTest::newRow ("stabile dev") << "stabile" << "1.5.0" << "1.5.2-dev" << false << false << false;
+    // collaudo: anche bozze e pre-release, mai -dev
+    QTest::newRow ("collaudo bozza") << "collaudo" << "1.5.0" << "1.5.1-rc1" << true << false << true;
+    QTest::newRow ("collaudo pubblica") << "collaudo" << "1.5.0" << "1.5.1" << false << false << true;
+    QTest::newRow ("collaudo dev") << "collaudo" << "1.5.0" << "1.5.1-rc1-dev" << true << false << false;
+    QTest::newRow ("collaudo local") << "collaudo" << "1.5.0-local" << "1.5.1-local" << true << false << true;
+    QTest::newRow ("collaudo local dev") << "collaudo" << "1.5.0-local" << "1.5.1-local-dev" << true << false << false;
+    QTest::newRow ("collaudo suffisso diverso") << "collaudo" << "1.5.0-local" << "1.5.1" << false << false << false;
+    // sviluppo: solo -dev, bozze comprese, mai le altre
+    QTest::newRow ("sviluppo dev") << "sviluppo" << "1.5.0" << "1.5.1-rc1-dev" << true << false << true;
+    QTest::newRow ("sviluppo dev pubblica") << "sviluppo" << "1.5.0" << "1.5.1-dev" << false << false << true;
+    QTest::newRow ("sviluppo pubblica") << "sviluppo" << "1.5.0" << "1.5.1" << false << false << false;
+    QTest::newRow ("sviluppo collaudo") << "sviluppo" << "1.5.0" << "1.5.1-rc1" << true << false << false;
+    QTest::newRow ("sviluppo local dev") << "sviluppo" << "1.5.0-local" << "1.5.1-rc1-local-dev" << true << false << true;
+    QTest::newRow ("sviluppo local, dev senza local") << "sviluppo" << "1.5.0-local" << "1.5.1-dev" << false << false << false;
+    QTest::newRow ("sviluppo da una dev") << "sviluppo" << "1.5.1-rc1-dev" << "1.5.1-rc2-dev" << true << false << true;
+  }
+
+  void channels ()
+  {
+    QFETCH (QString, channel);
+    QFETCH (QString, current);
+    QFETCH (QString, tag);
+    QFETCH (bool, draft);
+    QFETCH (bool, pre);
+    QFETCH (bool, accepted);
+    QCOMPARE (channelAccepts (channel, current, tag, draft, pre), accepted);
   }
 };
 

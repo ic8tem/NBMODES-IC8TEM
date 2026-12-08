@@ -31,7 +31,10 @@ if (DEFINED ENV{GITHUB_RUN_NUMBER})
   endif ()
 endif ()
 # ufficiale solo se compilata dalla CI e albero pulito; altrimenti «di prova» o «modificata»
-if (NBM_CI_RUN AND NOT NBM_GIT_DIRTY)
+# voce 29: la build di sviluppo (opzione NBM_SVILUPPO) lo dice nel titolo e nel registro
+if (NBM_SVILUPPO)
+  set (NBM_BUILD_KIND "sviluppo")
+elseif (NBM_CI_RUN AND NOT NBM_GIT_DIRTY)
   set (NBM_BUILD_KIND "ufficiale")
 elseif (NBM_GIT_DIRTY)
   set (NBM_BUILD_KIND "modificata")

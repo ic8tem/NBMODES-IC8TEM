@@ -224,7 +224,7 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 26 | ~~F3 Tx Shift fino a ±999,999 MHz~~ FATTA 8/12 (cloud-claude): passi di 1 kHz, frequenza di TX vera al posto di «N/A Tx Shift!» — **in compilazione**, collaudo a vista (EME) | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
 | 27 | ~~F4 collaudo automatico Echo/CFOM e Q65-60D~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_echo_cfom` (eco simulata con CFOM, Own Echo, senza correzione, media di 5 periodi) e `test_q65_60d_eme` (periodo Q65-60D da genq65 a -20 dB, spread 10 e 40 Hz, +37 Hz di Doppler, decoder vero; solo rumore = niente). **Trovato**: con CFOM e radio a passi di 100 Hz (o 10 Hz) l'eco si perde: MainWindow passa nDop = 0 e il resto dell'arrotondamento (-45 / -15 Hz; negativi arrotondati verso lo zero) esce dalla finestra di avecho. Correzione proposta, non fatta (tocca `widgets/mainwindow.cpp`): nDop = resto | media | `tests/unit/echo/test_echo_cfom.f90`, `tests/unit/q65/test_q65_60d_eme.f90`; correzione proposta in `widgets/mainwindow.cpp` (blocco Echo, `astroUpdate`) |
 | 28 | ~~V1 impostazioni che non perdono chiavi (verifica)~~ FATTA 7/12 (`test_nbm_settings_keep_keys`) — **in compilazione 8/12** | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
-| 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere — resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
+| 29 | ~~V2 controllo aggiornamenti come VU2CPL~~ FATTA 8/12 (1cdaedc + ramo locale `v29-aggiornamenti`): IC8TEM ha scelto il **canale «sviluppo»**: opzione CMake `NBM_SVILUPPO` (marca «sviluppo»), queste build si aggiornano solo dalle release `-dev` e le altre non le vedono mai; prova `test_nbm_version_compare` (dev_releases, channels) | breve | `widgets/NbmUpdater.cpp`, `widgets/NbmVersionCompare.hpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
@@ -859,6 +859,22 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Dimensione**: breve.
 
 ### 29. V2 controllo degli aggiornamenti come VU2CPL
+- **FATTA 8/12** (ramo locale `v29-aggiornamenti`, sopra 1cdaedc). Decisione di IC8TEM (8/12, domanda a scelta su
+  «cosa deve fare la build di sviluppo»): **canale «sviluppo» separato**, invece di spegnere il controllo.
+  - Opzione CMake `NBM_SVILUPPO` (spenta di norma; si accende con
+    `NBM_EXTRA_CMAKE="-DNBM_SVILUPPO=ON" build-local.sh configure`): finisce in `nbm_variant.h` e cambia la marca della
+    build in «sviluppo» (titolo, registro, Informazioni).
+  - Canale «sviluppo» = release con il suffisso che finisce in `-dev` (`1.5.1-dev`, `1.5.1-rc2-dev`,
+    `1.5.1-rc2-local-dev`), bozze e pre-release comprese (per le bozze serve il token, come il collaudo).
+  - La build di sviluppo vede **solo** il canale «sviluppo» (canale fisso, menu Aggiornamenti con una sola voce
+    spenta, il canale salvato non si tocca); le build normali (stabile/collaudo) **non vedono mai** le release `-dev`.
+    Il suffisso senza `-dev` (`-local`, `-h5`) deve coincidere come prima. Regola in
+    `nbm::version::channelAccepts` (`widgets/NbmVersionCompare.hpp`), usata da `Updater::onReleases`.
+  - Il controllo automatico resta come per le altre build (90 s, poi 30 min, 60 min dopo un errore; spento in
+    `--test-mode`). Le build delle sessioni (senza l'opzione) non cambiano.
+  - Prova: `test_nbm_version_compare` → `dev_releases` e `channels` (17 casi stabile/collaudo/sviluppo).
+  - Per pubblicare una build di sviluppo: compilare con `-DNBM_SVILUPPO=ON` e versione con `-dev`, release GitHub
+    con tag `v<versione>-dev` e il `.nbmpkg` allegato.
 - **Fonte**: «se GitHub non risponde tace e riprova dopo un'ora; versioni in ordine anche con rc …; le compilazioni di
   sviluppo non controllano da sole; una finestra aperta dal controllo automatico non ruba la tastiera».
 - **Situazione**: `widgets/NbmUpdater.cpp` `compareVersions` ordina già bene (numerico, rc prima della finale) ma

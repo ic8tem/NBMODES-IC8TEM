@@ -11911,6 +11911,11 @@ Extracto del log: los QSO del miércoles de tu log ADIF y de ALL.TXT.</translati
         <translation>Solo versiones públicas</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Solo compilaciones de desarrollo (versiones con -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versiones:</translation>

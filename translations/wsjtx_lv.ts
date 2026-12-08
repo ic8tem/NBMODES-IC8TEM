@@ -12165,6 +12165,11 @@ Ja šo žurnālu koplieto citas WSJT-X instances, arī tās zaudēs šos sakarus
         <translation>Tikai publiskās versijas</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Tikai izstrādes versijas (laidieni ar -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versijas:</translation>

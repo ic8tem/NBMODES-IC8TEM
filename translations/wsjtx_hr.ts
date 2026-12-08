@@ -12292,6 +12292,11 @@ Ako druge instance WSJT-X dijele ovaj dnevnik, i one će izgubiti ove veze.</tra
         <translation>Samo javne verzije</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Samo razvojne verzije (izdanja označena s -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Verzije:</translation>
