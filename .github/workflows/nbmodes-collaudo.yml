@@ -84,6 +84,11 @@ jobs:
           - ASCOLTO A BANDA LARGA: il campo Frequenze capisce anche «7.074.000», «14074 kHz», «18.100MHz»,
             «21074000», «24,915», «28.074FT4» e dice cosa non ha capito.
           - ASTRONOMIA / EME: Tx Shift fino a ±999,999 MHz a passi di 1 kHz, con la frequenza di TX vera.
+          - FT8 COME JTDX 2.2.160 rc9: compensazione AGC (AGCc, menu Decodifica, spenta di serie: accenderla solo
+            con l'AGC della radio acceso) e DT center automatico.
+          - RIGHE: lo sfondo della novita' su tutta la riga; sigla a priori sempre dopo il paese; pallino nel primo
+            carattere dopo la riga grigia del periodo. Pulsanti grandi piu' piccoli (10 pt). Manuale: perche' nel
+            tema scuro ci sono righe grigie e in grassetto.
           - LINUX: come nella 1.4.1 (Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e
             archivio portatile).
 
