@@ -9654,6 +9654,7 @@ void MainWindow::guiUpdate()
     // Si contano solo ripetizioni di fila (una TX ogni due periodi): una pausa, Halt, Enable TX spento
     // o un nuovo doppio clic ripartono da 1, e cosi' ogni risposta del DX a me (decodifica, sopra).
     bool nbmBackToCq = false;
+    bool nbmRepeatStop = false;   // O10: TX fermata dopo le ripetizioni (questa TX parte e si registra, poi si ferma)
     {
       auto const bare = current_message.simplified ();
       int const maxRep = m_settings->value ("NBM/AutoSeqRepeats", 4).toInt ();
@@ -9669,7 +9670,19 @@ void MainWindow::guiUpdate()
           if (bare == m_nbmRepeatMsg && consecutive) ++m_nbmRepeatCount;
           else {m_nbmRepeatMsg = bare; m_nbmRepeatCount = 1;}
           m_nbmRepeatLastMs = nowMs;
-          if (m_nbmRepeatCount > maxRep)
+          // IC8TEM-Claude (9/12, osservazione O10): con «poi CQ» spento (di serie) finite le ripetizioni si ferma la TX
+          // (come il watchdog: Enable TX spento, il DX resta), senza passare al CQ
+          if (m_nbmRepeatCount > maxRep && !m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ())
+            {
+              LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: TX fermata (\"poi CQ\" spento)");
+              nbmRepeatReset ();
+              QTimer::singleShot (0, this, [this] {
+                  requestTxStop (TxEvidence::TxStopReason::Watchdog);
+                  if (m_auto) auto_tx_mode (false);
+                });
+              nbmRepeatStop = true;
+            }
+          else if (m_nbmRepeatCount > maxRep)
             {
               LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: torno al CQ");
               nbmRepeatReset ();
@@ -9686,7 +9699,7 @@ void MainWindow::guiUpdate()
     // 10 minuti di serie»): QSO random nei modi MS (MSK144, FSK441, JTMS, ISCAT, JT6M, MSKMS). Se dalla prima TX
     // verso il DX, o dal suo ultimo ping, passano N minuti (NBM/MsGiveUpMin, 0 = mai) senza che lo si senta, si
     // torna al CQ come per le ripetizioni FT8. Solo con Auto acceso e mentre si chiama lui (non col CQ, Tx6).
-    if (!nbmBackToCq)
+    if (!nbmBackToCq && !nbmRepeatStop)
       {
         auto const bare = current_message.simplified ();
         auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());

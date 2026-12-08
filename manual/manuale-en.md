@@ -151,7 +151,7 @@ As in WSJT-X. In addition, the Status card has an input level indicator and repo
 ## General: auto-sequence
 
 - **TX watchdog**: minutes of transmission without intervention after which TX stops. The same value is also in the main window.
-- **Repeats, then CQ**: after how many transmissions of the same message without an answer the program goes back to CQ (4 by default, 0 = never). It applies with *Auto Seq* on, not with Multi Answer, Fox/Hound and contests.
+- **Repeats without answer** and **then CQ**: after how many transmissions of the same message without an answer the auto-sequence gives up (4 by default, 0 = never). With *then CQ* off (default) transmitting stops (Enable TX off, the DX call stays); with *then CQ* on the DX is cleared and the program goes back to CQ. It applies with *Auto Seq* on, not with Multi Answer, Fox/Hound and contests.
 - **MS: give up after**: in meteor scatter random QSOs (MSK144, FSK441, JTMS, ISCAT, JT6M), with Auto on, after how many minutes without a ping from the station you are calling the program goes back to CQ (10 by default, 0 = never).
 - **Logbook filtering** (under the station data): «Use current callsign» and «Filter logbook starting from date/time». They make sure only the right QSOs count as «worked before».
 

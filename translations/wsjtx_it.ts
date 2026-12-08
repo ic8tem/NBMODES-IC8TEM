@@ -2430,6 +2430,26 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Ripetizioni, poi CQ:</translation>
     </message>
     <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Ripetizioni senza risposta:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>poi CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Spuntata: finite le ripetizioni senza risposta NBMODES cancella il DX e chiama CQ. Non spuntata (di serie): ferma la trasmissione (Abilita TX spento), il nominativo DX resta.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>Auto-sequenza FT8/FT4/FT2: dopo questo numero di trasmissioni dello stesso messaggio senza risposta ferma la trasmissione, oppure torna al CQ se «poi CQ» è spuntata (0 = mai; il watchdog vale comunque). Solo con Auto Seq acceso; non con Multi Answer e le attività speciali (Fox/Hound, contest).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="3590"/>
         <source>Alert sounds</source>
         <translation>Avvisi sonori</translation>

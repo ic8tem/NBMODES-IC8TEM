@@ -1083,6 +1083,7 @@ private:
   nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
+  QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
@@ -3672,11 +3673,18 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_autoseq_repeats_ = new QSpinBox;
     nbm_autoseq_repeats_->setRange (0, 20);
     nbm_autoseq_repeats_->setSpecialValueText (tr ("never"));
-    nbm_autoseq_repeats_->setToolTip (tr ("FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests)."));
-    auto * lbl = new QLabel {tr ("Repeats, then CQ:")};
+    nbm_autoseq_repeats_->setToolTip (tr ("FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if \"then CQ\" is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests)."));
+    auto * lbl = new QLabel {tr ("Repeats without answer:")};
     lbl->setBuddy (nbm_autoseq_repeats_);
     ui_->TxWatchdog_Layout->addWidget (lbl);
     ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_);
+    // IC8TEM-Claude (9/12, osservazione O10 di IC8TEM: «nelle impostazioni serve mettere opzionale con tickbox il
+    // comportamento per cui esaurito il watchdog parta il cq»; casella spenta di serie = finite le ripetizioni si ferma
+    // la TX, niente CQ)
+    nbm_autoseq_repeats_cq_ = new QCheckBox {tr ("then CQ")};
+    nbm_autoseq_repeats_cq_->setToolTip (tr ("Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays."));
+    ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_cq_);
+    connect (nbm_autoseq_repeats_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_autoseq_repeats_cq_, [this] (int v) {nbm_autoseq_repeats_cq_->setEnabled (v > 0);});
   }
   // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
   // 10 minuti di serie»): QSO random nei modi meteor scatter
@@ -4175,6 +4183,11 @@ void Configuration::impl::initialize_models ()
   ui_->alternate_erase_button_check_box->setChecked (alternate_erase_button_);
   ui_->LotW_days_since_upload_spin_box->setValue (LotW_days_since_upload_);
   if (nbm_autoseq_repeats_) nbm_autoseq_repeats_->setValue (qBound (0, settings_->value ("NBM/AutoSeqRepeats", 4).toInt (), 20));
+  if (nbm_autoseq_repeats_cq_)
+    {
+      nbm_autoseq_repeats_cq_->setChecked (settings_->value ("NBM/AutoSeqRepeatsCq", false).toBool ());
+      nbm_autoseq_repeats_cq_->setEnabled (!nbm_autoseq_repeats_ || nbm_autoseq_repeats_->value () > 0);
+    }
   if (nbm_ms_giveup_) nbm_ms_giveup_->setValue (qBound (0, settings_->value ("NBM/MsGiveUpMin", 10).toInt (), 60));
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (lotw_since_on_)
@@ -6213,6 +6226,7 @@ void Configuration::impl::accept ()
   show_country_names_ = ui_->show_country_names_check_box->isChecked ();
   LotW_days_since_upload_ = ui_->LotW_days_since_upload_spin_box->value ();
   if (nbm_autoseq_repeats_) settings_->setValue ("NBM/AutoSeqRepeats", nbm_autoseq_repeats_->value ());
+  if (nbm_autoseq_repeats_cq_) settings_->setValue ("NBM/AutoSeqRepeatsCq", nbm_autoseq_repeats_cq_->isChecked ());
   if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (lotw_since_on_)
