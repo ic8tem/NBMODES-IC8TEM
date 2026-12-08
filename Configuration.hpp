@@ -234,6 +234,10 @@ public:
   bool alternate_bindings() const;
   int watchdog () const;
   void set_watchdog (int minutes);   // NBMODES: dalla finestra principale
+  bool spot_to_psk_reporter_setting () const;   // NBMODES: la casella, anche a radio spenta
+  void set_spot_to_psk_reporter (bool);   // NBMODES: dalla finestra principale (vista JTDX)
+  void set_tx_delay (double seconds);     // NBMODES: dalla finestra principale (vista JTDX)
+  void set_disable_TX_on_73 (bool);       // NBMODES: dalla finestra principale (vista JTDX, 1 QSO)
   int tune_watchdog_time () const;
   bool tune_watchdog () const;
 

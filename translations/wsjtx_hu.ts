@@ -16522,6 +16522,136 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Elrendezés mint a JTDX-ben: sávaktivitás bal oldalon teljes magasságban, a kezelőszervek az RX frekvencia ablak felett és alatt, jobb oldalon keskeny oszlop teljesítménnyel, hangolással, monitorral és leállítással</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spot</source>
+        <translation>Spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
+        <translation>Dekódolások küldése a PSK Reporternek (ugyanaz a jelölő, mint a Beállításokban)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tx frequency = Rx frequency</source>
+        <translation>Tx frekvencia = Rx frekvencia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rx frequency = Tx frequency</source>
+        <translation>Rx frekvencia = Tx frekvencia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DT </source>
+        <translation>DT </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
+        <translation>Késleltetés a PTT és a TX hang kezdete között (ugyanaz az érték, mint a Beállításokban)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted</source>
+        <translation>Keresettek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clr</source>
+        <translation>Tör</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty this list</source>
+        <translation>A lista ürítése</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>List switched on</source>
+        <translation>Lista bekapcsolva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>callsigns:</source>
+        <translation>hívójelek:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
+        <translation>Az ezeket a hívójeleket vagy szavakat tartalmazó üzenetek elrejtése (Szűrők › Kulcsszavak › elrejt)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>grids:</source>
+        <translation>lokátorok:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
+        <translation>Ezen lokátorok elrejtése, pl. JN*, KN05 (Szűrők › Lokátorok › elrejt; bekapcsolt Szűrőkkel)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>countries:</source>
+        <translation>országok:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
+        <translation>Ezen országok elrejtése, pl. Italy, OH, SP (Szűrők › DXCC › elrejt; bekapcsolt Szűrőkkel)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>AGCc</source>
+        <translation>AGCc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clear DX</source>
+        <translation>DX törlése</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
+        <translation>A DX hívójel, lokátor és riportok ürítése: a QSO elölről kezdődik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SkipTx1</source>
+        <translation>SkipTx1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
+        <translation>A QSO kezdése Tx 2-vel, Tx 1 nélkül (mint egy dupla kattintás a Tx 1-en)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>1 QSO</source>
+        <translation>1 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Switch TX off after sending 73 (the same box as in Settings)</source>
+        <translation>TX kikapcsolása a 73 elküldése után (ugyanaz a jelölő, mint a Beállításokban)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Ans. B4</source>
+        <translation>Vál. B4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
+        <translation>A sávon már forgalmazott állomásoknak is válaszol (ki = A sávon korábban forgalmazott állomások figyelmen kívül hagyása)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

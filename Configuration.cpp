@@ -1473,6 +1473,26 @@ void Configuration::set_watchdog (int minutes)
   m_->ui_->tx_watchdog_spin_box->setValue (minutes);
   m_->settings_->setValue ("TxWatchdog", minutes);
 }
+// IC8TEM-Claude (8/12, vista JTDX fase 2-3): Spot, DT e 1 QSO dalla finestra principale, come set_watchdog
+bool Configuration::spot_to_psk_reporter_setting () const {return m_->spot_to_psk_reporter_;}   // la casella, radio o no
+void Configuration::set_spot_to_psk_reporter (bool on)
+{
+  m_->spot_to_psk_reporter_ = on;
+  m_->ui_->psk_reporter_check_box->setChecked (on);
+  m_->settings_->setValue ("PSKReporter", on);
+}
+void Configuration::set_tx_delay (double seconds)
+{
+  m_->txDelay_ = seconds;
+  m_->ui_->sbTxDelay->setValue (seconds);
+  m_->settings_->setValue ("TxDelay", seconds);
+}
+void Configuration::set_disable_TX_on_73 (bool on)
+{
+  m_->disable_TX_on_73_ = on;
+  m_->ui_->disable_TX_on_73_check_box->setChecked (on);
+  m_->settings_->setValue ("73TxDisable", on);
+}
 int Configuration::tune_watchdog_time () const {return m_->tune_watchdog_time_;}
 bool Configuration::tune_watchdog () const {return m_->tune_watchdog_;}
 bool Configuration::footswitch_enabled () const {return m_->footswitch_enabled_;}
