@@ -1,5 +1,34 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## IN TESTA (8/12 pomeriggio, IC8TEM: «questi 16 punti li scrivi nel file MD dei commit, mettendoli davanti?»)
+
+**A. Scritti su `rel142` (e `cloud-claude`), non ancora compilati dopo la 1.4.2** — da compilare senza pubblicare:
+
+| N. | Commit | Voce | Collaudo |
+|---|---|---|---|
+| A1 | e78b334 Linux: niente piu' pacchetto aarch64, resta x86_64 | 69 | a vista (CI) |
+| A2 | ea8cc9f Casella «Tx pari/1°» mai visibile; in MSK144/FSK441 il riquadro dice «TX 1st/odd» / «TX 2nd/even» | 69 | a vista |
+| A3 | 28d7093 Display MS: tolto l'ingrandimento del ping selezionato, livello della riga bianca | 69 | a vista |
+| A4 | 85b7737 Display MS: tolto il pannello «Decodifiche dei ping» | 69 | a vista |
+| A5 | 4282000 Menu Vista: «Grafico veloce» -> «Display meteor scatter» | 69 | a vista |
+| A6 | bbdc3ae Chat KST: finestra nuova dal bozzetto approvato | 72 | in aria (ON4KST) |
+| A7 | c9efecb Display MS: decodifica del clic in un thread a parte (blocchi in MSK144) | 73 | in aria (MSK144) |
+| A8 | 64c8e62 MSK144: ogni ping subito a WSJT-X e MSHV, sempre in Attivita' di banda col motore; log verboso a 1 giorno | 74, 75 | in aria (MSK144) |
+| A9 | 93aa079 Modi MS: nessun filtro toglie righe da Attivita' di banda | 74 | in aria (MSK144) |
+
+**B. Facili, senza collaudo in aria (dall'Excel dei menu e dalla voce 65)** — da scrivere quando IC8TEM sceglie i numeri:
+
+| N. | Cosa | Da dove | Collaudo |
+|---|---|---|---|
+| B1 | «Wednesday FT8 Activity» -> «FT8 Activity», tradotto in 20 lingue (il giorno si sceglie nelle opzioni) | Excel proposta 1 | a vista |
+| B2 | «Compensazione AGC FT8» dal fondo del menu Decodifica sotto «Riduci decodifiche false» | Excel proposta 2 | a vista |
+| B3 | Nomi dei temi (WSJT-X classico, Chiaro, Notte, Nero, Pastello azzurro, Malva, Scia meteorica) tradotti in 20 lingue | Excel proposta 4 | a vista |
+| B4 | Scritte italiane: Salva («Non salvare l'audio», «Salva l'audio dei periodi decodificati», «Salva tutto l'audio»), Calibrazione all'imperativo, «Apri la cartella del log», «Log Fox», un solo nome per l'elenco esclusi | Excel proposte 15-20, 26 | a vista |
+| B5 | «Benchmark a priori» e «Benchmark dei decoder FT8» da Vista a Strumenti › Prove e confronti | Excel proposta 8 | a vista |
+| B6 | «Ripara Edge / WebView2» nascosta su Linux | Excel proposta 25 | a vista |
+| B7 | Finestra Filtri unica (bozzetto `docs/bozzetti/Filtri-unica-approvato.*`) al posto della linguetta Filtri di WSJT-X | voce 65 | a vista |
+
+
 Elenco di tutti i commit ancora da fare (aggiornato 8/12 mezzogiorno: 1.4.2 compilata e pubblicata in bozza, voci 67-71 per la 1.5.0; prima 7/12 sera: voci 16, 17, 30, 33 fatte nella 1.4.0/1.4.1, voci 52-58 nuove dal confronto con JTDX 2.2.160 rc9 e dalle richieste del 7/12; prima: 6/12 sera voci 14, 15, 32, 35 fatte e 29, 46 in parte; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
 `git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
 
