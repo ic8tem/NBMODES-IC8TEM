@@ -56,8 +56,8 @@ namespace nbm
     // lotw: pallino LoTW nel carattere di controllo
     // column: colonna (nelle colonne di WSJT-X) del separatore prima del pallino: 44 = 22 caratteri di messaggio,
     // quanti ne servono a quasi tutti i messaggi standard (piu' l'allineamento scelto in Impostazioni)
-    // markerCol (se > 1): posizione esatta del pallino nella riga mostrata, cioe' il primo carattere dopo la riga
-    // grigia del periodo (8/12); la colonna 44 resta solo quando la riga grigia non c'e'
+    // markerCol (se > 1): posizione esatta del pallino nella riga mostrata (8/12: 42, DisplayText::nbmMarkerColumn; prima il
+    // primo carattere dopo la riga grigia del periodo); i messaggi piu' lunghi lo spingono a destra, mai tagliati
     inline Styled style (QString const& line, bool lotw, int column = 44, int markerCol = -1)
     {
       static QRegularExpression const hintRe {
