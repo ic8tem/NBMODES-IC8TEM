@@ -59,6 +59,12 @@ private Q_SLOTS:
     QVERIFY (st.text.mid (st.text.indexOf (QChar::Nbsp)).contains (QStringLiteral (" a1")));
     st = style (QStringLiteral ("060522 -10  0.3  815 ~  K1ABC VK2XYZ -12") + QChar::Nbsp + QStringLiteral ("Australia a2"), false);
     QVERIFY (st.text.endsWith (QStringLiteral ("Australia a2")));
+    // 8/12: la sigla scritta prima del paese («a9 Bulgaria», come la prepara DisplayText) va dopo il paese
+    st = style (QStringLiteral ("075430 -12  0.1 1484 ~  CQ LZ2ZD KN23") + QChar::Nbsp + QStringLiteral ("a9 Bulgaria"), false);
+    QVERIFY (st.text.endsWith (QStringLiteral ("Bulgaria a9")));
+    QCOMPARE (st.text.at (st.marker), QChar::Nbsp);
+    st = style (QStringLiteral ("075430 -12  0.1 1484 ~  CQ LZ2ZD KN23") + QChar::Nbsp + QStringLiteral ("a7 (L) Bulgaria"), false);
+    QVERIFY (st.text.endsWith (QStringLiteral ("Bulgaria a7 (L)")));
   }
   // DT positivo e negativo: messaggio e pallino nella stessa colonna
   void sameColumnWithNegativeDt ()
