@@ -34,15 +34,17 @@ target_include_directories (nbm_ms_txgen_test PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (nbm_ms_txgen_test mshvms Qt5::Core)
 set_target_properties (nbm_ms_txgen_test PROPERTIES CXX_EXTENSIONS ON)
   add_test (NAME nbm_ms_txgen_roundtrip COMMAND nbm_ms_txgen_test)
-add_executable (nbm_ms_gen ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_gen.cpp)
+endif ()
+# IC8TEM-Claude (8/12, voce 24): generatore di periodi MS e decodifica in serie anche su Windows, per contare le
+# decodifiche false; fuori da «all», si compilano solo su richiesta
+add_executable (nbm_ms_gen EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_gen.cpp)
 target_include_directories (nbm_ms_gen PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (nbm_ms_gen mshvms Qt5::Core)
 set_target_properties (nbm_ms_gen PROPERTIES CXX_EXTENSIONS ON)
-add_executable (nbm_ms_ndecode ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_ndecode.cpp)
+add_executable (nbm_ms_ndecode EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_ndecode.cpp)
 target_include_directories (nbm_ms_ndecode PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (nbm_ms_ndecode mshvms Qt5::Core)
 set_target_properties (nbm_ms_ndecode PROPERTIES CXX_EXTENSIONS ON)
-endif ()
 
 # IC8TEM-Claude (5/12, MS-dB): banco offline dei dB MSK144 WSJT-X (mskrtd) <-> MSHV (DecoderMs) sugli
 # stessi WAV, per la doppia passata. Solo nell'albero dei test e solo su richiesta (fuori da «all»).

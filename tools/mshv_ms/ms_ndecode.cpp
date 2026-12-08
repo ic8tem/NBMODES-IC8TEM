@@ -32,7 +32,7 @@ int main (int argc, char ** argv)
       cur = QString::fromLocal8Bit (argv[a]);
       std::printf ("%s\t#\n", argv[a]);
       QEventLoop loop;
-      auto c = QObject::connect (d, &DecoderMs::EmitDecode, &loop, [&] (bool busy, int) {std::fprintf (stderr, "stato %d\n", int (busy));});
+      auto c = QObject::connect (d, &DecoderMs::EmitDecode, &loop, [&] (bool busy, int) {if (!busy) QTimer::singleShot (50, &loop, &QEventLoop::quit);});   // fine decodifica
       QTimer::singleShot (0, [&] {d->SetDecode (raw.data (), n, "120000", 0, 0, false, false, false);});
       QTimer::singleShot (5000, &loop, &QEventLoop::quit);
       loop.exec ();

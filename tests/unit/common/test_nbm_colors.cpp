@@ -49,6 +49,43 @@ private slots:
     QCOMPARE (nbm::n2TrueProbability ("riga qualsiasi", nullptr), 1.f);
   }
 
+  // N5 (8/12, voce 24): righe dei modi MS a testo, prese dal banco (rumore con scintille e periodi simulati)
+  void n5MsSuspectRule ()
+  {
+    auto s = [] (char const * m) {return nbm::n5MsSuspect (m, "IC8TEM", "DL5WP");};
+    // false dei decoder MSHV su rumore con scintille: segnate
+    QVERIFY (s ("0# V !*0 K31 ,WX!3 ESK P K ! L8B# Y3 E"));    // FSK441
+    QVERIFY (s ("VVVVVVVVVVVVVVVVVVVVVVVV"));                  // JTMS
+    QVERIFY (s ("EJ9EGKVJDLG1WDHG8EUX H0AF?-F96J"));           // ISCAT-A
+    QVERIFY (s ("333"));                                       // ISCAT-B
+    QVERIFY (s ("IZ8EDQ"));                                    // un nominativo solo, senza CQ/RRR/rapporto
+    QVERIFY (s (""));
+    // vere: due nominativi, oppure uno con CQ/RRR/73/rapporto, oppure un pezzo del mio nominativo o del DX
+    QVERIFY (!s ("IC8TEM DL5WP 26"));
+    QVERIFY (!s ("CQ IT9BDM JM78"));
+    QVERIFY (!s ("IC8TEM R27 DM5KM"));
+    QVERIFY (!s ("RRR TEM"));                                  // IC8TEM: in FSK441 si usa anche cosi'
+    QVERIFY (!s ("26 26 TEM"));
+    QVERIFY (!s ("RRR 5WP"));                                  // pezzo del DX
+    QVERIFY (!s ("RRR"));                                      // messaggi brevi da soli
+    QVERIFY (!s ("73"));
+    QVERIFY (!s ("R27"));
+    QVERIFY (!s ("RRR DL5WP"));
+    QVERIFY (!s ("X1X27 DM5KM IC8TEM R27 DM5KM IC8TEM R27 DM5KM"));   // FSK441 ripetuto con un pezzo rovinato
+    QVERIFY (s ("RRR TE"));                                    // pezzo troppo corto
+    QVERIFY (nbm::n5MsSuspect ("RRR TEM"));                    // senza il mio nominativo «TEM» non conta
+    // modi
+    QVERIFY (nbm::n5MsTextMode ("FSK441"));
+    QVERIFY (nbm::n5MsTextMode ("JTMS"));
+    QVERIFY (nbm::n5MsTextMode ("ISCAT-A"));
+    QVERIFY (nbm::n5MsTextMode ("ISCAT"));
+    QVERIFY (nbm::n5MsTextMode ("JT6M"));
+    QVERIFY (nbm::n5MsTextMode ("FSK315"));
+    QVERIFY (!nbm::n5MsTextMode ("MSK144"));
+    QVERIFY (!nbm::n5MsTextMode ("MSKMS"));
+    QVERIFY (!nbm::n5MsTextMode ("FT8"));
+  }
+
   void bandGroups ()
   {
     QCOMPARE (nbm::bandGroup ("60m"), nbm::BandGroup::HF);

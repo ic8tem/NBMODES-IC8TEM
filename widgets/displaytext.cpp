@@ -1248,6 +1248,20 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             }
         }
     }
+  // N5 (8/12, voce 24, IC8TEM): nei modi MS a testo (JTMS, FSK441, ISCAT, JT6M) la riga con meno di due nominativi
+  // si segna grigia con ⚠ come la N2; non si toglie mai da Attivita' di banda (voce 74)
+  {
+    QString const lineMode = mode == "MSK144" && !nbm::n5LineMode ().isEmpty () ? nbm::n5LineMode () : mode;
+    if (nbm::n5MsTextMode (lineMode)
+        && nbm::n5MsSuspect (decodedText.message (), myCall, nbm::currentDxCall ()))
+      {
+        LOG_INFO ("N5 SOSPETTA (" << lineMode.toStdString () << ", segnata): " << decodedText.string ().trimmed ().toStdString ());
+        fg = QColor {0x9a, 0x9a, 0x9a};
+        bg = QColor {};
+        m_nbmBold = false;
+        message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+      }
+  }
   // IC8TEM-Claude (7/12, IC8TEM: «la stampa delle decodifiche … secondo lo stile di jtdx»): il pallino LoTW sta
   // nel carattere di controllo (nbm::jtdxLine::style, piu' sotto); fuori dai modi di stile JTDX resta in fondo
   bool const nbmJtdxStyle = mode == "FT8" || mode == "FT4" || mode == "Q65" || mode == "JT65" || mode == "FST4";

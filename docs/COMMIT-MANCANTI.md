@@ -262,7 +262,7 @@ e, dove serve, sul PC vecchio).
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
 | 22 | ~~T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5~~ FATTA 8/12 (cloud-claude): righe doppie (7/12) + campo Frequenze che capisce «7.074.000», «14074 kHz», «18.100MHz», «21074000», «24,915», «28.074FT4» e dice cosa non ha capito (log 5/12: 5 scritte, 4 accettate, fuori banda 0) — **in compilazione** | breve | `widgets/NbmWideModes.hpp` `parseDials`, `widgets/NbmWideWatch.cpp` |
 | 23 | #12 riconoscitore MS a priori | lunga | `widgets/mainwindow_nbmlayout.cpp` (`MshvEngine::decoded`), `widgets/mainwindow.cpp` `nbmFastDecodeLine` |
-| 24 | N5 decodifiche false nei modi MS | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
+| 24 | ~~N5 decodifiche false nei modi MS~~ FATTA 8/12 (ramo locale `v24-false-ms`): regola, non rete; JTMS/FSK441/ISCAT/JT6M, righe sospette grigie con ⚠, mai tolte | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
 | 42 | R8 QMAP/MAP65 con I/Q TCI — stima del tracker: settimane | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
@@ -798,6 +798,35 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   allargato ai modi MS; regola «segnare, non togliere» della voce 11.
 - **Prova**: WAV MS veri con false decodifiche e periodi simulati con `qrm=1`.
 - **Dimensione**: lunga, bloccata dai WAV.
+- **Esito 8/12 (FATTA, ramo locale `v24-false-ms`)**:
+  - **Misura prima** (banco fuori dal repository: 200 periodi da 15 s di solo rumore e 200 di rumore con scintille,
+    impulsi e portanti come `qrm=1`, a 11025 e 12000 Hz; 240 periodi simulati veri per modo con `nbm_ms_gen`, 8
+    messaggi, ampiezza 300/1000/3000, con e senza qrm; i 50 ping MSK144 veri salvati l'8/12 10:51-12:03 con DM5KM,
+    DL5WP, IT9BDM). Solo rumore: **0 false** in tutti i modi e con tutti e due i decoder. Con le scintille il decoder
+    di MSHV da' righe false in JTMS 97 (75 periodi su 200), FSK441 89 (67/200), ISCAT-A 124 (107/200), ISCAT-B 111
+    (92/200): testo senza senso (`0# V !*0 K31 ,WX!3`, `VVVV…`, `EJ9EGKVJDLG1WDHG8EUX`, `333`); anche nei periodi veri
+    escono pezzi rovinati accanto al messaggio. MSK144: 0 false sia con WSJT-X (`nbm_msk144_bench`, la decodifica del
+    ping, non `mskrtd`, con e senza pulizia ZAP/NB) sia con MSHV, sul rumore e sulle scintille; sui 50 ping veri
+    WSJT-X da' 44 righe e MSHV 37, tutte giuste. Le
+    115 righe MSK144 di ALL.TXT dell'8/12 sono tutte vere: nei dati veri non c'e' nessuna falsa.
+  - **Decisione di IC8TEM**: regola «meno di due nominativi» («ma in fsk441 si può anche usare RRR TEM»), segno
+    grigio con ⚠ come la N2, solo JTMS, FSK441, ISCAT, JT6M (MSK144 resta com'e').
+  - **Fatto**: `nbm::n5MsSuspect` / `n5MsTextMode` in `widgets/NbmFalseDecode.*`: sospetta la riga con meno di due
+    nominativi; con CQ, QRZ, RRR, RR73, RO, 73 o un rapporto MS (26..39, R26..R39) ne basta uno; conta anche un pezzo
+    finale (da 3 caratteri) del mio nominativo o del DX in corso («RRR TEM»); RRR, 73, R27 da soli non sono sospetti.
+    Aggancio in `widgets/displaytext.cpp` subito dopo la N2: grigia, niente grassetto ne' sfondo, «⚠» in fondo, riga
+    «N5 SOSPETTA» nel verboso; la riga resta sempre in Attivita' di banda (voce 74). Le righe di MSHV entrano con
+    `m_mode` = MSK144: il modo vero lo passa `nbmFastDecodeLine` (una riga in `widgets/mainwindow.cpp`,
+    `nbm::n5LineMode`). Una rete come la N2 non si e' fatta: senza false vere da imparare la regola basta.
+  - **Misura dopo** (stessa regola sulle righe del banco): segnate JTMS 147/151 false (97%) e 0/261 righe con il
+    messaggio; FSK441 134/137 (98%) e 1/257; ISCAT-A 268/269 e 6/179 (3,4%, righe gia' rovinate come
+    «IZ8XYZ IK/ABC R-6»); ISCAT-B 196/198 e 3/313. **Vere perse: 0** (niente si nasconde). Scappano false con due
+    «nominativi» per caso («K9EL LM5WP 15I», «RRR FL5WP»).
+  - **Prove**: `test_nbm_colors` (`n5MsSuspectRule`, righe del banco), `test_displaytext`
+    (`n5MsSuspectLinesMarkedNotHidden`: FSK441/ISCAT sospette grigie con ⚠ e mostrate, buone e MSK144 intatte).
+    `nbm_ms_gen` e `nbm_ms_ndecode` ora si compilano anche su Windows (fuori da «all»); `nbm_ms_ndecode` passa al file
+    dopo la fine della decodifica invece di aspettare 5 s.
+  - **Da provare in aria**: FSK441/JTMS veri con scintille (nessun WAV vero di questi modi c'e' ancora).
 
 ### 25. F2 Doppler EME: confronto numerico con MSHV-IC8TEM
 - **Fonte**: «Collaudo automatico senza radio che calcola RX e TX per ogni metodo … e li confronta con quelli di
