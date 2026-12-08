@@ -16014,6 +16014,16 @@ Operação split desligada: transmissão recusada</translation>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Clique: liga ou desliga os filtros · Clique direito: abre a janela dos filtros</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>Compensação AGC FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Como no JTDX (AGCc): equilibra o início e o fim do período FT8 quando o AGC do rádio os baixou (sinais fortes, fim da própria transmissão). Deixe-a desligada se o AGC do rádio estiver desligado.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

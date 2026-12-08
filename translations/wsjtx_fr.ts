@@ -16011,6 +16011,16 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Clic : active ou désactive les filtres · Clic droit : ouvre la fenêtre des filtres</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>Compensation AGC FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Comme dans JTDX (AGCc) : rééquilibre le début et la fin de la période FT8 quand l&apos;AGC de la radio les a abaissés (signaux forts, fin de sa propre émission). Laissez-la désactivée si l&apos;AGC de la radio est coupé.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

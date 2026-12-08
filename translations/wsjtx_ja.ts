@@ -17051,6 +17051,16 @@ Split operation is off: transmission refused</source>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>クリック: フィルターのオン/オフ · 右クリック: フィルターウィンドウを開く</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8 AGC補正</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>JTDXと同様(AGCc):無線機のAGCがFT8周期の始めと終わりを下げたとき(強い信号、自局送信の終わり)に補正します。無線機のAGCがオフならオフのままにしてください。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16018,6 +16018,16 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Klõps: lülitab filtrid sisse või välja · Paremklõps: avab filtrite akna</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8 AGC kompenseerimine</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Nagu JTDX-is (AGCc): ühtlustab FT8 perioodi algust ja lõppu, kui raadio AGC on neid alandanud (tugevad signaalid, oma saate lõpp). Jäta välja, kui raadio AGC on välja lülitatud.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

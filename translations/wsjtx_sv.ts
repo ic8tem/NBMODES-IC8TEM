@@ -16004,6 +16004,16 @@ Split-drift är av: sändning nekad</translation>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Klick: slår på eller av filtren · Högerklick: öppnar filterfönstret</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 AGC compensation</source>
+        <translation>FT8 AGC-kompensering</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
+        <translation>Som i JTDX (AGCc): jämnar ut början och slutet av FT8-perioden när radions AGC har sänkt dem (starka signaler, slutet av din egen sändning). Lämna den avstängd om radions AGC är avstängd.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
