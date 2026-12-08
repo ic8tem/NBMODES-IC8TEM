@@ -32,11 +32,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - arch: aarch64
-            runner: ubuntu-24.04-arm
-            image: gomasy/archlinuxarm:latest
-            platform: linux/arm64
-            keyring: archlinuxarm
+          # IC8TEM-Claude (8/12, IC8TEM: «arch64 linux non mi serve più»): Arch Linux ARM (aarch64) tolto; per rimetterlo:
+          #   - arch: aarch64 / runner: ubuntu-24.04-arm / image: gomasy/archlinuxarm:latest / platform: linux/arm64 /
+          #     keyring: archlinuxarm
           - arch: x86_64
             runner: ubuntu-24.04
             image: archlinux:base-devel
