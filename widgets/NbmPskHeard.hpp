@@ -36,6 +36,11 @@ namespace nbm
   void pskNoteRateLimited (qint64 nowMs);
   void pskNoteAnswerOk ();
 
+  // IC8TEM-Claude (8/12, IC8TEM: «inserire anche il cluster dm4x come ulteriore login per le sottolineature gialle»):
+  // chi mi ha ricevuto secondo gli spot PSKReporter inoltrati dal cluster DM4X, subito (non ogni 10 minuti); vale 30 minuti
+  // e resta anche quando arriva la risposta di retrieve.pskreporter.info
+  void pskHeardAddLive (QString const& call, qint64 nowMs);
+
   // estrae i receiverCallsign dalla risposta XML di retrieve.pskreporter.info
   QSet<QString> parsePskReceivers (QByteArray const& xml);
 

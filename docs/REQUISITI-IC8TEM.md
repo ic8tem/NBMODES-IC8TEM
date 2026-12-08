@@ -940,3 +940,9 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   vhf.csv (13.806 nuovi univoci) e il call3.txt di JTDX/UA3DJY (1.179 nuovi). Niente altri file: l'aggiornamento prende i
   locatori fissi e le voci in piu' dal CALL3.TXT installato. Corretto il riconoscimento dei segnaposto di LIVETROPOVHF
   (con la spiegazione dopo il segnaposto il file precedente si perdeva).
+- DM4X (8/12): «da https://github.com/ic8tem/liVETROPOVHF/ ti prendi la routine di aggiornamento dei locatori. puoi inserire
+  anche il cluster dm4x come ulteriore login per le sottolineature gialle. mi raccomando allunga i tempi di timeout. da li puoi
+  ricavare aggiornamenti per il call3». Secondo collegamento cluster a dm4x.ddns.net:8500 (login nominativo-7), acceso con la
+  sottolineatura PSKReporter: chi mi spotta e' sottolineato subito per 30 minuti; il locatore a 6 caratteri dichiarato da chi
+  spotta corregge CALL3.TXT (regola CallDb.SetCluster di LIVETROPOVHF, niente centri LL/MM). Collegamento atteso 60 s, nuovi
+  tentativi da 60 s; download delle fonti di CALL3 fino a 5 minuti ciascuna.

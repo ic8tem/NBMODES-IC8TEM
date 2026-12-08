@@ -22106,6 +22106,11 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
         <source>no server</source>
         <translation>ingen server</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>inget svar på %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

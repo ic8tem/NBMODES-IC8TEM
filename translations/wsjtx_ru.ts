@@ -22335,6 +22335,11 @@ Choose Retry after closing the other instance.</source>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>сервер блокирует вход на %1 с: повтор позже</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>нет ответа за %1 с</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

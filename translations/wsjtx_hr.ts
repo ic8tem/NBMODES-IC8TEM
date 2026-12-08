@@ -22146,6 +22146,11 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <source>no server</source>
         <translation>nema poslužitelja</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>nema odgovora za %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

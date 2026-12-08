@@ -21843,6 +21843,11 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <source>no server</source>
         <translation>nav servera</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>nav atbildes %1 s laikā</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

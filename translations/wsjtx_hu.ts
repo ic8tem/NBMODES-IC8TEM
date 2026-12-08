@@ -22298,6 +22298,11 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>a szerver %1 s-ig letiltja a bejelentkezést: később újrapróbálja</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>nincs válasz %1 s alatt</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

@@ -40,6 +40,10 @@ namespace nbm
     QStringList startup;     // comandi all'avvio
     bool autoReconnect {true};
     bool useBackup {false};
+    // IC8TEM-Claude (8/12, IC8TEM: «mi raccomando allunga i tempi di timeout»): attesa del collegamento e attesa minima
+    // prima di riprovare (DM4X: 60 s e 60 s)
+    int connectTimeoutS {30};
+    int minRetryS {30};
   };
 
   class ClusterClient final : public QObject
@@ -70,6 +74,7 @@ namespace nbm
     void openServer (QString const& hostPort);
     QTcpSocket * socket_;
     QTimer * retry_;
+    QTimer * connectTimer_;
     ClusterSettings settings_;
     QString current_;
     QByteArray buffer_;

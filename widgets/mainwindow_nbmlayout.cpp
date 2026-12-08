@@ -6502,6 +6502,7 @@ void MainWindow::nbmApplyWorkedStyle ()
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());
       m_nbmPsk->setEnabled (st.pskUnderline && !m_config.my_callsign ().isEmpty ());
+      nbmDm4xApply (st.pskUnderline);   // IC8TEM-Claude (8/12): DM4X insieme a PSKReporter
     }
   // #9: la validazione su richiesta vive sotto lo stesso permesso di lettura PSKReporter della C8
   if (m_nbmPskVal) m_nbmPskVal->setEnabled (st.pskUnderline);
@@ -8064,8 +8065,58 @@ void MainWindow::nbmApplyClusterSettings ()
   m_nbmCluster->setSettings (cs);
 }
 
+// IC8TEM-Claude (8/12, IC8TEM: «da LIVETROPOVHF ti prendi la routine di aggiornamento dei locatori. puoi inserire anche il
+// cluster dm4x come ulteriore login per le sottolineature gialle. mi raccomando allunga i tempi di timeout. da li puoi
+// ricavare aggiornamenti per il call3»). DM4X (dm4x.ddns.net:8500) inoltra gli spot di PSKReporter come un DX cluster:
+//   - spot col mio nominativo come DX: chi spotta mi ha ricevuto -> sottolineatura gialla subito (30 minuti);
+//   - come in LIVETROPOVHF (AppState, CallDb.SetCluster): il primo locatore del commento («KN09TP<>JN70») e' quello che
+//     la stazione che spotta dichiara di se': se ha 6 caratteri e CALL3.TXT dice altro, CALL3.TXT si corregge.
+// Login col mio nominativo e SSID -7 (LIVETROPOVHF usa lo stesso cluster col nominativo senza SSID: i due non si scalzano);
+// collegamento atteso 60 s e nuovi tentativi da 60 s in su.
+void MainWindow::nbmDm4xApply (bool on)
+{
+  if (!m_nbmDm4x) return;
+  on = on && m_settings->value ("NBM/Dm4x/On", true).toBool () && !m_config.my_callsign ().isEmpty ()
+       && !qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !QStandardPaths::isTestModeEnabled ();
+  if (on == (m_nbmDm4x->isConnected () || m_nbmDm4x->property ("nbmWanted").toBool ())) return;
+  m_nbmDm4x->setProperty ("nbmWanted", on);
+  if (!on) {m_nbmDm4x->disconnectFromCluster (); return;}
+  nbm::ClusterSettings cs;
+  cs.server = m_settings->value ("NBM/Dm4x/Server", QStringLiteral ("dm4x.ddns.net:8500")).toString ();
+  cs.callsign = m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
+  cs.autoReconnect = true;
+  cs.connectTimeoutS = 60;
+  cs.minRetryS = 60;
+  m_nbmDm4x->setSettings (cs);
+  m_nbmDm4x->connectToCluster ();
+}
+
 void MainWindow::nbmSetupCluster ()
 {
+  m_nbmDm4x = new nbm::ClusterClient {this};
+  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this] (QString const& e) {nbmNetProblem (QStringLiteral ("DM4X"), e);});
+  connect (m_nbmDm4x, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DM4X"));});
+  connect (m_nbmDm4x, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
+      static QRegularExpression const ssid {R"((-#|-[0-9]{1,2}|[-/_]SDR)$)"};
+      auto base = [] (QString c) {c = c.toUpper ().trimmed (); c.remove (ssid); return c;};
+      QString const spotter = base (s.spotter);
+      QString const me = Radio::base_callsign (m_config.my_callsign ()).toUpper ();
+      if (spotter.isEmpty () || spotter == me) return;
+      // chi spotta mi ha ricevuto
+      if (!me.isEmpty () && Radio::base_callsign (base (s.dx)) == me)
+        {
+          bool const fresh = !nbm::pskHeardMe ().contains (spotter);
+          nbm::pskHeardAddLive (spotter, QDateTime::currentMSecsSinceEpoch ());
+          if (fresh) LOG_INFO ("DM4X: " << spotter.toStdString () << " mi ha ricevuto (" << s.comment.toStdString () << ")");
+        }
+      // locatore dichiarato da chi spotta (il primo dei due nel commento)
+      static QRegularExpression const loc {R"(\b([A-R]{2}[0-9]{2}(?:[A-X]{2})?)\b)", QRegularExpression::CaseInsensitiveOption};
+      QStringList locs;
+      auto it = loc.globalMatch (s.comment);
+      while (it.hasNext ()) locs << it.next ().captured (1).toUpper ();
+      if (locs.size () >= 2 && locs.first ().size () == 6 && m_nbmG7) m_nbmG7->clusterCorrection (spotter, locs.first ());
+    });
+  QTimer::singleShot (15000, this, [this] {nbmDm4xApply (nbm::workedStyle ().pskUnderline);});
   m_nbmCluster = new nbm::ClusterClient {this};
   // IC8TEM-Claude (7/12, voce 30 seconda parte, IC8TEM: «errori di rete nel riquadro Stato»): il cluster nella riga
   // Rete (prima lo stato si vedeva solo nella sua finestra); il cluster riprova da solo, «Riconnetti» toglie la riga

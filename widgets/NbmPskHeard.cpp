@@ -2,6 +2,9 @@
 #include "NbmPskHeard.hpp"
 
 #include <QDateTime>
+#include <QHash>
+
+#include <QDateTime>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -15,6 +18,19 @@
 
 namespace nbm
 {
+  QHash<QString, qint64>& pskHeardLive ()
+  {
+    static QHash<QString, qint64> live;
+    return live;
+  }
+
+  void pskHeardAddLive (QString const& call, qint64 nowMs)
+  {
+    if (call.isEmpty ()) return;
+    pskHeardLive ().insert (call, nowMs);
+    pskHeardMe ().insert (call);
+  }
+
   QSet<QString>& pskHeardMe ()
   {
     static QSet<QString> heard;
@@ -151,6 +167,13 @@ namespace nbm
       pskNoteAnswerOk ();
       auto const heard = parsePskReceivers (reply->readAll ());
       pskHeardMe () = heard;
+      // IC8TEM-Claude (8/12): restano quelli visti dal cluster DM4X negli ultimi 30 minuti
+      {
+        qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+        for (auto it = pskHeardLive ().begin (); it != pskHeardLive ().end (); )
+          if (now - it.value () > 30 * 60 * 1000) it = pskHeardLive ().erase (it);
+          else {pskHeardMe ().insert (it.key ()); ++it;}
+      }
       LOG_INFO (QString {"PSKReporter: %1 stazioni mi hanno ricevuto negli ultimi 30 minuti"}.arg (heard.size ()));
       Q_EMIT updated (heard.size ());
     });

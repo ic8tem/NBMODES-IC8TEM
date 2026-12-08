@@ -23293,6 +23293,11 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>サーバーが %1 秒間ログインをブロックしています: 後で再試行します</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>%1 秒以内に応答なし</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

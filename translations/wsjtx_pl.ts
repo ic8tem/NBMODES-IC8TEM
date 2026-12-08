@@ -22697,6 +22697,11 @@ Po zamknięciu drugiej instancji wybierz Ponów.</translation>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>serwer blokuje logowanie na %1 s: ponowna próba później</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>brak odpowiedzi w ciągu %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

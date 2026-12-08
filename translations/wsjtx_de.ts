@@ -22603,6 +22603,11 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>der Server sperrt Anmeldungen für %1 s: neuer Versuch später</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>keine Antwort in %1 s</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

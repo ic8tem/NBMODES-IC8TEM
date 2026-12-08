@@ -22156,6 +22156,11 @@ Vali Proovi uuesti pärast teise eksemplari sulgemist.</translation>
         <source>no server</source>
         <translation>server puudub</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCluster.cpp" line="1"/>
+        <source>no answer in %1 s</source>
+        <translation>vastust pole %1 s jooksul</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>

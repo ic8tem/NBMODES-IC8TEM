@@ -62,8 +62,17 @@ namespace nbm
     : QObject {parent}
     , socket_ {new QTcpSocket {this}}
     , retry_ {new QTimer {this}}
+    , connectTimer_ {new QTimer {this}}
   {
     retry_->setSingleShot (true);
+    connectTimer_->setSingleShot (true);
+    connect (connectTimer_, &QTimer::timeout, this, [this] {
+        if (socket_->state () == QAbstractSocket::ConnectedState) return;
+        LOG_INFO ("DX cluster " << current_ << ": nessuna risposta in " << settings_.connectTimeoutS << " s");
+        Q_EMIT problem (tr ("no answer in %1 s").arg (settings_.connectTimeoutS));
+        socket_->abort ();
+        onDisconnected ();
+      });
     connect (socket_, &QTcpSocket::readyRead, this, &ClusterClient::onReadyRead);
     connect (socket_, &QTcpSocket::connected, this, &ClusterClient::onConnected);
     connect (socket_, &QTcpSocket::disconnected, this, &ClusterClient::onDisconnected);
@@ -109,12 +118,14 @@ namespace nbm
     LOG_INFO ("DX cluster: collegamento a " << host << ':' << port);
     Q_EMIT stateChanged (tr ("connecting to %1").arg (current_));
     socket_->connectToHost (host, port);
+    connectTimer_->start (qMax (10, settings_.connectTimeoutS) * 1000);
   }
 
   void ClusterClient::disconnectFromCluster ()
   {
     wanted_ = false;
     retry_->stop ();
+    connectTimer_->stop ();
     if (isConnected ()) socket_->write ("bye\r\n");
     socket_->disconnectFromHost ();
     Q_EMIT stateChanged (tr ("disconnected"));
@@ -125,6 +136,7 @@ namespace nbm
   {
     // 1/12 (S50CLX: «logging in too quickly, banned»): i tentativi si azzerano solo dopo un collegamento
     // rimasto su almeno 2 minuti, non appena il server accetta la connessione
+    connectTimer_->stop ();
     connectedMs_ = QDateTime::currentMSecsSinceEpoch ();
     LOG_INFO ("DX cluster: collegato a " << current_);
     Q_EMIT stateChanged (tr ("connected"));
@@ -143,7 +155,7 @@ namespace nbm
     if (settings_.autoReconnect && !retry_->isActive ())
       {
         // attesa crescente: 30 s, 1, 2, 4, 8 minuti, poi 15 minuti; mai prima della fine del blocco del server
-        qint64 wait = qMin<qint64> (900, 30LL << qMin (failures_ - 1, 5));
+        qint64 wait = qMin<qint64> (900, qMax<qint64> (30, settings_.minRetryS) << qMin (failures_ - 1, 5));
         if (bannedUntilMs_ > now) wait = qMax<qint64> (wait, (bannedUntilMs_ - now) / 1000 + 30);
         if (quickDrops_ >= 2)
           {
