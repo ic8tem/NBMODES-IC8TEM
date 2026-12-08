@@ -12,6 +12,141 @@
 int volatile itone[MAX_NUM_SYMBOLS] {};
 float gran () { return 0; }
 
+// ---------------------------------------------------------------------------
+// Voce 25 (F2): Doppler EME di NBMODES confrontato con MSHV-IC8TEM.
+//
+// Numeri di riferimento presi fuori dal repository: funzioni astro di
+// MSHV-IC8TEM (src/HvTxW/HvAstroDataW/hvastrodataw.cpp: astro, MoonDop,
+// moon2, grid2deg) compilate da sole al banco l'8/12/2026, con ora a secondi
+// interi e frequenza in MHz interi come fa MSHV. dop = Doppler a una via
+// Me->Luna->DX (xdop1+xdop2), dop00 = eco propria (2*xdop1), in Hz.
+// NBMODES usa le effemeridi JPL (contrib/Ephemeris/JPLEPH), MSHV la formula
+// analitica moon2: la differenza e' l'errore di moon2, non di NBMODES.
+// ---------------------------------------------------------------------------
+extern "C" {
+  void astrosub(int nyear, int month, int nday, double uth, double freqMoon,
+                const char * mygrid, const char * hisgrid, bool use_home_coordinates,
+                double home_latitude, double home_longitude,
+                double * azsun, double * elsun, double * azmoon,
+                double * elmoon, double * azmoondx, double * elmoondx, int * ntsky,
+                int * ndop, int * ndop00, double * ramoon, double * decmoon, double * dgrd,
+                double * poloffset, double * xnr, bool extraazel, double * techo, double * width1,
+                double * width2, bool bTx, const char * AzElFileName,
+                const char * jpleph, int * ephemeris_result);
+}
+
+namespace
+{
+  struct MshvDoppler
+  {
+    int year, month, day, hour, minute;
+    char const * mygrid;
+    char const * hisgrid;
+    int mhz;
+    double dop;      // MSHV-IC8TEM: Doppler Me->Luna->DX, Hz
+    double dop00;    // MSHV-IC8TEM: eco propria, Hz
+  };
+
+  MshvDoppler const mshv_reference[] = {
+    {2026, 12, 8, 12, 0, "JN70ES", "FN42LL", 144, 45.524, -138.128},
+    {2026, 12, 8, 12, 0, "JN70ES", "FN42LL", 432, 136.571, -414.385},
+    {2026, 12, 8, 12, 0, "JN70ES", "FN42LL", 1296, 409.712, -1243.155},
+    {2026, 12, 8, 12, 0, "JN70ES", "FN42LL", 10368, 3277.692, -9945.242},
+    {2026, 12, 8, 12, 0, "JN70ES", "PM95VQ", 144, -158.665, -138.128},
+    {2026, 12, 8, 12, 0, "JN70ES", "PM95VQ", 432, -475.995, -414.385},
+    {2026, 12, 8, 12, 0, "JN70ES", "PM95VQ", 1296, -1427.984, -1243.155},
+    {2026, 12, 8, 12, 0, "JN70ES", "PM95VQ", 10368, -11423.872, -9945.242},
+    {2026, 12, 8, 12, 0, "JN70ES", "QF56OD", 144, -131.548, -138.128},
+    {2026, 12, 8, 12, 0, "JN70ES", "QF56OD", 432, -394.644, -414.385},
+    {2026, 12, 8, 12, 0, "JN70ES", "QF56OD", 1296, -1183.931, -1243.155},
+    {2026, 12, 8, 12, 0, "JN70ES", "QF56OD", 10368, -9471.452, -9945.242},
+    {2026, 12, 8, 12, 0, "JN70ES", "KP20LE", 144, -133.433, -138.128},
+    {2026, 12, 8, 12, 0, "JN70ES", "KP20LE", 432, -400.300, -414.385},
+    {2026, 12, 8, 12, 0, "JN70ES", "KP20LE", 1296, -1200.899, -1243.155},
+    {2026, 12, 8, 12, 0, "JN70ES", "KP20LE", 10368, -9607.192, -9945.242},
+    {2027, 3, 21, 18, 30, "JN70ES", "FN42LL", 144, 192.262, 247.904},
+    {2027, 3, 21, 18, 30, "JN70ES", "FN42LL", 432, 576.785, 743.711},
+    {2027, 3, 21, 18, 30, "JN70ES", "FN42LL", 1296, 1730.356, 2231.133},
+    {2027, 3, 21, 18, 30, "JN70ES", "FN42LL", 10368, 13842.846, 17849.060},
+    {2027, 3, 21, 18, 30, "JN70ES", "PM95VQ", 144, -54.750, 247.904},
+    {2027, 3, 21, 18, 30, "JN70ES", "PM95VQ", 432, -164.251, 743.711},
+    {2027, 3, 21, 18, 30, "JN70ES", "PM95VQ", 1296, -492.752, 2231.133},
+    {2027, 3, 21, 18, 30, "JN70ES", "PM95VQ", 10368, -3942.012, 17849.060},
+    {2027, 3, 21, 18, 30, "JN70ES", "QF56OD", 144, -65.198, 247.904},
+    {2027, 3, 21, 18, 30, "JN70ES", "QF56OD", 432, -195.594, 743.711},
+    {2027, 3, 21, 18, 30, "JN70ES", "QF56OD", 1296, -586.781, 2231.133},
+    {2027, 3, 21, 18, 30, "JN70ES", "QF56OD", 10368, -4694.249, 17849.060},
+    {2027, 3, 21, 18, 30, "JN70ES", "KP20LE", 144, 186.444, 247.904},
+    {2027, 3, 21, 18, 30, "JN70ES", "KP20LE", 432, 559.332, 743.711},
+    {2027, 3, 21, 18, 30, "JN70ES", "KP20LE", 1296, 1677.996, 2231.133},
+    {2027, 3, 21, 18, 30, "JN70ES", "KP20LE", 10368, 13423.965, 17849.060},
+    {2026, 6, 15, 3, 15, "JN70ES", "FN42LL", 144, 71.018, 250.466},
+    {2026, 6, 15, 3, 15, "JN70ES", "FN42LL", 432, 213.054, 751.398},
+    {2026, 6, 15, 3, 15, "JN70ES", "FN42LL", 1296, 639.161, 2254.193},
+    {2026, 6, 15, 3, 15, "JN70ES", "FN42LL", 10368, 5113.287, 18033.547},
+    {2026, 6, 15, 3, 15, "JN70ES", "PM95VQ", 144, 100.534, 250.466},
+    {2026, 6, 15, 3, 15, "JN70ES", "PM95VQ", 432, 301.601, 751.398},
+    {2026, 6, 15, 3, 15, "JN70ES", "PM95VQ", 1296, 904.804, 2254.193},
+    {2026, 6, 15, 3, 15, "JN70ES", "PM95VQ", 10368, 7238.428, 18033.547},
+    {2026, 6, 15, 3, 15, "JN70ES", "QF56OD", 144, 69.802, 250.466},
+    {2026, 6, 15, 3, 15, "JN70ES", "QF56OD", 432, 209.405, 751.398},
+    {2026, 6, 15, 3, 15, "JN70ES", "QF56OD", 1296, 628.215, 2254.193},
+    {2026, 6, 15, 3, 15, "JN70ES", "QF56OD", 10368, 5025.717, 18033.547},
+    {2026, 6, 15, 3, 15, "JN70ES", "KP20LE", 144, 213.777, 250.466},
+    {2026, 6, 15, 3, 15, "JN70ES", "KP20LE", 432, 641.330, 751.398},
+    {2026, 6, 15, 3, 15, "JN70ES", "KP20LE", 1296, 1923.991, 2254.193},
+    {2026, 6, 15, 3, 15, "JN70ES", "KP20LE", 10368, 15391.927, 18033.547},
+  };
+
+  struct NbmDoppler { int dop; int dop00; int result; };
+
+  NbmDoppler nbm_doppler (MshvDoppler const& r, char const * jpleph = NBM_TEST_JPLEPH)
+  {
+    double azsun, elsun, azmoon, elmoon, azmoondx, elmoondx, ramoon, decmoon, dgrd,
+      poloffset, xnr, techo, width1, width2;
+    int ntsky, dop {0}, dop00 {0}, result {-1};
+    QByteArray const my {r.mygrid}, his {r.hisgrid};
+    astrosub (r.year, r.month, r.day, r.hour + r.minute / 60.0, r.mhz * 1.e6,
+              my.constData (), his.constData (), false, 0., 0.,
+              &azsun, &elsun, &azmoon, &elmoon, &azmoondx, &elmoondx, &ntsky,
+              &dop, &dop00, &ramoon, &decmoon, &dgrd, &poloffset, &xnr, false,
+              &techo, &width1, &width2, false, "", jpleph, &result);
+    return {dop, dop00, result};
+  }
+
+  // Tolleranza: 1 Hz per l'arrotondamento a Hz interi (NBMODES nint, MSHV int) piu'
+  // lo scarto di moon2 (MSHV) contro JPL (NBMODES). Misurato l'8/12/2026 su questa
+  // tabella: fino a 3,78 Hz per GHz su Me->Luna->DX e 3,56 Hz per GHz sull'eco propria
+  // (circa 0,5 m/s di velocita' radiale della Luna: 38-40 Hz a 10368 MHz, 1 Hz a 144 MHz).
+  // Si tiene 4,5 e 4,0 Hz per GHz. JPL e SLALIB (terzo calcolo) restano entro 0,4 Hz per GHz.
+  double tolerance (int mhz, bool echo)
+  {
+    return 1.0 + (echo ? 4.0e-9 : 4.5e-9) * mhz * 1.e6;
+  }
+
+  // Formule di MSHV-IC8TEM, HvAstroDataW::ComputeDoppler (scostamento dallo
+  // sked in Hz), con il Doppler dell'eco del DX congelato nell'istante stesso.
+  struct RxTx { double rx; double tx; };
+  enum MshvMethod {DOP_FULL, DOP_OWN_ECHO, DOP_CFOM, DOP_ON_DX_ECHO, DOP_CALL_DX, DOP_NONE};
+  RxTx mshv_correction (MshvMethod method, double full, double self, double shift)
+  {
+    double const x1 = 0.5 * self;
+    double const x2 = full - x1;
+    RxTx c {0., 0.};
+    switch (method)
+      {
+      case DOP_FULL: c = {full, -full}; break;
+      case DOP_OWN_ECHO: c = {self, 0.}; break;
+      case DOP_CFOM: c = {x1, -x1}; break;
+      case DOP_ON_DX_ECHO:
+      case DOP_CALL_DX: c = {full, 2.0 * x2 - full}; break;
+      default: break;
+      }
+    c.tx += shift;
+    return c;
+  }
+}
+
 class TestAstro : public QObject
 {
   Q_OBJECT
@@ -22,6 +157,10 @@ private slots:
   void recovers_unavailable_position_data ();
   void recovers_unavailable_position ();
   void keeps_title_bar_visible_after_layout_growth ();
+  void doppler_matches_mshv_reference ();
+  void doppler_methods_match_mshv ();
+  void doppler_methods_differences_from_mshv ();
+  void doppler_jpl_matches_analytic_fallback ();
 };
 
 void TestAstro::restores_visible_position ()
@@ -224,6 +363,125 @@ void TestAstro::keeps_title_bar_visible_after_layout_growth ()
         && frame.intersected (bounds).size () == frame.size ().boundedTo (bounds.size ());
     }
   QVERIFY (accessible);
+}
+
+void TestAstro::doppler_matches_mshv_reference ()
+{
+  double worst_full {0.}, worst_self {0.};
+  for (auto const& r : mshv_reference)
+    {
+      auto const n = nbm_doppler (r);
+      QCOMPARE (n.result, 0);   // effemeridi JPL
+      auto const d_full = n.dop - r.dop;
+      auto const d_self = n.dop00 - r.dop00;
+      qInfo ("%04d-%02d-%02d %02d:%02d %s-%s %5d MHz  dop NBM %7d MSHV %10.3f (%+.1f)  "
+             "dop00 NBM %7d MSHV %10.3f (%+.1f)",
+             r.year, r.month, r.day, r.hour, r.minute, r.mygrid, r.hisgrid, r.mhz,
+             n.dop, r.dop, d_full, n.dop00, r.dop00, d_self);
+      worst_full = qMax (worst_full, (qAbs (d_full) - 1.0) / r.mhz);
+      worst_self = qMax (worst_self, (qAbs (d_self) - 1.0) / r.mhz);
+      QVERIFY2 (qAbs (d_full) <= tolerance (r.mhz, false),
+                qPrintable (QString {"Doppler DX %1 %2 MHz: NBMODES %3, MSHV %4"}
+                            .arg (r.hisgrid).arg (r.mhz).arg (n.dop).arg (r.dop)));
+      QVERIFY2 (qAbs (d_self) <= tolerance (r.mhz, true),
+                qPrintable (QString {"eco propria %1 MHz: NBMODES %2, MSHV %3"}
+                            .arg (r.mhz).arg (n.dop00).arg (r.dop00)));
+    }
+  // scarto peggiore oltre l'arrotondamento, in Hz per MHz (= velocita' in m/s / 299,79)
+  qInfo ("scarto peggiore: Me->Luna->DX %.3f Hz/GHz, eco propria %.3f Hz/GHz",
+         1000. * worst_full, 1000. * worst_self);
+}
+
+void TestAstro::doppler_jpl_matches_analytic_fallback ()
+{
+  // Terzo calcolo, indipendente da MSHV: senza file JPL NBMODES usa la Luna
+  // analitica di SLALIB (sla_DMOON). Se JPL e SLALIB coincidono e MSHV no,
+  // lo scarto e' di moon2 (MSHV), non di NBMODES.
+  QTemporaryDir directory;
+  QVERIFY (directory.isValid ());
+  auto const missing = directory.filePath ("JPLEPH-assente").toLocal8Bit ();
+  double worst {0.};
+  for (auto const& r : mshv_reference)
+    {
+      auto const fallback = nbm_doppler (r, missing.constData ());
+      QCOMPARE (fallback.result, 1);   // fallback analitico
+      auto const jpl = nbm_doppler (r);
+      QCOMPARE (jpl.result, 0);
+      worst = qMax (worst, double (qMax (qAbs (jpl.dop - fallback.dop), qAbs (jpl.dop00 - fallback.dop00))));
+      // 1 Hz di arrotondamento piu' 0,5 Hz per GHz (misurato 8/12: al piu' 4 Hz a 10368 MHz)
+      auto const tol = 1.0 + 5.0e-10 * r.mhz * 1.e6;
+      QVERIFY2 (qAbs (jpl.dop - fallback.dop) <= tol && qAbs (jpl.dop00 - fallback.dop00) <= tol,
+                qPrintable (QString {"%1 MHz %2: JPL %3/%4, SLALIB %5/%6"}.arg (r.mhz).arg (r.hisgrid)
+                            .arg (jpl.dop).arg (jpl.dop00).arg (fallback.dop).arg (fallback.dop00)));
+    }
+  qInfo ("JPL contro SLALIB: scarto massimo %.0f Hz", worst);
+}
+
+void TestAstro::doppler_methods_match_mshv ()
+{
+  // Stesso Doppler (quello di NBMODES) nelle formule dei due programmi: qui si
+  // confronta solo come ogni metodo usa il Doppler, per i metodi che MSHV-IC8TEM
+  // e NBMODES definiscono allo stesso modo.
+  struct Pair { qint32 nbm; MshvMethod mshv; };
+  Pair const same[] = {{1, DOP_FULL}, {2, DOP_CFOM}, {4, DOP_ON_DX_ECHO}};
+  for (auto const& r : mshv_reference)
+    {
+      auto const n = nbm_doppler (r);
+      for (int shift : {0, 2000000, -600000000})
+        {
+          for (auto const& p : same)
+            {
+              Astro::FrequencyDelta rx {0}, tx {0};
+              Astro::dopplerCorrection (p.nbm, n.dop, n.dop00, shift, false, rx, tx);
+              auto const m = mshv_correction (p.mshv, n.dop, n.dop00, shift);
+              // 1 Hz: NBMODES divide l'eco propria per 2 fra interi
+              QVERIFY2 (qAbs (rx - m.rx) <= 1.0 && qAbs (tx - m.tx) <= 1.0,
+                        qPrintable (QString {"metodo %1 %2 MHz %3: NBMODES rx %4 tx %5, MSHV rx %6 tx %7"}
+                                    .arg (p.nbm).arg (r.mhz).arg (r.hisgrid).arg (rx).arg (tx)
+                                    .arg (m.rx).arg (m.tx)));
+            }
+          // Own Echo senza Tx Shift e nessun metodo con Tx Shift: uguali
+          Astro::FrequencyDelta rx {0}, tx {0};
+          Astro::dopplerCorrection (3, n.dop, n.dop00, 0, false, rx, tx);
+          auto m = mshv_correction (DOP_OWN_ECHO, n.dop, n.dop00, 0);
+          QCOMPARE (double (rx), m.rx);
+          QCOMPARE (double (tx), m.tx);
+          Astro::dopplerCorrection (10, n.dop, n.dop00, shift, false, rx, tx);
+          m = mshv_correction (DOP_NONE, n.dop, n.dop00, shift);
+          QCOMPARE (double (rx), m.rx);
+          QCOMPARE (double (tx), m.tx);
+        }
+    }
+}
+
+void TestAstro::doppler_methods_differences_from_mshv ()
+{
+  // Differenze volute (non errori di NBMODES), fissate qui perche' non cambino
+  // di nascosto. Vedi docs/COMMIT-MANCANTI.md voce 25.
+  int const dop {-9471}, dop00 {-9945}, shift {2000000};
+  Astro::FrequencyDelta rx {0}, tx {0};
+
+  // Call DX: NBMODES (come WSJT-X) ascolta sullo sked e trasmette in modo che il
+  // DX senta la sua eco; MSHV-IC8TEM sposta lo sked sulla TX del DX e poi fa On DX Echo.
+  Astro::dopplerCorrection (5, dop, dop00, shift, false, rx, tx);
+  QCOMPARE (rx, Astro::FrequencyDelta {0});
+  QCOMPARE (tx, Astro::FrequencyDelta {shift - dop00});
+
+  // Own Echo: NBMODES non aggiunge il Tx Shift (TX sempre sullo sked), MSHV-IC8TEM si'.
+  Astro::dopplerCorrection (3, dop, dop00, shift, false, rx, tx);
+  QCOMPARE (rx, Astro::FrequencyDelta {dop00});
+  QCOMPARE (tx, Astro::FrequencyDelta {0});
+  QCOMPARE (mshv_correction (DOP_OWN_ECHO, dop, dop00, shift).tx, double (shift));
+
+  // Full Doppler in modo Echo: NBMODES non corregge la RX (l'eco si cerca in audio).
+  Astro::dopplerCorrection (1, dop, dop00, 0, true, rx, tx);
+  QCOMPARE (rx, Astro::FrequencyDelta {0});
+  QCOMPARE (tx, Astro::FrequencyDelta {-dop});
+
+  // On DX Echo: NBMODES ricalcola l'eco del DX a ogni aggiornamento, MSHV-IC8TEM la
+  // congela a inizio QSO: stessi numeri solo nell'istante del congelamento.
+  Astro::dopplerCorrection (4, dop, dop00, 0, false, rx, tx);
+  QCOMPARE (tx, Astro::FrequencyDelta {2 * (dop - dop00 / 2) - dop});
 }
 
 QTEST_MAIN (TestAstro)

@@ -45,3 +45,11 @@ add_test (NAME test_q65_caller_display COMMAND test_q65_caller_display)
 add_executable (test_q65_set_list_suffix test_q65_set_list_suffix.f90)
 wsjt_link_common_fortran (test_q65_set_list_suffix)
 add_test (NAME test_q65_set_list_suffix COMMAND test_q65_set_list_suffix)
+
+# NBMODES-IC8TEM voce 27 (F4): periodo Q65-60D generato (rumore, spread, Doppler) e decodificato
+add_executable (test_q65_60d_eme test_q65_60d_eme.f90)
+wsjt_link_common_fortran (test_q65_60d_eme)
+add_test (NAME test_q65_60d_eme COMMAND test_q65_60d_eme)
+set_tests_properties (test_q65_60d_eme PROPERTIES
+  PASS_REGULAR_EXPRESSION "Q65-60D EME collaudo passed"
+  TIMEOUT 300)

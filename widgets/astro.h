@@ -67,6 +67,10 @@ public:
                          bool no_tx_QSY,
                          double TR_period);
 
+  // voce 25: correzioni RX/TX (Hz) di un metodo di Doppler tracking, senza interfaccia
+  static void dopplerCorrection (qint32 method, int dop, int dop00, int shift, bool echoMode,
+                                 FrequencyDelta& rx, FrequencyDelta& tx);
+
   bool doppler_tracking () const;
   bool bDither();
   void selectOwnEcho();

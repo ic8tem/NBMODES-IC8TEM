@@ -1,0 +1,13 @@
+# ldpc_compare: R,codice,decoder,EbN0_dB,SNR2500_MSK_dB,prove,giuste,false,cpu_us_per_parola
+#               F,codice,decoder,prove_solo_rumore,false,cpu_us_per_parola
+F,128_90,BP,50000,0,     124.4
+F,174_91,BP,50000,0,     249.1
+F,128_90,BP+OSD0,50000,3,     255.0
+F,174_91,BP+OSD0,50000,2,     617.5
+F,128_90,BP+OSD1,50000,6,     349.1
+F,174_91,BP+OSD1,50000,1,     342.5
+F,128_90,BP+OSD2,50000,5,     515.9
+F,174_91,BP+OSD2,50000,2,     311.6
+F,128_90,BP+OSD3,50000,10,     550.3
+F,174_91,BP+OSD3,50000,3,    1752.8
+# ldpc_compare finito
