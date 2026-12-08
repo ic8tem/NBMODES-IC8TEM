@@ -17379,6 +17379,36 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Ét vindue som MSHV-IC8TEM: kommandolinje øverst, meteor scatter-display i vinduet, mode- og båndknapper, de to dekodningsvinduer side om side og kommandokortet nedenunder</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV parallelt (sammenligning)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of the installed MSHV without CAT, PTT or audio output, compares its decodes with NBMODES in the verbose log and deletes the copy on close; the installed MSHV is not touched</source>
+        <translation>Åbner en kopi af det installerede MSHV uden CAT, PTT eller lydudgang, sammenligner dets dekodninger med NBMODES i den detaljerede log og sletter kopien ved lukning; det installerede MSHV røres ikke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Hvor er MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV parallelt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV kunne ikke startes: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26511,6 +26541,29 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dobbeltklik på en farve for at redigere den.&lt;/p&gt;&lt;p&gt;Højreklik for at indsætte eller slette farver.&lt;/p&gt;&lt;p&gt;Farver øverst repræsenterer svage signaler&lt;/p&gt;&lt;p&gt;og farver nederst repræsenterer stærke&lt;/p&gt;&lt;p&gt;signaler. Du kan have op til 256 farver.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>kan ikke oprette %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>kan ikke kopiere %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>kan ikke skrive %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV ikke fundet</translation>
     </message>
 </context>
 </TS>

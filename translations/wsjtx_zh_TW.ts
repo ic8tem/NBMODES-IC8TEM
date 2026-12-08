@@ -16840,6 +16840,36 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>與 MSHV-IC8TEM 相同的單一視窗：頂部為命令列，視窗內為流星散射顯示，模式與波段按鈕，兩個解碼視窗並排，下方為命令卡片</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV 並行（比較）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of the installed MSHV without CAT, PTT or audio output, compares its decodes with NBMODES in the verbose log and deletes the copy on close; the installed MSHV is not touched</source>
+        <translation>開啟已安裝 MSHV 的副本（無 CAT、PTT 與音訊輸出），在詳細記錄中將其解碼與 NBMODES 比較，關閉時刪除副本；不更動已安裝的 MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>MSHV 在哪裡?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>同時執行 MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>無法啟動 MSHV:%1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25956,6 +25986,29 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雙擊顏色即可編輯。&lt;/p&gt;&lt;p&gt;按右鍵可插入或刪除顏色。&lt;/p&gt;&lt;p&gt;上方的顏色代表弱訊號，&lt;/p&gt;&lt;p&gt;下方的顏色代表強訊號。&lt;/p&gt;&lt;p&gt;最多可設定 256 種顏色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>無法建立 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>無法複製 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>無法寫入 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>找不到 MSHV</translation>
     </message>
 </context>
 </TS>

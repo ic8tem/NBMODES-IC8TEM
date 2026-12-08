@@ -16206,6 +16206,36 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>MSHV-IC8TEM gibi tek pencere: üstte komut satırı, pencere içinde meteor scatter ekranı, mod ve bant düğmeleri, yan yana iki çözme penceresi ve altta komut kartı</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>Paralel MSHV (karşılaştırma)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of the installed MSHV without CAT, PTT or audio output, compares its decodes with NBMODES in the verbose log and deletes the copy on close; the installed MSHV is not touched</source>
+        <translation>Kurulu MSHV'nin CAT, PTT ve ses çıkışı olmayan bir kopyasını açar, çözümlerini ayrıntılı günlükte NBMODES ile karşılaştırır ve kapanışta kopyayı siler; kurulu MSHV'ye dokunulmaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>MSHV nerede?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>Paralel MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV başlatılamadı: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25206,6 +25236,29 @@ Costantino IC8TEM tarafından</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Düzenlemek için bir rengi çift tıklayın.&lt;/p&gt;&lt;p&gt;Renk eklemek veya silmek için sağ tıklayın.&lt;/p&gt;&lt;p&gt;Üstteki renkler zayıf sinyalleri temsil eder. &lt;/p&gt;&lt;p&gt;Alttaki renkler güçlü sinyalleri temsil eder.&lt;/p&gt;&lt;p&gt;256 renge kadar kullanabilirsiniz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>%1 oluşturulamıyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>%1 kopyalanamıyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>%1 yazılamıyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV bulunamadı</translation>
     </message>
 </context>
 </TS>

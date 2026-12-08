@@ -16651,6 +16651,36 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Ein einziges Fenster wie MSHV-IC8TEM: Befehlszeile oben, Meteor-Scatter-Anzeige im Fenster, Modus- und Band-Tasten, die zwei Dekodierfenster nebeneinander und die Bedienkarte darunter</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV parallel (Vergleich)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of the installed MSHV without CAT, PTT or audio output, compares its decodes with NBMODES in the verbose log and deletes the copy on close; the installed MSHV is not touched</source>
+        <translation>Öffnet eine Kopie des installierten MSHV ohne CAT, PTT und Audioausgang, vergleicht seine Dekodierungen im ausführlichen Protokoll mit NBMODES und löscht die Kopie beim Schließen; das installierte MSHV bleibt unberührt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Wo ist MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV parallel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV konnte nicht gestartet werden: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25682,6 +25712,29 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppelklick auf eine Farbe, um sie zu bearbeiten.&lt;/p&gt;&lt;p&gt;Rechtsklick, um Farben einzufügen oder zu löschen.&lt;/p&gt;&lt;p&gt;Farben oben stehen für schwache Signale,&lt;/p&gt;&lt;p&gt;Farben unten für starke Signale.&lt;/p&gt;&lt;p&gt;Es können bis zu 256 Farben verwendet werden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>%1 kann nicht erstellt werden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>%1 kann nicht kopiert werden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>%1 kann nicht geschrieben werden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV nicht gefunden</translation>
     </message>
 </context>
 </TS>

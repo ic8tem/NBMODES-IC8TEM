@@ -16213,6 +16213,36 @@ No horário de fim (ou ao fechar o programa) você será perguntado se quer o ex
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Janela única como no MSHV-IC8TEM: linha de comandos em cima, tela de meteor scatter dentro da janela, botões de modos e bandas, as duas janelas de decodificação lado a lado e o cartão de comandos embaixo</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV em paralelo (comparação)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of the installed MSHV without CAT, PTT or audio output, compares its decodes with NBMODES in the verbose log and deletes the copy on close; the installed MSHV is not touched</source>
+        <translation>Abre uma cópia do MSHV instalado sem CAT, PTT nem saída de áudio, compara suas decodificações com o NBMODES no log detalhado e apaga a cópia ao fechar; o MSHV instalado não é alterado</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Onde está o MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV em paralelo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>Não foi possível iniciar o MSHV: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25254,6 +25284,29 @@ por Costantino IC8TEM</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clique duas vezes numa cor para editá-la.&lt;/p&gt;&lt;p&gt;Clique com o botão direito para inserir ou excluir cores.&lt;/p&gt;&lt;p&gt;As cores no topo representam sinais fracos&lt;/p&gt;&lt;p&gt;e as cores embaixo representam sinais&lt;/p&gt;&lt;p&gt;fortes. Você pode ter até 256 cores.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>não foi possível criar %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>não é possível copiar %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>não foi possível gravar %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshvParallel.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV não encontrado</translation>
     </message>
 </context>
 </TS>

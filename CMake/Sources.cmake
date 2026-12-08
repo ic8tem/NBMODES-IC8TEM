@@ -260,6 +260,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmGridWindow.cpp
   widgets/NbmSysStats.cpp
   widgets/NbmJtdx.cpp
+  widgets/NbmMshvParallel.cpp
   widgets/NbmFalseDecode.cpp
   widgets/NbmResizeBorder.cpp
   widgets/NbmHunt.cpp

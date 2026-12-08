@@ -7,6 +7,7 @@
 #include <QTemporaryDir>
 #include <QFile>
 #include "widgets/NbmJtdxConfig.hpp"
+#include "widgets/NbmMshvConfig.hpp"
 
 class TestNbmSettingsKeepKeys : public QObject
 {
@@ -65,6 +66,46 @@ private Q_SLOTS:
     QCOMPARE (out.value (0), QString {"[General]"});
     QVERIFY (out.contains ("[Configuration]"));
     QVERIFY (out.contains ("PSKReporter=false"));
+  }
+
+  // IC8TEM-Claude (8/12, O9): copia della configurazione di MSHV per «MSHV in parallelo»
+  void mshv_copy_has_no_cat_ptt_audio_out ()
+  {
+    QStringList const in {"[ms_settings]", "default_w=1200", "com_port_name=COM5", "com_port_ptt_rts_dtr=1",
+                          "default_rig_name=Yaesu FT-991A", "default_ptt_cat_type=1#500", "com_port_name2=COM6",
+                          "default_out_dev=Altoparlanti (USB Audio CODEC )", "future_mshv_key=7"};
+    QStringList const out = nbm::mshvSafeSettings (in);
+    for (auto const& keep : {"[ms_settings]", "default_w=1200", "com_port_ptt_rts_dtr=1", "future_mshv_key=7",
+                             "default_rig_name=None", "com_port_name=None", "com_port_name2=None", "default_ptt_cat_type=0#500"})
+      QVERIFY2 (out.contains (QString::fromLatin1 (keep)), keep);
+    for (auto const& gone : {"com_port_name=COM5", "default_rig_name=Yaesu FT-991A", "default_ptt_cat_type=1#500",
+                             "com_port_name2=COM6", "default_out_dev=Altoparlanti (USB Audio CODEC )"})
+      QVERIFY2 (!out.contains (QString::fromLatin1 (gone)), gone);
+    // chiavi mancanti: si aggiungono comunque spente
+    QStringList const bare = nbm::mshvSafeSettings ({"[ms_settings]"});
+    QVERIFY (bare.contains ("default_rig_name=None"));
+    QVERIFY (bare.contains ("default_ptt_cat_type=0#1000"));
+  }
+
+  void mshv_copy_has_no_network_uploads ()
+  {
+    QStringList const out = nbm::mshvSafeNet ({"udp_server=report.pskreporter.info", "psk_spot_val=1", "st_info_all=x",
+                                               "tcps_club_log_all=1#me#pw", "tcp_pass=secret", "udp_broad_log_all=1#1#1"});
+    QVERIFY (out.contains ("udp_server=report.pskreporter.info"));
+    QVERIFY (out.contains ("st_info_all=x"));
+    for (auto const& gone : {"psk_spot_val=1", "tcps_club_log_all=1#me#pw", "tcp_pass=secret", "udp_broad_log_all=1#1#1"})
+      QVERIFY2 (!out.contains (QString::fromLatin1 (gone)), gone);
+  }
+
+  void mshv_all_txt_line ()
+  {
+    QString period, mode, msg;
+    QVERIFY (nbm::mshvAllTxtLine ("18|RX 144.174 FT8|094000|-23|0.2|1488|CQ K1JT FN20|AP1|0.6|USA", &period, &mode, &msg));
+    QCOMPARE (period, QString {"094000"});
+    QCOMPARE (mode, QString {"FT8"});
+    QCOMPARE (msg, QString {"CQ K1JT FN20"});
+    QVERIFY (!nbm::mshvAllTxtLine ("18|TX 144.174 FT8|094015|CQ IC8TEM JN70", &period, &mode, &msg));
+    QVERIFY (!nbm::mshvAllTxtLine ("UTC Date: 2026 12 08", &period, &mode, &msg));
   }
 };
 

@@ -283,7 +283,7 @@ void MainWindow::nbmMenuTree ()
                     ui->actionMeasure_phase_response, ui->view_phase_response_action, SEP,
                     ui->actionFrequency_calibration, ui->actionSolve_FreqCal});
   auto * toolsTests = newSub (ui->menuTools, tr ("Tests and comparisons"));
-  place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, act ("nbmActAutoTest")});
+  place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvParAct, act ("nbmActAutoTest")});   // O9: MSHV in parallelo
   place (ui->menuTools, {act ("nbmActFilters"), act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), SEP,
                          toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});
 

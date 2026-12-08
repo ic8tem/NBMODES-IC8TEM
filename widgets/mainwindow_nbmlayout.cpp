@@ -32,6 +32,7 @@
 #include "NbmGridWindow.hpp"
 #include "NbmSysStats.hpp"
 #include "NbmJtdx.hpp"
+#include "NbmMshvParallel.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
 #include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
@@ -3983,6 +3984,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
       QTimer::singleShot (6000, this, [this] {nbmJtdxParallel (true, false);});
   }
+  // IC8TEM-Claude (8/12, O9): MSHV in parallelo, come JTDX: copia di un MSHV installato senza CAT, PTT ne' uscita audio
+  {
+    m_nbmMshvParAct = new QAction {tr ("MSHV in parallel (comparison)"), this};
+    m_nbmMshvParAct->setObjectName (QStringLiteral ("nbmActMshvParallel"));
+    m_nbmMshvParAct->setCheckable (true);
+    m_nbmMshvParAct->setToolTip (tr ("Opens a copy of the installed MSHV without CAT, PTT or audio output, compares its decodes with NBMODES in the verbose log and deletes the copy on close; the installed MSHV is not touched"));
+    ui->menuHelp->insertAction (ui->menuHelp->actions ().value (2), m_nbmMshvParAct);
+    connect (m_nbmMshvParAct, &QAction::triggered, this, [this] (bool on) {nbmMshvParallel (on, true);});
+    if (m_settings->value ("NBM/MshvParallel", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (7000, this, [this] {nbmMshvParallel (true, false);});
+  }
 
   // barra di stato di WSJT-X tolta definitivamente: stato RX/TX, ultimo TX, avanzamento del
   // periodo, watchdog, potenza e ROS sono nel riquadro Stato (aggiornato ogni 500 ms)
@@ -4263,6 +4276,13 @@ void MainWindow::nbmApplyTooltips ()
                       : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data ()
                       : id == QLatin1String ("ft8") ? ui->actionFT8   // O9: anche il modo, per provare display MS / waterfall
                       : id == QLatin1String ("msk144") ? ui->actionMSK144 : nullptr;
+                  // O9: «MSHV in parallelo» acceso e spento come dal menu (copia senza CAT/PTT/uscita audio)
+                  if (id == QLatin1String ("mshvpar") || id == QLatin1String ("mshvparoff"))
+                    {
+                      LOG_INFO ("Prova NBM_GRAB: " << id.toStdString ());
+                      nbmMshvParallel (id == QLatin1String ("mshvpar"), false);
+                      return;
+                    }
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
                 });
@@ -10362,6 +10382,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
     auto const full = d.string ();
     LOG_INFO ("RX " << m_mode.toStdString () << ": " << full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ().toStdString ());
     if (m_nbmJtdx && m_nbmJtdx->running ()) m_nbmJtdx->addNbm (key, full);
+    if (m_nbmMshvPar && m_nbmMshvPar->running ()) m_nbmMshvPar->addNbm (key, full);
   }
   // N8: avviso tropo/Es dalle decodifiche ricevute (solo FT8/FT4, solo le bande con soglia)
   if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData)
@@ -10418,6 +10439,11 @@ void MainWindow::nbmDecodeStatsDone ()
     {
       auto const period = m_nbmStatKey;
       QTimer::singleShot (6000, this, [this, period] {if (m_nbmJtdx) m_nbmJtdx->comparePeriod (period);});
+    }
+  if (m_nbmMshvPar && m_nbmMshvPar->running ())
+    {
+      auto const period = m_nbmStatKey;
+      QTimer::singleShot (8000, this, [this, period] {if (m_nbmMshvPar) m_nbmMshvPar->comparePeriod (period);});   // MSHV salva l'ALL ogni ~4 s
     }
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.;
   qint64 const perMs = qint64 (trp * 1000);
@@ -10846,6 +10872,38 @@ void MainWindow::nbmJtdxParallel (bool on, bool interactive)
       return;
     }
   if (m_nbmJtdxAct) m_nbmJtdxAct->setChecked (true);
+}
+
+void MainWindow::nbmMshvParallel (bool on, bool interactive)
+{
+  m_settings->setValue ("NBM/MshvParallel", on);
+  if (!on)
+    {
+      if (m_nbmMshvPar) m_nbmMshvPar->stop ();
+      if (m_nbmMshvParAct) m_nbmMshvParAct->setChecked (false);
+      return;
+    }
+  if (!m_nbmMshvPar)
+    {
+      m_nbmMshvPar = new nbm::MshvCompanion {m_settings, this};
+      connect (m_nbmMshvPar, &nbm::MshvCompanion::finished, this, [this] {
+          LOG_INFO ("MSHV parallelo: MSHV chiuso dall'utente, confronto spento");
+          QTimer::singleShot (0, this, [this] {nbmMshvParallel (false, false);});
+        });
+    }
+  auto exe = nbm::MshvCompanion::findExecutable (m_settings);
+  if (exe.isEmpty () && interactive)
+    exe = QFileDialog::getOpenFileName (this, tr ("Where is MSHV?"), QStringLiteral ("C:/"), tr ("MSHV (MSHV*.exe)"));
+  QString error;
+  if (!m_nbmMshvPar->start (exe, &error))
+    {
+      LOG_WARN ("MSHV parallelo: non avviato - " << error.toStdString ());
+      if (m_nbmMshvParAct) m_nbmMshvParAct->setChecked (false);
+      if (interactive) MessageBox::warning_message (this, tr ("MSHV in parallel"), tr ("MSHV could not be started: %1").arg (error));
+      if (!interactive) m_settings->setValue ("NBM/MshvParallel", true);   // al prossimo avvio si riprova
+      return;
+    }
+  if (m_nbmMshvParAct) m_nbmMshvParAct->setChecked (true);
 }
 
 // ---------------------------------------------------------------------------------------------
