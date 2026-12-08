@@ -11625,6 +11625,11 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <translation>公開版のみ</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>開発ビルドのみ (-dev 付きのリリース)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>バージョン:</translation>

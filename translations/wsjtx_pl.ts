@@ -14177,6 +14177,11 @@ Wyciąg z logu: środowe QSO w Twoim logu ADIF i w ALL.TXT.</translation>
         <translation>Tylko wersje publiczne</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Tylko wersje rozwojowe (wydania oznaczone -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Wersje:</translation>

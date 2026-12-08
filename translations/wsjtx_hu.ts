@@ -13898,6 +13898,11 @@ Naplókivonat: a szerdai QSO-k az ADIF naplóban és az ALL.TXT-ben.</translatio
         <translation>Csak nyilvános verziók</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Csak fejlesztői változatok (-dev jelölésű kiadások)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Verziók:</translation>

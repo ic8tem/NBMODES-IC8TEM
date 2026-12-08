@@ -12291,6 +12291,11 @@ Kui teised WSJT-X eksemplarid jagavad seda logi, kaotavad ka need need sidemed.<
         <translation>Ainult avalikud versioonid</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Ainult arendusversioonid (väljalasked märgisega -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versioonid:</translation>

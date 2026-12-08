@@ -104,6 +104,17 @@ if (NBM_VERBOSE_LOG)
 endif ()
 add_compile_definitions (NBM_VERSION_STR="${NBM_VERSION}")
 
+# IC8TEM-Claude (8/12, voce 29 / V2, decisione IC8TEM: «canale sviluppo»): build di sviluppo.
+# Si aggiorna da sola solo dal canale «sviluppo» (release con suffisso -dev, es. 1.5.1-rc2-dev), mai
+# dalle versioni di collaudo o pubbliche; la marca della build diventa «sviluppo».
+# Si accende con NBM_EXTRA_CMAKE="-DNBM_SVILUPPO=ON" in build-local.sh configure.
+option (NBM_SVILUPPO "Build di sviluppo: aggiornamenti solo dal canale sviluppo (release -dev)" OFF)
+if (NBM_SVILUPPO)
+  set (NBM_SVILUPPO_DEFINE "#define NBM_SVILUPPO 1")
+else ()
+  set (NBM_SVILUPPO_DEFINE "/* non di sviluppo */")
+endif ()
+
 # NBMODES-IC8TEM: marca di provenienza della build (commit, ramo, data, CI, ufficiale/modificata)
 include (${CMAKE_SOURCE_DIR}/CMake/NbmBuildInfo.cmake)
 include_directories (${CMAKE_BINARY_DIR}/generated)

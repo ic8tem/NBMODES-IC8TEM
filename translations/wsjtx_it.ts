@@ -14304,6 +14304,11 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Solo versioni pubbliche</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Solo build di sviluppo (release con -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Versioni:</translation>

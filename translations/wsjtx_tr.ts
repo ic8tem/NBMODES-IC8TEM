@@ -12288,6 +12288,11 @@ Bu logu paylaşan başka WSJT-X örnekleri varsa, onlar da bu QSO&apos;ları kay
         <translation>Yalnızca genel sürümler</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Yalnızca geliştirme sürümleri (-dev etiketli sürümler)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Sürümler:</translation>

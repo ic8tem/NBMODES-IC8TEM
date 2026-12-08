@@ -11719,8 +11719,14 @@ void MainWindow::nbmUpdaterDialog ()
   l->addWidget (on);
   auto * form = new QFormLayout;
   auto * chan = new QComboBox {&dlg};
+#ifdef NBM_SVILUPPO
+  // voce 29: la build di sviluppo vede solo il canale «sviluppo» (release -dev) e non lo cambia
+  chan->addItem (tr ("Development builds only (releases tagged -dev)"), "sviluppo");
+  chan->setEnabled (false);
+#else
   chan->addItem (tr ("Test versions (drafts, need the token)"), "collaudo");
   chan->addItem (tr ("Public versions only"), "stabile");
+#endif
   chan->setCurrentIndex (qMax (0, chan->findData (m_nbmUpdater->channel ())));
   form->addRow (tr ("Versions:"), chan);
   auto * tok = new QLineEdit {&dlg};

@@ -13912,6 +13912,11 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <translation>Только публичные версии</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
+        <source>Development builds only (releases tagged -dev)</source>
+        <translation>Только сборки разработки (выпуски с -dev)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
         <translation>Версии:</translation>
