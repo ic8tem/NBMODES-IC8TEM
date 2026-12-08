@@ -1708,6 +1708,10 @@ private:
   bool m_nbmEmeStarting {false};
   QSet<QString> m_nbmRuleWarned;   // IC8TEM-Claude (7/12, voce 16): banda/modo gia' avvisati nella sessione
   QString nbmActivityWriteExtract ();
+  // IC8TEM-Claude (8/12): estratto ADIF della serata: chiede dove salvarlo e lo apre; false se annullato o vuoto
+  bool nbmActivityExportExtract ();
+  int nbmActivityDay () const;                 // giorno dell'attivita' (1 = lunedi' ... 7 = domenica), di serie 3
+  bool nbmActivityWindowUtc (QDateTime * from, QDateTime * to, QDate day) const;   // orario UTC di quel giorno
   // IC8TEM-Claude (7/12, voce 30): errori di rete nella riga Rete del riquadro Stato, mai un popup
   struct NbmNetIssue {QString error; QDateTime when;};
   QMap<QString, NbmNetIssue> m_nbmNetIssues;     // sorgente (UDP host:porta, N1MM, PSK Reporter) -> ultimo errore

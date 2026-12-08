@@ -17874,6 +17874,78 @@ Controlla l&apos;antenna</translation>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Clic: accende o spegne i filtri · Tasto destro: apre la finestra dei filtri</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
+        <translation>Vuoi l&apos;estratto ADIF del log da inviare (FT8 Activity)?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
+        <translation>Consigliato: mercoledì, 17:00–21:00 UTC (la serata FT8 Activity). Sono permessi anche altri giorni e orari.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Day</source>
+        <translation>Giorno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start (UTC)</source>
+        <translation>Inizio (UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>End (UTC)</source>
+        <translation>Fine (UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Recommended: Wednesday 17:00–21:00 UTC</source>
+        <translation>Consigliato: mercoledì 17:00–21:00 UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stop FT8 Activity by itself at the end time</source>
+        <translation>Ferma FT8 Activity da sola a fine orario</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
+At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
+        <translation>Regole di banda: FT8/FT4 su 144 e 432 MHz; modo libero su 1296 MHz.
+A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto ADIF del log da inviare: scegli dove salvarlo e si apre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
+        <translation>FT8 Activity finita (%1–%2 UTC). Sessione: QSO %3 · Mult %4 · Punti %5.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Do you want the ADIF extract of the log to send?</source>
+        <translation>Vuoi l&apos;estratto ADIF del log da inviare?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>There are no QSOs of the FT8 Activity evening in the log.</source>
+        <translation>Nel log non ci sono QSO della serata FT8 Activity.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Save the ADIF extract to send (%1 QSO)</source>
+        <translation>Salva l&apos;estratto ADIF da inviare (%1 QSO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>File ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Cannot write &quot;%1&quot;</source>
+        <translation>Impossibile scrivere &quot;%1&quot;</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

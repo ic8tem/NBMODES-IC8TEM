@@ -17,6 +17,7 @@
 #include <QStandardPaths>
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QDialog>
 #include <QFrame>
 #include <QGuiApplication>
@@ -256,7 +257,7 @@ namespace nbm
     d.exec ();
   }
 
-  bool confirmExit (QWidget * parent)
+  bool confirmExit (QWidget * parent, QString const& extraQuestion, bool * extraAnswer)
   {
     QDialog d {parent};
     d.setWindowTitle (QObject::tr ("Closing the program"));
@@ -280,6 +281,14 @@ namespace nbm
     text->addWidget (q);
     text->addSpacing (8);
     text->addWidget (grazie);
+    QCheckBox * extra {nullptr};
+    if (!extraQuestion.isEmpty ())
+      {
+        text->addSpacing (10);
+        extra = new QCheckBox {extraQuestion, top};
+        extra->setChecked (true);
+        text->addWidget (extra);
+      }
     text->addStretch ();
     th->addLayout (text, 1);
     v->addWidget (top);
@@ -290,6 +299,8 @@ namespace nbm
     QObject::connect (no, &QPushButton::clicked, &d, &QDialog::reject);   // Esc = No (QDialog)
     v->addWidget (greyBar (&d, {si, no}));
     fitHeight (d, 480);
-    return d.exec () == QDialog::Accepted;
+    bool const ok = d.exec () == QDialog::Accepted;
+    if (extraAnswer) *extraAnswer = ok && extra && extra->isChecked ();
+    return ok;
   }
 }

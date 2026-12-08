@@ -17216,6 +17216,84 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Klik: slår filtrene til eller fra · Højreklik: åbner filtervinduet</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
+        <translation>Vil du have ADIF-udtrækket af loggen til indsendelse (FT8 Activity)?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
+        <translation>Anbefalet: onsdag, 17:00–21:00 UTC (FT8 Activity-aftenen). Andre dage og tider er også tilladt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start (UTC)</source>
+        <translation>Start (UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>End (UTC)</source>
+        <translation>Slut (UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Recommended: Wednesday 17:00–21:00 UTC</source>
+        <translation>Anbefalet: onsdag 17:00–21:00 UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stop FT8 Activity by itself at the end time</source>
+        <translation>Stop FT8 Activity af sig selv ved sluttidspunktet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
+At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
+        <translation>Båndregler: FT8/FT4 på 144 og 432 MHz; frit modulationstype på 1296 MHz.
+Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vil have ADIF-udtrækket af loggen til indsendelse: du vælger, hvor det gemmes, og det åbnes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
+        <translation>FT8 Activity slut (%1–%2 UTC). Session: QSO %3 · Mult %4 · Point %5.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Do you want the ADIF extract of the log to send?</source>
+        <translation>Vil du have ADIF-udtrækket af loggen til indsendelse?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
+        <source>FT8 Activity</source>
+        <translation>FT8 Activity</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>There are no QSOs of the FT8 Activity evening in the log.</source>
+        <translation>Loggen har ingen QSO&apos;er fra FT8 Activity-aftenen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Save the ADIF extract to send (%1 QSO)</source>
+        <translation>Gem ADIF-udtrækket til indsendelse (%1 QSO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>ADIF-filer (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Cannot write &quot;%1&quot;</source>
+        <translation>Kan ikke skrive &quot;%1&quot;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

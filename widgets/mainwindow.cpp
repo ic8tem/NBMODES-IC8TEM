@@ -5635,8 +5635,14 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // NBMODES-IC8TEM: popup di chiusura come in YAEC e YA-NEC, solo per le chiusure chieste dall'utente.
   if (!m_closing && !m_nbmExitConfirmed && m_valid && isVisible () && nbm::interactiveSession ())
     {
-      if (!nbm::confirmExit (this)) { e->ignore (); return; }
+      // IC8TEM-Claude (8/12, IC8TEM: «se è attiva la ft8 activity del mercoledì: nel popup di chiusura del programma chiedi
+      // anche: vuoi l'estratto adif del log da inviare? così gli chiedi dove salvarlo e lo apri»)
+      bool const act = m_nbmActActive || (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ());
+      bool wantExtract = false;
+      if (!nbm::confirmExit (this, act ? tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?") : QString {},
+                             &wantExtract)) { e->ignore (); return; }
       m_nbmExitConfirmed = true;
+      if (wantExtract) nbmActivityExportExtract ();
     }
   cancelRigTune ();
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
