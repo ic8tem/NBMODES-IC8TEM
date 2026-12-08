@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "NbmLocatorVote.hpp"
 #include "ui_mainwindow.h"
 #include "logqso.h"
 #include "MessageBox.hpp"
@@ -335,6 +336,16 @@ void MainWindow::showNextLogQso ()
   m_openLogQso = std::move (m_pendingLogQsos.front ());
   m_pendingLogQsos.pop_front ();
   auto const context = m_openLogQso->context;
+  // IC8TEM-Claude (8/12, IC8TEM: «per l'attività del mercoledì il locatore giusto lo ricavi prima dalle decodifiche, poi
+  // dalla chat on4kst, poi da pskreporter, poi dal cluster dm4x. tutto viene confrontato»): con il tabellone FT8 Activity
+  // acceso il locatore del QSO viene dal confronto delle fonti; il confronto va nel registro verboso
+  if (m_nbmActActive)
+    {
+      QString detail;
+      auto const g = nbm::locatorVote ().resolve (m_openLogQso->data.call, m_openLogQso->data.grid, &detail);
+      LOG_INFO ("FT8 Activity, locatore " << detail.toStdString ());
+      if (!g.isEmpty ()) m_openLogQso->data.grid = g;
+    }
   m_logDlg->initLogQSO (m_openLogQso->data);
   if (context == m_qsoCompletion && pounce
       && (!m_pounceSelectionTimer.isActive () || m_pounceSelectionTimer.remainingTime () > 2000))

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPskHeard.hpp"
+#include "NbmLocatorVote.hpp"
 
 #include <QDateTime>
 #include <QHash>
@@ -80,6 +81,9 @@ namespace nbm
           {
             auto const call = r.attributes ().value ("receiverCallsign").toString ().trimmed ().toUpper ();
             if (!call.isEmpty ()) out.insert (call);
+            // IC8TEM-Claude (8/12, Attivita' del mercoledi'): il locatore dichiarato dal ricevitore, terza fonte del confronto
+            auto const loc = r.attributes ().value ("receiverLocator").toString ();
+            if (!call.isEmpty () && !loc.isEmpty ()) locatorVote ().note (LocatorVote::Psk, call, loc);
           }
       }
     return out;

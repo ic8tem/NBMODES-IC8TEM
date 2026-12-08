@@ -54,6 +54,7 @@
 #include <QDesktopServices>
 #include <QNetworkAccessManager> // TCI
 #include "NbmPskHeard.hpp"
+#include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
 #include "logbook/DirectedCq.hpp"
 #include <QNetworkRequest> // TCI
@@ -18744,6 +18745,9 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
       // 1/12: locatori cambiati imparati dalle decodifiche (stazioni spostate, portatili)
       if (!deGrid.isEmpty ())
         m_nbmG7->observe (deCall, deGrid, decodedtext.string ().left (6).trimmed (), decodedtext.snr (), decodedtext.isLowConfidence ());
+      // IC8TEM-Claude (8/12, Attivita' del mercoledi'): locatore sentito in aria, prima fonte del confronto
+      if (!deGrid.isEmpty () && !decodedtext.isLowConfidence ())
+        nbm::locatorVote ().note (nbm::LocatorVote::Decode, deCall, deGrid);
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;
