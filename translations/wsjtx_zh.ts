@@ -17130,6 +17130,66 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>The choices apply from the next start</source>
         <translation>所选项从下次启动起生效</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>过滤器已开启</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>仅用于 W&amp;&amp;P 和 CQ: 第一个 (全部仍显示)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>过滤器仅用于选择呼叫对象 (Wait and Pounce、CQ: 第一个…): 波段活动仍显示所有行</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>关键词 (呼号或消息中的词)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>用逗号分隔的词, 例如 TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>始终通过</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>只看呼叫台站的呼号</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>过滤器只作用于呼叫台站的呼号: 通常是消息的第二个词, 定向呼叫时为第三个</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>今天已通联也包括昨天 (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>隐藏、忽略和突出显示「今天已通联」使用今天和昨天通联的台站 (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>区域 %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>DXCC 列表中的国家名称 (或其一部分), 例如 Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>隐藏包含以下呼号或关键字的消息:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>仅显示包含以下呼号或关键字的消息:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>始终放行包含以下关键字的消息:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16186,6 +16186,66 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>The choices apply from the next start</source>
         <translation>Seçimler bir sonraki başlatmadan itibaren geçerlidir</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtreler açık</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>yalnızca W&amp;&amp;P ve CQ: İlk için (her şey görünür)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Filtreleri yalnızca kimin çağrılacağını seçmek için kullan (Wait and Pounce, CQ: İlk…): Bant etkinliği tüm satırları göstermeye devam eder</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Anahtar kelimeler (çağrı işareti veya mesaj sözcükleri)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>virgülle ayrılmış sözcükler, ör. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>her zaman geçir</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>yalnızca çağıran istasyonun çağrı işaretine bak</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Filtreleri yalnızca çağıran istasyonun çağrı işaretine uygula: genellikle mesajın ikinci sözcüğü, yönlü çağrılarda üçüncüsü</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>bugün çalışılanlar dünü de kapsar (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Gizle, yok say ve vurgula «bugün çalışılanlar» bugün ve dün çalışılan istasyonları kullanır (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Bölge %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>DXCC listesindeki gibi ülke adı (veya bir kısmı), ör. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Aşağıdaki çağrı işaretlerini veya anahtar kelimeleri içeren mesajları gizle:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Yalnızca aşağıdaki çağrı işaretlerini veya anahtar kelimeleri içeren mesajları göster:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Aşağıdaki anahtar kelimeleri içeren mesajları her zaman geçir:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -17224,6 +17224,66 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>The choices apply from the next start</source>
         <translation>選択は次回の起動から有効</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>フィルター オン</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>W&amp;&amp;P と CQ: 最初 のみ (すべて表示)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>フィルターは呼ぶ相手の選択にのみ使用 (Wait and Pounce、CQ: 最初…): バンド アクティビティには全行が表示されたまま</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>キーワード (コールサインまたはメッセージ中の語)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>カンマ区切りの語 (例: TEST, /QRP)</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>常に通す</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>呼び出し局のコールサインのみを見る</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>フィルターを呼び出し局のコールサインにのみ適用: 通常はメッセージの 2 番目の語、方向指定の呼び出しでは 3 番目</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>本日交信済みに昨日も含める (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>「本日交信済み」の非表示・無視・強調表示に本日と昨日の交信局を使う (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>テリトリー %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>DXCC リストにある国名 (またはその一部)、例: Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>次のコールサインまたはキーワードを含むメッセージを隠す:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>以下のコールサインまたはキーワードを含むメッセージのみを表示:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>以下のキーワードを含むメッセージはいつも透過させる:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

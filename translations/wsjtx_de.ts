@@ -16631,6 +16631,66 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
         <source>The choices apply from the next start</source>
         <translation>Die Auswahl gilt ab dem nächsten Start</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filter an</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>nur für W&amp;&amp;P und CQ: Erster (alles bleibt sichtbar)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Filter nur für die Wahl der Gegenstation verwenden (Wait and Pounce, CQ: Erster…): Bandaktivität zeigt weiterhin alle Zeilen</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Schlüsselwörter (Rufzeichen oder Wörter der Nachricht)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>durch Kommas getrennte Wörter, z. B. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>immer durchlassen</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>nur das Rufzeichen der rufenden Station prüfen</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Filter nur auf das Rufzeichen der rufenden Station anwenden: meist das zweite Wort der Nachricht, bei gerichteten Anrufen das dritte</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>heute gearbeitet gilt auch für gestern (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Ausblenden, Ignorieren und Hervorheben von «heute gearbeitet» verwenden die heute und gestern gearbeiteten Stationen (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Gebiet %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Ländername (oder ein Teil davon) wie in der DXCC-Liste, z. B. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Nachrichten mit folgenden Rufzeichen oder Schlüsselwörtern ausblenden:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Nur Nachrichten mit folgenden Rufzeichen oder Schlüsselwörtern anzeigen:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Nachrichten mit folgenden Schlüsselwörtern immer durchlassen:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

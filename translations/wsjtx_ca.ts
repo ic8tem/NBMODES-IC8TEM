@@ -16573,6 +16573,66 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <source>The choices apply from the next start</source>
         <translation>Les opcions valen des del proper inici</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtres actius</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>només per a W&amp;&amp;P i CQ: el primer (es veu tot)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Fes servir els filtres només per triar a qui cridar (Wait and Pounce, CQ: el primer…): Activitat de banda continua mostrant totes les línies</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Paraules clau (indicatiu o paraules del missatge)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>paraules separades per comes, p. ex. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>passa sempre</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>mira només l&apos;indicatiu de l&apos;estació que crida</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Aplica els filtres només a l&apos;indicatiu de l&apos;estació que crida: normalment la segona paraula del missatge, la tercera en les crides direccionals</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>treballats avui també val per a ahir (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Amaga, ignora i ressalta «treballats avui» fan servir les estacions treballades avui i ahir (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Territori %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Nom del país (o una part) com a la llista DXCC, p. ex. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Amaga els missatges que continguin els indicatius o paraules clau següents:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Mostra només els missatges que continguin els indicatius o paraules clau següents:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Deixa passar sempre els missatges amb les paraules clau següents:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

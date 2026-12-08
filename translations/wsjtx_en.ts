@@ -14746,6 +14746,66 @@ Click: select · right click: answer now, remove</source>
         <source>Warning:  DX Call field is empty.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -13,6 +13,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
+#include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
 
 #include <QAction>
 #include <QCheckBox>
@@ -7904,42 +7905,109 @@ void MainWindow::nbmFilterDialog ()
 {
   // Impaginazione come YA-NEC: schede (riquadri arrotondati) con titolo, continenti come pillole
   // da accendere, campi alti, pulsante principale blu in basso a destra
+  // IC8TEM-Claude (8/12, voce 65 «Finestra Filtri unica», bozzetto docs/bozzetti/Filtri-unica-approvato): la finestra
+  // prende anche i filtri che erano solo nella linguetta Filtri di WSJT-X (parole chiave, definizioni dei territori,
+  // tre opzioni); la linguetta non c'e' piu'. Disposizione del bozzetto: «Si applica a» | «Continenti», DXCC | Quadrati
+  // affiancati, «Parole chiave» a tutta larghezza, «Stazioni lavorate e ignorate» | «Territori», Annulla / OK.
+  // Le chiavi salvate restano quelle di WSJT-X (Configuration::keyword_filters / set_keyword_filters).
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("Filters: DXCC, grids, continents"));
   dlg.setMinimumWidth (940);
   auto * v = new QVBoxLayout {&dlg};
   v->setSpacing (10);
   v->setContentsMargins (16, 14, 16, 14);
-  auto * title = new QLabel {QString {"⛃ "} + tr ("Filters: DXCC, grids, continents"), &dlg};
-  title->setObjectName ("nbmCardTitle");
-  title->setStyleSheet ("font-size: 13pt;");
-  v->addWidget (title);
+  auto const kw = m_config.keyword_filters ();
+  {
+    auto * head = new QHBoxLayout;
+    auto * title = new QLabel {QString {"⛃ "} + tr ("Filters: DXCC, grids, continents"), &dlg};
+    title->setObjectName ("nbmCardTitle");
+    title->setStyleSheet ("font-size: 13pt;");
+    head->addWidget (title);
+    head->addStretch (1);
+    v->addLayout (head);
+  }
+  // «Filtri accesi» in alto a destra (verde = accesi, come il pulsante Filtri della vista compatta)
+  auto * filtersOn = new QPushButton {tr ("Filters on"), &dlg};
+  filtersOn->setObjectName ("nbmFilterOnPill");
+  filtersOn->setCheckable (true);
+  filtersOn->setChecked (m_nbmFilter.enabled);
+  filtersOn->setToolTip (tr ("DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)"));
+  filtersOn->setStyleSheet (QStringLiteral ("QPushButton#nbmFilterOnPill {font-weight: 600; padding: 3px 10px;}"
+                                            "QPushButton#nbmFilterOnPill:checked {background: #15803d; color: #ffffff; border: 1px solid #22c55e;}"));
+  static_cast<QHBoxLayout *> (v->itemAt (0)->layout ())->addWidget (filtersOn);
+
+  auto pillButton = [] (QString const& text, QWidget * parent) {
+      auto * b = new QPushButton {text, parent};
+      b->setCheckable (true);
+      b->setProperty ("nbmPill", true);
+      return b;
+    };
+
+  // riga 1: «Si applica a» | «Continenti»
+  auto * row1 = new QHBoxLayout;
+  row1->setSpacing (10);
+  auto * optBox = new QGroupBox {tr ("Applies to"), &dlg};
+  auto * optV = new QVBoxLayout {optBox};
+  optV->setSpacing (6);
+  auto * og = new QHBoxLayout;
+  og->setSpacing (6);
+  auto check = [&] (QString const& text, QString const& key, bool def) {
+      auto * b = pillButton (text, optBox);
+      b->setChecked (m_settings->value (key, def).toBool ());
+      og->addWidget (b);
+      return b;
+    };
+  auto * fDec = check (tr ("decodes"), "NBM/Filter/ForDecodes", true);
+  auto * fClu = check (tr ("cluster"), "NBM/Filter/ForCluster", true);
+  auto * fWp = check (tr ("Wait and Pounce"), "NBM/Filter/ForWaitPounce", false);
+  auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
+  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
+  og->addStretch (1);
+  optV->addLayout (og);
+  // dalla linguetta di WSJT-X: «filtri solo per Wait and Pounce, CQ: il primo...» (FiltersForWaitAndPounceOnly)
+  auto * og2 = new QHBoxLayout;
+  auto * wpOnly = pillButton (tr ("only for W&&P and CQ: First (everything is shown)"), optBox);
+  wpOnly->setChecked (kw.waitPounceOnly);
+  wpOnly->setToolTip (tr ("Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines"));
+  og2->addWidget (wpOnly);
+  og2->addStretch (1);
+  optV->addLayout (og2);
+  optV->addStretch (1);
+  row1->addWidget (optBox, 1);
+
   auto * contBox = new QGroupBox {tr ("Continents"), &dlg};
-  auto * contRow = new QHBoxLayout {contBox};
+  auto * contV = new QVBoxLayout {contBox};
+  contV->setSpacing (6);
+  auto * contRow = new QHBoxLayout;
   contRow->setSpacing (6);
   QList<QAbstractButton *> conts;
   auto const chosen = m_settings->value ("NBM/Filter/Continents").toStringList ();
   for (auto const& c : {"EU", "AF", "AS", "NA", "SA", "OC", "AN"})
     {
-      auto * b = new QPushButton {c, contBox};
-      b->setCheckable (true);
-      b->setProperty ("nbmPill", true);
+      auto * b = pillButton (c, contBox);
       b->setMinimumWidth (46);
       b->setChecked (chosen.isEmpty () || chosen.contains (c));
       conts << b;
       contRow->addWidget (b);
     }
+  contRow->addStretch (1);
+  contV->addLayout (contRow);
   // IC8TEM-Claude (6/12, voce 37): come JTDX, il continente del mio nominativo si nasconde con una pillola
   // (resta giusto se cambio nominativo o vado portatile); le righe per me passano sempre
-  contRow->addSpacing (12);
-  auto * hideMine = new QPushButton {tr ("hide my continent"), contBox};
-  hideMine->setCheckable (true);
-  hideMine->setProperty ("nbmPill", true);
+  auto * contRow2 = new QHBoxLayout;
+  auto * hideMine = pillButton (tr ("hide my continent"), contBox);
   hideMine->setToolTip (tr ("Hide the stations of your own continent (taken from your callsign); lines for you are always shown"));
   hideMine->setChecked (m_settings->value ("NBM/Filter/HideMyContinent", false).toBool ());
-  contRow->addWidget (hideMine);
-  contRow->addStretch (1);
-  v->addWidget (contBox);
+  contRow2->addWidget (hideMine);
+  contRow2->addStretch (1);
+  contV->addLayout (contRow2);
+  contV->addStretch (1);
+  row1->addWidget (contBox, 1);
+  v->addLayout (row1);
+
+  // riga 2: DXCC | Quadrati affiancati (la finestra non cresce in altezza)
+  auto * row2 = new QHBoxLayout;
+  row2->setSpacing (10);
   auto pair = [&] (QString const& head, QString const& yesKey, QString const& noKey, QString const& hint) {
       auto * box = new QGroupBox {head, &dlg};
       auto * g = new QGridLayout {box};
@@ -7955,7 +8023,7 @@ void MainWindow::nbmFilterDialog ()
       g->addWidget (y, 0, 1);
       g->addWidget (new QLabel {tr ("hide"), box}, 1, 0);
       g->addWidget (n, 1, 1);
-      v->addWidget (box);
+      row2->addWidget (box, 1);
       return qMakePair (y, n);
     };
   auto const dx = pair (tr ("DXCC"), "NBM/Filter/DxccYes", "NBM/Filter/DxccNo", tr ("e.g. Italy, OH, SP"));
@@ -7964,25 +8032,43 @@ void MainWindow::nbmFilterDialog ()
   auto * dxNo = dx.second;
   auto * grYes = gr.first;
   auto * grNo = gr.second;
-  // «Si applica a»: pillole come i continenti (stile YA-NEC, 1/12)
-  auto * optBox = new QGroupBox {tr ("Applies to"), &dlg};
-  auto * og = new QHBoxLayout {optBox};
-  og->setSpacing (6);
-  auto check = [&] (QString const& text, QString const& key, bool def) {
-      auto * b = new QPushButton {text, optBox};
-      b->setCheckable (true);
-      b->setProperty ("nbmPill", true);
-      b->setChecked (m_settings->value (key, def).toBool ());
-      og->addWidget (b);
-      return b;
+  v->addLayout (row2);
+
+  // riga 3: «Parole chiave» della linguetta di WSJT-X: un campo per lista al posto delle 12 caselle
+  // (nascondi = Blacklist, mostra solo = Whitelist, passa sempre = Pass); la spunta accende la lista
+  auto * kwBox = new QGroupBox {tr ("Keywords (callsign or words of the message)"), &dlg};
+  auto * kg = new QGridLayout {kwBox};
+  kg->setHorizontalSpacing (10);
+  kg->setVerticalSpacing (8);
+  kg->setColumnStretch (1, 1);
+  auto kwRow = [&] (int r, QString const& label, bool on, QStringList const& boxes, QString const& tip) {
+      auto * cb = new QCheckBox {label, kwBox};
+      cb->setChecked (on);
+      cb->setToolTip (tip);
+      auto * e = new QLineEdit {nbm::KeywordFilters::joinBoxes (boxes), kwBox};
+      e->setClearButtonEnabled (true);
+      e->setPlaceholderText (tr ("words separated by commas, e.g. TEST, /QRP"));
+      e->setToolTip (tip);
+      // scrivere nel campo accende la lista (come spuntare la casella di WSJT-X)
+      QObject::connect (e, &QLineEdit::textEdited, cb, [cb] (QString const& t) {if (!t.trimmed ().isEmpty ()) cb->setChecked (true);});
+      kg->addWidget (cb, r, 0);
+      kg->addWidget (e, r, 1);
+      return qMakePair (cb, e);
     };
-  auto * fDec = check (tr ("decodes"), "NBM/Filter/ForDecodes", true);
-  auto * fClu = check (tr ("cluster"), "NBM/Filter/ForCluster", true);
-  auto * fWp = check (tr ("Wait and Pounce"), "NBM/Filter/ForWaitPounce", false);
-  auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
-  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
-  og->addStretch (1);
-  v->addWidget (optBox);
+  auto const kwHide = kwRow (0, tr ("hide"), kw.blacklisted, kw.black,
+                             tr ("Hide messages containing the following callsigns or keywords:"));
+  auto const kwOnly = kwRow (1, tr ("show only"), kw.whitelisted, kw.white,
+                             tr ("Show only messages containing the following callsigns or keywords:"));
+  auto const kwPass = kwRow (2, tr ("always pass"), kw.alwaysPass, kw.pass,
+                             tr ("Always pass messages with the following keywords:"));
+  auto * word2 = new QCheckBox {tr ("look only at the callsign of the calling station"), kwBox};
+  word2->setChecked (kw.word2);
+  word2->setToolTip (tr ("Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls"));
+  kg->addWidget (word2, 3, 0, 1, 2);
+  v->addWidget (kwBox);
+
+  QCheckBox * twoDays {nullptr};
+  QList<QLineEdit *> terrEdits;
   {
     // le voci del vecchio menu Decodifica › Filtri, in stile YA-NEC (1/12): due schede con una tabella di
     // pillole da accendere al posto delle lunghe caselle. «Nascondi per continente» non c'e' piu': lo fanno
@@ -8024,18 +8110,25 @@ void MainWindow::nbmFilterDialog ()
           if (rows[r].acts[c]) wg->addWidget (pill (rows[r].acts[c], cell[c], who), r + 1, c + 1);
         if (rows[r].extra) wg->addWidget (pill (rows[r].extra, rows[r].extraText, who), r + 1, 4);
       }
+    int r = rows.size () + 1;
     {
       // IC8TEM-Claude (4/12, da JTDX): nascondi per tipo di messaggio (FT8/FT4)
-      int const r = rows.size () + 1;
       wg->addWidget (rowLabel (tr ("Hide messages"), who), r, 0);
       if (m_nbmHideFreeText) wg->addWidget (pill (m_nbmHideFreeText, tr ("free text"), who), r, 1);
       if (m_nbmHideContest) wg->addWidget (pill (m_nbmHideContest, tr ("contest"), who), r, 2);
       if (m_nbmHideTelemetry) wg->addWidget (pill (m_nbmHideTelemetry, tr ("telemetry"), who), r, 3);
+      ++r;
     }
+    // dalla linguetta di WSJT-X: «lavorati oggi» vale anche per ieri (TwoDays)
+    twoDays = new QCheckBox {tr ("worked today also counts for yesterday (UTC)"), who};
+    twoDays->setChecked (kw.twoDays);
+    twoDays->setToolTip (tr ("Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)"));
+    wg->addWidget (twoDays, r, 0, 1, 5);
+    wg->setRowStretch (r + 1, 1);
     wg->setColumnStretch (5, 1);
     cards->addWidget (who, 1);
 
-    // scheda 2: territori 1-4 (definiti in Impostazioni), nascondi o evidenzia
+    // scheda 2: territori 1-4, nascondi o evidenzia, e sotto le loro definizioni (erano nella linguetta di WSJT-X)
     auto * terr = new QGroupBox {tr ("Territories"), &dlg};
     auto * tg = new QGridLayout {terr};
     tg->setHorizontalSpacing (6);
@@ -8056,11 +8149,19 @@ void MainWindow::nbmFilterDialog ()
         tg->addWidget (pill (hideT[c], QString::number (c + 1), terr), 1, c + 1);
         tg->addWidget (pill (hiT[c], QString::number (c + 1), terr), 2, c + 1);
       }
-    auto * tnote = new QLabel {tr ("the territories are set in Settings"), terr};
-    tnote->setObjectName ("nbmMuted");
-    tg->addWidget (tnote, 3, 0, 1, 5);
+    for (int t = 0; t < nbm::KeywordFilters::territories; ++t)
+      {
+        auto * l = new QLabel {tr ("Territory %1").arg (t + 1), terr};
+        l->setObjectName ("nbmMuted");
+        auto * e = new QLineEdit {kw.territory.value (t), terr};
+        e->setClearButtonEnabled (true);
+        e->setToolTip (tr ("Country name (or part of it) as in the DXCC list, e.g. Italy"));
+        tg->addWidget (l, 3 + t, 0);
+        tg->addWidget (e, 3 + t, 1, 1, 5);
+        terrEdits << e;
+      }
     tg->setColumnStretch (5, 1);
-    cards->addWidget (terr, 0);
+    cards->addWidget (terr, 1);
     v->addLayout (cards);
   }
   auto * note = new QLabel {tr ("Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. "
@@ -8071,7 +8172,7 @@ void MainWindow::nbmFilterDialog ()
   auto * buttons = new QHBoxLayout;
   auto * reset = new QPushButton {tr ("Reset"), &dlg};
   auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
-  auto * apply = new QPushButton {tr ("Apply"), &dlg};
+  auto * apply = new QPushButton {tr ("OK"), &dlg};
   apply->setDefault (true);
   buttons->addWidget (reset);
   buttons->addStretch (1);
@@ -8080,13 +8181,20 @@ void MainWindow::nbmFilterDialog ()
   v->addLayout (buttons);
   connect (reset, &QPushButton::clicked, &dlg, [&] {
       for (auto * b : conts) b->setChecked (true);
-      for (auto * e : {dxYes, dxNo, grYes, grNo}) e->clear ();
+      for (auto * e : {dxYes, dxNo, grYes, grNo, kwHide.second, kwOnly.second, kwPass.second}) e->clear ();
+      for (auto * b : {kwHide.first, kwOnly.first, kwPass.first}) b->setChecked (false);
       onlyNew->setChecked (false);
       hideMine->setChecked (false);
     });
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (apply, &QPushButton::clicked, &dlg, &QDialog::accept);
   if (qEnvironmentVariableIsSet ("NBM_FILTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  // prova a vista senza schermo (come NBM_SETTINGS_GRAB): NBM_FILTER_GRAB=<file.png> salva la finestra e la chiude
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_GRAB"))
+    QTimer::singleShot (1500, &dlg, [&dlg] {
+        dlg.grab ().save (qEnvironmentVariable ("NBM_FILTER_GRAB"));
+        dlg.reject ();
+      });
   if (dlg.exec () != QDialog::Accepted) return;
   QStringList c;
   bool all {true};
@@ -8109,10 +8217,37 @@ void MainWindow::nbmFilterDialog ()
   m_settings->setValue ("NBM/Filter/ForCluster", fClu->isChecked ());
   m_settings->setValue ("NBM/Filter/ForWaitPounce", fWp->isChecked ());
   m_settings->setValue ("NBM/Filter/ForSounds", fSnd->isChecked ());
+  // i filtri della vecchia linguetta, con le chiavi di WSJT-X
+  auto out = kw;
+  out.black = nbm::KeywordFilters::splitToBoxes (kwHide.second->text ());
+  out.white = nbm::KeywordFilters::splitToBoxes (kwOnly.second->text ());
+  out.pass = nbm::KeywordFilters::splitToBoxes (kwPass.second->text ());
+  out.blacklisted = kwHide.first->isChecked ();
+  out.whitelisted = kwOnly.first->isChecked ();
+  out.alwaysPass = kwPass.first->isChecked ();
+  out.word2 = word2->isChecked ();
+  out.waitPounceOnly = wpOnly->isChecked ();
+  out.twoDays = twoDays->isChecked ();
+  for (int t = 0; t < terrEdits.size (); ++t) out.territory[t] = terrEdits[t]->text ().trimmed ();
+  m_config.set_keyword_filters (out);
   nbmLoadFilter ();
+  // «Filtri accesi»: stessa strada della casella «Filtri» (registro, impostazioni, pulsante della vista compatta)
+  if (filtersOn->isChecked () != m_nbmFilter.enabled)
+    {
+      if (m_nbmFilterBox) m_nbmFilterBox->setChecked (filtersOn->isChecked ());
+      else
+        {
+          m_settings->setValue ("NBM/Filter/On", filtersOn->isChecked ());
+          m_nbmFilter.enabled = filtersOn->isChecked ();
+          LOG_INFO ("Filtri decodifiche: " << (m_nbmFilter.enabled ? "accesi" : "spenti"));
+        }
+    }
   LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
             << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
-            << ", solo nuovi " << onlyNew->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ());
+            << ", solo nuovi " << onlyNew->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ()
+            << ", parole nascondi " << out.blacklisted << " [" << kwHide.second->text () << "], mostra solo " << out.whitelisted
+            << " [" << kwOnly.second->text () << "], passa sempre " << out.alwaysPass << " [" << kwPass.second->text ()
+            << "], solo chi chiama " << out.word2 << ", solo W&P/CQ primo " << out.waitPounceOnly << ", oggi e ieri " << out.twoDays);
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)

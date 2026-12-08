@@ -16177,6 +16177,66 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <source>The choices apply from the next start</source>
         <translation>Valen gäller från nästa start</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filter på</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>endast för W&amp;&amp;P och CQ: första (allt visas fortfarande)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Använd filtren endast för att välja vem som ska anropas (Wait and Pounce, CQ: första…): Bandaktivitet visar fortfarande alla rader</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Nyckelord (anropssignal eller ord i meddelandet)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>ord åtskilda med kommatecken, t.ex. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>släpp alltid igenom</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>titta endast på den anropande stationens anropssignal</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Tillämpa filtren endast på den anropande stationens anropssignal: vanligen meddelandets andra ord, det tredje vid riktade anrop</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>körda i dag gäller även för i går (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Dölj, ignorera och markera «körda i dag» använder stationer körda i dag och i går (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Område %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Landets namn (eller en del av det) som i DXCC-listan, t.ex. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Dölj meddelanden som innehåller följande anropssignaler eller nyckelord:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Visa endast meddelanden som innehåller följande anropssignaler eller nyckelord:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Släpp alltid igenom meddelanden med följande nyckelord:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

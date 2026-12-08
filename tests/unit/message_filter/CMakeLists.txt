@@ -20,3 +20,11 @@ add_test (NAME test_country_filters COMMAND test_country_filters)
 set_tests_properties (test_country_filters PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+
+# IC8TEM-Claude (8/12, voce 65): finestra Filtri unica, stesse chiavi della linguetta Filtri di WSJT-X
+add_executable (test_keyword_filters
+  test_keyword_filters.cpp
+  ${CMAKE_SOURCE_DIR}/MessageFilter.cpp
+)
+target_link_libraries (test_keyword_filters Qt5::Test)
+add_test (NAME test_keyword_filters COMMAND test_keyword_filters)

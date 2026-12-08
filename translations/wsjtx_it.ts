@@ -18001,6 +18001,66 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>The choices apply from the next start</source>
         <translation>Le scelte valgono dal prossimo avvio</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtri accesi</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>solo per W&amp;&amp;P e CQ: il primo (si vede tutto)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Usa i filtri solo per scegliere chi chiamare (Wait and Pounce, CQ: il primo…): Attività di banda mostra comunque tutte le righe</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Parole chiave (nominativo o parole del messaggio)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>parole separate da virgola, es. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>passa sempre</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>guarda solo il nominativo di chi chiama</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Applica i filtri solo al nominativo della stazione che chiama: di solito la seconda parola del messaggio, la terza per le chiamate direzionali</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>lavorati oggi vale anche per ieri (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Nascondi, ignora ed evidenzia «lavorati oggi» usano le stazioni lavorate oggi e ieri (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Territorio %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Nome del paese (o una sua parte) come nell&apos;elenco DXCC, es. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Nascondi i messaggi contenenti i nominativi o le parole chiave seguenti:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Mostra solo i messaggi contenenti i nominativi o le parole chiave seguenti:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Lascia passare sempre i messaggi con le seguenti parole chiave:</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

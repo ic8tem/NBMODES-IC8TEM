@@ -267,6 +267,15 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 ## Parte A – i 13 commit lunghi in testa (ordine di IC8TEM)
 
 ### 65. (8/12, IN TESTA, prossima versione) Finestra Filtri unica
+- **Stato (8/12 sera, B7): scritta e compilata in locale, da collaudare a vista** (ramo locale `b7-filtri-unica`).
+  `nbmFilterDialog` (widgets/mainwindow_nbmlayout.cpp) disposta come il bozzetto; chiavi lette e scritte da
+  `widgets/NbmKeywordFilters.hpp` tramite `Configuration::keyword_filters` / `set_keyword_filters` (gruppo
+  «Configuration», stesse chiavi Blacklist1-12, Whitelist1-12, Pass1-12, Territory1-4, Blacklisted, Whitelisted,
+  AlwaysPass, FiltersForWaitAndPounceOnly, FiltersForWord2, TwoDays). La linguetta e' tolta dalle Impostazioni
+  all'avvio (i suoi campi restano nascosti come appoggio). Ogni lista ha una spunta davanti (accende la lista come la
+  casella di WSJT-X; scrivere nel campo la accende). Oltre 12 parole: l'ultima casella le tiene separate da virgola e il
+  filtro le riapre. 15 stringhe nuove in 20 lingue. Prova: `test_keyword_filters`. Cattura a vista: `NBM_TEST_GUI=1
+  NBM_FILTER_DEMO=1 NBM_FILTER_GRAB=<file.png> nbmodes --test-mode --rig-name=laytest`.
 - **Richiesta di IC8TEM** (8/12): «io direi che la finestra dei filtri proveniente da wsjt-x la puoi abbandonare»;
   «bozzetto approvato, metti in testa ai commit per prossima versione».
 - **Bozzetto approvato** (8/12): la finestra «Filtri: DXCC, quadrati, continenti» di NBMODES con in piu':

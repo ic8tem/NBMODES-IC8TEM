@@ -16138,6 +16138,66 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>The choices apply from the next start</source>
         <translation>Вибір діє з наступного запуску</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Фільтри увімкнено</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>лише для W&amp;&amp;P і CQ: перший (видно все)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Використовувати фільтри лише для вибору, кого викликати (Wait and Pounce, CQ: перший…): Активність діапазону й надалі показує всі рядки</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Ключові слова (позивний або слова повідомлення)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>слова через кому, напр. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>пропускати завжди</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>перевіряти лише позивний станції, що викликає</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Застосовувати фільтри лише до позивного станції, що викликає: зазвичай друге слово повідомлення, третє для спрямованих викликів</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>проведені сьогодні включають і вчора (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Сховати, ігнорувати та виділити «проведені сьогодні» використовують станції, проведені сьогодні та вчора (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Територія %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Назва країни (або її частина) як у списку DXCC, напр. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Ховати повідомлення з такими позивними або словами:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Показувати лише повідомлення з такими позивними або словами:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Завжди пропускати повідомлення з такими словами:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
