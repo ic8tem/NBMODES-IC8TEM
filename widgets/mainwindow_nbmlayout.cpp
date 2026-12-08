@@ -5287,6 +5287,10 @@ QString MainWindow::nbmTxSecsText () const
 {
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
   bool const first = ui->txFirstCheckBox->isChecked ();
+  // IC8TEM-Claude (8/12, IC8TEM: «in msk144 e fsk441 il bottone indica 1st/odd o 2nd/even (a prescindere dalle
+  // traduzioni)»): testo fisso, non tradotto
+  if (m_mode.startsWith (QLatin1String ("MSK144")) || m_mode == QLatin1String ("FSK441"))
+    return first ? QStringLiteral ("TX 1st/odd") : QStringLiteral ("TX 2nd/even");
   QString secs;
   if (trp >= 60.0)
     secs = first ? tr ("even min") : tr ("odd min");

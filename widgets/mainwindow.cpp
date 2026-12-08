@@ -12577,7 +12577,11 @@ void MainWindow::applyModeUiState(ModeUiState state)
     label->setVisible(show);
   };
 
-  ui->txFirstCheckBox->setVisible(visible(ModeUiControl::TxFirst));
+  // IC8TEM-Claude (8/12, IC8TEM: «tx pari non ne ho più bisogno in qualsiasi versione, perché rendi abilitato a questo
+  // servizio il bottone tx 00/30 15/45»): la casella resta (stato, impostazioni, segnali) ma non si vede mai; il periodo
+  // si cambia col clic sul riquadro «TX ...» (eventFilter, proprieta' nbmTxToggle)
+  ui->txFirstCheckBox->setVisible(false);
+  Q_UNUSED (visible (ModeUiControl::TxFirst));
   setLabeledControlVisible(ModeUiControl::TxFrequency, ui->TxFreqSpinBox, m_txFrequencyLabel);
   setLabeledControlVisible(ModeUiControl::RxFrequency, ui->RxFreqSpinBox, m_rxFrequencyLabel);
   setLabeledControlVisible(ModeUiControl::FrequencyTolerance, ui->sbFtol, m_frequencyToleranceLabel);
