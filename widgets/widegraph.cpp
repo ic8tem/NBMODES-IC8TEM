@@ -73,6 +73,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     title->setObjectName ("nbmHeaderTitleSmall");
     auto * sub = new QLabel {tr ("separate window · moves to a second monitor · position saved"), head};
     sub->setObjectName ("nbmSubtitle");
+    sub->setProperty ("nbmWindowOnly", true);   // O9: nascosto dentro la finestra principale (vista MSHV)
     hl->addWidget (title);
     hl->addWidget (sub);
     hl->addStretch (1);
@@ -84,6 +85,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     m_nbmSpeed->setFixedWidth (130);
     hl->addWidget (m_nbmSpeed);
     auto * main = new QPushButton {tr ("Main window"), head};
+    main->setProperty ("nbmWindowOnly", true);
     connect (main, &QPushButton::clicked, this, &WideGraph::nbmShowMain);
     hl->addWidget (main);
     ui->verticalLayout->insertWidget (0, head);
@@ -235,7 +237,8 @@ void WideGraph::closeEvent (QCloseEvent * e)
 void WideGraph::saveSettings()                                           //saveSettings
 {
   SettingsGroup g {m_settings, "WideGraph"};
-  m_settings->setValue ("geometry", saveGeometry ());
+  // IC8TEM-Claude (8/12, O9): dentro la finestra principale (vista MSHV) la misura non e' quella della finestra
+  if (isWindow ()) m_settings->setValue ("geometry", saveGeometry ());
   m_settings->setValue ("PlotZero", ui->widePlot->plotZero());
   m_settings->setValue ("PlotGain", ui->widePlot->plotGain());
   m_settings->setValue ("Plot2dGain", ui->widePlot->plot2dGain());
@@ -403,6 +406,8 @@ void WideGraph::keyPressEvent(QKeyEvent *e)                                 //F1
     emit f11f12(n);
     break;
   default:
+    // IC8TEM-Claude (8/12, O9): dentro la finestra principale (vista MSHV) Esc non deve nascondere il waterfall
+    if (!isWindow () && e->key () == Qt::Key_Escape) {e->ignore (); break;}
     QDialog::keyPressEvent (e);
   }
 }

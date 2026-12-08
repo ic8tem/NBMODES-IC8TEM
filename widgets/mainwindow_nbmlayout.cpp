@@ -626,6 +626,15 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewNormalAct;         // Vista › Disposizione finestra: Normale / Compatta / MSHV
   QPointer<QAction> viewCompactAct;
   QPointer<QAction> viewMshvAct;
+  // IC8TEM-Claude (8/12, O9): waterfall di WSJT-X dentro la finestra nella vista MSHV (modi non MS)
+  bool wideEmbedded {false};
+  bool wideWasOpen {false};                // il waterfall era aperto (o il modo era MS) entrando nella vista
+  QByteArray wideGeom;
+  QSize wideMin, wideMax;
+  QPointer<QWidget> wideParent;
+  Qt::WindowFlags wideFlags;
+  struct MshvMargin {QPointer<QLayout> layout; QMargins margins;};
+  QVector<MshvMargin> mshvMargins;         // margini prima dello zero della vista MSHV (tornano uscendo)
   QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
 };
 
@@ -4251,7 +4260,9 @@ void MainWindow::nbmApplyTooltips ()
                   if (!m_nbmMock) return;
                   QAction * a = id == QLatin1String ("mshv") ? m_nbmMock->viewMshvAct.data ()
                       : id == QLatin1String ("compact") ? m_nbmMock->viewCompactAct.data ()
-                      : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data () : nullptr;
+                      : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data ()
+                      : id == QLatin1String ("ft8") ? ui->actionFT8   // O9: anche il modo, per provare display MS / waterfall
+                      : id == QLatin1String ("msk144") ? ui->actionMSK144 : nullptr;
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
                 });
@@ -4331,6 +4342,7 @@ void MainWindow::nbmRefreshMockup ()
           box->show ();
         }
       mk.lastMode = m_mode;
+      if (mk.mshvView) QTimer::singleShot (0, this, [this] {nbmMshvSyncTop ();});   // O9: display MS o waterfall
     }
   if (mk.rxTitle)
     {
@@ -4873,6 +4885,7 @@ void MainWindow::nbmApplyLayout ()
       QSignalBlocker b {m_nbmLayoutSideAct};
       m_nbmLayoutSideAct->setChecked (side);
     }
+  if (m_nbmMock && m_nbmMock->mshvView) nbmMshvBorders (true);   // O9: la disposizione rimette i suoi margini
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): le pillole a destra tolgono larghezza al corpo
   nbmFitMainArrangementSoon ();
 }
@@ -5221,7 +5234,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           auto * top = new QWidget {ui->centralWidget};
           top->setObjectName ("nbmMshvTop");
           auto * l = new QVBoxLayout {top};
-          l->setContentsMargins (6, 2, 6, 2);
+          l->setContentsMargins (0, 0, 0, 0);   // O9: bordi a zero come in MSHV
           l->setSpacing (0);
           ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (mk.compactBar) + 1, top, 0);
           mk.mshvTop = top;
@@ -5237,6 +5250,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           m_nbmPing->show ();
         }
       mk.mshvTop->show ();
+      nbmMshvSyncTop ();
     }
   else
     {
@@ -5252,7 +5266,22 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           if (mk.pingWasOpen) m_nbmPing->showNormal ();
           mk.pingWasOpen = false;
         }
+      // O9: il waterfall torna una finestra a se', con misura e posizione di prima
+      if (m_wideGraph && mk.wideEmbedded)
+        {
+          auto * wg = m_wideGraph.data ();
+          if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (wg);
+          wg->hide ();
+          wg->setParent (mk.wideParent, mk.wideFlags);
+          for (auto * w : wg->findChildren<QWidget *> ()) if (w->property ("nbmWindowOnly").toBool ()) w->show ();
+          wg->setMinimumSize (mk.wideMin);
+          wg->setMaximumSize (mk.wideMax);
+          if (!mk.wideGeom.isEmpty ()) wg->restoreGeometry (mk.wideGeom);
+          mk.wideEmbedded = false;
+          if (mk.wideWasOpen && !nbmIsMsMode ()) wg->showNormal ();
+        }
       if (mk.mshvTop) mk.mshvTop->hide ();
+      nbmMshvBorders (false);
     }
   nbmApplyCompact (mk.compactView);   // parti in comune con la vista compatta: barra dei menu, fascia, colonna destra
   // Attivita' di banda e Frequenza RX a meta' come nel bozzetto; uscendo tornano le misure dell'operatore (dopo che la
@@ -5282,6 +5311,77 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   if (changed)
     LOG_INFO ("Disposizione MSHV " << (on ? "applicata: fascia in alto, display MS nella finestra, decodifiche affiancate"
                                          : "tolta: finestra normale"));
+}
+
+// IC8TEM-Claude (8/12, O9, IC8TEM: «in ft8 ft4 lo stile mshv mette lo spettrogramma del meteor scatter e non il
+// waterfall a cascata verticale tipico di wsjtx e jtdx. questo deve essere interno alla finestra»): nella vista MSHV
+// in alto c'e' il display MS nei modi meteor scatter e il waterfall di WSJT-X negli altri; tutti e due restano
+// dentro la finestra finche' dura la vista, si vede quello del modo in uso
+void MainWindow::nbmMshvSyncTop ()
+{
+  if (!m_nbmMock || !m_nbmMock->mshvView || !m_nbmMock->mshvTop) return;
+  auto& mk = *m_nbmMock;
+  bool const ms = nbmIsMsMode ();
+  if (m_wideGraph && !mk.wideEmbedded)
+    {
+      auto * wg = m_wideGraph.data ();
+      mk.wideWasOpen = wg->isVisible () || ms;   // nei modi MS e' chiuso perche' c'e' il display MS
+      mk.wideGeom = wg->saveGeometry ();
+      mk.wideMin = wg->minimumSize ();
+      mk.wideMax = wg->maximumSize ();
+      mk.wideParent = wg->parentWidget ();
+      mk.wideFlags = wg->windowFlags ();
+      wg->hide ();
+      wg->setParent (mk.mshvTop, Qt::Widget);
+      wg->setMinimumSize (0, 0);
+      wg->setFixedHeight (330);   // come il display MS con due periodi
+      for (auto * w : wg->findChildren<QWidget *> ()) if (w->property ("nbmWindowOnly").toBool ()) w->hide ();   // «finestra separata», «Finestra principale»
+      mk.mshvTop->layout ()->addWidget (wg);
+      mk.wideEmbedded = true;
+    }
+  if (m_nbmPing) m_nbmPing->setVisible (ms);
+  if (m_wideGraph) m_wideGraph->setVisible (!ms);
+  LOG_INFO ("Disposizione MSHV: in alto " << (ms ? "il display MS" : "il waterfall") << " (" << m_mode.toStdString () << ")");
+}
+
+// IC8TEM-Claude (8/12, O9, IC8TEM: «tutti i bordi vari devono essere azzerati come spessori, di modo da recuperare
+// spazio nella finestra, come avviene per mshv»): nella vista MSHV margini dei riquadri a zero e schede senza bordo
+// (regola del tema su nbmMshv); uscendo tornano i margini di prima. Il display MS e il waterfall tengono i loro
+void MainWindow::nbmMshvBorders (bool on)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  auto * cw = ui->centralWidget;
+  auto inside = [] (QObject * o, QWidget * w) {
+      for (; o; o = o->parent ()) if (o == w) return true;
+      return false;
+    };
+  if (on)
+    for (auto * l : cw->findChildren<QLayout *> ())
+      {
+        if ((m_nbmPing && inside (l, m_nbmPing)) || (m_wideGraph && inside (l, m_wideGraph.data ()))) continue;
+        if (l->contentsMargins ().isNull ()) continue;
+        bool known = false;
+        for (auto const& m : mk.mshvMargins) if (m.layout == l) known = true;
+        if (!known) mk.mshvMargins.push_back ({l, l->contentsMargins ()});
+        l->setContentsMargins (0, 0, 0, 0);
+      }
+  else
+    {
+      for (auto const& m : mk.mshvMargins) if (m.layout) m.layout->setContentsMargins (m.margins);
+      mk.mshvMargins.clear ();
+    }
+  if (cw->property ("nbmMshv").toBool () != on)
+    {
+      cw->setProperty ("nbmMshv", on);
+      for (auto * w : cw->findChildren<QWidget *> ())
+        if (w->objectName () == QLatin1String ("nbmCard") || w->objectName () == QLatin1String ("nbmPanelHead"))
+          {
+            w->style ()->unpolish (w);
+            w->style ()->polish (w);
+            w->update ();
+          }
+    }
 }
 
 void MainWindow::nbmApplyCompact (bool on)

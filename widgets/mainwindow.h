@@ -1739,6 +1739,8 @@ private:
   void nbmBuildCompact ();
   void nbmApplyCompact (bool on);
   void nbmApplyMshvLayout (bool on);      // IC8TEM-Claude (8/12, voce 67): disposizione MSHV a finestra singola
+  void nbmMshvSyncTop ();                 // IC8TEM-Claude (8/12, O9): display MS nei modi MS, waterfall negli altri
+  void nbmMshvBorders (bool on);          // IC8TEM-Claude (8/12, O9): bordi e margini a zero nella vista MSHV
   void nbmSyncViewActions ();
   void nbmFillCompactCombos (bool force);
   void nbmRefreshCompactBar ();

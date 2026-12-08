@@ -105,6 +105,7 @@ QMenuBar::item { padding: 6px 10px; color: @barfore@; background: transparent; }
 QMenuBar::item:selected { background: @barbtn@; }
 QLabel[nbmSectionHead="true"] { background-color: @head@; color: @fore2@; font-weight: 600; padding: 6px 12px; }
 QFrame#nbmCard { background-color: @card@; border: 1px solid @border@; border-radius: 8px; }
+QWidget#centralWidget[nbmMshv="true"] QFrame#nbmCard { border: 0px; border-radius: 0px; }
 QFrame#nbmCard QLabel { background: transparent; }
 QLabel#nbmCardTitle { font-weight: 600; color: @fore@; }
 /* IC8TEM-Claude (6/12): Display meteor scatter, finestra QWidget a se' con il fondo e i controlli del tema */
@@ -128,6 +129,7 @@ QToolButton#nbmTuneMenu { min-height: 24px; min-width: 12px; padding: 3px 6px 3p
 QToolButton#nbmTuneMenu::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-position: center center; width: 10px; height: 10px; }
 QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 0; padding: 2px 6px; }
 QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; border-bottom: 0; border-top-left-radius: 8px; border-top-right-radius: 8px; }
+QWidget#centralWidget[nbmMshv="true"] QWidget#nbmPanelHead { border: 0px; border-radius: 0px; }
 QWidget#nbmPanelHead QLabel { background: transparent; }
 QLabel#nbmPanelTitle { color: @fore2@; font-weight: 600; }
 QLabel#nbmPanelCols { color: @muted@; }
