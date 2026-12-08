@@ -957,3 +957,4 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   Opzioni: giorno e orario in UTC (di serie mercoledi' 17:00-21:00 UTC), testo fisso che consiglia sempre mercoledi'
   17:00-21:00 UTC, pulsante per tornarci; «ferma da sola a fine orario» facoltativo. L'estratto non si scrive piu' da solo
   nella cartella dei dati.
+- Linux (8/12): «arch64 linux non mi serve più» -> dalle prossime versioni solo il pacchetto x86_64 (Arch, Manjaro, EndeavourOS); la bozza 1.4.2 resta com'e'.
