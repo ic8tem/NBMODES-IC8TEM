@@ -142,11 +142,18 @@ namespace nbm
         // IC8TEM-Claude (5/12, T3 multimodo): ogni frequenza puo' avere i suoi modi ("14.080 FT4")
         QList<double> d;
         QList<QStringList> m;
-        wide::parseDials (edit_->text (), d, m);
+        QStringList ignored;
+        wide::parseDials (edit_->text (), d, m, &ignored);
         mode_ = modeBox_->currentText ();
         QSettings {}.setValue ("NBM/Wide/DefaultMode", mode_);
         saveModes (d, m);
         setChannels (d, m);
+        // IC8TEM-Claude (8/12, voce 22): quello che non e' una frequenza ne' un modo si dice, nel riquadro e nel registro
+        if (!ignored.isEmpty ())
+          {
+            status_->setText (status_->text () + QStringLiteral (" · ") + tr ("not understood: %1").arg (ignored.join (QStringLiteral (", "))));
+            LOG_INFO ("Ascolto a banda larga: testo non capito nel campo Frequenze: " << ignored.join (QStringLiteral (" | ")).toStdString ());
+          }
         Q_EMIT dialsChanged (dials_, mode_);
       });
   }

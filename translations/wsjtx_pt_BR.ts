@@ -24480,6 +24480,11 @@ por Costantino IC8TEM</translation>
         <source> · %1 periods skipped</source>
         <translation> · %1 períodos saltados</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>não entendido: %1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

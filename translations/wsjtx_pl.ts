@@ -25003,6 +25003,11 @@ Plik › Ustawienia › Częstotliwości (kliknij tutaj, aby otworzyć).</transl
         <source> · %1 periods skipped</source>
         <translation> · pominięto okresów: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>niezrozumiałe: %1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

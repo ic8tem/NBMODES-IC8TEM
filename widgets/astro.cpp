@@ -107,7 +107,9 @@ void Astro::read_settings ()
   ui_->doppler_widget->setVisible (ui_->cbDopplerTracking->isChecked ());
 //  ui_->cbEnableShift->setChecked(sh);
   m_DopplerMethod=settings_->value("DopplerMethod",0).toInt();
-  int shVal=settings_->value("ShiftValue",0).toInt();
+  // IC8TEM-Claude (8/12, voce 26 F3, IC8TEM: «fino a +/-999,999 MHz a passi di 1 kHz come MSHV-IC8TEM»): MHz con
+  // 3 decimali (prima intero da -30 a 30); il valore vecchio (intero) si rilegge uguale
+  double shVal=settings_->value("ShiftValue",0).toDouble();
   ui_->sbibShift->setValue(shVal);
   bool c=settings_->value("LockSkedFreq",false).toBool();
   ui_->cbLockSkedFreq->setChecked(c);
@@ -305,8 +307,7 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
   //ibShift=2000000;
   
   if (ui_->cbEnableShift->isChecked()) {
-  ibShift=ui_->sbibShift->value();
-  ibShift=1000000*ibShift;
+  ibShift=qRound(ui_->sbibShift->value()*1000000.0);   // voce 26: Hz, fino a 999.999.000 (sta in un int)
   }else{
 	ibShift=0;  
   }
@@ -519,7 +520,13 @@ void Astro::nominal_frequency (Frequency rx, Frequency tx)
   if (!ui_->cbLockSkedFreq->isChecked() or astroStart or QGuiApplication::keyboardModifiers().testFlag(Qt::ControlModifier)) {
     ui_->sked_frequency_label->setText (Radio::pretty_frequency_MHz_string (rx));
     ui_->sked_tx_frequency_label->setText (Radio::pretty_frequency_MHz_string (tx));
-    if (ui_->cbEnableShift->isChecked()) ui_->sked_tx_frequency_label->setText ("N/A Tx Shift!");
+    // IC8TEM-Claude (8/12, voce 26 F3: «va mostrata la frequenza di trasmissione vera»): con Tx Shift acceso la
+    // frequenza di TX e' quella di sked RX piu' lo spostamento (prima «N/A Tx Shift!»)
+    if (ui_->cbEnableShift->isChecked()) {
+      qint64 const shifted = qint64 (rx) + qRound64 (ui_->sbibShift->value () * 1000000.0);
+      ui_->sked_tx_frequency_label->setText (shifted > 0 ? Radio::pretty_frequency_MHz_string (Frequency (shifted))
+                                                         : QStringLiteral ("N/A Tx Shift!"));
+    }
     if (rx > 450000) astroStart = false;
   }
 }

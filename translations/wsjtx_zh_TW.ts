@@ -25183,6 +25183,11 @@ File › Settings › Frequencies (click here to open it).</source>
         <source> · %1 periods skipped</source>
         <translation> · 略過 %1 個週期</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>無法識別：%1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

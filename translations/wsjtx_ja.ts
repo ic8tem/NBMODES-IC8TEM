@@ -25599,6 +25599,11 @@ File › Settings › Frequencies (click here to open it).</source>
         <source> · %1 periods skipped</source>
         <translation> · %1 ピリオドをスキップ</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>解釈できません: %1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

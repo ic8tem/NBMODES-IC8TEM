@@ -24432,6 +24432,11 @@ Costantino IC8TEM tarafından</translation>
         <source> · %1 periods skipped</source>
         <translation> · %1 periyot atlandı</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>anlaşılmadı: %1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

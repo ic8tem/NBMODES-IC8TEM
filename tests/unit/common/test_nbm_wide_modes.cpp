@@ -84,6 +84,31 @@ private Q_SLOTS:
     QCOMPARE (d[0], 14042800.0);
   }
 
+  // voce 22 (8/12): frequenze scritte in altri modi non si perdono piu' in silenzio
+  void dialsOtherSpellings ()
+  {
+    QList<double> d;
+    QList<QStringList> m;
+    QStringList ign;
+    parseDials ("7.074.000, 14074 kHz, 18.100MHz, 21074000, 24,915 FT4, 28.074FT4", d, m, &ign);
+    QCOMPARE (d.size (), 6);
+    QCOMPARE (d[0], 7.074e6);
+    QCOMPARE (d[1], 14.074e6);
+    QCOMPARE (d[2], 18.100e6);
+    QCOMPARE (d[3], 21.074e6);
+    QCOMPARE (d[4], 24.915e6);
+    QCOMPARE (m[4], QStringList {"FT4"});
+    QCOMPARE (d[5], 28.074e6);
+    QCOMPARE (m[5], QStringList {"FT4"});
+    QVERIFY (ign.isEmpty ());
+    parseDials ("14.074,14.090", d, m, &ign);                          // senza spazio dopo la virgola: due frequenze
+    QCOMPARE (d.size (), 2);
+    QCOMPARE (d[1], 14.090e6);
+    parseDials ("14.074, abc, 14.090", d, m, &ign);                    // quello che non si capisce si dice
+    QCOMPARE (d.size (), 2);
+    QCOMPARE (ign, QStringList {"abc"});
+  }
+
   void textRoundTrip ()
   {
     // il testo rimesso nel campo dopo Applica rilegge gli stessi canali (anche i 4 decimali del segmento)

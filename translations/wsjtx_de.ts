@@ -24909,6 +24909,11 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
         <source> · %1 periods skipped</source>
         <translation> · %1 Perioden übersprungen</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>nicht verstanden: %1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
