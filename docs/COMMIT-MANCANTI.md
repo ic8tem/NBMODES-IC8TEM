@@ -144,6 +144,7 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 
 | N. | Titolo | Dimensione | File principali |
 |---|---|---|---|
+| 66 | Info nominativo come WSJT-Z «Call Info» (8/12): finestra a parte (Vista › Info nominativo), DXCC/continente/zone/distanza/azimut da cty.dat e log (in grassetto cio' che e' nuovo), nome/indirizzo/email/locatore da QRZ.com XML se c'e' l'abbonamento, altrimenti HamQTH; nella vista compatta fumetto sul Nominativo DX — **da fare dopo il bozzetto** | media | nuovo `widgets/NbmCallInfo.*` (dal codice GPL di WSJT-Z `qrzResponseHandler`), `widgets/mainwindow_nbmlayout.cpp`, portachiavi |
 | **65** | **IN TESTA, prossima versione (8/12, bozzetto approvato):** finestra Filtri unica — la linguetta Filtri delle Impostazioni (da WSJT-X) sparisce; nella finestra NBMODES entrano parole chiave (nascondi / mostra solo / passa sempre, «solo il nominativo di chi chiama»), «solo per W&P e CQ: il primo (si vede tutto)» in «Si applica a», «lavorati oggi vale anche per ieri», le definizioni dei territori 1-4 | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterDialog`, `logbook/NbmFilters.hpp`, `Configuration.cpp`/`Configuration.ui` (linguetta Filtri) |
 | 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
 | 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
