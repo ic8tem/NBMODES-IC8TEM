@@ -923,3 +923,6 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Righe colorate (8/12): «bisogna colorare tutto il rigo»: la novita' (DXCC, quadrato, prefisso, nominativo) di una
   riga non CQ/73 colora lo sfondo dell'intera riga, con o senza «colora ogni riga» e anche con «segno altri messaggi
   standard» acceso (niente piu' segno a fine riga). Prova: test_displaytext `otherStandardColorsWholeLine`.
+- Domande FT8 (8/12, 09:00): AGC di JTDX «Nella 1.4.2»; fase tardiva che trova la risposta del DX a TX iniziata:
+  «Cambiare la TX in aria» (voce 0, entro meta' periodo); blocchi audio persi (voce 55): «Decodifica lo stesso» (con
+  avviso a video); frequenza TX automatica (voce 3): «No, la scelgo io» -> voce 3 chiusa.
