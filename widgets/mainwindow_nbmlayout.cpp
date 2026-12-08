@@ -602,6 +602,7 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> compactFreq;
   QPointer<QLabel> compactClock;
   QPointer<QLabel> compactPeriod;
+  QPointer<QPushButton> compactFilter;      // IC8TEM-Claude (8/12): «Filtri» nella fascia della vista compatta
   QPointer<QLabel> compactAudio;
   QPointer<QLabel> compactCat;
   QPointer<QLabel> compactInst;            // nome dell'istanza nel suo colore
@@ -4884,6 +4885,32 @@ void MainWindow::nbmBuildCompact ()
   mk.compactPeriod->setProperty ("nbmTxToggle", true);
   mk.compactPeriod->setCursor (Qt::PointingHandCursor);
   mk.compactPeriod->installEventFilter (this);
+  // IC8TEM-Claude (8/12, bozzetto approvato, IC8TEM: «il bottone filtri ... affianco al bottone 00/30 15/45 nella fascia
+  // in alto», «no il contrario», «accompagna con un fumetto»): clic = filtri accesi/spenti (verde = accesi, come la
+  // casella «Filtri» della vista normale), tasto destro = finestra dei filtri
+  {
+    auto * fb = new QPushButton {tr ("Filters"), bar};
+    fb->setObjectName ("nbmCompactFilter");
+    fb->setCheckable (true);
+    fb->setChecked (m_nbmFilter.enabled);
+    fb->setCursor (Qt::PointingHandCursor);
+    fb->setToolTip (tr ("Click: turn the filters on or off · Right click: open the filters window"));
+    fb->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactFilter {font-weight: 700; padding: 4px 10px;}"
+                                       "QPushButton#nbmCompactFilter:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
+    fb->setContextMenuPolicy (Qt::CustomContextMenu);
+    connect (fb, &QPushButton::clicked, this, [this] (bool on) {
+        if (m_nbmFilterBox) m_nbmFilterBox->setChecked (on);   // stessa strada della casella (registro, impostazioni)
+        else
+          {
+            m_settings->setValue ("NBM/Filter/On", on);
+            m_nbmFilter.enabled = on;
+            LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti"));
+          }
+      });
+    connect (fb, &QWidget::customContextMenuRequested, this, [this] (QPoint const&) {nbmFilterDialog ();});
+    l->addWidget (fb);
+    mk.compactFilter = fb;
+  }
   l->addStretch (1);
   mk.compactAudio = info (tr ("Audio level"));
   mk.compactCat = info (tr ("CAT"));
@@ -5053,12 +5080,13 @@ void MainWindow::nbmApplyCompact (bool on)
               g->addWidget (six[i], i / 2, i % 2);
               six[i]->setVisible (!hidden);
             }
-          mk.bigRow->insertWidget (0, mk.bigGrid);
+          mk.bigRow->insertWidget (0, mk.bigGrid);   // il posto vero lo decide il blocco qui sotto
           mk.bigGrid->show ();
         }
       else if (!on && mk.bigGrid && !mk.bigRowPlaces.isEmpty ())
         {
           mk.bigRow->removeWidget (mk.bigGrid);
+          if (mk.infoW && mk.infoW->layout ()) mk.infoW->layout ()->removeWidget (mk.bigGrid);
           mk.bigGrid->hide ();
           auto places = mk.bigRowPlaces;
           std::sort (places.begin (), places.end (), [] (auto const& a, auto const& b) {return a.second < b.second;});
@@ -5074,6 +5102,40 @@ void MainWindow::nbmApplyCompact (bool on)
         }
       mk.bigRow->invalidate ();
     }
+  // IC8TEM-Claude (8/12, bozzetto approvato v4, IC8TEM: «riformula la grafica della versione compatta»): nella
+  // vista compatta frequenza, orologio, «TX 00/30» e barra del periodo della scheda sono doppioni della fascia in
+  // alto: si nascondono e al loro posto (in cima al blocco a sinistra di Tx1-Tx6) va la griglia 2x3 dei pulsanti.
+  // I campi Tx1-Tx6 sono larghi quanto un messaggio e i volumi stanno in colonna alla loro destra
+  // (nbmSetCardCompact). In WSPR Tx1-Tx6 e il blocco non ci sono: la griglia resta sopra i volumi come prima.
+  {
+    bool const top = on && !mk.wspr && mk.infoW && mk.infoW->layout ();
+    if (mk.bigGrid && !mk.bigRowPlaces.isEmpty ())
+      {
+        auto * il = mk.infoW ? mk.infoW->layout () : nullptr;
+        bool const inTop = il && il->indexOf (mk.bigGrid) >= 0;
+        if (top != inTop)
+          {
+            bool const hidden = mk.bigGrid->isHidden ();
+            if (inTop) il->removeWidget (mk.bigGrid); else mk.bigRow->removeWidget (mk.bigGrid);
+            if (top) static_cast<QBoxLayout *> (il)->insertWidget (0, mk.bigGrid);
+            else mk.bigRow->insertWidget (0, mk.bigGrid);
+            mk.bigGrid->setVisible (!hidden);
+            mk.bigRow->invalidate ();
+          }
+      }
+    auto * qso = mk.qsoCard.data ();
+    QList<QWidget *> dup {ui->labDialFreq};
+    if (qso)
+      for (char const * n : {"nbmBigClock", "nbmTxBox", "nbmPeriodBar"})
+        if (auto * w = qso->findChild<QWidget *> (QString::fromLatin1 (n))) dup << w;
+    for (auto * w : dup) if (w && w->isHidden () != top) w->setVisible (!top);
+    // campi Tx1-Tx6 stretti: un rapporto lungo («JL2TAW/P IC8TEM R-15») piu' cornice e tendina di Tx5
+    int const cap = top ? QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 44
+                        : QWIDGETSIZE_MAX;
+    for (QWidget * t : std::initializer_list<QWidget *> {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6})
+      if (t) t->setMaximumWidth (cap);
+    if (mk.infoRowLayout) mk.infoRowLayout->setStretchFactor (ui->controls_stack_widget, top ? 0 : 1);
+  }
 
   if (changed)
     {
@@ -5214,6 +5276,11 @@ void MainWindow::nbmRefreshCompactBar ()
   set (mk.compactFreq, ui->labDialFreq->text ());
   set (mk.compactClock, QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")));
   set (mk.compactPeriod, nbmTxSecsText ());
+  if (mk.compactFilter && mk.compactFilter->isChecked () != m_nbmFilter.enabled)
+    {
+      QSignalBlocker b {mk.compactFilter.data ()};
+      mk.compactFilter->setChecked (m_nbmFilter.enabled);   // anche quando la casella o il tabellone li cambiano
+    }
   if (mk.compactPeriod)
     {
       bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
@@ -5363,7 +5430,7 @@ void MainWindow::nbmFitMainArrangement ()
   if (auto * txBox = qso->findChild<QLabel *> (QStringLiteral ("nbmTxBox"))) txBoxW = txBox->sizeHint ().width ();
   QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
                           .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
-                          .arg (m_TRperiod).arg (txBoxW);
+                          .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1").arg (int (mk.compactView));
   int const huge = std::numeric_limits<int>::max () / 4;
   if (key != mk.fitKey)
     {
@@ -5916,7 +5983,8 @@ void MainWindow::nbmSetCardCompact (int level)
   // nbmQsoInfoRow, prima dello strumento), non piu' su una riga propria sotto i pulsanti. In WSPR quella riga e'
   // nascosta: li' restano sotto i pulsanti come prima.
   //   0 = accanto ai pulsanti grandi, 1 = sotto i pulsanti (solo WSPR), 2 = a destra di Tx1-Tx6
-  int const want = level < 1 ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
+  // IC8TEM-Claude (8/12, bozzetto approvato v4): nella vista compatta sempre in colonna a destra di Tx1-Tx6
+  int const want = (level < 1 && !mk.compactView) ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
   int const now = mk.bigRow->indexOf (vol) >= 0 ? 0
                 : (mk.infoRowLayout && mk.infoRowLayout->indexOf (vol) >= 0) ? 2 : 1;
   if (want != now)
@@ -5952,6 +6020,8 @@ void MainWindow::nbmSetCardCompact (int level)
       mk.bigRow->invalidate ();
       if (mk.infoRowLayout) mk.infoRowLayout->invalidate ();
     }
+  // vista compatta: i campi Tx1-Tx6 sono stretti, la larghezza che avanza va ai cursori dei volumi
+  if (want == 2 && mk.infoRowLayout) mk.infoRowLayout->setStretchFactor (vol, mk.compactView ? 1 : 0);
   // Vol TX sulla seconda riga dei volumi
   if (mk.volRow && mk.volRow2 && mk.volTxGrp)
     {

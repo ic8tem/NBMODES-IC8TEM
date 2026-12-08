@@ -1,7 +1,11 @@
 # NBMODES-IC8TEM – commit mancanti
 
-Elenco di tutti i commit ancora da fare (aggiornato 6/12 sera: voci 14, 15, 32, 35 fatte e 29, 46 in parte sul ramo `cloud-claude`; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
+Elenco di tutti i commit ancora da fare (aggiornato 7/12 sera: voci 16, 17, 30, 33 fatte nella 1.4.0/1.4.1, voci 52-58 nuove dal confronto con JTDX 2.2.160 rc9 e dalle richieste del 7/12; prima: 6/12 sera voci 14, 15, 32, 35 fatte e 29, 46 in parte; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
 `git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
+
+Codici: tutte le voci hanno un numero, in ordine (7/12 sera: aggiunte 61 Qt6, 62 segnalazione DX HF multimodo, 63 X8, i
+lavori lunghi rimasti fuori dall'elenco; 7/12: la voce «B» del benchmark dei decoder e' diventata 59, la voce
+«VC» della vista compatta e' diventata 60; gli altri numeri restano quelli citati nei commit).
 
 Come leggere i riferimenti:
 - i numeri di riga sono **indicativi** («~riga»). Un'altra sessione sta modificando adesso
@@ -13,16 +17,161 @@ Come leggere i riferimenti:
 - «PC vecchio» = Windows 7, 4 GB, 2 core: ogni voce va misurata lì (righe RISORSE e `NBM decode load level` nel
   registro verboso).
 
-Ordine: prima i 13 commit lunghi «IN TESTA AI COMMIT DEI PROSSIMI GIORNI» (decisione di IC8TEM del 5/12 notte), poi le
-altre voci ancora in coda, nell'ordine in cui compaiono nei requisiti. In fondo: le voci che chiedono solo una prova (niente
-codice) e quelle già fatte, tolte dall'elenco.
+Struttura (7/12, IC8TEM): tre capitoli in testa — 1) compilati e da collaudare in aria, 2) da scrivere senza collaudo in
+aria, 3) da scrivere con collaudo in aria. Sotto restano le schede dettagliate di ogni voce (Parte A: i 13 commit lunghi
+«in testa», decisione di IC8TEM del 5/12 notte; Parte B: le altre; Parte C: solo prove; Parte D: gia' fatte).
 
-## Tabella riassuntiva
+## Capitolo 1 – commit compilati (o in compilazione) e da collaudare in aria
+
+Gia' nelle versioni 1.4.0/1.4.1 o sul ramo `cloud-claude`. Si provano in aria (o a vista, dove indicato) e si
+segnalano i difetti. Le voci marcate «scritto, da compilare» sono finite ma non ancora passate dalla CI.
 
 | N. | Titolo | Dimensione | File principali |
 |---|---|---|---|
-| B | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
-| VC | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; restano i punti elencati sotto «Vista compatta: cosa manca» | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
+| 14 | ~~Traduzioni delle stringhe nuove nelle 19 lingue straniere~~ FATTA 6/12 (2af220b, cloud-claude) — collaudo a vista | media | `translations/wsjtx_*.ts`, `tools/update-translations.py` |
+| 15 | ~~FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero~~ FATTA 6/12 (13dbbd3 + 32d089f) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmSetFt8Activity`/`nbmSetupAircraft`/`nbmActivityCheckWindow` |
+| 16 | ~~Modi per regolamento applicati davvero + estratto ADIF del mercoledì~~ FATTA 7/12 (1.4.0): avviso all'avvio della TX ed estratto FT8Activity_<data>.adi; aperta la domanda «solo avviso o blocco» | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun`, `widgets/mainwindow.cpp` `set_mode`, `widgets/mainwindow_band.cpp` |
+| 17 | ~~Pillola EME nelle bande (solo Q65/JT65, airscatter spento)~~ FATTA 7/12 (1.4.0) | breve | `widgets/NbmStrips.cpp`, `widgets/mainwindow.cpp` (pillole), `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft` |
+| 30 | ~~V4 errori di rete nel riquadro Stato, niente popup~~ FATTA 7/12 (84016b6 + d7abd35, 1.4.0/1.4.1); resta il controllo degli indirizzi a fine modifica | media | `widgets/mainwindow.cpp` `networkError`, `Network/PSKReporter.*`, `widgets/mainwindow_nbmlayout.cpp` |
+| 32 | ~~V6 rotella sui campi solo dopo un clic~~ FATTA 6/12 (7fed7bf + 32d089f) | breve | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` `register_settings_focus_page` |
+| 33 | ~~V7 righe nuove di serie aggiunte una volta sola~~ FATTA 7/12 (8dc3152, 1.4.0) | media | `models/FrequencyList.cpp`, `models/FrequencySuggestions.hpp`, `Configuration.cpp` |
+| 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) — solo prova automatica | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
+| 37 | ~~JTDX-2: filtro «nascondi il mio continente»~~ FATTA 6/12 (c9a9147, cloud-claude) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
+| 38 | ~~D4 verifica di decoder SD e superldpc~~ FATTA 6/12 (prova test_nbm_ft8_sd_sldpc, cloud-claude) — solo prova automatica | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
+| 46 | ~~L4 manuale in tutte le lingue~~ FATTA 6-7/12: 20 lingue (cloud-claude, ultima 17d6c3f), PDF + finestra Aiuto › Manuale NBMODES… — collaudo a vista | lunga | `manual/` |
+| 59 | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
+| 60 | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; restano i punti elencati sotto «Vista compatta: cosa manca» (voce 60) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
+| 52 | FT8 da JTDX rc9: compensazione AGC (AGCc) e DT center automatico — FATTA 7/12 (34e6fdc, cloud-claude), esce DOPO la 1.4.1 — **compilazione di prova in corso**, non nella 1.4.1 | media | `lib/ft8_engine_kernel.f90`, `lib/ft8var/agccft8.f90`, `widgets/mainwindow.cpp` |
+| 54 | ~~Passate SWL separate quando si e' solo in ascolto~~ FATTA 7/12 (cloud-claude) — **scritto, da compilare** | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
+| 64 | ~~Correzioni dopo l'uscita della 1.4.1 (8/12 mattina, schermate di IC8TEM)~~ FATTA 8/12 (cloud-claude) — **scritto, da compilare**: righe FT8 col DT negativo in colonna e pallino dopo 22 caratteri; colore delle novita' nel carattere col pallino anche senza «colora ogni riga»; vista normale con volumi in colonna a destra di Tx1-Tx6; vista compatta (bozzetto v4): pulsanti 2x3 al posto di frequenza/orologio doppi, Tx1-Tx6 stretti, volumi in colonna, pulsante «Filtri» nella fascia (clic accende/spegne, tasto destro apre la finestra) | media | `widgets/NbmJtdxLine.hpp`, `widgets/displaytext.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplyCompact`/`nbmSetCardCompact`/`nbmBuildCompact` |
+| 55 | ~~Avviso dei blocchi audio persi~~ FATTA in parte 7/12 (cloud-claude): avviso a video; resta la decodifica comunque con 46 blocchi su 52 — **scritto, da compilare** | media | `Detector/Detector.cpp`, `widgets/mainwindow.cpp` `dataSink` |
+| 56 | ~~Azzeramento fittizio del log valido anche per il «gia' lavorato»~~ FATTA 7/12 (d97cab3, cloud-claude) — **scritto, da compilare** | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
+| 57 | ~~Finestra Log: invio a Club Log, LoTW ed eQSL~~ FATTA 7/12 (cloud-claude; anche QRZ Logbook) — **scritto, da compilare** | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
+| 58 | Linux: Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e archivio portatile con Qt 5.15 e OpenSSL 3.5 propri — IN COMPILAZIONE 7/12 (1.4.1) — **in compilazione** (Qt 5.15 la prima volta 1-2 ore) | lunga | `packaging/archlinuxarm/`, `.github/workflows/nbmodes-archlinuxarm.yml` |
+
+Fatte nella 1.4.1 senza un numero proprio (richieste del 7/12), anch'esse da collaudare in aria:
+- Hamlib ramo 4.7 (4.7.3 in prova): correzioni Elecraft K3/K3S/K4 (problema `OM;` del K3: prima Handshake «Nessuno»);
+- Notifiche come JTDX (serie chiara/scura, «Colori predefiniti», «Mostra DX»); file delle impostazioni di serie;
+- vista compatta 2x3 con ☰ Operativi, frequenza e orologio grandi, «TX 00/30» cliccabile;
+- righe di decodifica in stile JTDX (carattere di controllo, LoTW, paese, sigla a priori);
+- finestra Log come MSHV-IC8TEM; importazione ADIF senza doppioni; RX che segue il DX;
+- MSK144: ping di WSJT-X subito, decodifica automatica dei ping appena finiti, decodifiche dei clic in Attivita' di
+  banda, pannello «Periodo precedente», 0 dB mobile sulla barra MS (MSK144, FSK441).
+
+Dal tracker Excel `NBMODES-commit-tracker-2026-12-04.xlsx` (foglio «Compilati», fermo al 5/12 ore 13:50, 1.3.20-local):
+commit gia' compilati nelle 1.3.x e mai segnati come provati. Accanto: il residuo stimato nel tracker e
+[RX]/[TX] = collaudo in ricezione / in trasmissione.
+
+Da provare in aria:
+- **doppia passata** – MSK144 WSJT-X+MSHV, marcatori; — (compilato, da provare) [RX]
+- **B1** – 4m FT4 70194; — (fatto) [RX+TX]
+- **#8** – chat KST ON4KST; ~2 h (rifiniture + taratura comandi) [RX]
+- **#9** – validazione PSKReporter su richiesta; ~1 h [RX]
+- **#13** – chat EME emechat + finestra Luna/Dgrd; ~1 h (taratura URL/spot) [RX]
+- **D9** – FT8/FT4 in tre tempi; ~0 (solo prova in aria) [RX]
+- **D9-FT4** – fase tardiva anche FT4; ~0 (solo prova in aria) [RX]
+- **W1** – Caccia W&P+; ~0 (solo prova in aria) [RX+TX]
+- **HOT A/B** – angoli hot-spot meteor scatter; ~0 (solo prova in aria) [RX]
+- **M1/M2/M4** – Multi Answer; ~0 (prova in aria: R+rapporto, CQ a coda vuota in seriale, «Rispondi subito» col tasto des [RX+TX]
+- **MAP-73** – Multi Answer MAP: niente disable-TX-su-73 con slot simultanei; ~0 (solo prova in aria, guarda il log verboso) [RX+TX]
+- **PSK-20** – validazione PSKReporter; ~0 (solo prova in aria) [RX]
+- **COLL MA-MAP** – build di collaudo mirato Multi Answer + MAP: si installa accanto; — (build 1.3.1-collaudo) [RX+TX]
+- **IK0NHT** – correzioni dal log di IK0NHT; prova in aria: Multi Answer con 2 risposte e coda vuota; Caccia con Halt, watchdog e DX oc [RX+TX]
+- **N7** – «chi mi sente»; ~0 (solo prova in aria) [RX]
+- **N8** – avviso apertura tropo/Es; ~0 (solo prova in aria) [RX]
+- **R12** – rotore rotctld; ~0 (solo prova con il rotore) [RX]
+- **MA collaudo 4/12** – Multi Answer: CQ a coda vuota, niente QSO doppi, una riga TX per slot, card Decodifica; ~0 (prova in aria) [RX+TX]
+- **Filtri UDP** – come JTDX: niente decodifiche incerte, solo CQ e messaggi per me verso gli altri programmi; ~0 (prova con JTAlert/GridTracker) [RX]
+- **MA pomeriggio 4/12** – Multi Answer: niente doppi log, timeout Wait ignorati, clic azzera watchdog e riabilita TX, Abilita TX serve l; ~0 (prova in aria) [RX+TX]
+- **MA doppio log** – Multi Answer: niente doppio log dello stesso nominativo per 10 minuti; ~0 (prova in aria) [RX+TX]
+- **Finestra TX** – SMSG scomposto su due righe come le decodifiche composte; ~0 (prova a vista) [TX]
+- **Fase tardiva** – le righe per me si vedono; ~0 (prova in aria) [RX+TX]
+- **TX 1/6 periodo** – FT8/FT4: niente partenza della TX oltre 1/6 del periodo; ~0 (prova in aria) [TX]
+- **Testo bianco** – righe delle decodifiche mai bianche su fondo bianco; ~0 (prova a vista) [RX]
+- **Decodium crash** – nessuna finestra «Errore di applicazione» quando il jt9 di Decodium va in crash all'uscita; ~0 (prova a vista) [RX]
+- **Verboso T1/C16** – righe T1 MSHV / T1 LOG / T1 CALL3, picchi RAM in RISORSE; C16 GRUPPO BANDE; ~0 (leggere il verboso) [RX]
+- **Risorse %** – Aiuto › Risorse e riga RISORSE: RAM e CPU in % del PC, riga totale, rosso dal 30%; allarme RISORSE ALLARME sul; ~0 (prova a vista + verboso) [RX]
+- **Ricercati locatori** – JTDX-2: elenco Ricercati anche con locatori di 4 caratteri; voci; ~0 (prova in aria o simulata) [RX]
+- **Bande programmate** – JTDX-2: tabella 24 ore UTC -> banda FT8, cambio al minuto mai in TX/QSO/Monitor spento; motivo dei rinvii nel ; ~0 (prova con radio o CAT finto) [RX]
+- **b026758d9 + 298f8b1e7** – T2 segnalazione: scheda DX sentiti, spot cluster/DXSummit con conferma, PSK Reporter facoltativo; 0 (prova con SDR) [RX]
+- **ae35b7c07 + b35d2372e** – Tx1 dal clic destro: «Chiama con il locatore; ~0 (prova in aria) [RX+TX]
+- **C15** – rete dei locatori cambiati: il neurone si addestra da solo sugli esiti veri; ~0 (prova in aria, righe LOCATORI nel verboso) [RX]
+- **MS-dB** – doppia passata MSK144: dB di MSHV sulla scala di WSJT-X; ~0 (prova in aria MSK144) [RX]
+- **D11** – riduzione candidati FT8; ~0 (prova su PC lento vero) [RX]
+- **B2 + V9** – crossband RX/TX; ~0 (prova in aria via satellite / 160 m) [RX+TX]
+- **Prove simulate MA/RR73** – banco di prove con decodifiche finte: Multi Answer e RR73 tardivo; ~0 [RX+TX]
+- **S4** – sorgente SDR rtl_tcp; ~0 (prova con RTL-SDR vero) [RX]
+- **T3** – ascolto a banda larga: blocco MSHV corretto, multimodo FT8+FT4; ~0 (prova con l'SDR vero) [RX]
+- **Filtro a priori** – decodifiche a priori trattenute finché PSKReporter; ~0 (prova in aria) [RX]
+- **D2 ±5 Hz/s** – recupero del drift FT8 fino a ±5 Hz/s; ~0 (prova in aria VHF) [RX]
+
+Da provare a vista (senza aria):
+- **Ripara Edge** – voce di menu «Ripara Edge / WebView2…»; — (compilato, da provare)
+- **Menu Accessori** – menù unico con sottomenù tematici; — (compilato, da provare)
+- **Barre volumi** – valore dB editabile + larghezza minima; ~1 h (eventuale scorrimento)
+- **L7** – log a QRZ Logbook + Club Log; ~0 (solo prova con le credenziali)
+- **T1** – meno RAM/CPU; misura sul PC vecchio: RAM e CPU con 2 core; le decodifiche devono restare uguali
+- **Layout 2** – due layout alternativi: pillole bande/modi in alto OPPURE a destra; — (compilato, da provare)
+- **Menu FT8/FT4** – menu FT8/FT4, FT8 Activity nel menu, pillola opzioni Multi Answer; — (compilato, da provare)
+- **Stato griglia** – card Stato a griglia; — (compilato, da provare)
+- **Filtri trad.** – Stato «Ricevendo, filtri accesi/scavalcati» tradotto; — (compilato)
+- **Rig avvio** – Rig: la lettura di frequenza all'avvio non fa più chiudere il controllo CAT; ~0 (riaprire il programma con la radio accesa)
+- **Opzioni JTDX** – tre opzioni da JTDX, spente di default: distanza in km/mi nel commento del QSO registrato; doppio clic copia i; ~0 (prova a vista: salvare un QSO, doppio clic, uscire e riaprire)
+- **Filtri messaggi** – nascondi messaggi liberi, di contest; ~0 (prova a vista: accendere i tre filtri in banda)
+- **Layout B** – bande e modi a destra in colonna, stessi pulsanti della barra in alto; ~0 (prova a vista)
+- **Grafica 4/12** – legenda segni rosso/blu; Impostazioni › Registro e LoTW a tutta altezza; ~0 (prova a vista)
+- **Cerca CAT** – ricerca automatica impostazioni CAT; ~0 (prova con radio vera)
+- **Colonna unica** – layout B: pillole Modo e Banda una per riga, colonna stretta, scorre con la rotellina; ~0 (prova a vista)
+- **Spot DXSummit** – JTDX-2: tasto destro su una decodifica › Spot su DXSummit, con conferma; spento di serie. Indirizzo e campi de; ~1 h (verificare il modulo di dxsummit.fi)
+- **JTDX-2** – altre funzioni da JTDX 2.2.160-rc9: filtri sui messaggi; ~0 (prove)
+- **2936b3347** – Colonna: scelta di quali pillole di Modo e Banda mostrare; 0 (prova a vista)
+- **b0d41ddd6** – #14 Impostazioni: finestra sempre dentro lo schermo, pagine scorrevoli, Notifiche più strette; 0 (prova a vista 1366x768 / 150%)
+- **6c0c3a32d + 7183113d8** – Import impostazioni da WSJT-X / JTDX / MSHV al primo avvio e da File; 0 (prova con i propri ini)
+- **e1f5057e2** – Prove simulate: banco QtTest senza radio; 0
+- **8d2050e73 + fc4bfc8d3** – Layout 1.3.14: disposizione scelta per larghezza e altezza, scheda del bozzetto; ~0 (prova a vista + riga «Disposizione finestra»)
+- **Traduzioni 5/12** – 20 lingue: voci non finite tradotte e tutte le voci ripassate; 0 (prova a vista nelle varie lingue)
+- **Tune tr()** – pulsante «Tune» traducibile; 0 (prova a vista in un'altra lingua)
+- **Disposizione: scelta dal menu** – la scelta da Vista › Disposizione finestra vale davvero; ~0 (prova a vista)
+- **Colonna destra** – colonna Modo/Banda scura nei temi scuri, striscia trascinabile per allargare/restringere le card Stato/Code/De; ~0 (prova a vista)
+- **Menu ad albero** – menu corti con sottomenu per argomento; ~0 (prova a vista)
+- **Tema scuro 1.3.20** – barra del periodo, Nominativo DX, Caccia W&P+; ~0 (prova a vista in onda)
+- **rtl_tcp nome** – nome leggibile «RTL-SDR via rete; ~0
+- **test_displaytext** – prova corretta; 0
+
+## Capitolo 2 – commit da scrivere che non richiedono collaudo in aria
+
+Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --rig-name=laytest`) o a vista.
+
+| N. | Titolo | Dimensione | File principali |
+|---|---|---|---|
+| 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
+| 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
+| 20 | ~~Margini vuoti ai lati di Attività di banda~~ FATTA 8/12 (cloud-claude): margini laterali del corpo 6 px (4 con la fascia compatta) invece di 16/12 — **in compilazione**, collaudo a vista | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
+| 21 | C15: fonte secondaria dei locatori VHF (vhf.csv) | media | `widgets/NbmG7.*` (`Call3Index`, `G7Locator`) |
+| 25 | F2 Doppler EME: confronto numerico con MSHV-IC8TEM | media | `widgets/astro.cpp` `astroUpdate`, `tests/unit/common/test_astro.cpp` |
+| 26 | ~~F3 Tx Shift fino a ±999,999 MHz~~ FATTA 8/12 (cloud-claude): passi di 1 kHz, frequenza di TX vera al posto di «N/A Tx Shift!» — **in compilazione**, collaudo a vista (EME) | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
+| 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
+| 28 | ~~V1 impostazioni che non perdono chiavi (verifica)~~ FATTA 7/12 (`test_nbm_settings_keep_keys`) — **in compilazione 8/12** | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
+| 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere — resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
+| 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
+| 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
+| 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
+| 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
+| 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
+| 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
+| 49 | ~~Difetto MA: RR73 a log oltre gli slot trasmessi~~ FATTA 8/12 (cloud-claude): composeTx registra solo gli RR73 che vanno in aria (prima i gia' decisi nel periodo, poi i QSO nuovi, per ultimi gli RR73 ripetuti); la prova non e' piu' XFAIL — **in compilazione** | breve | `widgets/NbmMaLogic.hpp` `composeTx`, `widgets/mainwindow_multianswer.cpp` |
+| 63 | ~~X8 collaboratori l-papadopol e IZ0JNY~~ CHIUSA 7/12 da IC8TEM: «non risponderanno»; niente da fare | — | — |
+
+Resti di voci gia' fatte, senza collaudo in aria: voce 30 (controllo degli indirizzi a fine modifica), voce 60
+(vista compatta: i punti di «Vista compatta: cosa manca»).
+
+## Capitolo 3 – commit da scrivere che richiedono collaudo in aria
+
+Toccano trasmissione, decodifica dal vivo, radio o SDR: dopo la compilazione servono prove in aria (con la radio
+e, dove serve, sul PC vecchio).
+
+| N. | Titolo | Dimensione | File principali |
+|---|---|---|---|
 | 0 | (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX | media | `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`, `widgets/NbmMaLogic.hpp` `lateLine`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`/`auto_sequence`, `Modulator/Modulator.cpp` |
 | 1 | FT8: più decodifiche deboli e più leggero sui PC vecchi | lunga | `widgets/mainwindow.cpp` `decode`, `NbmDecodeLoad.hpp`, `widgets/mainwindow_late.cpp`, `lib/ft8_decode.f90`, `lib/ft8var/` |
 | 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
@@ -37,44 +186,22 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
 | 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
-| 14 | ~~Traduzioni delle stringhe nuove nelle 19 lingue straniere~~ FATTA 6/12 (2af220b, cloud-claude) | media | `translations/wsjtx_*.ts`, `tools/update-translations.py` |
-| 15 | ~~FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero~~ FATTA 6/12 (13dbbd3 + 32d089f) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmSetFt8Activity`/`nbmSetupAircraft`/`nbmActivityCheckWindow` |
-| 16 | Modi per regolamento applicati davvero + estratto ADIF del mercoledì | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun`, `widgets/mainwindow.cpp` `set_mode`, `widgets/mainwindow_band.cpp` |
-| 17 | Pillola EME nelle bande (solo Q65/JT65, airscatter spento) | breve | `widgets/NbmStrips.cpp`, `widgets/mainwindow.cpp` (pillole), `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft` |
-| 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
-| 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
-| 20 | Margini vuoti ai lati di Attività di banda | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
-| 21 | C15: fonte secondaria dei locatori VHF (vhf.csv) | media | `widgets/NbmG7.*` (`Call3Index`, `G7Locator`) |
-| 22 | T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5 | breve | `widgets/NbmWideWatch.cpp` `onDecoded`, `Audio/NbmSdrInput.cpp` `applyDial` |
+| 22 | ~~T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5~~ FATTA 8/12 (cloud-claude): righe doppie (7/12) + campo Frequenze che capisce «7.074.000», «14074 kHz», «18.100MHz», «21074000», «24,915», «28.074FT4» e dice cosa non ha capito (log 5/12: 5 scritte, 4 accettate, fuori banda 0) — **in compilazione** | breve | `widgets/NbmWideModes.hpp` `parseDials`, `widgets/NbmWideWatch.cpp` |
 | 23 | #12 riconoscitore MS a priori | lunga | `widgets/mainwindow_nbmlayout.cpp` (`MshvEngine::decoded`), `widgets/mainwindow.cpp` `nbmFastDecodeLine` |
 | 24 | N5 decodifiche false nei modi MS | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
-| 25 | F2 Doppler EME: confronto numerico con MSHV-IC8TEM | media | `widgets/astro.cpp` `astroUpdate`, `tests/unit/common/test_astro.cpp` |
-| 26 | F3 Tx Shift fino a ±999,999 MHz | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
-| 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
-| 28 | V1 impostazioni che non perdono chiavi (verifica) | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
-| 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
-| 30 | V4 errori di rete nel riquadro Stato, niente popup | media | `widgets/mainwindow.cpp` `networkError`, `Network/PSKReporter.*`, `widgets/mainwindow_nbmlayout.cpp` |
-| 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
-| 32 | ~~V6 rotella sui campi solo dopo un clic~~ FATTA 6/12 (7fed7bf + 32d089f) | breve | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` `register_settings_focus_page` |
-| 33 | V7 righe nuove di serie aggiunte una volta sola | media | `models/FrequencyList.cpp`, `models/FrequencySuggestions.hpp`, `Configuration.cpp` |
-| 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
-| 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
-| 37 | ~~JTDX-2: filtro «nascondi il mio continente»~~ FATTA 6/12 (c9a9147, cloud-claude) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
-| 38 | ~~D4 verifica di decoder SD e superldpc~~ FATTA 6/12 (prova test_nbm_ft8_sd_sldpc, cloud-claude) | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
-| 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
-| 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
-| 42 | R8 QMAP/MAP65 con I/Q TCI | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
+| 42 | R8 QMAP/MAP65 con I/Q TCI — stima del tracker: settimane | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
-| 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
-| 46 | ~~L4 manuale in tutte le lingue~~ FATTA 6-7/12: 20 lingue (cloud-claude, ultima 17d6c3f), PDF + finestra Aiuto › Manuale NBMODES… | lunga | `manual/` |
 | 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
-| 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
-| 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
 | 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
+| 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
+| 61 | Portare NBMODES a Qt6 (Arch e altre distribuzioni non hanno piu' Qt5; oggi Linux porta la sua Qt 5.15) — stima: settimane; Windows 7 non funzionerebbe piu' | lunga | tutto il programma: `CMakeLists.txt`, `widgets/`, `Audio/`, `Network/` (QAudio, QRegExp, QTextCodec...) |
+| 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX» (REQUISITI T3 0%, T2 manca la segnalazione) — stima: settimane | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
+
+Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con 46 blocchi audio su 52, come JTDX).
 
 ---
 
@@ -822,7 +949,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 
 ---
 
-## Vista compatta: cosa manca (dopo il commit del 6/12)
+## Vista compatta: cosa manca (dopo il commit del 6/12) — voce 60
 
 Bozzetto `docs/bozzetti/Istanze-compatte-proposta.html` (nella copia locale di IC8TEM, non nel repository).
 Fatto: Vista › Compatta (Ctrl+Maiusc+P, `NBM/Layout/Compact`), riga dei comandi con ☰ (tutti i menu, Ctrl+Maiusc+M),
@@ -874,6 +1001,11 @@ Non sono commit: restano da provare in aria, con hardware o a vista. Elencate pe
 ## Parte D – voci in coda già fatte (tolte da questo elenco)
 
 Verificate in `git log`:
+- 7/12 (1.4.1, ramo collaudo): Hamlib ramo 4.7 (4.7.3 in prova, correzioni K3/K3S); Notifiche come JTDX con serie
+  chiara/scura; vista compatta 2x3 con ☰ Operativi; righe di decodifica in stile JTDX con «Mostra DX»; finestra Log
+  come MSHV-IC8TEM; importazione ADIF senza doppioni; RX che segue il DX; file delle impostazioni di serie; JTTY tolto
+  dall'ini; MSK144: ping di WSJT-X subito, decodifica automatica dei ping appena finiti, decodifiche dei clic in
+  Attivita' di banda, pannello «Periodo precedente», 0 dB mobile sulla barra MS;
 - voci brevi del 5/12: ripetizioni poi CQ, avvisi sonori mai, F Tol MSK144 al massimo (a7f89c534); fase tardiva
   automatica, periodo MSK144 per banda e Sh spenti erano già nel codice;
 - schermi piccoli sotto 1600x900 (72505caec, 836f0b0b2) e scelta Schermo automatico/piccolo/normale (70dc37546);
@@ -883,5 +1015,5 @@ Verificate in `git log`:
   DXSummit;
 - T4 VKVSkimmer: chiusa da IC8TEM il 5/12, niente codice.
 
-Escluse per decisione di IC8TEM: V13 FlexRadio («ESCLUSO finche' IC8TEM non lo chiede»), gruppo C di VU2CPL («non
+Escluse per decisione di IC8TEM: X8 collaboratori l-papadopol e IZ0JNY (7/12: «non risponderanno», voce 63 chiusa); V13 FlexRadio («ESCLUSO finche' IC8TEM non lo chiede»), gruppo C di VU2CPL («non
 riproporlo»).
