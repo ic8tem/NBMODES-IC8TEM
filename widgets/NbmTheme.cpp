@@ -119,8 +119,9 @@ QLabel#nbmTrvBadge { background-color: @warnbg@; color: @orange@; border-radius:
 QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
 QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
 QWidget#nbmLegend QLabel { color: @barmuted@; }
-QPushButton[nbmBig="true"] { min-height: 30px; padding: 6px 12px; border-radius: 6px; font-size: 11pt; }
-QToolButton#nbmTuneMenu { min-height: 30px; min-width: 14px; padding: 6px 10px 6px 4px; border-radius: 6px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background: @pill@; }
+/* IC8TEM-Claude (8/12, IC8TEM: «rimpicciolire i bottoni ... il bordo dei bottoni potrebbe essere piu' aderente al testo»; carattere Inter) */
+QPushButton[nbmBig="true"] { min-height: 24px; padding: 3px 8px; border-radius: 5px; font-size: 10pt; }
+QToolButton#nbmTuneMenu { min-height: 24px; min-width: 12px; padding: 3px 6px 3px 3px; border-radius: 5px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background: @pill@; }
 QToolButton#nbmTuneMenu::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-position: center center; width: 10px; height: 10px; }
 QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 0; padding: 2px 6px; }
 QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; border-bottom: 0; border-top-left-radius: 8px; border-top-right-radius: 8px; }
@@ -190,8 +191,8 @@ QMenuBar QToolButton#qt_menubar_ext_button { min-height: 0; min-width: 0; paddin
 QMenuBar QToolButton#qt_menubar_ext_button:hover { background: @barbtn@; }
 QMenuBar QToolButton#qt_menubar_ext_button::menu-indicator { image: none; width: 0px; }
 /* IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi nella variante piu' bassa (finestre poco alte) */
-QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 22px; padding: 3px 10px; }
-QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 22px; padding: 3px 10px 3px 4px; }
+QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 20px; padding: 2px 7px; }
+QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 20px; padding: 2px 6px 2px 3px; }
 )QSS";
 
   // IC8TEM-Claude (5/12, tema scuro): regole aggiunte SOLO ai temi scuri, cosi' i temi chiari restano come

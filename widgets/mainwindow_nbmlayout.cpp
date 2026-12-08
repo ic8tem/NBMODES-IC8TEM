@@ -1730,9 +1730,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         b->setProperty ("nbmBig", true);
         // larghezza dal testo (11 pt grassetto + margini del bozzetto), non fissa: niente sovrapposizioni
         QFont f = b->font ();
-        f.setPointSizeF (nbm::isSmallScreen () ? 8 : 11);
+        f.setPointSizeF (nbm::isSmallScreen () ? 8 : 10);   // IC8TEM-Claude (8/12): 10 pt, piu' aderenti al testo (prima 11)
         f.setBold (true);
-        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + (nbm::isSmallScreen () ? 18 : 28));
+        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + (nbm::isSmallScreen () ? 18 : 20));
         b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
         big->addWidget (b);
       }
@@ -1743,9 +1743,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       ui->tuneButton->setMinimumSize (0, 0);
       ui->tuneButton->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
       QFont f = ui->tuneButton->font ();
-      f.setPointSizeF (11);
+      f.setPointSizeF (10);
       f.setBold (true);
-      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("Tune")) + 28);  // IC8TEM-Claude (5/12, Tune tr): larghezza sulla parola tradotta
+      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("Tune")) + 20);  // IC8TEM-Claude (5/12, Tune tr): larghezza sulla parola tradotta
       ui->tuneButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
       ui->tuneButton->setParent (qso);
       // IC8TEM-Claude (7/12): Tune e la sua tendina in un widget, cosi' la vista compatta lo sposta nella griglia
@@ -1799,11 +1799,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->stopButton->setParent (qso);
     {
       QFont f = ui->stopButton->font ();
-      f.setPointSizeF (11);
+      f.setPointSizeF (10);
       f.setBold (true);
       ui->stopButton->setMinimumSize (0, 0);
       ui->stopButton->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
-      ui->stopButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (ui->stopButton->text ()) + 28);
+      ui->stopButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (ui->stopButton->text ()) + 20);
       ui->stopButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
     }
     big->addWidget (ui->stopButton);
