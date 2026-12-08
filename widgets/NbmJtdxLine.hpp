@@ -84,6 +84,19 @@ namespace nbm
               tail = (QLatin1Char (' ') + tail).left (mt.capturedStart ()).trimmed ();
             }
         }
+      // IC8TEM-Claude (8/12, schermata 10 m 07:54:30 «●a9 L…»: «che comando ti ho dato qua?»): DisplayText scrive la
+      // sigla PRIMA del paese («a9 Bulgaria»); anche li' si toglie e va dopo il paese, come chiesto il 7/12
+      if (hint.isEmpty () && !tail.isEmpty ())
+        {
+          static QRegularExpression const hintFirstRe {
+            QStringLiteral (R"(^((?:a[0-9]|q[0-9][0-9]?|d|\(L\))(?:\s+(?:a[0-9]|q[0-9][0-9]?|d|\(L\)))*)(?:\s+|$))")};
+          auto const mf = hintFirstRe.match (tail);
+          if (mf.hasMatch ())
+            {
+              hint = mf.captured (1).simplified ();
+              tail = tail.mid (mf.capturedEnd ()).trimmed ();
+            }
+        }
       head = head.trimmed ();
       out.compact = compactHeader (&head);
       // il carattere di controllo in colonna, come JTDX
