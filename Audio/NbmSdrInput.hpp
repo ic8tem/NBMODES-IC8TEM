@@ -44,7 +44,7 @@ namespace nbm
   QStringList iqBackendNames ();
   std::unique_ptr<IqBackend> makeIqBackend (QString const& name);
 
-  class SdrAudioInput final
+  class SdrAudioInput           // NBMODES-IC8TEM (voce 68): non final, Icom LAN la estende
     : public AudioInputSource
   {
     Q_OBJECT

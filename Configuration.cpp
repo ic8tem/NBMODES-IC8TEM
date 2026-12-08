@@ -270,6 +270,7 @@
 #include "Network/FileDownload.hpp"
 
 #include "widgets/NbmTheme.hpp"
+#include "widgets/NbmIcomLanSettings.hpp"   // NBMODES-IC8TEM (voce 68)
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -1137,6 +1138,7 @@ private:
   bool rig_ranges_fixed_ {false};      // tests only: ranges set by hand
   bool rig_range_override_ {false};    // FreqCal's "Ignore range" box
   bool is_tci_;
+  nbm::IcomLanBox * icomlan_box_ {nullptr};   // NBMODES-IC8TEM (voce 68): riquadro Icom LAN della scheda Radio
   QString tci_ports_[2];   // NBMODES-IC8TEM: indirizzo di TCI-client1 e TCI-client2
   int tci_client_index (QString const& rig) const {return rig.endsWith ('2') ? 1 : 0;}
   bool rig_active_;
@@ -2661,6 +2663,12 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       lay->setContentsMargins (qMin (m.left (), 9), qMin (m.top (), 6),
                                qMin (m.right (), 9), qMin (m.bottom (), 6));
     }
+
+  // NBMODES-IC8TEM (voce 68): riquadro Icom LAN sotto il campo della porta CAT (solo con la radio "Icom LAN")
+  icomlan_box_ = new nbm::IcomLanBox {ui_->CAT_control_group_box};
+  if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
+    cat_layout->insertWidget (1, icomlan_box_);
+  icomlan_box_->setVisible (false);
 
   // IC8TEM-Claude (4/12): ricerca automatica delle impostazioni CAT, accanto a «Test CAT»
   cat_auto_detect_button_ = new QPushButton {tr ("Find CAT settings"), this};
@@ -4446,6 +4454,7 @@ void Configuration::impl::read_settings ()
   if (rig_params_.rig_name.startsWith ("TCI-client")) rig_params_.tci_port = tci_ports_[tci_client_index (rig_params_.rig_name)];
   rig_params_.network_port = settings_->value ("CATNetworkPort").toString ();
   rig_params_.usb_port = settings_->value ("CATUSBPort").toString ();
+  if (icomlan_box_) icomlan_box_->load (settings_, rig_params_.rig_name, rig_params_.network_port);   // voce 68
   rig_params_.serial_port = settings_->value ("CATSerialPort").toString ();
   rig_params_.baud = settings_->value ("CATSerialRate", 4800).toInt ();
   rig_params_.data_bits = settings_->value ("CATDataBits", QVariant::fromValue (TransceiverFactory::default_data_bits)).value<TransceiverFactory::DataBits> ();
@@ -4770,6 +4779,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("specOptoComments", specOp_in_comments_);
   settings_->setValue ("Rig", rig_params_.rig_name);
   settings_->setValue ("CATNetworkPort", rig_params_.network_port);
+  if (icomlan_box_) icomlan_box_->save (settings_);   // voce 68 (la password no: portachiavi)
   settings_->setValue ("CATUSBPort", rig_params_.usb_port);
   settings_->setValue ("CATSerialPort", rig_params_.serial_port);
   settings_->setValue ("CATSerialRate", rig_params_.baud);
@@ -4987,6 +4997,7 @@ void Configuration::impl::set_rig_invariants ()
   auto CAT_PTT_enabled = transceiver_factory_.has_CAT_PTT (rig);
   auto asynchronous_CAT = transceiver_factory_.has_asynchronous_CAT (rig);
   is_tci_ = nbm_is_tci_rig (ui_->rig_combo_box->currentText());
+  if (icomlan_box_) icomlan_box_->setVisible (nbm::IcomLanBox::isIcomLanRig (rig));   // voce 68
   ui_->tci_audio_check_box->setVisible(is_tci_);
   ui_->tci_tx_audio_check_box->setVisible(is_tci_);
   ui_->TCI_spin_box->setVisible(is_tci_);
@@ -5730,6 +5741,10 @@ void Configuration::impl::accept ()
   // structure for checking if the rig needs re-opening without
   // actually updating our live state
   auto temp_rig_params = gather_rig_data ();
+  // NBMODES-IC8TEM (voce 68): impostazioni Icom LAN prima di riaprire la radio (password nel portachiavi)
+  auto const icomlan_applied = icomlan_box_ ? icomlan_box_->apply (temp_rig_params.rig_name, temp_rig_params.network_port)
+                                            : nbm::IcomLanBox::Applied {};
+  bool const icomlan_reopen = icomlan_applied.connectionChanged && nbm::IcomLanBox::isIcomLanRig (temp_rig_params.rig_name);
 
   // open_rig() uses values from models so we use it to validate the
   // Transceiver settings before agreeing to accept the configuration
@@ -5739,7 +5754,7 @@ void Configuration::impl::accept ()
       warn_tx_inhibit_restart_blocked ();
       return;
     }
-  if (temp_rig_params != rig_params_ && !open_rig ())
+  if ((temp_rig_params != rig_params_ || icomlan_reopen) && !open_rig ())
     {
       return;			// not accepting
     }
@@ -5823,6 +5838,11 @@ void Configuration::impl::accept ()
   if (audio_output_channel_ != next_audio_output_channel_)
     {
       audio_output_channel_ = next_audio_output_channel_;
+      restart_sound_output_device_ = true;
+    }
+  if (icomlan_applied.routingChanged)   // voce 68: l'audio passa alla rete Icom LAN o torna alla scheda
+    {
+      restart_sound_input_device_ = true;
       restart_sound_output_device_ = true;
     }
   // qDebug () << "Configure::accept: audio i/p:" << audio_input_device_.deviceName ()
