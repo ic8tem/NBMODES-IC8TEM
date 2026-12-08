@@ -949,7 +949,7 @@ bool MainWindow::nbmMaMultiStep ()
       [] (NbmMaSlot const& nx, QString const& even) {
         LOG_INFO ("MULTI ANSWER SMSG: rapporto per " << nx.call.toStdString () << " " << nx.sent.toStdString ()
                   << " -> " << even.toStdString () << " (nel messaggio composto solo valori pari)");
-      }, m_config.my_grid ());
+      }, m_config.my_grid (), nmax);   // voce 49 (8/12): registra solo gli RR73 che vanno in aria
   for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
   // IC8TEM-Claude (5/12, IC8TEM: «nel multi answer l'opzione del CQ sul free slot, come avviene per MSHV»):
   // con almeno un QSO in corso e uno slot libero, un CQ va nell'onda sulla frequenza dello slot libero
