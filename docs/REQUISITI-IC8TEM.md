@@ -934,3 +934,9 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   `defaults/call3-fissi.txt` (2.231 nominativi, locatore dell'ultimo QSO, 6 caratteri se nello stesso quadrato), blocco
   «// [NBMODES-FISSI]» di CALL3.TXT sotto le voci a mano e sopra cluster e fonti; vhf.csv mandato da IC8TEM come ultima
   fonte (voce 21, solo univoci). CALL3.TXT si riscrive una volta al primo avvio della versione nuova.
+- CALL3 (8/12, seguito): «tutti i dati che ti sto mettendo adesso li traduci ed aggiorni il call3 che ti porti nelle
+  installazioni. non voglio altri files testuali. solo call3.txt». Il CALL3.TXT installato (1.324.009 nominativi) nasce dal
+  CALL3.TXT di LIVETROPOVHF del 4/12 mandato da IC8TEM, con il blocco // [NBMODES-FISSI] (2.231 locatori dei log ADIF),
+  vhf.csv (13.806 nuovi univoci) e il call3.txt di JTDX/UA3DJY (1.179 nuovi). Niente altri file: l'aggiornamento prende i
+  locatori fissi e le voci in piu' dal CALL3.TXT installato. Corretto il riconoscimento dei segnaposto di LIVETROPOVHF
+  (con la spiegazione dopo il segnaposto il file precedente si perdeva).
