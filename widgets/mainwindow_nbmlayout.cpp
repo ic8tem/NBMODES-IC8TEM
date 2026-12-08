@@ -4981,7 +4981,11 @@ void MainWindow::nbmBuildCompact ()
   auto paint = [this, bar, inst] {
       if (!m_nbmMock) return;
       QString const c = m_nbmMock->instColor.name ();
-      bar->setStyleSheet (QStringLiteral ("QWidget#nbmCompactBar {border-top: 4px solid %1;}").arg (c));
+      // IC8TEM-Claude (8/12, osservazione O3 di IC8TEM: «togliere la riga blu in cima», urgente): il bordo
+      // colorato solo per le istanze con nome (-r), per distinguere le finestre affiancate; l'istanza
+      // senza nome non ha bordo
+      bar->setStyleSheet (inst.isEmpty () ? QString {}
+                          : QStringLiteral ("QWidget#nbmCompactBar {border-top: 4px solid %1;}").arg (c));
       if (m_nbmMock->compactInst)
         m_nbmMock->compactInst->setText (QStringLiteral ("<b style='color:%1'>●</b> <b>%2</b>").arg (c, inst.toHtmlEscaped ()));
     };
