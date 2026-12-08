@@ -951,3 +951,9 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   fonte e nominativo (decodifiche sicure, utenti ON4KST, receiverLocator di PSKReporter, spot DM4X); con FT8 Activity acceso
   il locatore del QSO e' quello della fonte piu' alta (6 caratteri da una fonte piu' bassa dello stesso quadrato); confronto
   nel registro («FT8 Activity, locatore ...»). Nessun processo esterno necessario. Prova test_nbm_locator_vote.
+- FT8 Activity, estratto e orario (8/12, «tutto questo va nella 1.4.2»): nel popup di chiusura, se l'attivita' e' accesa,
+  casella «Vuoi l'estratto ADIF del log da inviare?» (accesa di serie): si sceglie dove salvarlo e si apre; senza chiusura,
+  a fine orario un popup con la stessa domanda (una volta per serata, controllo anche ogni minuto senza decodifiche).
+  Opzioni: giorno e orario in UTC (di serie mercoledi' 17:00-21:00 UTC), testo fisso che consiglia sempre mercoledi'
+  17:00-21:00 UTC, pulsante per tornarci; «ferma da sola a fine orario» facoltativo. L'estratto non si scrive piu' da solo
+  nella cartella dei dati.

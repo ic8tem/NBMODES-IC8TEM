@@ -36,7 +36,9 @@ namespace nbm
 
   // Popup di chiusura: "Vuoi chiudere NBMODES-IC8TEM?" + ringraziamento in corsivo.
   // Ritorna true se l'utente conferma. Invio = Si', Esc = No.
-  bool confirmExit (QWidget * parent);
+  // IC8TEM-Claude (8/12): extraQuestion (se non vuota) = casella in piu' nel popup di chiusura, accesa di serie;
+  // *extraAnswer = la casella alla conferma
+  bool confirmExit (QWidget * parent, QString const& extraQuestion = {}, bool * extraAnswer = nullptr);
 
   // false in prove automatiche (piattaforma offscreen o NBM_NO_EXIT_PROMPT impostata).
   bool interactiveSession ();

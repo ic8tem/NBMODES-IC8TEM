@@ -3213,7 +3213,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
     if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
       {
-        if (QDate::currentDate ().dayOfWeek () != 3 && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+        if (QDateTime::currentDateTimeUtc ().date ().dayOfWeek () != nbmActivityDay () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
           {
             nbm::setWorkedCutoffUtc ({});
             LOG_INFO ("FT8 Activity (comando): oggi non e' mercoledi', spenta per oggi senza salvare");
@@ -8920,10 +8920,17 @@ void MainWindow::nbmSetupAircraft ()
   // come oggetto (stato e auto-mercoledi') ma non compare piu'. Restano le Opzioni.
   if (m_nbmFt8Menu) {m_nbmFt8Menu->addAction (ftActivityOpt);}
   else {ui->menuTools->addAction (ftActivityOpt);}
+  // IC8TEM-Claude (8/12): la fine dell'orario si controlla anche senza decodifiche (Monitor spento)
+  {
+    auto * actTimer = new QTimer {this};
+    actTimer->setInterval (60 * 1000);
+    connect (actTimer, &QTimer::timeout, this, [this] {nbmActivityCheckWindow ();});
+    actTimer->start ();
+  }
   // FT8 Activity e' l'evento del mercoledi': se all'avvio e' accesa ma oggi non e' mercoledi',
   // la spengo per oggi (senza salvare, cosi' torna attiva il prossimo mercoledi') e avviso con un popup.
   // Evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi (richiesta IC8TEM 3/12).
-  if (ftActivityAction->isChecked () && QDate::currentDate ().dayOfWeek () != 3
+  if (ftActivityAction->isChecked () && QDateTime::currentDateTimeUtc ().date ().dayOfWeek () != nbmActivityDay ()
       && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     {
       m_nbmActActive = false;
@@ -10078,23 +10085,61 @@ void MainWindow::nbmActivityFiltersOff ()   // #2
 }
 
 // ---- Opzioni FT8 Activity (richiesta IC8TEM 3/12): orari di inizio/fine, modi per regolamento, auto-stop ----
+// IC8TEM-Claude (8/12, IC8TEM: «nelle opzioni della ft8 activity inserisci la scelta del giorno e la scelta dell'orario. in un
+// testo fisso consiglia sempre il mercoledì dalle 17.00 alle 21.00 utc, ma permetti anche altre scelte. ovviamente parti di
+// default con il giorno mercoledì e gli orari 17.00-21.00 utc»): giorno e orario in UTC (chiavi nuove NBM/Activity/Day,
+// StartUtc, EndUtc; le vecchie Start/End erano in ora locale)
+int MainWindow::nbmActivityDay () const
+{
+  int const d = m_settings->value ("NBM/Activity/Day", 3).toInt ();
+  return d >= 1 && d <= 7 ? d : 3;
+}
+
+bool MainWindow::nbmActivityWindowUtc (QDateTime * from, QDateTime * to, QDate day) const
+{
+  auto const start = QTime::fromString (m_settings->value ("NBM/Activity/StartUtc", "17:00").toString (), "HH:mm");
+  auto const end = QTime::fromString (m_settings->value ("NBM/Activity/EndUtc", "21:00").toString (), "HH:mm");
+  if (!start.isValid () || !end.isValid ()) return false;
+  QDateTime const f {day, start, Qt::UTC};
+  QDateTime const t {start < end ? day : day.addDays (1), end, Qt::UTC};   // fine dopo mezzanotte: il giorno dopo
+  if (from) *from = f;
+  if (to) *to = t;
+  return true;
+}
+
 void MainWindow::nbmActivityOptions ()
 {
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("FT8 Activity options"));
   auto * form = new QFormLayout {&dlg};
-  auto * confine = new QCheckBox {tr ("Confine to a start/end time window"), &dlg};
+  auto * advice = new QLabel {tr ("Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). "
+                                  "Other days and times are allowed."), &dlg};
+  advice->setWordWrap (true);
+  {QFont f = advice->font (); f.setBold (true); advice->setFont (f);}
+  form->addRow (advice);
+  auto * day = new QComboBox {&dlg};
+  for (int d = 1; d <= 7; ++d) day->addItem (QLocale {}.dayName (d), d);
+  day->setCurrentIndex (nbmActivityDay () - 1);
+  form->addRow (tr ("Day"), day);
+  auto * start = new QTimeEdit {QTime::fromString (m_settings->value ("NBM/Activity/StartUtc", "17:00").toString (), "HH:mm"), &dlg};
+  start->setDisplayFormat ("HH:mm");
+  auto * end = new QTimeEdit {QTime::fromString (m_settings->value ("NBM/Activity/EndUtc", "21:00").toString (), "HH:mm"), &dlg};
+  end->setDisplayFormat ("HH:mm");
+  form->addRow (tr ("Start (UTC)"), start);
+  form->addRow (tr ("End (UTC)"), end);
+  auto * reset = new QPushButton {tr ("Recommended: Wednesday 17:00–21:00 UTC"), &dlg};
+  connect (reset, &QPushButton::clicked, &dlg, [day, start, end] {
+      day->setCurrentIndex (2);
+      start->setTime (QTime {17, 0});
+      end->setTime (QTime {21, 0});
+    });
+  form->addRow (reset);
+  auto * confine = new QCheckBox {tr ("Stop FT8 Activity by itself at the end time"), &dlg};
   confine->setChecked (m_settings->value ("NBM/Activity/Confine", false).toBool ());
   form->addRow (confine);
-  auto * start = new QTimeEdit {QTime::fromString (m_settings->value ("NBM/Activity/Start", "19:00").toString (), "HH:mm"), &dlg};
-  start->setDisplayFormat ("HH:mm");
-  auto * end = new QTimeEdit {QTime::fromString (m_settings->value ("NBM/Activity/End", "21:00").toString (), "HH:mm"), &dlg};
-  end->setDisplayFormat ("HH:mm");
-  form->addRow (tr ("Start (local)"), start);
-  form->addRow (tr ("End (local)"), end);
   auto * info = new QLabel {tr ("Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.\n"
-                                "At the end time FT8 Activity stops by itself and shows the session summary; "
-                                "the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT."), &dlg};
+                                "At the end time (or when you close the program) you are asked whether you want the ADIF "
+                                "extract of the log to send: you choose where to save it and it opens."), &dlg};
   info->setWordWrap (true);
   form->addRow (info);
   auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
@@ -10102,80 +10147,122 @@ void MainWindow::nbmActivityOptions ()
   connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   if (dlg.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("NBM/Activity/Day", day->currentData ().toInt ());
+  m_settings->setValue ("NBM/Activity/StartUtc", start->time ().toString ("HH:mm"));
+  m_settings->setValue ("NBM/Activity/EndUtc", end->time ().toString ("HH:mm"));
   m_settings->setValue ("NBM/Activity/Confine", confine->isChecked ());
-  m_settings->setValue ("NBM/Activity/Start", start->time ().toString ("HH:mm"));
-  m_settings->setValue ("NBM/Activity/End", end->time ().toString ("HH:mm"));
+  LOG_INFO ("FT8 Activity: giorno " << day->currentData ().toInt () << ", " << start->time ().toString ("HH:mm").toStdString ()
+            << "-" << end->time ().toString ("HH:mm").toStdString () << " UTC, stop a fine orario " << confine->isChecked ());
   nbmActivityCheckWindow ();
 }
 
-// FT8 Activity: se confinata negli orari ed è finito l'orario, ferma tabellone e comportamento (1 slot),
-// e mostra il riassunto di sessione (l'estratto di log sono i QSO del mercoledì nel log ADIF e in ALL.TXT)
+// FT8 Activity a fine orario (UTC, giorno delle Opzioni), una volta per serata: chiede se si vuole l'estratto ADIF da inviare
+// (dove salvarlo, poi si apre). Con «Stop a fine orario» ferma anche tabellone e comportamento (1 slot).
 void MainWindow::nbmActivityCheckWindow ()
 {
-  if (!m_settings->value ("NBM/Activity/Confine", false).toBool ()) return;
   bool const scoreboardOn = m_nbmActActive;
   bool const behaviourOn = m_nbmFt8Activity && m_nbmFt8Activity->isChecked ();
   if (!scoreboardOn && !behaviourOn) return;
-  auto const now = QTime::currentTime ();
-  auto const start = QTime::fromString (m_settings->value ("NBM/Activity/Start", "19:00").toString (), "HH:mm");
-  auto const end = QTime::fromString (m_settings->value ("NBM/Activity/End", "21:00").toString (), "HH:mm");
-  if (!start.isValid () || !end.isValid ()) return;
-  bool const inWindow = start <= end ? (now >= start && now <= end) : (now >= start || now <= end);
-  if (inWindow) return;
-  // IC8TEM-Claude (6/12, revisione): prima dell'inizio della serata non e' «finita»: prima un avvio del
-  // mercoledi' alle 18 con orario 19-21 la spegneva alla prima decodifica con un riassunto a 0 QSO
-  if (start <= end && now < start) return;
-  int const mult = m_nbmActMults.size ();
-  QString const summary = tr ("FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.\n"
-                              "Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.")
-    .arg (m_settings->value ("NBM/Activity/Start").toString (), m_settings->value ("NBM/Activity/End").toString ())
-    .arg (m_nbmActQso).arg (mult).arg (m_nbmActQso * mult);
-  // IC8TEM-Claude (6/12, difetto trovato in COMMIT-MANCANTI voce 15 e revisione): a fine orario si spegne
-  // per oggi SENZA salvare (NBM/Activity/On e NBM/Ft8Activity restano accesi), cosi' il prossimo
-  // mercoledi' riparte da sola. Prima setChecked non mandava «triggered» e restavano attivi il gia'
-  // lavorato dalla serata e l'1 slot; e NBM/Activity/On=false spegneva il tabellone per sempre.
-  m_nbmActActive = false;
-  if (m_nbmActCard) m_nbmActCard->setVisible (false);
-  if (m_nbmActAct && m_nbmActAct->isChecked ()) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (false);}
-  if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ())
+  auto const now = QDateTime::currentDateTimeUtc ();
+  QDateTime from, to;
+  // la serata di oggi, o quella di ieri se finisce dopo mezzanotte
+  QDate day = now.date ();
+  if (!nbmActivityWindowUtc (&from, &to, day)) return;
+  if (now < from)
     {
-      m_nbmFt8Activity->setChecked (false);
-      nbm::setWorkedCutoffUtc ({});
-      m_logBook.rescan ();
+      QDateTime f2, t2;
+      if (nbmActivityWindowUtc (&f2, &t2, day.addDays (-1)) && t2.date () == day && now >= f2) {day = day.addDays (-1); from = f2; to = t2;}
     }
-  LOG_INFO ("FT8 Activity: fine orario, attivita' fermata");
-  QString const extract = nbmActivityWriteExtract ();
-  QMessageBox::information (this, tr ("FT8 Activity ended"), extract.isEmpty () ? summary : summary + "\n\n" + extract);
+  if (day.dayOfWeek () != nbmActivityDay () || now < to) return;
+  if (now > to.addSecs (6 * 3600)) return;   // molto dopo la fine (programma aperto il giorno dopo): niente popup
+  auto const key = day.toString (Qt::ISODate);
+  if (m_settings->value ("NBM/Activity/AskedFor").toString () == key) return;
+  m_settings->setValue ("NBM/Activity/AskedFor", key);
+  int const mult = m_nbmActMults.size ();
+  QString const summary = tr ("FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.")
+    .arg (from.toString ("HH:mm"), to.toString ("HH:mm")).arg (m_nbmActQso).arg (mult).arg (m_nbmActQso * mult);
+  if (m_settings->value ("NBM/Activity/Confine", false).toBool ())
+    {
+      // IC8TEM-Claude (6/12): si spegne per oggi SENZA salvare, cosi' la prossima serata riparte da sola
+      m_nbmActActive = false;
+      if (m_nbmActCard) m_nbmActCard->setVisible (false);
+      if (m_nbmActAct && m_nbmActAct->isChecked ()) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (false);}
+      if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ())
+        {
+          m_nbmFt8Activity->setChecked (false);
+          nbm::setWorkedCutoffUtc ({});
+          m_logBook.rescan ();
+        }
+      LOG_INFO ("FT8 Activity: fine orario, attivita' fermata");
+    }
+  LOG_INFO ("FT8 Activity: fine orario, domanda per l'estratto ADIF");
+  // IC8TEM-Claude (8/12, IC8TEM: «se invece l'utente non chiude il programma, alla scadenza del tempo emetti un popup: vuoi
+  // l'estratto adif del log da inviare? così gli chiedi dove salvarlo e lo apri»)
+  QTimer::singleShot (0, this, [this, summary] {
+      auto const r = QMessageBox::question (this, tr ("FT8 Activity ended"),
+                                            summary + "\n\n" + tr ("Do you want the ADIF extract of the log to send?"),
+                                            QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+      if (r == QMessageBox::Yes) nbmActivityExportExtract ();
+    });
 }
 
-// IC8TEM-Claude (7/12, voce 16, IC8TEM: «l'export ADIF dell'estratto»): a fine serata i QSO del log ADIF fra
-// l'inizio e la fine di oggi (ora locale delle Opzioni) vanno in FT8Activity_<data>.adi nella cartella dei dati.
-// Il log vero si legge soltanto. Torna il testo per il riassunto (vuoto se non c'e' niente da scrivere).
+// IC8TEM-Claude (7/12, voce 16; 8/12 orario UTC): i QSO del log ADIF della serata (giorno e orario UTC delle Opzioni).
+// Il log vero si legge soltanto. Testo dell'estratto e numero di QSO; vuoto se non c'e' niente.
 QString MainWindow::nbmActivityWriteExtract ()
 {
-  auto const start = QTime::fromString (m_settings->value ("NBM/Activity/Start", "19:00").toString (), "HH:mm");
-  auto const end = QTime::fromString (m_settings->value ("NBM/Activity/End", "21:00").toString (), "HH:mm");
-  if (!start.isValid () || !end.isValid ()) return {};
-  auto const today = QDate::currentDate ();
-  QDateTime from {start <= end ? today : today.addDays (-1), start, Qt::LocalTime};
-  QDateTime to {today, end, Qt::LocalTime};
+  auto const now = QDateTime::currentDateTimeUtc ();
+  QDateTime from, to;
+  QDate day = now.date ();
+  // l'ultima serata del giorno scelto: oggi se e' gia' cominciata, se no la settimana prima
+  for (int back = 0; back < 8; ++back)
+    {
+      QDate const d = now.date ().addDays (-back);
+      if (d.dayOfWeek () != nbmActivityDay ()) continue;
+      if (!nbmActivityWindowUtc (&from, &to, d)) return {};
+      if (from <= now) {day = d; break;}
+    }
+  if (!from.isValid () || from > now) return {};
   QFile in {m_config.adif_log_file_path ()};
   if (!in.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
   int n = 0;
-  auto const text = nbm::adifExtract (QString::fromUtf8 (in.readAll ()), from.toUTC (), to.toUTC (), &n);
+  auto const text = nbm::adifExtract (QString::fromUtf8 (in.readAll ()), from, to, &n);
   in.close ();
   if (!n) {LOG_INFO ("FT8 Activity: nessun QSO nel log per l'estratto della serata"); return {};}
-  auto const path = m_config.writeable_data_dir ().absoluteFilePath (
-    QStringLiteral ("FT8Activity_%1.adi").arg (today.toString (QStringLiteral ("yyyy-MM-dd"))));
+  setProperty ("nbmExtractDay", day);
+  setProperty ("nbmExtractCount", n);
+  return text;
+}
+
+bool MainWindow::nbmActivityExportExtract ()
+{
+  auto const text = nbmActivityWriteExtract ();
+  if (text.isEmpty ())
+    {
+      QMessageBox::information (this, tr ("FT8 Activity"), tr ("There are no QSOs of the FT8 Activity evening in the log."));
+      return false;
+    }
+  auto const day = property ("nbmExtractDay").toDate ();
+  int const n = property ("nbmExtractCount").toInt ();
+  auto const dir = m_settings->value ("NBM/Activity/ExtractDir",
+                                      QStandardPaths::writableLocation (QStandardPaths::DocumentsLocation)).toString ();
+  auto const name = QStringLiteral ("FT8Activity_%1_%2.adi").arg (day.toString (QStringLiteral ("yyyy-MM-dd")),
+                                                                  Radio::base_callsign (m_config.my_callsign ()).replace ('/', '-'));
+  auto const path = QFileDialog::getSaveFileName (this, tr ("Save the ADIF extract to send (%1 QSO)").arg (n),
+                                                  QDir {dir}.absoluteFilePath (name), tr ("ADIF files (*.adi *.adif)"));
+  if (path.isEmpty ()) return false;
   QFile out {path};
   if (!out.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
     {
       LOG_WARN ("FT8 Activity: estratto ADIF non scritto (" << out.errorString ().toStdString () << ")");
-      return {};
+      MessageBox::warning_message (this, tr ("FT8 Activity"), tr ("Cannot write \"%1\"").arg (QDir::toNativeSeparators (path)));
+      return false;
     }
   out.write (text.toUtf8 ());
-  LOG_INFO ("FT8 Activity: estratto ADIF di " << n << " QSO scritto (" << QFileInfo {path}.fileName ().toStdString () << ")");
-  return tr ("ADIF extract of the evening (%1 QSO): %2").arg (n).arg (QDir::toNativeSeparators (path));
+  out.close ();
+  m_settings->setValue ("NBM/Activity/ExtractDir", QFileInfo {path}.absolutePath ());
+  LOG_INFO ("FT8 Activity: estratto ADIF di " << n << " QSO salvato (" << QFileInfo {path}.fileName ().toStdString () << ") e aperto");
+  QDesktopServices::openUrl (QUrl::fromLocalFile (path));
+  return true;
 }
 
 // ---- #5/#7 Opzioni Aircraft scatter: finestra a linguette (Aircraft scatter + Rotore) ----
