@@ -68,6 +68,9 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QPointer>
+#include <QMutex>
+#include <QAtomicInt>
+#include <QtConcurrent/QtConcurrentRun>
 #include <QPushButton>
 #include <QSlider>
 #include <QSplitter>
@@ -4651,24 +4654,50 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   QByteArray my = (m_config.my_callsign () + "            ").left (12).toLatin1 ();
   QByteArray his = (ui->dxCallEntry->text () + "            ").left (12).toLatin1 ();
   QByteArray dir = m_config.writeable_data_dir ().absolutePath ().toLocal8Bit ();
-  QByteArray lines (20 * 80, ' ');
-  int n = 0;
-  nbm_msk144_pick_ (audio.data (), &npts, &ft0, &ft1, &nutc, &ntol, &rx, &depth, m_phaseEqCoefficients.constData (),
-                    my.data (), his.data (), dir.data (), lines.data (), &n,
-                    (fortran_charlen_t) 12, (fortran_charlen_t) 12, (fortran_charlen_t) dir.size (), (fortran_charlen_t) 80);
-  LOG_INFO ("Display MS: clic " << (wide ? "destro (finestra doppia) " : "sinistro (finestra stretta) ") << t0 << "-" << t1
-            << " s, periodo " << per.utc << ": " << n << " decodifiche");
-  for (int i = 0; i < n; ++i)
+  // IC8TEM-Claude (8/12, IC8TEM: «si è bloccato in msk144», «ci sono frequenti blocchi»): la decodifica del clic
+  // (msk144 profondita' 3 sul tratto) girava nel thread principale e durava fino a 3-5 s col clic destro: nel log del
+  // 8/12 la finestra restava ferma, gli stati della radio si accumulavano e una TX delle 11:23:00 e' finita alle
+  // 11:23:27 invece che alle 11:23:15 (PTT tenuto 12 s in piu'). Ora gira in un thread a parte, una richiesta alla
+  // volta (la routine Fortran non e' rientrante), al piu' 12 in coda; i risultati tornano nel thread principale.
+  static QMutex pickMutex;
+  static QAtomicInt pickQueued {0};
+  if (pickQueued.loadAcquire () >= 12)
     {
-      auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
-      LOG_INFO ("Display MS, decodifica " << (m_nbmPing->livePicking () ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
-      m_nbmPing->addDecodeLine (l, !m_nbmPing->livePicking ());
-      // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
-      // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del
-      // ping appena finito, clic sul periodo corrente o sul precedente) va subito in Attivita' di banda e
-      // nell'auto-sequenza come una riga di WSJT-X (W); lo stesso ping gia' mostrato non fa una seconda riga
-      nbmFastDecodeLine (l.trimmed (), 'W');
+      LOG_INFO ("Display MS: clic ignorato, gia' 12 decodifiche in coda");
+      return;
     }
+  pickQueued.ref ();
+  bool const live = m_nbmPing->livePicking ();
+  QString const utc = per.utc;
+  QVector<double> const coeffs = m_phaseEqCoefficients;
+  QPointer<MainWindow> self {this};
+  (void) QtConcurrent::run ([=] () mutable {
+      QByteArray lines (20 * 80, ' ');
+      int n = 0;
+      {
+        QMutexLocker lock {&pickMutex};
+        nbm_msk144_pick_ (audio.data (), &npts, &ft0, &ft1, &nutc, &ntol, &rx, &depth, coeffs.constData (),
+                          my.data (), his.data (), dir.data (), lines.data (), &n,
+                          (fortran_charlen_t) 12, (fortran_charlen_t) 12, (fortran_charlen_t) dir.size (), (fortran_charlen_t) 80);
+      }
+      pickQueued.deref ();
+      QMetaObject::invokeMethod (qApp, [self, lines, n, live, wide, t0, t1, utc] {
+          if (!self || !self->m_nbmPing) return;
+          LOG_INFO ("Display MS: clic " << (wide ? "destro (finestra doppia) " : "sinistro (finestra stretta) ") << t0 << "-" << t1
+                    << " s, periodo " << utc << ": " << n << " decodifiche");
+          for (int i = 0; i < n; ++i)
+            {
+              auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
+              LOG_INFO ("Display MS, decodifica " << (live ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
+              self->m_nbmPing->addDecodeLine (l, !live);
+              // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
+              // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del
+              // ping appena finito, clic sul periodo corrente o sul precedente) va subito in Attivita' di banda e
+              // nell'auto-sequenza come una riga di WSJT-X (W); lo stesso ping gia' mostrato non fa una seconda riga
+              self->nbmFastDecodeLine (l.trimmed (), 'W');
+            }
+        }, Qt::QueuedConnection);
+    });
 }
 
 // IC8TEM-Claude (7/12, voce 30, IC8TEM: «nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante
