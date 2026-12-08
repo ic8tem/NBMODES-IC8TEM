@@ -449,9 +449,6 @@ namespace
 void DisplayText::insertText(QString const& text, QColor bg, QColor fg
                              , QString const& call1, QString const& call2, QTextCursor::MoveOperation location)
 {
-  // IC8TEM-Claude (8/12, IC8TEM: «il pallino non può andare nel primo carattere utile dopo il rigo grigio?»): si
-  // ricorda quanto e' lunga la riga grigia del periodo; il pallino delle righe stile JTDX va subito dopo
-  if (text.startsWith (QLatin1String ("------ ")) && text.contains (QLatin1String (" UTC - "))) m_nbmSepLen = text.size ();
   // IC8TEM-Claude (8/12, IC8TEM: schermo compatto con «32 decodifiche (0 mostrate)» e il pannello pieno di righe
   // grigie): il separatore del periodo si scrive prima di sapere se le righe saranno nascoste (CQ, gia' lavorati,
   // filtri). Se l'ultima riga e' gia' un separatore, cioe' il periodo prima non ha mostrato niente, il nuovo la sostituisce.
@@ -1342,11 +1339,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       // carattere di controllo dopo il messaggio: sfondo col colore della notifica, dentro il pallino LoTW;
       // poi paese DXCC e sigla a priori (a1..a9, (L)); un solo spazio fra dB e DT e dopo il segno del modo
-      // vista JTDX: messaggio su 45 caratteri, pallino e paese subito dopo; un messaggio piu' lungo non va a capo
-      // (NoWrap) e non si taglia: spinge pallino e paese a destra solo nella sua riga (style non accorcia mai)
-      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot, 44 + m_config->align_steps (),
-                                           m_nbmMarkerColumn > 1 ? m_nbmMarkerColumn
-                                           : m_nbmSepLen > 0 ? m_nbmSepLen + m_config->align_steps () : -1);
+      // IC8TEM-Claude (8/12, IC8TEM: «gli eccessivi spazi dopo la decodifica e prima del pallino ... a 42 caratteri in
+      // tutte le viste. se la decodifica si allarga, metti pallino e altre info a seguire»): pallino e paese subito dopo
+      // 42 caratteri, in tutte le viste (prima: dopo la riga grigia del periodo, lunga 50-52). Un messaggio piu' lungo
+      // non va a capo (NoWrap) e non si taglia: pallino e paese lo seguono, solo nella sua riga (style non accorcia mai)
+      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot, 44 + m_config->align_steps (), nbmMarkerColumn);
       message = st.text;
       m_nbmMarkerAt = st.marker;
       // IC8TEM-Claude (8/12, immagine di JTDX 2.2.160 rc9): un solo colore per riga, in due posti diversi.

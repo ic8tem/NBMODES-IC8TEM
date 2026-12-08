@@ -5346,8 +5346,8 @@ void MainWindow::nbmApplyMshvLayout (bool on)
 // IC8TEM-Claude (8/12, bozzetto docs/bozzetti/JTDX-approvato.*, IC8TEM: «Approvato»). Disposizione JTDX, FASE 1 (solo
 // disposizione, con i widget che NBMODES ha gia'):
 //  - barra dei menu come sempre, niente pillole, niente fascia della vista compatta, niente colonna Stato/Code;
-//  - Attivita' di banda a sinistra a tutta altezza, larga 49 caratteri; pallino e paese subito dopo 45 caratteri
-//    (un messaggio piu' lungo continua sullo stesso rigo e li spinge a destra solo nella sua riga);
+//  - Attivita' di banda a sinistra a tutta altezza, larga 49 caratteri (pallino e paese dopo 42 caratteri in tutte
+//    le viste: DisplayText::nbmMarkerColumn);
 //  - al centro, sopra Frequenza RX, i comandi fitti: S, frequenza, ora UTC, TX 15/45; banda, Menu, Tx Hz, Rapporto;
 //    DX Call, Locatore DX, Hound; nominativo e locatore DX, Rx Hz; Cerca, Aggiungi, AutoSeq;
 //  - sotto Frequenza RX: Abilita TX/Ferma TX, Registra QSO/Cancella, Sync/SWL, Filtri, Decodifica; Genera messaggi,
@@ -5554,7 +5554,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       mk.qsoCard->hide ();
       statusBar ()->show ();
 
-      // Attivita' di banda larga 49 caratteri (piu' cornice e barra di scorrimento), pallino dopo 45
+      // Attivita' di banda larga 49 caratteri (piu' cornice e barra di scorrimento)
       mk.jtdxSplit = sp->sizes ();
       if (band)
         {
@@ -5575,11 +5575,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                 s->setSizes ({w, std::max (s->width () - s->handleWidth () - w, 100)});
               });
         }
-      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (45);
       sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
       mk.fitKey.clear ();
       nbmFitMainArrangementSoon ();
-      LOG_INFO ("Disposizione JTDX applicata: Attivita' di banda a sinistra (49 caratteri, pallino dopo 45), comandi"
+      LOG_INFO ("Disposizione JTDX applicata: Attivita' di banda a sinistra (49 caratteri), comandi"
                 " sopra e sotto Frequenza RX, colonna stretta a destra; " << mk.jtdxBorrowed.size () << " widget prestati");
     }
   else
@@ -5628,7 +5627,6 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           band->setMinimumSize (mk.bandMin);
           band->setMaximumSize (mk.bandMax);
         }
-      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (0);
       sp->setProperty ("nbmMshv", mk.mshvView);
       if (mk.jtdxSplit.size () == 2 && mk.jtdxSplit[0] > 0 && mk.jtdxSplit[1] > 0)
         {

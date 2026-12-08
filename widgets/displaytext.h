@@ -63,9 +63,6 @@ public:
   void setNbmContextHook (std::function<void (QMenu *, QString const&)> hook) {nbm_context_hook_ = std::move (hook);}
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): secondo aggancio, per le voci «Chiama con...» (il primo e' del cluster)
   void setNbmCallMenuHook (std::function<void (QMenu *, QString const&)> hook) {nbm_call_menu_hook_ = std::move (hook);}
-  // IC8TEM-Claude (8/12, vista JTDX, IC8TEM: «pallino + paese subito dopo 45 caratteri»): colonna fissa del pallino
-  // nelle righe stile JTDX (0 = come prima: subito dopo la riga grigia del periodo)
-  void setNbmMarkerColumn (int column) {m_nbmMarkerColumn = column;}
 
   explicit DisplayText(QWidget *parent = nullptr);
   void set_configuration (Configuration const * configuration, bool high_volume = false);
@@ -127,8 +124,7 @@ private:
   int m_nbmBlockMark {0};
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};
-  int m_nbmMarkerColumn {0};   // vista JTDX: pallino sempre in questa colonna (0 = spento)
-  int m_nbmSepLen {0};   // IC8TEM-Claude (8/12): lunghezza dell'ultima riga grigia «------ data ora UTC - banda - modo ------»
+  static constexpr int nbmMarkerColumn {42};   // IC8TEM-Claude (8/12): pallino delle righe stile JTDX dopo 42 caratteri
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};
   int m_nbmShowDxEnd {-1};   // fine del paese da colorare (Show DX)
