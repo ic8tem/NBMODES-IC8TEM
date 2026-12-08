@@ -297,7 +297,7 @@ namespace nbm
 
     template <class Slot, class LogSlot, class EvenReport>
     QStringList composeTx (QList<Slot>& slotList, bool smsg, QString const& my, QString const& period,
-                           LogSlot logSlot, EvenReport evenReport, QString const& myGrid = QString {})
+                           LogSlot logSlot, EvenReport evenReport, QString const& myGrid = QString {}, int maxMsgs = -1)
     {
       QList<int> reportIdx, rr73Idx;
       for (int i = 0; i < slotList.size (); ++i)
@@ -307,10 +307,22 @@ namespace nbm
           if (sl.state == 2 && !rr73) continue;   // RR73 gia' in aria il periodo prima: aspetto (si chiude alla finale)
           (rr73 ? rr73Idx : reportIdx) << i;
         }
+      // IC8TEM-Claude (8/12, voce 49, IC8TEM: «compila i commit 17 e 49»; prova rr73BeyondSlotsLoggedWithoutTx): con
+      // piu' RR73 che messaggi in aria (maxMsgs = slot) prima quelli gia' decisi in questo periodo (gia' registrati e
+      // gia' nell'onda), poi i QSO nuovi da chiudere, per ultimi gli RR73 ripetuti di QSO registrati in un periodo
+      // prima. Quelli che non ci stanno non si registrano e restano da chiudere al periodo dopo: mai un QSO a log
+      // senza il suo RR73 in aria.
+      auto const prio = [&slotList, &period] (int i) {
+          auto const& sl = slotList[i];
+          if (sl.state == 2 && sl.rr73At == period) return 0;
+          return sl.logged ? 2 : 1;
+        };
+      std::stable_sort (rr73Idx.begin (), rr73Idx.end (), [&prio] (int a, int b) {return prio (a) < prio (b);});
       QStringList msgs;
       auto baseCall = [] (QString const& c) {return Radio::base_callsign (c);};
       for (int k : rr73Idx)
         {
+          if (maxMsgs >= 0 && msgs.size () >= maxMsgs) break;   // non ci sta: resta da chiudere, non si registra
           auto& sl = slotList[k];
           auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [&slotList] (int j) {
               return !slotList[j].rFirst && !slotList[j].tx1 && smsgCall (slotList[j].call);

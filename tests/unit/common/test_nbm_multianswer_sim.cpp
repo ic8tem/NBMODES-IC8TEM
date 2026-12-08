@@ -117,7 +117,7 @@ namespace
         }
       auto msgs = nbm::ma::composeTx (slots_, smsg, my, period,
           [this] (Slot const& sl) {logBook << sl.call; nbm::ma::noteLogged (logged, sl.call, now);},
-          [] (Slot const&, QString const&) {}, myGrid);
+          [] (Slot const&, QString const&) {}, myGrid, nmax);
       while (msgs.size () > nmax) msgs.removeLast ();   // m_nbmMaTxMsgs: i < nmax
       return msgs;
     }
@@ -721,13 +721,13 @@ private slots:
     QStringList loggedNotInAir;
     for (auto const& c : m.logBook) if (!inAir.contains (c)) loggedNotInAir << c;
     QCOMPARE (m.logBook, (QStringList {"K1BBB", "VK2CCC"}));
-    QEXPECT_FAIL ("", "DIFETTO (5/12, prove simulate): composeTx registra ogni slot all'RR73, ma la finestra principale "
-                  "trasmette solo i primi messaggi, uno per slot (m_nbmMaTxMsgs, i < nmax). Alla passata successiva l'RR73 "
-                  "ripetuto di JA1AAA passa davanti e l'RR73 di VK2CCC, gia' registrato, esce dall'onda (la TX riparte "
-                  "a meta' periodo con i messaggi nuovi). Se VK2CCC ripete l'R-xx lo riceve al periodo dopo, se no resta "
-                  "un QSO registrato senza RR73. Caso raro: non corretto, da decidere con IC8TEM.",
-                  Continue);
+    // voce 49 (8/12): corretto in composeTx (prima QEXPECT_FAIL): l'RR73 ripetuto di JA1AAA aspetta il periodo dopo
     QVERIFY2 (loggedNotInAir.isEmpty (), qPrintable ("registrati senza RR73 in aria: " + loggedNotInAir.join (' ')));
+    QCOMPARE (msgs, (QStringList {"K1BBB IC8TEM RR73", "VK2CCC IC8TEM RR73"}));
+    // al periodo dopo l'RR73 ripetuto di JA1AAA va in aria (gia' registrato: non si registra due volte)
+    msgs = m.step ("120100", {}, true, true);
+    QVERIFY (msgs.contains (QStringLiteral ("JA1AAA IC8TEM RR73")));
+    QCOMPARE (m.logBook, (QStringList {"K1BBB", "VK2CCC"}));
   }
 };
 
