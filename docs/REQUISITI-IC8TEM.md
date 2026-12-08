@@ -929,3 +929,8 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Info nominativo (8/12): «questo mi viene chiesto, ed il codice lo trovi da wsjt-z. trovami un modo per renderlo
   opzionale da vedere a schermo» -> «Finestra a parte»; vista compatta: «Fumetto sul nominativo»; fonte: «Tutti e due»
   (QRZ.com XML con abbonamento, altrimenti HamQTH). Voce 66.
+- CALL3 (8/12): «esistono altre fonti per aggiornare call3? grid_data.bin viene adoperata?» (si', terza fonte). Poi i log ADIF
+  ita144/ita50/ita432: «estrai i locatori da qua e procedi all'aggiornamento. metterai fissi nel database call3 questi» ->
+  `defaults/call3-fissi.txt` (2.231 nominativi, locatore dell'ultimo QSO, 6 caratteri se nello stesso quadrato), blocco
+  «// [NBMODES-FISSI]» di CALL3.TXT sotto le voci a mano e sopra cluster e fonti; vhf.csv mandato da IC8TEM come ultima
+  fonte (voce 21, solo univoci). CALL3.TXT si riscrive una volta al primo avvio della versione nuova.

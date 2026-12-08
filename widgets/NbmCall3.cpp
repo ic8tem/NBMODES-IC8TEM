@@ -5,6 +5,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
+#include <QMap>
 #include <QSet>
 #include <QLocale>
 #include <QNetworkAccessManager>
@@ -23,6 +24,9 @@ namespace
   char const * const kManual  = "// [LIVETROPOVHF-MANUALI]";
   char const * const kCluster = "// [LIVETROPOVHF-CLUSTER]";
   char const * const kBody    = "// [LIVETROPOVHF-FONTI]";
+  // IC8TEM-Claude (8/12, IC8TEM: «estrai i locatori da qua ... metterai fissi nel database call3 questi»): locatori dai log
+  // ADIF di IC8TEM, dentro il programma; il blocco si rifa' a ogni aggiornamento (quello del file precedente si scarta)
+  char const * const kFixed   = "// [NBMODES-FISSI]";
 
   bool valid_grid (QString const& g)
   {
@@ -93,6 +97,32 @@ namespace
 
 namespace nbm
 {
+  QList<QPair<QString, QString>> Call3Updater::parseVhfCsv (QByteArray const& bytes)
+  {
+    // righe «"CALL";"LOCATORE"»; un nominativo con locatori di quadrati diversi non si usa; nello stesso quadrato
+    // il locatore a 6 caratteri se e' uno solo, se no il quadrato a 4
+    QMap<QString, QStringList> all;
+    for (auto raw : QString::fromLatin1 (bytes).split ('\n'))
+      {
+        raw.remove ('"');
+        auto const p = raw.trimmed ().split (';');
+        if (p.size () < 2) continue;
+        auto const c = p[0].trimmed ().toUpper (), g = p[1].trimmed ().toUpper ();
+        if (!looks_like_call (c) || !valid_grid (g)) continue;
+        if (!all[c].contains (g)) all[c] << g;
+      }
+    QList<QPair<QString, QString>> out;
+    for (auto it = all.cbegin (); it != all.cend (); ++it)
+      {
+        auto const& g = it.value ();
+        bool same = true;
+        for (auto const& x : g) if (x.left (4) != g.first ().left (4)) same = false;
+        if (!same) continue;
+        out << qMakePair (it.key (), g.size () == 1 ? g.first () : g.first ().left (4));
+      }
+    return out;
+  }
+
   QList<Call3Source> Call3Updater::sources ()
   {
     return {
@@ -103,14 +133,15 @@ namespace nbm
   }
 
   Call3MergeResult Call3Updater::merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
-                                        QByteArray const& previous, QByteArray const& learned)
+                                        QByteArray const& previous, QByteArray const& learned, QByteArray const& fixed,
+                                        QByteArray const& vhfCsv)
   {
     Call3MergeResult res;
     // file precedente: blocchi a mano e cluster tenuti così come sono, il resto come voci precedenti
     QStringList manual, cluster;
     QHash<QString, QString> prev;
     QSet<QString> pinned;     // nominativi dei blocchi a mano e cluster: compaiono una volta sola
-    enum {Head, Manual, Cluster, Body} where = Head;
+    enum {Head, Manual, Fixed, Cluster, Body} where = Head;
     bool marked = previous.contains (kManual) || previous.contains (kBody);
     QString call, grid;
     for (auto raw : QString::fromLatin1 (previous).split ('\n'))
@@ -118,12 +149,25 @@ namespace nbm
         if (raw.endsWith ('\r')) raw.chop (1);
         auto const t = raw.trimmed ();
         if (t == kManual) {where = Manual; continue;}
+        if (t == kFixed) {where = Fixed; continue;}   // si rifa' dal file dentro il programma
         if (t == kCluster) {where = Cluster; continue;}
         if (t == kBody) {where = Body; continue;}
         if (!parse_line (raw, call, grid)) continue;
         if (marked && where == Manual) {manual << t; pinned << call;}
         else if (marked && where == Cluster) {cluster << t; pinned << call;}
         else if (!marked || where == Body) prev.insert (call, grid);
+      }
+    // locatori fissi: sotto le voci a mano, sopra cluster e fonti
+    QMap<QString, QString> fixedMap;
+    for (auto const& e : parse_call3 (fixed))
+      if (!pinned.contains (e.first)) fixedMap.insert (e.first, e.second);
+    if (!fixedMap.isEmpty ())
+      {
+        QStringList keep;
+        for (auto const& l : cluster)
+          if (parse_line (l, call, grid) && fixedMap.contains (call)) continue; else keep << l;
+        cluster = keep;
+        for (auto it = fixedMap.cbegin (); it != fixedMap.cend (); ++it) pinned << it.key ();
       }
 
     QHash<QString, QString> merged;
@@ -155,6 +199,16 @@ namespace nbm
           {m.value () = it.value (); ++six;}
       }
     parts << QString {"dal CALL3.TXT precedente: %1 (+%2 a 6 caratteri)"}.arg (num (kept), num (six));
+    // IC8TEM-Claude (8/12, voce 21 C15, IC8TEM: «fonte secondaria VHF SOTTO CALL3 ... usare il quadrato della CSV solo se
+    // UNIVOCO per quel call»; vhf.csv mandato da IC8TEM): ultima fonte, solo per i nominativi che le altre non hanno
+    if (!vhfCsv.isEmpty ())
+      {
+        int added = 0;
+        auto const list = parseVhfCsv (vhfCsv);
+        for (auto const& e : list)
+          if (!merged.contains (e.first)) {merged.insert (e.first, e.second); ++added;}
+        parts << QString {"vhf.csv: %1 univoci (%2 nuovi)"}.arg (num (list.size ()), num (added));
+      }
     // C15: locatori cambiati confermati in aria (CALL3-imparati.txt), sopra le fonti, per due anni
     {
       int applied = 0;
@@ -185,12 +239,15 @@ namespace nbm
     auto line = [&out] (QString const& s) {out += s.toLatin1 (); out += '\n';};
     line ("// CALL3.TXT di NBMODES-IC8TEM, riscritto il " + now.toString ("yyyy-MM-dd HH:mm") + " UTC (stesso formato e stesse regole di LIVETROPOVHF)");
     line ("// Version: NBMODES " + now.toString ("yyyy-MM-dd"));
-    line ("// Fonti, in ordine di precedenza: voci a mano, correzioni dal cluster, WSJT-X Improved (DG2YCB), CALL3.TXT EME di W7GJ, grid_data.bin di JTDX; poi le voci del CALL3.TXT precedente e i locatori imparati");
+    line ("// Fonti, in ordine di precedenza: voci a mano, locatori fissi di NBMODES (log di IC8TEM), correzioni dal cluster, WSJT-X Improved (DG2YCB), CALL3.TXT EME di W7GJ, grid_data.bin di JTDX; poi le voci del CALL3.TXT precedente e i locatori imparati");
+    if (!fixedMap.isEmpty ()) parts << QString {"locatori fissi: %1"}.arg (num (fixedMap.size ()));
     line ("// " + parts.join (" - "));
     line (QString {"// Contains %1 unique callsigns."}.arg (total));
     line ("//");
     line (kManual);
     for (auto const& l : manual) line (l);
+    line (kFixed);
+    for (auto it = fixedMap.cbegin (); it != fixedMap.cend (); ++it) line (it.key () + ',' + it.value () + ",,,");
     line (kCluster);
     for (auto const& l : cluster) line (l);
     line (kBody);
@@ -262,7 +319,17 @@ namespace nbm
           QFile f {QFileInfo {path}.absolutePath () + "/CALL3-imparati.txt"};
           if (f.open (QIODevice::ReadOnly)) learned = f.readAll ();
         }
-        auto const r = merge (sources (), data, previous, learned);
+        QByteArray fixed;
+        {
+          QFile f {QStringLiteral (":/nbm/defaults/call3-fissi.txt")};
+          if (f.open (QIODevice::ReadOnly)) fixed = f.readAll ();
+        }
+        QByteArray vhf;
+        {
+          QFile f {QStringLiteral (":/nbm/defaults/vhf.csv")};
+          if (f.open (QIODevice::ReadOnly)) vhf = f.readAll ();
+        }
+        auto const r = merge (sources (), data, previous, learned, fixed, vhf);
         if (!r.ok) return {false, r.summary};
         if (!previous.isEmpty ())
           {
