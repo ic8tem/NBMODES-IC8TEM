@@ -1328,7 +1328,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // ---------------------------------------------------------------- corpo: colonna sinistra + colonna destra
   auto * body = new QWidget {ui->centralWidget};
   auto * bodyLayout = new QHBoxLayout {body};
-  bodyLayout->setContentsMargins (16, 12, 16, 12);
+  // IC8TEM-Claude (8/12, voce 20 «margini vuoti ai lati di Attivita' di banda»): ai lati 6 px invece di 16 (4 invece
+  // di 12 con la fascia compatta); sopra e sotto come prima. Lo spazio fra le colonne resta: e' la maniglia
+  bodyLayout->setContentsMargins (6, 12, 6, 12);
   bodyLayout->setSpacing (16);
   mk.body = body;
   // IC8TEM-Claude (5/12, colonna destra): parte principale e colonna delle schede in un divisore con la
@@ -5404,7 +5406,7 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
   if (auto * bl = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr)
     {
-      QMargins const bm = compactBars ? QMargins {12, 6, 12, 6} : QMargins {16, 12, 16, 12};
+      QMargins const bm = compactBars ? QMargins {4, 6, 4, 6} : QMargins {6, 12, 6, 12};   // voce 20 (8/12)
       if (bl->contentsMargins () != bm) bl->setContentsMargins (bm);
     }
   for (auto * l : {mk.leftLayout, mk.rightLayout})

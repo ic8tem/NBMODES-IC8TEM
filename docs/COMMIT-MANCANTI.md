@@ -146,12 +146,12 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 |---|---|---|---|
 | 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
 | 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
-| 20 | Margini vuoti ai lati di Attività di banda | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
+| 20 | ~~Margini vuoti ai lati di Attività di banda~~ FATTA 8/12 (cloud-claude): margini laterali del corpo 6 px (4 con la fascia compatta) invece di 16/12 — **in compilazione**, collaudo a vista | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
 | 21 | C15: fonte secondaria dei locatori VHF (vhf.csv) | media | `widgets/NbmG7.*` (`Call3Index`, `G7Locator`) |
 | 25 | F2 Doppler EME: confronto numerico con MSHV-IC8TEM | media | `widgets/astro.cpp` `astroUpdate`, `tests/unit/common/test_astro.cpp` |
-| 26 | F3 Tx Shift fino a ±999,999 MHz | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
+| 26 | ~~F3 Tx Shift fino a ±999,999 MHz~~ FATTA 8/12 (cloud-claude): passi di 1 kHz, frequenza di TX vera al posto di «N/A Tx Shift!» — **in compilazione**, collaudo a vista (EME) | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
 | 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
-| 28 | V1 impostazioni che non perdono chiavi (verifica) | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
+| 28 | ~~V1 impostazioni che non perdono chiavi (verifica)~~ FATTA 7/12 (`test_nbm_settings_keep_keys`) — **in compilazione 8/12** | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
 | 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere — resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
@@ -186,7 +186,7 @@ e, dove serve, sul PC vecchio).
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
 | 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
-| 22 | T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5 | breve | `widgets/NbmWideWatch.cpp` `onDecoded`, `Audio/NbmSdrInput.cpp` `applyDial` |
+| 22 | ~~T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5~~ FATTA 8/12 (cloud-claude): righe doppie (7/12) + campo Frequenze che capisce «7.074.000», «14074 kHz», «18.100MHz», «21074000», «24,915», «28.074FT4» e dice cosa non ha capito (log 5/12: 5 scritte, 4 accettate, fuori banda 0) — **in compilazione** | breve | `widgets/NbmWideModes.hpp` `parseDials`, `widgets/NbmWideWatch.cpp` |
 | 23 | #12 riconoscitore MS a priori | lunga | `widgets/mainwindow_nbmlayout.cpp` (`MshvEngine::decoded`), `widgets/mainwindow.cpp` `nbmFastDecodeLine` |
 | 24 | N5 decodifiche false nei modi MS | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |

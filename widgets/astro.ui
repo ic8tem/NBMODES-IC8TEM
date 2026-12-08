@@ -265,7 +265,7 @@
          <item row="4" column="0" colspan="2">
           <layout class="QHBoxLayout" name="horizontalLayout_sf2" stretch="0,0">
            <item>
-            <widget class="QSpinBox" name="sbibShift">
+            <widget class="QDoubleSpinBox" name="sbibShift">
              <property name="minimumSize">
               <size>
                <width>0</width>
@@ -284,17 +284,20 @@
              <property name="prefix">
               <string>Tx Shift  </string>
              </property>
+             <property name="decimals">
+              <number>3</number>
+             </property>
              <property name="minimum">
-              <number>-30</number>
+              <double>-999.999000000000024</double>
              </property>
              <property name="maximum">
-              <number>30</number>
+              <double>999.999000000000024</double>
              </property>
              <property name="singleStep">
-              <number>1</number>
+              <double>0.001000000000000</double>
              </property>
              <property name="value">
-              <number>0</number>
+              <double>0.000000000000000</double>
              </property>
             </widget>
            </item>

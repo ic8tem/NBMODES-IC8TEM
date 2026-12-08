@@ -28,28 +28,72 @@ namespace nbm
 
     // campo Frequenze: "14.074, 14.080 FT4, 14.090 FT8+FT4" (anche separati solo da spazi, come prima).
     // Un numero apre un canale, le parole con un modo che lo seguono sono i suoi modi (vuoti = modo della finestra).
-    inline void parseDials (QString const& text, QList<double>& dialsHz, QList<QStringList>& modes)
+    // IC8TEM-Claude (8/12, voce 22 «Applica 4 su 5»: nel log 5/12 5 frequenze scritte, «4 frequenze» accettate e
+    // «fuori banda 0»: una frequenza scritta in un altro modo veniva scartata senza dirlo). Un pezzo di testo diventa
+    // MHz anche se scritto «7.074.000» (punti delle migliaia: Hz), «7074000» (da 1 milione in su: Hz), «14074 kHz»,
+    // «14.074MHz» o attaccato al modo («14.080FT4»: il resto va nei modi). false = non e' una frequenza.
+    inline bool parseMHz (QString const& token, double& mhz, QString& rest)
+    {
+      static QRegularExpression const re {R"(^(\d+(?:\.\d+)*)\s*(mhz|khz|hz)?(.*)$)", QRegularExpression::CaseInsensitiveOption};
+      auto const m = re.match (token);
+      if (!m.hasMatch ()) return false;
+      QString num = m.captured (1);
+      QString const unit = m.captured (2).toLower ();
+      rest = m.captured (3);
+      bool ok = false;
+      double v;
+      if (num.count ('.') > 1)
+        {
+          num.remove ('.');                 // punti delle migliaia: e' in Hz
+          v = num.toDouble (&ok) / 1e6;
+          if (unit == QLatin1String ("khz")) v *= 1e3;
+          else if (unit == QLatin1String ("mhz")) v *= 1e6;
+        }
+      else
+        {
+          v = num.toDouble (&ok);
+          if (unit == QLatin1String ("khz")) v /= 1e3;
+          else if (unit == QLatin1String ("hz") || (unit.isEmpty () && v >= 1e6)) v /= 1e6;
+        }
+      if (!ok) return false;
+      mhz = v;
+      return true;
+    }
+
+    // ignored (se c'e'): i pezzi che non sono ne' una frequenza ne' un modo, per dirlo a chi li ha scritti
+    inline void parseDials (QString const& text, QList<double>& dialsHz, QList<QStringList>& modes,
+                            QStringList * ignored = nullptr)
     {
       dialsHz.clear ();
       modes.clear ();
+      if (ignored) ignored->clear ();
       bool open = false;   // i modi valgono solo dopo una frequenza accettata
+      // virgola decimale all'italiana senza spazio dopo («14,074»): diventa un punto, non separa due frequenze
+      QString t0 = text;
+      t0.replace (QRegularExpression {R"((?<![\d.])(\d{1,4}),(\d{3})(?!\d))"}, QStringLiteral ("\\1.\\2"));
+      // unita' staccata dal numero («14074 kHz»): si attacca, se no il numero varrebbe MHz
+      t0.replace (QRegularExpression {R"((\d)\s+(mhz|khz|hz)\b)", QRegularExpression::CaseInsensitiveOption}, QStringLiteral ("\\1\\2"));
 #if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
-      auto const parts = text.split (QRegularExpression {"[,; ]+"}, Qt::SkipEmptyParts);
+      auto const parts = t0.split (QRegularExpression {"[,; ]+"}, Qt::SkipEmptyParts);
 #else
-      auto const parts = text.split (QRegularExpression {"[,; ]+"}, QString::SkipEmptyParts);
+      auto const parts = t0.split (QRegularExpression {"[,; ]+"}, QString::SkipEmptyParts);
 #endif
       for (auto const& t : parts)
         {
-          bool ok = false;
-          double const mhz = t.toDouble (&ok);
-          if (ok)
+          double mhz = 0;
+          QString rest;
+          if (parseMHz (t, mhz, rest))
             {
               open = mhz > 0.1;
               // a passi di 100 Hz: il testo (4 decimali) e la chiave dei modi salvati restano gli stessi
               if (open) {dialsHz << qRound64 (mhz * 1e4) * 100.0; modes << QStringList {};}
+              else if (ignored) *ignored << t;
+              if (open && !rest.isEmpty ()) modes.last () << parseModes (rest);
               continue;
             }
-          if (open) modes.last () << parseModes (t);
+          QStringList const pm = parseModes (t);
+          if (open && !pm.isEmpty ()) modes.last () << pm;
+          else if (pm.isEmpty () && ignored) *ignored << t;
         }
       for (auto& m : modes) m = parseModes (m.join ('+'));
     }

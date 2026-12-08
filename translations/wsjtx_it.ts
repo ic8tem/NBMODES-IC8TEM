@@ -26702,6 +26702,11 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Spot %1 to DXSummit…</source>
         <translation>Spot di %1 a DXSummit…</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>not understood: %1</source>
+        <translation>non capito: %1</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
