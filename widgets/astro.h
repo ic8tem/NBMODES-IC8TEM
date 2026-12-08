@@ -36,6 +36,7 @@ public:
       , dop {0}
       , width {0}
       , techo {0}
+      , dop00 {0}
     {}
     Correction (Correction const&) = default;
     Correction& operator = (Correction const&) = default;
@@ -52,6 +53,7 @@ public:
     double dop;
     double width;
     double techo;
+    double dop00;   // voce 27: Doppler della propria eco (Hz), sempre, anche con locatore DX
   };
 
   Correction astroUpdate(QDateTime const& t,
@@ -70,6 +72,14 @@ public:
   // voce 25: correzioni RX/TX (Hz) di un metodo di Doppler tracking, senza interfaccia
   static void dopplerCorrection (qint32 method, int dop, int dop00, int shift, bool echoMode,
                                  FrequencyDelta& rx, FrequencyDelta& tx);
+
+  // voce 27: arrotonda una correzione al passo della radio (al piu' vicino,
+  // simmetrico sui negativi) o la tronca verso zero (truncate true)
+  static FrequencyDelta roundToStep (FrequencyDelta x, int step, bool truncate);
+
+  // voce 27: dove cade la propria eco rispetto al tono trasmesso (Hz audio),
+  // date le correzioni RX/TX davvero date alla radio
+  static int echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx);
 
   bool doppler_tracking () const;
   bool bDither();

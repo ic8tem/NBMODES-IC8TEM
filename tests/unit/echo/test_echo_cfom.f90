@@ -11,10 +11,11 @@ program test_echo_cfom
 !   2. Own Echo a 10368 MHz: RX = sked + dop00, TX = sked, nDop = 0 -> 1500 Hz.
 !   3. Nessuna correzione a 144 MHz: eco a 1500 + dop00, nDop = dop00 -> dfreq ~ 0.
 !   4. CFOM con radio a passi di 100 e 10 Hz: le correzioni RX e TX arrotondate
-!      (come MainWindow::astroUpdate, negativi arrotondati verso lo zero) lasciano
-!      un resto (-45 Hz a passi di 100 Hz) che con nDop = 0 nessuno toglie:
-!      l'eco esce dalla finestra di avecho (oggi persa: solo stampa); con il
-!      resto in nDop si ritrova (controllato).
+!      al passo (come MainWindow::astroUpdate dopo la voce 27, al piu' vicino
+!      anche sui negativi) lasciano un resto di qualche decina di Hz.
+!      MainWindow ora lo passa in nDop (Astro::echoAudioOffset): l'eco si trova.
+!      Prima passava nDop = 0 e con 100/10 Hz l'eco usciva dalla finestra
+!      (stampato per confronto, non controllato).
 !   5. Media di 5 periodi a SNR basso: l'eco si trova solo mediando.
 
   implicit none
@@ -60,22 +61,21 @@ program test_echo_cfom
   call check(k.ge.3,'senza correzione: qualita'' troppo bassa')
   print '(a,f7.2,a,f6.1,a,i0)', 'Nessuna correzione 144 MHz: dfreq=',dfreq,' snr=',snrdb,' nqual=',k
 
-  ! 4. CFOM con radio a passi di 100 e di 10 Hz: arrotondamento come in
-  !    MainWindow::astroUpdate, (x+50)/100*100 e (x+5)/10*10 in interi (verso lo
-  !    zero anche per i negativi). Resto = TX + dop00 - RX.
+  ! 4. CFOM con radio a passi di 100 e di 10 Hz: arrotondamento al piu'
+  !    vicino come Astro::roundToStep (voce 27). Resto = TX + dop00 - RX.
   do k=1,2
      if(k.eq.1) then
-        rx=(dop00_10g/2+50)/100*100
-        tx=(-dop00_10g/2+50)/100*100
+        rx=nint(real(dop00_10g/2)/100.0)*100
+        tx=nint(real(-dop00_10g/2)/100.0)*100
      else
-        rx=(dop00_10g/2+5)/10*10
-        tx=(-dop00_10g/2+5)/10*10
+        rx=nint(real(dop00_10g/2)/10.0)*10
+        tx=nint(real(-dop00_10g/2)/10.0)*10
      endif
-     ! oggi: nDop = 0 con CFOM, il resto non si toglie (solo stampa)
+     ! prima della voce 27: nDop = 0 con CFOM (solo stampa, per confronto)
      call one_echo(1500.0+real(tx+dop00_10g-rx),0,-15.0,4.0,1,1,dfreq,snrdb,nqual_one)
      print '(a,i0,a,i0,a,f7.2,a,i0)', 'CFOM passi ',100/(10**(k-1)),' Hz, resto ', &
           tx+dop00_10g-rx,' Hz, nDop=0: dfreq=',dfreq,' nqual=',nqual_one
-     ! con il resto in nDop l'eco torna nella finestra di avecho
+     ! ora: MainWindow passa il resto in nDop e l'eco torna nella finestra
      call one_echo(1500.0+real(tx+dop00_10g-rx),tx+dop00_10g-rx,-15.0,4.0,1,1,dfreq,snrdb,nqual_avg)
      print '(a,i0,a,f7.2,a,i0)', 'CFOM passi ',100/(10**(k-1)),' Hz, nDop=resto: dfreq=',dfreq, &
           ' nqual=',nqual_avg

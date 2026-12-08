@@ -1211,6 +1211,7 @@ private:
   double  m_s6;
   double  m_fDither {0.};
   double  m_fAudioShift {0.};
+  int     m_echoAudioOffset {0};   // voce 27: scarto audio della propria eco con CFOM
   double  m_skedFreq {1296.065};
 
   float   m_DTtol;

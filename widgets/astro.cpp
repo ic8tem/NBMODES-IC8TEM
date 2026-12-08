@@ -298,6 +298,7 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
   ui_->text_label->setText(message);
 
   Correction correction;
+  correction.dop00=m_dop00;
   correction.dop=m_dop00;
   correction.width=width1;
   if(hisgrid!="" and !bAuto) {
@@ -589,4 +590,20 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
       tx = shift;
       rx = 0;
   }
+}
+
+Astro::FrequencyDelta Astro::roundToStep (FrequencyDelta x, int step, bool truncate)
+{
+  if (step <= 0) return x;
+  if (truncate) return x / step * step;            // verso zero, come prima
+  FrequencyDelta const half = step / 2;
+  // prima era (x + half) / step * step: sui negativi la divisione intera
+  // tronca verso zero e -130 diventava 0 invece di -100
+  return (x >= 0 ? (x + half) / step : -((-x + half) / step)) * step;
+}
+
+int Astro::echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx)
+{
+  // l'eco torna alla frequenza TX + dop00; la radio ascolta a RX
+  return qRound (dop00 + tx - rx);
 }
