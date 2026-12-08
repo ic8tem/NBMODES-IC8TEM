@@ -468,7 +468,11 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   format.setFont (char_font_);
   format.clearBackground ();
   block_format.clearBackground ();
-  if (bg.isValid ())
+  // IC8TEM-Claude (8/12, IC8TEM: immagine di JTDX 2.2.160 rc9, «copia questo come impilaggio delle righe, dei
+  // caratteri e dei colori»): nelle righe stile JTDX lo sfondo copre la riga solo fino al carattere di controllo;
+  // carattere di controllo e paese restano sul fondo del pannello. Le altre righe colorano tutto il blocco.
+  bool const nbmRowUpToMarker = m_nbmMarkerAt > 0 && bg.isValid ();
+  if (bg.isValid () && !nbmRowUpToMarker)
     {
       block_format.setBackground (bg);
     }
@@ -601,6 +605,15 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           QTextCharFormat df;
           df.setForeground (nbm::workedStyle ().myCallColor);
           dc.mergeCharFormat (df);
+        }
+      if (nbmRowUpToMarker && m_nbmMarkerAt < block.length ())
+        {
+          QTextCursor rc {block};
+          rc.setPosition (block.position ());
+          rc.setPosition (block.position () + m_nbmMarkerAt, QTextCursor::KeepAnchor);
+          QTextCharFormat rf;
+          rf.setBackground (bg);
+          rc.mergeCharFormat (rf);
         }
       if (m_nbmMarkerAt >= 0 && m_nbmMarkerAt < block.length () - 1 && m_nbmMarkerBg.isValid ())
         {
@@ -1320,13 +1333,21 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                            m_nbmSepLen > 0 ? m_nbmSepLen + m_config->align_steps () : -1);
       message = st.text;
       m_nbmMarkerAt = st.marker;
-      m_nbmMarkerBg = bg;
-      // IC8TEM-Claude (8/12): riga senza sfondo: il colore della novita' va nel carattere di controllo, al posto
-      // del segno a fine riga (che col pallino di JTDX sarebbe un doppione)
-      if (!bg.isValid () && m_nbmMarkColor.isValid ())
+      // IC8TEM-Claude (8/12, immagine di JTDX 2.2.160 rc9): un solo colore per riga, in due posti diversi.
+      //  - CQ, 73, RR73: il colore riempie la riga fino al carattere di controllo, che resta bianco;
+      //    grassetto se e' una novita' (nominativo nuovo grigio, quadrato nuovo su banda azzurro), normale sul
+      //    verde del gia' lavorato;
+      //  - gli altri messaggi (rapporti, locatori): riga bianca e carattere normale, il colore va solo nel
+      //    carattere di controllo davanti al paese.
+      // Le righe col mio nominativo e quelle trasmesse restano colorate per intero.
+      m_nbmMarkerBg = QColor {};
+      if (!nbmCq73Line && !nbmMyCallLine && !nbmTxLine)
         {
-          m_nbmMarkerBg = m_nbmMarkColor;
+          m_nbmMarkerBg = bg.isValid () ? bg : m_nbmMarkColor;
+          bg = QColor {};
           m_nbmMarkColor = QColor {};
+          m_nbmBold = false;
+          m_nbmStrike = m_nbmUnderline = false;
         }
       m_nbmCompact = st.compact;
       // Show DX: fino alla fine del paese (prima della sigla a priori, se c'e')
