@@ -188,6 +188,21 @@ Los colores siguen a JTDX: **el color siempre se aplica a toda la línea**.
 
 El orden de prioridad y los colores se cambian en **Ajustes › Colores**, para todas las bandas o por grupos (HF, VHF, UHF, Up).
 
+### Tema oscuro: líneas grises y líneas en negrita
+
+En los temas oscuros el texto normal es casi blanco, por eso el gris y la negrita se notan más que con el tema claro. No son fallos: dicen qué es la línea.
+
+- **Gris** (color «otros mensajes estándar», #9eb3a9 por defecto en el tema oscuro, se cambia en Ajustes › Notificaciones):
+  - **tu DX** (el indicativo del campo DX) está en QSO con otra estación: sus líneas pasan a gris, así ves que está ocupado y que no hay que pulsarlas;
+  - con **«colorear cada línea»** activado, todas las líneas de QSO entre otros (reportes, R-xx, RR73) que no son CQ o 73;
+  - las **decodificaciones dudosas** (a priori con «?»), en el color «dudoso».
+- **Negrita**:
+  - los mensajes **para ti** (tu indicativo primero), en el color «mi indicativo» (verde claro en el tema oscuro, rojo oscuro en el claro), como en JTDX;
+  - con «colorear cada línea», las líneas que traen una **novedad** (DXCC, cuadrícula, prefijo o indicativo nuevos): la negrita se mantiene aunque el color de la novedad esté solo en el carácter del punto.
+
+Las líneas CQ y 73 tienen el color de texto «CQ» (casi blanco en el tema oscuro, negro en el claro) y el fondo de la novedad, si la hay.
+
+
 ## Trabajado por grupo de bandas
 
 En la tarjeta Filtros, **«Trabajado = todo el grupo de bandas»**: un indicativo trabajado en una banda del grupo (HF 1,8–28 MHz, o desde 50 MHz) cuenta como trabajado en todas. Desde 50 MHz un DXCC o cuadrícula nuevos en la banda siguen por trabajar.

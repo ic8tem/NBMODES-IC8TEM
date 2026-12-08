@@ -188,6 +188,21 @@ I colori seguono JTDX: **il colore riguarda sempre l'intera riga**.
 
 Ordine di priorità e colori si cambiano in **Impostazioni › Colori**, per tutte le bande o per gruppi (HF, VHF, UHF, Up).
 
+### Tema scuro: righe grigie e righe in grassetto
+
+Nei temi scuri il testo normale è quasi bianco, per cui il grigio e il grassetto si notano di più che col tema chiaro. Non sono difetti: dicono che cosa è la riga.
+
+- **Grigio** (colore «altri messaggi standard», #9eb3a9 di serie nel tema scuro, si cambia in Impostazioni › Notifiche):
+  - il **tuo DX** (il nominativo nel campo DX) sta facendo QSO con un'altra stazione: le sue righe vanno in grigio, così vedi che è occupato e che non sono da cliccare;
+  - con **«colora ogni riga»** acceso, tutte le righe di QSO fra altri (rapporti, R-xx, RR73) che non sono CQ o 73;
+  - le **decodifiche incerte** (a priori con «?»), nel colore «incerto».
+- **Grassetto**:
+  - i messaggi **per te** (il tuo nominativo per primo), nel colore «mio nominativo» (verde chiaro nel tema scuro, rosso scuro nel tema chiaro), come in JTDX;
+  - con «colora ogni riga» acceso, le righe che portano una **novità** (DXCC, quadrato, prefisso o nominativo nuovi): il grassetto resta anche quando il colore della novità sta solo nel carattere col pallino.
+
+Le righe CQ e 73 hanno il testo «CQ» (quasi bianco nel tema scuro, nero nel tema chiaro) e lo sfondo della novità, se c'è.
+
+
 ## Lavorato per gruppo di bande
 
 Nella scheda Filtri, **«Lavorato = tutto il gruppo di bande»**: un nominativo lavorato su una banda del gruppo (HF 1,8–28 MHz, oppure da 50 MHz in su) conta come lavorato su tutte. Da 50 MHz in su un DXCC o un quadrato nuovo sulla banda resta comunque da lavorare.

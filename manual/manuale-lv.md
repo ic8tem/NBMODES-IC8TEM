@@ -188,6 +188,21 @@ Krāsas ir kā JTDX: **krāsa vienmēr attiecas uz visu rindu**.
 
 Prioritāšu secību un krāsas maina izvēlnē **Iestatījumi › Krāsas**, visām joslām vai pa grupām (HF, VHF, UHF, Up).
 
+### Tumšā tēma: pelēkas un treknas rindas
+
+Tumšajās tēmās parastais teksts ir gandrīz balts, tāpēc pelēkais un treknraksts pamanās vairāk nekā gaišajā tēmā. Tās nav kļūdas: tās parāda, kas ir rinda.
+
+- **Pelēks** (krāsa «citi standarta ziņojumi», tumšajā tēmā pēc noklusējuma #9eb3a9, maina Iestatījumi › Paziņojumi):
+  - **tavs DX** (izsaukuma signāls DX laukā) veic QSO ar citu staciju: viņa rindas kļūst pelēkas, redzi, ka viņš ir aizņemts un uz tām nav jāklikšķina;
+  - ar ieslēgtu **«krāsot katru rindu»** visas citu savstarpējo QSO rindas (atskaites, R-xx, RR73), kas nav CQ vai 73;
+  - **nedrošas dekodēšanas** (a priori ar «?»), krāsā «nedrošs».
+- **Treknraksts**:
+  - ziņojumi **tev** (tavs izsaukuma signāls pirmais), krāsā «mans izsaukuma signāls» (tumšajā tēmā gaiši zaļš, gaišajā tumši sarkans), kā JTDX;
+  - ar «krāsot katru rindu» rindas ar **jaunumu** (jauns DXCC, lokators, prefikss vai izsaukuma signāls): treknraksts paliek arī tad, ja jaunuma krāsa ir tikai rakstzīmē ar punktu.
+
+CQ un 73 rindām ir teksta krāsa «CQ» (tumšajā tēmā gandrīz balta, gaišajā melna) un jaunuma fons, ja tāds ir.
+
+
 ## Nostrādāts pēc joslu grupas
 
 Kartītē Filtri **«Nostrādāts = visa joslu grupa»**: izsaukuma signāls, kas nostrādāts vienā grupas joslā (HF 1,8–28 MHz vai no 50 MHz uz augšu), skaitās nostrādāts visās. No 50 MHz uz augšu jauns DXCC vai kvadrāts joslā joprojām paliek nostrādājams.

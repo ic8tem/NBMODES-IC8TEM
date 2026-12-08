@@ -188,6 +188,21 @@ Colors follow JTDX: **the color always applies to the whole line**.
 
 Priority order and colors are changed in **Settings › Colors**, for all bands or by groups (HF, VHF, UHF, Up).
 
+### Dark theme: grey lines and bold lines
+
+In the dark themes normal text is almost white, so grey and bold stand out more than in the light theme. They are not faults: they tell you what the line is.
+
+- **Grey** (colour «other standard messages», #9eb3a9 by default in the dark theme, changed in Settings › Notifications):
+  - **your DX** (the call in the DX field) is in a QSO with another station: his lines turn grey, so you see he is busy and they are not to be clicked;
+  - with **«colour every line»** on, every line of QSOs between others (reports, R-xx, RR73) that is not CQ or 73;
+  - **uncertain decodes** (a priori with «?»), in the «uncertain» colour.
+- **Bold**:
+  - messages **for you** (your call first), in the «my call» colour (light green in the dark theme, dark red in the light theme), as in JTDX;
+  - with «colour every line» on, lines that bring something **new** (new DXCC, grid, prefix or call): the bold stays even when the colour of the novelty is only in the character with the dot.
+
+CQ and 73 lines have the «CQ» text colour (almost white in the dark theme, black in the light theme) and the background of the novelty, if any.
+
+
 ## Worked by band group
 
 In the Filters card, **«Worked = whole band group»**: a callsign worked on one band of the group (HF 1.8–28 MHz, or from 50 MHz up) counts as worked on all of them. From 50 MHz up a new DXCC or grid on the band still remains to be worked.

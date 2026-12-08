@@ -188,6 +188,21 @@ Kolory są jak w JTDX: **kolor zawsze dotyczy całej linii**.
 
 Kolejność priorytetów i kolory zmienia się w **Ustawienia › Kolory**, dla wszystkich pasm albo grupami (HF, VHF, UHF, Up).
 
+### Ciemny motyw: szare i pogrubione wiersze
+
+W ciemnych motywach zwykły tekst jest prawie biały, więc szarość i pogrubienie rzucają się w oczy bardziej niż w jasnym motywie. To nie są błędy: mówią, czym jest wiersz.
+
+- **Szary** (kolor «inne standardowe wiadomości», domyślnie #9eb3a9 w ciemnym motywie, zmiana w Ustawienia › Powiadomienia):
+  - **twój DX** (znak w polu DX) prowadzi QSO z inną stacją: jego wiersze stają się szare, widzisz, że jest zajęty i nie trzeba ich klikać;
+  - przy włączonym **«koloruj każdy wiersz»** wszystkie wiersze QSO między innymi (raporty, R-xx, RR73), które nie są CQ ani 73;
+  - **niepewne dekodowania** (a priori z «?»), w kolorze «niepewne».
+- **Pogrubienie**:
+  - wiadomości **do ciebie** (twój znak pierwszy), w kolorze «mój znak» (jasnozielony w ciemnym motywie, ciemnoczerwony w jasnym), jak w JTDX;
+  - przy «koloruj każdy wiersz» wiersze z **nowością** (nowy DXCC, lokator, prefiks lub znak): pogrubienie zostaje, nawet gdy kolor nowości jest tylko w znaku z kropką.
+
+Wiersze CQ i 73 mają kolor tekstu «CQ» (prawie biały w ciemnym motywie, czarny w jasnym) i tło nowości, jeśli jest.
+
+
 ## Zrobione według grupy pasm
 
 W karcie Filtry **«Zrobione = cała grupa pasm»**: znak zrobiony na jednym paśmie grupy (KF 1,8–28 MHz albo od 50 MHz w górę) liczy się jako zrobiony na wszystkich. Od 50 MHz w górę nowe DXCC lub lokator na paśmie nadal pozostaje do zrobienia.

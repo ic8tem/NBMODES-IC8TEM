@@ -188,6 +188,21 @@ A színek a JTDX-hez igazodnak: **a szín mindig az egész sorra vonatkozik**.
 
 A prioritási sorrend és a színek a **Beállítások › Színek** alatt változtathatók, minden sávra vagy csoportonként (HF, VHF, UHF, Up).
 
+### Sötét téma: szürke és félkövér sorok
+
+A sötét témákban a normál szöveg majdnem fehér, ezért a szürke és a félkövér jobban feltűnik, mint a világos témában. Ezek nem hibák: azt mutatják, mi a sor.
+
+- **Szürke** (az «egyéb szabványos üzenetek» színe, sötét témában alapból #9eb3a9, a Beállítások › Értesítések alatt módosítható):
+  - **a DX-ed** (a DX mezőben lévő hívójel) egy másik állomással forgalmaz: a sorai szürkék lesznek, így látod, hogy foglalt, és nem kell rájuk kattintani;
+  - bekapcsolt **«minden sor színezése»** mellett a mások közötti QSO-k minden sora (riportok, R-xx, RR73), ami nem CQ vagy 73;
+  - a **bizonytalan dekódolások** (a priori «?» jellel), a «bizonytalan» színben.
+- **Félkövér**:
+  - a **neked szóló** üzenetek (a hívójeled az első), a «saját hívójel» színében (sötét témában világoszöld, világosban sötétpiros), mint a JTDX-ben;
+  - «minden sor színezése» mellett az **újdonságot** hozó sorok (új DXCC, lokátor, prefixum vagy hívójel): a félkövér akkor is megmarad, ha az újdonság színe csak a pöttyös karakterben látszik.
+
+A CQ és 73 soroknak «CQ» szövegszíne van (sötét témában majdnem fehér, világosban fekete), és ha van, az újdonság háttere.
+
+
 ## Sávcsoport szerinti QSO
 
 A Szűrők kártyán **«QSO = az egész sávcsoport»**: a csoport egyik sávján (HF 1,8–28 MHz vagy 50 MHz-től felfelé) megdolgozott hívójel mindegyiken megdolgozottnak számít. 50 MHz-től felfelé egy új DXCC vagy lokátornégyzet a sávon továbbra is megdolgozandó marad.

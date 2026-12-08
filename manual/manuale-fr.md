@@ -188,6 +188,21 @@ Les couleurs suivent JTDX : **la couleur s'applique toujours à toute la ligne**
 
 L'ordre de priorité et les couleurs se changent dans **Paramètres › Couleurs**, pour toutes les bandes ou par groupes (HF, VHF, UHF, Up).
 
+### Thème sombre : lignes grises et lignes en gras
+
+Dans les thèmes sombres le texte normal est presque blanc, donc le gris et le gras se remarquent davantage qu'avec le thème clair. Ce ne sont pas des défauts : ils disent ce qu'est la ligne.
+
+- **Gris** (couleur « autres messages standard », #9eb3a9 par défaut dans le thème sombre, modifiable dans Paramètres › Notifications) :
+  - **ton DX** (l'indicatif du champ DX) est en QSO avec une autre station : ses lignes passent en gris, tu vois qu'il est occupé et qu'il ne faut pas cliquer dessus ;
+  - avec **« colorer chaque ligne »** activé, toutes les lignes de QSO entre d'autres (reports, R-xx, RR73) qui ne sont pas CQ ou 73 ;
+  - les **décodages incertains** (a priori avec « ? »), dans la couleur « incertain ».
+- **Gras** :
+  - les messages **pour toi** (ton indicatif en premier), dans la couleur « mon indicatif » (vert clair en thème sombre, rouge foncé en thème clair), comme dans JTDX ;
+  - avec « colorer chaque ligne », les lignes qui apportent une **nouveauté** (DXCC, carré, préfixe ou indicatif nouveau) : le gras reste même quand la couleur de la nouveauté n'est que dans le caractère au point.
+
+Les lignes CQ et 73 ont la couleur de texte « CQ » (presque blanc en thème sombre, noir en thème clair) et le fond de la nouveauté, s'il y en a une.
+
+
 ## Contacté par groupe de bandes
 
 Dans la carte Filtres, **«Contacté = groupe de bandes entier»** : un indicatif contacté sur une bande du groupe (HF 1,8–28 MHz, ou à partir de 50 MHz) compte comme contacté sur toutes. À partir de 50 MHz un nouveau DXCC ou carré sur la bande reste à contacter.

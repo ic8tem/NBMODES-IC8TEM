@@ -188,6 +188,21 @@ Boje su kao u JTDX-u: **boja se uvijek odnosi na cijeli red**.
 
 Redoslijed prioriteta i boje mijenjaju se u **Postavke › Boje**, za sve opsege ili po skupinama (HF, VHF, UHF, Up).
 
+### Tamna tema: sivi redovi i podebljani redovi
+
+U tamnim temama običan tekst je gotovo bijel, pa se sivo i podebljano više primjećuju nego u svijetloj temi. To nisu greške: govore što je red.
+
+- **Sivo** (boja «ostale standardne poruke», zadano #9eb3a9 u tamnoj temi, mijenja se u Postavke › Obavijesti):
+  - **tvoj DX** (pozivni znak u polju DX) radi QSO s drugom stanicom: njegovi redovi postaju sivi, vidiš da je zauzet i da ih ne treba kliknuti;
+  - s uključenim **«oboji svaki red»**, svi redovi QSO-a između drugih (raporti, R-xx, RR73) koji nisu CQ ili 73;
+  - **nesigurna dekodiranja** (a priori s «?»), u boji «nesigurno».
+- **Podebljano**:
+  - poruke **za tebe** (tvoj pozivni znak prvi), u boji «moj pozivni znak» (svijetlozelena u tamnoj temi, tamnocrvena u svijetloj), kao u JTDX-u;
+  - s «oboji svaki red», redovi koji donose **novost** (novi DXCC, lokator, prefiks ili pozivni znak): podebljanje ostaje i kad je boja novosti samo u znaku s točkom.
+
+CQ i 73 redovi imaju boju teksta «CQ» (gotovo bijela u tamnoj temi, crna u svijetloj) i pozadinu novosti, ako je ima.
+
+
 ## Odrađeno po skupini opsega
 
 U kartici Filtri, **«Odrađeno = cijela skupina opsega»**: pozivni znak odrađen na jednom opsegu skupine (HF 1,8–28 MHz ili od 50 MHz naviše) računa se kao odrađen na svima. Od 50 MHz naviše novi DXCC ili lokator na opsegu i dalje ostaje za odraditi.
