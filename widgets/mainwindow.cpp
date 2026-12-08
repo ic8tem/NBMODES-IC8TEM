@@ -3833,7 +3833,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   MessageFilterLogic::FilterContext ctx;
   ctx.entityView = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
   ctx.specOp = m_specOp;
-  ctx.bypass = ui->cbBypass->isChecked();
+  // IC8TEM-Claude (8/12, IC8TEM: «deve scrivere tutto nella finestra principale, senza scuse o altro. se è un problema di
+  // filtri presenti, li disabiliti di default»): nei modi meteor scatter ogni riga passa, come con «Bypass» acceso:
+  // niente filtri di parole, territori, continenti, gia' lavorati, lavorati oggi, esclusi, solo LoTW
+  bool const msAll = nbmIsMsMode ();
+  ctx.bypass = ui->cbBypass->isChecked() || msAll;
   ctx.filtersForWord2 = m_config.filters_for_word2();
   ctx.filtersForWaitAndPounceOnly = m_config.filters_for_Wait_and_Pounce_only();
   ctx.alwaysPass = m_config.AlwaysPass();
@@ -3880,12 +3884,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       QString deCall;
       QString deGrid;
       decodedtext.deCallAndGrid(/*out*/deCall,deGrid);
-      if (ui->actionHideIgnored->isChecked() && !ui->cbBypass->isChecked() && nbm_ignore_has(ignoreList, deCall)) filtered = true;
-      if (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () && !ui->cbBypass->isChecked ()
+      if (ui->actionHideIgnored->isChecked() && !(ui->cbBypass->isChecked() || msAll) && nbm_ignore_has(ignoreList, deCall)) filtered = true;
+      if (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () && !(ui->cbBypass->isChecked () || msAll)
           && !deCall.isEmpty () && !deCall.startsWith ('<')
           && !decodedtext.string ().contains (' ' + m_config.my_callsign () + ' ')
           && !nbmIsLotwUser (deCall)) filtered = true;
-      if (ui->actionHideToday->isChecked() && !ui->cbBypass->isChecked() && !nbmIsMsMode () && (
+      if (ui->actionHideToday->isChecked() && !(ui->cbBypass->isChecked() || msAll) && !nbmIsMsMode () && (
             txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
             or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
          filtered = true;
@@ -19275,7 +19279,9 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
 {
   if (m_mode == "FT8" || m_mode == "FT4") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
-  if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
+  // IC8TEM-Claude (8/12): nei modi meteor scatter i filtri DXCC/quadrati/continenti non tolgono righe (IC8TEM: «deve scrivere
+  // tutto nella finestra principale»)
+  if (!nbmIsMsMode () && m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
