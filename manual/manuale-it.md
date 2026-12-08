@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manuale d'uso"
-subtitle: "Versione 1.4.0 · dicembre 2026"
+subtitle: "Versione 1.4.2 · dicembre 2026"
 lang: it
 toc-title: "Indice"
 ---
@@ -25,6 +25,20 @@ In breve, rispetto a WSJT-X trovi:
 Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…** mostra una finestra con l'indice cliccabile, la ricerca (Ctrl+F) e il pulsante **Apri il PDF** per stamparlo.
 
 > **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa.
+
+# Novità della 1.4.1 e della 1.4.2
+
+- **Decodifiche in stile JTDX**: il DT positivo e quello negativo stanno nella stessa colonna; il carattere col pallino LoTW va subito dopo la riga grigia del periodo; poi il paese e la sigla a priori (a1…a9, (L)). Una novità (DXCC, quadrato, prefisso, nominativo) colora lo sfondo di tutta la riga, in grassetto.
+- **Vista compatta**: frequenza, orologio e «TX 00/30» solo nella fascia in alto; i sei pulsanti grandi in una griglia 2×3; Tx1–Tx6 stretti con Vol RX, AGC, Vol TX e livello in colonna alla loro destra; pulsante **Filtri** accanto a «TX 00/30» (clic = filtri accesi/spenti, verde = accesi; tasto destro = finestra dei filtri).
+- **Vista normale**: quando non c'è posto accanto ai pulsanti grandi, i volumi vanno in colonna a destra di Tx1–Tx6. Pulsanti grandi più piccoli (10 pt) e margini laterali più stretti.
+- **Tema «Malva»** in *Vista › Tema*.
+- **FT8 come JTDX 2.2.160**: compensazione AGC (*Decodifica › Compensazione AGC FT8*, spenta di serie: accenderla solo con l'AGC della radio acceso) e DT center automatico.
+- **Multi Answer**: con più RR73 che slot si registrano solo i QSO il cui RR73 va davvero in aria.
+- **CALL3.TXT**: un solo file con 1.324.009 nominativi (fonti scaricate, locatori fissi dai log di IC8TEM, vhf.csv, call3 di JTDX) e il cluster **DM4X** che corregge i locatori dichiarati dalle stazioni.
+- **FT8 Activity**: giorno e orario in UTC, estratto ADIF da inviare a fine serata o alla chiusura, locatore dal confronto di più fonti (vedi il capitolo FT8 Activity).
+- **Ascolto a banda larga**: il campo Frequenze accetta anche «7.074.000», «14074 kHz», «28.074FT4» e dice cosa non ha capito.
+- **EME**: Tx Shift fino a ±999,999 MHz a passi di 1 kHz, con la frequenza di TX vera.
+- **Linux**: pacchetti per Arch Linux ARM (aarch64) e Arch/Manjaro/EndeavourOS (x86_64), installatore (`sudo pacman -U …`) o archivio da usare senza installare (`./nbmodes.sh`).
 
 # Installazione e primo avvio
 
@@ -285,8 +299,9 @@ Per la serata di **ft8activity.it**: **Accessori › FT8/FT4 › Wednesday FT8 A
 - All'accensione scegli l'**ora d'inizio della serata**: i QSO precedenti non contano come già lavorati. Il log non viene modificato.
 - Un solo slot, niente SMSG. Il tabellone conta QSO, moltiplicatori (quadrati a 4 caratteri) e punteggio.
 - All'attivazione NBMODES controlla **CALL3.TXT** e avvia tutti gli aggiornamenti (LoTW, CALL3, locatori mancanti da G7VRD) con un riepilogo.
-- È un evento del mercoledì: se all'avvio è accesa ma non è mercoledì, resta spenta per quel giorno e torna da sola il mercoledì dopo.
-- In **Opzioni FT8 Activity…** puoi confinarla negli orari: a fine orario si ferma da sola e mostra il riassunto della sessione.
+- **Giorno e orario** (*Opzioni FT8 Activity…*): consigliato sempre **mercoledì 17:00–21:00 UTC**, che è anche l'impostazione di serie; si possono scegliere altri giorni e orari, sempre in UTC. Se all'avvio è accesa ma non è il giorno scelto, resta spenta per quel giorno e torna da sola la volta dopo.
+- **Estratto ADIF da inviare**: a fine orario compare il riassunto della serata con la domanda «Vuoi l'estratto ADIF del log da inviare?»; la stessa domanda è una casella del popup di chiusura del programma. Rispondendo sì scegli dove salvarlo (`FT8Activity_<data>_<nominativo>.adi`) e il file si apre. Con «Ferma FT8 Activity da sola a fine orario» si ferma anche il tabellone.
+- **Locatore del QSO**: con l'attività accesa il locatore registrato viene dal confronto delle fonti, in quest'ordine: decodifiche, chat ON4KST (se sei collegato), PSK Reporter, cluster DM4X. Una fonte più bassa può solo precisare il locatore a 6 caratteri nello stesso quadrato. Il confronto è nel registro dettagliato (righe «FT8 Activity, locatore»).
 
 # Meteor scatter
 
@@ -337,6 +352,8 @@ Sulle righe dei modi MS compaiono gli **angoli degli hot spot** A e B (azimut di
 ## DX cluster
 
 **Accessori › Chat & Cluster › DX cluster…**: finestra con filtri per banda e modo; clic = QSY e DX call, doppio clic = chiamata. Dal tasto destro su una decodifica puoi mandare uno spot al cluster o su DXSummit (sempre con conferma).
+
+**Cluster DM4X** (dm4x.ddns.net:8500, spot di PSK Reporter): si collega da solo quando la sottolineatura PSK Reporter è accesa, col tuo nominativo e «-7». Chi ti spotta viene sottolineato in giallo subito, per 30 minuti; il locatore a 6 caratteri dichiarato da chi spotta corregge CALL3.TXT. Collegamento atteso fino a 60 s, nuovi tentativi da 60 s in su.
 
 ## Chi mi sente e avviso tropo/Es
 
@@ -401,7 +418,7 @@ Dallo stesso flusso I/Q NBMODES può ascoltare **due frequenze insieme** (per es
 - **QRZ Logbook e Club Log**: *File › Log › Caricamento del log (QRZ, Club Log)*. A fine QSO il QSO viene caricato; le credenziali restano nel portachiavi; se un invio fallisce resta in coda.
 - **Opzioni da JTDX** (spente di serie): distanza nel commento del QSO, doppio clic che copia il nominativo, DX Call e Grid vuoti all'uscita.
 - **Bande programmate FT8**: una tabella di 24 ore UTC con la banda per ogni ora; il cambio non avviene mai durante TX o QSO.
-- **CALL3.TXT e LoTW**: *File › Liste e database* aggiorna CALL3.TXT e la lista LoTW, anche ogni giorno, e completa i locatori mancanti con G7VRD.
+- **CALL3.TXT e LoTW**: *File › Liste e database* aggiorna CALL3.TXT e la lista LoTW, anche ogni giorno, e completa i locatori mancanti con G7VRD. Il CALL3.TXT installato col programma contiene già i locatori fissi dei log di IC8TEM (blocco `// [NBMODES-FISSI]`), vhf.csv e il call3 di JTDX; al primo avvio di una versione nuova il tuo CALL3.TXT si riscrive una volta (il precedente resta in CALL3.bak). Le tue voci a mano restano sopra tutto.
 - **Locatori cambiati**: quando una stazione trasmette un locatore diverso da CALL3 per almeno 3 periodi in 2 minuti diversi, NBMODES lo aggiorna. Una piccola rete impara dagli esiti veri e può solo diventare più severa.
 
 # Strumenti di controllo
