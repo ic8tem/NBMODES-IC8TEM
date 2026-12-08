@@ -235,6 +235,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPskHeard.cpp
   widgets/NbmPskValidate.cpp
   widgets/NbmApFilter.cpp
+  widgets/NbmMsPriori.cpp
   widgets/NbmApPskQuery.cpp
   widgets/NbmApBenchmark.cpp
   widgets/NbmKstChat.cpp
@@ -284,6 +285,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_collaudo.cpp
   widgets/mainwindow_late.cpp
   widgets/mainwindow_apfilter.cpp
+  widgets/mainwindow_mspriori.cpp
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/NbmImport.cpp

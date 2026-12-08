@@ -5,6 +5,7 @@
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
+#include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
 #include "NbmG7.hpp"
 #include "NbmMaLogic.hpp"
 #include "NbmGpu.hpp"
@@ -3829,6 +3830,23 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
 
+  // IC8TEM-Claude (8/12, voce 23 = #12, IC8TEM: «mostrata, segnata, no auto-seq»): riconoscitore MS a priori. La riga
+  // si confronta coi nominativi candidati (DX del QSO, attivi su PSKReporter, CALL3 locale); i pezzi di testo dei modi
+  // a caratteri si completano («?IC8TEM»). Una riga dubbia si mostra sempre (voce 74), in grigio con «?», ma non
+  // comanda auto-sequenza, risposta automatica e Wait, e non va a PSKReporter. Il segno vale solo per questa riga
+  bool nbmMsDoubt = false;
+  nbm::msPrioriMark () = {};
+  struct NbmMsMarkReset {~NbmMsMarkReset () {nbm::msPrioriMark () = {};}} nbmMsMarkReset;
+  if (!m_nbmLateLine)
+    {
+      auto const v = nbmMsPrioriJudge (decodedtext, m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel, source);
+      if (v.judged)
+        {
+          nbm::msPrioriMark () = {v.mark (), v.doubtful};
+          nbmMsDoubt = v.doubtful;
+        }
+    }
+
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
 
   // Filtering for MSK144
@@ -3925,14 +3943,15 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     }
   }
 
-  if (processWaitReplyCall(
+  // IC8TEM-Claude (8/12, voce 23): la riga MS dubbia non passa dalle funzioni Wait (risposta automatica)
+  if (!nbmMsDoubt && processWaitReplyCall(
         decodedtext, DecodedMessageReaction::WaitDecodeSource::Msk144FastDecoder)
       == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
   // IC8TEM-Claude (6/12, revisione): con «(L)» nella colonna delle annotazioni la riga tardiva e' un messaggio standard
   // e arriverebbe alla risposta automatica al CQ (prima la «L» attaccata la rendeva non standard): a TX gia' in aria
   // cambierebbe DX call e messaggio a meta' periodo. La riga tardiva guida solo il QSO in corso (auto_sequence piu' sotto)
-  if (!m_nbmLateLine)
+  if (!m_nbmLateLine && !nbmMsDoubt)
     updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
   // IC8TEM-Claude (4/12, PE1GIX): per la riga della fase tardiva i filtri di Attivita' di banda li ha gia'
   // applicati nbmLateIngest (gli stessi delle righe normali); quelli qui sopra sono le regole MSK144.
@@ -4218,14 +4237,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
         }
     }
-  if (!m_nbmSecondChannelLine || lateForMyQso)
+  if ((!m_nbmSecondChannelLine || lateForMyQso) && !nbmMsDoubt)   // voce 23: la riga MS dubbia non guida il QSO
     auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
   write_all("Rx",message);
   bool stdMsg = decodedtext.report(m_baseCall,
                 Radio::base_callsign(ui->dxCallEntry->text()),m_rptRcvd);
-  if (stdMsg && !m_nbmSecondChannelLine) pskPost (decodedtext);
+  if (stdMsg && !m_nbmSecondChannelLine && !nbmMsDoubt) pskPost (decodedtext);
   if(ui->actionEnable_QSY_Popups->isChecked() || m_qsymonitorWidget) showQSYMessage(message);
 }
 

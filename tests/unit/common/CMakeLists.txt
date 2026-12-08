@@ -649,6 +649,13 @@ target_link_libraries (test_nbm_ap_filter Qt5::Test)
 add_test (NAME test_nbm_ap_filter COMMAND test_nbm_ap_filter)
 set_tests_properties (test_nbm_ap_filter PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori: candidati, pezzi di testo, righe dubbie, gate appreso
+add_executable (test_nbm_ms_priori test_nbm_ms_priori.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp)
+target_include_directories (test_nbm_ms_priori PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ms_priori Qt5::Test)
+add_test (NAME test_nbm_ms_priori COMMAND test_nbm_ms_priori)
+set_tests_properties (test_nbm_ms_priori PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (5/12, S4): collaudo automatico rtl_tcp dall'inizio alla fine: finto rtl_tcp in tempo reale con un
 # periodo FT8 vero in I/Q a 8 bit, client vero, IqChannel, decoder vero (nbmodes-decoder); circa 90 s.
 # jt9 si definisce dopo tests/: $<TARGET_FILE:jt9> si risolve lo stesso alla generazione, la dipendenza

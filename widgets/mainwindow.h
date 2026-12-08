@@ -140,6 +140,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
 namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
+namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace Ui {
 class MainWindow;
 }
@@ -1688,6 +1689,11 @@ private:
   bool nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late);
   void nbmApShowReleased (nbm::ApEntry const& e, QString const& mark);
   nbm::ApFilterService * m_nbmApf {nullptr};
+  // IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori (widgets/mainwindow_mspriori.cpp)
+  nbm::MsVerdict nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source);
+  std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
+  QDateTime m_nbmMsPrioriCall3Time;
+  int m_nbmMsPrioriSaved {0};
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;

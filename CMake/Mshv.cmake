@@ -53,3 +53,13 @@ if (WSJT_ENABLE_TESTS)
   wsjt_link_common_fortran (nbm_msk144_dbcal)
   set_target_properties (nbm_msk144_dbcal PROPERTIES CXX_EXTENSIONS ON)
 endif ()
+
+# IC8TEM-Claude (8/12, voce 23 = #12): banco del riconoscitore MS a priori (periodi FSK441 simulati, WAV MSK144,
+# periodi di solo rumore -> DecoderMs -> riconoscitore). Solo nell'albero dei test e solo su richiesta.
+if (WSJT_ENABLE_TESTS)
+  add_executable (nbm_ms_priori_bench EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_priori_bench.cpp
+    ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp)
+  target_include_directories (nbm_ms_priori_bench PRIVATE ${CMAKE_SOURCE_DIR}/mshv ${CMAKE_SOURCE_DIR})
+  target_link_libraries (nbm_ms_priori_bench PUBLIC mshvms Qt5::Core)
+  set_target_properties (nbm_ms_priori_bench PROPERTIES CXX_EXTENSIONS ON)
+endif ()
