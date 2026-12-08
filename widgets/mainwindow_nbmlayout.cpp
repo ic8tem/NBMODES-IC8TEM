@@ -5933,8 +5933,9 @@ void MainWindow::nbmMshvSyncContent ()
           mk.wfMinH = m_wideGraph->minimumHeight ();
           mk.wfMaxH = m_wideGraph->maximumHeight ();
           m_wideGraph->nbmSetHost (mk.mshvTop);
-          int const h = std::max (240, height () / 3);
-          m_wideGraph->setMinimumHeight (std::min (180, h));
+          // MSHV (riferimento O9): il waterfall prende circa il 40% della finestra
+          int const h = std::max (260, height () * 2 / 5);
+          m_wideGraph->setMinimumHeight (std::min (200, h));
           m_wideGraph->setMaximumHeight (h);
           nbmMshvTighten (m_wideGraph.data (), true);
         }

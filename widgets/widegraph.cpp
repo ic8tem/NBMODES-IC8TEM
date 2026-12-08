@@ -75,6 +75,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     auto * sub = new QLabel {tr ("separate window · moves to a second monitor · position saved"), head};
     sub->setObjectName ("nbmSubtitle");
     hl->addWidget (title);
+    m_nbmTitle = title;
     hl->addWidget (sub);
     m_nbmSub = sub;
     hl->addStretch (1);
@@ -825,8 +826,15 @@ void WideGraph::nbmSetHost (QWidget * host, bool reopen)
       setParent (nullptr, Qt::Window | Qt::WindowCloseButtonHint | Qt::WindowMinimizeButtonHint);
       if (!m_nbmFreeGeometry.isEmpty ()) restoreGeometry (m_nbmFreeGeometry);
     }
-  for (auto * w : {m_nbmHint, m_nbmSub, m_nbmMainBtn})
+  // come MSHV (immagine di riferimento O9): niente titolo, la riga di tavolozza/velocita'/guadagno resta sottile
+  for (auto * w : {m_nbmHint, m_nbmSub, m_nbmMainBtn, m_nbmTitle})
     if (w) w->setVisible (!in);
+  if (m_nbmTitle && m_nbmTitle->parentWidget () && m_nbmTitle->parentWidget ()->layout ())
+    {
+      auto * hl = m_nbmTitle->parentWidget ()->layout ();
+      if (in) {m_nbmHeadMargins = hl->contentsMargins (); hl->setContentsMargins (4, 0, 4, 0);}
+      else hl->setContentsMargins (m_nbmHeadMargins);
+    }
   if (in) show ();
   else if (m_nbmWasVisible && reopen) showNormal ();
 }

@@ -121,6 +121,8 @@ private:
   QWidget * m_nbmHost {nullptr};
   QWidget * m_nbmHint {nullptr};
   QWidget * m_nbmSub {nullptr};
+  QWidget * m_nbmTitle {nullptr};
+  QMargins m_nbmHeadMargins;
   QWidget * m_nbmMainBtn {nullptr};
   QByteArray m_nbmFreeGeometry;
   bool m_nbmWasVisible {false};

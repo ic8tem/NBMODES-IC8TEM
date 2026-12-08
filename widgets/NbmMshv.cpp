@@ -15,6 +15,10 @@
 
 #include "Logger.hpp"
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
+
 namespace nbm
 {
   namespace
@@ -171,6 +175,25 @@ namespace nbm
         proc_ = nullptr;
         return false;
       }
+    // IC8TEM-Claude (8/12, prova O9 con MSHV vero): se non trova l'audio della configurazione MSHV parte ridotto a icona
+    // (a -32000): dopo qualche secondo le sue finestre si riportano sullo schermo
+#ifdef Q_OS_WIN
+    for (int ms : {3000, 8000})
+      QTimer::singleShot (ms, this, [this] {
+          if (!running ()) return;
+          DWORD const pid = DWORD (proc_->processId ());
+          EnumWindows ([] (HWND w, LPARAM p) -> BOOL {
+              DWORD owner = 0;
+              GetWindowThreadProcessId (w, &owner);
+              if (owner == DWORD (p) && IsWindowVisible (w) && GetWindow (w, GW_OWNER) == nullptr && IsIconic (w))
+                {
+                  ShowWindow (w, SW_RESTORE);
+                  LOG_INFO ("MSHV parallelo: finestra di MSHV ridotta a icona riportata sullo schermo");
+                }
+              return TRUE;
+            }, LPARAM (pid));
+        });
+#endif
     LOG_INFO ("MSHV parallelo: avviato " << copyExe.toStdString () << " (copia di " << exe.toStdString () << ", pid " << proc_->processId () << ")");
     allFile_.clear ();
     allPos_ = -1;
