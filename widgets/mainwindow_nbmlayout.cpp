@@ -11290,7 +11290,15 @@ void MainWindow::nbmSetupKst ()
       if (m_nbmKstWin) m_nbmKstWin->setStations (nbmKstRows (us));
     });
   connect (m_nbmKst, &nbm::KstChat::stateChanged, this, [this] (QString const& s) {
-      if (m_nbmKstWin) m_nbmKstWin->setState (s);
+      if (m_nbmKstWin) m_nbmKstWin->setState (s, m_nbmKst->isConnected ());
+    });
+  // IC8TEM-Claude (8/12, bozzetto KST approvato): testo grezzo del server (solo dal menu ⋯) e utenti che entrano
+  connect (m_nbmKst, &nbm::KstChat::line, this, [this] (QString const& l) {
+      if (m_nbmKstWin) m_nbmKstWin->appendRaw (l);
+    });
+  connect (m_nbmKst, &nbm::KstChat::userSeen, this, [this] (nbm::KstUser const& u) {
+      if (!u.grid.isEmpty ()) nbm::locatorVote ().note (nbm::LocatorVote::Kst, u.call, u.grid);
+      if (m_nbmKstWin) m_nbmKstWin->updateStation (nbmKstRows ({u}).value (0));
     });
   m_nbmKstAct = new QAction {tr ("KST chat…"), this};
   connect (m_nbmKstAct, &QAction::triggered, this, [this] {nbmKstWindow ();});
@@ -11331,6 +11339,19 @@ QList<nbm::KstStationRow> MainWindow::nbmKstRows (QList<nbm::KstUser> const& use
       nbm::KstStationRow r;
       r.call = u.call;
       r.grid = u.grid;
+      r.name = u.name;
+      r.away = u.away;
+      // IC8TEM-Claude (8/12, bozzetto KST approvato): bande VHF/UHF gia' lavorate nel log (nel modo attuale)
+      {
+        static QList<QPair<char const *, char const *>> const kBands {{"6m", "6"}, {"4m", "4"}, {"2m", "2"}, {"70cm", "70"}, {"23cm", "23"}};
+        auto const& lookedUp = m_logBook.countries ()->lookup (u.call);
+        for (auto const& b : kBands)
+          {
+            bool callB4 {false}, countryB4, gridB4, contB4, cqB4, ituB4;
+            m_logBook.match (u.call, m_mode, u.grid, lookedUp, callB4, countryB4, gridB4, contB4, cqB4, ituB4, QLatin1String {b.first});
+            if (callB4) r.workedBands << QLatin1String {b.second};
+          }
+      }
       int km = 0, az = 0;
       if (nbmGridDistAz (u.grid, &km, &az)) {r.distanceKm = km; r.azimuthDeg = az;}
       auto const dx = nbm::GeoPoint::fromLocator (u.grid);
@@ -11431,10 +11452,53 @@ void MainWindow::nbmKstWindow ()
   dlg->setAttribute (Qt::WA_DeleteOnClose);
   connect (dlg, &nbm::KstDialog::sendText, this, [this] (QString const& t) {if (m_nbmKst) m_nbmKst->sendChat (t);});
   connect (dlg, &nbm::KstDialog::sendCommand, this, [this] (QString const& c) {if (m_nbmKst) m_nbmKst->sendCommand (c);});
-  connect (dlg, &nbm::KstDialog::refreshUsers, this, [this] {if (m_nbmKst) m_nbmKst->requestUsers ();});
-  connect (dlg, &nbm::KstDialog::stationPicked, this, [this] (QString const& call) {
-      if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+  // IC8TEM-Claude (8/12, bozzetto KST approvato): stanza a tendina, frequenza/modo/banda per «Sked?» e «QRV qui»,
+  // rotore, aircraft scatter verso la stazione scelta, DX call e locatore col doppio clic
+  {
+    QList<QPair<QString, QString>> rooms;
+    for (auto const& r : kKstRooms) rooms << qMakePair (QString {QLatin1String {r.num}}, QString {QLatin1String {r.label}});
+    dlg->setRooms (rooms, room);
+  }
+  auto operating = [this, dlg] {
+      auto band = nominalRxBand ();
+      band.remove (QStringLiteral ("cm")).remove ('m');
+      dlg->setOperating (QString::number (double (m_operatingFrequency.rx ()) / 1.e6, 'f', 3), m_mode, band,
+                         m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ());
+    };
+  operating ();
+  connect (dlg, &nbm::KstDialog::refreshUsers, this, [this, operating] {
+      operating ();
+      if (m_nbmKst) m_nbmKst->requestUsers ();
     });
+  connect (ui->dxCallEntry, &QLineEdit::textChanged, dlg, [operating] {operating ();});
+  connect (dlg, &nbm::KstDialog::stationPicked, this, [this, operating] (QString const& call, QString const& grid) {
+      if (call.isEmpty ()) return;
+      ui->dxCallEntry->setText (call);
+      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+      operating ();
+    });
+  connect (dlg, &nbm::KstDialog::roomChanged, this, [this, dlg] (QString const& r) {
+      if (r.isEmpty () || r == m_nbmKstRoom || !m_nbmKst) return;
+      LOG_INFO ("KST: stanza scelta dalla finestra " << m_nbmKstRoom.toStdString () << " -> " << r.toStdString ());
+      if (r != QLatin1String {"5"}) m_settings->setValue ("NBM/KST/Room", r);
+      m_nbmKstRoom = r;
+      m_nbmKst->disconnectFromChat ();
+      nbmKstApplySettings ();
+      dlg->setState (tr ("connecting…"));
+      m_nbmKst->connectToChat ();
+      QTimer::singleShot (6000, this, [this] {if (m_nbmKst && m_nbmKst->isConnected ()) m_nbmKst->requestUsers ();});
+    });
+  connect (dlg, &nbm::KstDialog::pointRotator, this, [this] (int az) {
+      if (!m_nbmRotator) {showStatusMessage (tr ("Rotator: set it in Tools › Rotator (rotctld)…")); return;}
+      m_nbmRotator->turnTo (az, 0);
+      showStatusMessage (tr ("Rotator: az %1°").arg (az));
+    });
+  connect (dlg, &nbm::KstDialog::aircraftScatter, this, [this] (QString const& call, QString const& grid) {
+      ui->dxCallEntry->setText (call);
+      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+      nbmAircraftKst ();
+    });
+  connect (dlg, &nbm::KstDialog::openSettings, this, [this] {nbmKstSettings ();});
   nbmKstApplySettings ();
   if (m_nbmKst)
     {

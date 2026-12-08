@@ -16126,6 +16126,11 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>Meteor scatter display</source>
         <translation>Meteor scatter ekranı</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
+        <translation>Rotor: Araçlar › Rotor (rotctld)… menüsünden ayarla</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22771,6 +22776,296 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
         <translation>PSKReporter&apos;da</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>ON4KST room</source>
+        <translation>ON4KST odası</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>any distance</source>
+        <translation>herhangi bir mesafe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>within %1 km</source>
+        <translation>%1 km içinde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>All messages of the room</source>
+        <translation>Odanın tüm mesajları</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>For me</source>
+        <translation>Bana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only the messages addressed to you</source>
+        <translation>Yalnızca sana gelen mesajlar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only QRV in this mode</source>
+        <translation>Yalnızca bu modda QRV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only the messages that name the mode you are using</source>
+        <translation>Yalnızca kullandığın modu anan mesajlar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Hide worked</source>
+        <translation>Çalışılanları gizle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Hide the stations already worked on this band</source>
+        <translation>Bu bantta zaten çalışılan istasyonları gizle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Show the server text</source>
+        <translation>Sunucu metnini göster</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Refresh the user list</source>
+        <translation>Kullanıcı listesini yenile</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>KST chat settings…</source>
+        <translation>KST sohbet ayarları…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>From</source>
+        <translation>Kimden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To</source>
+        <translation>Kime</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>all</source>
+        <translation>herkes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Click a callsign to open the conversation</source>
+        <translation>Konuşmayı açmak için bir çağrı işaretine tıkla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Put in DX call</source>
+        <translation>DX call&apos;a koy</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>DX call and locator of this station in NBMODES</source>
+        <translation>Bu istasyonun DX call ve lokatörü NBMODES&apos;e</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Sked?</source>
+        <translation>Sked?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Prepare a sked request on your frequency and mode</source>
+        <translation>Frekansın ve modunla bir sked isteği hazırla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>QRV here</source>
+        <translation>Burada QRV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Prepare a message with your frequency and mode</source>
+        <translation>Frekansın ve modunla bir mesaj hazırla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Point the rotator</source>
+        <translation>Rotoru çevir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Turn the antenna to this station</source>
+        <translation>Anteni bu istasyona çevir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Aircraft scatter windows towards this station</source>
+        <translation>Bu istasyona aircraft scatter pencereleri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Worked</source>
+        <translation>Çalışıldı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Mark this station as worked in this session</source>
+        <translation>Bu istasyonu bu oturumda çalışıldı olarak işaretle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Skip</source>
+        <translation>Atla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Grey out this station for this session</source>
+        <translation>Bu istasyonu bu oturumda gri yap</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>search callsign or locator</source>
+        <translation>çağrı işareti veya lokatör ara</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Name</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Last</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>aircraft now</source>
+        <translation>uçak şimdi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>within 3 min</source>
+        <translation>3 dk içinde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>hears you on PSK Reporter</source>
+        <translation>seni PSK Reporter&apos;da duyuyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>red dot = away</source>
+        <translation>kırmızı nokta = uzakta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Directed message: click to send to everybody instead</source>
+        <translation>Doğrudan mesaj: herkese göndermek için tıkla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To all</source>
+        <translation>Herkese</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Send to the whole room, without a recipient</source>
+        <translation>Alıcı olmadan tüm odaya gönder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Click a callsign = conversation · double click = DX call and locator in NBMODES</source>
+        <translation>Çağrı işaretine tıkla = konuşma · çift tıkla = NBMODES&apos;te DX call ve lokatör</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only QRV in %1</source>
+        <translation>Yalnızca %1 QRV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>For me (%1)</source>
+        <translation>Bana (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>away</source>
+        <translation>uzakta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>present</source>
+        <translation>burada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>bands already worked</source>
+        <translation>zaten çalışılan bantlar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>%1 min</source>
+        <translation>%1 dk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>%1 (away)</source>
+        <translation>%1 (uzakta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Connected users (%1)</source>
+        <translation>Bağlı kullanıcılar (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Conversation with %1</source>
+        <translation>%1 ile konuşma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>worked</source>
+        <translation>çalışıldı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>skipped</source>
+        <translation>atlandı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To: %1 ✕</source>
+        <translation>Kime: %1 ✕</translation>
     </message>
 </context>
 <context>

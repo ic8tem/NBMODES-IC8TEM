@@ -969,3 +969,6 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Menu a tendina (8/12): «se vuoi revisionare i menù a tendina per tutte le versioni, puoi procedere: mi fai un excel con
   le proposte» -> `docs/Menu-proposte-2026-12-08.xlsx`; si applicano solo le proposte con «Sì».
 - Bozzetti (8/12): «salva i bozzetti» -> ogni bozzetto mostrato va salvato in `docs/bozzetti/` (html + png).
+- Chat KST (8/12): sintesi di KstApp, DXLOG_KSTChat, kst4contest, colrdx, kst2you -> bozzetto; IC8TEM: «io vorrei
+  applicare questo bozzetto, con l'evidenziazione arancione dei messaggi verso di me, ed una sintesi più stretta delle
+  righe» (`docs/bozzetti/KST-approvato.*`, voce 72).

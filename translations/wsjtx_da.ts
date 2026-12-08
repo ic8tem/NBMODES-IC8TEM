@@ -17299,6 +17299,11 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>Meteor scatter display</source>
         <translation>Meteor scatter-visning</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
+        <translation>Rotor: indstil den i Værktøjer › Rotor (rotctld)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24077,6 +24082,296 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
         <translation>på PSKReporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>ON4KST room</source>
+        <translation>ON4KST-rum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>any distance</source>
+        <translation>enhver afstand</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>within %1 km</source>
+        <translation>inden for %1 km</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>All messages of the room</source>
+        <translation>Alle beskeder i rummet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>For me</source>
+        <translation>Til mig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only the messages addressed to you</source>
+        <translation>Kun beskeder til dig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only QRV in this mode</source>
+        <translation>Kun QRV i denne mode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only the messages that name the mode you are using</source>
+        <translation>Kun beskeder der nævner den mode du bruger</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Hide worked</source>
+        <translation>Skjul kørte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Hide the stations already worked on this band</source>
+        <translation>Skjul stationer allerede kørt på dette bånd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Show the server text</source>
+        <translation>Vis serverens tekst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Refresh the user list</source>
+        <translation>Opdater brugerlisten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>KST chat settings…</source>
+        <translation>KST-chat indstillinger…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>From</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Message</source>
+        <translation>Besked</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>all</source>
+        <translation>alle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Click a callsign to open the conversation</source>
+        <translation>Klik på et kaldesignal for at åbne samtalen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Put in DX call</source>
+        <translation>Sæt i DX call</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>DX call and locator of this station in NBMODES</source>
+        <translation>DX call og locator for denne station i NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Sked?</source>
+        <translation>Sked?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Prepare a sked request on your frequency and mode</source>
+        <translation>Forbered en sked-anmodning på din frekvens og mode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>QRV here</source>
+        <translation>QRV her</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Prepare a message with your frequency and mode</source>
+        <translation>Forbered en besked med din frekvens og mode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Point the rotator</source>
+        <translation>Drej rotoren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Turn the antenna to this station</source>
+        <translation>Drej antennen mod denne station</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Aircraft scatter windows towards this station</source>
+        <translation>Aircraft scatter-vinduer mod denne station</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Worked</source>
+        <translation>Kørt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Mark this station as worked in this session</source>
+        <translation>Marker stationen som kørt i denne session</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Skip</source>
+        <translation>Spring over</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Grey out this station for this session</source>
+        <translation>Gør stationen grå i denne session</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>search callsign or locator</source>
+        <translation>søg kaldesignal eller locator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Last</source>
+        <translation>Sidst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>aircraft now</source>
+        <translation>fly nu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>within 3 min</source>
+        <translation>inden 3 min</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>hears you on PSK Reporter</source>
+        <translation>hører dig på PSK Reporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>red dot = away</source>
+        <translation>rød prik = væk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Directed message: click to send to everybody instead</source>
+        <translation>Direkte besked: klik for at sende til alle i stedet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To all</source>
+        <translation>Til alle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Send to the whole room, without a recipient</source>
+        <translation>Send til hele rummet uden modtager</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Click a callsign = conversation · double click = DX call and locator in NBMODES</source>
+        <translation>Klik på et kaldesignal = samtale · dobbeltklik = DX call og locator i NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only QRV in %1</source>
+        <translation>Kun QRV i %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>For me (%1)</source>
+        <translation>Til mig (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>away</source>
+        <translation>væk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>present</source>
+        <translation>til stede</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>bands already worked</source>
+        <translation>bånd allerede kørt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>%1 (away)</source>
+        <translation>%1 (væk)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Connected users (%1)</source>
+        <translation>Tilsluttede brugere (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Conversation with %1</source>
+        <translation>Samtale med %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>worked</source>
+        <translation>kørt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>skipped</source>
+        <translation>sprunget over</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To: %1 ✕</source>
+        <translation>Til: %1 ✕</translation>
     </message>
 </context>
 <context>

@@ -10,21 +10,43 @@
 
 namespace nbm
 {
-  // "1421 IK7XYZ Ciao a tutti" / "IK7XYZ: hello" / "2143Z DL1ABC> good evening"
+  // IC8TEM-Claude (8/12, bozzetto KST approvato): forme riconosciute, come le scrive ON4KST e come le legge QLog
+  // (KSTChat.cpp, chatLineRE «HHMMZ CALL Name> testo»):
+  //   "1056 IC8TEM  Costy> 105515 -3 ..."   "1056Z DM5KM Klaus> (IC8TEM) pse sked"   "IK7XYZ: hello"
+  //   "1421 IK7XYZ Ciao a tutti" (vecchia forma, senza nome)
   // Il secondo gruppo deve somigliare a un nominativo (contiene una cifra).
   bool parseKstMessage (QString const& line, KstMessage & out)
   {
-    static QRegularExpression const re {
+    static QRegularExpression const reName {
+      R"(^\s*(?:(\d{3,4})Z?\s+)?([A-Z]{0,2}\d[A-Z0-9]*[A-Z](?:/[A-Z0-9]+)?)\s+([^>]{0,40}?)\s*>\s?(.*)$)",
+      QRegularExpression::CaseInsensitiveOption};
+    static QRegularExpression const rePlain {
       R"(^\s*(?:(\d{3,4})Z?\s+)?([A-Z]{0,2}\d[A-Z0-9]*[A-Z](?:/[A-Z0-9]+)?)\s*[:>]?\s+(.*\S)\s*$)",
       QRegularExpression::CaseInsensitiveOption};
-    auto const m = re.match (line);
-    if (!m.hasMatch ()) return false;
-    auto const call = m.captured (2).toUpper ();
+    static QRegularExpression const reTo {R"(^\(\s*([A-Z0-9/]{3,})\s*\)\s*(.*)$)", QRegularExpression::CaseInsensitiveOption};
+    QString hhmm;
+    auto m = reName.match (line);
+    if (m.hasMatch () && m.captured (3).count (' ') <= 3)
+      {
+        hhmm = m.captured (1);
+        out.from = m.captured (2).toUpper ();
+        out.name = m.captured (3).trimmed ();
+        out.text = m.captured (4).trimmed ();
+      }
+    else
+      {
+        m = rePlain.match (line);
+        if (!m.hasMatch ()) return false;
+        hhmm = m.captured (1);
+        out.from = m.captured (2).toUpper ();
+        out.name.clear ();
+        out.text = m.captured (3).trimmed ();
+      }
     // scarta i falsi positivi piu' comuni delle righe di servizio
-    if (call.size () < 3) return false;
-    out.from = call;
-    out.text = m.captured (3).trimmed ();
-    auto const hhmm = m.captured (1);
+    if (out.from.size () < 3) return false;
+    out.to.clear ();
+    auto const t = reTo.match (out.text);
+    if (t.hasMatch ()) {out.to = t.captured (1).toUpper (); out.text = t.captured (2).trimmed ();}
     if (hhmm.size () >= 3)
       {
         auto const h = hhmm.left (hhmm.size () - 2).toInt ();
@@ -36,20 +58,27 @@ namespace nbm
     return !out.text.isEmpty ();
   }
 
-  // riga della tabella utenti: nominativo + locatore (4/6 caratteri) da qualche parte
+  bool isKstPrompt (QString const& line)
+  {
+    static QRegularExpression const re {R"(^\s*\d{3,4}Z?\s+\S+\s+.*\bchat>\s*$)", QRegularExpression::CaseInsensitiveOption};
+    return re.match (line).hasMatch ();
+  }
+
+  // riga della tabella utenti: nominativo (fra parentesi = non presente) + locatore (4/6 caratteri) + nome/commento
   bool parseKstUser (QString const& line, KstUser & out)
   {
-    static QRegularExpression const reCall {R"(^\s*([A-Z]{0,2}\d[A-Z0-9]*[A-Z](?:/[A-Z0-9]+)?)\b)",
-                                            QRegularExpression::CaseInsensitiveOption};
-    static QRegularExpression const reGrid {R"(\b([A-R]{2}\d{2}(?:[A-X]{2})?)\b)",
-                                            QRegularExpression::CaseInsensitiveOption};
-    auto const mc = reCall.match (line);
-    if (!mc.hasMatch ()) return false;
-    out.call = mc.captured (1).toUpper ();
+    static QRegularExpression const re {
+      R"(^\s*(\()?([A-Z]{0,2}\d[A-Z0-9]*[A-Z](?:/[A-Z0-9]+)?)\)?\s+([A-R]{2}\d{2}(?:[A-X]{2})?)\b\s*(.*)$)",
+      QRegularExpression::CaseInsensitiveOption};
+    if (line.contains ('>')) return false;
+    auto const m = re.match (line);
+    if (!m.hasMatch ()) return false;
+    out.call = m.captured (2).toUpper ();
     if (out.call.size () < 3) return false;
-    auto const mg = reGrid.match (line);
-    out.grid = mg.hasMatch () ? mg.captured (1).toUpper () : QString {};
-    return !out.grid.isEmpty ();     // una riga utente utile ha il locatore
+    out.away = !m.captured (1).isEmpty ();
+    out.grid = m.captured (3).toUpper ();
+    out.name = m.captured (4).trimmed ();
+    return true;
   }
 
   KstChat::KstChat (QObject * parent)
@@ -215,9 +244,17 @@ namespace nbm
             if (parseKstUser (raw, u)) {userTable_ << u; userFlush_->start (2500); continue;}
           }
 
+        // IC8TEM-Claude (8/12, bozzetto KST approvato): l'invito «... chat>» non si mostra; il menu delle stanze e le
+        // righe prima dell'ingresso in chat restano solo nel testo del server (segnale line); una riga utente
+        // fuori dalla tabella aggiorna l'elenco utenti invece di finire fra i messaggi
+        if (isKstPrompt (raw)) continue;
+        {
+          KstUser u;
+          if (parseKstUser (raw, u)) {Q_EMIT userSeen (u); continue;}
+        }
         KstMessage msg;
         if (parseKstMessage (raw, msg)) Q_EMIT message (msg);
-        else Q_EMIT message (KstMessage {QDateTime::currentDateTimeUtc (), QString {}, raw.trimmed ()});  // riga di servizio
+        else if (joined_) Q_EMIT message (KstMessage {QDateTime::currentDateTimeUtc (), QString {}, raw.trimmed (), {}, {}});  // riga di servizio
       }
   }
 }

@@ -16078,6 +16078,11 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Meteor scatter display</source>
         <translation>Дисплей метеорного розсіяння</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
+        <translation>Ротатор: налаштуйте його в Інструменти › Ротатор (rotctld)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22670,6 +22675,296 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
         <translation>у PSKReporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>ON4KST room</source>
+        <translation>Кімната ON4KST</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>any distance</source>
+        <translation>будь-яка відстань</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>within %1 km</source>
+        <translation>до %1 км</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>All</source>
+        <translation>Усі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>All messages of the room</source>
+        <translation>Усі повідомлення кімнати</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>For me</source>
+        <translation>Мені</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only the messages addressed to you</source>
+        <translation>Лише повідомлення вам</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only QRV in this mode</source>
+        <translation>Лише QRV у цьому виді</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only the messages that name the mode you are using</source>
+        <translation>Лише повідомлення з вашим видом роботи</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Hide worked</source>
+        <translation>Сховати проведених</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Hide the stations already worked on this band</source>
+        <translation>Сховати станції, вже проведені на цьому діапазоні</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Show the server text</source>
+        <translation>Показати текст сервера</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Refresh the user list</source>
+        <translation>Оновити список користувачів</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>KST chat settings…</source>
+        <translation>Налаштування чату KST…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>From</source>
+        <translation>Від</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To</source>
+        <translation>Кому</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Message</source>
+        <translation>Повідомлення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>all</source>
+        <translation>усім</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Click a callsign to open the conversation</source>
+        <translation>Клацніть позивний, щоб відкрити розмову</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Put in DX call</source>
+        <translation>У DX call</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>DX call and locator of this station in NBMODES</source>
+        <translation>DX call і локатор цієї станції в NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Sked?</source>
+        <translation>Sked?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Prepare a sked request on your frequency and mode</source>
+        <translation>Підготувати запит sked з вашою частотою і видом</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>QRV here</source>
+        <translation>QRV тут</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Prepare a message with your frequency and mode</source>
+        <translation>Підготувати повідомлення з вашою частотою і видом</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Point the rotator</source>
+        <translation>Повернути ротатор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Turn the antenna to this station</source>
+        <translation>Повернути антену на цю станцію</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Aircraft scatter windows towards this station</source>
+        <translation>Вікна aircraft scatter на цю станцію</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Worked</source>
+        <translation>Проведено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Mark this station as worked in this session</source>
+        <translation>Позначити станцію проведеною в цьому сеансі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Skip</source>
+        <translation>Пропустити</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Grey out this station for this session</source>
+        <translation>Зробити станцію сірою в цьому сеансі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>search callsign or locator</source>
+        <translation>пошук позивного або локатора</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Позивний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Name</source>
+        <translation>Ім&apos;я</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Last</source>
+        <translation>Останнє</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>aircraft now</source>
+        <translation>літак зараз</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>within 3 min</source>
+        <translation>протягом 3 хв</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>hears you on PSK Reporter</source>
+        <translation>чує вас на PSK Reporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>red dot = away</source>
+        <translation>червона крапка = відійшов</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Directed message: click to send to everybody instead</source>
+        <translation>Особисте повідомлення: клацніть, щоб надіслати всім</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To all</source>
+        <translation>Усім</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Send to the whole room, without a recipient</source>
+        <translation>Надіслати всій кімнаті, без адресата</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Click a callsign = conversation · double click = DX call and locator in NBMODES</source>
+        <translation>Клацання по позивному = розмова · подвійне клацання = DX call і локатор у NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Only QRV in %1</source>
+        <translation>Лише QRV у %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>For me (%1)</source>
+        <translation>Мені (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>away</source>
+        <translation>відійшов</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>present</source>
+        <translation>на місці</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>bands already worked</source>
+        <translation>вже проведені діапазони</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>%1 min</source>
+        <translation>%1 хв</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>%1 (away)</source>
+        <translation>%1 (відійшов)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Connected users (%1)</source>
+        <translation>Підключені користувачі (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>Conversation with %1</source>
+        <translation>Розмова з %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>worked</source>
+        <translation>проведено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>skipped</source>
+        <translation>пропущено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="1"/>
+        <source>To: %1 ✕</source>
+        <translation>Кому: %1 ✕</translation>
     </message>
 </context>
 <context>

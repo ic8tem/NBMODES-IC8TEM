@@ -38,17 +38,25 @@ namespace nbm
     QDateTime utc;
     QString from;              // nominativo di chi scrive (vuoto = riga di servizio del server)
     QString text;
+    // IC8TEM-Claude (8/12, bozzetto KST approvato): nome dopo il nominativo («1056 IC8TEM Costy> ...») e destinatario
+    // quando il testo comincia con «(NOMINATIVO)» (messaggio diretto di ON4KST)
+    QString name;
+    QString to;
   };
 
   struct KstUser
   {
     QString call;
     QString grid;              // locatore, se la riga lo riporta
+    QString name;              // IC8TEM-Claude (8/12): il resto della riga (nome, commento)
+    bool away {false};         // nominativo fra parentesi nella tabella di ON4KST = non presente
   };
 
   // parser tolleranti (static, per i test)
   bool parseKstMessage (QString const& line, KstMessage & out);
   bool parseKstUser (QString const& line, KstUser & out);
+  // IC8TEM-Claude (8/12): riga di invito del server («1056 IC8TEM 50/70 MHz chat>»): non va mostrata
+  bool isKstPrompt (QString const& line);
 
   class KstChat final : public QObject
   {
@@ -66,6 +74,7 @@ namespace nbm
 
     Q_SIGNAL void message (nbm::KstMessage const&);
     Q_SIGNAL void users (QList<nbm::KstUser> const&);
+    Q_SIGNAL void userSeen (nbm::KstUser const&);   // IC8TEM-Claude (8/12): riga utente fuori dalla tabella (entrate)
     Q_SIGNAL void line (QString const&);
     Q_SIGNAL void stateChanged (QString const& state);
 
