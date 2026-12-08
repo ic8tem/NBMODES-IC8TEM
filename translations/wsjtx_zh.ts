@@ -4619,6 +4619,49 @@ Error: %2 - %3</source>
     </message>
 </context>
 <context>
+    <name>IcomLanTransceiver</name>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
+        <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
+        <translation>Icom LAN：请在 设置 &gt; 电台 &gt; 网络服务器 中填写电台地址</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
+        <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
+        <translation>Icom LAN：%1 的密码不在系统钥匙串中，请在 设置 &gt; 电台 中重新填写</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
+        <source>Icom LAN: no connection to %1</source>
+        <translation>Icom LAN：无法连接 %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
+        <source>Icom LAN: the radio is not connected (%1)</source>
+        <translation>Icom LAN：电台未连接（%1）</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
+        <source>Icom LAN: the radio did not answer the CI-V command %1</source>
+        <translation>Icom LAN：电台未应答 CI-V 命令 %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
+        <source>Icom LAN: unexpected frequency reply %1</source>
+        <translation>Icom LAN：意外的频率应答 %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
+        <source>Icom LAN: the radio refused the frequency %1 Hz</source>
+        <translation>Icom LAN：电台拒绝了频率 %1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
+        <source>Icom LAN: the radio refused to transmit</source>
+        <translation>Icom LAN：电台拒绝发射</translation>
+    </message>
+</context>
+<context>
     <name>JttyMacroEditor</name>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
@@ -23792,6 +23835,238 @@ Choose Retry after closing the other instance.</source>
     <message>
         <source>new on the band</source>
         <translation>该波段新</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioInput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
+        <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
+        <translation>Icom LAN 音频需要 48 kHz 音频通路（降采样系数 4）。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
+        <source>Failed to initialize audio sink device</source>
+        <translation>无法初始化音频接收设备</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
+        <source>Icom LAN audio: 48 kHz from the radio</source>
+        <translation>Icom LAN 音频：来自电台的 48 kHz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioOutput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
+        <source>Icom LAN audio: no readable transmit source</source>
+        <translation>Icom LAN 音频：没有可读取的发射源</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanBox</name>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
+        <source>Icom LAN</source>
+        <translation>Icom LAN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
+        <source>RX and TX audio over the network (48 kHz)</source>
+        <translation>通过网络传输 RX 和 TX 音频（48 kHz）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
+        <source>Network connection to Icom radios with a LAN port (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
+On the radio: Network Control ON and the same user and password.
+The model is recognised from the radio when connecting.</source>
+        <translation>通过网络连接带 LAN 口的 Icom 电台（IC-7300MK2、IC-705、IC-9700、IC-7610、IC-905）。
+在 网络服务器 中填写电台地址（例如 192.168.1.50 或 192.168.1.50:50001）。
+电台上：Network Control 设为 ON，并使用相同的用户名和密码。
+连接时从电台自动识别型号。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
+        <source>UDP port of the CI-V stream (radio default 50002)</source>
+        <translation>CI-V 数据流的 UDP 端口（电台默认 50002）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
+        <source>UDP port of the audio stream (radio default 50003)</source>
+        <translation>音频数据流的 UDP 端口（电台默认 50003）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
+        <source>Network user name set on the radio (1-16 ASCII characters)</source>
+        <translation>电台上设置的网络用户名（1-16 个 ASCII 字符）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
+        <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
+Leave it empty to keep the saved one.</source>
+        <translation>电台上设置的网络密码。保存在系统钥匙串中，绝不写入设置文件。
+留空则保留已保存的密码。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
+        <source>Receive and transmit audio over the network cable instead of the sound card.
+The PTT goes through CAT.</source>
+        <translation>通过网线而不是声卡接收和发射音频。
+PTT 通过 CAT。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
+        <source>CI-V port:</source>
+        <translation>CI-V 端口：</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
+        <source>Audio port:</source>
+        <translation>音频端口：</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
+        <source>User:</source>
+        <translation>用户：</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
+        <source>Password:</source>
+        <translation>密码：</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
+        <source>Model: %1 (CI-V address %2h)</source>
+        <translation>型号：%1（CI-V 地址 %2h）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
+        <source>Model: recognised from the radio when connecting.</source>
+        <translation>型号：连接时从电台识别。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
+        <source>(saved in the system keychain)</source>
+        <translation>（已保存在系统钥匙串中）</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN：用户名和密码必须为 1-16 个 ASCII 字符</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN：已断开</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN：未知地址 %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN：无法打开 UDP 套接字</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN：正在连接 %1，端口 %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN：%1 - 正在重试</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN：%1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN：%1 - 登录</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>电台关闭了数据流</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>电台拒绝了用户名或密码</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>令牌续期被拒绝</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN：%1 - 正在打开 CI-V 和音频</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>电台释放了数据流（另一个客户端？）</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>身份验证失败</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>电台结束了会话</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN：%1 - 电台 %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN：已连接 %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN：已连接 %1（%2）</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>电台无应答（地址、端口、Network Control 是否为 ON？）</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>未获得数据流授权（电台被其他客户端占用？）</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/音频数据流未能打开</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>电台停止应答</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>会话令牌已过期</translation>
     </message>
 </context>
 <context>

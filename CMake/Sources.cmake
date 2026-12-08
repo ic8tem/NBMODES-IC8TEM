@@ -51,6 +51,9 @@ set (wsjt_qt_CXXSRCS
   Transceiver/HRDMessage.cpp
   Transceiver/HRDTransceiver.cpp
   Transceiver/DXLabSuiteCommanderTransceiver.cpp
+  Transceiver/IcomLanTransceiver.cpp
+  Audio/NbmIcomLan.cpp
+  widgets/NbmIcomLanSettings.cpp
   Network/NetworkMessage.cpp
   Network/MessageClient.cpp
   widgets/LettersSpinBox.cpp
@@ -183,6 +186,7 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrSoundIq.cpp
   Audio/NbmSdrRtlTcp.cpp
   Audio/NbmRtlTcp.cpp
+  Audio/NbmIcomLanAudio.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp

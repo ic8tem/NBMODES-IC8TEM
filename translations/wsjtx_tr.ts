@@ -4661,6 +4661,49 @@ Hata: %2 - %3</translation>
     </message>
 </context>
 <context>
+    <name>IcomLanTransceiver</name>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
+        <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
+        <translation>Icom LAN: telsizin adresini Ayarlar &gt; Telsiz &gt; Ağ Sunucusu alanına yazın</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
+        <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
+        <translation>Icom LAN: %1 için parola sistem anahtarlığında yok, Ayarlar &gt; Telsiz bölümünde yeniden yazın</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
+        <source>Icom LAN: no connection to %1</source>
+        <translation>Icom LAN: %1 ile bağlantı yok</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
+        <source>Icom LAN: the radio is not connected (%1)</source>
+        <translation>Icom LAN: telsiz bağlı değil (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
+        <source>Icom LAN: the radio did not answer the CI-V command %1</source>
+        <translation>Icom LAN: telsiz %1 CI-V komutuna yanıt vermedi</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
+        <source>Icom LAN: unexpected frequency reply %1</source>
+        <translation>Icom LAN: beklenmeyen frekans yanıtı %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
+        <source>Icom LAN: the radio refused the frequency %1 Hz</source>
+        <translation>Icom LAN: telsiz %1 Hz frekansını reddetti</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
+        <source>Icom LAN: the radio refused to transmit</source>
+        <translation>Icom LAN: telsiz göndermeyi reddetti</translation>
+    </message>
+</context>
+<context>
     <name>JttyMacroEditor</name>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
@@ -22766,6 +22809,238 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
     <message>
         <source>new on the band</source>
         <translation>bantta yeni</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioInput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
+        <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
+        <translation>Icom LAN sesi 48 kHz ses yolunu gerektirir (örnek azaltma çarpanı 4).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
+        <source>Failed to initialize audio sink device</source>
+        <translation>Ses alıcı aygıtı başlatılamadı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
+        <source>Icom LAN audio: 48 kHz from the radio</source>
+        <translation>Icom LAN sesi: telsizden 48 kHz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioOutput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
+        <source>Icom LAN audio: no readable transmit source</source>
+        <translation>Icom LAN sesi: okunabilir gönderme kaynağı yok</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanBox</name>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
+        <source>Icom LAN</source>
+        <translation>Icom LAN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
+        <source>RX and TX audio over the network (48 kHz)</source>
+        <translation>Ağ üzerinden RX ve TX sesi (48 kHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
+        <source>Network connection to Icom radios with a LAN port (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
+On the radio: Network Control ON and the same user and password.
+The model is recognised from the radio when connecting.</source>
+        <translation>LAN portlu Icom telsizlerine ağ bağlantısı (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Telsizin adresini Ağ Sunucusu alanına yazın (örn. 192.168.1.50 veya 192.168.1.50:50001).
+Telsizde: Network Control ON ve aynı kullanıcı adı ile parola.
+Model, bağlanırken telsizden tanınır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
+        <source>UDP port of the CI-V stream (radio default 50002)</source>
+        <translation>CI-V akışının UDP portu (telsiz varsayılanı 50002)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
+        <source>UDP port of the audio stream (radio default 50003)</source>
+        <translation>Ses akışının UDP portu (telsiz varsayılanı 50003)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
+        <source>Network user name set on the radio (1-16 ASCII characters)</source>
+        <translation>Telsizde ayarlanan ağ kullanıcı adı (1-16 ASCII karakter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
+        <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
+Leave it empty to keep the saved one.</source>
+        <translation>Telsizde ayarlanan ağ parolası. Ayar dosyasında değil, sistem anahtarlığında saklanır.
+Kayıtlı olanı korumak için boş bırakın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
+        <source>Receive and transmit audio over the network cable instead of the sound card.
+The PTT goes through CAT.</source>
+        <translation>Ses kartı yerine ağ kablosu üzerinden ses al ve gönder.
+PTT, CAT üzerinden yapılır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
+        <source>CI-V port:</source>
+        <translation>CI-V portu:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
+        <source>Audio port:</source>
+        <translation>Ses portu:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
+        <source>User:</source>
+        <translation>Kullanıcı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
+        <source>Password:</source>
+        <translation>Parola:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
+        <source>Model: %1 (CI-V address %2h)</source>
+        <translation>Model: %1 (CI-V adresi %2h)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
+        <source>Model: recognised from the radio when connecting.</source>
+        <translation>Model: bağlanırken telsizden tanınır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
+        <source>(saved in the system keychain)</source>
+        <translation>(sistem anahtarlığında kayıtlı)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: kullanıcı adı ve parola 1-16 ASCII karakter olmalıdır</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: bağlantı kesildi</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: bilinmeyen adres %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: UDP soketleri açılamıyor</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: %1 adresine bağlanılıyor, portlar %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - yeniden deneniyor</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - oturum açılıyor</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>akış telsiz tarafından kapatıldı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>telsiz kullanıcı adını veya parolayı reddetti</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>belirteç yenileme reddedildi</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - CI-V ve ses açılıyor</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>telsiz akışları serbest bıraktı (başka bir istemci?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>kimlik doğrulama başarısız</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>telsiz oturumu sonlandırdı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - telsiz %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: %1 adresine bağlandı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: %1 adresine bağlandı (%2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>telsizden yanıt yok (adres, port, Network Control ON?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>akış izni yok (telsiz başka bir istemciyle meşgul mü?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/ses akışları açılmadı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>telsiz yanıt vermeyi bıraktı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>oturum belirtecinin süresi doldu</translation>
     </message>
 </context>
 <context>

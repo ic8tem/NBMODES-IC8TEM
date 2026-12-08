@@ -4676,6 +4676,49 @@ Fejl: %2 - %3</translation>
     </message>
 </context>
 <context>
+    <name>IcomLanTransceiver</name>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
+        <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
+        <translation>Icom LAN: skriv radioens adresse i Indstillinger &gt; Radio &gt; Netværksserver</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
+        <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
+        <translation>Icom LAN: adgangskoden til %1 er ikke i systemets nøglering, skriv den igen i Indstillinger &gt; Radio</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
+        <source>Icom LAN: no connection to %1</source>
+        <translation>Icom LAN: ingen forbindelse til %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
+        <source>Icom LAN: the radio is not connected (%1)</source>
+        <translation>Icom LAN: radioen er ikke forbundet (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
+        <source>Icom LAN: the radio did not answer the CI-V command %1</source>
+        <translation>Icom LAN: radioen svarede ikke på CI-V-kommandoen %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
+        <source>Icom LAN: unexpected frequency reply %1</source>
+        <translation>Icom LAN: uventet frekvenssvar %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
+        <source>Icom LAN: the radio refused the frequency %1 Hz</source>
+        <translation>Icom LAN: radioen afviste frekvensen %1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
+        <source>Icom LAN: the radio refused to transmit</source>
+        <translation>Icom LAN: radioen nægtede at sende</translation>
+    </message>
+</context>
+<context>
     <name>JttyMacroEditor</name>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
@@ -24072,6 +24115,238 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
     <message>
         <source>new on the band</source>
         <translation>ny på båndet</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioInput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
+        <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
+        <translation>Icom LAN-lyd kræver lydvejen på 48 kHz (nedsamplingsfaktor 4).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
+        <source>Failed to initialize audio sink device</source>
+        <translation>Kunne ikke initialisere lydmodtagerenheden</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
+        <source>Icom LAN audio: 48 kHz from the radio</source>
+        <translation>Icom LAN-lyd: 48 kHz fra radioen</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioOutput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
+        <source>Icom LAN audio: no readable transmit source</source>
+        <translation>Icom LAN-lyd: ingen læsbar sendekilde</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanBox</name>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
+        <source>Icom LAN</source>
+        <translation>Icom LAN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
+        <source>RX and TX audio over the network (48 kHz)</source>
+        <translation>RX- og TX-lyd over netværket (48 kHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
+        <source>Network connection to Icom radios with a LAN port (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
+On the radio: Network Control ON and the same user and password.
+The model is recognised from the radio when connecting.</source>
+        <translation>Netværksforbindelse til Icom-radioer med LAN-port (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Skriv radioens adresse i Netværksserver (f.eks. 192.168.1.50 eller 192.168.1.50:50001).
+På radioen: Network Control ON og samme bruger og adgangskode.
+Modellen genkendes fra radioen ved forbindelse.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
+        <source>UDP port of the CI-V stream (radio default 50002)</source>
+        <translation>UDP-port for CI-V-strømmen (radioens standard 50002)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
+        <source>UDP port of the audio stream (radio default 50003)</source>
+        <translation>UDP-port for lydstrømmen (radioens standard 50003)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
+        <source>Network user name set on the radio (1-16 ASCII characters)</source>
+        <translation>Netværksbrugernavn indstillet i radioen (1-16 ASCII-tegn)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
+        <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
+Leave it empty to keep the saved one.</source>
+        <translation>Netværksadgangskode indstillet i radioen. Den gemmes i systemets nøglering, aldrig i indstillingsfilen.
+Lad feltet være tomt for at beholde den gemte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
+        <source>Receive and transmit audio over the network cable instead of the sound card.
+The PTT goes through CAT.</source>
+        <translation>Modtag og send lyd over netværkskablet i stedet for lydkortet.
+PTT går via CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
+        <source>CI-V port:</source>
+        <translation>CI-V-port:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
+        <source>Audio port:</source>
+        <translation>Lydport:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
+        <source>User:</source>
+        <translation>Bruger:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
+        <source>Password:</source>
+        <translation>Adgangskode:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
+        <source>Model: %1 (CI-V address %2h)</source>
+        <translation>Model: %1 (CI-V-adresse %2h)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
+        <source>Model: recognised from the radio when connecting.</source>
+        <translation>Model: genkendes fra radioen ved forbindelse.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
+        <source>(saved in the system keychain)</source>
+        <translation>(gemt i systemets nøglering)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: bruger og adgangskode skal være 1-16 ASCII-tegn</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: afbrudt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: ukendt adresse %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: kan ikke åbne UDP-sokler</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: forbinder til %1, porte %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - prøver igen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - login</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>radioen lukkede strømmen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>radioen afviste bruger eller adgangskode</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>fornyelse af token afvist</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - åbner CI-V og lyd</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>radioen frigav strømmene (en anden klient?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>godkendelse mislykkedes</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>radioen afsluttede sessionen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - radio %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: forbundet til %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: forbundet til %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>intet svar fra radioen (adresse, port, Network Control ON?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>ingen tildeling af strømme (radio optaget af en anden klient?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/lyd-strømmene åbnede ikke</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>radioen holdt op med at svare</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>sessionens token er udløbet</translation>
     </message>
 </context>
 <context>

@@ -4665,6 +4665,49 @@ Viga: %2 - %3</translation>
     </message>
 </context>
 <context>
+    <name>IcomLanTransceiver</name>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
+        <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
+        <translation>Icom LAN: kirjuta raadio aadress Seaded &gt; Raadio &gt; Võrguserver</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
+        <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
+        <translation>Icom LAN: %1 parool puudub süsteemi võtmehoidjas, kirjuta see uuesti Seaded &gt; Raadio</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
+        <source>Icom LAN: no connection to %1</source>
+        <translation>Icom LAN: ühendus %1 puudub</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
+        <source>Icom LAN: the radio is not connected (%1)</source>
+        <translation>Icom LAN: raadio pole ühendatud (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
+        <source>Icom LAN: the radio did not answer the CI-V command %1</source>
+        <translation>Icom LAN: raadio ei vastanud CI-V käsule %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
+        <source>Icom LAN: unexpected frequency reply %1</source>
+        <translation>Icom LAN: ootamatu sageduse vastus %1</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
+        <source>Icom LAN: the radio refused the frequency %1 Hz</source>
+        <translation>Icom LAN: raadio lükkas sageduse %1 Hz tagasi</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
+        <source>Icom LAN: the radio refused to transmit</source>
+        <translation>Icom LAN: raadio keeldus saatmast</translation>
+    </message>
+</context>
+<context>
     <name>JttyMacroEditor</name>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
@@ -22796,6 +22839,238 @@ Vali Proovi uuesti pärast teise eksemplari sulgemist.</translation>
     <message>
         <source>new on the band</source>
         <translation>uus sagedusalal</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioInput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
+        <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
+        <translation>Icom LAN heli vajab 48 kHz heliteed (alladiskreetimise tegur 4).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
+        <source>Failed to initialize audio sink device</source>
+        <translation>Heli vastuvõtuseadme lähtestamine ebaõnnestus</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
+        <source>Icom LAN audio: 48 kHz from the radio</source>
+        <translation>Icom LAN heli: 48 kHz raadiost</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanAudioOutput</name>
+    <message>
+        <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
+        <source>Icom LAN audio: no readable transmit source</source>
+        <translation>Icom LAN heli: loetav saateallikas puudub</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanBox</name>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
+        <source>Icom LAN</source>
+        <translation>Icom LAN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
+        <source>RX and TX audio over the network (48 kHz)</source>
+        <translation>RX- ja TX-heli üle võrgu (48 kHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
+        <source>Network connection to Icom radios with a LAN port (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
+On the radio: Network Control ON and the same user and password.
+The model is recognised from the radio when connecting.</source>
+        <translation>Võrguühendus LAN-pordiga Icomi raadiotega (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Kirjuta raadio aadress väljale Võrguserver (nt 192.168.1.50 või 192.168.1.50:50001).
+Raadios: Network Control ON ning sama kasutaja ja parool.
+Mudel tuvastatakse ühendumisel raadiost.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
+        <source>UDP port of the CI-V stream (radio default 50002)</source>
+        <translation>CI-V voo UDP-port (raadio vaikimisi 50002)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
+        <source>UDP port of the audio stream (radio default 50003)</source>
+        <translation>Helivoo UDP-port (raadio vaikimisi 50003)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
+        <source>Network user name set on the radio (1-16 ASCII characters)</source>
+        <translation>Raadios määratud võrgukasutaja nimi (1-16 ASCII-märki)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
+        <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
+Leave it empty to keep the saved one.</source>
+        <translation>Raadios määratud võrguparool. See hoitakse süsteemi võtmehoidjas, mitte kunagi seadete failis.
+Jäta tühjaks, et säilitada salvestatud parool.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
+        <source>Receive and transmit audio over the network cable instead of the sound card.
+The PTT goes through CAT.</source>
+        <translation>Võta heli vastu ja saada see võrgukaabli kaudu helikaardi asemel.
+PTT käib CAT kaudu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
+        <source>CI-V port:</source>
+        <translation>CI-V port:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
+        <source>Audio port:</source>
+        <translation>Heliport:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
+        <source>User:</source>
+        <translation>Kasutaja:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
+        <source>Password:</source>
+        <translation>Parool:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
+        <source>Model: %1 (CI-V address %2h)</source>
+        <translation>Mudel: %1 (CI-V aadress %2h)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
+        <source>Model: recognised from the radio when connecting.</source>
+        <translation>Mudel: tuvastatakse ühendumisel raadiost.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
+        <source>(saved in the system keychain)</source>
+        <translation>(salvestatud süsteemi võtmehoidjas)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: kasutaja ja parool peavad olema 1-16 ASCII-märki</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: ühendus katkestatud</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: tundmatu aadress %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: UDP-sokleid ei saa avada</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: ühendumine %1, pordid %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - proovin uuesti</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - sisselogimine</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>raadio sulges voo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>raadio lükkas kasutaja või parooli tagasi</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>loa uuendamine lükati tagasi</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - avan CI-V ja heli</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>raadio vabastas vood (teine klient?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>autentimine ebaõnnestus</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>raadio lõpetas seansi</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - raadio %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: ühendatud %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: ühendatud %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>raadio ei vasta (aadress, port, Network Control ON?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>voogusid ei antud (raadio hõivatud teise kliendiga?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/heli vood ei avanenud</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>raadio lõpetas vastamise</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>seansi luba aegus</translation>
     </message>
 </context>
 <context>

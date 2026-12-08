@@ -7,6 +7,7 @@
 #include "TCITransceiver.hpp"
 #include "DXLabSuiteCommanderTransceiver.hpp"
 #include "HRDTransceiver.hpp"
+#include "IcomLanTransceiver.hpp"   // NBMODES-IC8TEM (voce 68)
 #include "EmulateSplitTransceiver.hpp"
 
 #if defined (WIN32)
@@ -32,6 +33,7 @@ namespace
       , HRDId
       , OmniRigOneId
       , OmniRigTwoId
+      , IcomLanId               // NBMODES-IC8TEM (voce 68)
     };
 }
 
@@ -42,6 +44,7 @@ TransceiverFactory::TransceiverFactory ()
   TCITransceiver::register_transceivers (&logger_, &transceivers_, TCI1Id, TCI2Id);
   DXLabSuiteCommanderTransceiver::register_transceivers (&logger_, &transceivers_, CommanderId);
   HRDTransceiver::register_transceivers (&logger_, &transceivers_, HRDId);
+  IcomLanTransceiver::register_transceivers (&logger_, &transceivers_, IcomLanId);
   
 #if defined (WIN32)
   // OmniRig is ActiveX/COM server so only on Windows
@@ -154,6 +157,25 @@ std::unique_ptr<Transceiver> TransceiverFactory::create (ParameterPack const& pa
 
         // wrap the basic Transceiver object instance with a decorator object that talks to ham Radio Deluxe
         result.reset (new HRDTransceiver {&logger_, std::move (basic_transceiver), params.network_port, PTT_method_CAT == params.ptt_type, params.audio_source, params.poll_interval});
+        if (target_thread)
+          {
+            result->moveToThread (target_thread);
+          }
+      }
+      break;
+
+    case IcomLanId:           // NBMODES-IC8TEM (voce 68): Icom LAN, CI-V e audio in rete
+      {
+        std::unique_ptr<TransceiverBase> basic_transceiver;
+        if (PTT_method_CAT != params.ptt_type)
+          {
+            basic_transceiver.reset (new HamlibTransceiver {&logger_, params.ptt_type, params.ptt_port});
+            if (target_thread)
+              {
+                basic_transceiver.get ()->moveToThread (target_thread);
+              }
+          }
+        result.reset (new IcomLanTransceiver {&logger_, std::move (basic_transceiver), params.network_port, PTT_method_CAT == params.ptt_type, params.poll_interval});
         if (target_thread)
           {
             result->moveToThread (target_thread);
