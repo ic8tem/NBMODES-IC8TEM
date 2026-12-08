@@ -3380,7 +3380,9 @@ void MainWindow::dataSink(qint64 frames)
       float width=m_fSpread;
       echocom_.nclearave=m_nclearave;
       int nDop=m_fAudioShift;
-      if(m_astroWidget && m_astroWidget->DopplerMethod()==2) nDop=0;   //Using CFOM
+      // Using CFOM: la correzione RX/TX porta l'eco sul tono, salvo lo scarto
+      // dovuto al passo della radio (voce 27: con passi di 100/10 Hz l'eco si perdeva)
+      if(m_astroWidget && m_astroWidget->DopplerMethod()==2) nDop=m_echoAudioOffset;
       int nDopTotal=m_fDop;
       int navg=ui->sbEchoAvg->value();
       int ndf=0;
@@ -15473,6 +15475,7 @@ void MainWindow::astroUpdate ()
     if (!m_astroWidget->doppler_tracking() or m_astroWidget->DopplerMethod()==0) {
       // We are not using RF Doppler correction
       if (audioCorrectionAllowed) m_fAudioShift=m_fDop;
+      if (audioCorrectionAllowed) m_echoAudioOffset = qRound (correction.dop00);
       nbmSetDesiredCorrection (0, 0);
       reapplyCurrentRigFrequencyCorrection ();
       return;
@@ -15485,42 +15488,20 @@ void MainWindow::astroUpdate ()
         && m_operatingFrequency.rx () >= 21000000          // No Doppler correction below 15m
         && m_config.split_mode ())            // Doppler correcion needs split mode
       {
-        // adjust for rig resolution
-        if (m_config.transceiver_resolution () > 2)
-          {
-            correction.rx = (correction.rx + 50) / 100 * 100;
-            correction.tx = (correction.tx + 50) / 100 * 100;
-          }
-        else if (m_config.transceiver_resolution () > 1)
-          {
-            correction.rx = (correction.rx + 10) / 20 * 20;
-            correction.tx = (correction.tx + 10) / 20 * 20;
-          }
-        else if (m_config.transceiver_resolution () > 0)
-          {
-            correction.rx = (correction.rx + 5) / 10 * 10;
-            correction.tx = (correction.tx + 5) / 10 * 10;
-          }
-        else if (m_config.transceiver_resolution () < -2)
-          {
-            correction.rx = correction.rx / 100 * 100;
-            correction.tx = correction.tx / 100 * 100;
-          }
-        else if (m_config.transceiver_resolution () < -1)
-          {
-            correction.rx = correction.rx / 20 * 20;
-            correction.tx = correction.tx / 20 * 20;
-          }
-        else if (m_config.transceiver_resolution () < 0)
-          {
-            correction.rx = correction.rx / 10 * 10;
-            correction.tx = correction.tx / 10 * 10;
-          }
+        // adjust for rig resolution (voce 27: negativi arrotondati al piu' vicino, non verso zero)
+        int const res = m_config.transceiver_resolution ();
+        int const step = (res > 2 || res < -2) ? 100 : (res > 1 || res < -1) ? 20 : res ? 10 : 0;
+        correction.rx = Astro::roundToStep (correction.rx, step, res < 0);
+        correction.tx = Astro::roundToStep (correction.tx, step, res < 0);
         auto desired = correction;
         if (m_reverse_Doppler) desired.reverse ();
         nbmSetDesiredCorrection (desired.rx, desired.tx);
+        // voce 27: dove torna davvero la propria eco con le correzioni date alla radio
+        if (audioCorrectionAllowed)
+          m_echoAudioOffset = Astro::echoAudioOffset (correction.dop00, correction.rx, correction.tx, correction.shift);
       } else {
         nbmSetDesiredCorrection (0, 0);
+        if (audioCorrectionAllowed) m_echoAudioOffset = qRound (correction.dop00);
       }
     if(!(m_tci && inSettings)) reapplyCurrentRigFrequencyCorrection ();
     if (audioCorrectionAllowed) m_fAudioShift=m_fDop - correction.rx;
