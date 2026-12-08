@@ -16488,6 +16488,24 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
     <message>
         <source>Always pass messages with the following keywords:</source>
         <translation>Mindig engedje át a következő kulcsszavakat tartalmazó üzeneteket:</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Normal view</source>
+        <translation>Normál nézet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Menus, band and mode pills, decode windows and the command card as usual</source>
+        <translation>Menük, sáv- és üzemmódgombok, dekódolási ablakok és a vezérlőkártya a megszokott módon</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV view</source>
+        <translation>MSHV nézet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
+        <translation>Egyetlen ablak, mint az MSHV-IC8TEM-ben: felül a parancssor, az ablakban a meteor scatter kijelző, üzemmód- és sávgombok, a két dekódolási ablak egymás mellett, alatta a vezérlőkártya</translation>
     </message>
 </context>
 <context>
@@ -24743,6 +24761,136 @@ A naplóról másolat marad.</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
         <source>Back to 0 dB</source>
         <translation>Vissza 0 dB-re</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Tone · Contrast</source>
+        <translation>Tónus · Kontraszt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
+        <translation>Tónus: világosabb vagy sötétebb vízesés (csak a rajz, a dekódolás nem változik)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
+        <translation>Kontraszt: milyen gyorsan sárgulnak a gyenge jelek (csak a rajz, a dekódolás nem változik)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>2D: current period and previous period one under the other</source>
+        <translation>2D: az aktuális és az előző periódus egymás alatt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>1D: one display only, twice as tall (D1 or D2)</source>
+        <translation>1D: csak egy kijelző, kétszer olyan magas (D1 vagy D2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>D1: with one display, show the current period</source>
+        <translation>D1: egy kijelzőnél az aktuális periódust mutatja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>D2: with one display, show the previous period</source>
+        <translation>D2: egy kijelzőnél az előző periódust mutatja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Speed</source>
+        <translation>Sebesség</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
+        <translation>Milyen gyakran rajzolódik újra a kijelző, amíg a periódus érkezik: 9 = minden hangblokknál, 1 = a leglassabb (kevesebb CPU)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Start</source>
+        <translation>Kezdet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Lowest audio frequency shown on the display</source>
+        <translation>A kijelzőn mutatott legalacsonyabb hangfrekvencia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Width</source>
+        <translation>Szélesség</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
+        <translation>A kijelzőn mutatott hangsávszélesség (összesen 6000 Hz-ig)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save 1</source>
+        <translation>Mentés 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save the current period (display 1) as a WAV file in the Save folder</source>
+        <translation>Az aktuális periódus (1. kijelző) mentése WAV fájlba a Save mappába</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save 2</source>
+        <translation>Mentés 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
+        <translation>Az előző periódus (2. kijelző) mentése WAV fájlba a Save mappába</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
+        <translation>Meteor scatter üzemmód vételben (az üzemmódgombokkal választható)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode all</source>
+        <translation>Mindent dekódol</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
+        <translation>Minden periódus végén a kijelzőn talált meteor- és repülőgép-pingek maguktól dekódolódnak, mint bal kattintással (N1 neurális háló; ugyanaz a kapcsoló, mint az «Auto» a meteor scatter ablakban)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Real time</source>
+        <translation>Valós idő</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
+        <translation>Minden zaj feletti ping dekódolódik, amint véget ér, a periódus végét meg sem várva (MSK144)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Message being sent or about to be sent</source>
+        <translation>Éppen küldött vagy következőként küldendő üzenet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Nothing to save yet: the display is empty</source>
+        <translation>Még nincs mit menteni: a kijelző üres</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Saved: %1</source>
+        <translation>Mentve: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Could not save: %1</source>
+        <translation>Nem sikerült menteni: %1</translation>
     </message>
 </context>
 <context>

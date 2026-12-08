@@ -16295,6 +16295,24 @@ No horário de fim (ou ao fechar o programa) você será perguntado se quer o ex
     <message>
         <source>Always pass messages with the following keywords:</source>
         <translation>Sempre deixar passar mensagens com as seguintes palavras-chave:</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Normal view</source>
+        <translation>Visão normal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Menus, band and mode pills, decode windows and the command card as usual</source>
+        <translation>Menus, botões de bandas e modos, janelas de decodificação e cartão de comandos como sempre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV view</source>
+        <translation>Visão MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
+        <translation>Janela única como no MSHV-IC8TEM: linha de comandos em cima, tela de meteor scatter dentro da janela, botões de modos e bandas, as duas janelas de decodificação lado a lado e o cartão de comandos embaixo</translation>
     </message>
 </context>
 <context>
@@ -24619,6 +24637,136 @@ Uma cópia do log é mantida.</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
         <source>Back to 0 dB</source>
         <translation>Voltar a 0 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Tone · Contrast</source>
+        <translation>Tom · Contraste</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
+        <translation>Tom: cascata mais clara ou mais escura (só o desenho, a decodificação não muda)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
+        <translation>Contraste: quão rápido os sinais fracos ficam amarelos (só o desenho, a decodificação não muda)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>2D: current period and previous period one under the other</source>
+        <translation>2D: período atual e período anterior um embaixo do outro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>1D: one display only, twice as tall (D1 or D2)</source>
+        <translation>1D: só uma tela, duas vezes mais alta (D1 ou D2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>D1: with one display, show the current period</source>
+        <translation>D1: com uma só tela, mostra o período atual</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>D2: with one display, show the previous period</source>
+        <translation>D2: com uma só tela, mostra o período anterior</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Speed</source>
+        <translation>Velocidade</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
+        <translation>Com que frequência a tela é redesenhada enquanto chega o período: 9 = a cada bloco de áudio, 1 = o mais lento (menos CPU)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Start</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Lowest audio frequency shown on the display</source>
+        <translation>Frequência de áudio mais baixa mostrada na tela</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Width</source>
+        <translation>Largura</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
+        <translation>Largura de banda de áudio mostrada na tela (até 6000 Hz no total)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save 1</source>
+        <translation>Salvar 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save the current period (display 1) as a WAV file in the Save folder</source>
+        <translation>Salva o período atual (tela 1) como arquivo WAV na pasta Save</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save 2</source>
+        <translation>Salvar 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
+        <translation>Salva o período anterior (tela 2) como arquivo WAV na pasta Save</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
+        <translation>Modo de meteor scatter em recepção (escolhido com os botões de modos)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode all</source>
+        <translation>Decodificar tudo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
+        <translation>No fim de cada período os pings de meteoros e aviões encontrados na tela são decodificados sozinhos, como com um clique esquerdo (rede neural N1; o mesmo interruptor de «Auto» na janela de meteor scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Real time</source>
+        <translation>Tempo real</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
+        <translation>Cada ping acima do ruído é decodificado assim que termina, sem esperar o fim do período (MSK144)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Message being sent or about to be sent</source>
+        <translation>Mensagem em transmissão ou a próxima a transmitir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Nothing to save yet: the display is empty</source>
+        <translation>Ainda nada para salvar: a tela está vazia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Saved: %1</source>
+        <translation>Salvo: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Could not save: %1</source>
+        <translation>Não foi possível salvar: %1</translation>
     </message>
 </context>
 <context>

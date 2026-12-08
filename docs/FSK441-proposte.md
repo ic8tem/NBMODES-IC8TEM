@@ -143,5 +143,77 @@ Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Ripre
 - **Difficoltà**: media.
 - **File toccati**: `tools/mshv_ms/ms_ndecode.cpp`, `tools/mshv_ms/ms_gen.cpp`, `CMake/Mshv.cmake`.
 
+## Seconda tornata di domande (8/12)
+
+| Domanda | Risposta |
+|---|---|
+| Ricomporre un messaggio dai pezzi di ping diversi | **Sì, con una rete neurale** |
+| Come trattare la riga ricomposta | **Segnata** (es. «~») **e guida la sequenza** |
+| Avvisi (suoni, lampeggi) | **Nessun avviso** |
+| Spot delle decodifiche FSK441 | **PSK Reporter** e **DX cluster** |
+| Tolleranza in frequenza (DF) | **Massima di serie** |
+| Doppio ascolto MSK144 + FSK441 | **TX nel modo di chi risponde** (la radio va a 144,370 in FSK441 da sola) |
+| Chat ON4KST | **Sked da KST in un clic** e **stato su KST** (con conferma) |
+| Cosa mandare su KST | **«QRV FSK441 144.370 1st»** all'avvio del CQ e **QSO completato** dopo il log |
+| WAV | **Solo ping decodificati** (spezzone corto, come MSK144) |
+| Antenna | **Hot spot A/B sulla riga** e **rotore via CAT** |
+| Rotore | **PstRotator / rotctl, gira a inizio QSO** e resta fermo |
+
+### 13. Ricomposizione dei pezzi con rete neurale (allarga la 11)
+- **Risposte**: sì con una rete; riga segnata che guida la sequenza.
+- **Cosa fa**: la rete unisce i pezzi di testo di ping diversi dello stesso periodo/QSO (unione di testo, **non media
+  del segnale**: resta valida la regola «mai una media in msk144 o fsk441») in una riga «~» marcata come ricomposta;
+  il sequencer della proposta 1 la accetta come messaggio ricevuto. Nel log resta scritto che era ricomposta.
+- **Difficoltà**: alta, bloccata dalle registrazioni vere (voci 11 e 24 di `COMMIT-MANCANTI.md`).
+- **File toccati**: `lib/nbm_pingfeatures.*`, `tools/nbm_pingnet/`, nuovo `widgets/NbmMsAssemble.{hpp,cpp}`,
+  `widgets/NbmMshvEngine.cpp` (pezzi in uscita), il sequencer della proposta 1, `widgets/displaytext.cpp` (segno «~»).
+- **Rischio**: una riga ricomposta sbagliata fa trasmettere il passo sbagliato: soglia di fiducia alta, verboso.
+
+### 14. Spot FSK441 a PSK Reporter e al DX cluster
+- **Risposte**: tutti e due.
+- **Cosa fa**: le decodifiche FSK441 con nominativo (e locatore se c'è) vanno a PSK Reporter col modo «FSK441»; al
+  cluster uno spot dei CQ/QSO FSK441 (es. «FSK441 ping 26»), con la stessa regola di conferma degli altri spot.
+  Righe ricomposte («~») e parziali **non** spottate.
+- **Difficoltà**: bassa-media.
+- **File toccati**: `widgets/mainwindow.cpp` (~8956, `addRemoteStation` col modo giusto), `widgets/NbmCluster.cpp`.
+
+### 15. Tolleranza DF massima di serie in FSK441
+- **Risposte**: massima di serie.
+- **Cosa fa**: F Tol di FSK441 al massimo consentito dal decoder MSHV, passato al motore.
+- **Difficoltà**: bassa.
+- **File toccati**: `widgets/NbmMshvEngine.cpp` (`SetDfSdb`), `widgets/plotter.cpp` (~948, finestra F Tol).
+
+### 16. Doppio ascolto: rispondere da FSK441 mette la radio in FSK441
+- **Risposte**: TX nel modo di chi risponde.
+- **Cosa fa**: doppio clic su una riga del secondo canale (FSK441 a 144,370) porta la radio a 144,370, il display MS
+  e la TX in FSK441, e avvia la sequenza; finito il QSO torna al canale di prima. Ogni cambio scritto nel verboso.
+- **Difficoltà**: media (frequenza via CAT: prova solo con laytest).
+- **File toccati**: `widgets/mainwindow_nbmlayout.cpp` (~9748 doppio ascolto, `nbmSelectMsMode`),
+  `widgets/mainwindow.cpp` (doppio clic sulle righe).
+
+### 17. ON4KST: sked in un clic e stato in chat
+- **Risposte**: sked da KST; «QRV FSK441 144.370 1st» e «QSO completato», sempre con la conferma dell'operatore.
+- **Cosa fa**: nella chat KST già presente, un messaggio di sked riconosciuto (frequenza, 1st/2nd, modo) diventa un
+  pulsante che imposta call, frequenza, 1st/2nd e FSK441 (proposte 7 e 8). Due messaggi pronti da mandare solo dopo
+  il clic di conferma: QRV all'avvio del CQ e TNX QSO dopo il log.
+- **Difficoltà**: media.
+- **File toccati**: `widgets/NbmKstChat.cpp`, `widgets/NbmKstDialog.cpp`, `widgets/mainwindow_nbmlayout.cpp`.
+
+### 18. Hot spot A/B sulla riga e rotore a inizio QSO
+- **Risposte**: hot spot sulla riga; rotore via PstRotator/rotctl che gira a inizio QSO e resta fermo.
+- **Cosa fa**: sulla riga FSK441 l'azimut consigliato (diretto ± δ, tabella AMS già prevista in
+  `REQUISITI-IC8TEM.md`); all'avvio del QSO il rotore va sull'hot spot (una volta sola), riga nel verboso.
+- **Difficoltà**: media.
+- **File toccati**: `widgets/NbmRotator.cpp` (già parla rotctl), `widgets/mainwindow.cpp` (riga di decode, avvio
+  QSO), `widgets/mainwindow_nbmlayout.cpp`.
+
+### 19. WAV FSK441: solo ping decodificati
+- **Risposte**: solo i ping decodificati, come MSK144.
+- **Cosa fa**: la regola «uno spezzone corto per ping decodificato» già fatta per MSK144 vale anche per FSK441.
+- **Difficoltà**: bassa (forse è già così: da verificare).
+- **File toccati**: `widgets/NbmPingDisplay.cpp`, `widgets/mainwindow_nbmlayout.cpp`.
+
+Non richiesti: avvisi sonori o visivi.
+
 ## Ordine proposto
-1 → 2 → 3 → 4 (un blocco: QSO FSK441 completo), poi 6, 5, 8, 7, 9, 10, 12, 11.
+1 → 2 → 3 → 4 (un blocco: QSO FSK441 completo), poi 6, 5, 15, 8, 7, 16, 17, 18, 9, 10, 14, 19, 12, 11 → 13.

@@ -6,6 +6,7 @@
 #ifndef NBM_PING_DISPLAY_HPP
 #define NBM_PING_DISPLAY_HPP
 
+#include <functional>
 #include <QImage>
 #include <QList>
 #include <QPointer>
@@ -18,6 +19,9 @@ class QListWidget;
 class QListWidgetItem;
 class QPushButton;
 class QCheckBox;
+class QSlider;
+class QVBoxLayout;
+class QHBoxLayout;
 
 namespace nbm
 {
@@ -36,7 +40,8 @@ namespace nbm
   struct PingPeriod
   {
     QVector<short> samples;      // 12000 Hz
-    QImage waterfall;            // una colonna ogni 10 ms, 0-3000 Hz
+    QImage waterfall;            // una colonna ogni 10 ms, 0-6000 Hz (kBinsAll righe; se ne mostra Inizio..Inizio+Banda)
+    QVector<float> rel;          // voce 67: dB sopra il rumore, columns x kBinsAll (per ridisegnare con Tono/Contrasto)
     QVector<float> power;        // dB per colonna
     int columns {0};
     QString utc;
@@ -78,6 +83,17 @@ namespace nbm
     static constexpr int kHop = 120;      // 10 ms
     static constexpr int kFft = 512;
     static constexpr int kBins = 128;     // 0-3000 Hz
+    static constexpr int kBinsAll = 256;  // voce 67: 0-6000 Hz (Inizio e Banda come MSHV)
+    // IC8TEM-Claude (8/12, voce 67, disposizione MSHV): display dentro la finestra principale. Spariscono la riga
+    // dei modi e il titolo; a destra Tono/Contrasto, 2D/1D, D1/D2; sotto Velocita', Inizio, Banda, Salva 1/2, livello
+    // della riga bianca, ZAP e NB2; poi la riga del modo con Decodifica tutto, Tempo reale, TX e livello audio
+    void setEmbedded (bool on);
+    bool embedded () const {return embedded_;}
+    void setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip);
+    // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
+    std::function<QString (PingPeriod const&)> savePath;
+    Q_SIGNAL void saved (QString const& path, bool ok);
+    Q_SIGNAL void liveChanged (bool on);
 
     Q_SIGNAL void pick (double t0, double t1, bool wide);
     Q_SIGNAL void mainWindowRequested ();
@@ -130,6 +146,39 @@ namespace nbm
     bool livePicking_ {false};
     void runLive ();
     PingPeriod const * autoPeriod_ {nullptr};
+    // ---- voce 67 (disposizione MSHV)
+    bool embedded_ {false};
+    QVBoxLayout * v_ {nullptr};
+    QWidget * head_ {nullptr};
+    QWidget * levelW_ {nullptr};
+    QWidget * side_ {nullptr};
+    QWidget * controls_ {nullptr};
+    QHBoxLayout * controlsL_ {nullptr};
+    QWidget * status_ {nullptr};
+    QWidget * fullRow_ {nullptr};
+    QWidget * prevRow_ {nullptr};
+    QPushButton * b2D_ {nullptr};
+    QPushButton * b1D_ {nullptr};
+    QPushButton * bD1_ {nullptr};
+    QPushButton * bD2_ {nullptr};
+    QPushButton * save1_ {nullptr};
+    QPushButton * save2_ {nullptr};
+    QPushButton * decodeAll_ {nullptr};
+    QPushButton * live_ {nullptr};
+    QLabel * modeLab_ {nullptr};
+    QLabel * txLab_ {nullptr};
+    QLabel * levelLab_ {nullptr};
+    int tone_ {50};
+    int contrast_ {50};
+    int startHz_ {0};
+    int bandHz_ {3000};
+    int speed_ {9};
+    int feedN_ {0};
+    bool liveOn_ {true};
+    QRgb mapColour (float rel) const;
+    void rebuildImage (PingPeriod & p) const;
+    void applyPanels ();
+    void savePeriod (PingPeriod const& p, QPushButton * button);
     friend class PingPanel;
   };
 }
