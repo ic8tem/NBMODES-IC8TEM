@@ -17480,6 +17480,16 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Ét vindue som MSHV-IC8TEM: kommandolinje øverst, meteor scatter-display i vinduet, mode- og båndknapper, de to dekodningsvinduer side om side og kommandokortet nedenunder</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>JTDX-visning</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Layout som i JTDX: Båndaktivitet til venstre i fuld højde, kommandoerne over og under RX-frekvensvinduet, en smal kolonne til højre med effekt, Tune, Monitor og Stop</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

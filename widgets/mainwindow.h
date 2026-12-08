@@ -1739,6 +1739,7 @@ private:
   void nbmBuildCompact ();
   void nbmApplyCompact (bool on);
   void nbmApplyMshvLayout (bool on);      // IC8TEM-Claude (8/12, voce 67): disposizione MSHV a finestra singola
+  void nbmApplyJtdxLayout (bool on);      // IC8TEM-Claude (8/12, bozzetto JTDX-approvato): disposizione JTDX, fase 1
   void nbmSyncViewActions ();
   void nbmFillCompactCombos (bool force);
   void nbmRefreshCompactBar ();

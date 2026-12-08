@@ -17488,6 +17488,16 @@ A la hora de fin (o al cerrar el programa) se te pregunta si quieres el extracto
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Ventana única como MSHV-IC8TEM: fila de mandos arriba, pantalla de meteor scatter dentro de la ventana, botones de modos y bandas, las dos ventanas de decodificación lado a lado y la ficha de mandos debajo</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>Vista JTDX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Disposición como en JTDX: Actividad de banda a la izquierda a toda altura, los mandos encima y debajo de la ventana de frecuencia RX, una columna estrecha a la derecha con potencia, Sintonizar, Monitor y Detener</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

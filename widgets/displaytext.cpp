@@ -1342,8 +1342,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       // carattere di controllo dopo il messaggio: sfondo col colore della notifica, dentro il pallino LoTW;
       // poi paese DXCC e sigla a priori (a1..a9, (L)); un solo spazio fra dB e DT e dopo il segno del modo
+      // vista JTDX: messaggio su 45 caratteri, pallino e paese subito dopo; un messaggio piu' lungo non va a capo
+      // (NoWrap) e non si taglia: spinge pallino e paese a destra solo nella sua riga (style non accorcia mai)
       auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot, 44 + m_config->align_steps (),
-                                           m_nbmSepLen > 0 ? m_nbmSepLen + m_config->align_steps () : -1);
+                                           m_nbmMarkerColumn > 1 ? m_nbmMarkerColumn
+                                           : m_nbmSepLen > 0 ? m_nbmSepLen + m_config->align_steps () : -1);
       message = st.text;
       m_nbmMarkerAt = st.marker;
       // IC8TEM-Claude (8/12, immagine di JTDX 2.2.160 rc9): un solo colore per riga, in due posti diversi.

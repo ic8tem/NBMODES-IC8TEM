@@ -16507,6 +16507,16 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation>Egyetlen ablak, mint az MSHV-IC8TEM-ben: felül a parancssor, az ablakban a meteor scatter kijelző, üzemmód- és sávgombok, a két dekódolási ablak egymás mellett, alatta a vezérlőkártya</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>JTDX view</source>
+        <translation>JTDX nézet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
+        <translation>Elrendezés mint a JTDX-ben: sávaktivitás bal oldalon teljes magasságban, a kezelőszervek az RX frekvencia ablak felett és alatt, jobb oldalon keskeny oszlop teljesítménnyel, hangolással, monitorral és leállítással</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
