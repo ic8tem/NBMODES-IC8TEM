@@ -16,6 +16,12 @@
 | A8 | 64c8e62 MSK144: ogni ping subito a WSJT-X e MSHV, sempre in Attivita' di banda col motore; log verboso a 1 giorno | 74, 75 | in aria (MSK144) |
 | A9 | 93aa079 Modi MS: nessun filtro toglie righe da Attivita' di banda | 74 | in aria (MSK144) |
 
+**C. Valutazioni (8/12, 15:31)**
+
+| N. | Cosa | Voce | Collaudo |
+|---|---|---|---|
+| C1 | Valutare LDPC(128,90) contro LDPC(174,91) | 76 | solo prove al banco (niente aria) |
+
 **B. Facili, senza collaudo in aria (dall'Excel dei menu e dalla voce 65)** — da scrivere quando IC8TEM sceglie i numeri:
 
 | N. | Cosa | Da dove | Collaudo |
@@ -65,6 +71,7 @@ Collaudo in aria della 1.4.2 (8/12 10:52 UTC): **MSK144 a 50,280 MHz favorevole*
 | 73 | Blocchi in MSK144 (log 1.4.2 dell'8/12): la decodifica del clic sul display MS (e quella automatica del ping appena finito) girava nel thread principale, 3-5 s col clic destro; finestra ferma e una TX finita 12 s tardi (11:23:00 -> 11:23:27, PTT tenuto nel periodo di ricezione). Ora gira in un thread a parte, una alla volta, al piu' 12 in coda. Da guardare ancora: il blocco totale delle 11:24:12 (log finito in TX) e la scelta «PC lento -> solo MSHV» su un PC a 8 core | scritto, da compilare; da provare in aria | `widgets/mainwindow_nbmlayout.cpp` `nbmPingPick` |
 | 74 | MSK144 (log 1.4.2 dell'8/12, 11:30-11:37): DL5WP decodificato dal display ma non in Attivita' di banda (dopo il QSO delle 11:30 lo nascondeva «nascondi gia' lavorati»): nei modi MS un ping decodificato si mostra sempre, nessun filtro toglie righe (come con «Bypass»: parole, territori, continenti, gia' lavorati, lavorati oggi, esclusi, solo LoTW, casella Filtri DXCC/quadrati; IC8TEM: «deve scrivere tutto nella finestra principale, senza scuse o altro»); ogni ping va subito a WSJT-X e a MSHV e la riga di MSHV si stampa subito (prima aspettava la fine del periodo); segno (W)/(M)/(WM) sempre in MSK144; «Automatico» = sempre tutti e due i decoder (niente piu' «PC lento -> solo MSHV») | scritto, da compilare; da provare in aria | `widgets/mainwindow.cpp` `nbmFastDecodeLine`, `widgets/mainwindow_nbmlayout.cpp` `nbmPingPick`, `widgets/NbmMskDecoders.hpp`, `widgets/displaytext.cpp` |
 | 75 | Log verboso: all'avvio il file attuale tiene solo l'ultimo giorno, il resto va a riposo in `verbose-archive` (un file per giorno), archivio sfoltito dopo 30 giorni; menu File › Log verboso (giorni nel file 1/3/7, archivio 30/90/sempre, CAT in dettaglio, cartelle); scelte in NBMODES-verbose.cfg, valgono dal prossimo avvio. QtTest test_nbm_verbose_rest | scritto, da compilare | `NbmVerboseRest.hpp`, `WSJTXLogging.cpp`, `widgets/mainwindow_nbmmenus.cpp` |
+| 76 | Valutazione LDPC(128,90) (MSK144, 77 bit + CRC13) contro LDPC(174,91) (FT8/FT4, 77 bit + CRC14) — IC8TEM 8/12: «inserisci un commit per valutare la differenza tra LDPC(128,90) contro LDPC(174,91)». Banco con i due simulatori gia' presenti (`lib/ldpcsim128_90.f90`, `lib/ft8/ldpcsim174_91.f90`): stessa griglia di Eb/N0, BP e BP+OSD (profondita' 0-3), probabilita' di decodifica, falsi decodificati e tempo di CPU per parola; conversione in SNR su 2500 Hz per un frame MSK144 (128 bit a 2000 baud = 64 ms + sync) e per un ipotetico frame MSK144 con 174 bit (87 ms + sync): guadagno di codifica contro durata del ping necessaria. Risultato in un rapporto (tabella + grafico) in `docs/`, nessun cambio al protocollo in aria | da fare | `tools/ldpc_compare/` (nuovo), `lib/ldpcsim128_90.f90`, `lib/ft8/ldpcsim174_91.f90`, `lib/osd128_90.f90`, `lib/ft8/osd174_91.f90` |
 | 71 | Versione 1.5.0: numero di versione, note di rilascio, traduzioni delle stringhe nuove nelle 20 lingue, manuale it/en (capitolo «Novità 1.5.0»), compilazione CI senza pubblicare | da fare per ultima | `.github/workflows/nbmodes-collaudo.yml`, `manual/manuale-*.md` |
 
 Bozzetti salvati l'8/12 (ricostruiti da quelli mostrati in chat): `docs/bozzetti/MSHV-approvato.*` (voce 67),
