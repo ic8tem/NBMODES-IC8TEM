@@ -388,6 +388,11 @@ namespace nbm
         else if (chosen == wide) listPick (it, true, true);
       });
     v->addWidget (list_);
+    // IC8TEM-Claude (8/12, IC8TEM: «il pannello decodifiche dei ping non mi serve più»): titolo ed elenco nascosti (l'elenco
+    // resta come oggetto: lo usano la decodifica automatica e i conteggi); resta la riga della statistica di sessione
+    lt->hide ();
+    cols->hide ();
+    list_->hide ();
     stats_ = new QLabel {this};
     stats_->setObjectName ("nbmMuted");
     stats_->setWordWrap (true);
