@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — User manual"
-subtitle: "Version 1.4.0 · December 2026"
+subtitle: "Version 1.4.2 · December 2026"
 lang: en
 toc-title: "Contents"
 ---
@@ -25,6 +25,20 @@ In short, compared with WSJT-X you get:
 This manual also opens inside the program: **Help › NBMODES manual…** shows a window with a clickable index, search (Ctrl+F) and the **Open PDF** button to print it.
 
 > **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same.
+
+# What is new in 1.4.1 and 1.4.2
+
+- **JTDX-style decodes**: positive and negative DT are in the same column; the character with the LoTW dot comes right after the grey period line; then the country and the a-priori tag (a1…a9, (L)). Something new (DXCC, grid, prefix, call) colours the background of the whole line, in bold.
+- **Compact view**: frequency, clock and «TX 00/30» only in the top strip; the six big buttons in a 2×3 grid; narrow Tx1–Tx6 with Vol RX, AGC, Vol TX and level in a column on their right; a **Filters** button next to «TX 00/30» (click = filters on/off, green = on; right-click = filters window).
+- **Normal view**: when there is no room next to the big buttons, the volumes go in a column on the right of Tx1–Tx6. Smaller big buttons (10 pt) and narrower side margins.
+- **«Malva» (mauve) theme** in *View › Theme*.
+- **FT8 as in JTDX 2.2.160**: AGC compensation (*Decode › FT8 AGC compensation*, off by default: switch it on only with the radio's AGC on) and automatic DT center.
+- **Multi Answer**: with more RR73s than slots, only the QSOs whose RR73 really goes on air are logged.
+- **CALL3.TXT**: a single file with 1,324,009 callsigns (downloaded sources, fixed locators from IC8TEM's logs, vhf.csv, JTDX call3) and the **DM4X** cluster, which corrects the locators declared by the stations.
+- **FT8 Activity**: day and time in UTC, ADIF extract to send at the end of the evening or when closing, locator from the comparison of several sources (see the FT8 Activity chapter).
+- **Wideband listening**: the Frequencies field also accepts «7.074.000», «14074 kHz», «28.074FT4» and says what it did not understand.
+- **EME**: Tx Shift up to ±999.999 MHz in 1 kHz steps, with the real TX frequency.
+- **Linux**: packages for Arch Linux ARM (aarch64) and Arch/Manjaro/EndeavourOS (x86_64), installer (`sudo pacman -U …`) or archive to use without installing (`./nbmodes.sh`).
 
 # Installation and first start
 
@@ -285,8 +299,9 @@ For the **ft8activity.it** evening: **Accessories › FT8/FT4 › Wednesday FT8 
 - When you switch it on, choose the **start time of the evening**: earlier QSOs do not count as worked before. The log is not changed.
 - One slot only, no SMSG. The scoreboard counts QSOs, multipliers (4-character grids) and score.
 - When it is switched on NBMODES checks **CALL3.TXT** and starts all updates (LoTW, CALL3, missing locators from G7VRD) with a summary.
-- It is a Wednesday event: if it is on at start but it is not Wednesday, it stays off that day and comes back by itself the next Wednesday.
-- In **FT8 Activity options…** you can confine it to a time window: at the end of the window it stops by itself (for that day) and shows the session summary.
+- **Day and time** (*FT8 Activity options…*): always recommended **Wednesday 17:00–21:00 UTC**, which is also the default; other days and times can be chosen, always in UTC. If it is on at start but today is not the chosen day, it stays off that day and comes back by itself the next time.
+- **ADIF extract to send**: at the end time the evening summary appears with the question «Do you want the ADIF extract of the log to send?»; the same question is a checkbox in the program's closing popup. Answering yes you choose where to save it (`FT8Activity_<date>_<call>.adi`) and the file opens. With «Stop FT8 Activity by itself at the end time» the scoreboard stops too.
+- **QSO locator**: with the activity on, the logged locator comes from comparing the sources, in this order: decodes, ON4KST chat (if you are connected), PSK Reporter, DM4X cluster. A lower source can only refine the 6-character locator within the same square. The comparison is in the detailed log («FT8 Activity, locatore» lines).
 
 # Meteor scatter
 
@@ -337,6 +352,8 @@ On MS mode lines the **hot spot angles** A and B appear (direct azimuth ± δ, A
 ## DX cluster
 
 **Accessories › Chat & Cluster › DX cluster…**: window with band and mode filters; click = QSY and DX call, double-click = call. From the right-click on a decode you can send a spot to the cluster or to DXSummit (always with confirmation).
+
+**DM4X cluster** (dm4x.ddns.net:8500, PSK Reporter spots): it connects by itself when the PSK Reporter underline is on, with your call and «-7». Whoever spots you is underlined in yellow at once, for 30 minutes; the 6-character locator declared by the spotter corrects CALL3.TXT. Connection awaited up to 60 s, new attempts from 60 s up.
 
 ## Who hears me and tropo/Es alert
 
@@ -401,7 +418,7 @@ From the same I/Q stream NBMODES can listen to **two frequencies together** (for
 - **QRZ Logbook and Club Log**: *File › Log › Log upload (QRZ, Club Log)*. At the end of the QSO it is uploaded; credentials stay in the keychain; if an upload fails it stays in a queue.
 - **Options from JTDX** (off by default): distance in the QSO comment, double-click that copies the callsign, DX Call and Grid empty on exit.
 - **FT8 band schedule**: a 24-hour UTC table with the band for each hour; the change never happens during TX or a QSO.
-- **CALL3.TXT and LoTW**: *File › Lists and databases* updates CALL3.TXT and the LoTW list, also every day, and fills in missing locators from G7VRD.
+- **CALL3.TXT and LoTW**: *File › Lists and databases* updates CALL3.TXT and the LoTW list, also every day, and fills in missing locators from G7VRD. The CALL3.TXT installed with the program already contains the fixed locators from IC8TEM's logs (`// [NBMODES-FISSI]` block), vhf.csv and the JTDX call3; at the first start of a new version your CALL3.TXT is rewritten once (the previous one stays in CALL3.bak). Your manual entries stay above everything.
 - **Changed locators**: when a station transmits a locator different from CALL3 for at least 3 periods in 2 different minutes, NBMODES updates it. A small network learns from real outcomes and can only become stricter.
 
 # Checking tools
