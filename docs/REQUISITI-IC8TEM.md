@@ -946,3 +946,8 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   sottolineatura PSKReporter: chi mi spotta e' sottolineato subito per 30 minuti; il locatore a 6 caratteri dichiarato da chi
   spotta corregge CALL3.TXT (regola CallDb.SetCluster di LIVETROPOVHF, niente centri LL/MM). Collegamento atteso 60 s, nuovi
   tentativi da 60 s; download delle fonti di CALL3 fino a 5 minuti ciascuna.
+- Attivita' del mercoledi' (8/12): «il locatore giusto lo ricavi prima dalle decodifiche, poi dalla chat on4kst (se l'utente ti
+  connette), poi da pskreporter, poi dal cluster dm4x. tutto viene confrontato». `nbm::LocatorVote`: ultimo locatore per
+  fonte e nominativo (decodifiche sicure, utenti ON4KST, receiverLocator di PSKReporter, spot DM4X); con FT8 Activity acceso
+  il locatore del QSO e' quello della fonte piu' alta (6 caratteri da una fonte piu' bassa dello stesso quadrato); confronto
+  nel registro («FT8 Activity, locatore ...»). Nessun processo esterno necessario. Prova test_nbm_locator_vote.

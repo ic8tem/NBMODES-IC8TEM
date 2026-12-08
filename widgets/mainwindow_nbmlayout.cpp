@@ -125,6 +125,7 @@
 #include "Network/DecodedTime.hpp"
 #include "Logger.hpp"
 #include "NbmPskHeard.hpp"
+#include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
 #include "NbmKstChat.hpp"
 #include "NbmKstDialog.hpp"
@@ -8115,6 +8116,9 @@ void MainWindow::nbmSetupCluster ()
       auto it = loc.globalMatch (s.comment);
       while (it.hasNext ()) locs << it.next ().captured (1).toUpper ();
       if (locs.size () >= 2 && locs.first ().size () == 6 && m_nbmG7) m_nbmG7->clusterCorrection (spotter, locs.first ());
+      // IC8TEM-Claude (8/12, Attivita' del mercoledi'): quarta fonte del confronto (chi spotta, poi la stazione spottata)
+      if (locs.size () >= 2) {nbm::locatorVote ().note (nbm::LocatorVote::Dm4x, spotter, locs[0]); nbm::locatorVote ().note (nbm::LocatorVote::Dm4x, base (s.dx), locs[1]);}
+      else if (locs.size () == 1) nbm::locatorVote ().note (nbm::LocatorVote::Dm4x, base (s.dx), locs[0]);
     });
   QTimer::singleShot (15000, this, [this] {nbmDm4xApply (nbm::workedStyle ().pskUnderline);});
   m_nbmCluster = new nbm::ClusterClient {this};
@@ -11161,6 +11165,8 @@ void MainWindow::nbmSetupKst ()
       if (m_nbmKstWin) m_nbmKstWin->appendMessage (m);
     });
   connect (m_nbmKst, &nbm::KstChat::users, this, [this] (QList<nbm::KstUser> const& us) {
+      for (auto const& u : us)   // IC8TEM-Claude (8/12, Attivita' del mercoledi'): seconda fonte del confronto dei locatori
+        if (!u.grid.isEmpty ()) nbm::locatorVote ().note (nbm::LocatorVote::Kst, u.call, u.grid);
       if (m_nbmKstWin) m_nbmKstWin->setStations (nbmKstRows (us));
     });
   connect (m_nbmKst, &nbm::KstChat::stateChanged, this, [this] (QString const& s) {
