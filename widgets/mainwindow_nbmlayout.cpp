@@ -5772,9 +5772,9 @@ void MainWindow::nbmApplyMshvLayout (bool on)
 //    Tx1-Tx6 con i pallini; lo strumento del livello;
 //  - colonna stretta a destra: Vol TX in verticale, Accorda, Monitor, Ferma; in fondo la barra di stato di WSJT-X.
 // Fasi 2 e 3 (8/12): Spot, ▲▼, DT, Ricercati (= Caccia W&P+), righe dei filtri (nominativi, locatori, paesi), AGCc,
-// Pulisci DX, SkipTx1, Bypass, 1 QSO, Risp. B4 sono comandi nuovi della vista legati a impostazioni gia' esistenti.
-// Mancano CL, Auto TX e Tx/Rx split (da chiarire con IC8TEM) e la riga (pre/suf)fisso (NBMODES non ha quel filtro):
-// il loro posto resta vuoto. Uscendo ogni widget prestato torna nel suo layout, alla sua posizione, con le sue misure.
+// Pulisci DX, SkipTx1, Bypass, 1 QSO, Risp. B4, CL (riduzione dei candidati FT8), AutoTX (= AutoSeq) e Tx/Rx Split
+// (= Blocca la Freq Tx) sono comandi nuovi della vista legati a impostazioni gia' esistenti. Manca la riga (pre/suf)fisso
+// (NBMODES non ha quel filtro). Uscendo ogni widget prestato torna nel suo layout, alla sua posizione, con le sue misure.
 void MainWindow::nbmApplyJtdxLayout (bool on)
 {
   if (!m_nbmMock || !m_nbmMock->compactBar || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard) return;
@@ -5969,6 +5969,67 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   [this] (bool v) {if (m_nbmHuntBtn) m_nbmHuntBtn->setChecked (v);});
           g->addWidget (w, 4, 3);
         }
+      // IC8TEM-Claude (9/12, IC8TEM: «CL è la percentuale di candidate list thinning ... Autotx è uguale al comando AutoSeq
+      // ... TX/RX split è la copia del comando "blocca la freq tx". Per opportunità puoi scegliere anche le formulazioni
+      // da JTDX che non necessitano di traduzioni»): scritte di JTDX, suggerimenti gia' tradotti dei comandi che copiano
+      // riga 2: CL = riduzione dei candidati FT8 in percentuale libera (NBM/CandThin, come il menu Decodifica; Auto = 0)
+      {
+        auto * cl = new QSpinBox {mk.jtdxTop};
+        own (cl);
+        cl->setObjectName ("nbmJtdxCl");
+        cl->setPrefix (QStringLiteral ("CL "));
+        cl->setSuffix (QStringLiteral (" %"));
+        cl->setRange (5, 100);   // 5 = Auto (il regolatore sceglie i gradini); 10-100 = valore fisso
+        cl->setSingleStep (5);
+        cl->setSpecialValueText (QStringLiteral ("CL Auto"));
+        auto * menu = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"));
+        if (menu) cl->setToolTip (menu->toolTip ());
+        auto fromSetting = [this] {
+            int const v = m_settings->value ("NBM/CandThin", 0).toInt ();
+            return v >= 10 && v <= 100 ? v : 5;
+          };
+        cl->setValue (fromSetting ());
+        cl->setMinimumWidth (0);
+        cl->setSizePolicy (QSizePolicy::Expanding, cl->sizePolicy ().verticalPolicy ());
+        connect (cl, QOverload<int>::of (&QSpinBox::valueChanged), this, [this, menu] (int v) {
+            int const val = v < 10 ? 0 : v;
+            if (m_settings->value ("NBM/CandThin", 0).toInt () == val) return;
+            m_settings->setValue ("NBM/CandThin", val);
+            cancelPendingFt8Decode ("decoder setting changed");   // come il menu: il regolatore riparte da 0
+            m_nbmLoad.reset ();
+            // il menu segue: la voce col valore uguale, nessuna se il valore non e' fra quelle
+            if (menu)
+              {
+                static int const values[] {0, 100, 60, 40, 25};   // le voci del menu, nell'ordine (mainwindow.cpp)
+                auto const acts = menu->actions ();
+                for (int i = 0; i < acts.size (); ++i)
+                  {
+                    auto * a = acts[i];
+                    auto * grp = a->actionGroup ();
+                    if (grp) grp->setExclusive (false);
+                    QSignalBlocker k {a};
+                    a->setChecked (i < 5 && values[i] == val);
+                    if (grp) grp->setExclusive (true);
+                  }
+              }
+            LOG_INFO ("Vista JTDX: CL (riduzione dei candidati FT8) " << (val == 0 ? std::string {"automatico"} : std::to_string (val) + "%"));
+          });
+        mk.jtdxSyncs << [cl = QPointer<QSpinBox> {cl}, fromSetting] {
+            if (cl && !cl->hasFocus () && cl->value () != fromSetting ()) {QSignalBlocker k {cl}; cl->setValue (fromSetting ());}
+          };
+        g->addWidget (cl, 2, 3);
+      }
+      // riga 3: AutoTX = AutoSeq; riga 4: Tx/Rx Split = Blocca la Freq Tx
+      {
+        auto * at = pushB (QStringLiteral ("AutoTX"), ui->cbAutoSeq->toolTip (), mk.jtdxTop);
+        at->setObjectName ("nbmJtdxAutoTx");
+        mirror (at, [this] {return ui->cbAutoSeq->isChecked ();}, [this] (bool v) {ui->cbAutoSeq->setChecked (v);});
+        g->addWidget (at, 3, 4);
+        auto * sp2 = pushB (QStringLiteral ("Tx/Rx Split"), ui->cbHoldTxFreq->toolTip (), mk.jtdxTop);
+        sp2->setObjectName ("nbmJtdxTxRxSplit");
+        mirror (sp2, [this] {return ui->cbHoldTxFreq->isChecked ();}, [this] (bool v) {ui->cbHoldTxFreq->setChecked (v);});
+        g->addWidget (sp2, 4, 2);
+      }
 
       // le righe dei filtri di JTDX, sopra Frequenza RX: nominativi (parole chiave «nascondi»), locatori e paesi
       // (finestra Filtri, «nascondi»). Il (pre/suf)fisso di JTDX non c'e': in NBMODES non esiste un filtro cosi'
@@ -6224,6 +6285,14 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                 auto * s = ui->decodes_splitter;
                 s->setSizes ({w, std::max (s->width () - s->handleWidth () - w, 100)});
               });
+          // IC8TEM-Claude (9/12, prova a 1600: striscia vuota quando la finestra si ridimensiona dopo l'avvio): il
+          // riallineamento di ogni mezzo secondo rimette anche il divisore alla larghezza del pannello
+          mk.jtdxSyncs << [this, w] {
+              auto * s = ui->decodes_splitter;
+              auto const sz = s->sizes ();
+              if (sz.size () >= 2 && sz[0] != w && s->width () > w + 100)
+                s->setSizes ({w, s->width () - s->handleWidth () - w});
+            };
         }
       sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
       mk.fitKey.clear ();
