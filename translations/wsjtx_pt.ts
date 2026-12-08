@@ -16039,6 +16039,11 @@ Operação split desligada: transmissão recusada</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Áudio perdido: o último período chegou atrasado e não foi descodificado (%1% recebido). Causas: placa de som ou USB, PC demasiado ocupado, ou mudança de modo/período</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Clique: liga ou desliga os filtros · Clique direito: abre a janela dos filtros</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

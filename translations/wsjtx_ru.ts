@@ -16257,6 +16257,11 @@ Split operation is off: transmission refused</source>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Потеря звука: последний период пришёл с опозданием и не был декодирован (получено %1%). Причины: звуковая карта или USB, перегруженный ПК или смена режима/периода</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Щелчок: включить или выключить фильтры · Правый щелчок: открыть окно фильтров</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

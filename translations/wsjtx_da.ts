@@ -17211,6 +17211,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Lyd tabt: den sidste periode kom for sent og blev ikke dekodet (%1% modtaget). Årsager: lydkort eller USB, travl pc eller skift af mode/periode</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klik: slår filtrene til eller fra · Højreklik: åbner filtervinduet</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

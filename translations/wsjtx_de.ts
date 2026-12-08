@@ -16483,6 +16483,11 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Audio verloren: die letzte Periode kam zu spät und wurde nicht dekodiert (%1% empfangen). Ursachen: Soundkarte oder USB, PC überlastet oder Modus-/Periodenwechsel</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klick: Filter ein- oder ausschalten · Rechtsklick: Filterfenster öffnen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

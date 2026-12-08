@@ -16036,6 +16036,11 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Audio perdu : la dernière période est arrivée en retard et n&apos;a pas été décodée (%1% reçu). Causes : carte son ou USB, PC trop chargé, ou changement de mode/période</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Clic : active ou désactive les filtres · Clic droit : ouvre la fenêtre des filtres</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

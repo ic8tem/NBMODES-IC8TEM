@@ -15917,6 +15917,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Audio pazudis: pēdējais periods pienāca par vēlu un netika dekodēts (saņemti %1%). Iemesli: skaņas karte vai USB, pārslogots dators vai režīma/perioda maiņa</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klikšķis: ieslēdz vai izslēdz filtrus · Labais klikšķis: atver filtru logu</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

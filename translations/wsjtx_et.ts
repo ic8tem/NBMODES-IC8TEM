@@ -16043,6 +16043,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Heli kadus: viimane periood saabus hilja ja seda ei dekodeeritud (%1% vastu võetud). Põhjused: helikaart või USB, liiga koormatud arvuti või režiimi/perioodi vahetus</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klõps: lülitab filtrid sisse või välja · Paremklõps: avab filtrite akna</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16038,6 +16038,11 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Ses kayboldu: son periyot geç geldi ve çözümlenmedi (%1 alındı). Nedenler: ses kartı veya USB, aşırı yüklü bilgisayar ya da mod/periyot değişikliği</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Tıklama: filtreleri açar veya kapatır · Sağ tıklama: filtre penceresini açar</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

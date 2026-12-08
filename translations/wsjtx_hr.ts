@@ -16045,6 +16045,11 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>Zvuk izgubljen: posljednje razdoblje stiglo je kasno i nije dekodirano (primljeno %1%). Uzroci: zvučna kartica ili USB, preopterećeno računalo ili promjena moda/razdoblja</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klik: uključuje ili isključuje filtre · Desni klik: otvara prozor filtara</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16672,6 +16672,11 @@ Split operation is off: transmission refused</source>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation>音訊遺失:上一週期到達太晚,未被解碼(已接收 %1%)。原因:音效卡或 USB、電腦負載過高,或模式/週期切換</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>按一下：開啟或關閉過濾器 · 按右鍵：開啟過濾器視窗</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
