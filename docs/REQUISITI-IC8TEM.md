@@ -917,3 +917,6 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Voci 20, 22, 26, 28, 49 compilate su richiesta («compila il commit 28», «anche 20 22 26», «compila i commit 17 e
   49»; la 17 era gia' nella 1.4.0).
 - «pubblica ... anche le distribuzioni linux»: scelta «Nuova 1.4.2 con le correzioni», senza l'AGC (dopo).
+- Filtri (8/12): «la finestra dei filtri proveniente da wsjt-x la puoi abbandonare»; bozzetto approvato della finestra
+  unica (parole chiave, «solo per W&P», «oggi e ieri», definizioni dei territori nella finestra NBMODES); «metti in testa
+  ai commit per prossima versione» -> COMMIT-MANCANTI voce 65.
