@@ -84,6 +84,7 @@ Contenuto deciso da IC8TEM l'8/12 sera: A1–A9, B1–B7 (65), 68 Icom LAN, 25/2
 | 78 | FSK441: 19 proposte con le risposte di IC8TEM in `docs/FSK441-proposte.md`, da scegliere | in attesa delle scelte | vedi il file |
 | 79 | Echo con CFOM (trovato dal banco 27): con radio a passi di 100 o 10 Hz l'eco si perde; le correzioni RX/TX arrotondate (negativi arrotondati male) lasciano uno scarto (-45 / -15 Hz) che con CFOM non si toglie. Togliere lo scarto e correggere l'arrotondamento; prova del banco Echo | da scrivere | `widgets/mainwindow.cpp`, `tests/unit/echo/` |
 | 80 | Own Echo come MSHV-IC8TEM (IC8TEM 8/12: «Come MSHV»): aggiungere il Tx Shift alla correzione, come fa MSHV | da scrivere | `widgets/mainwindow.cpp` |
+| 81 | Osservazione O1 di IC8TEM: a «MIOCALL DX R <locatore>» Tx4 risponde sempre RR73 per quel QSO, qualunque sia la scelta RRR/RR73 salvata (effetto `ForceRr73ForPartner`). O2 (righe grigie) non e' un difetto: «Colora ogni riga» era stato riacceso a mano dopo la revisione 2 delle impostazioni di serie | fatta 8/12 (55a662494 + 747ac4887), QtTest `rogerGridForcesRr73`; da collaudare in aria | `DecodedMessageReaction.cpp`, `widgets/mainwindow.cpp` |
 
 Bozzetti salvati l'8/12 (ricostruiti da quelli mostrati in chat): `docs/bozzetti/MSHV-approvato.*` (voce 67),
 `docs/bozzetti/Compatta-v4-approvato.*` (voce 64, gia' compilata nella 1.4.2), `docs/bozzetti/Filtri-unica-approvato.*`
