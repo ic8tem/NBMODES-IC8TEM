@@ -144,10 +144,12 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 
 | N. | Titolo | Dimensione | File principali |
 |---|---|---|---|
+| 66 | Info nominativo come WSJT-Z «Call Info» (8/12): finestra a parte (Vista › Info nominativo), DXCC/continente/zone/distanza/azimut da cty.dat e log (in grassetto cio' che e' nuovo), nome/indirizzo/email/locatore da QRZ.com XML se c'e' l'abbonamento, altrimenti HamQTH; nella vista compatta fumetto sul Nominativo DX — **da fare dopo il bozzetto** | media | nuovo `widgets/NbmCallInfo.*` (dal codice GPL di WSJT-Z `qrzResponseHandler`), `widgets/mainwindow_nbmlayout.cpp`, portachiavi |
+| **65** | **IN TESTA, prossima versione (8/12, bozzetto approvato):** finestra Filtri unica — la linguetta Filtri delle Impostazioni (da WSJT-X) sparisce; nella finestra NBMODES entrano parole chiave (nascondi / mostra solo / passa sempre, «solo il nominativo di chi chiama»), «solo per W&P e CQ: il primo (si vede tutto)» in «Si applica a», «lavorati oggi vale anche per ieri», le definizioni dei territori 1-4 | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterDialog`, `logbook/NbmFilters.hpp`, `Configuration.cpp`/`Configuration.ui` (linguetta Filtri) |
 | 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
 | 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
 | 20 | ~~Margini vuoti ai lati di Attività di banda~~ FATTA 8/12 (cloud-claude): margini laterali del corpo 6 px (4 con la fascia compatta) invece di 16/12 — **in compilazione**, collaudo a vista | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
-| 21 | C15: fonte secondaria dei locatori VHF (vhf.csv) | media | `widgets/NbmG7.*` (`Call3Index`, `G7Locator`) |
+| 21 | ~~C15: fonte secondaria dei locatori VHF (vhf.csv)~~ FATTA 8/12 (vhf.csv mandato da IC8TEM, dentro il programma): ultima fonte di CALL3.TXT, solo nominativi con un quadrato solo (37.243 su 40.351) — **nella 1.4.2 da compilare** | media | `widgets/NbmCall3.cpp` `parseVhfCsv`/`merge`, `defaults/vhf.csv` |
 | 25 | F2 Doppler EME: confronto numerico con MSHV-IC8TEM | media | `widgets/astro.cpp` `astroUpdate`, `tests/unit/common/test_astro.cpp` |
 | 26 | ~~F3 Tx Shift fino a ±999,999 MHz~~ FATTA 8/12 (cloud-claude): passi di 1 kHz, frequenza di TX vera al posto di «N/A Tx Shift!» — **in compilazione**, collaudo a vista (EME) | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
 | 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
@@ -206,6 +208,23 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 ---
 
 ## Parte A – i 13 commit lunghi in testa (ordine di IC8TEM)
+
+### 65. (8/12, IN TESTA, prossima versione) Finestra Filtri unica
+- **Richiesta di IC8TEM** (8/12): «io direi che la finestra dei filtri proveniente da wsjt-x la puoi abbandonare»;
+  «bozzetto approvato, metti in testa ai commit per prossima versione».
+- **Bozzetto approvato** (8/12): la finestra «Filtri: DXCC, quadrati, continenti» di NBMODES con in piu':
+  - riquadro **Parole chiave** (nominativi o parole nel messaggio): «nascondi», «mostra solo», «passa sempre», un campo
+    per riga con le parole separate da virgola (al posto delle 3x12 caselle di WSJT-X), spunta «guarda solo il
+    nominativo di chi chiama»;
+  - in **Si applica a** la pillola «solo per W&P e CQ: il primo (si vede tutto)»;
+  - sotto **Stazioni lavorate e ignorate** la spunta «lavorati oggi vale anche per ieri (UTC)»;
+  - nel riquadro **Territori**, sotto le pillole Nascondi/Evidenzia 1-4, i quattro campi delle definizioni;
+  - DXCC e Quadrati affiancati, cosi' la finestra non cresce in altezza.
+- La linguetta Filtri delle Impostazioni sparisce. Le chiavi salvate restano le stesse (chi aggiorna ritrova i filtri);
+  la finestra nuova le legge e le scrive. Le 12 caselle per lista diventano un campo unico (si uniscono con la virgola
+  e si ridividono quando si salva, cosi' il filtro vecchio continua a funzionare).
+- **Prova**: QtTest sulla conversione caselle <-> campo unico e sui filtri a parole chiave; laytest a vista.
+- **Dimensione**: media.
 
 ### 0. (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX
 - **Richiesta di IC8TEM** (6/12): «commit da mettere in testa: ... poi anche una partenza tardiva entro metà periodo ha

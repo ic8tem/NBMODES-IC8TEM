@@ -19341,6 +19341,7 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       m_nbmCall3 = new nbm::Call3Updater {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       connect (m_nbmCall3, &nbm::Call3Updater::finished, this, [this] (bool ok, QString const& summary) {
           if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
+          if (ok) m_settings->setValue ("NBM/Call3FixedRev", nbm::Call3Updater::fixedRevision ());
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
           showStatusMessage ((ok ? tr ("CALL3.TXT updated: ") : tr ("CALL3.TXT not updated: ")) + summary);
@@ -19365,10 +19366,14 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
 void MainWindow::nbmDailyUpdates ()
 {
   if (QStandardPaths::isTestModeEnabled ()) return;          // nelle prove automatiche niente rete
+  // IC8TEM-Claude (8/12, IC8TEM: «procedi all'aggiornamento»): locatori fissi o vhf.csv nuovi dentro il programma ->
+  // CALL3.TXT si riscrive una volta, anche con l'aggiornamento automatico spento
+  bool const newFixed = m_settings->value ("NBM/Call3FixedRev").toString () != nbm::Call3Updater::fixedRevision ();
+  if (newFixed && (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ())) {nbmUpdateCall3 (false); return;}
   if (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()) return;
   m_config.refresh_lotw_if_stale (24);
   auto const last = m_settings->value ("NBM/Call3Last").toDateTime ();
-  if (!last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600) nbmUpdateCall3 (false);
+  if (newFixed || !last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600) nbmUpdateCall3 (false);
 }
 
 // NBMODES-IC8TEM: adattamento del decoder alla potenza del PC

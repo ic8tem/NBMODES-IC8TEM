@@ -10,6 +10,7 @@
 #include <QObject>
 #include <QByteArray>
 #include <QList>
+#include <QPair>
 #include <QString>
 #include <QStringList>
 
@@ -35,7 +36,12 @@ namespace nbm
     Call3Updater (QNetworkAccessManager *, QString const& call3_path, QObject * parent = nullptr);
     static QList<Call3Source> sources ();
     static Call3MergeResult merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
-                                   QByteArray const& previous, QByteArray const& learned = {});
+                                   QByteArray const& previous, QByteArray const& learned = {},
+                                   QByteArray const& fixed = {}, QByteArray const& vhfCsv = {});
+    // voce 21 (8/12): vhf.csv («CALL»;«LOC», piu' righe per nominativo): solo i nominativi con un quadrato solo
+    static QList<QPair<QString, QString>> parseVhfCsv (QByteArray const& bytes);
+    // IC8TEM-Claude (8/12): revisione dei locatori fissi (defaults/call3-fissi.txt): se cambia, CALL3.TXT si riscrive subito
+    static QString fixedRevision () {return QStringLiteral ("2026-12-08 log ADIF 144/50/432 + vhf.csv");}
     bool busy () const {return busy_;}
     void start ();
     Q_SIGNAL void finished (bool ok, QString const& summary);
