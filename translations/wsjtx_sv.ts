@@ -16112,6 +16112,11 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <source>Cannot write &quot;%1&quot;</source>
         <translation>Kan inte skriva &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Meteorscatter-visning</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

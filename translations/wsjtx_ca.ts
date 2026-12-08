@@ -16508,6 +16508,11 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <source>Cannot write &quot;%1&quot;</source>
         <translation>No es pot escriure &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Pantalla de meteor scatter</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

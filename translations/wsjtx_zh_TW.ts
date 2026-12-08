@@ -16755,6 +16755,11 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Cannot write &quot;%1&quot;</source>
         <translation>無法寫入「%1」</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>流星散射顯示</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

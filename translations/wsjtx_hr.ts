@@ -16128,6 +16128,11 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>Cannot write &quot;%1&quot;</source>
         <translation>Nije moguće zapisati &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Prikaz meteor scattera</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

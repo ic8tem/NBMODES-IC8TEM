@@ -16126,6 +16126,11 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>Cannot write &quot;%1&quot;</source>
         <translation>&quot;%1&quot; kirjutamine ebaõnnestus</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Meteoorhajumise kuva</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

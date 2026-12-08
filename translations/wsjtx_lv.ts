@@ -16000,6 +16000,11 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>Cannot write &quot;%1&quot;</source>
         <translation>Nevar ierakstīt &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Meteoru izkliedes displejs</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

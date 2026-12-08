@@ -17159,6 +17159,11 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Cannot write &quot;%1&quot;</source>
         <translation>&quot;%1&quot; に書き込めません</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>メテオスキャッター表示</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

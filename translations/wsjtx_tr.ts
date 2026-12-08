@@ -16121,6 +16121,11 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>Cannot write &quot;%1&quot;</source>
         <translation>&quot;%1&quot; yazılamıyor</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Meteor scatter ekranı</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

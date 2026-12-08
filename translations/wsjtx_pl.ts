@@ -16661,6 +16661,11 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <source>Cannot write &quot;%1&quot;</source>
         <translation>Nie można zapisać &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Widok meteor scatter</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -17946,6 +17946,11 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>Cannot write &quot;%1&quot;</source>
         <translation>Impossibile scrivere &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Display meteor scatter</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

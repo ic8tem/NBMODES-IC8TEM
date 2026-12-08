@@ -17302,6 +17302,11 @@ A la hora de fin (o al cerrar el programa) se te pregunta si quieres el extracto
         <source>Cannot write &quot;%1&quot;</source>
         <translation>No se puede escribir &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Pantalla de meteor scatter</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

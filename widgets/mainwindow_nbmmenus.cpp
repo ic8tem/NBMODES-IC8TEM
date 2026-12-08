@@ -184,6 +184,8 @@ void MainWindow::nbmMenuTree ()
   auto * viewLook = newSub (ui->menuView, tr ("Appearance"));
   place (viewLook, {sub ("nbmMenuTheme"), ui->actionUse_Dark_Style, ui->actionColors, SEP,
                     sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore")});
+  // IC8TEM-Claude (8/12, IC8TEM: «la dicitura grafico veloce va sostituita con display meteor scatter»)
+  ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
                         act ("nbmActModeBandButtons"), SEP,

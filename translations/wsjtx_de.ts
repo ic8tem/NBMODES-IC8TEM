@@ -16566,6 +16566,11 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
         <source>Cannot write &quot;%1&quot;</source>
         <translation>&quot;%1&quot; kann nicht geschrieben werden</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Meteorscatter-Anzeige</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16321,6 +16321,11 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <source>Cannot write &quot;%1&quot;</source>
         <translation>Nem írható: &quot;%1&quot;</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Meteor scatter display</source>
+        <translation>Meteor scatter kijelző</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
