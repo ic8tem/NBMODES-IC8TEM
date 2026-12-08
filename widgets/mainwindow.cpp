@@ -15453,7 +15453,7 @@ void MainWindow::astroUpdate ()
         nbmSetDesiredCorrection (desired.rx, desired.tx);
         // voce 27: dove torna davvero la propria eco con le correzioni date alla radio
         if (audioCorrectionAllowed)
-          m_echoAudioOffset = Astro::echoAudioOffset (correction.dop00, correction.rx, correction.tx);
+          m_echoAudioOffset = Astro::echoAudioOffset (correction.dop00, correction.rx, correction.tx, correction.shift);
       } else {
         nbmSetDesiredCorrection (0, 0);
         if (audioCorrectionAllowed) m_echoAudioOffset = qRound (correction.dop00);

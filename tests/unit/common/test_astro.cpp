@@ -442,10 +442,10 @@ void TestAstro::doppler_methods_match_mshv ()
                                     .arg (p.nbm).arg (r.mhz).arg (r.hisgrid).arg (rx).arg (tx)
                                     .arg (m.rx).arg (m.tx)));
             }
-          // Own Echo senza Tx Shift e nessun metodo con Tx Shift: uguali
+          // Own Echo (con Tx Shift dall'8/12, come MSHV) e nessun metodo con Tx Shift: uguali
           Astro::FrequencyDelta rx {0}, tx {0};
-          Astro::dopplerCorrection (3, n.dop, n.dop00, 0, false, rx, tx);
-          auto m = mshv_correction (DOP_OWN_ECHO, n.dop, n.dop00, 0);
+          Astro::dopplerCorrection (3, n.dop, n.dop00, shift, false, rx, tx);
+          auto m = mshv_correction (DOP_OWN_ECHO, n.dop, n.dop00, shift);
           QCOMPARE (double (rx), m.rx);
           QCOMPARE (double (tx), m.tx);
           Astro::dopplerCorrection (10, n.dop, n.dop00, shift, false, rx, tx);
@@ -469,10 +469,11 @@ void TestAstro::doppler_methods_differences_from_mshv ()
   QCOMPARE (rx, Astro::FrequencyDelta {0});
   QCOMPARE (tx, Astro::FrequencyDelta {shift - dop00});
 
-  // Own Echo: NBMODES non aggiunge il Tx Shift (TX sempre sullo sked), MSHV-IC8TEM si'.
+  // Own Echo: dall'8/12 (decisione IC8TEM) NBMODES aggiunge il Tx Shift come MSHV-IC8TEM
+  // (prima la TX restava sempre sullo sked): non e' piu' una differenza.
   Astro::dopplerCorrection (3, dop, dop00, shift, false, rx, tx);
   QCOMPARE (rx, Astro::FrequencyDelta {dop00});
-  QCOMPARE (tx, Astro::FrequencyDelta {0});
+  QCOMPARE (tx, Astro::FrequencyDelta {shift});
   QCOMPARE (mshv_correction (DOP_OWN_ECHO, dop, dop00, shift).tx, double (shift));
 
   // Full Doppler in modo Echo: NBMODES non corregge la RX (l'eco si cerca in audio).
@@ -526,6 +527,16 @@ void TestAstro::cfom_echo_offset_after_rig_rounding ()
     }
   // senza correzione alla radio l'eco resta al Doppler pieno
   QCOMPARE (Astro::echoAudioOffset (dop00, 0, 0), dop00);
+  // Tx Shift del transverter (2 MHz): sta nella TX ma non sposta l'eco in audio
+  int const shift = 2000000;
+  Astro::dopplerCorrection (2, -14000, dop00, shift, true, rx, tx);
+  QVERIFY (qAbs (Astro::echoAudioOffset (dop00, rx, tx, shift)) <= 1);
+  FD const rxr = Astro::roundToStep (rx, 100, false);
+  FD const txr = Astro::roundToStep (tx, 100, false);
+  QVERIFY (qAbs (Astro::echoAudioOffset (dop00, rxr, txr, shift)) <= 100);
+  // Own Echo col Tx Shift: l'eco cade sul tono, come senza
+  Astro::dopplerCorrection (3, -14000, dop00, shift, true, rx, tx);
+  QCOMPARE (Astro::echoAudioOffset (dop00, rx, tx, shift), 0);
 }
 
 QTEST_MAIN (TestAstro)

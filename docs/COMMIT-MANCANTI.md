@@ -207,9 +207,9 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
 | 20 | ~~Margini vuoti ai lati di Attività di banda~~ FATTA 8/12 (cloud-claude): margini laterali del corpo 6 px (4 con la fascia compatta) invece di 16/12 — **in compilazione**, collaudo a vista | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
 | 21 | ~~C15: fonte secondaria dei locatori VHF (vhf.csv)~~ FATTA 8/12: vhf.csv (solo univoci) messo dentro il CALL3.TXT installato col programma, insieme ai locatori fissi dei log di IC8TEM e al call3.txt di JTDX — **compilata nella 1.4.2** | media | `CALL3.TXT`, `widgets/NbmCall3.cpp` `merge` |
-| 25 | ~~F2 Doppler EME: confronto numerico con MSHV-IC8TEM~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_astro` confronta il Doppler di NBMODES (JPL) con le funzioni astro di MSHV-IC8TEM (3 date, 4 DX, 144/432/1296/10368 MHz) e con un terzo calcolo (SLALIB senza JPL). NBMODES = SLALIB entro 0,4 Hz/GHz; MSHV si stacca fino a 3,8 Hz/GHz (40 Hz a 10 GHz): e' la formula approssimata `moon2` di MSHV, NBMODES non si corregge. Metodi Full/CFOM/On DX Echo uguali; differenze volute fissate (Call DX, On DX Echo non congelato, Own Echo senza Tx Shift: **da decidere IC8TEM**). In aria nulla cambia | media | `widgets/astro.cpp` `Astro::dopplerCorrection`, `tests/unit/common/test_astro.cpp` |
+| 25 | ~~F2 Doppler EME: confronto numerico con MSHV-IC8TEM~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_astro` confronta il Doppler di NBMODES (JPL) con le funzioni astro di MSHV-IC8TEM (3 date, 4 DX, 144/432/1296/10368 MHz) e con un terzo calcolo (SLALIB senza JPL). NBMODES = SLALIB entro 0,4 Hz/GHz; MSHV si stacca fino a 3,8 Hz/GHz (40 Hz a 10 GHz): e' la formula approssimata `moon2` di MSHV, NBMODES non si corregge. Metodi Full/CFOM/On DX Echo uguali; differenze volute fissate (Call DX, On DX Echo non congelato); Own Echo col Tx Shift come MSHV dall'8/12 (decisione IC8TEM). In aria nulla cambia | media | `widgets/astro.cpp` `Astro::dopplerCorrection`, `tests/unit/common/test_astro.cpp` |
 | 26 | ~~F3 Tx Shift fino a ±999,999 MHz~~ FATTA 8/12 (cloud-claude): passi di 1 kHz, frequenza di TX vera al posto di «N/A Tx Shift!» — **in compilazione**, collaudo a vista (EME) | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
-| 27 | ~~F4 collaudo automatico Echo/CFOM e Q65-60D~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_echo_cfom` (eco simulata con CFOM, Own Echo, senza correzione, media di 5 periodi) e `test_q65_60d_eme` (periodo Q65-60D da genq65 a -20 dB, spread 10 e 40 Hz, +37 Hz di Doppler, decoder vero; solo rumore = niente). **Trovato**: con CFOM e radio a passi di 100 Hz (o 10 Hz) l'eco si perde: MainWindow passa nDop = 0 e il resto dell'arrotondamento (-45 / -15 Hz; negativi arrotondati verso lo zero) esce dalla finestra di avecho. Correzione proposta, non fatta (tocca `widgets/mainwindow.cpp`): nDop = resto | media | `tests/unit/echo/test_echo_cfom.f90`, `tests/unit/q65/test_q65_60d_eme.f90`; correzione proposta in `widgets/mainwindow.cpp` (blocco Echo, `astroUpdate`) |
+| 27 | ~~F4 collaudo automatico Echo/CFOM e Q65-60D~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_echo_cfom` (eco simulata con CFOM, Own Echo, senza correzione, media di 5 periodi) e `test_q65_60d_eme` (periodo Q65-60D da genq65 a -20 dB, spread 10 e 40 Hz, +37 Hz di Doppler, decoder vero; solo rumore = niente). **Trovato e corretto 8/12**: con CFOM e radio a passi di 100 Hz (o 10 Hz) l'eco si perdeva: MainWindow passava nDop = 0 e il resto dell'arrotondamento (negativi arrotondati verso lo zero) usciva dalla finestra di avecho. Ora nDop = resto vero e arrotondamento simmetrico | media | `tests/unit/echo/test_echo_cfom.f90`, `tests/unit/q65/test_q65_60d_eme.f90`; `widgets/mainwindow.cpp` (blocco Echo, `astroUpdate`), `widgets/astro.cpp` |
 | 28 | ~~V1 impostazioni che non perdono chiavi (verifica)~~ FATTA 7/12 (`test_nbm_settings_keep_keys`) — **in compilazione 8/12** | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
 | 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere — resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
@@ -794,7 +794,8 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   CFOM, On DX Echo e «nessuno» danno gli stessi RX/TX di `HvAstroDataW::ComputeDoppler` (entro 1 Hz della divisione
   intera); differenze volute fissate in `doppler_methods_differences_from_mshv`: Call DX (NBMODES come WSJT-X: RX sullo
   sked, TX = -eco propria; MSHV sposta lo sked e fa On DX Echo), On DX Echo (MSHV congela l'eco del DX a inizio QSO,
-  NBMODES la ricalcola), Own Echo senza Tx Shift in NBMODES (MSHV lo aggiunge) — **da decidere IC8TEM**.
+  NBMODES la ricalcola). Own Echo: prima NBMODES non aggiungeva il Tx Shift (MSHV si'); dall'8/12, su decisione
+  di IC8TEM, TX = Tx Shift come MSHV (commit sul ramo `banco-25-27-76`).
 
 ### 26. F3 Tx Shift fino a ±999,999 MHz
 - **Fonte**: «fino a +/-999,999 MHz a passi di 1 kHz come MSHV-IC8TEM … va mostrata la frequenza di trasmissione
@@ -822,9 +823,10 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   q65, `test_operating_frequency` con `cfomCorrectionDeferredDuringStopTail`) passano. **Trovato un difetto**: con CFOM e
   radio a passi di 100 Hz (anche 10 Hz) l'eco si perde (nqual 0): `MainWindow::astroUpdate` arrotonda RX e TX
   (i negativi verso lo zero: -4972 -> -4960 a passi di 10 Hz) e il blocco Echo passa nDop = 0 con CFOM, cosi' il resto
-  (-45 Hz / -15 Hz) esce dalla finestra di `echo_snr`. Con il resto in nDop l'eco torna (provato). Correzione proposta,
-  non fatta perche' tocca `widgets/mainwindow.cpp`: con CFOM nDop = TX + eco propria - RX arrotondati, e arrotondamento
-  simmetrico per i negativi. Il collaudo al primo avvio (`widgets/NbmCollaudo.cpp`) non e' stato toccato.
+  (-45 Hz / -15 Hz) esce dalla finestra di `echo_snr`. Con il resto in nDop l'eco torna (provato). **Corretto l'8/12** (IC8TEM: «correggi»,
+  ramo `banco-25-27-76`): con CFOM nDop = TX - Tx Shift + eco propria - RX sulle correzioni date alla radio
+  (`Astro::echoAudioOffset`), arrotondamento al passo simmetrico sui negativi (`Astro::roundToStep`); provato in
+  `test_astro` e `test_echo_cfom`. Il collaudo al primo avvio (`widgets/NbmCollaudo.cpp`) non e' stato toccato.
 
 ### 28. V1 impostazioni che non perdono le chiavi che non conoscono (verifica)
 - **Fonte**: «DA VERIFICARE: QSettings di WSJT-X le conserva gia'; controllare i file propri NBM che si riscrivono

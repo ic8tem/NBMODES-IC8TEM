@@ -299,6 +299,7 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
 
   Correction correction;
   correction.dop00=m_dop00;
+  correction.shift=ibShift;
   correction.dop=m_dop00;
   correction.width=width1;
   if(hisgrid!="" and !bAuto) {
@@ -573,7 +574,7 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
     //case 2: tx = -rx;
 	  case 2: tx = -rx + shift;
       break;
-    case 3: tx = 0;
+    case 3: tx = shift;   // IC8TEM 8/12: Tx Shift anche in Own Echo, come MSHV-IC8TEM
       break;
     case 4: // tx = dop - dop00;
       tx = shift+(2 * (dop - (dop00/2))) - dop;
@@ -602,8 +603,10 @@ Astro::FrequencyDelta Astro::roundToStep (FrequencyDelta x, int step, bool trunc
   return (x >= 0 ? (x + half) / step : -((-x + half) / step)) * step;
 }
 
-int Astro::echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx)
+int Astro::echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx,
+                             FrequencyDelta shift)
 {
-  // l'eco torna alla frequenza TX + dop00; la radio ascolta a RX
-  return qRound (dop00 + tx - rx);
+  // l'eco torna alla frequenza TX + dop00; la radio ascolta a RX. Il Tx Shift
+  // compensa il transverter: in aria la TX e' sullo sked, l'eco non si sposta
+  return qRound (dop00 + (tx - shift) - rx);
 }
