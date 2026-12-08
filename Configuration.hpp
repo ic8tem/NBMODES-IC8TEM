@@ -30,6 +30,7 @@ using TxRawPlayoutSnapshot = TxEvidence::TxRawPlayoutSnapshot;
 #include "pimpl_h.hpp"
 
 class QSettings;
+namespace nbm {struct KeywordFilters;}
 class QWidget;
 class QAudioDeviceInfo;
 class QDir;
@@ -350,6 +351,9 @@ public:
   bool filters_for_Wait_and_Pounce_only() const;
   bool filters_for_word2() const;
   bool twoDays() const;
+  // IC8TEM-Claude (8/12, voce 65): la finestra Filtri di NBMODES legge e scrive i filtri della vecchia linguetta
+  nbm::KeywordFilters keyword_filters () const;
+  void set_keyword_filters (nbm::KeywordFilters const&);
   bool alert_CQ () const;
   bool alert_MyCall () const;
   bool alert_DXCC () const;

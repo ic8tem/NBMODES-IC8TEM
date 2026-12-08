@@ -17359,6 +17359,66 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>The choices apply from the next start</source>
         <translation>Valgene gælder fra næste start</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtre til</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>kun til W&amp;&amp;P og CQ: første (alt vises stadig)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Brug kun filtrene til at vælge hvem der skal kaldes (Wait and Pounce, CQ: første…): Båndaktivitet viser stadig alle linjer</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Nøgleord (kaldesignal eller ord i meddelelsen)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>ord adskilt af komma, f.eks. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>altid tillad</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>se kun på kaldesignalet for den kaldende station</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Anvend kun filtrene på kaldesignalet for den kaldende station: normalt meddelelsens andet ord, det tredje ved retningsbestemte kald</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>kørt i dag gælder også for i går (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Skjul, ignorer og fremhæv «kørt i dag» bruger stationer kørt i dag og i går (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Område %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Landets navn (eller en del af det) som i DXCC-listen, f.eks. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Skjul beskeder, der indeholder følgende kaldesignaler eller nøgleord:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Vis kun beskeder, der indeholder følgende kaldesignaler eller nøgleord:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Lad altid beskeder med følgende nøgleord passere:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

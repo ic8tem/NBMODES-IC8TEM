@@ -16193,6 +16193,66 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>The choices apply from the next start</source>
         <translation>Izbori vrijede od sljedećeg pokretanja</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtri uključeni</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>samo za W&amp;&amp;P i CQ: prvi (sve se i dalje vidi)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Koristi filtre samo za odabir koga pozvati (Wait and Pounce, CQ: prvi…): Aktivnost na opsegu i dalje prikazuje sve retke</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Ključne riječi (pozivni znak ili riječi poruke)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>riječi odvojene zarezom, npr. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>uvijek propusti</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>gledaj samo pozivni znak stanice koja poziva</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Primijeni filtre samo na pozivni znak stanice koja poziva: obično druga riječ poruke, treća kod usmjerenih poziva</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>održane danas vrijedi i za jučer (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Sakrij, zanemari i istakni «održane danas» koriste stanice održane danas i jučer (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Teritorij %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Naziv zemlje (ili njegov dio) kao u DXCC popisu, npr. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Sakrij poruke koje sadrže sljedeće pozivne znakove ili ključne riječi:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Prikaži samo poruke koje sadrže sljedeće pozivne znakove ili ključne riječi:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Uvijek propusti poruke sa sljedećim ključnim riječima:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

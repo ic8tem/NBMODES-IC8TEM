@@ -16386,6 +16386,66 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <source>The choices apply from the next start</source>
         <translation>A beállítások a következő indítástól érvényesek</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Szűrők bekapcsolva</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>csak W&amp;&amp;P és CQ: első esetén (minden látszik)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>A szűrők csak a hívandó állomás kiválasztására (Wait and Pounce, CQ: első…): a Sávaktivitás továbbra is minden sort mutat</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Kulcsszavak (hívójel vagy az üzenet szavai)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>vesszővel elválasztott szavak, pl. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>mindig átenged</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>csak a hívó állomás hívójelét nézze</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>A szűrők csak a hívó állomás hívójelére vonatkoznak: általában az üzenet második szava, irányított hívásnál a harmadik</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>ma forgalmazott tegnapra is érvényes (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Az elrejtés, figyelmen kívül hagyás és kiemelés «ma forgalmazott» esetén a ma és tegnap forgalmazott állomásokat használja (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Terület %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Az ország neve (vagy része) a DXCC-lista szerint, pl. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>A következő hívójeleket vagy kulcsszavakat tartalmazó üzenetek elrejtése:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Csak a következő hívójeleket vagy kulcsszavakat tartalmazó üzenetek megjelenítése:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Mindig engedje át a következő kulcsszavakat tartalmazó üzeneteket:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

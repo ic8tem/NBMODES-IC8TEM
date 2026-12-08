@@ -270,6 +270,7 @@
 #include "Network/FileDownload.hpp"
 
 #include "widgets/NbmTheme.hpp"
+#include "widgets/NbmKeywordFilters.hpp"
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -2252,22 +2253,97 @@ QDir Configuration::voice_directory () const
   return m_->voice_directory_;
 }
 
+// IC8TEM-Claude (8/12, voce 65): una casella puo' contenere piu' parole separate da virgola (la finestra Filtri
+// mette nell'ultima casella le parole oltre la dodicesima): expand() le riapre in parole singole
 QStringList Configuration::pass_keywords() const
 {
-  return {m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
-          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_};
+  return nbm::KeywordFilters::expand ({m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
+          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_});
 }
 
 QStringList Configuration::blacklist_keywords() const
 {
-  return {m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
-          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_};
+  return nbm::KeywordFilters::expand ({m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
+          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_});
 }
 
 QStringList Configuration::whitelist_keywords() const
 {
-  return {m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
-          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_};
+  return nbm::KeywordFilters::expand ({m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
+          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_});
+}
+
+nbm::KeywordFilters Configuration::keyword_filters () const
+{
+  nbm::KeywordFilters f;
+  f.black = QStringList {m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
+                         m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_};
+  f.white = QStringList {m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
+                         m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_};
+  f.pass = QStringList {m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
+                        m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_};
+  f.territory = QStringList {m_->Territory1_, m_->Territory2_, m_->Territory3_, m_->Territory4_};
+  f.blacklisted = m_->Blacklisted_;
+  f.whitelisted = m_->Whitelisted_;
+  f.alwaysPass = m_->AlwaysPass_;
+  f.waitPounceOnly = m_->filters_for_Wait_and_Pounce_only_;
+  f.word2 = m_->filters_for_word2_;
+  f.twoDays = m_->twoDays_;
+  return f;
+}
+
+// valori in memoria, campi nascosti della vecchia linguetta (cosi' un OK nelle Impostazioni non li riporta indietro)
+// e impostazioni salvate subito, con le stesse chiavi di WSJT-X
+void Configuration::set_keyword_filters (nbm::KeywordFilters const& in)
+{
+  auto const f = [&in] {
+      auto c = in;
+      c.black = nbm::KeywordFilters::pad (c.black, nbm::KeywordFilters::boxes);
+      c.white = nbm::KeywordFilters::pad (c.white, nbm::KeywordFilters::boxes);
+      c.pass = nbm::KeywordFilters::pad (c.pass, nbm::KeywordFilters::boxes);
+      c.territory = nbm::KeywordFilters::pad (c.territory, nbm::KeywordFilters::territories);
+      return c;
+    } ();
+  auto * ui = m_->ui_.data ();
+  QList<QString *> const black {&m_->Blacklist1_, &m_->Blacklist2_, &m_->Blacklist3_, &m_->Blacklist4_, &m_->Blacklist5_, &m_->Blacklist6_,
+                                &m_->Blacklist7_, &m_->Blacklist8_, &m_->Blacklist9_, &m_->Blacklist10_, &m_->Blacklist11_, &m_->Blacklist12_};
+  QList<QString *> const white {&m_->Whitelist1_, &m_->Whitelist2_, &m_->Whitelist3_, &m_->Whitelist4_, &m_->Whitelist5_, &m_->Whitelist6_,
+                                &m_->Whitelist7_, &m_->Whitelist8_, &m_->Whitelist9_, &m_->Whitelist10_, &m_->Whitelist11_, &m_->Whitelist12_};
+  QList<QString *> const pass {&m_->Pass1_, &m_->Pass2_, &m_->Pass3_, &m_->Pass4_, &m_->Pass5_, &m_->Pass6_,
+                               &m_->Pass7_, &m_->Pass8_, &m_->Pass9_, &m_->Pass10_, &m_->Pass11_, &m_->Pass12_};
+  QList<QString *> const terr {&m_->Territory1_, &m_->Territory2_, &m_->Territory3_, &m_->Territory4_};
+  QList<QLineEdit *> const blackUi {ui->Blacklist1, ui->Blacklist2, ui->Blacklist3, ui->Blacklist4, ui->Blacklist5, ui->Blacklist6,
+                                    ui->Blacklist7, ui->Blacklist8, ui->Blacklist9, ui->Blacklist10, ui->Blacklist11, ui->Blacklist12};
+  QList<QLineEdit *> const whiteUi {ui->Whitelist1, ui->Whitelist2, ui->Whitelist3, ui->Whitelist4, ui->Whitelist5, ui->Whitelist6,
+                                    ui->Whitelist7, ui->Whitelist8, ui->Whitelist9, ui->Whitelist10, ui->Whitelist11, ui->Whitelist12};
+  QList<QLineEdit *> const passUi {ui->Pass1, ui->Pass2, ui->Pass3, ui->Pass4, ui->Pass5, ui->Pass6,
+                                   ui->Pass7, ui->Pass8, ui->Pass9, ui->Pass10, ui->Pass11, ui->Pass12};
+  QList<QLineEdit *> const terrUi {ui->Territory1, ui->Territory2, ui->Territory3, ui->Territory4};
+  auto put = [] (QList<QString *> const& dst, QList<QLineEdit *> const& edits, QStringList const& src) {
+      for (int i = 0; i < dst.size (); ++i)
+        {
+          *dst[i] = src.value (i);
+          edits[i]->setText (src.value (i));
+        }
+    };
+  put (black, blackUi, f.black);
+  put (white, whiteUi, f.white);
+  put (pass, passUi, f.pass);
+  put (terr, terrUi, f.territory);
+  m_->Blacklisted_ = f.blacklisted;
+  m_->Whitelisted_ = f.whitelisted;
+  m_->AlwaysPass_ = f.alwaysPass;
+  m_->filters_for_Wait_and_Pounce_only_ = f.waitPounceOnly;
+  m_->filters_for_word2_ = f.word2;
+  m_->twoDays_ = f.twoDays;
+  ui->cbBlacklist->setChecked (f.blacklisted);
+  ui->cbWhitelist->setChecked (f.whitelisted);
+  ui->cbPass->setChecked (f.alwaysPass);
+  ui->cb_filters_for_Wait_and_Pounce_only->setChecked (f.waitPounceOnly);
+  ui->cb_filters_for_word2->setChecked (f.word2);
+  ui->cb_twoDays->setChecked (f.twoDays);
+  SettingsGroup g {m_->settings_, "Configuration"};
+  f.save (*m_->settings_);
 }
 
 auto Configuration::special_op_id () const -> SpecialOperatingActivity
@@ -3192,6 +3268,11 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->cb_filters_for_Wait_and_Pounce_only,
     ui_->cb_twoDays,
   });
+  // IC8TEM-Claude (8/12, voce 65 «Finestra Filtri unica», IC8TEM: «la finestra dei filtri proveniente da wsjt-x la puoi
+  // abbandonare»): la linguetta Filtri sparisce; i suoi campi restano nascosti come appoggio (read/write_settings e
+  // accept continuano a usarli) e si impostano dalla finestra Filtri di NBMODES (Configuration::set_keyword_filters)
+  ui_->configuration_tabs->removeTab (ui_->configuration_tabs->indexOf (ui_->filters_tab));
+  ui_->filters_tab->hide ();
 
   auto update_visibility_when_toggled = [this] (QAbstractButton *button) {
     connect (button, &QAbstractButton::toggled, this, &Configuration::impl::check_visibility);

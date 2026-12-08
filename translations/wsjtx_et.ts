@@ -16191,6 +16191,66 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>The choices apply from the next start</source>
         <translation>Valikud kehtivad järgmisest käivitusest</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtrid sees</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>ainult W&amp;&amp;P ja CQ jaoks: esimene (kõik on nähtav)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Kasuta filtreid ainult selleks, et valida, keda kutsuda (Wait and Pounce, CQ: esimene…): Sagedusala tegevus näitab ikka kõiki ridu</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Märksõnad (kutsung või sõnumi sõnad)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>komadega eraldatud sõnad, nt TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>lase alati läbi</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>vaata ainult kutsuva jaama kutsungit</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Rakenda filtreid ainult kutsuva jaama kutsungile: tavaliselt sõnumi teine sõna, suunatud kutsete puhul kolmas</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>täna töötatud kehtib ka eile kohta (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Peida, ignoreeri ja esile tõsta «täna töötatud» kasutavad täna ja eile töötatud jaamu (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Territoorium %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Riigi nimi (või osa sellest) nagu DXCC loendis, nt Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Peida sõnumid, mis sisaldavad järgmisi kutsungeid või märksõnu:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Näita ainult sõnumeid, mis sisaldavad järgmisi kutsungeid või märksõnu:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Lase alati läbi sõnumid järgmiste märksõnadega:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

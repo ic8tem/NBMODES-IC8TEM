@@ -16065,6 +16065,66 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>The choices apply from the next start</source>
         <translation>Izvēles darbojas no nākamās palaišanas</translation>
     </message>
+    <message>
+        <source>Filters on</source>
+        <translation>Filtri ieslēgti</translation>
+    </message>
+    <message>
+        <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
+        <translation>tikai W&amp;&amp;P un CQ: pirmais (redzams viss)</translation>
+    </message>
+    <message>
+        <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
+        <translation>Izmantot filtrus tikai, lai izvēlētos, ko izsaukt (Wait and Pounce, CQ: pirmais…): Joslas aktivitāte joprojām rāda visas rindas</translation>
+    </message>
+    <message>
+        <source>Keywords (callsign or words of the message)</source>
+        <translation>Atslēgvārdi (izsaukuma signāls vai ziņojuma vārdi)</translation>
+    </message>
+    <message>
+        <source>words separated by commas, e.g. TEST, /QRP</source>
+        <translation>ar komatu atdalīti vārdi, piem. TEST, /QRP</translation>
+    </message>
+    <message>
+        <source>always pass</source>
+        <translation>vienmēr laist cauri</translation>
+    </message>
+    <message>
+        <source>look only at the callsign of the calling station</source>
+        <translation>skatīt tikai izsaucošās stacijas izsaukuma signālu</translation>
+    </message>
+    <message>
+        <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
+        <translation>Lietot filtrus tikai izsaucošās stacijas izsaukuma signālam: parasti ziņojuma otrais vārds, virzītiem izsaukumiem trešais</translation>
+    </message>
+    <message>
+        <source>worked today also counts for yesterday (UTC)</source>
+        <translation>šodien strādātie attiecas arī uz vakardienu (UTC)</translation>
+    </message>
+    <message>
+        <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
+        <translation>Slēpt, ignorēt un izcelt «šodien strādātie» izmanto šodien un vakar strādātās stacijas (UTC)</translation>
+    </message>
+    <message>
+        <source>Territory %1</source>
+        <translation>Teritorija %1</translation>
+    </message>
+    <message>
+        <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
+        <translation>Valsts nosaukums (vai tā daļa) kā DXCC sarakstā, piem. Italy</translation>
+    </message>
+    <message>
+        <source>Hide messages containing the following callsigns or keywords:</source>
+        <translation>Slēpt ziņojumus, kas satur šādus izsaukuma signālus vai atslēgvārdus:</translation>
+    </message>
+    <message>
+        <source>Show only messages containing the following callsigns or keywords:</source>
+        <translation>Rādīt tikai ziņojumus, kas satur šādus izsaukuma signālus vai atslēgvārdus:</translation>
+    </message>
+    <message>
+        <source>Always pass messages with the following keywords:</source>
+        <translation>Vienmēr laist cauri ziņojumus ar šādiem atslēgvārdiem:</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
