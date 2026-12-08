@@ -6384,7 +6384,9 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.markMyCall = m_settings->value ("NBM/Notify/MarkMyCall", true).toBool ();
   st.markPartner = st.markMyCall && m_settings->value ("NBM/Notify/MarkQsoPartner", false).toBool ();
   st.hideHint = m_settings->value ("NBM/Notify/HideHint", false).toBool ();
-  st.markOther = st.everyLine && m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
+  // IC8TEM-Claude (8/12, log 1.4.1: «altri false» con MarkOtherStd acceso): il segno vale anche senza «colora
+  // ogni riga» (spento di serie), come in JTDX: le novita' dei rapporti finiscono nel carattere di controllo
+  st.markOther = m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
   // N2 (30/11 sera, IC8TEM): in aria le righe segnate dubbie erano troppe e, controllate, buone:
   // la regola e' tolta. La rete resta solo nel registro (righe «N2 DUBBIA») per riaddestrarla sui dati veri.
   st.n2Mode = 0;
