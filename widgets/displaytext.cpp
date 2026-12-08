@@ -473,6 +473,16 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       block_format.setBackground (bg);
     }
   format.clearForeground ();
+  auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
+  // IC8TEM-Claude (8/12, IC8TEM: «ho problemi a far vedere le decodifiche in testo nero quando ci sono i colori»):
+  // riga con sfondo colorato. Senza un colore del testo proprio prendeva il testo del pannello, che dopo il
+  // passaggio dal tema scuro al «Chiaro» poteva restare bianco: bianco su arancio o giallo. Ora, come JTDX, il
+  // testo segue lo sfondo della riga: nero sugli sfondi chiari, bianco su quelli scuri. Un colore del testo
+  // scelto (mio nominativo, CQ) resta se si legge bene sullo sfondo (differenza di luminosita' almeno 0.4).
+  if (bg.isValid () && (!fg.isValid () || qAbs (luma (fg) - luma (bg)) < 0.4))
+    {
+      fg = luma (bg) < 0.5 ? QColor {Qt::white} : QColor {Qt::black};
+    }
   // IC8TEM-Claude (4/12): testo mai invisibile. I colori scuri (Notte/Nero) hanno il testo bianco senza
   // sfondo per CQ/73; se il pannello e' chiaro (tema chiaro, o tema non ancora applicato al primo
   // avvio) la riga spariva bianco su bianco. Se il testo non si distingue dallo sfondo effettivo
@@ -480,7 +490,6 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   if (fg.isValid ())
     {
       QColor const back = bg.isValid () ? bg : palette ().base ().color ();
-      auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
       if (qAbs (luma (fg) - luma (back)) < 0.25)
         {
           QColor const text = palette ().text ().color ();
