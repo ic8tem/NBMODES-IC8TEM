@@ -1016,6 +1016,22 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             if (ufg.isValid ()) fg = ufg;
           }
       }
+    // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori»): come JTDX («Other standard messages
+    // marker»), anche senza colorare ogni riga le novita' delle righe non CQ/73 (rapporti, RR73...) si vedono nel
+    // carattere di controllo; prima il colore si calcolava solo con «colora ogni riga» acceso (spento di serie)
+    else if (!style.everyLine && style.markOther && !nbmCq73Line && displayDXCCEntity && facts.worked && facts.entity
+             && !facts.sender.isEmpty ())
+      {
+        highlight_types news;
+        for (auto t : facts.highlights)
+          if (t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain) news.push_back (t);
+        if (!news.empty ())
+          {
+            QColor nbg, nfg;
+            set_colours (m_config, &nbg, &nfg, news);
+            nbmMarkColor = nbg.isValid () ? nbg : nfg;
+          }
+      }
   }
 
   if (myCall.size ())
@@ -1287,10 +1303,17 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       // carattere di controllo dopo il messaggio: sfondo col colore della notifica, dentro il pallino LoTW;
       // poi paese DXCC e sigla a priori (a1..a9, (L)); un solo spazio fra dB e DT e dopo il segno del modo
-      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot);
+      auto const st = nbm::jtdxLine::style (message.trimmed (), nbmLotwDot, 44 + m_config->align_steps ());
       message = st.text;
       m_nbmMarkerAt = st.marker;
       m_nbmMarkerBg = bg;
+      // IC8TEM-Claude (8/12): riga senza sfondo: il colore della novita' va nel carattere di controllo, al posto
+      // del segno a fine riga (che col pallino di JTDX sarebbe un doppione)
+      if (!bg.isValid () && m_nbmMarkColor.isValid ())
+        {
+          m_nbmMarkerBg = m_nbmMarkColor;
+          m_nbmMarkColor = QColor {};
+        }
       m_nbmCompact = st.compact;
       // Show DX: fino alla fine del paese (prima della sigla a priori, se c'e')
       if (nbm::workedStyle ().showDx && st.countryEnd > st.marker + 1) m_nbmShowDxEnd = st.countryEnd;

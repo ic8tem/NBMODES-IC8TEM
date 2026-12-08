@@ -13,9 +13,11 @@ private Q_SLOTS:
   {
     QString const wsjtx = QStringLiteral ("143600 -19  0.6 1870 ~  IK4LZH RA9AGL -22");
     QString head = wsjtx;
-    QCOMPARE (compactHeader (&head), 3);
-    QCOMPARE (head, QStringLiteral ("143600 -19 0.6 1870 ~ IK4LZH RA9AGL -22"));
-    QCOMPARE (expand (head, 3), wsjtx);
+    QCOMPARE (compactHeader (&head), 2);
+    QCOMPARE (head, QStringLiteral ("143600 -19  0.6 1870 ~ IK4LZH RA9AGL -22"));
+    QCOMPARE (expand (head, 2), wsjtx);
+    // righe gia' scritte col vecchio segno 3 (spazio del DT tolto) si rileggono ancora
+    QCOMPARE (expand (QStringLiteral ("143600 -19 0.6 1870 ~ IK4LZH RA9AGL -22"), 3), wsjtx);
     // DT negativo: resta lo spazio fra dB e DT, se no «-3-0.1»
     QString const negative = QStringLiteral ("143600  -3 -0.1 1251 ~  UA6ANQ OE6BAU 73");
     QString c = negative;
@@ -30,7 +32,9 @@ private Q_SLOTS:
   {
     QString const line = QStringLiteral ("143600 -20  0.2  601 ~  KB9ZM JG4AKL RR73            a1") + QChar::Nbsp + QStringLiteral ("  Japan  ●");
     auto const st = style (line, false);
-    QCOMPARE (st.compact, 3);
+    QCOMPARE (st.compact, 2);
+    // pallino dopo 22 caratteri di messaggio (colonna 44 di WSJT-X, meno lo spazio tolto dopo il modo, piu' i secondi)
+    QCOMPARE (st.marker, 44 - 1 + 2 + 1);
     QVERIFY (st.marker > 0);
     QCOMPARE (st.text.at (st.marker), QChar {0x25CF});
     QVERIFY (st.text.endsWith (QStringLiteral ("Japan a1")));
@@ -55,6 +59,14 @@ private Q_SLOTS:
     QVERIFY (st.text.mid (st.text.indexOf (QChar::Nbsp)).contains (QStringLiteral (" a1")));
     st = style (QStringLiteral ("060522 -10  0.3  815 ~  K1ABC VK2XYZ -12") + QChar::Nbsp + QStringLiteral ("Australia a2"), false);
     QVERIFY (st.text.endsWith (QStringLiteral ("Australia a2")));
+  }
+  // DT positivo e negativo: messaggio e pallino nella stessa colonna
+  void sameColumnWithNegativeDt ()
+  {
+    auto const pos = style (QStringLiteral ("035700 -11  0.2  698 ~  <RD4AM> W1AW/4 RR73"), false);
+    auto const neg = style (QStringLiteral ("035645 -20 -0.4 2301 ~  AA1SL WD8OQS -03"), false);
+    QCOMPARE (pos.text.indexOf (QLatin1Char ('~')), neg.text.indexOf (QLatin1Char ('~')));
+    QCOMPARE (pos.marker, neg.marker);
   }
 };
 
