@@ -168,6 +168,35 @@ private:
     return c;
   }
 
+  // IC8TEM-Claude (8/12, immagine di JTDX 2.2.160 rc9): lo sfondo della riga sta sul blocco (righe normali) oppure
+  // sui caratteri fino al carattere di controllo (righe stile JTDX). Torna quello effettivo del primo carattere.
+  static QColor lineBg (QTextCursor const& c)
+  {
+    auto const block = c.block ();
+    if (block.blockFormat ().background ().style () != Qt::NoBrush) return block.blockFormat ().background ().color ();
+    for (auto it = block.begin (); !it.atEnd (); ++it)
+      {
+        auto const f = it.fragment ();
+        if (f.isValid () && f.position () == block.position ())
+          return f.charFormat ().background ().style () != Qt::NoBrush ? f.charFormat ().background ().color () : QColor {};
+      }
+    return QColor {};
+  }
+
+  // colore della sola cella del carattere di controllo (un frammento di un carattere con sfondo, dopo l'inizio)
+  static QColor markerBg (QTextCursor const& c)
+  {
+    auto const block = c.block ();
+    for (auto it = block.begin (); !it.atEnd (); ++it)
+      {
+        auto const f = it.fragment ();
+        if (f.isValid () && f.position () > block.position () && f.length () == 1
+            && f.charFormat ().background ().style () != Qt::NoBrush)
+          return f.charFormat ().background ().color ();
+      }
+    return QColor {};
+  }
+
   bool enableDecodesFromTopInSettings ()
   {
     QDialog * dialog {};
@@ -293,25 +322,26 @@ private slots:
         c.movePosition (QTextCursor::End);
         return c;
       };
-    // rapporto (non CQ) da una stazione mai lavorata: la riga ha uno sfondo e il grassetto
+    // rapporto (non CQ) da una stazione mai lavorata: come JTDX rc9 (immagine dell'8/12) la riga resta bianca e
+    // in carattere normale, il colore della novita' va solo nel carattere di controllo davanti al paese
     QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~ K1ABC VK2XYZ -12"},
                                          "W1AAA", "FT4", true, logbook, "20m"));
     auto c = lastBlock ();
-    QVERIFY (c.blockFormat ().background ().style () != Qt::NoBrush);
-    QCOMPARE (c.blockCharFormat ().fontWeight (), int (QFont::Bold));
+    QVERIFY (!lineBg (c).isValid ());
+    QVERIFY (markerBg (c).isValid ());
+    QVERIFY (c.blockCharFormat ().fontWeight () != int (QFont::Bold));
     QVERIFY (!c.blockCharFormat ().fontStrikeOut ());
-    // 73 da una stazione gia' lavorata in banda e modo: verde e barrato
+    // 73 da una stazione gia' lavorata in banda e modo: verde (sulla riga se e' una riga 73, altrimenti nel segno)
     QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~ K1ABC TA2ABC 73"},
                                          "W1AAA", "FT4", true, logbook, "20m"));
     c = lastBlock ();
-    QCOMPARE (c.blockFormat ().background ().color (), style.color);
-    QVERIFY (c.blockCharFormat ().fontStrikeOut ());
+    QCOMPARE (lineBg (c).isValid () ? lineBg (c) : markerBg (c), style.color);
     // opzione spenta: torna come WSJT-X (nessun colore sui rapporti)
     style.everyLine = false;
     QVERIFY (display.displayDecodedText (DecodedText {"060552 -10  0.3  815 ~ K1ABC VK2XYZ R-08"},
                                          "W1AAA", "FT4", true, logbook, "20m"));
     c = lastBlock ();
-    QCOMPARE (c.blockFormat ().background ().style (), Qt::NoBrush);
+    QVERIFY (!lineBg (c).isValid ());
     style = nbm::WorkedStyle {};
     // C2: il mio DX che lavora un'altra stazione va in grigio, non in grassetto
     nbm::currentDxCall () = "VK2XYZ";
@@ -345,12 +375,13 @@ private slots:
                                          "W1AAA", "FT4", true, logbook, "20m"));
     auto c = lastBlockOf (display);
     QCOMPARE (c.blockCharFormat ().foreground ().color (), style.otherStd);
-    // rapporto da una stazione nuova: sfondo della novita' e grassetto, testo comunque colorato
+    // rapporto da una stazione nuova: come JTDX rc9, novita' nel carattere di controllo, riga bianca e normale
     QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  K1ABC VK2XYZ -12"},
                                          "W1AAA", "FT4", true, logbook, "20m"));
     c = lastBlockOf (display);
-    QVERIFY (c.blockFormat ().background ().style () != Qt::NoBrush);
-    QCOMPARE (c.blockCharFormat ().fontWeight (), int (QFont::Bold));
+    QVERIFY (!lineBg (c).isValid ());
+    QVERIFY (markerBg (c).isValid ());
+    QVERIFY (c.blockCharFormat ().fontWeight () != int (QFont::Bold));
     QVERIFY (c.blockCharFormat ().foreground ().style () != Qt::NoBrush);
     // revisione C13: chi chiama me non resta nel colore «altro messaggio standard»
     QVERIFY (display.displayDecodedText (DecodedText {"060607 -10  0.3  815 ~  W1AAA TA2ABC -12"},
@@ -395,10 +426,37 @@ private slots:
         QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC VK2XYZ -12"},
                                              "W1AAA", "FT4", true, logbook, "20m"));
         auto const c = lastBlockOf (display);
-        QVERIFY2 (c.blockFormat ().background ().style () != Qt::NoBrush, every ? "colora ogni riga" : "senza colora ogni riga");
+        // IC8TEM-Claude (8/12, immagine di JTDX rc9): la novita' delle righe non CQ va nel carattere di controllo
+        QVERIFY2 (!lineBg (c).isValid () && markerBg (c).isValid (), every ? "colora ogni riga" : "senza colora ogni riga");
         int const st = c.block ().userState ();
         QVERIFY (st <= 0 || !(st & 32));   // niente segno a fine riga
       }
+    style = nbm::WorkedStyle {};
+  }
+
+  // IC8TEM-Claude (8/12, IC8TEM: «copia questo come impilaggio delle righe, dei caratteri, e dei colori», immagine
+  // di JTDX 2.2.160 rc9): CQ da una stazione nuova, il colore copre la riga fino al carattere di controllo; il
+  // carattere di controllo e il paese restano sul fondo del pannello
+  void cqRowColouredUpToMarker ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  CQ VK2XYZ QF56"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const c = lastBlockOf (display);
+    QVERIFY (lineBg (c).isValid ());
+    QCOMPARE (c.block ().blockFormat ().background ().style (), Qt::NoBrush);   // non tutto il blocco
+    QVERIFY (!markerBg (c).isValid ());                                         // segno su fondo bianco
+    QTextCursor end {c.block ()};
+    end.setPosition (c.block ().position () + c.block ().length () - 1);       // ultimo carattere (paese)
+    QCOMPARE (end.charFormat ().background ().style (), Qt::NoBrush);
     style = nbm::WorkedStyle {};
   }
 
@@ -488,9 +546,8 @@ private slots:
     DisplayText display;
     display.set_configuration (configuration_.get ());
     auto colours = [] (QTextCursor const& c) {
-        auto const bg = c.blockFormat ().background ();
         auto const fg = c.blockCharFormat ().foreground ();
-        return qMakePair (bg.style () == Qt::NoBrush ? QColor {} : bg.color (),
+        return qMakePair (lineBg (c),
                           fg.style () == Qt::NoBrush ? QColor {} : fg.color ());
       };
     // riga di CQ: senza e con «inverti»
