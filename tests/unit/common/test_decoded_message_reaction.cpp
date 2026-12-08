@@ -309,18 +309,21 @@ private slots:
   {
     QTest::addColumn<QString>("text");
     QTest::addColumn<bool>("forced");
-    QTest::newRow("r-grid") << "K1ABC G4ABC R IO91" << true;
-    QTest::newRow("r-report") << "K1ABC G4ABC R-10" << false;
+    QTest::addColumn<bool>("afterReport");
+    QTest::newRow("r-grid-after-report") << "K1ABC G4ABC R IO91" << true << true;
+    QTest::newRow("r-grid-replying") << "K1ABC G4ABC R IO91" << true << false;
+    QTest::newRow("r-report") << "K1ABC G4ABC R-10" << false << true;
   }
 
   void rogerGridForcesRr73()
   {
     QFETCH(QString, text);
     QFETCH(bool, forced);
+    QFETCH(bool, afterReport);
     auto context = baseContext();
     context.dxCall = "G4ABC";
     context.hisCall = "G4ABC";
-    context.qsoProgress = QsoProgress::Report;
+    context.qsoProgress = afterReport ? QsoProgress::Report : QsoProgress::Replying;
     context.sendRr73 = false;
     auto const message = decode(text);
     QVERIFY(message.isStandardMessage());

@@ -652,6 +652,10 @@ namespace DecodedMessageReaction
         } else {
           QString const word3 = analysis.messageWords.at(4);
           int const word3Number = word3.toInt();
+          // IC8TEM-Claude (8/12, osservazione O1 di IC8TEM): a «MIOCALL DXCALL R JN35» si risponde
+          // subito RR73, qualunque sia la scelta RRR/RR73 salvata per Tx4
+          bool const rogerGrid = word3 == "R" && analysis.messageWords.size() > 5
+            && analysis.messageWords.at(5).contains(gridExpression());
           bool const signoffLike = word3 == "RRR"
             || (word3Number == 73 && progress == QsoProgress::Rogers)
             || word3 == "RR73" || (word3 == "R" && progress != QsoProgress::Report);
@@ -664,12 +668,7 @@ namespace DecodedMessageReaction
             static QRegularExpression const leadingRReport {"^R(?!R73|RR)"};
             static QRegularExpression const rogerAck {"^RR(?:R|73)$"};
             if (word3.contains(leadingRReport) && progress != QsoProgress::RogerReport) {
-              // IC8TEM-Claude (8/12, osservazione O1 di IC8TEM): a «MIOCALL DXCALL R JN35» si risponde
-              // subito RR73, qualunque sia la scelta RRR/RR73 salvata per Tx4
-              if (word3 == "R" && analysis.messageWords.size() > 5
-                  && analysis.messageWords.at(5).contains(gridExpression())) {
-                appendEffect(plan, QsoReactionEffect::Kind::ForceRr73ForPartner);
-              }
+              if (rogerGrid) appendEffect(plan, QsoReactionEffect::Kind::ForceRr73ForPartner);
               selectMessage(plan, 4);
             } else if ((progress > QsoProgress::Calling && progress < QsoProgress::Rogers)
                        || word3.contains(rogerAck)) {
@@ -704,6 +703,7 @@ namespace DecodedMessageReaction
                           && (snapshot.mode == "MSK144" || snapshot.mode == "FT8"
                               || snapshot.mode == "FT4" || snapshot.mode == "Q65")))
                      && word3.startsWith('R')) {
+            if (rogerGrid) appendEffect(plan, QsoReactionEffect::Kind::ForceRr73ForPartner);
             appendIntEffect(plan, QsoReactionEffect::Kind::SetTxMessageIndex, 4);
             setProgress(plan, progress, QsoProgress::Rogers);
             if (snapshot.specOp == SpecOp::RTTY) {
