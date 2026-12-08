@@ -23897,6 +23897,21 @@ Logist jääb koopia alles.</translation>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Seanss: %1 pingidega perioodi · %2 pingi, %3 dekodeeritud (%4%) · %5 rida · keskmine %6 ms, pikim %7 ms · parim +%8 dB</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Valge joone tase</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Tõstab või langetab ainult valge võimsuskõvera joonist; dekodeerimine ei muutu. Nupp «0 dB» viib nulli.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Tagasi 0 dB peale</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

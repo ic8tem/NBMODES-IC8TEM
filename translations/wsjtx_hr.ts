@@ -23887,6 +23887,21 @@ Kopija dnevnika se čuva.</translation>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Sesija: %1 razdoblja s pingovima · %2 pingova, %3 dekodirano (%4%) · %5 redova · prosjek %6 ms, najdulji %7 ms · najbolji +%8 dB</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Razina bijele linije</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Podiže ili spušta samo crtež bijele krivulje snage; dekodiranje se ne mijenja. Tipka «0 dB» vraća na nulu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Natrag na 0 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

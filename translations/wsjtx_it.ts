@@ -25960,6 +25960,21 @@ Resta una copia del log.</translation>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Sessione: %1 periodi con ping · %2 ping, %3 decodificati (%4%) · %5 righe · media %6 ms, il più lungo %7 ms · migliore +%8 dB</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Livello della riga bianca</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Alza o abbassa solo il disegno della curva di potenza bianca; la decodifica non cambia. Il pulsante «0 dB» la riporta a zero.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Torna a 0 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

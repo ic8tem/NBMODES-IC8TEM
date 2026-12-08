@@ -23766,6 +23766,21 @@ A copy of the log is kept.</source>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Сеанс: періодів із пінгами %1 · пінгів %2, декодовано %3 (%4%) · рядків %5 · у середньому %6 мс, найдовший %7 мс · найкращий +%8 дБ</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Рівень білої лінії</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Піднімає або опускає лише малюнок білої кривої потужності; декодування не змінюється. Кнопка «0 dB» повертає до нуля.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Повернути 0 дБ</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

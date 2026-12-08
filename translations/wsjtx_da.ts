@@ -25173,6 +25173,21 @@ En kopi af loggen gemmes.</translation>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Session: %1 perioder med ping · %2 ping, %3 dekodet (%4%) · %5 linjer · gennemsnit %6 ms, længste %7 ms · bedste +%8 dB</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Niveau for den hvide linje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Hæver eller sænker kun tegningen af den hvide effektkurve; dekodningen ændres ikke. Knappen «0 dB» nulstiller.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Tilbage til 0 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

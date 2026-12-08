@@ -24076,6 +24076,21 @@ A copy of the log is kept.</source>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Сеанс: периодов с пингами %1 · пингов %2, декодировано %3 (%4%) · строк %5 · в среднем %6 мс, самый длинный %7 мс · лучший +%8 дБ</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Уровень белой линии</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Поднимает или опускает только рисунок белой кривой мощности; декодирование не меняется. Кнопка «0 dB» возвращает к нулю.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Вернуть 0 дБ</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

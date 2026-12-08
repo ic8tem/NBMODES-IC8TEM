@@ -95,6 +95,10 @@ namespace nbm
     double selT0_ {-1}, selT1_ {-1};
     bool selWide_ {false};
     PingPanel * zoom_;
+    // IC8TEM-Claude (8/12, IC8TEM: «mi serve il comando di controllo del livello, che deve essere solo riferito alla visione
+    // della riga bianca, che si deve poter alzare o abbassare»): dB di cui si alza (+) o abbassa (-) la curva di potenza
+    // bianca; cambia solo il disegno, non la decodifica (NBM/PingDisplay/CurveLevelDb)
+    double curveLevelDb_ {0.0};
     PingPanel * full_;
     PingPanel * prev_;   // IC8TEM-Claude (7/12): spettrogramma del periodo precedente, sempre visibile
     QLabel * prevTitle_;

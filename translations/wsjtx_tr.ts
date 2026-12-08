@@ -23867,6 +23867,21 @@ Logun bir kopyası saklanır.</translation>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Oturum: pingli %1 periyot · %2 ping, %3 çözüldü (%4%) · %5 satır · ortalama %6 ms, en uzun %7 ms · en iyi +%8 dB</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>Beyaz çizgi seviyesi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Yalnızca beyaz güç eğrisinin çizimini yükseltir veya alçaltır; çözme değişmez. «0 dB» düğmesi sıfıra döndürür.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>0 dB&apos;ye dön</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

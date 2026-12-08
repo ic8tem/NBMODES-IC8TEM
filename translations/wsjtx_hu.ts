@@ -24039,6 +24039,21 @@ A naplóról másolat marad.</translation>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation>Munkamenet: %1 periódus pinggel · %2 ping, %3 dekódolva (%4%) · %5 sor · átlag %6 ms, leghosszabb %7 ms · legjobb +%8 dB</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>White line level</source>
+        <translation>A fehér vonal szintje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
+        <translation>Csak a fehér teljesítménygörbe rajzát emeli vagy süllyeszti; a dekódolás nem változik. A «0 dB» gomb visszaállítja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Back to 0 dB</source>
+        <translation>Vissza 0 dB-re</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

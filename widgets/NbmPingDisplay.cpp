@@ -20,6 +20,8 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSignalBlocker>
+#include <QSettings>
+#include <QSlider>
 #include <QVBoxLayout>
 
 namespace nbm
@@ -143,7 +145,7 @@ namespace nbm
           p.fillRect (pw, Qt::black);
           QPainterPath path;
           QPainterPath fill;
-          float const lo = per.noiseDb - 2.f, hi = per.noiseDb + 24.f;
+          float const lo = per.noiseDb - 2.f - float (owner_->curveLevelDb_), hi = per.noiseDb + 24.f - float (owner_->curveLevelDb_);
           bool first = true;
           for (int c = c0; c < c1; ++c)
             {
@@ -310,9 +312,44 @@ namespace nbm
         h->addWidget (r);
         v->addLayout (h);
       };
-    section (zoomTitle_, tr ("waterfall · power curve · red lines = decodes"));
+    // IC8TEM-Claude (8/12, IC8TEM: «lo spettrogramma del ping selezionato non lo voglio vedere»): l'ingrandimento resta
+    // come oggetto (titolo e aggiornamenti) ma non si mostra; al suo posto il livello della riga bianca
+    zoomTitle_ = new QLabel {this};
+    zoomTitle_->hide ();
     zoom_ = new PingPanel {this, true};
-    v->addWidget (zoom_, 1);
+    zoom_->hide ();
+    {
+      auto * lv = new QHBoxLayout;
+      auto * ll = new QLabel {QString {"<b>%1</b>"}.arg (tr ("White line level")), this};
+      ll->setToolTip (tr ("Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it."));
+      lv->addWidget (ll);
+      auto * sl = new QSlider {Qt::Horizontal, this};
+      sl->setRange (-20, 20);
+      sl->setPageStep (2);
+      sl->setFixedWidth (260);
+      sl->setToolTip (ll->toolTip ());
+      curveLevelDb_ = QSettings {}.value ("NBM/PingDisplay/CurveLevelDb", 0).toInt ();
+      sl->setValue (int (curveLevelDb_));
+      auto * val = new QLabel {this};
+      val->setMinimumWidth (54);
+      auto show = [val] (int db) {val->setText (QString {"%1%2 dB"}.arg (db > 0 ? "+" : "").arg (db));};
+      show (sl->value ());
+      connect (sl, &QSlider::valueChanged, this, [this, show] (int db) {
+          curveLevelDb_ = db;
+          show (db);
+          QSettings {}.setValue ("NBM/PingDisplay/CurveLevelDb", db);
+          if (full_) full_->update ();
+          if (prev_) prev_->update ();
+        });
+      auto * zero = new QPushButton {QStringLiteral ("0 dB"), this};
+      zero->setToolTip (tr ("Back to 0 dB"));
+      connect (zero, &QPushButton::clicked, sl, [sl] {sl->setValue (0);});
+      lv->addWidget (sl);
+      lv->addWidget (val);
+      lv->addWidget (zero);
+      lv->addStretch (1);
+      v->addLayout (lv);
+    }
     section (fullTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
              .arg (tr ("left click: narrow window"), tr ("right click: double window")));
     full_ = new PingPanel {this, false};
