@@ -24485,7 +24485,7 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>未解鎖時適用 LZ2HV 的限制: 在 HF 子波段、Q65 和歐洲 VHF 只有 1 個時槽, 且只用標準協定。開啟「週三 FT8 活動」時: 1 個時槽且無 SMSG。使用多個時槽 (FT8) 時, 功率由各時槽分攤, 如同 Fox。</translation>
     </message>
     <message>
@@ -25806,6 +25806,44 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雙擊顏色即可編輯。&lt;/p&gt;&lt;p&gt;按右鍵可插入或刪除顏色。&lt;/p&gt;&lt;p&gt;上方的顏色代表弱訊號，&lt;/p&gt;&lt;p&gt;下方的顏色代表強訊號。&lt;/p&gt;&lt;p&gt;最多可設定 256 種顏色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X 經典</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>淺色</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>夜間</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>黑色</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>淡藍</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>淡紫</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>流星餘跡</translation>
     </message>
 </context>
 </TS>

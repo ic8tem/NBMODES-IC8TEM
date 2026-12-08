@@ -23764,8 +23764,8 @@ Logist jääb koopia alles.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Ilma avamiseta kehtivad LZ2HV piirangud: HF alamsagedusaladel, Q65-s ja Euroopa VHF-il ainult 1 pesa ning ainult standardprotokoll. Kui «Wednesday FT8 Activity» on sees: 1 pesa ja SMSG puudub. Mitme pesaga (FT8) jagatakse võimsus nende vahel, nagu Foxil.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Ilma avamiseta kehtivad LZ2HV piirangud: HF alamsagedusaladel, Q65-s ja Euroopa VHF-il ainult 1 pesa ning ainult standardprotokoll. Kui «FT8 Activity» on sees: 1 pesa ja SMSG puudub. Mitme pesaga (FT8) jagatakse võimsus nende vahel, nagu Foxil.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
@@ -25086,6 +25086,44 @@ autor Costantino IC8TEM</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Topeltklõps värvil selle muutmiseks.&lt;/p&gt;&lt;p&gt;Parem klõps värvide lisamiseks või kustutamiseks.&lt;/p&gt;&lt;p&gt;Ülemised värvid tähistavad nõrku signaale&lt;/p&gt;&lt;p&gt;ja alumised värvid tähistavad tugevaid&lt;/p&gt;&lt;p&gt;signaale. Värve võib olla kuni 256.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X klassikaline</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>Hele</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>Öö</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>Must</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>Pastelsinine</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>Mauve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>Meteoorijälg</translation>
     </message>
 </context>
 </TS>

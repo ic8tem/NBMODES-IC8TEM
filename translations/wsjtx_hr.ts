@@ -23754,8 +23754,8 @@ Kopija dnevnika se čuva.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Bez otključavanja vrijede ograničenja LZ2HV-a: samo 1 slot u HF podopsezima, u Q65 i na VHF-u u Europi, te samo standardni protokol. Kad je uključena «Wednesday FT8 Activity»: 1 slot i bez SMSG-a. S više slotova (FT8) snaga se dijeli među njima, kao kod Foxa.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Bez otključavanja vrijede ograničenja LZ2HV-a: samo 1 slot u HF podopsezima, u Q65 i na VHF-u u Europi, te samo standardni protokol. Kad je uključena «FT8 Activity»: 1 slot i bez SMSG-a. S više slotova (FT8) snaga se dijeli među njima, kao kod Foxa.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
@@ -25076,6 +25076,44 @@ autor Costantino IC8TEM</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dvaput kliknite boju da biste je uredili.&lt;/p&gt;&lt;p&gt;Desnim klikom umetnite ili obrišite boje.&lt;/p&gt;&lt;p&gt;Boje na vrhu predstavljaju slabe signale&lt;/p&gt;&lt;p&gt;a boje na dnu predstavljaju jake&lt;/p&gt;&lt;p&gt;signale. Možete imati do 256 boja.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X klasični</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>Svijetla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>Noć</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>Crna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>Pastelno plava</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>Sljez</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>Trag meteora</translation>
     </message>
 </context>
 </TS>

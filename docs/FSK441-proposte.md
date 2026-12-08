@@ -1,0 +1,147 @@
+# FSK441 in NBMODES — proposte (8/12/2026)
+
+Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Riprende e completa la voce 10 di
+`docs/COMMIT-MANCANTI.md` e i punti 9-13 di `docs/REQUISITI-IC8TEM.md` (risposte del 5/12).
+
+## Com'è fatto oggi (lettura del codice)
+
+- La pillola FSK441 **mette la radio in MSK144** e sceglie il modo vero nel display MS
+  (`MainWindow::nbmSelectMsMode`, `widgets/mainwindow_nbmlayout.cpp` ~9723).
+- Ricezione: decoder di MSHV (`mshv/HvDecoderMs/decoderfsk441.cpp` + `decoderms.cpp`) tramite
+  `nbm::MshvEngine` (`widgets/NbmMshvEngine.cpp`), alimentato dal display MS a fine periodo. Il motore chiama solo
+  `setMode`/`SetDecode`: **non riceve il periodo**, non chiama `SetDfSdb` (soglia) né `SetWords` (mio nominativo).
+- Trasmissione: `nbmGenMsTxWave` → `nbm_ms_txgen_48k` dentro il ramo MSK144 della generazione TX in
+  `widgets/mainwindow.cpp` ~9271. I messaggi però sono quelli standard a 77 bit di MSK144.
+- **Periodo T/R**: condiviso con MSK144 (`TRPeriod_MSK144_2m` = 30 s, `_6m` = 15 s, `widgets/mainwindow.cpp`
+  ~14720, `widgets/mainwindow_settings.cpp` ~397).
+- **Auto-sequenza**: le righe FSK441 passano da `nbmFastDecodeLine` (~3777) a `processWaitReplyCall`, che si
+  aspetta messaggi a 77 bit: la sequenza IARU non c'è.
+- Già fatti: display MS con elenco dei ping e statistica, 0 dB mobile per modo, bottone «TX 1st/odd / 2nd/even»,
+  rinuncia dei QSO random dopo N minuti (`NBM/MsGiveUpMin`), doppio ascolto MSK144 144,360 + FSK441 144,370 dall'SDR.
+- CW ID: c'è il meccanismo WSJT-X (`icw`/`morse_`, `widgets/mainwindow.cpp` ~9017), ma il ramo MSHV usa
+  un'onda precalcolata (`foxcom_.wave`, `tone_spacing = -5`) e il CW ID non viene aggiunto.
+
+## Risposte di IC8TEM (8/12)
+
+| Domanda | Risposta |
+|---|---|
+| Con cosa fai FSK441 oggi | MSHV e NBMODES **in parallelo** |
+| Cosa manca di più | **Sequenza automatica** |
+| Periodi e bande | **30 s su 144** |
+| Come avanza la sequenza | **Come MSHV**: da sola appena decodifica il messaggio giusto; avvio io con CQ o chiamando |
+| Forme dei messaggi | **IARU classica** (26 → R26 → RRR → 73), **rapporti 26/27/37…**, **testo libero** (anche CQ con suffisso) |
+| Chi decide il rapporto | **Automatico dai ping** (durata e forza, come MSHV) |
+| Decoder rispetto a MSHV | **Non ancora confrontato**: serve la prova affiancata |
+| Cosa vedere in più sui ping | **Testo parziale**, **durata in ms e tipo di ping** |
+| Soglia dei ping | **Bassa fissa** (più ping; le false le giudica lui) |
+| Frequenze | **144,370 random di serie**; **QSY dopo il CQ** («CQ 370 …») |
+| Sked | **1st/2nd fissati per tutto lo sked**; **fine sked a tempo** |
+| CW ID | **Sì, a fine QSO** |
+| Rete neurale e sequenza | **Prima come MSHV, poi la rete** (sui pezzi, quando ci sono registrazioni vere) |
+| Quando registrare nel log | **Quando ricevo RRR e mando 73** |
+| Da dove partire | **Auto-sequenza + messaggi** |
+
+## Proposte (in ordine di priorità scelto da IC8TEM)
+
+### 1. Auto-sequenza IARU FSK441 come MSHV
+- **Risposte**: manca di più; avanza da sola sul messaggio giusto decodificato, avvio con CQ o chiamando;
+  solo dopo la rete (proposta 11).
+- **Cosa fa**: macchina a stati CQ/chiamata → rapporto → R+rapporto → RRR → 73, con lo stesso criterio di avanzamento
+  di MSHV (messaggio del corrispondente decodificato con i due nominativi o la R/RRR attesa). Rinuncia nei random
+  già esistente (`NBM/MsGiveUpMin`) riusata.
+- **Difficoltà**: alta (trasmette: prima tutta in simulazione).
+- **File toccati**: `widgets/mainwindow.cpp` (`nbmFastDecodeLine`, `processWaitReplyCall` o un ramo FSK441
+  a parte, `m_ntx`), nuovo `widgets/NbmMsSequencer.{hpp,cpp}` (macchina a stati separata, provabile da sola),
+  `tests/unit/` (QtTest con righe finte), `CMakeLists.txt`.
+- **Prova senza trasmettere**: QtTest della macchina a stati; `tools/mshv_ms/ms_gen.cpp` per periodi simulati;
+  `--test-mode --rig-name=laytest`.
+
+### 2. Messaggi FSK441 propri (IARU, rapporti, testo libero)
+- **Risposte**: IARU classica, rapporti 26/27/37…, testo libero anche per «CQ 370 …».
+- **Cosa fa**: in FSK441 i campi Tx1…Tx6 diventano testo FSK441 (non 77 bit): «DX IC8TEM 26», «IC8TEM DX R26»,
+  «RRR», «73», «CQ IC8TEM» / «CQ 370 IC8TEM»; Tx5 libero e modificabile. Controllo dei caratteri ammessi dal
+  generatore MSHV.
+- **Difficoltà**: media.
+- **File toccati**: `widgets/mainwindow.cpp` (`genStdMsgs` ~11614, ramo TX ~9271),
+  `widgets/mainwindow_nbmlayout.cpp` (`nbmGenMsTxWave` ~9545), `mshv/nbm_ms_txgen.hpp` (solo lettura dei limiti).
+
+### 3. Rapporto automatico dai ping
+- **Risposte**: automatico, come MSHV.
+- **Cosa fa**: rapporto FSK441 a due cifre (prima = durata del ping, seconda = forza) calcolato dai ping del
+  corrispondente nel periodo, con la stessa tabella di MSHV; inserito nei messaggi della proposta 2.
+- **Difficoltà**: bassa-media.
+- **File toccati**: `widgets/NbmPingDisplay.cpp` (durata e dB dei ping già misurati), `widgets/mainwindow.cpp`
+  (`genStdMsgs`), lettura della regola in `mshv/HvDecoderMs/decoderfsk441.cpp`/MSHV.
+
+### 4. Registrazione nel log a RRR ricevuto + 73 inviato
+- **Risposte**: quando ricevo RRR e mando 73.
+- **Cosa fa**: QSO FSK441 completo e registrato (modo FSK441 in ADIF, rapporti inviato/ricevuto, ora) quando
+  parte il 73 dopo un RRR decodificato.
+- **Difficoltà**: bassa (dopo la 1).
+- **File toccati**: `widgets/mainwindow.cpp` (logQSO, modo in ADIF), `logbook/` solo se il modo FSK441 non è ammesso.
+
+### 5. CW ID a fine QSO in FSK441
+- **Risposte**: sì, a fine QSO.
+- **Cosa fa**: CW ID accodato all'onda FSK441 precalcolata dopo il 73 (e opzionalmente ogni N minuti come la casella
+  di WSJT-X), con la durata della TX corretta.
+- **Difficoltà**: media (l'onda MSHV va allungata con i punti/linee di `icw`).
+- **File toccati**: `widgets/mainwindow_nbmlayout.cpp` (`nbmGenMsTxWave`), `widgets/mainwindow.cpp` (~9017-9153,
+  calcolo `tx2`), `Modulator/Modulator.cpp` solo se il ramo `tone_spacing = -5` non suona il CW.
+
+### 6. Periodo T/R FSK441 separato da MSK144 (30 s di serie su 144)
+- **Risposte**: usa 30 s su 144.
+- **Cosa fa**: chiave propria `TRPeriod_FSK441` (30 s di serie), applicata quando il display MS passa a FSK441 e
+  ripristinata tornando a MSK144; il periodo passato anche al motore MSHV.
+- **Difficoltà**: media (il modo radio resta MSK144: attenzione a non rompere i periodi MSK144 per banda).
+- **File toccati**: `widgets/mainwindow.cpp` (`on_sbTR_valueChanged` ~14665), `widgets/mainwindow_settings.cpp`,
+  `widgets/mainwindow_nbmlayout.cpp` (`msModeChanged`, `nbmSelectMsMode`), `widgets/NbmMshvEngine.{hpp,cpp}`.
+
+### 7. 144,370 di serie e QSY dopo il CQ
+- **Risposte**: pillola FSK441 → 144,370 random; supporto «CQ 370».
+- **Cosa fa**: frequenza FSK441 per banda nella tabella frequenze (144,370 su 2 m); se il CQ porta un suffisso
+  numerico (es. «CQ 370»), rispondendo propone/esegue il QSY su 144,<suffisso> come MSHV, scritto nel verboso.
+- **Difficoltà**: media (il QSY tocca la radio: solo CAT di frequenza, provato con laytest).
+- **File toccati**: `models/FrequencyList.cpp` (frequenze di serie), `widgets/mainwindow_nbmlayout.cpp`
+  (`nbmSelectMsMode`), `widgets/mainwindow.cpp` (risposta al CQ).
+
+### 8. Sked: 1st/2nd fisso e fine sked a tempo
+- **Risposte**: 1st/2nd fissati per tutto lo sked; lo sked si chiude da solo dopo un tempo.
+- **Cosa fa**: modalità «Sked» nel display MS: blocca 1st/2nd (nessun cambio automatico rispondendo) e chiude il
+  QSO (TX spenta, riga nel verboso) dopo N minuti regolabili (es. 60), separato dalla rinuncia dei random.
+- **Difficoltà**: bassa-media.
+- **File toccati**: `widgets/mainwindow_nbmlayout.cpp` (bottone 1st/2nd ~5324), `Configuration.cpp` (minuti
+  dello sked accanto a `nbm_ms_giveup_`), `widgets/mainwindow.cpp` (~9647, timer di rinuncia).
+
+### 9. Ping: testo parziale, durata in ms e tipo
+- **Risposte**: testo parziale e durata/tipo sì; il mio nominativo evidenziato non richiesto.
+- **Cosa fa**: le righe FSK441 mostrano anche i pezzi di messaggio; display MS e Attività di banda con durata del
+  ping in ms e tipo (corto/lungo).
+- **Difficoltà**: media.
+- **File toccati**: `widgets/NbmMshvEngine.cpp` (lambda delle righe), `mshv/HvDecoderMs/decoderfsk441.cpp`
+  (solo se i pezzi oggi si scartano), `widgets/NbmPingDisplay.cpp`, `widgets/displaytext.cpp`.
+
+### 10. Soglia dei ping bassa fissa
+- **Risposte**: bassa fissa, le false le giudica l'operatore.
+- **Cosa fa**: il motore chiama `DecoderMs::SetDfSdb` con una soglia più bassa di quella di MSHV; misura prima/dopo
+  dei ping trovati sui WAV.
+- **Difficoltà**: bassa (codice), media (taratura).
+- **File toccati**: `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp` (`G_MinSigdB`).
+- **Rischio**: più righe false; si lega a N5 (voce 24) con la regola «segnare, non togliere».
+
+### 11. Rete neurale sui pezzi (dopo la 1)
+- **Risposte**: prima l'auto-sequenza come MSHV, la rete dopo, con registrazioni vere.
+- **Cosa fa**: la rete accanto a N1 indica i ping che probabilmente contengono un messaggio per me non decodificato,
+  li fa ridecodificare e in un secondo tempo può guidare la sequenza sui pezzi.
+- **Difficoltà**: alta, bloccata dai WAV veri.
+- **File toccati**: `lib/nbm_pingfeatures.*`, `widgets/NbmPingDisplay.cpp` (`runAuto`), `tools/nbm_pingnet/`,
+  il sequencer della proposta 1.
+
+### 12. Prova affiancata decoder NBMODES ↔ MSHV
+- **Risposte**: non ancora confrontati, IC8TEM li usa in parallelo.
+- **Cosa fa**: banco offline sugli stessi WAV FSK441 (simulati e veri) che conta ping, righe e messaggi di
+  NBMODES e di MSHV-IC8TEM; serve anche a tarare la proposta 10.
+- **Difficoltà**: media.
+- **File toccati**: `tools/mshv_ms/ms_ndecode.cpp`, `tools/mshv_ms/ms_gen.cpp`, `CMake/Mshv.cmake`.
+
+## Ordine proposto
+1 → 2 → 3 → 4 (un blocco: QSO FSK441 completo), poi 6, 5, 8, 7, 9, 10, 12, 11.

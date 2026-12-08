@@ -452,6 +452,19 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   // IC8TEM-Claude (8/12, IC8TEM: «il pallino non può andare nel primo carattere utile dopo il rigo grigio?»): si
   // ricorda quanto e' lunga la riga grigia del periodo; il pallino delle righe stile JTDX va subito dopo
   if (text.startsWith (QLatin1String ("------ ")) && text.contains (QLatin1String (" UTC - "))) m_nbmSepLen = text.size ();
+  // IC8TEM-Claude (8/12, IC8TEM: schermo compatto con «32 decodifiche (0 mostrate)» e il pannello pieno di righe
+  // grigie): il separatore del periodo si scrive prima di sapere se le righe saranno nascoste (CQ, gia' lavorati,
+  // filtri). Se l'ultima riga e' gia' un separatore, cioe' il periodo prima non ha mostrato niente, il nuovo la sostituisce.
+  if (location == QTextCursor::End && text.startsWith (QLatin1String ("---")))
+    {
+      auto const last = document ()->lastBlock ();
+      if (last.text ().startsWith (QLatin1String ("---")))
+        {
+          QTextCursor c {last};
+          c.select (QTextCursor::BlockUnderCursor);   // con il ritorno a capo prima, se c'e'
+          c.removeSelectedText ();
+        }
+    }
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
   QTextCursor view_anchor;
   int anchor_offset {0};

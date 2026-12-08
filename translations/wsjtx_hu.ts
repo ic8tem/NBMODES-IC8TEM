@@ -23906,8 +23906,8 @@ A naplóról másolat marad.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Feloldás nélkül az LZ2HV korlátai érvényesek: csak 1 slot a HF alsávokban, Q65-ben és az európai VHF-en, és csak szabványos protokoll. «Szerdai FT8 Activity» bekapcsolva: 1 slot és nincs SMSG. Több slot esetén (FT8) a teljesítmény megoszlik közöttük, mint a Fox-nál.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Feloldás nélkül az LZ2HV korlátai érvényesek: csak 1 slot a HF alsávokban, Q65-ben és az európai VHF-en, és csak szabványos protokoll. «FT8 Activity» bekapcsolva: 1 slot és nincs SMSG. Több slot esetén (FT8) a teljesítmény megoszlik közöttük, mint a Fox-nál.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
@@ -25227,6 +25227,44 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egy szín szerkesztéséhez kattintson duplán a színre.&lt;/p&gt;&lt;p&gt;Jobb kattintás a színek beszúrásához vagy törléséhez.&lt;/p&gt;&lt;p&gt;A felső színek a gyenge jeleket,&lt;/p&gt;&lt;p&gt;az alsó színek az erős&lt;/p&gt;&lt;p&gt;jeleket reprezentálják. Legfeljebb 256 szín választható.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X klasszikus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>Világos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>Éjszaka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>Fekete</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>Pasztellkék</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>Mályva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>Meteornyom</translation>
     </message>
 </context>
 </TS>

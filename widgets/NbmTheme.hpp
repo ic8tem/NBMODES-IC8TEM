@@ -10,6 +10,8 @@ namespace nbm
 {
   QStringList themeNames ();                 // il primo e' "WSJT-X classico"
   QString defaultThemeName ();               // "Chiaro"
+  // IC8TEM-Claude (8/12, B3): nome tradotto da mostrare nel menu; la chiave salvata (NBM/Theme) resta quella italiana
+  QString themeLabel (QString const& name);
   QString themeStyleSheet (QString const& name);   // vuoto per "WSJT-X classico"
   QString themeColor (QString const& name, QString const& var);   // es. "accent"
   // IC8TEM-Claude (5/12, tema scuro): vero per i temi NBMODES scuri (Notte, Nero, Scia meteorica),

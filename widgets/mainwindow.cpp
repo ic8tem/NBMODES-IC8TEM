@@ -2290,7 +2290,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
       auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
       for (auto const& name : nbm::themeNames ())
         {
-          auto * a = sub->addAction (name);
+          auto * a = sub->addAction (nbm::themeLabel (name));   // IC8TEM-Claude (8/12, B3): nome tradotto, chiave in data
+          a->setData (name);
           a->setCheckable (true);
           a->setChecked (name == cur);
           grp->addAction (a);
@@ -17750,7 +17751,7 @@ void MainWindow::on_actionUse_Dark_Style_triggered (bool checked)
               QString const name = checked ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro");
               m_settings->setValue ("NBM/Theme", name);
               for (auto * a : ui->menuView->findChildren<QAction *> ())
-                if (a->isCheckable () && nbm::themeNames ().contains (a->text ())) a->setChecked (a->text () == name);
+                if (a->isCheckable () && nbm::themeNames ().contains (a->data ().toString ())) a->setChecked (a->data ().toString () == name);
               nbmApplyDecodeColors (name);
               nbmApplyWorkedStyle ();
               LOG_INFO ("Tema " << name.toStdString () << " dallo stile scuro");

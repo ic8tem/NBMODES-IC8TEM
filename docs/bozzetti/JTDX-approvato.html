@@ -1,0 +1,274 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Disposizione JTDX (2.2.160 rc9) — approvato 8/12</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f141a;color:#dfe6ee;font:12px "Segoe UI",Arial,sans-serif}
+/* misure: 1600x1040 (normale) e, con @media, 1366x768 (schermo compatto) */
+:root{--title:26px;--menu:20px;--stat:22px;--lf:22px;--lrow:29px;--bh:44px;--txh:28px;--ctl:24px;--fbig:26px;--rcol:66px;--bottom:226px}
+@media (max-height:800px){:root{--title:22px;--menu:18px;--stat:20px;--lf:16px;--lrow:20.5px;--bh:30px;--txh:22px;--ctl:20px;--fbig:21px;--rcol:58px;--bottom:166px}
+ body{font-size:11px}}
+.app{width:100vw;height:100vh;display:grid;grid-template-rows:var(--title) var(--menu) 1fr var(--stat);background:#1b2631;overflow:hidden}
+.title{display:flex;align-items:center;gap:10px;background:#f3f3f3;color:#111;padding:0 8px;font-size:12px}
+.title b{font-weight:600}.title .sp{flex:1}.title .wc{letter-spacing:22px;color:#333}
+.menu{display:flex;gap:14px;align-items:center;background:#24303c;padding:0 10px;font-size:11px;color:#e7edf3}
+.main{display:grid;grid-template-columns:auto 1fr var(--rcol);min-height:0}
+/* ---------- Attivita' di banda ---------- */
+.left{font:var(--lf) "DejaVu Sans Mono",Consolas,monospace;width:calc(49ch + 22px);display:flex;flex-direction:column;min-height:0;border-right:2px solid #0d141b;background:#1a2430}
+.hdr{display:flex;align-items:center;font:var(--lf)/var(--lrow) "DejaVu Sans Mono",Consolas,monospace;white-space:pre;padding:0 6px;color:#eef3f8;background:#1a2430}
+.hdr .tag{margin-left:auto;font:10px "Segoe UI";background:#a8935a;color:#1a1408;border-radius:3px;padding:1px 14px;line-height:14px}
+.list{flex:1;display:flex;min-height:0}
+.rows{flex:1;overflow:hidden;font:var(--lf)/var(--lrow) "DejaVu Sans Mono",Consolas,monospace;padding-left:4px}
+.r{display:flex;height:var(--lrow);white-space:pre}
+.r .m{flex:none;width:45ch;padding-left:2px}
+.r .k{width:1.2ch;text-align:center}
+.r .c{width:3ch;padding-left:.3ch}
+.sep{background:#3a1806;color:#f4ead8;padding-left:2px}
+.cqn .m,.cqn .k,.cqn .c{background:#a23ca2;color:#fff;font-weight:700}
+.cqdx .m,.cqdx .k,.cqdx .c{background:#b600b6;color:#fff;font-weight:700}
+.mine .m{background:#ff0000;color:#fff;font-weight:700}
+.wkd .m{text-decoration:line-through;text-decoration-thickness:1px;color:#c9d2dc}
+.nb .k{background:#a85a9e}
+.scroll{width:12px;background:#141c25;border-left:1px solid #0d141b;position:relative}
+.scroll i{position:absolute;left:3px;right:3px;top:18px;bottom:18px;background:#4b5a69;border-radius:3px}
+/* ---------- colonna centrale ---------- */
+.mid{display:flex;flex-direction:column;min-height:0;padding:3px 3px 0 4px;gap:3px;background:#1d2833}
+.ctl{display:grid;grid-template-columns:200px 200px 1fr 1.2fr .8fr;gap:3px;align-items:stretch}
+@media (max-height:800px){.ctl{grid-template-columns:160px 160px 1fr 1fr 1fr}}
+.b,.e,.sp2,.cb{height:var(--ctl);display:flex;align-items:center;justify-content:center;border-radius:2px;font-size:11px;white-space:nowrap;position:relative}
+.b{background:#4b5966;color:#eef3f8}
+.b.on{background:#19b030;color:#fff}.b.onb{background:#19b030;color:#1238ff;outline:1px solid #8ef08e}
+.b.dx{background:#6a70b8;color:#fff}
+.e{background:#161f29;border:1px solid #33414f;justify-content:flex-start;padding:0 5px}
+.sp2{background:#253240;border:1px solid #3a4858;justify-content:space-between;padding:0 4px 0 7px}
+.sp2 u{text-decoration:none;font-size:8px;color:#9fb0c0;line-height:8px;text-align:center}
+.cb{justify-content:flex-end;gap:5px;padding-right:3px}.cb s,.ck{display:inline-block;width:12px;height:12px;border:1px solid #9fb0c0;background:#0f161e;text-decoration:none}
+.ck.x{background:#ddd}
+.big{grid-column:span 1;height:calc(var(--fbig) + 8px);font:600 var(--fbig) "DejaVu Sans Mono",Consolas,monospace;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.freq{background:#0d3b34;color:#2f9cff;grid-column:span 2}
+.clk{background:#3cb5b0;color:#0b2d33;grid-column:span 2}
+.txp{background:#b5ae2c;color:#fff;font:11px "Segoe UI"}
+.sbtn{display:flex;align-items:center;gap:6px}
+.sbtn i{width:24px;height:24px;border-radius:50%;background:#19b030;color:#fff;font:700 12px "Segoe UI";display:flex;align-items:center;justify-content:center;font-style:normal}
+.filt{display:grid;grid-template-columns:86px 1fr 24px 16px;gap:3px;align-items:center;font-size:10.5px}
+.filt .e{height:calc(var(--ctl) - 3px);font-size:10.5px;overflow:hidden}
+@media (max-height:800px){.filt{grid-template-columns:76px 1fr 22px 14px}.filt .e{font-size:9.5px}}
+.rxh{display:flex;align-items:center;font:calc(var(--lf)*.95)/calc(var(--lrow)*.95) "DejaVu Sans Mono",Consolas,monospace;white-space:pre;padding:0 6px}
+.rxh small{margin-left:auto;font:10.5px "Segoe UI";color:#dfe6ee}
+.rx{flex:1;min-height:0;background:#1a2430;border:1px solid #2b3846;display:flex}
+.rx .rows{font-size:calc(var(--lf)*.8);line-height:calc(var(--lrow)*.82)}
+.tx .m{background:#aeae00;color:#000}
+.bot{height:var(--bottom);display:grid;grid-template-columns:200px 18px 1fr 52px;gap:4px;padding-bottom:3px}
+@media (max-height:800px){.bot{grid-template-columns:168px 16px 1fr 44px}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:3px}
+.grid2 .b{height:auto;font-size:11px}
+.arrows{display:flex;flex-direction:column;gap:2px;padding-top:4px;color:#cfd8e2;font-size:10px;align-items:center}
+.arrows span{border:1px solid #6a7a8a;width:14px;text-align:center;line-height:12px}
+.txw{border:1px solid #33414f;border-radius:3px;padding:4px 5px;display:grid;grid-template-columns:1fr 18px 64px;grid-auto-rows:1fr;gap:3px 5px;align-items:center}
+.txw .e{height:100%;font:11px "DejaVu Sans Mono",Consolas,monospace}
+.txw .b{height:100%}
+.rb{width:14px;height:14px;border-radius:50%;border:1px solid #9fb0c0;background:#0f161e;justify-self:center}
+.rb.x{background:radial-gradient(#9aa 40%,#0f161e 45%)}
+.gen{grid-column:1/4;display:flex;gap:6px;align-items:center;font-size:10.5px}
+.gen .b{width:240px;height:100%}
+.gen .e{width:70px;height:100%}
+.meter{display:flex;gap:2px;font-size:8.5px;color:#cfd8e2;padding:2px 0}
+.meter .bar{width:14px;background:#0c1218;border:1px solid #33414f;position:relative}
+.meter .bar i{position:absolute;left:1px;right:1px;bottom:1px;height:62%;background:linear-gradient(#ffb000,#ffd000 40%,#ffbf00)}
+.meter .bar em{position:absolute;left:-2px;right:-2px;bottom:69%;height:3px;background:#fff}
+.meter .sc{display:flex;flex-direction:column;justify-content:space-between}
+/* ---------- colonna destra ---------- */
+.right{display:flex;flex-direction:column;gap:3px;padding:3px 3px 3px 2px;background:#1d2833}
+.pwr{text-align:center;font-size:10px;flex:1}
+.pwr .sl{margin:6px auto 0;width:6px;height:44%;background:#2d6fd0;border-radius:3px;position:relative}
+.pwr .sl i{position:absolute;left:-7px;bottom:-4px;width:20px;height:9px;background:#9aa8b6;border-radius:2px}
+.right .b{height:calc(var(--bh));font-size:11px}
+/* ---------- barra di stato ---------- */
+.stat{display:flex;gap:4px;align-items:center;background:#24303c;padding:1px 4px;font-size:11px}
+.stat span{height:calc(var(--stat) - 4px);display:flex;align-items:center;padding:0 6px;border:1px solid #3a4858}
+.stat .g{background:#19b030;color:#fff;width:150px}.stat .bl{background:#1f4fd0;color:#fff;width:70px}
+.stat .pr{flex:1;padding:0;position:relative;justify-content:center;background:#0f161e}
+.stat .pr i{position:absolute;left:0;top:0;bottom:0;width:60%;background:#19b030}.stat .pr b{position:relative;font-weight:400}
+/* elemento che oggi manca in NBMODES */
+.new::after{content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 1px #000}
+/* pagina descrittiva (non entra nei PNG) */
+.doc{padding:16px;max-width:1300px}
+.note{background:#fff5dc;color:#3b2f10;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:12px}
+.doc table{border-collapse:collapse;font-size:12px;width:100%}
+.doc th,.doc td{border:1px solid #2c384f;padding:3px 6px;text-align:left;vertical-align:top}
+.doc th{background:#1e293b}.doc td.no{color:#ff8a8a}.doc code{color:#9fdcff}
+body.png .doc{display:none}
+</style></head><body>
+<div class="app">
+ <div class="title"><b>✦ NBMODES-IC8TEM</b> 1.5.0 · disposizione «JTDX» — bozzetto, dati d'esempio · <span style="color:#c00">●</span> = oggi manca in NBMODES<span class="sp"></span><span class="wc">–▢✕</span></div>
+ <div class="menu"><span>File</span><span>Configurazione</span><span>Vista</span><span>Modo</span><span>Decodifica</span><span>Salva</span><span>Strumenti</span><span>Aiuto</span></div>
+ <div class="main">
+  <!-- ===== sinistra: Attivita' di banda ===== -->
+  <div class="left">
+   <div class="hdr">UTC   dB  DT Freq  Avg=0.04 Lag=+3.70/28 <span class="tag">Attività di banda</span></div>
+   <div class="list"><div class="rows" id="band"></div><div class="scroll"><i></i></div></div>
+  </div>
+  <!-- ===== centro ===== -->
+  <div class="mid">
+   <div class="ctl">
+    <div class="sbtn"><i>S</i></div>
+    <div class="big freq" style="grid-column:2/4">14,074 000</div>
+    <div class="big clk" style="grid-column:4/5">15:25:09</div>
+    <div class="big txp">TX 15/45</div>
+
+    <div class="e" style="justify-content:space-between">20 m <span>▾</span></div>
+    <div class="cb new">Spot <s></s></div>
+    <div class="cb">Menu <s></s></div>
+    <div class="sp2">Tx 352 Hz <u>▲<br>▼</u></div>
+    <div class="sp2">Rapporto −15 <u>▲<br>▼</u></div>
+
+    <div class="b dx">DX Call</div>
+    <div class="b">Locatore DX</div>
+    <div class="sp2 new" style="justify-content:space-around;background:none;border:0;gap:3px;padding:0"><span class="b" style="flex:1">▲</span><span class="b" style="flex:1">▼</span></div>
+    <div class="sp2 new">CL 100 % <u>▲<br>▼</u></div>
+    <div class="b">Hound</div>
+
+    <div class="e">EA5XYZ</div>
+    <div class="e">IM98</div>
+    <div class="sp2">Rx 352 Hz <u>▲<br>▼</u></div>
+    <div class="sp2 new">DT 0,3 s <u>▲<br>▼</u></div>
+    <div class="b on new">Auto TX</div>
+
+    <div class="b">Cerca</div>
+    <div class="b">Aggiungi</div>
+    <div class="b on new">Tx/Rx split</div>
+    <div class="cb new" style="justify-content:flex-start;padding-left:4px"><s class="ck x"></s> Ricercati</div>
+    <div class="b onb">AutoSeq</div>
+   </div>
+
+   <div class="filt">
+    <span>nominativi:</span><div class="e">/P, VK4XYZ, EA5/IU1XYZ, IW2XYZ, RD0XYZ/P, OX3XYZ, VE1XYZ/9, 5H6XYZ, KP4XYZ</div><div class="b" style="height:calc(var(--ctl) - 3px)">Clr</div><s class="ck"></s>
+    <span>(pre/suf)fisso:</span><div class="e">DU7, VY0</div><span></span><span></span>
+    <span>locatori:</span><div class="e">QG48, QG50, QG54, QG55, QH31, RE33, RE34, RE35, RE45, RE46, RF74, RF91, RF92</div><div class="b" style="height:calc(var(--ctl) - 3px)">Clr</div><s class="ck"></s>
+    <span>paesi:</span><div class="e">S0, YN, TI, C6, H4, 8R, ZB, YJ, R1FJ, JW, JD1/O, JD1/M</div><span></span><span></span>
+   </div>
+
+   <div class="rxh">UTC    dB  DT Freq   Messaggio <small>Frequenza RX</small></div>
+   <div class="rx"><div class="rows" id="rxf"></div><div class="scroll"><i style="top:40%"></i></div></div>
+
+   <div class="bot">
+    <div class="grid2">
+     <div class="b">Abilita TX</div><div class="b">Ferma TX</div>
+     <div class="b">Registra QSO</div><div class="b">Cancella</div>
+     <div class="b">Sync</div><div class="b on">SWL</div>
+     <div class="b new">AGCc</div><div class="b">Filtri</div>
+     <div class="b">Decodifica</div><div class="b new">Pulisci DX</div>
+    </div>
+    <div class="arrows"><span>A</span><span>A</span><span>A</span></div>
+    <div class="txw">
+     <div class="gen"><div class="b">Genera messaggi</div><span>CQ</span><div class="e"></div><span>RRR</span><s class="ck"></s><span class="new" style="position:relative;padding-right:9px">SkipTx1</span><s class="ck"></s></div>
+     <div class="e">EA5XYZ IC8TEM JN70</div><div class="rb"></div><div class="b">Tx 1</div>
+     <div class="e">EA5XYZ IC8TEM −15</div><div class="rb"></div><div class="b">Tx 2</div>
+     <div class="e">IC8TEM EA5XYZ R−15</div><div class="rb"></div><div class="b">Tx 3</div>
+     <div class="e">EA5XYZ IC8TEM RR73</div><div class="rb"></div><div class="b">Tx 4</div>
+     <div class="e" style="justify-content:space-between">EA5XYZ IC8TEM 73 <span>▾</span></div><div class="rb"></div><div class="b">Tx 5</div>
+     <div class="e">CQ IC8TEM JN70</div><div class="rb x"></div><div class="b">Tx 6</div>
+    </div>
+    <div class="meter"><div class="bar"><i></i><em></em></div><div class="sc"><span>90+</span><span>70</span><span>50</span><span>30</span><span>10</span><span>0</span><span>68dB</span></div></div>
+   </div>
+  </div>
+  <!-- ===== destra ===== -->
+  <div class="right">
+   <div class="pwr">Pot.<div class="sl"><i></i></div></div>
+   <div class="b">Accorda</div>
+   <div class="b on">Monitor</div>
+   <div class="b on new">Bypass</div>
+   <div class="b on new">1 QSO</div>
+   <div class="b new">Risp. B4</div>
+   <div class="b">Ferma</div>
+  </div>
+ </div>
+ <div class="stat"><span class="g">Ricezione</span><span class="bl">FT8</span><span style="width:130px"></span><span>WD 13m</span><span class="pr"><i></i><b>9/15</b></span><span style="width:60px">Logd</span><span>08.12.2026</span><span class="bl" style="width:auto">FT8 31282/4249</span></div>
+</div>
+
+<div class="doc">
+<div class="note"><b>Disposizione JTDX (2.2.160 rc9) — approvato 8/12</b> — IC8TEM: «Approvato».  Quarta scelta in Vista › Disposizione finestra, accanto a automatica / banda a tutta altezza / classica (e MSHV). Ricalca la finestra di JTDX rc9/rc10 dallo screenshot di IC8TEM: Attività di banda a sinistra a tutta altezza con caratteri grandi, comandi fitti al centro, Tx1–Tx6 con pallini, colonna stretta a destra. Niente spazi vuoti: pallino e paese stanno subito dopo il messaggio più lungo (45 caratteri) e non sul bordo destro come in JTDX, così il riquadro è largo solo quanto serve e i ~200 px risparmiati vanno alla colonna centrale. Messaggio più lungo di 45 caratteri (deciso da IC8TEM 8/12): niente a capo e niente taglio, continua sullo stesso rigo e pallino e paese slittano a destra solo per quella riga; ogni riga di comandi è alta quanto un campo (24 px a 1040, 20 px a 768). Colori righe da «Colori-approvato» (nuovo paese, CQ DX, mio nominativo, TX). Etichette italiane dove NBMODES le ha già; pallino rosso = elemento che oggi NBMODES non ha. Render: <code>JTDX-approvato.png</code> (1600×1040) e <code>JTDX-approvato-1366.png</code> (1366×768).</div>
+<table><tr><th>Elemento JTDX</th><th>Qui</th><th>Widget NBMODES</th><th>Cosa manca</th></tr>
+<tr><td>Band Activity (riquadro sinistro)</td><td>Attività di banda</td><td><code>decodedTextBrowser</code>, intestazione <code>lh_decodes_headings_label</code>, titolo <code>lh_decodes_title_label</code></td><td>font più grande regolabile a parte; Avg/Lag nell'intestazione; separatore di periodo su fondo bruno</td></tr>
+<tr><td>Rx Frequency</td><td>Frequenza RX</td><td><code>decodedTextBrowser2</code>, <code>rh_decodes_*</code></td><td>—</td></tr>
+<tr><td>S verde</td><td>S</td><td><code>readFreq</code></td><td>—</td></tr>
+<tr><td>Frequenza grande</td><td>14,074 000</td><td><code>labDialFreq</code> / <code>nbmBigFreq</code></td><td>—</td></tr>
+<tr><td>Ora UTC</td><td>15:25:09</td><td><code>labUTC</code> / <code>nbmBigClock</code></td><td>—</td></tr>
+<tr><td>TX 15/45</td><td>TX 15/45</td><td><code>nbmTxBox</code> + <code>txFirstCheckBox</code></td><td>—</td></tr>
+<tr><td>Banda</td><td>20 m ▾</td><td><code>bandComboBox</code></td><td>—</td></tr>
+<tr><td>Spt</td><td>Spot</td><td>—</td><td class="no">casella in finestra (oggi solo in Configurazione)</td></tr>
+<tr><td>Menu</td><td>Menu</td><td><code>cbMenus</code></td><td>—</td></tr>
+<tr><td>Tx / Rx Hz</td><td>Tx 352 / Rx 352</td><td><code>TxFreqSpinBox</code> / <code>RxFreqSpinBox</code></td><td>—</td></tr>
+<tr><td>Report</td><td>Rapporto</td><td><code>rptSpinBox</code></td><td>—</td></tr>
+<tr><td>▲ ▼ (sposta TX)</td><td>▲ ▼</td><td>—</td><td class="no">due pulsanti</td></tr>
+<tr><td>CL 100 %</td><td>CL</td><td>—</td><td class="no">da chiarire con IC8TEM (in JTDX: limite candidati)</td></tr>
+<tr><td>DT 0,3 s</td><td>DT</td><td>—</td><td class="no">ritardo TX in finestra (oggi in Configurazione)</td></tr>
+<tr><td>Hound</td><td>Hound</td><td><code>houndButton</code></td><td>—</td></tr>
+<tr><td>DX Call / DX Grid</td><td>DX Call / Locatore DX</td><td><code>DX_Call_Button</code>, <code>dxCallEntry</code>, <code>dxGridEntry</code></td><td>—</td></tr>
+<tr><td>Lookup / Add</td><td>Cerca / Aggiungi</td><td><code>lookupButton</code> / <code>addButton</code></td><td>—</td></tr>
+<tr><td>AutoTX</td><td>Auto TX</td><td>—</td><td class="no">pulsante separato da Abilita TX</td></tr>
+<tr><td>Tx/Rx Split</td><td>Tx/Rx split</td><td>—</td><td class="no">interruttore in finestra</td></tr>
+<tr><td>Wanted</td><td>Ricercati</td><td>vicino: <code>nbmHuntButton</code> (Caccia)</td><td class="no">casella «solo ricercati»</td></tr>
+<tr><td>AutoSeq</td><td>AutoSeq</td><td><code>cbAutoSeq</code></td><td>—</td></tr>
+<tr><td>callsign / (pre/suf)fix / grid / country</td><td>4 righe filtri</td><td>finestra Filtri: <code>nbmActFilters</code>, <code>nbmCompactFilter</code></td><td class="no">le 4 righe in linea nella finestra principale</td></tr>
+<tr><td>Enable Tx / Halt Tx</td><td>Abilita TX / Ferma TX</td><td><code>autoButton</code> / <code>stopTxButton</code></td><td>—</td></tr>
+<tr><td>Log QSO / Erase</td><td>Registra QSO / Cancella</td><td><code>logQSOButton</code> / <code>EraseButton</code></td><td>—</td></tr>
+<tr><td>Sync</td><td>Sync</td><td><code>syncSpinBox</code></td><td>come pulsante invece che casella numerica</td></tr>
+<tr><td>SWL mode</td><td>SWL</td><td><code>cbSWL</code> / <code>actionSWL_Mode</code></td><td>—</td></tr>
+<tr><td>AGCc</td><td>AGCc</td><td>—</td><td class="no">compensazione AGC</td></tr>
+<tr><td>Filter</td><td>Filtri</td><td><code>nbmCompactFilter</code> (clic = sì/no, destro = finestra)</td><td>—</td></tr>
+<tr><td>Decode / Clear DX</td><td>Decodifica / Pulisci DX</td><td><code>DecodeButton</code> / —</td><td class="no">Pulisci DX</td></tr>
+<tr><td>GenMsgs, CQ, RRR, SkipTx1</td><td>Genera messaggi…</td><td><code>genStdMsgsPushButton</code>, <code>comboBoxCQ</code>, <code>cbCQTx</code></td><td class="no">SkipTx1</td></tr>
+<tr><td>Tx1–Tx6 + pallini</td><td>Tx 1–Tx 6</td><td><code>tx1…tx6</code>, <code>txb1…txb6</code>, <code>txrb1…txrb6</code></td><td>—</td></tr>
+<tr><td>Tune / Monitor / Stop</td><td>Accorda / Monitor / Ferma</td><td><code>tuneButton</code> / <code>monitorButton</code> / <code>stopButton</code></td><td>—</td></tr>
+<tr><td>Bypass / 1 QSO / AnsB4</td><td>Bypass / 1 QSO / Risp. B4</td><td>—</td><td class="no">tre interruttori (filtri scavalcati, un solo QSO, rispondi anche ai già lavorati)</td></tr>
+<tr><td>Pwr</td><td>Pot.</td><td><code>outAttenuation</code></td><td>—</td></tr>
+<tr><td>Misuratore livello</td><td>barra gialla</td><td><code>signal_meter_widget</code></td><td>—</td></tr>
+<tr><td>Barra di stato</td><td>Ricezione · FT8 · WD · 9/15 · data</td><td>barra di stato di <code>MainWindow</code></td><td>barra di avanzamento del periodo dentro la barra di stato (oggi <code>nbmPeriodBar</code> sopra)</td></tr>
+</table></div>
+
+<script>
+// dati d'esempio (nominativi inventati); campi: testo, classi, marcatore, paese
+const band=[
+ ["--- 08.12.26 15:24:44 UTC ----------- 20m ---","sep"],
+ ["--- 08.12.26 15:24:59 UTC ----------- 20m ---","sep"],
+ ["152445  -9  0.3 1275 ~ EA5XYZ PD3XYZ JO22","","","PA"],
+ ["152445  -3  0.1 1743 ~ PD3ABC RK4XYZ RR73","wkd","•","UA"],
+ ["152445 -10  0.2 1544 ~ CQ PD6XYZ","cqn","","PA"],
+ ["152445 -12  0.1 2152 ~ CQ PD2XYZ JO21","cqn","","PA"],
+ ["152445 -12  0.3 1201 ~ CT7XYZ DG2XYZ JO30","nb","","DL"],
+ ["152445 -13  0.1 2150 ~ IZ5XYZ OZ9XYZ -10","","•","OZ"],
+ ["152445 -10  1.2 1560 ~ SP5XYZ G7XYZ R-02","nb","•","G"],
+ ["152445  -7  0.1  921 ~ EA8XYZ PA2XYZ -12","nb","","PA"],
+ ["152445 -13  0.5 1239 ~ F1XYZ RW1XYZ KP50","nb","","UA"],
+ ["152445  -7  0.2 1152 ~ EA6XYZ DC0XYZ JO31","","•","DL"],
+ ["152445 -10  0.1 2533 ~ Z31XYZ ON7XYZ R-03","nb","•","ON"],
+ ["152445 -19  0.1 1435 ~ CQ EA1XYZ IN83","wkd","•","EA"],
+ ["152445 -15  0.3 1321 ~ OE7XYZ F1XYZ R+00","nb","","F"],
+ ["152445 -16  0.1  301 ~ CQ G1XYZ IO92","cqdx","","G"],
+ ["152445 -13  0.1 2412 ~ VE3XYZ DL5XYZ JO72","nb","","DL"],
+ ["152445 -11  0.2 2935 ~ DL3XYZ F4XYZ JN19","","•","F"],
+ ["152445 -14  0.2  980 ~ EA6XYZ M7XYZ -10","nb","•","G"],
+ ["152445 -16  0.1 1680 ~ HZ1XYZ PH1XYZ JO22","nb","","PA"],
+ ["152445 -16  0.3  405 ~ F4XYZ 2E1XYZ -11","nb","","G"],
+ ["152445 -11 -0.3 2948 ~ TA2XYZ PD7XYZ -24","","•","PA"],
+ ["152445 -11  0.1  317 ~ IC8TEM EA5XYZ IM98","mine","","EA"],
+ ["152445 -15  0.1 1063 ~ OZ2XYZ M7XYZ -21","nb","•","G"],
+ ["152445 -15  0.1 1514 ~ EA6XYZ DJ2XYZ JO32","nb","•","DL"],
+ ["152445 -19 -0.2 2017 ~ LY5XYZ PD9XYZ JO22","nb","•","PA"],
+ ["152445 -19  0.1 1502 ~ IU5XYZ SM5XYZ -02","","•","SM"],
+ ["152445 -17  0.2 1655 ~ EA2XYZ G0XYZ IO83","nb","","G"],
+ ["152445 -18  0.1 1515 ~ EA6XYZ PD1XYZ JO21","","•","PA"],
+ ["152445 -18  0.1 1259 ~ CQ OZ7XYZ JO55","wkd","°","OZ"],
+ ["152445 -14  0.2  820 ~ CQ SV1XYZ KM18","cqn","","SV"],
+ ["152445 -20  0.4 1890 ~ I4XYZ OK1XYZ RR73","","•","OK"],
+];
+const rxf=[
+ ["152415 -11  0.1  352 ~ CQ EA5XYZ IM98","cqn","","EA"],
+ ["152430  Tx       352 ~ EA5XYZ IC8TEM JN70","tx","",""],
+ ["152445 -11  0.1  317 ~ IC8TEM EA5XYZ IM98","mine","","EA"],
+];
+function fill(id,data){const el=document.getElementById(id);for(const d of data){const r=document.createElement('div');
+ if(d[1]==='sep'){r.className='r sep';r.textContent=d[0];el.appendChild(r);continue}
+ r.className='r '+d[1];r.innerHTML='<span class="m"></span><span class="k"></span><span class="c"></span>';
+ r.children[0].textContent=d[0];r.children[1].textContent=d[2];r.children[2].textContent=d[3];el.appendChild(r)}}
+fill('band',band);fill('rxf',rxf);
+if(location.hash==='#png')document.body.classList.add('png');
+</script></body></html>

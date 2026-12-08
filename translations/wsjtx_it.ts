@@ -4049,7 +4049,7 @@ Errore: %2 - %3</translation>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
         <translatorcomment>(Registro log della Volpe)</translatorcomment>
-        <translation>Fox Log</translation>
+        <translation>Log Fox</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
@@ -8486,7 +8486,7 @@ predefinito. L&apos;elenco può essere gestito in Impostazioni (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="1350"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inserisci il nominativo nella lista degli ignorati.&lt;br&gt;Cerca con il tasto destro del mouse il nominativo di chiamata su qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inserisci il nominativo nell&apos;elenco esclusi.&lt;br&gt;Cerca con il tasto destro del mouse il nominativo di chiamata su qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1353"/>
@@ -9107,12 +9107,12 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5612"/>
         <source>None</source>
-        <translation>Nessuno</translation>
+        <translation>Non salvare l&apos;audio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5620"/>
         <source>Save all</source>
-        <translation>Salva tutto</translation>
+        <translation>Salva tutto l&apos;audio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5628"/>
@@ -9142,7 +9142,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5665"/>
         <source>Save decoded</source>
-        <translation>Salva decodificato</translation>
+        <translation>Salva l&apos;audio dei periodi decodificati</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5676"/>
@@ -9172,7 +9172,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5707"/>
         <source>Erase Ignore List</source>
-        <translation>Cancella elenco ignorati</translation>
+        <translation>Cancella l&apos;elenco esclusi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
@@ -9231,7 +9231,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="6199"/>
         <source>Hide stations from Ignore List</source>
-        <translation>Nascondi le stazioni dall&apos;elenco ignorati</translation>
+        <translation>Nascondi le stazioni dell&apos;elenco esclusi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6207"/>
@@ -9242,7 +9242,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="6215"/>
         <source>Ignore stations from Ignore List</source>
-        <translation>Ignora le stazioni dall&apos;elenco ignorati</translation>
+        <translation>Ignora le stazioni dell&apos;elenco esclusi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6223"/>
@@ -9322,7 +9322,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="6335"/>
         <source>Highlight callsigns from Ignore List</source>
-        <translation>Evidenzia i nominativi dall&apos;elenco ignorati</translation>
+        <translation>Evidenzia i nominativi dell&apos;elenco esclusi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6346"/>
@@ -9494,7 +9494,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5746"/>
         <source>Open log directory</source>
-        <translation>Apri il direttorio del Log</translation>
+        <translation>Apri la cartella del log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5762"/>
@@ -9594,7 +9594,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5870"/>
         <source>Measure reference spectrum</source>
-        <translation>Misurare lo spettro di riferimento</translation>
+        <translation>Misura lo spettro di riferimento</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5875"/>
@@ -9604,12 +9604,12 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5880"/>
         <source>Erase reference spectrum</source>
-        <translation>Cancella spettro di riferimento</translation>
+        <translation>Cancella lo spettro di riferimento</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5888"/>
         <source>Execute frequency calibration cycle</source>
-        <translation>Eseguire il ciclo di calibrazione della frequenza</translation>
+        <translation>Esegui il ciclo di calibrazione della frequenza</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5893"/>
@@ -9644,7 +9644,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5925"/>
         <source>Solve for calibration parameters</source>
-        <translation>Risolvi per i parametri di calibrazione</translation>
+        <translation>Calcola i parametri di calibrazione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5930"/>
@@ -9665,7 +9665,7 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
     <message>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Fox log</source>
-        <translation>Fox log</translation>
+        <translation>Log Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5951"/>
@@ -11663,12 +11663,12 @@ Server UDP %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17916"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation>&quot;%1&quot; aggiunto all&apos;elenco degli ignorati</translation>
+        <translation>&quot;%1&quot; aggiunto all&apos;elenco esclusi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17937"/>
         <source>Are you sure you want to erase the Ignore List?</source>
-        <translation>Sei sicuro di voler cancellare l&apos;elenco degli ignorati?</translation>
+        <translation>Sei sicuro di voler cancellare l&apos;elenco esclusi?</translation>
     </message>
     <message>
         <source>WD:%1m</source>
@@ -14505,7 +14505,7 @@ Manda a Claude il file:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>ignore list</source>
-        <translation>elenco ignorati</translation>
+        <translation>elenco esclusi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5127"/>
@@ -25809,13 +25809,13 @@ Resta una copia del log.</translation>
         <translation>L&apos;auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)</translation>
     </message>
     <message>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. In this version the slots transmit one at a time; simultaneous slots come with rc6b.</source>
-        <translation type="vanished">Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. In questa versione gli slot trasmettono uno alla volta; gli slot simultanei arrivano con la rc6b.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. In this version the slots transmit one at a time; simultaneous slots come with rc6b.</source>
+        <translation type="vanished">Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity» acceso: 1 slot e niente SMSG. In questa versione gli slot trasmettono uno alla volta; gli slot simultanei arrivano con la rc6b.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. Con più slot (FT8) la potenza si divide fra gli slot, come nel Fox.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity» acceso: 1 slot e niente SMSG. Con più slot (FT8) la potenza si divide fra gli slot, come nel Fox.</translation>
     </message>
 </context>
 <context>
@@ -27156,6 +27156,44 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppio clic su un colore per modificarlo.&lt;/p&gt;&lt;p&gt;Clic destro per inserire o cancellare colori.&lt;/p&gt;&lt;p&gt;I colori in alto rappresentano segnali deboli&lt;/p&gt;&lt;p&gt;e i colori in basso rappresentano segnali&lt;/p&gt;&lt;p&gt;forti. Puoi avere fino a 256 colori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X classico</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>Chiaro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>Notte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>Nero</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>Pastello azzurro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>Malva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>Scia meteorica</translation>
     </message>
 </context>
 </TS>

@@ -24211,8 +24211,8 @@ Eine Kopie des Logs bleibt erhalten.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Ohne Freischaltung gelten die Grenzen von LZ2HV: nur 1 Slot in den KW-Teilbändern, in Q65 und auf VHF in Europa, und nur Standardprotokoll. Mit eingeschalteter «Wednesday FT8 Activity»: 1 Slot und kein SMSG. Mit mehreren Slots (FT8) wird die Leistung wie beim Fox auf die Slots aufgeteilt.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Ohne Freischaltung gelten die Grenzen von LZ2HV: nur 1 Slot in den KW-Teilbändern, in Q65 und auf VHF in Europa, und nur Standardprotokoll. Mit eingeschalteter «FT8 Activity»: 1 Slot und kein SMSG. Mit mehreren Slots (FT8) wird die Leistung wie beim Fox auf die Slots aufgeteilt.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
@@ -25532,6 +25532,44 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppelklick auf eine Farbe, um sie zu bearbeiten.&lt;/p&gt;&lt;p&gt;Rechtsklick, um Farben einzufügen oder zu löschen.&lt;/p&gt;&lt;p&gt;Farben oben stehen für schwache Signale,&lt;/p&gt;&lt;p&gt;Farben unten für starke Signale.&lt;/p&gt;&lt;p&gt;Es können bis zu 256 Farben verwendet werden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X klassisch</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>Hell</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>Nacht</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>Schwarz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>Pastellblau</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>Malve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>Meteorspur</translation>
     </message>
 </context>
 </TS>

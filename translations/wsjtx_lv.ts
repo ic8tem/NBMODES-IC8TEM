@@ -23451,8 +23451,8 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
-        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Bez atbloķēšanas ir spēkā LZ2HV ierobežojumi: tikai 1 slots HF apakšdiapazonos, Q65 un Eiropas VHF, un tikai standarta protokols. Ar ieslēgtu «Wednesday FT8 Activity»: 1 slots un bez SMSG. Ar vairākiem slotiem (FT8) jauda tiek sadalīta starp tiem, kā Fox.</translation>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Bez atbloķēšanas ir spēkā LZ2HV ierobežojumi: tikai 1 slots HF apakšdiapazonos, Q65 un Eiropas VHF, un tikai standarta protokols. Ar ieslēgtu «FT8 Activity»: 1 slots un bez SMSG. Ar vairākiem slotiem (FT8) jauda tiek sadalīta starp tiem, kā Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
@@ -24773,6 +24773,44 @@ no Costantino IC8TEM</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lai rediģētu krāsu, veiciet uz tās dubultklikšķi.&lt;/p&gt;&lt;p&gt;Ar peles labo pogu ievietojiet vai dzēsiet krāsas.&lt;/p&gt;&lt;p&gt;Krāsas augšā apzīmē vājus signālus,&lt;/p&gt;&lt;p&gt;bet krāsas apakšā apzīmē spēcīgus&lt;/p&gt;&lt;p&gt;signālus. Var būt līdz 256 krāsām.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTheme</name>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>WSJT-X classic</source>
+        <translation>WSJT-X klasiskā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Light</source>
+        <translation>Gaišā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Night</source>
+        <translation>Nakts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Black</source>
+        <translation>Melnā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Pastel blue</source>
+        <translation>Pasteļzilā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Mauve</source>
+        <translation>Gaiši violetā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTheme.cpp" line="0"/>
+        <source>Meteor trail</source>
+        <translation>Meteora sliede</translation>
     </message>
 </context>
 </TS>

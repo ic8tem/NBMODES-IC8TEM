@@ -250,8 +250,7 @@ void MainWindow::nbmMenuTree ()
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
                         act ("nbmActModeBandButtons"), SEP,
-                        viewLook->menuAction (), ui->actionSWL_Mode, SEP,
-                        act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
+                        viewLook->menuAction (), ui->actionSWL_Mode});
 
   // ---- Decodifica ----
   place (ui->menuParameters, {ui->actionUse_multithreaded_FT8_decoder, ui->menuFT8_threads->menuAction (),
@@ -263,10 +262,11 @@ void MainWindow::nbmMenuTree ()
                  ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
   auto * decPc = newSub (ui->menuDecode, tr ("PC power"));
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
+  // IC8TEM-Claude (8/12, B2): «Compensazione AGC FT8» subito sotto «Riduci decodifiche false», non in fondo
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decPc->menuAction (), SEP,
-                          ui->actionReduce_false_decodes, ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, SEP,
+                          ui->actionReduce_false_decodes, m_nbmAgcc, ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, SEP,
                           m_nbmLateAct, act ("nbmActMskDouble"), act ("nbmActQ65Pileup")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
@@ -283,7 +283,9 @@ void MainWindow::nbmMenuTree ()
                     ui->actionMeasure_phase_response, ui->view_phase_response_action, SEP,
                     ui->actionFrequency_calibration, ui->actionSolve_FreqCal});
   auto * toolsTests = newSub (ui->menuTools, tr ("Tests and comparisons"));
-  place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, act ("nbmActAutoTest")});
+  // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
+  place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, act ("nbmActAutoTest"), SEP,
+                      act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
   place (ui->menuTools, {act ("nbmActFilters"), act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), SEP,
                          toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});
 

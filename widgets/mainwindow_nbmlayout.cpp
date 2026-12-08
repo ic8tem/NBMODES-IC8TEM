@@ -3198,7 +3198,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
   {
-    m_nbmFt8Activity = new QAction {tr ("Wednesday FT8 Activity"), this};
+    m_nbmFt8Activity = new QAction {tr ("FT8 Activity"), this};
     m_nbmFt8Activity->setCheckable (true);
     m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
     m_nbmFt8Menu->addAction (m_nbmFt8Activity);   // menù FT8/FT4 (prima in Strumenti)
@@ -6691,7 +6691,7 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
       if (ask || !cutoff.isValid ())
         {
           QDialog dlg {this};
-          dlg.setWindowTitle (tr ("Wednesday FT8 Activity"));
+          dlg.setWindowTitle (tr ("FT8 Activity"));
           auto * l = new QVBoxLayout {&dlg};
           l->addWidget (new QLabel {tr ("Start of the evening (UTC): earlier QSOs do not count as worked before.\nThe log is not changed."), &dlg});
           auto * edit = new QDateTimeEdit {&dlg};
@@ -6744,7 +6744,7 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
             }
           summary << tr ("Double slot and SMSG: off (they come with Multi Answer, rc5)");
           for (auto const& line : summary) LOG_INFO ("FT8 Activity: " << line.toStdString ());
-          MessageBox::information_message (this, tr ("Wednesday FT8 Activity"), summary.join ('\n'));
+          MessageBox::information_message (this, tr ("FT8 Activity"), summary.join ('\n'));
         }
     }
   else
@@ -6754,7 +6754,7 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
       LOG_INFO ("FT8 Activity spenta: log completo di nuovo");
       m_logBook.rescan ();
     }
-  // Unificazione (3/12): il toggle principale «Wednesday FT8 Activity» guida anche il tabellone
+  // Unificazione (3/12): il toggle principale «FT8 Activity» guida anche il tabellone
   // #19 (punteggio) e la sua scheda, cosi' c'e' una sola FT8 Activity da accendere. Il tabellone
   // ha anche la sua voce di menu, che resta per chi vuole solo il punteggio.
   m_nbmActActive = on;
@@ -8983,7 +8983,7 @@ void MainWindow::nbmSetupAircraft ()
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
   connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
   // IC8TEM-Claude (6/12, audit 3/12 IC8TEM: «rimuovere il doppione di menu»): nel menu resta una sola
-  // FT8 Activity, «Wednesday FT8 Activity», che guida anche il tabellone; la voce del tabellone resta
+  // FT8 Activity, «FT8 Activity», che guida anche il tabellone; la voce del tabellone resta
   // come oggetto (stato e auto-mercoledi') ma non compare piu'. Restano le Opzioni.
   if (m_nbmFt8Menu) {m_nbmFt8Menu->addAction (ftActivityOpt);}
   else {ui->menuTools->addAction (ftActivityOpt);}

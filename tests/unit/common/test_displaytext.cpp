@@ -460,6 +460,21 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (8/12, schermo compatto): un periodo senza righe mostrate non lascia la sua riga grigia
+  void emptyPeriodSeparatorReplaced ()
+  {
+    DisplayText display;
+    display.insertLineSpacer ("------ 2026-12-08 - 15:09:45 UTC - 20m - FT8 ------");
+    display.insertLineSpacer ("------ 2026-12-08 - 15:10:00 UTC - 20m - FT8 ------");
+    display.insertLineSpacer ("------ 2026-12-08 - 15:10:15 UTC - 20m - FT8 ------");
+    QCOMPARE (display.document ()->blockCount (), 1);
+    QVERIFY (display.document ()->lastBlock ().text ().contains ("15:10:15"));
+    display.insertText ("151015 -11  0.1  395 ~  F4MOU PD0MJC JO32");
+    display.insertLineSpacer ("------ 2026-12-08 - 15:10:30 UTC - 20m - FT8 ------");
+    QCOMPARE (display.document ()->blockCount (), 3);
+    QVERIFY (display.document ()->firstBlock ().text ().contains ("15:10:15"));
+  }
+
   void myCallMarkers ()
   {
     createConfiguration (false);

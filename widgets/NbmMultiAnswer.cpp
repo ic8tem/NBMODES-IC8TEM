@@ -114,7 +114,7 @@ namespace nbm
     check (tr ("Unlock the TX slots (MSHV-IC8TEM)"), &s_->unlock);
     check (tr ("Auto-sequence follows who answers after I changed call (like JTDX)"), &s_->followAnswer);
     auto * warn = new QLabel {tr ("Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, "
-                                  "and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. "
+                                  "and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. "
                                   "With more slots (FT8) the power is shared among them, like the Fox."), this};
     warn->setWordWrap (true);
     warn->setStyleSheet ("QLabel {color: #8a5a00; background: #fff6e0; border: 1px solid #f0d28a; border-radius: 6px; padding: 6px 9px;}");

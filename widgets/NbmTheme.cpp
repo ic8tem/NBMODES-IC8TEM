@@ -1,6 +1,7 @@
 #include "NbmTheme.hpp"
 
 #include <QApplication>
+#include <QCoreApplication>
 #include <QColor>
 #include <QFontDatabase>
 #include <QHash>
@@ -226,6 +227,22 @@ namespace nbm
   }
 
   QString defaultThemeName () {return "Chiaro";}
+
+  QString themeLabel (QString const& name)
+  {
+    static char const * const labels[][2] = {
+      {"WSJT-X classico", QT_TRANSLATE_NOOP ("NbmTheme", "WSJT-X classic")},
+      {"Chiaro", QT_TRANSLATE_NOOP ("NbmTheme", "Light")},
+      {"Notte", QT_TRANSLATE_NOOP ("NbmTheme", "Night")},
+      {"Nero", QT_TRANSLATE_NOOP ("NbmTheme", "Black")},
+      {"Pastello azzurro", QT_TRANSLATE_NOOP ("NbmTheme", "Pastel blue")},
+      {"Malva", QT_TRANSLATE_NOOP ("NbmTheme", "Mauve")},
+      {"Scia meteorica", QT_TRANSLATE_NOOP ("NbmTheme", "Meteor trail")},
+    };
+    for (auto const& l : labels)
+      if (name == QLatin1String {l[0]}) return QCoreApplication::translate ("NbmTheme", l[1]);
+    return name;
+  }
 
   QString themeColor (QString const& name, QString const& var)
   {
