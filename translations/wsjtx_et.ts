@@ -16322,6 +16322,136 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Paigutus nagu JTDX-is: sagedusala tegevus vasakul täies kõrguses, juhtnupud RX-sageduse akna kohal ja all, paremal kitsas veerg võimsuse, häälestuse, monitori ja peatamisega</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spot</source>
+        <translation>Spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
+        <translation>Saada dekodeeringud PSK Reporterisse (sama kast mis seadetes)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tx frequency = Rx frequency</source>
+        <translation>Tx sagedus = Rx sagedus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rx frequency = Tx frequency</source>
+        <translation>Rx sagedus = Tx sagedus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DT </source>
+        <translation>DT </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
+        <translation>Viivitus PTT ja TX-heli alguse vahel (sama väärtus mis seadetes)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted</source>
+        <translation>Otsitavad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clr</source>
+        <translation>Tüh</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty this list</source>
+        <translation>Tühjenda see loend</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>List switched on</source>
+        <translation>Loend sees</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>callsigns:</source>
+        <translation>kutsungid:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
+        <translation>Peida nende kutsungite või sõnadega teated (Filtrid › Märksõnad › peida)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>grids:</source>
+        <translation>lokaatorid:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
+        <translation>Peida need lokaatorid, nt JN*, KN05 (Filtrid › Lokaatorid › peida; kui Filtrid on sees)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>countries:</source>
+        <translation>riigid:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
+        <translation>Peida need riigid, nt Italy, OH, SP (Filtrid › DXCC › peida; kui Filtrid on sees)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>AGCc</source>
+        <translation>AGCc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clear DX</source>
+        <translation>Tühjenda DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
+        <translation>Tühjenda DX kutsung, lokaator ja raportid: QSO algab uuesti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SkipTx1</source>
+        <translation>SkipTx1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
+        <translation>Alusta QSO-d Tx 2-st, ilma Tx 1-ta (sama mis topeltklõps Tx 1-l)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>1 QSO</source>
+        <translation>1 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Switch TX off after sending 73 (the same box as in Settings)</source>
+        <translation>Lülita TX välja pärast 73 saatmist (sama kast mis seadetes)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Ans. B4</source>
+        <translation>Vasta B4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
+        <translation>Vasta ka jaamadele, kellega sel sagedusalal juba side oli (väljas = Ignoreeri sagedusalal varem töötatud jaamu)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

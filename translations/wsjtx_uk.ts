@@ -16269,6 +16269,136 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Розташування як у JTDX: активність діапазону ліворуч на всю висоту, елементи керування над і під вікном частоти RX, вузька колонка праворуч з потужністю, Налаштуванням, Монітором і Стопом</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spot</source>
+        <translation>Spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
+        <translation>Надсилати декодування до PSK Reporter (той самий прапорець, що в Налаштуваннях)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tx frequency = Rx frequency</source>
+        <translation>Частота Tx = частота Rx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rx frequency = Tx frequency</source>
+        <translation>Частота Rx = частота Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DT </source>
+        <translation>DT </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
+        <translation>Затримка між PTT і початком звуку TX (те саме значення, що в Налаштуваннях)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted</source>
+        <translation>Розшукувані</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clr</source>
+        <translation>Очист</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty this list</source>
+        <translation>Очистити цей список</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>List switched on</source>
+        <translation>Список увімкнено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>callsigns:</source>
+        <translation>позивні:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
+        <translation>Приховувати повідомлення з цими позивними або словами (Фільтри › Ключові слова › приховати)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>grids:</source>
+        <translation>локатори:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
+        <translation>Приховувати ці локатори, напр. JN*, KN05 (Фільтри › Локатори › приховати; з увімкненими Фільтрами)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>countries:</source>
+        <translation>країни:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
+        <translation>Приховувати ці країни, напр. Italy, OH, SP (Фільтри › DXCC › приховати; з увімкненими Фільтрами)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>AGCc</source>
+        <translation>AGCc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clear DX</source>
+        <translation>Очистити DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
+        <translation>Очистити позивний і локатор DX та рапорти: QSO починається спочатку</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SkipTx1</source>
+        <translation>SkipTx1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
+        <translation>Починати QSO з Tx 2, без Tx 1 (як подвійне клацання на Tx 1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>1 QSO</source>
+        <translation>1 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Switch TX off after sending 73 (the same box as in Settings)</source>
+        <translation>Вимикати TX після передачі 73 (той самий прапорець, що в Налаштуваннях)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Ans. B4</source>
+        <translation>Відп. B4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
+        <translation>Відповідати й станціям, уже проведеним на цьому діапазоні (вимк. = Ігнорувати станції, проведені раніше на діапазоні)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

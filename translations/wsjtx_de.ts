@@ -16762,6 +16762,136 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Anordnung wie in JTDX: Bandaktivität links in voller Höhe, die Bedienelemente über und unter dem RX-Frequenzfenster, rechts eine schmale Spalte mit Leistung, Tune, Monitor und Stopp</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spot</source>
+        <translation>Spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
+        <translation>Dekodierungen an PSK Reporter senden (dasselbe Kästchen wie in den Einstellungen)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tx frequency = Rx frequency</source>
+        <translation>Tx-Frequenz = Rx-Frequenz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rx frequency = Tx frequency</source>
+        <translation>Rx-Frequenz = Tx-Frequenz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DT </source>
+        <translation>DT </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
+        <translation>Verzögerung zwischen PTT und Beginn des TX-Audios (derselbe Wert wie in den Einstellungen)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted</source>
+        <translation>Gesuchte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clr</source>
+        <translation>Lö</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty this list</source>
+        <translation>Diese Liste leeren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>List switched on</source>
+        <translation>Liste eingeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>callsigns:</source>
+        <translation>Rufzeichen:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
+        <translation>Meldungen mit diesen Rufzeichen oder Wörtern ausblenden (Filter › Schlüsselwörter › ausblenden)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>grids:</source>
+        <translation>Locator:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
+        <translation>Diese Locator ausblenden, z. B. JN*, KN05 (Filter › Locator › ausblenden; bei eingeschalteten Filtern)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>countries:</source>
+        <translation>Länder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
+        <translation>Diese Länder ausblenden, z. B. Italy, OH, SP (Filter › DXCC › ausblenden; bei eingeschalteten Filtern)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>AGCc</source>
+        <translation>AGCc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clear DX</source>
+        <translation>DX löschen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
+        <translation>DX-Rufzeichen, -Locator und Rapporte leeren: das QSO beginnt von vorn</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SkipTx1</source>
+        <translation>SkipTx1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
+        <translation>QSO mit Tx 2 beginnen, ohne Tx 1 (wie ein Doppelklick auf Tx 1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>1 QSO</source>
+        <translation>1 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Switch TX off after sending 73 (the same box as in Settings)</source>
+        <translation>TX nach dem Senden von 73 ausschalten (dasselbe Kästchen wie in den Einstellungen)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Ans. B4</source>
+        <translation>Antw. B4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
+        <translation>Auch bereits auf diesem Band gearbeitete Stationen beantworten (aus = Vorher auf dem Band gearbeitete Stationen ignorieren)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

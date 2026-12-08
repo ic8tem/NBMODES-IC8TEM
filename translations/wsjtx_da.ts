@@ -17490,6 +17490,136 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Layout som i JTDX: Båndaktivitet til venstre i fuld højde, kommandoerne over og under RX-frekvensvinduet, en smal kolonne til højre med effekt, Tune, Monitor og Stop</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spot</source>
+        <translation>Spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
+        <translation>Send dekodningerne til PSK Reporter (samme felt som i Indstillinger)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tx frequency = Rx frequency</source>
+        <translation>Tx-frekvens = Rx-frekvens</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Rx frequency = Tx frequency</source>
+        <translation>Rx-frekvens = Tx-frekvens</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DT </source>
+        <translation>DT </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
+        <translation>Forsinkelse mellem PTT og start af TX-lyden (samme værdi som i Indstillinger)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted</source>
+        <translation>Eftersøgte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clr</source>
+        <translation>Ryd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty this list</source>
+        <translation>Tøm denne liste</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>List switched on</source>
+        <translation>Liste slået til</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>callsigns:</source>
+        <translation>kaldesignaler:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
+        <translation>Skjul meddelelser med disse kaldesignaler eller ord (Filtre › Nøgleord › skjul)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>grids:</source>
+        <translation>lokatorer:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
+        <translation>Skjul disse lokatorer, f.eks. JN*, KN05 (Filtre › Lokatorer › skjul; med Filtre slået til)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>countries:</source>
+        <translation>lande:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
+        <translation>Skjul disse lande, f.eks. Italy, OH, SP (Filtre › DXCC › skjul; med Filtre slået til)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>AGCc</source>
+        <translation>AGCc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Clear DX</source>
+        <translation>Ryd DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
+        <translation>Tøm DX-kaldesignal og -lokator og rapporterne: QSO&apos;en starter forfra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SkipTx1</source>
+        <translation>SkipTx1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
+        <translation>Start QSO&apos;en fra Tx 2 uden Tx 1 (som et dobbeltklik på Tx 1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>1 QSO</source>
+        <translation>1 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Switch TX off after sending 73 (the same box as in Settings)</source>
+        <translation>Sluk TX efter afsendelse af 73 (samme felt som i Indstillinger)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Ans. B4</source>
+        <translation>Svar B4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
+        <translation>Svar også stationer der allerede er kørt på dette bånd (fra = Ignorer stationer kørt før på båndet)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

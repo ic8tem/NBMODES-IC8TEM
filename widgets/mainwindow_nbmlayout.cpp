@@ -650,6 +650,9 @@ struct MainWindow::NbmMockup
   bool qsoWant {true};                     // scheda dei comandi da mostrare uscendo (vista SWL)
   QSize bandMin, bandMax;                  // misure del pannello Attivita' di banda prima della vista
   QList<int> jtdxSplit;
+  QList<QPointer<QWidget>> jtdxOwn;        // fasi 2-3: comandi nuovi della vista (si cancellano uscendo)
+  QList<std::function<void ()>> jtdxSyncs; // li riallinea all'impostazione che comandano
+  QPointer<QTimer> jtdxSyncTimer;
 };
 
 namespace
@@ -5353,9 +5356,10 @@ void MainWindow::nbmApplyMshvLayout (bool on)
 //  - sotto Frequenza RX: Abilita TX/Ferma TX, Registra QSO/Cancella, Sync/SWL, Filtri, Decodifica; Genera messaggi,
 //    Tx1-Tx6 con i pallini; lo strumento del livello;
 //  - colonna stretta a destra: Vol TX in verticale, Accorda, Monitor, Ferma; in fondo la barra di stato di WSJT-X.
-// Gli elementi del bozzetto che NBMODES non ha ancora (Spot, ▲▼, CL, DT, Auto TX, Tx/Rx split, Ricercati, le quattro
-// righe dei filtri, AGCc, Pulisci DX, SkipTx1, Bypass, 1 QSO, Risp. B4) non ci sono: fasi 2 e 3. Il loro posto resta
-// vuoto nella griglia. Uscendo ogni widget torna nel suo layout, alla sua posizione, con le sue misure.
+// Fasi 2 e 3 (8/12): Spot, ▲▼, DT, Ricercati (= Caccia W&P+), righe dei filtri (nominativi, locatori, paesi), AGCc,
+// Pulisci DX, SkipTx1, Bypass, 1 QSO, Risp. B4 sono comandi nuovi della vista legati a impostazioni gia' esistenti.
+// Mancano CL, Auto TX e Tx/Rx split (da chiarire con IC8TEM) e la riga (pre/suf)fisso (NBMODES non ha quel filtro):
+// il loro posto resta vuoto. Uscendo ogni widget prestato torna nel suo layout, alla sua posizione, con le sue misure.
 void MainWindow::nbmApplyJtdxLayout (bool on)
 {
   if (!m_nbmMock || !m_nbmMock->compactBar || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard) return;
@@ -5456,6 +5460,161 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       put (ui->lookupButton, 4, 0);
       put (ui->addButton, 4, 1);
       put (ui->cbAutoSeq, 4, 4);
+
+      // IC8TEM-Claude (8/12, IC8TEM: «procedi con fase 2 e 3»): i comandi del bozzetto che NBMODES aveva solo nei menu o
+      // nelle Impostazioni. Sono widget nuovi della vista (uscendo si cancellano) e ognuno resta allineato a quello che
+      // comanda: la stessa cosa si cambia anche dal menu o dalle Impostazioni, ogni mezzo secondo si ricontrolla
+      auto own = [&mk] (QWidget * w) {mk.jtdxOwn << w; return w;};
+      auto mirror = [this, &mk] (QAbstractButton * b, std::function<bool ()> get, std::function<void (bool)> set) {
+          b->setCheckable (true);
+          b->setChecked (get ());
+          // acceso = blu, come i pulsanti del cluster (il tema non distingue un QPushButton premuto)
+          if (qobject_cast<QPushButton *> (b))
+            b->setStyleSheet (QStringLiteral ("QPushButton:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}"));
+          connect (b, &QAbstractButton::toggled, this, [get, set] (bool v) {if (v != get ()) set (v);});
+          mk.jtdxSyncs << [b = QPointer<QAbstractButton> {b}, get] {
+              if (b && b->isChecked () != get ()) {QSignalBlocker k {b}; b->setChecked (get ());}
+            };
+          return b;
+        };
+      auto pushB = [&own] (QString const& text, QString const& tip, QWidget * parent) {
+          auto * b = new QPushButton {text, parent};
+          b->setToolTip (tip);
+          b->setMinimumWidth (0);
+          b->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
+          own (b);
+          return b;
+        };
+      // riga 1: Spot = PSK Reporter (la casella delle Impostazioni, anche a radio spenta)
+      {
+        auto * spot = new QCheckBox {tr ("Spot"), mk.jtdxTop};
+        spot->setObjectName ("nbmJtdxSpot");
+        spot->setToolTip (tr ("Send the decodes to PSK Reporter (the same box as in Settings)"));
+        own (spot);
+        mirror (spot, [this] {return m_config.spot_to_psk_reporter_setting ();}, [this] (bool v) {
+            m_config.set_spot_to_psk_reporter (v);
+            if (v) pskSetLocal (nominalRxBand ());
+            else m_psk_Reporter.sendReport (true);   // come chiudendo le Impostazioni: chiude la connessione
+            LOG_INFO ("Vista JTDX: Spot (PSK Reporter) " << (v ? "acceso" : "spento"));
+          });
+        g->addWidget (spot, 1, 1);
+      }
+      // riga 2: ▲ = Tx come Rx, ▼ = Rx come Tx (i due pulsanti di WSJT-X accanto a Tx e Rx)
+      {
+        auto * w = own (new QWidget {mk.jtdxTop});
+        auto * h = new QHBoxLayout {w};
+        h->setContentsMargins (0, 0, 0, 0);
+        h->setSpacing (3);
+        auto * up = pushB (QStringLiteral ("▲"), tr ("Tx frequency = Rx frequency"), w);
+        auto * dn = pushB (QStringLiteral ("▼"), tr ("Rx frequency = Tx frequency"), w);
+        up->setObjectName ("nbmJtdxR2T");
+        dn->setObjectName ("nbmJtdxT2R");
+        h->addWidget (up);
+        h->addWidget (dn);
+        connect (up, &QPushButton::clicked, this, [this] {on_pbR2T_clicked ();});
+        connect (dn, &QPushButton::clicked, this, [this] {on_pbT2R_clicked ();});
+        g->addWidget (w, 2, 2);
+      }
+      // riga 3: DT = ritardo fra PTT e audio TX (Impostazioni)
+      {
+        auto * dt = new QDoubleSpinBox {mk.jtdxTop};
+        own (dt);
+        dt->setObjectName ("nbmJtdxDt");
+        dt->setPrefix (tr ("DT "));
+        dt->setSuffix (QStringLiteral (" s"));
+        dt->setDecimals (1);
+        dt->setRange (0.0, 0.5);
+        dt->setSingleStep (0.1);
+        dt->setToolTip (tr ("Delay between PTT and the start of the TX audio (the same value as in Settings)"));
+        dt->setValue (m_config.txDelay ());
+        dt->setMinimumWidth (0);
+        dt->setSizePolicy (QSizePolicy::Expanding, dt->sizePolicy ().verticalPolicy ());
+        connect (dt, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] (double v) {
+            if (qAbs (v - m_config.txDelay ()) < 0.01) return;
+            m_config.set_tx_delay (v);
+            LOG_INFO ("Vista JTDX: DT (ritardo TX) " << v << " s");
+          });
+        mk.jtdxSyncs << [this, dt = QPointer<QDoubleSpinBox> {dt}] {
+            if (dt && !dt->hasFocus () && qAbs (dt->value () - m_config.txDelay ()) > 0.01)
+              {
+                QSignalBlocker k {dt};
+                dt->setValue (m_config.txDelay ());
+              }
+          };
+        g->addWidget (dt, 3, 3);
+      }
+      // riga 4: Ricercati = Caccia W&P+ (lista Ricercati, menu Strumenti)
+      if (m_nbmHuntBtn)
+        {
+          auto * w = new QCheckBox {tr ("Wanted"), mk.jtdxTop};
+          w->setObjectName ("nbmJtdxWanted");
+          w->setToolTip (m_nbmHuntBtn->toolTip ());
+          own (w);
+          mirror (w, [this] {return m_nbmHuntBtn && m_nbmHuntBtn->isChecked ();},
+                  [this] (bool v) {if (m_nbmHuntBtn) m_nbmHuntBtn->setChecked (v);});
+          g->addWidget (w, 4, 3);
+        }
+
+      // le righe dei filtri di JTDX, sopra Frequenza RX: nominativi (parole chiave «nascondi»), locatori e paesi
+      // (finestra Filtri, «nascondi»). Il (pre/suf)fisso di JTDX non c'e': in NBMODES non esiste un filtro cosi'
+      auto * filt = own (new QWidget {mk.rightCol});
+      filt->setObjectName ("nbmJtdxFilters");
+      {
+        auto * fg = new QGridLayout {filt};
+        fg->setContentsMargins (0, 0, 0, 0);
+        fg->setHorizontalSpacing (3);
+        fg->setVerticalSpacing (2);
+        fg->setColumnStretch (1, 1);
+        auto row = [&] (int r, QString const& label, QString const& tip, std::function<QString ()> get,
+                        std::function<void (QString const&)> set, std::function<bool ()> getOn,
+                        std::function<void (bool)> setOn) {
+            fg->addWidget (new QLabel {label, filt}, r, 0);
+            auto * e = new QLineEdit {get (), filt};
+            e->setToolTip (tip);
+            fg->addWidget (e, r, 1);
+            connect (e, &QLineEdit::editingFinished, this, [e, get, set] {if (e->text () != get ()) set (e->text ());});
+            auto * clr = new QPushButton {tr ("Clr"), filt};
+            clr->setToolTip (tr ("Empty this list"));
+            fg->addWidget (clr, r, 2);
+            connect (clr, &QPushButton::clicked, this, [e, set] {e->clear (); set (QString {});});
+            mk.jtdxSyncs << [e = QPointer<QLineEdit> {e}, get] {
+                if (e && !e->hasFocus () && e->text () != get ()) {QSignalBlocker k {e}; e->setText (get ());}
+              };
+            if (getOn)
+              {
+                auto * on = new QCheckBox {filt};
+                on->setToolTip (tr ("List switched on"));
+                fg->addWidget (on, r, 3);
+                mirror (on, getOn, setOn);
+              }
+          };
+        auto kwSet = [this] (std::function<void (nbm::KeywordFilters&)> change) {
+            auto kw = m_config.keyword_filters ();
+            change (kw);
+            m_config.set_keyword_filters (kw);
+            nbmLoadFilter ();
+          };
+        row (0, tr ("callsigns:"), tr ("Hide the messages with these callsigns or words (Filters › Keywords › hide)"),
+             [this] {return nbm::KeywordFilters::joinBoxes (m_config.keyword_filters ().black);},
+             [this, kwSet] (QString const& t) {
+               kwSet ([&t] (nbm::KeywordFilters& kw) {kw.black = nbm::KeywordFilters::splitToBoxes (t);});
+               LOG_INFO ("Vista JTDX: filtro nominativi [" << t << "]");
+             },
+             [this] {return m_config.keyword_filters ().blacklisted;},
+             [kwSet] (bool v) {kwSet ([v] (nbm::KeywordFilters& kw) {kw.blacklisted = v;});});
+        auto settingRow = [&] (int r, QString const& label, QString const& tip, QString const& key) {
+            row (r, label, tip, [this, key] {return m_settings->value (key).toString ();},
+                 [this, key] (QString const& t) {
+                   m_settings->setValue (key, t);
+                   nbmLoadFilter ();
+                   LOG_INFO ("Vista JTDX: filtro " << key << " [" << t << "]");
+                 }, {}, {});
+          };
+        settingRow (1, tr ("grids:"), tr ("Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)"),
+                    QStringLiteral ("NBM/Filter/GridNo"));
+        settingRow (2, tr ("countries:"), tr ("Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)"),
+                    QStringLiteral ("NBM/Filter/DxccNo"));
+      }
       for (QWidget * w : std::initializer_list<QWidget *> {ui->readFreq, ui->bandComboBox, ui->TxFreqSpinBox, ui->rptSpinBox,
                                                           ui->dxCallEntry, ui->dxGridEntry, ui->RxFreqSpinBox, ui->lookupButton,
                                                           ui->addButton, ui->houndButton, ui->DX_Call_Button})
@@ -5485,8 +5644,25 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       putB (ui->EraseButton, 1, 1);
       putB (ui->syncSpinBox, 2, 0);
       putB (ui->cbSWL, 2, 1);
-      putB (mk.compactFilter.data (), 3, 1);   // [AGCc: fase 3] | Filtri
-      putB (ui->DecodeButton, 4, 0);           // Decodifica | [Pulisci DX: fase 2]
+      putB (mk.compactFilter.data (), 3, 1);   // AGCc | Filtri
+      putB (ui->DecodeButton, 4, 0);           // Decodifica | Pulisci DX
+      if (m_nbmAgcc)
+        {
+          auto * agc = pushB (tr ("AGCc"), m_nbmAgcc->toolTip (), gridW);
+          agc->setObjectName ("nbmJtdxAgcc");
+          mirror (agc, [this] {return m_nbmAgcc && m_nbmAgcc->isChecked ();},
+                  [this] (bool v) {if (m_nbmAgcc) m_nbmAgcc->setChecked (v);});
+          bg->addWidget (agc, 3, 0);
+        }
+      {
+        auto * clr = pushB (tr ("Clear DX"), tr ("Empty DX callsign and grid and the reports: the QSO starts over"), gridW);
+        clr->setObjectName ("nbmJtdxClearDx");
+        connect (clr, &QPushButton::clicked, this, [this] {
+            LOG_INFO ("Vista JTDX: Pulisci DX");
+            clearDX ();
+          });
+        bg->addWidget (clr, 4, 1);
+      }
       for (int r = 0; r < 5; ++r) bg->setRowStretch (r, 1);
       bl->addWidget (gridW, 0);
       auto * txCol = new QWidget {mk.jtdxBottom};
@@ -5498,7 +5674,19 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       gen->setSpacing (6);
       if (borrow (ui->genStdMsgsPushButton)) gen->addWidget (ui->genStdMsgsPushButton);
       if (borrow (ui->comboBoxCQ)) gen->addWidget (ui->comboBoxCQ);
-      if (borrow (ui->cbCQTx)) gen->addWidget (ui->cbCQTx);   // [SkipTx1: fase 2]
+      if (borrow (ui->cbCQTx)) gen->addWidget (ui->cbCQTx);
+      {
+        // SkipTx1 = il doppio clic su Tx 1 di WSJT-X (si parte da Tx2)
+        auto * skip = new QCheckBox {tr ("SkipTx1"), txCol};
+        skip->setObjectName ("nbmJtdxSkipTx1");
+        skip->setToolTip (tr ("Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)"));
+        own (skip);
+        mirror (skip, [this] {return !ui->tx1->isEnabled ();}, [this] (bool v) {
+            toggle_tx1_enabled_preference ();
+            LOG_INFO ("Vista JTDX: SkipTx1 " << (v ? "acceso" : "spento"));
+          });
+        gen->addWidget (skip);
+      }
       gen->addStretch (1);
       tv->addLayout (gen);
       if (borrow (ui->controls_stack_widget)) tv->addWidget (ui->controls_stack_widget, 1);
@@ -5533,19 +5721,66 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
           sl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
         }
-      for (QWidget * w : std::initializer_list<QWidget *> {mk.tuneW.data (), ui->monitorButton, ui->stopButton})
+      for (QWidget * w : std::initializer_list<QWidget *> {mk.tuneW.data (), ui->monitorButton})
         if (borrow (w))
           {
             w->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
             sl->addWidget (w, 0);
           }
+      // Bypass (scavalca i filtri, la casella BP), 1 QSO (TX spento dopo il 73, Impostazioni), Risp. B4 (rispondi
+      // anche ai gia' lavorati = contrario di «Ignora i gia' lavorati in banda», menu)
+      {
+        auto side = [&] (QAbstractButton * b) {
+            b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+            sl->addWidget (b, 0);
+          };
+        auto * bp = pushB (tr ("Bypass"), ui->cbBypass->toolTip (), mk.jtdxSide);
+        bp->setObjectName ("nbmJtdxBypass");
+        mirror (bp, [this] {return ui->cbBypass->isChecked ();}, [this] (bool v) {ui->cbBypass->setChecked (v);});
+        side (bp);
+        auto * one = pushB (tr ("1 QSO"), tr ("Switch TX off after sending 73 (the same box as in Settings)"), mk.jtdxSide);
+        one->setObjectName ("nbmJtdxOneQso");
+        mirror (one, [this] {return m_config.disable_TX_on_73 ();}, [this] (bool v) {
+            m_config.set_disable_TX_on_73 (v);
+            LOG_INFO ("Vista JTDX: 1 QSO (TX spento dopo il 73) " << (v ? "acceso" : "spento"));
+          });
+        side (one);
+        auto * b4 = pushB (tr ("Ans. B4"), tr ("Answer also the stations already worked on this band (off = Ignore stations worked before on band)"), mk.jtdxSide);
+        b4->setObjectName ("nbmJtdxAnsB4");
+        mirror (b4, [this] {return !ui->actionIgnoreB4->isChecked ();}, [this] (bool v) {
+            if (ui->actionIgnoreB4->isChecked () == v) ui->actionIgnoreB4->trigger ();
+          });
+        side (b4);
+      }
+      if (borrow (ui->stopButton))
+        {
+          ui->stopButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+          sl->addWidget (ui->stopButton, 0);
+        }
 
       // al loro posto: sopra e sotto Frequenza RX, colonna a destra del corpo
       int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
       mk.rightLayout->insertWidget (std::max (rh, 0), mk.jtdxTop, 0);
+      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget), filt, 0);
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget) + 1, mk.jtdxBottom, 0);
+      if (!mk.jtdxSyncTimer)
+        {
+          mk.jtdxSyncTimer = new QTimer {this};
+          connect (mk.jtdxSyncTimer, &QTimer::timeout, this, [this] {
+              if (m_nbmMock) for (auto const& f : m_nbmMock->jtdxSyncs) f ();
+            });
+        }
+      mk.jtdxSyncTimer->start (500);
+      // con le righe dei filtri l'altezza puo' mancare: si stringe Frequenza RX, non i messaggi Tx1-Tx6
+      // (la misura minima di controls_stack_widget torna com'era uscendo: e' fra i widget prestati)
+      QTimer::singleShot (0, this, [this] {
+          if (!m_nbmMock || !m_nbmMock->jtdxView) return;
+          auto * st = ui->controls_stack_widget;
+          st->setMinimumHeight (std::max (st->minimumHeight (), ui->gridLayout_6->sizeHint ().height ()));
+        });
       if (auto * bodyL = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr) bodyL->addWidget (mk.jtdxSide, 0);
       mk.jtdxTop->show ();
+      filt->show ();
       mk.jtdxBottom->show ();
       mk.jtdxSide->show ();
 
@@ -5583,6 +5818,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
     }
   else
     {
+      // i comandi nuovi delle fasi 2-3 si cancellano (i widget prestati invece si rendono, qui sotto)
+      if (mk.jtdxSyncTimer) mk.jtdxSyncTimer->stop ();
+      mk.jtdxSyncs.clear ();
+      for (auto const& w : mk.jtdxOwn) delete w.data ();
+      mk.jtdxOwn.clear ();
       // si rende al contrario dell'ordine di prestito: le posizioni nei layout restano giuste
       int returned = 0;
       for (int i = mk.jtdxBorrowed.size () - 1; i >= 0; --i)
