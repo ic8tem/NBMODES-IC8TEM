@@ -5,6 +5,7 @@ add_executable (test_astro
   ${test_astro_UIS}
 )
 target_include_directories (test_astro PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_compile_definitions (test_astro PRIVATE NBM_TEST_JPLEPH="${CMAKE_SOURCE_DIR}/contrib/Ephemeris/JPLEPH")
 target_link_libraries (test_astro wsjt_qt wsjt_fort_common Qt5::Test Qt5::Widgets)
 add_test (NAME test_astro COMMAND test_astro)
 set_tests_properties (test_astro PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

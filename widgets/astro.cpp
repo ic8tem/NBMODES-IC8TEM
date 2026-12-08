@@ -314,54 +314,8 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
 	  
   if (ui_->cbDopplerTracking->isChecked()) {
     ui_->sbRIT->setEnabled(bEchoMode and m_DopplerMethod==0);
-    switch (m_DopplerMethod)
-      {
-    case 10:  correction.rx = 0;
-        break;
-      case 1: // All Doppler correction done here; DX station stays at nominal dial frequency.
-        correction.rx =  m_dop; 
-        break;
-      case 4: // All Doppler correction done here; DX station stays at nominal dial frequency. (Trial for OnDxEcho)
-        correction.rx =  m_dop;
-        break;
-        //case 5: // All Doppler correction done here; DX station stays at nominal dial frequency.
-      case 3: // Both stations do full correction on Rx and none on Tx
-        //correction.rx = bEchoMode ? m_dop00 : m_dop;
-        correction.rx =  m_dop00; // Now always sets RX to *own* echo freq
-        break;
-      case 2:
-        // Doppler correction to constant frequency on Moon
-        correction.rx = m_dop00 / 2;
-        break;
-      default: correction.rx = 0;
-          break;
-      }
-    switch (m_DopplerMethod)
-      {
-      case 10:  correction.tx = ibShift;
-          break;
-      case 1: correction.tx = -correction.rx + ibShift;
-        break;
-      //case 2: correction.tx = -correction.rx;
-	  case 2: correction.tx = -correction.rx + ibShift;
-        break;
-      case 3: correction.tx = 0;
-        break;
-      case 4: // correction.tx = m_dop - m_dop00;
-        correction.tx = ibShift+(2 * (m_dop - (m_dop00/2))) - m_dop;
-        break;
-      case 5: correction.tx = ibShift- m_dop00;
-        break;
-      default: correction.tx = ibShift;
-        break;
-      }
-    
-    
-    if(bEchoMode && m_DopplerMethod == 1) correction.rx = 0;
-    if(10==m_DopplerMethod) {
-        correction.tx = ibShift;
-        correction.rx = 0;
-    }
+    // voce 25: le correzioni per metodo stanno in dopplerCorrection (stesse righe, provate in test_astro)
+    dopplerCorrection (m_DopplerMethod, m_dop, m_dop00, ibShift, bEchoMode, correction.rx, correction.tx);
 
     if (no_tx_QSY && 3 != m_DopplerMethod && 0 != m_DopplerMethod)
       {
@@ -579,4 +533,60 @@ void Astro::setSkedFreq(double freqMHz)
   int MHz=m_skedFreq;
   int kHz=qRound(1000*(m_skedFreq - MHz));
   ui_->sbSked_kHz->setValue(kHz);
+}
+
+// NBMODES-IC8TEM voce 25: correzioni RX/TX (Hz) per metodo di Doppler tracking, tolte da
+// astroUpdate senza cambiarle per poterle confrontare con MSHV-IC8TEM in test_astro.
+// method: 1 Full Doppler, 2 CFOM, 3 Own Echo, 4 On DX Echo, 5 Call DX, 10 nessuna (solo Tx Shift).
+void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, bool echoMode,
+                               FrequencyDelta& rx, FrequencyDelta& tx)
+{
+  switch (method)
+    {
+  case 10:  rx = 0;
+      break;
+    case 1: // All Doppler correction done here; DX station stays at nominal dial frequency.
+      rx =  dop; 
+      break;
+    case 4: // All Doppler correction done here; DX station stays at nominal dial frequency. (Trial for OnDxEcho)
+      rx =  dop;
+      break;
+      //case 5: // All Doppler correction done here; DX station stays at nominal dial frequency.
+    case 3: // Both stations do full correction on Rx and none on Tx
+      //rx = echoMode ? dop00 : dop;
+      rx =  dop00; // Now always sets RX to *own* echo freq
+      break;
+    case 2:
+      // Doppler correction to constant frequency on Moon
+      rx = dop00 / 2;
+      break;
+    default: rx = 0;
+        break;
+    }
+  switch (method)
+    {
+    case 10:  tx = shift;
+        break;
+    case 1: tx = -rx + shift;
+      break;
+    //case 2: tx = -rx;
+	  case 2: tx = -rx + shift;
+      break;
+    case 3: tx = 0;
+      break;
+    case 4: // tx = dop - dop00;
+      tx = shift+(2 * (dop - (dop00/2))) - dop;
+      break;
+    case 5: tx = shift- dop00;
+      break;
+    default: tx = shift;
+      break;
+    }
+  
+  
+  if(echoMode && method == 1) rx = 0;
+  if(10==method) {
+      tx = shift;
+      rx = 0;
+  }
 }

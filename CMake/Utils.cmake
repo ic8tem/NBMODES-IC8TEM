@@ -182,4 +182,12 @@ add_test (
 add_executable (ldpcsim240_74 lib/fst4/ldpcsim240_74.f90)
 wsjt_link_common_fortran (ldpcsim240_74)
 
+# NBMODES-IC8TEM voce 76: banco LDPC(128,90) di MSK144 contro LDPC(174,91) di FT8/FT4
+# (solo valutazione, rapporto in docs/LDPC-128-90-vs-174-91.md).
+add_executable (ldpc_compare tools/ldpc_compare/ldpc_compare.f90)
+wsjt_link_common_fortran (ldpc_compare)
+add_test (NAME test_ldpc_compare_smoke COMMAND ldpc_compare 20 50 6.0 6.0 1.0)
+set_tests_properties (test_ldpc_compare_smoke PROPERTIES
+  PASS_REGULAR_EXPRESSION "R,174_91,BP\\+OSD3, 6\\.00,[ -]*[0-9.]+,20,20,0,")
+
 endif(WSJT_BUILD_UTILS)

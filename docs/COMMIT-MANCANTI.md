@@ -20,7 +20,7 @@
 
 | N. | Cosa | Voce | Collaudo |
 |---|---|---|---|
-| C1 | Valutare LDPC(128,90) contro LDPC(174,91) | 76 | solo prove al banco (niente aria) |
+| C1 | ~~Valutare LDPC(128,90) contro LDPC(174,91)~~ FATTA 8/12: `docs/LDPC-128-90-vs-174-91.md` | 76 | solo prove al banco (niente aria) |
 
 **B. Facili, senza collaudo in aria (dall'Excel dei menu e dalla voce 65)** — da scrivere quando IC8TEM sceglie i numeri:
 
@@ -71,7 +71,7 @@ Collaudo in aria della 1.4.2 (8/12 10:52 UTC): **MSK144 a 50,280 MHz favorevole*
 | 73 | Blocchi in MSK144 (log 1.4.2 dell'8/12): la decodifica del clic sul display MS (e quella automatica del ping appena finito) girava nel thread principale, 3-5 s col clic destro; finestra ferma e una TX finita 12 s tardi (11:23:00 -> 11:23:27, PTT tenuto nel periodo di ricezione). Ora gira in un thread a parte, una alla volta, al piu' 12 in coda. Da guardare ancora: il blocco totale delle 11:24:12 (log finito in TX) e la scelta «PC lento -> solo MSHV» su un PC a 8 core | scritto, da compilare; da provare in aria | `widgets/mainwindow_nbmlayout.cpp` `nbmPingPick` |
 | 74 | MSK144 (log 1.4.2 dell'8/12, 11:30-11:37): DL5WP decodificato dal display ma non in Attivita' di banda (dopo il QSO delle 11:30 lo nascondeva «nascondi gia' lavorati»): nei modi MS un ping decodificato si mostra sempre, nessun filtro toglie righe (come con «Bypass»: parole, territori, continenti, gia' lavorati, lavorati oggi, esclusi, solo LoTW, casella Filtri DXCC/quadrati; IC8TEM: «deve scrivere tutto nella finestra principale, senza scuse o altro»); ogni ping va subito a WSJT-X e a MSHV e la riga di MSHV si stampa subito (prima aspettava la fine del periodo); segno (W)/(M)/(WM) sempre in MSK144; «Automatico» = sempre tutti e due i decoder (niente piu' «PC lento -> solo MSHV») | scritto, da compilare; da provare in aria | `widgets/mainwindow.cpp` `nbmFastDecodeLine`, `widgets/mainwindow_nbmlayout.cpp` `nbmPingPick`, `widgets/NbmMskDecoders.hpp`, `widgets/displaytext.cpp` |
 | 75 | Log verboso: all'avvio il file attuale tiene solo l'ultimo giorno, il resto va a riposo in `verbose-archive` (un file per giorno), archivio sfoltito dopo 30 giorni; menu File › Log verboso (giorni nel file 1/3/7, archivio 30/90/sempre, CAT in dettaglio, cartelle); scelte in NBMODES-verbose.cfg, valgono dal prossimo avvio. QtTest test_nbm_verbose_rest | scritto, da compilare | `NbmVerboseRest.hpp`, `WSJTXLogging.cpp`, `widgets/mainwindow_nbmmenus.cpp` |
-| 76 | Valutazione LDPC(128,90) (MSK144, 77 bit + CRC13) contro LDPC(174,91) (FT8/FT4, 77 bit + CRC14) — IC8TEM 8/12: «inserisci un commit per valutare la differenza tra LDPC(128,90) contro LDPC(174,91)». Banco con i due simulatori gia' presenti (`lib/ldpcsim128_90.f90`, `lib/ft8/ldpcsim174_91.f90`): stessa griglia di Eb/N0, BP e BP+OSD (profondita' 0-3), probabilita' di decodifica, falsi decodificati e tempo di CPU per parola; conversione in SNR su 2500 Hz per un frame MSK144 (128 bit a 2000 baud = 64 ms + sync) e per un ipotetico frame MSK144 con 174 bit (87 ms + sync): guadagno di codifica contro durata del ping necessaria. Risultato in un rapporto (tabella + grafico) in `docs/`, nessun cambio al protocollo in aria. Codici LDPC intermedi (144,90), (160,90), a strati per un modo NBMODES nuovo: discussi 8/12 15:32-15:35, CHIUSI da IC8TEM («allora niente»): non compatibili in TX con WSJT-X/MSHV/JTDX | da fare | `tools/ldpc_compare/` (nuovo), `lib/ldpcsim128_90.f90`, `lib/ft8/ldpcsim174_91.f90`, `lib/osd128_90.f90`, `lib/ft8/osd174_91.f90` |
+| 76 | Valutazione LDPC(128,90) (MSK144, 77 bit + CRC13) contro LDPC(174,91) (FT8/FT4, 77 bit + CRC14) — IC8TEM 8/12: «inserisci un commit per valutare la differenza tra LDPC(128,90) contro LDPC(174,91)». Banco con i due simulatori gia' presenti (`lib/ldpcsim128_90.f90`, `lib/ft8/ldpcsim174_91.f90`): stessa griglia di Eb/N0, BP e BP+OSD (profondita' 0-3), probabilita' di decodifica, falsi decodificati e tempo di CPU per parola; conversione in SNR su 2500 Hz per un frame MSK144 (128 bit a 2000 baud = 64 ms + sync) e per un ipotetico frame MSK144 con 174 bit (87 ms + sync): guadagno di codifica contro durata del ping necessaria. Risultato in un rapporto (tabella + grafico) in `docs/`, nessun cambio al protocollo in aria. Codici LDPC intermedi (144,90), (160,90), a strati per un modo NBMODES nuovo: discussi 8/12 15:32-15:35, CHIUSI da IC8TEM («allora niente»): non compatibili in TX con WSJT-X/MSHV/JTDX | FATTA 8/12 (ramo locale `banco-25-27-76`): rapporto `docs/LDPC-128-90-vs-174-91.md`. Il (174,91) guadagna 0,3-0,5 dB a parita' di Eb/N0 e circa 1,7 dB a parita' di SNR in 2500 Hz (frame 95 ms contro 72); sui ping che si spengono il vantaggio va da 0,5 dB (τ 10 ms) a 1,5 dB (τ 200 ms), sui ping «a scalino» fra 72 e 95 ms decodifica solo il (128,90). Falsi dal rumore con OSD: (128,90) 24, (174,91) 8 su 50000x4; con BP nessuno. Nessun cambio in aria, nessun file di `lib/` toccato | `tools/ldpc_compare/` (nuovo), `lib/ldpcsim128_90.f90`, `lib/ft8/ldpcsim174_91.f90`, `lib/osd128_90.f90`, `lib/ft8/osd174_91.f90` |
 | 71 | Versione 1.5.0: numero di versione, note di rilascio, traduzioni delle stringhe nuove nelle 20 lingue, manuale it/en (capitolo «Novità 1.5.0»), compilazione CI senza pubblicare | da fare per ultima | `.github/workflows/nbmodes-collaudo.yml`, `manual/manuale-*.md` |
 
 Bozzetti salvati l'8/12 (ricostruiti da quelli mostrati in chat): `docs/bozzetti/MSHV-approvato.*` (voce 67),
@@ -207,9 +207,9 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
 | 20 | ~~Margini vuoti ai lati di Attività di banda~~ FATTA 8/12 (cloud-claude): margini laterali del corpo 6 px (4 con la fascia compatta) invece di 16/12 — **in compilazione**, collaudo a vista | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
 | 21 | ~~C15: fonte secondaria dei locatori VHF (vhf.csv)~~ FATTA 8/12: vhf.csv (solo univoci) messo dentro il CALL3.TXT installato col programma, insieme ai locatori fissi dei log di IC8TEM e al call3.txt di JTDX — **compilata nella 1.4.2** | media | `CALL3.TXT`, `widgets/NbmCall3.cpp` `merge` |
-| 25 | F2 Doppler EME: confronto numerico con MSHV-IC8TEM | media | `widgets/astro.cpp` `astroUpdate`, `tests/unit/common/test_astro.cpp` |
+| 25 | ~~F2 Doppler EME: confronto numerico con MSHV-IC8TEM~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_astro` confronta il Doppler di NBMODES (JPL) con le funzioni astro di MSHV-IC8TEM (3 date, 4 DX, 144/432/1296/10368 MHz) e con un terzo calcolo (SLALIB senza JPL). NBMODES = SLALIB entro 0,4 Hz/GHz; MSHV si stacca fino a 3,8 Hz/GHz (40 Hz a 10 GHz): e' la formula approssimata `moon2` di MSHV, NBMODES non si corregge. Metodi Full/CFOM/On DX Echo uguali; differenze volute fissate (Call DX, On DX Echo non congelato, Own Echo senza Tx Shift: **da decidere IC8TEM**). In aria nulla cambia | media | `widgets/astro.cpp` `Astro::dopplerCorrection`, `tests/unit/common/test_astro.cpp` |
 | 26 | ~~F3 Tx Shift fino a ±999,999 MHz~~ FATTA 8/12 (cloud-claude): passi di 1 kHz, frequenza di TX vera al posto di «N/A Tx Shift!» — **in compilazione**, collaudo a vista (EME) | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
-| 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
+| 27 | ~~F4 collaudo automatico Echo/CFOM e Q65-60D~~ FATTA 8/12 (ramo locale `banco-25-27-76`): `test_echo_cfom` (eco simulata con CFOM, Own Echo, senza correzione, media di 5 periodi) e `test_q65_60d_eme` (periodo Q65-60D da genq65 a -20 dB, spread 10 e 40 Hz, +37 Hz di Doppler, decoder vero; solo rumore = niente). **Trovato**: con CFOM e radio a passi di 100 Hz (o 10 Hz) l'eco si perde: MainWindow passa nDop = 0 e il resto dell'arrotondamento (-45 / -15 Hz; negativi arrotondati verso lo zero) esce dalla finestra di avecho. Correzione proposta, non fatta (tocca `widgets/mainwindow.cpp`): nDop = resto | media | `tests/unit/echo/test_echo_cfom.f90`, `tests/unit/q65/test_q65_60d_eme.f90`; correzione proposta in `widgets/mainwindow.cpp` (blocco Echo, `astroUpdate`) |
 | 28 | ~~V1 impostazioni che non perdono chiavi (verifica)~~ FATTA 7/12 (`test_nbm_settings_keep_keys`) — **in compilazione 8/12** | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
 | 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere — resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
@@ -784,6 +784,17 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   sono).
 - **Prova**: QtTest con data e due locatori fissi, 5 metodi (Full Doppler, Own Echo, CFOM, On DX Echo, Call DX).
 - **Dimensione**: media.
+- **Esito 8/12 (FATTA, ramo locale `banco-25-27-76`)**: numeri MSHV-IC8TEM presi compilando da sole le sue funzioni astro
+  (`hvastrodataw.cpp`: astro, MoonDop, moon2) fuori dal repository; in `test_astro` 48 righe fisse (2026-12-08 12:00,
+  2027-03-21 18:30, 2026-06-15 03:15; JN70ES contro FN42LL, PM95VQ, QF56OD, KP20LE; 144, 432, 1296, 10368 MHz).
+  Scarto NBMODES-MSHV: entro 1 Hz a 144 MHz, fino a 3,8 Hz per GHz (38-40 Hz a 10368 MHz, circa 0,5 m/s di velocita'
+  radiale). Terzo calcolo, NBMODES senza file JPL (SLALIB `sla_DMOON`): uguale a JPL entro 0,4 Hz per GHz. Quindi lo
+  scarto e' della formula approssimata `moon2` di MSHV (Luna di bassa precisione, derivata a 100 s); NBMODES non si
+  corregge. Metodi: le due switch di `astroUpdate` stanno in `Astro::dopplerCorrection` (stesse righe); Full Doppler,
+  CFOM, On DX Echo e «nessuno» danno gli stessi RX/TX di `HvAstroDataW::ComputeDoppler` (entro 1 Hz della divisione
+  intera); differenze volute fissate in `doppler_methods_differences_from_mshv`: Call DX (NBMODES come WSJT-X: RX sullo
+  sked, TX = -eco propria; MSHV sposta lo sked e fa On DX Echo), On DX Echo (MSHV congela l'eco del DX a inizio QSO,
+  NBMODES la ricalcola), Own Echo senza Tx Shift in NBMODES (MSHV lo aggiunge) — **da decidere IC8TEM**.
 
 ### 26. F3 Tx Shift fino a ±999,999 MHz
 - **Fonte**: «fino a +/-999,999 MHz a passi di 1 kHz come MSHV-IC8TEM … va mostrata la frequenza di trasmissione
@@ -803,6 +814,17 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   in `widgets/NbmCollaudo.cpp`.
 - **Prova**: eco simulata e WAV Q65-60D generato.
 - **Dimensione**: media.
+- **Esito 8/12 (FATTA, ramo locale `banco-25-27-76`)**: `test_echo_cfom` (eco simulata a 1500 Hz + resto Doppler,
+  rumore e allargamento, passata ad `avecho` con nDop come in MainWindow): CFOM, Own Echo e nessuna correzione trovano
+  l'eco (dfreq entro 3 Hz, nqual 9-10); a -23 dB un periodo non basta (nqual 0), la media di 5 si' (nqual 4).
+  `test_q65_60d_eme`: periodo da 60 s fatto con `genq65`, sottomodo D, -20 dB in 2500 Hz, spread 10 e 40 Hz, +37 Hz di
+  Doppler, decoder Q65 vero: decodifica giusta (f 1036,7 Hz, snr -21); solo rumore: niente. Le prove esistenti (echo,
+  q65, `test_operating_frequency` con `cfomCorrectionDeferredDuringStopTail`) passano. **Trovato un difetto**: con CFOM e
+  radio a passi di 100 Hz (anche 10 Hz) l'eco si perde (nqual 0): `MainWindow::astroUpdate` arrotonda RX e TX
+  (i negativi verso lo zero: -4972 -> -4960 a passi di 10 Hz) e il blocco Echo passa nDop = 0 con CFOM, cosi' il resto
+  (-45 Hz / -15 Hz) esce dalla finestra di `echo_snr`. Con il resto in nDop l'eco torna (provato). Correzione proposta,
+  non fatta perche' tocca `widgets/mainwindow.cpp`: con CFOM nDop = TX + eco propria - RX arrotondati, e arrotondamento
+  simmetrico per i negativi. Il collaudo al primo avvio (`widgets/NbmCollaudo.cpp`) non e' stato toccato.
 
 ### 28. V1 impostazioni che non perdono le chiavi che non conoscono (verifica)
 - **Fonte**: «DA VERIFICARE: QSettings di WSJT-X le conserva gia'; controllare i file propri NBM che si riscrivono
