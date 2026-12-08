@@ -20,8 +20,10 @@ namespace nbm
   {
     inline int padding (QString const& head) {return head.indexOf (QLatin1Char (' ')) > 4 ? 2 : 0;}
 
-    // un solo spazio fra dB e DT (solo col DT positivo: col segno meno i due campi si toccherebbero) e dopo il
-    // segno del modo. Torna i pezzi tolti: 1 = spazio prima del DT, 2 = spazio dopo il modo (0 = riga non di WSJT-X)
+    // un solo spazio dopo il segno del modo. Torna i pezzi tolti: 2 = spazio dopo il modo (0 = riga non di WSJT-X);
+    // 1 (spazio prima del DT) non si toglie piu' ma expand () lo capisce ancora per le righe gia' scritte.
+    // IC8TEM-Claude (8/12, IC8TEM: «serve ritornare ad uno spazio in più per tenere conto del DT negativo»): lo
+    // spazio fra dB e DT resta sempre, cosi' il DT positivo e quello negativo stanno nella stessa colonna
     inline int compactHeader (QString * head)
     {
       int const p = padding (*head);
@@ -29,10 +31,8 @@ namespace nbm
       if (head->size () <= b + 1 || head->at (a) != QLatin1Char (' ') || head->at (a - 1) == QLatin1Char (' ')
           || head->at (b) != QLatin1Char (' ') || head->at (b - 1) != QLatin1Char (' ') || head->at (b + 1) == QLatin1Char (' '))
         return 0;
-      int mask = 2;
       head->remove (b, 1);
-      if (head->at (a + 1) == QLatin1Char (' ')) {head->remove (a, 1); mask |= 1;}
-      return mask;
+      return 2;
     }
 
     // la riga compattata torna nelle colonne di WSJT-X (per DecodedText)
@@ -54,7 +54,9 @@ namespace nbm
 
     // line: riga come la prepara DisplayText (messaggio, poi nbsp e le aggiunte: paese, ✓PSK, ⊘ CQ…);
     // lotw: pallino LoTW nel carattere di controllo
-    inline Styled style (QString const& line, bool lotw)
+    // column: colonna (nelle colonne di WSJT-X) del separatore prima del pallino: 44 = 22 caratteri di messaggio,
+    // quanti ne servono a quasi tutti i messaggi standard (piu' l'allineamento scelto in Impostazioni)
+    inline Styled style (QString const& line, bool lotw, int column = 44)
     {
       static QRegularExpression const hintRe {
         QStringLiteral (R"(\s+((?:a[0-9]|q[0-9][0-9]?|d|\(L\))(?:\s+(?:a[0-9]|q[0-9][0-9]?|d|\(L\)))*)\s*$)")};
@@ -84,8 +86,10 @@ namespace nbm
         }
       head = head.trimmed ();
       out.compact = compactHeader (&head);
-      // il carattere di controllo in colonna, come JTDX: il messaggio occupa 37 caratteri (larghezza di WSJT-X)
-      int const width = (out.compact ? 20 : 22) + padding (head) + 37;   // stessa colonna anche col DT negativo
+      // il carattere di controllo in colonna, come JTDX
+      // IC8TEM-Claude (8/12, IC8TEM: «serve riaccorciare lo spazio tra il testo della decodifica ed il pallino»): 22 caratteri
+      // di messaggio e non piu' 37; i messaggi piu' lunghi spingono il pallino a destra
+      int const width = column - (out.compact ? 1 : 0) + padding (head);
       if (head.size () < width) head = head.leftJustified (width, QLatin1Char (' '));
       out.text = head + QChar::Nbsp;
       out.marker = out.text.size ();
