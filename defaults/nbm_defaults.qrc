@@ -1,7 +1,5 @@
 <!DOCTYPE RCC><RCC version="1.0">
 <qresource prefix="/nbm/defaults">
   <file>nbmodes-defaults.ini</file>
-  <file>call3-fissi.txt</file>
-  <file>vhf.csv</file>
 </qresource>
 </RCC>
