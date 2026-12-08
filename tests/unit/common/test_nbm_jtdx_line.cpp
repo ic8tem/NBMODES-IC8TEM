@@ -66,6 +66,15 @@ private Q_SLOTS:
     st = style (QStringLiteral ("075430 -12  0.1 1484 ~  CQ LZ2ZD KN23") + QChar::Nbsp + QStringLiteral ("a7 (L) Bulgaria"), false);
     QVERIFY (st.text.endsWith (QStringLiteral ("Bulgaria a7 (L)")));
   }
+  // 8/12: «il pallino nel primo carattere utile dopo il rigo grigio»
+  void markerAfterPeriodLine ()
+  {
+    QString const sep = QStringLiteral ("------ 2026-12-08 - 07:54:30 UTC - 10m - FT8 ------");
+    auto const st = style (QStringLiteral ("075430 -12  0.1 1484 ~  CQ LZ2ZD KN23"), false, 44, sep.size ());
+    QCOMPARE (st.marker, sep.size ());
+    QCOMPARE (st.text.at (st.marker - 1), QChar::Nbsp);
+    QVERIFY (st.text.startsWith (QStringLiteral ("075430 -12  0.1 1484 ~ CQ LZ2ZD KN23")));
+  }
   // DT positivo e negativo: messaggio e pallino nella stessa colonna
   void sameColumnWithNegativeDt ()
   {
