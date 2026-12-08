@@ -2069,7 +2069,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     volRow->addWidget (mk.msBar);
     volRow->addSpacing (14);
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
-    volRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
+    // IC8TEM-Claude (8/12, IC8TEM: «correggi alla lettera»): etichetta, cursore e valore in un gruppo, cosi'
+    // con i volumi in colonna (a destra di Tx1-Tx6, nbmSetCardCompact) ognuno resta su una riga sola
+    auto * rxGrp = new QHBoxLayout;
+    rxGrp->setSpacing (8);
+    auto * rxLabel = label (tr ("Vol RX"), "nbmMuted", qso);
+    rxGrp->addWidget (rxLabel);
+    volRow->addLayout (rxGrp);
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
@@ -2092,13 +2098,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
       });
     applyGain (mk.rxGain->value ());
-    volRow->addWidget (mk.rxGain);
-    volRow->addWidget (mk.rxGainValue);
+    rxGrp->addWidget (mk.rxGain);
+    rxGrp->addWidget (mk.rxGainValue);
+    QLabel * agcLabel {nullptr};
     // AGC (ripiego): attenuazione RX in software 0…−80 dB, memorizzata per banda, quando l'AGC della
     // radio non si abbassa via CAT. Slider orizzontale accanto a Vol RX; ricaricato al cambio banda.
     {
       volRow->addSpacing (10);
-      volRow->addWidget (label (tr ("AGC"), "nbmMuted", qso));
+      auto * agcGrp = new QHBoxLayout;
+      agcGrp->setSpacing (8);
+      agcLabel = label (tr ("AGC"), "nbmMuted", qso);
+      agcGrp->addWidget (agcLabel);
+      volRow->addLayout (agcGrp);
       auto * atten = new QSlider {Qt::Horizontal, qso};
       atten->setRange (-80, 0);
       atten->setPageStep (10);
@@ -2127,8 +2138,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       connect (atten, &QSlider::sliderReleased, this, [this] {
           LOG_INFO ("AGC (attenuazione RX software): " << m_nbmRxAtten->value () << " dB");
         });
-      volRow->addWidget (atten);
-      volRow->addWidget (attenValue);
+      agcGrp->addWidget (atten);
+      agcGrp->addWidget (attenValue);
     }
 
     detach (ui->label);
@@ -2164,6 +2175,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     txGrp->addWidget (txSpin);
     volRow->addLayout (txGrp);
     mk.volTxGrp = txGrp;
+    // in colonna i cursori partono tutti dalla stessa linea: etichette larghe quanto la piu' lunga
+    {
+      int lw = 0;
+      for (QLabel * l : {rxLabel, agcLabel, ui->label}) if (l) lw = std::max (lw, l->sizeHint ().width ());
+      for (QLabel * l : {rxLabel, agcLabel, ui->label}) if (l) l->setMinimumWidth (lw);
+    }
     volRow->addStretch (1);
     Q_UNUSED (bigRow);
   }
@@ -5923,32 +5940,51 @@ void MainWindow::nbmSetCardCompact (int level)
   if (!mk.qsoCard || !mk.bottomV || !mk.bigRow || !mk.volW || !mk.infoRowW) return;
   level = std::max (0, std::min (3, level));
   auto * vol = mk.volW.data ();
-  bool const volBelow = level >= 1;
-  if (volBelow == (mk.bigRow->indexOf (vol) >= 0))
+  // IC8TEM-Claude (8/12, IC8TEM: «correggi alla lettera», schermata con la riga dei volumi spostata nel riquadro
+  // rosso): quando i volumi non stanno accanto ai pulsanti grandi vanno in colonna a destra di Tx1-Tx6 (riga
+  // nbmQsoInfoRow, prima dello strumento), non piu' su una riga propria sotto i pulsanti. In WSPR quella riga e'
+  // nascosta: li' restano sotto i pulsanti come prima.
+  //   0 = accanto ai pulsanti grandi, 1 = sotto i pulsanti (solo WSPR), 2 = a destra di Tx1-Tx6
+  int const want = level < 1 ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
+  int const now = mk.bigRow->indexOf (vol) >= 0 ? 0
+                : (mk.infoRowLayout && mk.infoRowLayout->indexOf (vol) >= 0) ? 2 : 1;
+  if (want != now)
     {
       bool const hidden = vol->isHidden ();
-      if (volBelow)
+      if (now == 0) mk.bigRow->removeWidget (vol);
+      else if (now == 1) mk.bottomV->removeWidget (vol);
+      else mk.infoRowLayout->removeWidget (vol);
+      if (want == 0)
         {
-          mk.bigRow->removeWidget (vol);
-          int at = mk.bottomV->count ();
-          for (int i = 0; i < mk.bottomV->count (); ++i)
-            if (mk.bottomV->itemAt (i)->layout () == mk.bigRow) at = i + 1;
-          mk.bottomV->insertWidget (at, vol, 0);
-          if (mk.volGap) mk.volGap->changeSize (0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
-        }
-      else
-        {
-          mk.bottomV->removeWidget (vol);
           mk.bigRow->insertWidget (std::max (0, mk.bigRow->count () - 1), vol, 1);   // prima del riempitivo finale
           if (mk.volGap) mk.volGap->changeSize (16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
         }
+      else
+        {
+          if (mk.volGap) mk.volGap->changeSize (0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+          if (want == 1)
+            {
+              int at = mk.bottomV->count ();
+              for (int i = 0; i < mk.bottomV->count (); ++i)
+                if (mk.bottomV->itemAt (i)->layout () == mk.bigRow) at = i + 1;
+              mk.bottomV->insertWidget (at, vol, 0);
+            }
+          else
+            {
+              int at = mk.infoRowLayout->indexOf (ui->controls_stack_widget);
+              at = at < 0 ? mk.infoRowLayout->count () : at + 1;
+              mk.infoRowLayout->insertWidget (at, vol, 0, Qt::AlignTop);
+            }
+        }
+      if (mk.volRow) mk.volRow->setDirection (want == 2 ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
       vol->setVisible (!hidden);
       mk.bigRow->invalidate ();
+      if (mk.infoRowLayout) mk.infoRowLayout->invalidate ();
     }
   // Vol TX sulla seconda riga dei volumi
   if (mk.volRow && mk.volRow2 && mk.volTxGrp)
     {
-      bool const split = level >= 2;
+      bool const split = level >= 2 && want == 1;   // in colonna ogni volume ha gia' la sua riga
       bool const inRow2 = mk.volRow2->indexOf (mk.volTxGrp) >= 0;
       if (split != inRow2)
         {
@@ -7174,8 +7210,11 @@ void MainWindow::nbmBuildWsprPanels ()
       mk.wsprLevel->setMaximumWidth (80);
       auto * lr = mk.volRow ? mk.volRow : mk.bigRow;   // livello con i volumi, sotto i pulsanti
       lr->insertSpacing (lr->count () - 1, 10);
-      lr->insertWidget (lr->count () - 1, mk.wsprLevelLabel);
-      lr->insertWidget (lr->count () - 1, mk.wsprLevel);
+      auto * lvGrp = new QHBoxLayout;   // IC8TEM-Claude (8/12): una riga sola anche coi volumi in colonna
+      lvGrp->setSpacing (8);
+      lvGrp->addWidget (mk.wsprLevelLabel);
+      lvGrp->addWidget (mk.wsprLevel);
+      lr->insertLayout (lr->count () - 1, lvGrp);
       mk.wsprLevelLabel->hide ();
       mk.wsprLevel->hide ();
     }
@@ -7265,6 +7304,7 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
       if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
       if (mk.infoRowW) mk.infoRowW->setVisible (!wspr);   // IC8TEM-Claude (4/12, layout 1.3.13): info e Tx1-Tx6 sempre nella riga in alto
+      nbmSetCardCompact (mk.compact);   // IC8TEM-Claude (8/12): i volumi lasciano (o riprendono) la colonna accanto a Tx1-Tx6
       if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
       if (mk.asideScroll) mk.asideScroll->updateGeometry ();   // IC8TEM-Claude (4/12, layout 1.3.13)
       // IC8TEM-Claude (5/12, colonna destra): nuovo minimo della colonna, larghezza ricontrollata
