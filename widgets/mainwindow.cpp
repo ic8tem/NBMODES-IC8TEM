@@ -2450,6 +2450,8 @@ MainWindow::~MainWindow()
   m_footswitch.stop ();
   m_config.set_frequency_activity_provider ({});
   PerformanceTrace::Phase destructor {"mainwindow.destructor_body"};
+  // IC8TEM-Claude (8/12, O9): lo spettro dentro la finestra (disposizione MSHV) esce prima che i suoi genitori lo cancellino
+  if (m_wideGraph && m_wideGraph->nbmEmbedded ()) m_wideGraph->nbmSetHost (nullptr, false);
   // wav12 shares FFT state that main() releases after this window is destroyed.
   {
     PerformanceTrace::Phase wav_load_wait {"wav_load.shutdown_wait"};

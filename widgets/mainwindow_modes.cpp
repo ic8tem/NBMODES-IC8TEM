@@ -65,6 +65,8 @@ bool MainWindow::configureMode (QString const& mode)
   bool const ok = configureModeSetup (mode);
   if (ok && oldFamily != newFamily)
     QTimer::singleShot (0, this, [this, newFamily] {nbmRestoreFamilyWindows (newFamily);});
+  // IC8TEM-Claude (8/12, O9): disposizione MSHV, display MS o waterfall nella finestra secondo il modo nuovo
+  if (ok) QTimer::singleShot (0, this, [this] {nbmMshvSyncContent ();});
   return ok;
 }
 

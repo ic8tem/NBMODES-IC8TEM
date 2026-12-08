@@ -33,6 +33,7 @@
 #include "NbmGridWindow.hpp"
 #include "NbmSysStats.hpp"
 #include "NbmJtdx.hpp"
+#include "NbmMshv.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
 #include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
@@ -624,6 +625,10 @@ struct MainWindow::NbmMockup
   bool mshvView {false};                   // NBM/Layout/Mshv
   QPointer<QWidget> mshvTop;               // contenitore del display MS (fra la fascia e le pillole)
   bool pingWasOpen {false};                // il display MS era aperto in una finestra sua prima di entrare
+  // IC8TEM-Claude (8/12, O9): misure dello spettro prima di entrare nella finestra; margini e spaziature tolti
+  int wfMinH {0}, wfMaxH {QWIDGETSIZE_MAX};
+  struct Tight {QPointer<QLayout> l; QMargins m; int hs {-1}, vs {-1};};
+  QList<Tight> tight;
   QPointer<QAction> viewNormalAct;         // Vista › Disposizione finestra: Normale / Compatta / MSHV
   QPointer<QAction> viewCompactAct;
   QPointer<QAction> viewMshvAct;
@@ -3995,6 +4000,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
       QTimer::singleShot (6000, this, [this] {nbmJtdxParallel (true, false);});
   }
+  // IC8TEM-Claude (8/12, osservazione O9): MSHV in parallelo, gemella della voce qui sopra (copia senza CAT ne' PTT)
+  {
+    m_nbmMshvAct = new QAction {tr ("MSHV in parallel (comparison)"), this};
+    m_nbmMshvAct->setObjectName (QStringLiteral ("nbmActMshvParallel"));
+    m_nbmMshvAct->setCheckable (true);
+    m_nbmMshvAct->setToolTip (tr ("Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close"));
+    connect (m_nbmMshvAct, &QAction::triggered, this, [this] (bool on) {nbmMshvParallel (on, true);});
+    if (m_settings->value ("NBM/MshvParallel", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (7000, this, [this] {nbmMshvParallel (true, false);});
+  }
 
   // barra di stato di WSJT-X tolta definitivamente: stato RX/TX, ultimo TX, avanzamento del
   // periodo, watchdog, potenza e ROS sono nel riquadro Stato (aggiornato ogni 500 ms)
@@ -4273,7 +4289,11 @@ void MainWindow::nbmApplyTooltips ()
                   QAction * a = id == QLatin1String ("mshv") ? m_nbmMock->viewMshvAct.data ()
                       : id == QLatin1String ("compact") ? m_nbmMock->viewCompactAct.data ()
                       : id == QLatin1String ("jtdx") ? m_nbmMock->viewJtdxAct.data ()
-                      : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data () : nullptr;
+                      : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data ()
+                      // O9: anche il modo, per vedere lo spettro o il display MS nella disposizione MSHV
+                      : id == QLatin1String ("ft8") ? ui->actionFT8
+                      : id == QLatin1String ("ft4") ? ui->actionFT4
+                      : id == QLatin1String ("msk144") ? ui->actionMSK144 : nullptr;
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
                 });
@@ -5284,37 +5304,20 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           auto * top = new QWidget {ui->centralWidget};
           top->setObjectName ("nbmMshvTop");
           auto * l = new QVBoxLayout {top};
-          l->setContentsMargins (6, 2, 6, 2);
+          l->setContentsMargins (0, 0, 0, 0);   // O9: bordi a zero come MSHV
           l->setSpacing (0);
           ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (mk.compactBar) + 1, top, 0);
           mk.mshvTop = top;
         }
-      nbmEnsurePingDisplay ();
-      if (m_nbmPing && !m_nbmPing->embedded ())
-        {
-          mk.pingWasOpen = m_nbmPing->isVisible ();
-          m_nbmPing->hide ();
-          m_nbmPing->setParent (mk.mshvTop, Qt::Widget);
-          mk.mshvTop->layout ()->addWidget (m_nbmPing);
-          m_nbmPing->setEmbedded (true);
-          m_nbmPing->show ();
-        }
+      if (changed && m_nbmPing && !m_nbmPing->embedded ()) mk.pingWasOpen = m_nbmPing->isVisible ();
+      nbmMshvSyncContent ();   // O9: display MS nei modi MS, waterfall di WSJT-X/JTDX negli altri
       mk.mshvTop->show ();
     }
   else
     {
-      if (m_nbmPing && m_nbmPing->embedded ())
-        {
-          if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (m_nbmPing);
-          m_nbmPing->hide ();
-          m_nbmPing->setEmbedded (false);
-          m_nbmPing->setParent (this, Qt::Window);
-          m_nbmPing->resize (1240, 880);
-          auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
-          if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
-          if (mk.pingWasOpen) m_nbmPing->showNormal ();
-          mk.pingWasOpen = false;
-        }
+      nbmMshvSyncContent ();   // tutti e due tornano finestre a se'
+      if (changed && m_nbmPing && !m_nbmPing->embedded () && mk.pingWasOpen) m_nbmPing->showNormal ();
+      mk.pingWasOpen = false;
       if (mk.mshvTop) mk.mshvTop->hide ();
     }
   nbmApplyCompact (mk.compactView);   // parti in comune con la vista compatta: barra dei menu, fascia, colonna destra
@@ -5343,7 +5346,8 @@ void MainWindow::nbmApplyMshvLayout (bool on)
         });
     }
   if (changed)
-    LOG_INFO ("Disposizione MSHV " << (on ? "applicata: fascia in alto, display MS nella finestra, decodifiche affiancate"
+    LOG_INFO ("Disposizione MSHV " << (on ? (nbmIsMsMode () ? "applicata: fascia in alto, display MS nella finestra, decodifiche affiancate"
+                                                            : "applicata: fascia in alto, waterfall nella finestra, decodifiche affiancate")
                                          : "tolta: finestra normale"));
 }
 
@@ -5656,6 +5660,7 @@ void MainWindow::nbmApplyCompact (bool on)
   auto& mk = *m_nbmMock;
   bool const changed = mk.compactView != on;
   mk.compactView = on;
+  if (!mk.mshvView) nbmMshvTighten (ui->centralWidget, false);   // O9: prima le misure di prima, poi quelle della vista
   if (mk.compactAct && mk.compactAct->isChecked () != on)
     {
       QSignalBlocker b {mk.compactAct.data ()};
@@ -5819,6 +5824,130 @@ void MainWindow::nbmApplyCompact (bool on)
   nbmFillCompactCombos (false);
   nbmRefreshCompactBar ();
   nbmRefreshMockup ();        // scheda Multi Answer o riquadro piccolo
+  // IC8TEM-Claude (8/12, O9): nella disposizione MSHV margini e spaziature a zero (anche dopo che la disposizione delle
+  // decodifiche si e' assestata); fuori si rimettono come erano
+  if (mk.mshvView) nbmMshvTighten (ui->centralWidget, true);
+  if (mk.mshvView)
+    QTimer::singleShot (400, this, [this] {if (m_nbmMock && m_nbmMock->mshvView) nbmMshvTighten (ui->centralWidget, true);});
+}
+
+// IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «tutti i bordi vari devono essere azzerati come spessori, di modo da
+// recuperare spazio nella finestra, come avviene per mshv»): ogni layout sotto root perde i margini e tiene al piu' 2
+// pixel fra un elemento e l'altro; le misure di prima restano in memoria e tornano con on = false (solo quelle dei layout
+// sotto root: lo spettro o il display MS che escono dalla finestra si riprendono le loro)
+void MainWindow::nbmMshvTighten (QWidget * root, bool on)
+{
+  if (!m_nbmMock || !root) return;
+  auto& mk = *m_nbmMock;
+  auto under = [root] (QLayout * l) {
+      for (QWidget * w = l ? l->parentWidget () : nullptr; w; w = w->parentWidget ())
+        if (w == root) return true;
+      return false;
+    };
+  if (!on)
+    {
+      for (int i = mk.tight.size () - 1; i >= 0; --i)
+        {
+          auto& t = mk.tight[i];
+          if (t.l && !under (t.l)) continue;
+          if (t.l)
+            {
+              t.l->setContentsMargins (t.m);
+              if (auto * g = qobject_cast<QGridLayout *> (t.l.data ())) {g->setHorizontalSpacing (t.hs); g->setVerticalSpacing (t.vs);}
+              else t.l->setSpacing (t.hs);
+            }
+          mk.tight.removeAt (i);
+        }
+      return;
+    }
+  QList<QLayout *> all = root->findChildren<QLayout *> ();
+  if (root->layout () && !all.contains (root->layout ())) all.prepend (root->layout ());
+  int n = 0;
+  for (auto * l : all)
+    {
+      bool known = false;
+      for (auto const& t : mk.tight) if (t.l == l) {known = true; break;}
+      if (!known)
+        {
+          MainWindow::NbmMockup::Tight t;
+          t.l = l;
+          t.m = l->contentsMargins ();
+          if (auto * g = qobject_cast<QGridLayout *> (l)) {t.hs = g->horizontalSpacing (); t.vs = g->verticalSpacing ();}
+          else t.hs = l->spacing ();
+          mk.tight << t;
+          ++n;
+        }
+      auto tighter = [] (int s) {return s < 0 ? 2 : std::min (s, 2);};
+      if (l->contentsMargins () != QMargins {}) l->setContentsMargins (0, 0, 0, 0);
+      if (auto * g = qobject_cast<QGridLayout *> (l))
+        {
+          g->setHorizontalSpacing (tighter (g->horizontalSpacing ()));
+          g->setVerticalSpacing (tighter (g->verticalSpacing ()));
+        }
+      else if (l->spacing () != tighter (l->spacing ())) l->setSpacing (tighter (l->spacing ()));
+    }
+  if (n) LOG_INFO ("Disposizione MSHV: margini a zero e spaziature a 2 pixel in " << n << " layout nuovi (" << all.size () << " in tutto)");
+}
+
+// IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «in ft8 ft4 lo stile di grafica mshv mette lo spettrogramma del
+// meteor scatter e non implementa il waterfall a cascata verticale tipico di wsjtx e jtdx. questo deve essere interno
+// alla finestra»): nella disposizione MSHV il display MS sta nella finestra solo nei modi meteor scatter; negli altri
+// (FT8, FT4, ...) ci sta lo spettro di WSJT-X/JTDX. Si richiama entrando/uscendo e a ogni cambio di modo.
+void MainWindow::nbmMshvSyncContent ()
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  bool const in = mk.mshvView && mk.mshvTop;
+  bool const ms = nbmIsMsMode ();
+  if (!in && !(m_nbmPing && m_nbmPing->embedded ()) && !(m_wideGraph && m_wideGraph->nbmEmbedded ())) return;
+  // display MS
+  if (in && ms)
+    {
+      nbmEnsurePingDisplay ();
+      if (m_nbmPing && !m_nbmPing->embedded ())
+        {
+          m_nbmPing->hide ();
+          m_nbmPing->setParent (mk.mshvTop, Qt::Widget);
+          mk.mshvTop->layout ()->addWidget (m_nbmPing);
+          m_nbmPing->setEmbedded (true);
+          m_nbmPing->show ();
+          nbmMshvTighten (m_nbmPing, true);
+        }
+    }
+  else if (m_nbmPing && m_nbmPing->embedded ())
+    {
+      nbmMshvTighten (m_nbmPing, false);
+      if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (m_nbmPing);
+      m_nbmPing->hide ();
+      m_nbmPing->setEmbedded (false);
+      m_nbmPing->setParent (this, Qt::Window);
+      m_nbmPing->resize (1240, 880);
+      auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
+      if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
+    }
+  // spettro (waterfall)
+  if (m_wideGraph)
+    {
+      if (in && !ms && !m_wideGraph->nbmEmbedded ())
+        {
+          mk.wfMinH = m_wideGraph->minimumHeight ();
+          mk.wfMaxH = m_wideGraph->maximumHeight ();
+          m_wideGraph->nbmSetHost (mk.mshvTop);
+          int const h = std::max (240, height () / 3);
+          m_wideGraph->setMinimumHeight (std::min (180, h));
+          m_wideGraph->setMaximumHeight (h);
+          nbmMshvTighten (m_wideGraph.data (), true);
+        }
+      else if (!(in && !ms) && m_wideGraph->nbmEmbedded ())
+        {
+          nbmMshvTighten (m_wideGraph.data (), false);
+          m_wideGraph->setMinimumHeight (mk.wfMinH);
+          m_wideGraph->setMaximumHeight (mk.wfMaxH);
+          m_wideGraph->nbmSetHost (nullptr, !mk.mshvView);   // cambio di modo dentro la MSHV: la finestra non si riapre
+        }
+    }
+  LOG_INFO ("Disposizione MSHV: nella finestra " << (!in ? "niente (finestre a se')" : ms ? "il display MS" : "lo spettro (waterfall)")
+            << " - modo " << m_mode.toStdString ());
 }
 
 // IC8TEM-Claude (7/12, voce 17, IC8TEM: «pillola EME nelle bande: attiva solo Q65 e JT65 e toglie l'airscatter»).
@@ -10135,6 +10264,7 @@ void MainWindow::nbmSaveFamilyWindows (QString const& family)
   for (auto const& w : windows)
     {
       if (!w.second) continue;
+      if (w.second == m_wideGraph.data () && m_wideGraph->nbmEmbedded ()) continue;   // O9: e' dentro la finestra
       m_settings->setValue ("NBM/Windows/" + family + "/" + w.first + "Visible", w.second->isVisible ());
       if (w.second->isVisible ())
         {
@@ -10154,6 +10284,7 @@ void MainWindow::nbmRestoreFamilyWindows (QString const& family)
   for (auto const& w : windows)
     {
       if (!w.second) continue;
+      if (w.second == m_wideGraph.data () && m_wideGraph->nbmEmbedded ()) continue;   // O9: e' dentro la finestra
       auto const key = "NBM/Windows/" + family + "/" + w.first;
       if (!m_settings->contains (key + "Visible")) continue;
       bool const visible = m_settings->value (key + "Visible").toBool ();
@@ -10778,6 +10909,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
     auto const full = d.string ();
     LOG_INFO ("RX " << m_mode.toStdString () << ": " << full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ().toStdString ());
     if (m_nbmJtdx && m_nbmJtdx->running ()) m_nbmJtdx->addNbm (key, full);
+    if (m_nbmMshvCmp && m_nbmMshvCmp->running ()) m_nbmMshvCmp->addNbm (key, full);   // O9
   }
   // N8: avviso tropo/Es dalle decodifiche ricevute (solo FT8/FT4, solo le bande con soglia)
   if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData)
@@ -10834,6 +10966,11 @@ void MainWindow::nbmDecodeStatsDone ()
     {
       auto const period = m_nbmStatKey;
       QTimer::singleShot (6000, this, [this, period] {if (m_nbmJtdx) m_nbmJtdx->comparePeriod (period);});
+    }
+  if (m_nbmMshvCmp && m_nbmMshvCmp->running ())
+    {
+      auto const period = m_nbmStatKey;
+      QTimer::singleShot (6000, this, [this, period] {if (m_nbmMshvCmp) m_nbmMshvCmp->comparePeriod (period);});
     }
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.;
   qint64 const perMs = qint64 (trp * 1000);
@@ -11262,6 +11399,60 @@ void MainWindow::nbmJtdxParallel (bool on, bool interactive)
       return;
     }
   if (m_nbmJtdxAct) m_nbmJtdxAct->setChecked (true);
+}
+
+// IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «se riesci pure ad intercettare un mshv installato sul pc, puoi
+// studiare il modo per farlo partire sotto la voce "Prove e confronti" -> mshv in parallelo»). MSHV non ha un nome
+// d'istanza ne' l'UDP di WSJT-X: si avvia una copia dell'installazione con CAT e PTT a None (nbm::MshvCompanion) e si
+// leggono le righe del suo AllTxtMonthly. Con piu' MSHV sul PC si sceglie quale (la scelta resta per la volta dopo).
+void MainWindow::nbmMshvParallel (bool on, bool interactive)
+{
+  m_settings->setValue ("NBM/MshvParallel", on);
+  if (!on)
+    {
+      if (m_nbmMshvCmp) m_nbmMshvCmp->stop ();
+      if (m_nbmMshvAct) m_nbmMshvAct->setChecked (false);
+      return;
+    }
+  if (!m_nbmMshvCmp)
+    {
+      m_nbmMshvCmp = new nbm::MshvCompanion {m_settings, this};
+      connect (m_nbmMshvCmp, &nbm::MshvCompanion::finished, this, [this] {
+          LOG_INFO ("MSHV parallelo: MSHV chiuso dall'utente, confronto spento");
+          QTimer::singleShot (0, this, [this] {nbmMshvParallel (false, false);});
+        });
+    }
+  auto const found = nbm::MshvCompanion::findExecutables (m_settings);
+  QString exe = found.value (0);
+  if (interactive)
+    {
+      if (found.size () > 1)
+        {
+          bool ok = false;
+          QStringList items;
+          for (auto const& f : found) items << QDir::toNativeSeparators (f);
+          auto const pick = QInputDialog::getItem (this, tr ("MSHV in parallel"), tr ("Which MSHV?"), items, 0, false, &ok);
+          if (!ok)
+            {
+              if (m_nbmMshvAct) m_nbmMshvAct->setChecked (false);
+              m_settings->setValue ("NBM/MshvParallel", false);
+              return;
+            }
+          exe = QDir::fromNativeSeparators (pick);
+        }
+      else if (exe.isEmpty ())
+        exe = QFileDialog::getOpenFileName (this, tr ("Where is MSHV?"), QStringLiteral ("C:/"), tr ("MSHV (MSHV*.exe)"));
+    }
+  QString error;
+  if (!m_nbmMshvCmp->start (exe, &error))
+    {
+      LOG_WARN ("MSHV parallelo: non avviato - " << error.toStdString ());
+      if (m_nbmMshvAct) m_nbmMshvAct->setChecked (false);
+      if (interactive) MessageBox::warning_message (this, tr ("MSHV in parallel"), tr ("MSHV could not be started: %1").arg (error));
+      if (!interactive) m_settings->setValue ("NBM/MshvParallel", true);   // al prossimo avvio si riprova
+      return;
+    }
+  if (m_nbmMshvAct) m_nbmMshvAct->setChecked (true);
 }
 
 // ---------------------------------------------------------------------------------------------

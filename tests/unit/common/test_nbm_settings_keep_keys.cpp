@@ -7,6 +7,7 @@
 #include <QTemporaryDir>
 #include <QFile>
 #include "widgets/NbmJtdxConfig.hpp"
+#include "widgets/NbmMshvConfig.hpp"
 
 class TestNbmSettingsKeepKeys : public QObject
 {
@@ -65,6 +66,37 @@ private Q_SLOTS:
     QCOMPARE (out.value (0), QString {"[General]"});
     QVERIFY (out.contains ("[Configuration]"));
     QVERIFY (out.contains ("PSKReporter=false"));
+  }
+
+  // IC8TEM-Claude (8/12, O9): copia di MSHV per «MSHV in parallelo»: porte e radio a None, server di rete e uscita audio
+  // via, ogni altra riga tale e quale; le righe di AllTxtMonthly danno periodo e messaggio
+  void mshv_copy_without_cat_and_ptt ()
+  {
+    QStringList const in {"[ms_settings]", "default_w=1209", "com_port_name=COM1", "default_rig_name=Icom IC-7300 (Hamlib)",
+                          "com_port_name2=COM3", "net_rig_srv_port=127.0.0.1;4532", "default_out_dev=USB Audio CODEC",
+                          "default_ptt_cat_type=0#1000", "unknown_future_key=7"};
+    QStringList const out = nbm::mshvSafeSettings (in);
+    QCOMPARE (out.value (0), QString {"[ms_settings]"});
+    for (auto const& keep : {"default_w=1209", "default_ptt_cat_type=0#1000", "unknown_future_key=7"})
+      QVERIFY2 (out.contains (QString::fromLatin1 (keep)), keep);
+    for (auto const& gone : {"com_port_name=COM1", "default_rig_name=Icom IC-7300 (Hamlib)", "com_port_name2=COM3",
+                             "net_rig_srv_port=127.0.0.1;4532", "default_out_dev=USB Audio CODEC"})
+      QVERIFY2 (!out.contains (QString::fromLatin1 (gone)), gone);
+    for (auto const& safe : {"com_port_name=None", "com_port_name2=None", "default_rig_name=None"})
+      QVERIFY2 (out.count (QString::fromLatin1 (safe)) == 1, safe);
+    QVERIFY (nbm::mshvSafeSettings ({}).contains ("com_port_name=None"));
+    QVERIFY (nbm::mshvSkippedSettingsFiles ().contains ("ms_stinfonet"));
+    QVERIFY (nbm::mshvSkippedSettingsFiles ().contains ("ms_pwrswr"));
+  }
+
+  void mshv_all_line ()
+  {
+    QString period, message;
+    QVERIFY (nbm::mshvParseAllLine ("13|RX 7074 FT8|220900|-16|0.2|495|cq  ic8tem jn70|0|0.7|2195", &period, &message));
+    QCOMPARE (period, QString {"220900"});
+    QCOMPARE (message, QString {"CQ IC8TEM JN70"});
+    QVERIFY (!nbm::mshvParseAllLine ("13|TX 7074 FT8|220915|0|0|1500|CQ IC8TEM JN70|0|0|0", &period, &message));
+    QVERIFY (!nbm::mshvParseAllLine ("riga qualunque", &period, &message));
   }
 };
 

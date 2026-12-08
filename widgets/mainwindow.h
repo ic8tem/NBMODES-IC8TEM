@@ -54,7 +54,7 @@ class QMenu;
 class QToolButton;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater; class LiveTropoData;}
+namespace nbm {class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1514,6 +1514,12 @@ private:
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};
   void nbmJtdxParallel (bool on, bool interactive);
+  // IC8TEM-Claude (8/12, osservazione O9): MSHV in parallelo, gemella di JTDX in parallelo
+  nbm::MshvCompanion * m_nbmMshvCmp {nullptr};
+  QAction * m_nbmMshvAct {nullptr};
+  void nbmMshvParallel (bool on, bool interactive);
+  void nbmMshvSyncContent ();                      // O9: waterfall o display MS nella disposizione MSHV, secondo il modo
+  void nbmMshvTighten (QWidget * root, bool on);   // O9: margini e spaziature a zero nella disposizione MSHV
   double m_nbmStatDtSum {0.};
   double m_nbmDtCenter {0.};   // IC8TEM-Claude (7/12): DT medio FT8 per pesare i candidati (DT center di JTDX)
   QAction * m_nbmAgcc {nullptr};   // IC8TEM-Claude (7/12): compensazione AGC FT8 di JTDX

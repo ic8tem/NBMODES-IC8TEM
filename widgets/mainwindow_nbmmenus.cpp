@@ -284,7 +284,7 @@ void MainWindow::nbmMenuTree ()
                     ui->actionFrequency_calibration, ui->actionSolve_FreqCal});
   auto * toolsTests = newSub (ui->menuTools, tr ("Tests and comparisons"));
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
-  place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, act ("nbmActAutoTest"), SEP,
+  place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
   place (ui->menuTools, {act ("nbmActFilters"), act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), SEP,
                          toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});

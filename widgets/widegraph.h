@@ -28,6 +28,9 @@ class WideGraph : public QDialog
 
 public:
   void nbmSetControlsVisible (bool);   // G2: comandi di WSJT-X sotto lo spettro
+  // IC8TEM-Claude (8/12, O9): dentro la finestra principale (disposizione MSHV, modi non MS); nullptr = finestra a se'
+  void nbmSetHost (QWidget * host, bool reopen = true);
+  bool nbmEmbedded () const {return m_nbmHost;}
   Q_SIGNAL void nbmShowMain ();
   void setGpuRendering (bool on);   // NBMODES-IC8TEM
   bool gpuRendering () const;
@@ -115,6 +118,12 @@ private slots:
 private:
   QHBoxLayout * m_nbmPaletteHost {nullptr};
   QSlider * m_nbmSpeed {nullptr};
+  QWidget * m_nbmHost {nullptr};
+  QWidget * m_nbmHint {nullptr};
+  QWidget * m_nbmSub {nullptr};
+  QWidget * m_nbmMainBtn {nullptr};
+  QByteArray m_nbmFreeGeometry;
+  bool m_nbmWasVisible {false};
   void readPalette ();
   void replot();
   void drawJttyAverage ();

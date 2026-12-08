@@ -1,0 +1,280 @@
+// NBMODES-IC8TEM - MSHV in parallelo per i confronti (GPLv3)
+#include "NbmMshv.hpp"
+#include "NbmJtdx.hpp"
+#include "NbmMshvConfig.hpp"
+
+#include <QDir>
+#include <QDirIterator>
+#include <QFile>
+#include <QFileInfo>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QSettings>
+#include <QTextStream>
+#include <QTimer>
+
+#include "Logger.hpp"
+
+namespace nbm
+{
+  namespace
+  {
+    QString const kInstance {QStringLiteral ("NBMCOLLAUDO")};
+
+    QString localAppData ()
+    {
+      auto v = QProcessEnvironment::systemEnvironment ().value (QStringLiteral ("LOCALAPPDATA"));
+      if (v.isEmpty ()) v = QDir::homePath () + QStringLiteral ("/.config");
+      return QDir::fromNativeSeparators (v);
+    }
+
+    QStringList const& exeNames ()
+    {
+      static QStringList const n {QStringLiteral ("MSHV-IC8TEM.exe"), QStringLiteral ("MSHV_WIN64.exe"),
+          QStringLiteral ("MSHV_WIN32.exe"), QStringLiteral ("MSHV.exe")};
+      return n;
+    }
+  }
+
+  MshvCompanion::MshvCompanion (QSettings * settings, QObject * parent)
+    : QObject {parent}
+    , settings_ {settings}
+  {
+  }
+
+  MshvCompanion::~MshvCompanion ()
+  {
+    stop ();
+  }
+
+  QStringList MshvCompanion::findExecutables (QSettings * settings)
+  {
+    QStringList found;
+    auto add = [&found] (QString const& p) {
+        auto const c = QDir::cleanPath (QDir::fromNativeSeparators (p));
+        if (QFileInfo::exists (c) && !found.contains (c, Qt::CaseInsensitive)) found << c;
+      };
+    add (settings->value (QStringLiteral ("NBM/MshvPath")).toString ());
+    QStringList roots {QStringLiteral ("C:/"), QStringLiteral ("D:/")};
+    auto const env = QProcessEnvironment::systemEnvironment ();
+    for (auto const& var : {QStringLiteral ("ProgramFiles"), QStringLiteral ("ProgramFiles(x86)"), QStringLiteral ("ProgramW6432")})
+      {
+        auto const p = QDir::fromNativeSeparators (env.value (var));
+        if (!p.isEmpty ()) roots << p;
+      }
+    for (auto const& r : roots)
+      {
+        QDir const d {r};
+        // C:/MSHV, C:/MSHV-991, C:/MSHV-IC8TEM-NEW, ... (mai la copia del confronto)
+        for (auto const& sub : d.entryList ({QStringLiteral ("MSHV*")}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+          for (auto const& exe : exeNames ())
+            add (d.absoluteFilePath (sub) + '/' + exe);
+      }
+    return found;
+  }
+
+  QString MshvCompanion::copyDir () const
+  {
+    return localAppData () + QStringLiteral ("/MSHV - ") + kInstance;
+  }
+
+  bool MshvCompanion::prepareCopy (QString const& srcDir, QString * error)
+  {
+    QDir dst {copyDir ()};
+    if (dst.exists () && dst.dirName ().endsWith (kInstance)) dst.removeRecursively ();   // resto di una volta precedente
+    if (!QDir {}.mkpath (dst.absolutePath ()))
+      {
+        if (error) *error = tr ("cannot create %1").arg (dst.absolutePath ());
+        return false;
+      }
+    QDir const src {srcDir};
+    auto const skipDirs = mshvSkippedDirs ();
+    auto const skipSettings = mshvSkippedSettingsFiles ();
+    int files = 0;
+    QDirIterator it {src.absolutePath (), QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot, QDirIterator::Subdirectories};
+    while (it.hasNext ())
+      {
+        auto const path = it.next ();
+        auto const rel = src.relativeFilePath (path);
+        auto const top = rel.section ('/', 0, 0);
+        if (rel.contains ('/') && skipDirs.contains (top, Qt::CaseInsensitive)) continue;
+        if (top.compare (QStringLiteral ("settings"), Qt::CaseInsensitive) == 0 && rel.count ('/') == 1
+            && skipSettings.contains (rel.section ('/', 1), Qt::CaseInsensitive))
+          continue;
+        auto const to = dst.absoluteFilePath (rel);
+        QDir {}.mkpath (QFileInfo {to}.absolutePath ());
+        if (rel.compare (QStringLiteral ("settings/ms_settings"), Qt::CaseInsensitive) == 0)
+          {
+            QStringList lines;
+            QFile in {path};
+            if (in.open (QIODevice::ReadOnly | QIODevice::Text))
+              {
+                QTextStream ts {&in};
+                while (!ts.atEnd ()) lines << ts.readLine ();
+              }
+            QFile out {to};
+            if (!out.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+              {
+                if (error) *error = tr ("cannot write %1").arg (to);
+                return false;
+              }
+            QTextStream os {&out};
+            for (auto const& l : mshvSafeSettings (lines)) os << l << '\n';
+          }
+        else if (!QFile::copy (path, to))
+          {
+            if (error) *error = tr ("cannot copy %1").arg (path);
+            return false;
+          }
+        ++files;
+      }
+    if (!QFileInfo::exists (dst.absoluteFilePath (QStringLiteral ("settings/ms_settings"))))
+      {
+        QDir {}.mkpath (dst.absoluteFilePath (QStringLiteral ("settings")));
+        QFile out {dst.absoluteFilePath (QStringLiteral ("settings/ms_settings"))};
+        if (out.open (QIODevice::WriteOnly | QIODevice::Text))
+          {
+            QTextStream os {&out};
+            for (auto const& l : mshvSafeSettings ({})) os << l << '\n';
+          }
+      }
+    LOG_INFO ("MSHV parallelo: copiati " << files << " file da " << src.absolutePath ().toStdString () << " in "
+              << dst.absolutePath ().toStdString () << " (CAT e PTT a None, rete, misuratore e LoTW esclusi; MSHV originale non toccato)");
+    return true;
+  }
+
+  bool MshvCompanion::start (QString const& exe, QString * error)
+  {
+    if (running ()) return true;
+    if (exe.isEmpty () || !QFileInfo::exists (exe))
+      {
+        if (error) *error = tr ("MSHV not found");
+        return false;
+      }
+    QFileInfo const fi {exe};
+    if (!prepareCopy (fi.absolutePath (), error)) return false;
+    settings_->setValue (QStringLiteral ("NBM/MshvPath"), fi.absoluteFilePath ());
+    auto const copyExe = copyDir () + '/' + fi.fileName ();
+    proc_ = new QProcess {this};
+    proc_->setProgram (copyExe);
+    proc_->setWorkingDirectory (copyDir ());
+    connect (proc_, QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this, [this] (int code, QProcess::ExitStatus) {
+        LOG_INFO ("MSHV parallelo: MSHV chiuso (codice " << code << ")");
+        if (timer_) timer_->stop ();
+        Q_EMIT finished ();
+      });
+    proc_->start ();
+    if (!proc_->waitForStarted (8000))
+      {
+        if (error) *error = proc_->errorString ();
+        proc_->deleteLater ();
+        proc_ = nullptr;
+        return false;
+      }
+    LOG_INFO ("MSHV parallelo: avviato " << copyExe.toStdString () << " (copia di " << exe.toStdString () << ", pid " << proc_->processId () << ")");
+    allFile_.clear ();
+    allPos_ = -1;
+    if (!timer_)
+      {
+        timer_ = new QTimer {this};
+        connect (timer_, &QTimer::timeout, this, &MshvCompanion::poll);
+      }
+    timer_->start (2000);
+    return true;
+  }
+
+  bool MshvCompanion::running () const
+  {
+    return proc_ && proc_->state () != QProcess::NotRunning;
+  }
+
+  void MshvCompanion::stop ()
+  {
+    if (timer_) timer_->stop ();
+    if (proc_)
+      {
+        auto * p = proc_;
+        proc_ = nullptr;
+        p->disconnect (this);
+        if (p->state () != QProcess::NotRunning)
+          {
+            p->terminate ();                   // WM_CLOSE: MSHV si chiude da solo
+            if (!p->waitForFinished (8000))
+              {
+                p->kill ();
+                p->waitForFinished (3000);
+              }
+          }
+        p->deleteLater ();
+      }
+    // ripristino: si cancella la copia; l'installazione di MSHV non e' mai stata toccata
+    QDir dir {copyDir ()};
+    if (dir.exists () && dir.dirName ().endsWith (kInstance))
+      {
+        dir.removeRecursively ();
+        LOG_INFO ("MSHV parallelo: chiuso, copia cancellata (" << dir.absolutePath ().toStdString () << ")");
+      }
+    nbm_.clear ();
+    mshv_.clear ();
+  }
+
+  void MshvCompanion::addNbm (QString const& period, QString const& message)
+  {
+    auto const n = JtdxCompanion::normalize (message);
+    if (!n.isEmpty ()) nbm_[period].insert (n);
+  }
+
+  void MshvCompanion::poll ()
+  {
+    if (!running ()) return;
+    QDir const dir {copyDir () + QStringLiteral ("/AllTxtMonthly")};
+    auto const files = dir.entryInfoList ({QStringLiteral ("ALL*.TXT"), QStringLiteral ("all*.txt")}, QDir::Files, QDir::Time);
+    if (files.isEmpty ()) return;
+    auto const newest = files.first ().absoluteFilePath ();
+    if (newest != allFile_)
+      {
+        bool const first = allFile_.isEmpty ();
+        allFile_ = newest;
+        allPos_ = 0;                            // la copia parte senza AllTxtMonthly: tutto il file e' di adesso
+        LOG_INFO ("MSHV parallelo: leggo " << allFile_.toStdString ());
+        if (!first) return;
+      }
+    QFile f {allFile_};
+    if (!f.open (QIODevice::ReadOnly)) return;
+    if (f.size () < allPos_) allPos_ = 0;
+    f.seek (allPos_);
+    auto const raw = f.readAll ();
+    auto const lastNl = raw.lastIndexOf ('\n');
+    if (lastNl < 0) return;
+    allPos_ += lastNl + 1;
+    for (auto const& l : QString::fromUtf8 (raw.left (lastNl)).split ('\n', Qt::SkipEmptyParts))
+      {
+        QString period, message;
+        if (!mshvParseAllLine (l.trimmed (), &period, &message)) continue;
+        LOG_INFO ("MSHV RX: " << l.trimmed ().toStdString ());
+        mshv_[period].insert (message);
+      }
+  }
+
+  void MshvCompanion::comparePeriod (QString const& period)
+  {
+    if (!running ()) return;
+    poll ();
+    auto const a = nbm_.take (period);
+    auto const b = mshv_.take (period);
+    auto onlyN = a;
+    onlyN.subtract (b);
+    auto onlyM = b;
+    onlyM.subtract (a);
+    auto common = a;
+    common.intersect (b);
+    auto list = [] (QSet<QString> const& s) {QStringList l {s.begin (), s.end ()}; l.sort (); return l.join (QStringLiteral (" | "));};
+    LOG_INFO ("CONFRONTO MSHV " << period.toStdString () << ": NBMODES " << a.size () << ", MSHV " << b.size ()
+              << ", in comune " << common.size () << ", solo NBMODES " << onlyN.size () << ", solo MSHV " << onlyM.size ());
+    if (!onlyN.isEmpty ()) LOG_INFO ("CONFRONTO MSHV " << period.toStdString () << " solo NBMODES: " << list (onlyN).toStdString ());
+    if (!onlyM.isEmpty ()) LOG_INFO ("CONFRONTO MSHV " << period.toStdString () << " solo MSHV: " << list (onlyM).toStdString ());
+    for (auto * h : {&nbm_, &mshv_})
+      for (auto it = h->begin (); it != h->end ();)
+        if (it.key () < period) it = h->erase (it); else ++it;
+  }
+}

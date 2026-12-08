@@ -264,6 +264,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmGridWindow.cpp
   widgets/NbmSysStats.cpp
   widgets/NbmJtdx.cpp
+  widgets/NbmMshv.cpp
   widgets/NbmFalseDecode.cpp
   widgets/NbmResizeBorder.cpp
   widgets/NbmHunt.cpp

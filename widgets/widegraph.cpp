@@ -61,6 +61,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     hint->setWordWrap (true);
     hint->setContentsMargins (16, 4, 16, 8);
     ui->verticalLayout->addWidget (hint);
+    m_nbmHint = hint;
 
     // G2: testata del bozzetto Spettro (titolo, tavolozza, velocita', finestra principale)
     auto * head = new QWidget {this};
@@ -75,6 +76,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     sub->setObjectName ("nbmSubtitle");
     hl->addWidget (title);
     hl->addWidget (sub);
+    m_nbmSub = sub;
     hl->addStretch (1);
     hl->addWidget (new QLabel {tr ("Palette"), head});
     m_nbmPaletteHost = hl;
@@ -86,6 +88,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     auto * main = new QPushButton {tr ("Main window"), head};
     connect (main, &QPushButton::clicked, this, &WideGraph::nbmShowMain);
     hl->addWidget (main);
+    m_nbmMainBtn = main;
     ui->verticalLayout->insertWidget (0, head);
     ui->verticalLayout->setContentsMargins (0, 0, 0, 0);
   }
@@ -235,7 +238,7 @@ void WideGraph::closeEvent (QCloseEvent * e)
 void WideGraph::saveSettings()                                           //saveSettings
 {
   SettingsGroup g {m_settings, "WideGraph"};
-  m_settings->setValue ("geometry", saveGeometry ());
+  m_settings->setValue ("geometry", m_nbmHost ? m_nbmFreeGeometry : saveGeometry ());   // O9: mai la misura di dentro
   m_settings->setValue ("PlotZero", ui->widePlot->plotZero());
   m_settings->setValue ("PlotGain", ui->widePlot->plotGain());
   m_settings->setValue ("Plot2dGain", ui->widePlot->plot2dGain());
@@ -795,6 +798,38 @@ void WideGraph::restartTotalPower()
 // NBMODES-IC8TEM: waterfall e spettro composti dalla GPU (OpenGL) o dalla CPU
 void WideGraph::setGpuRendering (bool on) { ui->widePlot->setGpuRendering (on); }
 bool WideGraph::gpuRendering () const { return ui->widePlot->gpuRendering (); }
+
+// IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «in ft8 ft4 lo stile di grafica mshv ... non implementa il waterfall
+// a cascata verticale tipico di wsjtx e jtdx. questo deve essere interno alla finestra»): lo spettro entra nella
+// finestra principale senza la riga dei suggerimenti, senza «finestra a parte» e senza il pulsante Finestra principale;
+// uscendo torna una finestra a se', dov'era e com'era (aperta solo se lo era prima)
+void WideGraph::nbmSetHost (QWidget * host, bool reopen)
+{
+  if (host == m_nbmHost) return;
+  bool const in = host != nullptr;
+  if (in && !m_nbmHost)
+    {
+      m_nbmFreeGeometry = saveGeometry ();
+      m_nbmWasVisible = isVisible ();
+    }
+  m_nbmHost = host;
+  hide ();
+  if (in)
+    {
+      setParent (host, Qt::Widget);
+      if (host->layout ()) host->layout ()->addWidget (this);
+    }
+  else
+    {
+      if (parentWidget () && parentWidget ()->layout ()) parentWidget ()->layout ()->removeWidget (this);
+      setParent (nullptr, Qt::Window | Qt::WindowCloseButtonHint | Qt::WindowMinimizeButtonHint);
+      if (!m_nbmFreeGeometry.isEmpty ()) restoreGeometry (m_nbmFreeGeometry);
+    }
+  for (auto * w : {m_nbmHint, m_nbmSub, m_nbmMainBtn})
+    if (w) w->setVisible (!in);
+  if (in) show ();
+  else if (m_nbmWasVisible && reopen) showNormal ();
+}
 
 void WideGraph::nbmSetControlsVisible (bool on)
 {
