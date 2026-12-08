@@ -972,3 +972,8 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Chat KST (8/12): sintesi di KstApp, DXLOG_KSTChat, kst4contest, colrdx, kst2you -> bozzetto; IC8TEM: «io vorrei
   applicare questo bozzetto, con l'evidenziazione arancione dei messaggi verso di me, ed una sintesi più stretta delle
   righe» (`docs/bozzetti/KST-approvato.*`, voce 72).
+- MSK144 (8/12): «la stazione decodificata dl5wp non viene più mostrata nella finestra principale ... questo non lo voglio.
+  se incontra un ping lo deve decodificare all'istante con il sistema mshv e wsjtx e poi stampare la decodifica. poi non
+  mi sta indicando con quale motore lo decodifica» (voce 74).
+- Log verboso (8/12): «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo. nel menù file
+  metti una opzione per la formazione del log verboso» (voce 75).

@@ -16576,6 +16576,61 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
         <translation>Rotor: unter Werkzeuge › Rotor (rotctld)… einstellen</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Verbose log</source>
+        <translation>Ausführliches Protokoll</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the current file</source>
+        <translation>In der aktuellen Datei behalten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>1 day (older lines are archived)</source>
+        <translation>1 Tag (ältere Zeilen ins Archiv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>%1 days</source>
+        <translation>%1 Tage</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the archive</source>
+        <translation>Im Archiv behalten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>Forever</source>
+        <translation>Für immer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Radio CAT in detail (larger log)</source>
+        <translation>CAT des Funkgeräts im Detail (größeres Protokoll)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Writes every CAT poll of the radio: only to study a radio problem</source>
+        <translation>Schreibt jede CAT-Abfrage des Funkgeräts: nur zur Untersuchung eines Funkgerätproblems</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the verbose log folder</source>
+        <translation>Ordner des ausführlichen Protokolls öffnen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the archive folder</source>
+        <translation>Archivordner öffnen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>The choices apply from the next start</source>
+        <translation>Die Auswahl gilt ab dem nächsten Start</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

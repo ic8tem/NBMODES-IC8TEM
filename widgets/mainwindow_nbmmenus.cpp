@@ -14,6 +14,10 @@
 #include <QAction>
 #include <QActionGroup>
 #include <QDir>
+#include <QDesktopServices>
+#include <QStandardPaths>
+#include <QUrl>
+#include "NbmVerboseRest.hpp"
 #include <QCoreApplication>
 #include <QFile>
 #include <QKeyEvent>
@@ -167,9 +171,66 @@ void MainWindow::nbmMenuTree ()
   place (fileLists, {act ("nbmActEditIgnore"), ui->actionErase_Ignore_List, SEP,
                      act ("nbmActCall3Now"), m_nbmCall3Auto, act ("nbmActG7vrd"), SEP,
                      ui->actionErase_WSPR_hashtable, ui->actionErase_list_of_Q65_callers});
+  // IC8TEM-Claude (8/12, IC8TEM: «nel menù file metti una opzione per la formazione del log verboso»): giorni nel file
+  // attuale, giorni nell'archivio, CAT in dettaglio, cartella; le scelte valgono dal prossimo avvio (NBMODES-verbose.cfg)
+  auto * fileVerbose = newSub (ui->menuFile, tr ("Verbose log"));
+  {
+    QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+    auto const opt = nbm::readVerboseOptions (data);
+    auto * keep = fileVerbose->addMenu (tr ("Keep in the current file"));
+    auto * keepGrp = new QActionGroup {keep};
+    for (int d : {1, 3, 7})
+      {
+        auto * a = keep->addAction (d == 1 ? tr ("1 day (older lines are archived)") : tr ("%1 days").arg (d));
+        a->setCheckable (true);
+        a->setChecked (opt.keepDays == d);
+        keepGrp->addAction (a);
+        connect (a, &QAction::triggered, this, [data, d] {
+            auto o = nbm::readVerboseOptions (data);
+            o.keepDays = d;
+            nbm::writeVerboseOptions (data, o);
+            LOG_INFO ("OPZIONE log verboso: " << d << " giorni nel file attuale (dal prossimo avvio)");
+          });
+      }
+    auto * arch = fileVerbose->addMenu (tr ("Keep in the archive"));
+    auto * archGrp = new QActionGroup {arch};
+    for (int d : {30, 90, 0})
+      {
+        auto * a = arch->addAction (d ? tr ("%1 days").arg (d) : tr ("Forever"));
+        a->setCheckable (true);
+        a->setChecked (opt.archiveDays == d);
+        archGrp->addAction (a);
+        connect (a, &QAction::triggered, this, [data, d] {
+            auto o = nbm::readVerboseOptions (data);
+            o.archiveDays = d;
+            nbm::writeVerboseOptions (data, o);
+            LOG_INFO ("OPZIONE log verboso: archivio " << d << " giorni (0 = per sempre)");
+          });
+      }
+    auto * rig = fileVerbose->addAction (tr ("Radio CAT in detail (larger log)"));
+    rig->setCheckable (true);
+    rig->setChecked (opt.rigDebug);
+    rig->setToolTip (tr ("Writes every CAT poll of the radio: only to study a radio problem"));
+    connect (rig, &QAction::toggled, this, [data] (bool on) {
+        auto o = nbm::readVerboseOptions (data);
+        o.rigDebug = on;
+        nbm::writeVerboseOptions (data, o);
+        LOG_INFO ("OPZIONE log verboso: CAT in dettaglio " << (on ? "acceso" : "spento") << " (dal prossimo avvio)");
+      });
+    fileVerbose->addSeparator ();
+    connect (fileVerbose->addAction (tr ("Open the verbose log folder")), &QAction::triggered, this, [data] {
+        QDesktopServices::openUrl (QUrl::fromLocalFile (data.absolutePath ()));
+      });
+    connect (fileVerbose->addAction (tr ("Open the archive folder")), &QAction::triggered, this, [data] {
+        data.mkpath (QStringLiteral ("verbose-archive"));
+        QDesktopServices::openUrl (QUrl::fromLocalFile (data.absoluteFilePath (QStringLiteral ("verbose-archive"))));
+      });
+    auto * note = fileVerbose->addAction (tr ("The choices apply from the next start"));
+    note->setEnabled (false);
+  }
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
-                        fileLog->menuAction (), fileLists->menuAction (), SEP,
+                        fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
                         act ("nbmActImportSettings"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
 

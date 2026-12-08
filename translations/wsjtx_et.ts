@@ -16136,6 +16136,61 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
         <translation>Rootor: seadista see menüüs Tööriistad › Rootor (rotctld)…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Verbose log</source>
+        <translation>Üksikasjalik logi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the current file</source>
+        <translation>Hoia praeguses failis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>1 day (older lines are archived)</source>
+        <translation>1 päev (vanemad read arhiivi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>%1 days</source>
+        <translation>%1 päeva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the archive</source>
+        <translation>Hoia arhiivis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>Forever</source>
+        <translation>Igavesti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Radio CAT in detail (larger log)</source>
+        <translation>Raadio CAT üksikasjalikult (suurem logi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Writes every CAT poll of the radio: only to study a radio problem</source>
+        <translation>Kirjutab iga raadio CAT-päringu: ainult raadio probleemi uurimiseks</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the verbose log folder</source>
+        <translation>Ava üksikasjaliku logi kaust</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the archive folder</source>
+        <translation>Ava arhiivi kaust</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>The choices apply from the next start</source>
+        <translation>Valikud kehtivad järgmisest käivitusest</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

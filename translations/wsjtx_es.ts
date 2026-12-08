@@ -17312,6 +17312,61 @@ A la hora de fin (o al cerrar el programa) se te pregunta si quieres el extracto
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
         <translation>Rotor: configúralo en Herramientas › Rotor (rotctld)…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Verbose log</source>
+        <translation>Registro detallado</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the current file</source>
+        <translation>Conservar en el archivo actual</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>1 day (older lines are archived)</source>
+        <translation>1 día (las líneas más antiguas van al archivo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>%1 days</source>
+        <translation>%1 días</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the archive</source>
+        <translation>Conservar en el archivo histórico</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>Forever</source>
+        <translation>Para siempre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Radio CAT in detail (larger log)</source>
+        <translation>CAT de la radio en detalle (registro más grande)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Writes every CAT poll of the radio: only to study a radio problem</source>
+        <translation>Escribe cada consulta CAT de la radio: solo para estudiar un problema de la radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the verbose log folder</source>
+        <translation>Abrir la carpeta del registro detallado</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the archive folder</source>
+        <translation>Abrir la carpeta del archivo histórico</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>The choices apply from the next start</source>
+        <translation>Las opciones valen desde el próximo inicio</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

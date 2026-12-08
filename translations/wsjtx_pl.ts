@@ -16671,6 +16671,61 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
         <translation>Rotor: ustaw go w Narzędzia › Rotor (rotctld)…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Verbose log</source>
+        <translation>Szczegółowy dziennik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the current file</source>
+        <translation>Trzymaj w bieżącym pliku</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>1 day (older lines are archived)</source>
+        <translation>1 dzień (starsze linie do archiwum)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>%1 days</source>
+        <translation>%1 dni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Keep in the archive</source>
+        <translation>Trzymaj w archiwum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
+        <source>Forever</source>
+        <translation>Zawsze</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Radio CAT in detail (larger log)</source>
+        <translation>CAT radia szczegółowo (większy dziennik)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Writes every CAT poll of the radio: only to study a radio problem</source>
+        <translation>Zapisuje każde zapytanie CAT radia: tylko do badania problemu z radiem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the verbose log folder</source>
+        <translation>Otwórz folder szczegółowego dziennika</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>Open the archive folder</source>
+        <translation>Otwórz folder archiwum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
+        <source>The choices apply from the next start</source>
+        <translation>Wybory obowiązują od następnego uruchomienia</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

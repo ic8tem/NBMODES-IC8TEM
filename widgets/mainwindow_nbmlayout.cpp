@@ -4668,6 +4668,11 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
     }
   pickQueued.ref ();
   bool const live = m_nbmPing->livePicking ();
+  // IC8TEM-Claude (8/12, IC8TEM: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e wsjtx e poi
+  // stampare la decodifica»): lo stesso tratto va anche a MSHV (nel suo thread), non solo a fine periodo; la riga di
+  // MSHV arriva come (M) o trasforma la (W) gia' stampata in (WM)
+  if (m_nbmMshv && (m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_nbmMshv->mode () == "MSK144")
+    m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
   QString const utc = per.utc;
   QVector<double> const coeffs = m_phaseEqCoefficients;
   QPointer<MainWindow> self {this};

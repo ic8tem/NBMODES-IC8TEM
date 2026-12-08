@@ -12,7 +12,7 @@ private Q_SLOTS:
   void automatic_follows_the_pc ()
   {
     QCOMPARE (nbm::mskEffective (MskDecoders::Auto, false), MskDecoders::Both);
-    QCOMPARE (nbm::mskEffective (MskDecoders::Auto, true), MskDecoders::Mshv);
+    QCOMPARE (nbm::mskEffective (MskDecoders::Auto, true), MskDecoders::Both);   // 8/12: sempre tutti e due
   }
 
   void manual_choice_wins ()

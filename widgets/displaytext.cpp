@@ -326,7 +326,9 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
   auto const tryBlock = [&] (QTextBlock const& b) {
       auto const t = b.text ();
       if (!t.startsWith (hms) || !t.contains (msg)) return false;
-      int const at = t.lastIndexOf (QStringLiteral ("(W)"));
+      // IC8TEM-Claude (8/12): anche (M) -> (WM), quando MSHV ha stampato per primo
+      int const atW = t.lastIndexOf (QStringLiteral ("(W)"));
+      int const at = atW >= 0 ? atW : t.lastIndexOf (QStringLiteral ("(M)"));
       if (at < 0) return false;
       QTextCursor c {b};
       c.setPosition (b.position () + at + 1);

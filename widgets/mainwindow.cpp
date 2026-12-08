@@ -3791,36 +3791,38 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         {
           QString const msg = parts.mid (amp + 1).join (' ');
           double const T = parts[2].toDouble ();
-          auto const seen = [&] {
+          // IC8TEM-Claude (8/12, IC8TEM: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e wsjtx e
+          // poi stampare la decodifica»): anche la riga di MSHV si stampa subito (prima aspettava la fine del periodo nel
+          // buffer della doppia passata); il secondo motore che legge lo stesso ping cambia il segno in (WM)
+          auto const seenBy = [&] () -> char {
               for (auto const& w : m_nbmDualShown)
-                if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) return true;
-              return false;
+                if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) return w.src;
+              return 0;
             };
-          if (source == 'W')
+          char const prev = seenBy ();
+          if (prev)
             {
-              if (seen ()) return;
-              m_nbmDualShown.append ({parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, 'W'});
-              while (m_nbmDualShown.size () > 200) m_nbmDualShown.removeFirst ();
-              // e cade nel display normale qui sotto, col segno (W) se la doppia passata e' accesa
-            }
-          else if (m_nbmMsk144Dual)
-            {
-              if (seen ())
+              if (prev != source && prev != 'B')
                 {
                   bool up = ui->decodedTextBrowser->nbmUpgradeSourceMark (parts[0], msg);
                   up = ui->decodedTextBrowser2->nbmUpgradeSourceMark (parts[0], msg) || up;
-                  LOG_INFO ("MSK144 ping confermato da MSHV: " << parts[0].toStdString () << " " << msg.toStdString ()
-                            << (up ? " (W)->(WM)" : " (riga non trovata)"));
-                  return;
+                  for (auto& w : m_nbmDualShown)
+                    if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) w.src = 'B';
+                  LOG_INFO ("MSK144 ping letto da tutti e due i motori: " << parts[0].toStdString () << " " << msg.toStdString ()
+                            << (up ? " -> (WM)" : " (riga non trovata)"));
                 }
-              nbmDualAdd (parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, source);
               return;
             }
+          m_nbmDualShown.append ({parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, source});
+          while (m_nbmDualShown.size () > 200) m_nbmDualShown.removeFirst ();
+          // e cade nel display normale qui sotto, col segno (W) o (M)
         }
       // riga non nel formato atteso: cade nel display normale qui sotto
     }
   // doppia passata MSK144: la provenienza marca la riga solo quando la funzione e' accesa
-  nbm::decodeSourceMark () = m_nbmMsk144Dual ? source : 0;
+  // IC8TEM-Claude (8/12, IC8TEM: «non mi sta indicando con quale motore lo decodifica»): in MSK144 il segno (W)/(M)/(WM) c'e'
+  // sempre, qualunque sia la scelta dei decoder
+  nbm::decodeSourceMark () = (m_nbmMsk144Dual || m_mode == "MSK144") ? source : 0;
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
   if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
@@ -3844,7 +3846,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   ctx.hideTerritory2 = ui->actionHideTerritory2->isChecked();
   ctx.hideTerritory3 = ui->actionHideTerritory3->isChecked();
   ctx.hideTerritory4 = ui->actionHideTerritory4->isChecked();
-  ctx.hideB4 = ui->actionHideB4->isChecked();
+  // IC8TEM-Claude (8/12, IC8TEM: «la stazione decodificata dl5wp non viene più mostrata nella finestra principale, ma solo
+  // nella finestra delle decodifiche. questo non lo voglio»): dopo il QSO delle 11:30 DL5WP era nascosto da «nascondi gia'
+  // lavorati». Nei modi meteor scatter un ping decodificato si mostra sempre in Attivita' di banda (gia' lavorato o
+  // lavorato oggi resta colorato come tale); valgono ancora l'elenco esclusi e i filtri DXCC/quadrati della casella Filtri
+  ctx.hideB4 = ui->actionHideB4->isChecked() && !nbmIsMsMode ();
   ctx.hideEU = ui->actionHideEU->isChecked();
   ctx.hideAS = ui->actionHideAS->isChecked();
   ctx.hideNA = ui->actionHideNA->isChecked();
@@ -3879,7 +3885,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           && !deCall.isEmpty () && !deCall.startsWith ('<')
           && !decodedtext.string ().contains (' ' + m_config.my_callsign () + ' ')
           && !nbmIsLotwUser (deCall)) filtered = true;
-      if (ui->actionHideToday->isChecked() && !ui->cbBypass->isChecked() && (
+      if (ui->actionHideToday->isChecked() && !ui->cbBypass->isChecked() && !nbmIsMsMode () && (
             txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
             or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
          filtered = true;

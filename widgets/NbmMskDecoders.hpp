@@ -37,11 +37,15 @@ namespace nbm
     return (cores > 0 && cores <= 2) || wsjtxLoad > 0.35;
   }
 
-  // decoder che lavorano: con Automatico tutti e due sui PC veloci, solo MSHV su quelli lenti
+  // decoder che lavorano: con Automatico sempre tutti e due.
+  // IC8TEM-Claude (8/12, IC8TEM: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e wsjtx»): prima
+  // un PC giudicato lento passava a «solo MSHV»; nel log dell'8/12 un PC a 8 core e' stato giudicato lento (misura falsata
+  // dai blocchi della decodifica del clic) e WSJT-X in tempo reale e' rimasto spento. «slow» resta solo per il registro.
   inline MskDecoders mskEffective (MskDecoders choice, bool slow)
   {
+    Q_UNUSED (slow);
     if (choice != MskDecoders::Auto) return choice;
-    return slow ? MskDecoders::Mshv : MskDecoders::Both;
+    return MskDecoders::Both;
   }
 }
 

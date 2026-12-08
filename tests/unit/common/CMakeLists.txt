@@ -800,3 +800,10 @@ target_include_directories (test_nbm_kst_parse PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kst_parse wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Boost::log_setup)
 add_test (NAME test_nbm_kst_parse COMMAND test_nbm_kst_parse)
 set_tests_properties (test_nbm_kst_parse PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (8/12): log verboso troncato a N giorni e archivio per giorno
+add_executable (test_nbm_verbose_rest test_nbm_verbose_rest.cpp)
+target_include_directories (test_nbm_verbose_rest PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_verbose_rest Qt5::Test)
+add_test (NAME test_nbm_verbose_rest COMMAND test_nbm_verbose_rest)
+set_tests_properties (test_nbm_verbose_rest PROPERTIES TIMEOUT 30)

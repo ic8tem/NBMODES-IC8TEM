@@ -36,6 +36,7 @@
 
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
+#include "NbmVerboseRest.hpp"
 
 namespace logging = boost::log;
 namespace trivial = logging::trivial;
@@ -220,7 +221,8 @@ namespace
        );
     // Hamlib: il polling a livello debug era il 92% del registro (1 MB ogni 3 minuti, registro del 1/12):
     // si tiene da info in su; NBM_RIG_DEBUG=1 rimette il debug per chi deve studiare il CAT.
-    if (qEnvironmentVariableIsSet ("NBM_RIG_DEBUG"))
+    // IC8TEM-Claude (8/12): o dal menu File › Log verboso › «CAT della radio in dettaglio» (NBMODES-verbose.cfg)
+    if (qEnvironmentVariableIsSet ("NBM_RIG_DEBUG") || nbm::readVerboseOptions (app_data).rigDebug)
       nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::debug));
     else
       nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::info));
@@ -297,6 +299,9 @@ WSJTXLogging::WSJTXLogging ()
 
 WSJTXLogging::WSJTXLogging (QString const& configuration_file, QDir const& app_data)
 {
+  // IC8TEM-Claude (8/12, IC8TEM: «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo»): prima
+  // che il registro apra il file; il riepilogo si scrive appena il registro e' pronto
+  QString const restSummary = nbm::restVerboseLog (app_data, nbm::readVerboseOptions (app_data), QDateTime::currentDateTime ());
   auto core = logging::core::get ();
   // Catch relevant exceptions from logging.
   core->set_exception_handler
@@ -360,6 +365,7 @@ WSJTXLogging::WSJTXLogging (QString const& configuration_file, QDir const& app_d
     {
       default_log_config (app_data);
     }
+  if (!restSummary.isEmpty ()) LOG_INFO (restSummary.toStdString ());
 
   QFile f(QApplication::applicationDirPath() + "/qdebug");
   if(!f.exists()) {
