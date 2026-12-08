@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — User manual"
-subtitle: "Version 1.4.2 · December 2026"
+subtitle: "Version 1.5.0 · December 2026"
 lang: en
 toc-title: "Contents"
 ---
@@ -25,6 +25,20 @@ In short, compared with WSJT-X you get:
 This manual also opens inside the program: **Help › NBMODES manual…** shows a window with a clickable index, search (Ctrl+F) and the **Open PDF** button to print it.
 
 > **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same.
+
+# What is new in 1.5.0
+
+- **MSHV view** (*View › Main window arrangement › MSHV view*): a single window like MSHV, with the MS display inside it (current and previous period, Tone/Contrast, 2D/1D, D1/D2, Speed, Start and Band, Save 1/Save 2, ZAP, NB2), Band Activity and Rx Frequency side by side. The same menu goes back to the normal or compact view.
+- **Icom LAN**: new «Icom LAN» radio in *Settings › Radio*: CAT, PTT and 48 kHz audio over the network cable, with no sound card or USB cable; user and password in the system keychain, model detected automatically. *Not yet tested with a real radio.*
+- **Single Filters window**: the WSJT-X Filters tab is now part of the NBMODES Filters window; keywords and callsigns to hide are in one field.
+- **Meteor scatter**: «Fast Graph» is now *View › Meteor scatter display*; the display no longer magnifies the selected ping, has a «White line level» slider (±20 dB) and no «Ping decodes» panel. In MSK144/FSK441 the TX button reads «TX 1st/odd» / «TX 2nd/even». Decoding a click on the display runs separately and no longer freezes the window.
+- **MSK144**: every ping goes at once to both the WSJT-X and MSHV decoders and appears at once in Band Activity; in meteor scatter modes no filter removes lines; «Automatic» always uses both decoders.
+- **New KST chat**: room drop-down, filters by distance, «For me», «Only QRV in the mode», «Hide worked»; messages in a compact table and buttons for DX call, Sked?, QRV here, rotator, aircraft scatter.
+- **Decodes like JTDX 2.2.160**: default colours taken from JTDX; on CQ/73 lines the background stops at the dot; on coloured lines the text is black on light backgrounds and white on dark ones, also after changing theme. When a period shows no line, its grey line does not stay: the next period's line replaces it.
+- **Menus**: «FT8 Activity» without the day; «FT8 AGC compensation» right below «Reduce false decodes»; both benchmarks in *Tools › Tests and comparisons*; translated theme names.
+- **Verbose log**: the file keeps only the last day, the rest goes to the archive (*File › Verbose log*).
+- **EME and test bench**: Doppler compared with MSHV-IC8TEM and with an independent calculation (NBMODES is right up to 10 GHz); Q65-60D and Echo tested with simulated signals; LDPC(128,90) versus LDPC(174,91) comparison in `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: only the x86_64 package remains.
 
 # What is new in 1.4.1 and 1.4.2
 

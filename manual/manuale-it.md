@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manuale d'uso"
-subtitle: "Versione 1.4.2 · dicembre 2026"
+subtitle: "Versione 1.5.0 · dicembre 2026"
 lang: it
 toc-title: "Indice"
 ---
@@ -25,6 +25,20 @@ In breve, rispetto a WSJT-X trovi:
 Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…** mostra una finestra con l'indice cliccabile, la ricerca (Ctrl+F) e il pulsante **Apri il PDF** per stamparlo.
 
 > **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa.
+
+# Novità della 1.5.0
+
+- **Vista MSHV** (*Vista › Disposizione finestra › Vista MSHV*): finestra singola come MSHV, con il display MS dentro la finestra (periodo corrente e precedente, Tono/Contrasto, 2D/1D, D1/D2, Velocità, Inizio e Banda, Salva 1/Salva 2, ZAP, NB2), Attività di banda e Frequenza Rx affiancate. Si torna alla vista normale o compatta dalla stessa voce.
+- **Icom LAN**: nuova radio «Icom LAN» in *Impostazioni › Radio*: CAT, PTT e audio a 48 kHz sul cavo di rete, senza scheda audio né cavo USB; utente e password nel portachiavi di sistema, modello riconosciuto da solo. *Ancora da collaudare con la radio vera.*
+- **Finestra Filtri unica**: la linguetta Filtri di WSJT-X entra nella finestra Filtri di NBMODES; le parole chiave e i nominativi da nascondere stanno in un campo solo.
+- **Meteor scatter**: «Grafico veloce» si chiama ora *Vista › Display meteor scatter*; il display non ingrandisce più il ping selezionato, ha il cursore «Livello della riga bianca» (±20 dB) e non ha più il pannello «Decodifiche dei ping». In MSK144/FSK441 il pulsante TX dice «TX 1st/odd» / «TX 2nd/even». La decodifica del clic sul display gira a parte e non blocca più la finestra.
+- **MSK144**: ogni ping va subito ai decoder di WSJT-X e di MSHV e compare subito in Attività di banda; nei modi meteor scatter nessun filtro toglie righe; «Automatico» usa sempre tutti e due i decoder.
+- **Chat KST nuova**: stanza a tendina, filtri per distanza, «Per me», «Solo QRV nel modo», «Nascondi lavorati»; messaggi in tabella a righe strette e pulsanti per DX call, Sked?, QRV qui, rotore, aircraft scatter.
+- **Decodifiche come JTDX 2.2.160**: colori di serie presi da JTDX; nelle righe CQ/73 lo sfondo arriva fino al pallino; sulle righe colorate il testo è nero sugli sfondi chiari e bianco su quelli scuri, anche dopo il cambio di tema. Se un periodo non mostra nessuna riga, la sua riga grigia non resta: la sostituisce quella del periodo dopo.
+- **Menu**: «FT8 Activity» senza il giorno; «Compensazione AGC FT8» subito sotto «Riduci decodifiche false»; i due benchmark in *Strumenti › Prove e confronti*; nomi dei temi tradotti; diciture italiane più chiare (Salva, Calibrazione, «Apri la cartella del log», «Log Fox», «elenco esclusi»).
+- **Log verboso**: il file tiene solo l'ultimo giorno, il resto va nell'archivio (*File › Log verboso*).
+- **EME e banco di prova**: Doppler confrontato con MSHV-IC8TEM e con un calcolo indipendente (NBMODES è giusto anche a 10 GHz); Q65-60D ed Echo provati con segnali simulati; confronto LDPC(128,90) e LDPC(174,91) in `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: resta solo il pacchetto x86_64.
 
 # Novità della 1.4.1 e della 1.4.2
 
