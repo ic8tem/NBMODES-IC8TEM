@@ -8510,8 +8510,14 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   auto const msg = decoded.message ();
   auto const me = m_config.my_callsign ();
   if (!me.isEmpty () && msg.contains (me)) return true;   // le righe per me passano sempre
+  // IC8TEM-Claude (8/12, osservazione O5): anche le righe del DX in corso passano sempre
+  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+  if (nbm::involvesCurrentDx (msg, {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)},
+                              +baseOf))
+    return true;
   QString call, grid;
   decoded.deCallAndGrid (call, grid);
+  nbm::filterSenderAndGrid (call, grid);   // «R-10», «73» non sono locatori: rapporti e 73 seguono il mittente
   if (call.isEmpty ()) return true;
   auto const looked_up = m_logBook.countries ()->lookup (call);
   bool newOnBand {true};

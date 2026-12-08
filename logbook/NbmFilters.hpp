@@ -84,6 +84,33 @@ namespace nbm
       return true;
     }
   };
+
+  // IC8TEM-Claude (8/12, osservazione O5 di IC8TEM: «il DX in corso sparisce da Attivita' di banda»)
+  // Mittente e locatore come li usa il filtro: senza <>, e il locatore solo se e' davvero un locatore
+  // (prima «R-10», «73», «RR73» passavano come locatori mai lavorati, quindi «novita'»).
+  inline void filterSenderAndGrid (QString& call, QString& grid)
+  {
+    static QRegularExpression const brackets {"[<>]"};
+    static QRegularExpression const gridRe {"^(?!RR73$)[A-R]{2}[0-9]{2}"};
+    call.remove (brackets);
+    if (call == QLatin1String ("...")) call.clear ();
+    if (!grid.contains (gridRe)) grid.clear ();
+  }
+
+  // il DX in corso (casella DX Call o QSO aperto, nominativi base) e' nel messaggio: la riga passa sempre
+  inline bool involvesCurrentDx (QString const& message, QStringList const& dxBaseCalls,
+                                 QString (*baseOf) (QString const&))
+  {
+    static QRegularExpression const brackets {"[<>]"};
+    for (auto word : message.split (' ', Qt::SkipEmptyParts))
+      {
+        word.remove (brackets);
+        auto const base = baseOf (word);
+        for (auto const& dx : dxBaseCalls)
+          if (!dx.isEmpty () && base == dx) return true;
+      }
+    return false;
+  }
 }
 
 #endif

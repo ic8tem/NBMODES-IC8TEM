@@ -46,6 +46,39 @@ private Q_SLOTS:
     QVERIFY (f.accept ("PM95", "AS", "Japan", "JA", true));
     QVERIFY (!f.accept ("FN31", "NA", "United States", "K", true));   // NA non ammesso dalle pillole
   }
+
+  // IC8TEM-Claude (8/12, osservazione O5): rapporti e 73 non hanno un locatore; il DX in corso passa sempre
+  void senderAndGridCleaned ()
+  {
+    QString call {"<NY0V>"}, grid {"R-10"};
+    nbm::filterSenderAndGrid (call, grid);
+    QCOMPARE (call, QString {"NY0V"});
+    QVERIFY (grid.isEmpty ());
+    for (auto const& g : {"73", "RR73", "RRR", "-15"})
+      {
+        QString c {"NY0V"}, gg {QString::fromLatin1 (g)};
+        nbm::filterSenderAndGrid (c, gg);
+        QVERIFY2 (gg.isEmpty (), g);
+      }
+    QString c2 {"NY0V"}, g2 {"EN34"};
+    nbm::filterSenderAndGrid (c2, g2);
+    QCOMPARE (g2, QString {"EN34"});
+    QString c3 {"..."}, g3;
+    nbm::filterSenderAndGrid (c3, g3);
+    QVERIFY (c3.isEmpty ());
+  }
+
+  void currentDxAlwaysPasses ()
+  {
+    auto const base = [] (QString const& c) {return c.section ('/', 0, 0);};
+    QStringList const dx {"NY0V", QString {}};
+    QVERIFY (nbm::involvesCurrentDx ("IK1XYZ NY0V RR73", dx, +base));
+    QVERIFY (nbm::involvesCurrentDx ("CQ NY0V/P EN34", dx, +base));
+    QVERIFY (nbm::involvesCurrentDx ("<NY0V> K1ABC -12", dx, +base));
+    QVERIFY (!nbm::involvesCurrentDx ("IK1XYZ NY0VA RR73", dx, +base));
+    QVERIFY (!nbm::involvesCurrentDx ("CQ K1ABC FN31", QStringList {QString {}, QString {}}, +base));
+  }
+
 };
 
 QTEST_GUILESS_MAIN (TestNbmDecodeFilter)
