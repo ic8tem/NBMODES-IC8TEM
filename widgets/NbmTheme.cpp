@@ -19,6 +19,9 @@ namespace
       {"Notte", "back:#0B1220;panel:#121B2E;card:#121B2E;head:#1A2640;border:#24314F;fore:#DBE4F5;fore2:#C3CEE3;muted:#7F8DB0;bar:#060B16;barborder:#24314F;barfore:#DBE4F5;barmuted:#7F8DB0;barbtn:#2E4870;accent:#5FA8FF;accentfore:#0B1220;accentsoft:#162846;pill:#1C2842;pillfore:#DBE4F5;pillborder:#24314F;green:#3DDC84;orange:#FFB340;warnbg:#4A3A1A;dcstd:#DBE4F5"},
       {"Nero", "back:#000000;panel:#121212;card:#121212;head:#222222;border:#343434;fore:#EBEBEB;fore2:#D0D0D0;muted:#8C8C8C;bar:#0C0C0C;barborder:#343434;barfore:#EBEBEB;barmuted:#8C8C8C;barbtn:#444444;accent:#50B4FF;accentfore:#000000;accentsoft:#0E1E38;pill:#202020;pillfore:#EBEBEB;pillborder:#343434;green:#3CEB82;orange:#FFAA28;warnbg:#46340E;dcstd:#EBEBEB"},
       {"Pastello azzurro", "back:#D3E6F9;panel:#F6FAFE;card:#F0F7FD;head:#C0DBF6;border:#C7E0F8;fore:#000000;fore2:#1B2430;muted:#5E6670;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#E9F2FC;pill:#F0F7FD;pillfore:#2554A0;pillborder:#C7E0F8;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000"},
+      // IC8TEM-Claude (8/12, IC8TEM: «da quella schermata campiona il colore di sfondo», WSJT-Z «Call Info»; scelta «Nuovo
+      // tema Malva»): fondo #D8BAD2 campionato dalla schermata, il resto come «Pastello azzurro» nelle tinte del malva
+      {"Malva", "back:#D8BAD2;panel:#FBF7FA;card:#F6EEF4;head:#CBA6C4;border:#DCC5D7;fore:#000000;fore2:#2A1F28;muted:#66575F;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#8A3F86;accentfore:#FFFFFF;accentsoft:#F3E6F1;pill:#F6EEF4;pillfore:#6E2F6B;pillborder:#DCC5D7;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000"},
       {"Scia meteorica", "back:#161230;panel:#1C1740;card:#1C1740;head:#221C47;border:#3A3270;fore:#EEEBFA;fore2:#D9D4F0;muted:#B3ADD6;bar:#0E0B22;barborder:#3A3270;barfore:#EEEBFA;barmuted:#B3ADD6;barbtn:#3A3270;accent:#38BDF8;accentfore:#0E0B22;accentsoft:#0B2233;pill:#2B2160;pillfore:#EEEBFA;pillborder:#3A3270;green:#86EFAC;orange:#FB923C;warnbg:#3A2312;dcstd:#EEEBFA"},
     };
     return t;
@@ -219,7 +222,7 @@ namespace nbm
 {
   QStringList themeNames ()
   {
-    return {"WSJT-X classico", "Chiaro", "Notte", "Nero", "Pastello azzurro", "Scia meteorica"};
+    return {"WSJT-X classico", "Chiaro", "Notte", "Nero", "Pastello azzurro", "Malva", "Scia meteorica"};
   }
 
   QString defaultThemeName () {return "Chiaro";}
