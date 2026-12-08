@@ -110,7 +110,7 @@ jobs:
               echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
               chown -R builder /pkg
               cd /pkg
-              sudo -u builder env PACMAN=/usr/local/bin/pacman-ns NBM_VERSION="$NBM_VERSION" \
+              sudo -u builder env PACMAN=/usr/local/bin/pacman-ns PKGEXT=.pkg.tar.zst NBM_VERSION="$NBM_VERSION" \
                 NBM_QT5_PREFIX=/opt/nbmodes-ic8tem/qt5 MAKEFLAGS="-j$(nproc)" makepkg --syncdeps --noconfirm --needed
               ls -l /pkg/*.pkg.tar.* /pkg/*-portatile.tar.gz'
       - name: File da consegnare
