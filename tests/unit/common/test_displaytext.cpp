@@ -375,33 +375,30 @@ private slots:
     nbm::currentDxCall ().clear ();
   }
 
-  void otherStandardMarkerInsteadOfBackground ()
+  // IC8TEM-Claude (8/12, IC8TEM: «bisogna colorare tutto il rigo»): la novita' di una riga non CQ colora lo sfondo
+  // dell'intera riga anche con «segno altri messaggi standard» acceso, ed anche senza «colora ogni riga»
+  void otherStandardColorsWholeLine ()
   {
     createConfigurationAllHighlights ();
     LogBook logbook {configuration_.get ()};
     QSignalSpy loaded {&logbook, &LogBook::finished_loading};
     QTRY_VERIFY (!loaded.isEmpty ());
     auto& style = nbm::workedStyle ();
-    style = nbm::WorkedStyle {};
-    style.n2Mode = 0;
-    style.everyLine = true;
-    style.markOther = true;
-    DisplayText display;
-    display.set_configuration (configuration_.get ());
-    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC VK2XYZ -12"},
-                                         "W1AAA", "FT4", true, logbook, "20m"));
-    auto const c = lastBlockOf (display);
-    QCOMPARE (c.blockFormat ().background ().style (), Qt::NoBrush);
-    // IC8TEM-Claude (8/12): nelle righe in stile JTDX (FT4) il colore della novita' sta nel carattere di controllo
-    // (sfondo del carattere dopo il separatore), non piu' nel segno a fine riga (bit 32)
-    auto const text = c.block ().text ();
-    int const marker = text.indexOf (QChar::Nbsp) + 1;
-    QVERIFY (marker > 0 && marker < text.size ());
-    QTextCursor mc {c.block ()};
-    mc.setPosition (c.block ().position () + marker + 1);   // il formato e' quello del carattere prima del cursore
-    QVERIFY (mc.charFormat ().background ().style () != Qt::NoBrush);
-    int const st = c.block ().userState ();
-    QVERIFY (st <= 0 || !(st & 32));
+    for (bool every : {true, false})
+      {
+        style = nbm::WorkedStyle {};
+        style.n2Mode = 0;
+        style.everyLine = every;
+        style.markOther = true;
+        DisplayText display;
+        display.set_configuration (configuration_.get ());
+        QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC VK2XYZ -12"},
+                                             "W1AAA", "FT4", true, logbook, "20m"));
+        auto const c = lastBlockOf (display);
+        QVERIFY2 (c.blockFormat ().background ().style () != Qt::NoBrush, every ? "colora ogni riga" : "senza colora ogni riga");
+        int const st = c.block ().userState ();
+        QVERIFY (st <= 0 || !(st & 32));   // niente segno a fine riga
+      }
     style = nbm::WorkedStyle {};
   }
 

@@ -180,7 +180,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | D9 FT8/FT4 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 95% | 90% | 1.0.1 beta8 a una passata (+3,9%); 1.0.3 MSHV (+2,1%); 1.0.4: anche FT4 (7,5 s) con la stessa catena e terza fonte Decodium (D10); 5% = prova in aria |
 | S7 SDRangel (API REST + I/Q UDP) | 80% | 80% | rc5d; da provare con SDRangel vero |
 | S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4c |
-| X8 collaboratori l-papadopol e IZ0JNY | 50% | — | IN CODA (3/12): i collaboratori non rispondono; ripreso quando confermano su GitHub |
+| X8 collaboratori l-papadopol e IZ0JNY | chiusa | chiusa | CHIUSA 7/12 da IC8TEM: «non risponderanno» (era IN CODA dal 3/12 in attesa di conferma su GitHub) |
 | B1 bande nuove (dial singolo) | 95% | 95% | 60/40/70 MHz in elenco; 4m FT4 70194 aggiunto 3/12 (compilato dalla 1.2.2, 6b795ed4b) |
 | B2 coppie RX/TX crossband | 90% | 0% | FATTO 5/12: Strumenti › Crossband RX/TX (QO-100 FT8/FT4, RS-44 invertente, 160m Asia, personale), TX = f(RX) sul percorso split; manca la prova in aria |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
@@ -369,7 +369,7 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 | 80% | S7 SDRangel · T1 RAM/CPU (secondo giro 3ff27d4, 1.3.1) | sì | con SDRangel vero / misura sul PC vecchio |
 | 70% | S8 IC-7610 D3XX | sì | hardware |
 | 90% | #14 audit formattazione Impostazioni (46f048a + audit 4/12) | no | render verificato (NBM_DUMP_TABS) + prova a vista |
-| 50% | X8 collaboratori | no | serve conferma GitHub |
+| chiusa | X8 collaboratori | no | chiusa 7/12: «non risponderanno» |
 | 15% | N5 falsi modi MS | sì | servono WAV MS veri |
 | 90% | B2 coppie RX/TX crossband (+V9) | sì | prova in aria con split su bande diverse |
 | 5% | #12 riconoscitore MS a-priori | sì | piano approvato |
@@ -427,7 +427,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 14. S3, S4, S6 altre sorgenti SDR
 15. L2 traduzioni nelle 37 lingue di YA-NEC; L4 manuale riscritto in tutte le lingue
 15b. G19 vista compatta per istanze affiancate (bozzetto Istanze-compatte approvato 6/12), dopo le traduzioni
-16. X8 collaboratori (serve la tua conferma GitHub); zip «save» a fine progetto
+16. ~~X8 collaboratori~~ chiusa 7/12 («non risponderanno»); zip «save» a fine progetto
 
 ## 3/12/2026 — sessione mattina in aria (IC8TEM, 144 e 15 m)
 
@@ -917,3 +917,9 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Voci 20, 22, 26, 28, 49 compilate su richiesta («compila il commit 28», «anche 20 22 26», «compila i commit 17 e
   49»; la 17 era gia' nella 1.4.0).
 - «pubblica ... anche le distribuzioni linux»: scelta «Nuova 1.4.2 con le correzioni», senza l'AGC (dopo).
+- Filtri (8/12): «la finestra dei filtri proveniente da wsjt-x la puoi abbandonare»; bozzetto approvato della finestra
+  unica (parole chiave, «solo per W&P», «oggi e ieri», definizioni dei territori nella finestra NBMODES); «metti in testa
+  ai commit per prossima versione» -> COMMIT-MANCANTI voce 65.
+- Righe colorate (8/12): «bisogna colorare tutto il rigo»: la novita' (DXCC, quadrato, prefisso, nominativo) di una
+  riga non CQ/73 colora lo sfondo dell'intera riga, con o senza «colora ogni riga» e anche con «segno altri messaggi
+  standard» acceso (niente piu' segno a fine riga). Prova: test_displaytext `otherStandardColorsWholeLine`.

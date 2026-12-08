@@ -198,7 +198,7 @@ En los temas oscuros el texto normal es casi blanco, por eso el gris y la negrit
   - las **decodificaciones dudosas** (a priori con «?»), en el color «dudoso».
 - **Negrita**:
   - los mensajes **para ti** (tu indicativo primero), en el color «mi indicativo» (verde claro en el tema oscuro, rojo oscuro en el claro), como en JTDX;
-  - con «colorear cada línea», las líneas que traen una **novedad** (DXCC, cuadrícula, prefijo o indicativo nuevos): la negrita se mantiene aunque el color de la novedad esté solo en el carácter del punto.
+  - las líneas que traen una **novedad** (DXCC, cuadrícula, prefijo o indicativo nuevos): toda la línea toma el fondo del color de la novedad.
 
 Las líneas CQ y 73 tienen el color de texto «CQ» (casi blanco en el tema oscuro, negro en el claro) y el fondo de la novedad, si la hay.
 

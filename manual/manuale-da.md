@@ -198,7 +198,7 @@ I de mørke temaer er almindelig tekst næsten hvid, så gråt og fed skrift spr
   - **usikre dekodninger** (a priori med «?») i farven «usikker».
 - **Fed**:
   - beskeder **til dig** (dit kaldesignal først) i farven «mit kaldesignal» (lysegrøn i det mørke tema, mørkerød i det lyse), som i JTDX;
-  - med «farv hver linje» linjer med noget **nyt** (ny DXCC, lokator, præfiks eller kaldesignal): fed skrift bliver, også når farven for det nye kun står i tegnet med prikken.
+  - linjer med noget **nyt** (ny DXCC, lokator, præfiks eller kaldesignal): hele linjen får baggrunden i farven for det nye.
 
 CQ- og 73-linjer har tekstfarven «CQ» (næsten hvid i det mørke tema, sort i det lyse) og baggrunden for det nye, hvis der er noget.
 

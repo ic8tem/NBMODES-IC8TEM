@@ -198,7 +198,7 @@ En els temes foscos el text normal és gairebé blanc, per això el gris i la ne
   - les **descodificacions dubtoses** (a priori amb «?»), en el color «dubtós».
 - **Negreta**:
   - els missatges **per a tu** (el teu indicatiu primer), en el color «el meu indicatiu» (verd clar en el tema fosc, vermell fosc en el clar), com a JTDX;
-  - amb «acoloreix cada línia», les línies que porten una **novetat** (DXCC, quadrícula, prefix o indicatiu nous): la negreta es manté encara que el color de la novetat sigui només al caràcter del punt.
+  - les línies que porten una **novetat** (DXCC, quadrícula, prefix o indicatiu nous): tota la línia pren el fons del color de la novetat.
 
 Les línies CQ i 73 tenen el color de text «CQ» (gairebé blanc en el tema fosc, negre en el clar) i el fons de la novetat, si n'hi ha.
 

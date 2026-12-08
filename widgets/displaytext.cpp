@@ -992,13 +992,10 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
               {
                 QColor nbg, nfg;
                 set_colours (m_config, &nbg, &nfg, news);
-                if (style.markOther)
-                  nbmMarkColor = nbg.isValid () ? nbg : nfg;   // segno a fine riga invece dello sfondo
-                else
-                  {
-                    if (nbg.isValid ()) bg = nbg;
-                    if (nfg.isValid ()) fg = nfg;
-                  }
+                // IC8TEM-Claude (8/12, IC8TEM: «bisogna colorare tutto il rigo»): il colore della novita' e' sempre
+                // lo sfondo dell'intera riga (prima, con «segno altri messaggi standard», solo un segno a fine riga)
+                if (nbg.isValid ()) bg = nbg;
+                if (nfg.isValid ()) fg = nfg;
               }
             m_nbmBold = true;
           }
@@ -1016,9 +1013,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             if (ufg.isValid ()) fg = ufg;
           }
       }
-    // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori»): come JTDX («Other standard messages
-    // marker»), anche senza colorare ogni riga le novita' delle righe non CQ/73 (rapporti, RR73...) si vedono nel
-    // carattere di controllo; prima il colore si calcolava solo con «colora ogni riga» acceso (spento di serie)
+    // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori», poi «bisogna colorare tutto il rigo»):
+    // anche senza «colora ogni riga» le novita' delle righe non CQ/73 (rapporti, RR73...) colorano lo sfondo
+    // dell'intera riga, in grassetto; prima il colore si calcolava solo con «colora ogni riga» acceso (spento di serie)
     else if (!style.everyLine && style.markOther && !nbmCq73Line && displayDXCCEntity && facts.worked && facts.entity
              && !facts.sender.isEmpty ())
       {
@@ -1029,7 +1026,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           {
             QColor nbg, nfg;
             set_colours (m_config, &nbg, &nfg, news);
-            nbmMarkColor = nbg.isValid () ? nbg : nfg;
+            if (nbg.isValid ()) bg = nbg;
+            if (nfg.isValid ()) fg = nfg;
+            m_nbmBold = true;
           }
       }
   }

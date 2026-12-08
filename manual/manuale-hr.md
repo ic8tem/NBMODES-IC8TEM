@@ -198,7 +198,7 @@ U tamnim temama običan tekst je gotovo bijel, pa se sivo i podebljano više pri
   - **nesigurna dekodiranja** (a priori s «?»), u boji «nesigurno».
 - **Podebljano**:
   - poruke **za tebe** (tvoj pozivni znak prvi), u boji «moj pozivni znak» (svijetlozelena u tamnoj temi, tamnocrvena u svijetloj), kao u JTDX-u;
-  - s «oboji svaki red», redovi koji donose **novost** (novi DXCC, lokator, prefiks ili pozivni znak): podebljanje ostaje i kad je boja novosti samo u znaku s točkom.
+  - redovi koji donose **novost** (novi DXCC, lokator, prefiks ili pozivni znak): cijeli red dobiva pozadinu u boji novosti.
 
 CQ i 73 redovi imaju boju teksta «CQ» (gotovo bijela u tamnoj temi, crna u svijetloj) i pozadinu novosti, ako je ima.
 
