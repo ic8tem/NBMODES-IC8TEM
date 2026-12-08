@@ -903,3 +903,17 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   benchmark contro il FT4 attuale; passate SWL separate; avviso dei blocchi audio persi.
 - Azzeramento fittizio del log: deve valere «soprattutto» anche per il «gia' lavorato».
 - Finestra Log: aggiungere l'invio a Club Log, LoTW ed eQSL.
+
+## Correzioni dopo la 1.4.1 e versione 1.4.2 (8/12 mattina)
+- Righe FT8: «serve ritornare ad uno spazio in più per tenere conto del DT negativo» (lo spazio fra dB e DT resta
+  sempre), «riaccorciare lo spazio tra il testo della decodifica ed il pallino» (22 caratteri di messaggio), «manca la
+  visualizzazione dei colori» (novita' nel carattere col pallino anche senza «colora ogni riga»). Prova:
+  test_nbm_jtdx_line `sameColumnWithNegativeDt`. CQ di EP2AES bianco: giusto (Iran sui 30 m gia' lavorato, «nuovo
+  nominativo su banda» spento di serie).
+- Vista normale: «correggi alla lettera» la riga dei volumi va in colonna a destra di Tx1-Tx6.
+- Vista compatta, bozzetto v4 approvato: pulsanti 2x3 al posto di frequenza/orologio doppi, Tx1-Tx6 stretti (spazio
+  inutile), volumi in colonna; «Filtri» accanto a «TX 00/30»: clic accende/spegne («no il contrario»), tasto destro
+  apre la finestra, «accompagna con un fumetto».
+- Voci 20, 22, 26, 28, 49 compilate su richiesta («compila il commit 28», «anche 20 22 26», «compila i commit 17 e
+  49»; la 17 era gia' nella 1.4.0).
+- «pubblica ... anche le distribuzioni linux»: scelta «Nuova 1.4.2 con le correzioni», senza l'AGC (dopo).
