@@ -188,6 +188,21 @@ Färgerna följer JTDX: **färgen gäller alltid hela raden**.
 
 Prioritetsordning och färger ändras i **Inställningar › Färger**, för alla band eller per grupp (HF, VHF, UHF, Up).
 
+### Mörkt tema: grå rader och feta rader
+
+I de mörka temana är vanlig text nästan vit, så grått och fetstil syns mer än i det ljusa temat. Det är inga fel: de säger vad raden är.
+
+- **Grå** (färgen «andra standardmeddelanden», #9eb3a9 som standard i det mörka temat, ändras under Inställningar › Aviseringar):
+  - **din DX** (anropssignalen i DX-fältet) kör QSO med en annan station: hans rader blir grå, så du ser att han är upptagen och att de inte ska klickas;
+  - med **«färga varje rad»** påslaget, alla rader från QSO mellan andra (rapporter, R-xx, RR73) som inte är CQ eller 73;
+  - **osäkra avkodningar** (a priori med «?») i färgen «osäker».
+- **Fetstil**:
+  - meddelanden **till dig** (din anropssignal först) i färgen «min anropssignal» (ljusgrön i mörkt tema, mörkröd i ljust), som i JTDX;
+  - med «färga varje rad» rader med något **nytt** (ny DXCC, lokator, prefix eller anropssignal): fetstilen finns kvar även när färgen för det nya bara står i tecknet med pricken.
+
+CQ- och 73-rader har textfärgen «CQ» (nästan vit i mörkt tema, svart i ljust) och bakgrunden för det nya, om det finns.
+
+
 ## Körd per bandgrupp
 
 I kortet Filter, **«Körd = hela bandgruppen»**: en signal körd på ett band i gruppen (HF 1,8–28 MHz, eller från 50 MHz) räknas som körd på alla. Från 50 MHz är ett nytt DXCC eller en ny ruta på bandet fortfarande kvar att köra.

@@ -188,6 +188,21 @@ Die Farben folgen JTDX: **Die Farbe gilt immer für die ganze Zeile**.
 
 Reihenfolge und Farben änderst du in **Einstellungen › Farben**, für alle Bänder oder nach Gruppen (KW, VHF, UHF, Up).
 
+### Dunkles Design: graue und fette Zeilen
+
+In den dunklen Designs ist normaler Text fast weiß, deshalb fallen Grau und Fett stärker auf als im hellen Design. Das sind keine Fehler: sie sagen, was die Zeile ist.
+
+- **Grau** (Farbe «andere Standardnachrichten», im dunklen Design standardmäßig #9eb3a9, änderbar unter Einstellungen › Benachrichtigungen):
+  - **dein DX** (das Rufzeichen im DX-Feld) ist in einem QSO mit einer anderen Station: seine Zeilen werden grau, so siehst du, dass er beschäftigt ist und sie nicht anzuklicken sind;
+  - mit eingeschaltetem **«jede Zeile färben»** alle Zeilen von QSOs zwischen anderen (Rapporte, R-xx, RR73), die nicht CQ oder 73 sind;
+  - **unsichere Dekodierungen** (a priori mit «?»), in der Farbe «unsicher».
+- **Fett**:
+  - Nachrichten **an dich** (dein Rufzeichen zuerst), in der Farbe «mein Rufzeichen» (hellgrün im dunklen, dunkelrot im hellen Design), wie bei JTDX;
+  - mit «jede Zeile färben» Zeilen mit etwas **Neuem** (neues DXCC, Locator, Präfix oder Rufzeichen): fett bleibt auch, wenn die Farbe der Neuheit nur im Zeichen mit dem Punkt steht.
+
+CQ- und 73-Zeilen haben die Textfarbe «CQ» (im dunklen Design fast weiß, im hellen schwarz) und gegebenenfalls den Hintergrund der Neuheit.
+
+
 ## Gearbeitet nach Bandgruppe
 
 In der Filterkarte: **«Gearbeitet = ganze Bandgruppe»**: Ein auf einem Band der Gruppe gearbeitetes Rufzeichen (KW 1,8–28 MHz oder ab 50 MHz) zählt als gearbeitet auf allen. Ab 50 MHz bleibt ein neues DXCC oder Feld auf dem Band trotzdem zu arbeiten.

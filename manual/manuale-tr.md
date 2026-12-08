@@ -188,6 +188,21 @@ Renkler JTDX'teki gibidir: **renk her zaman satırın tamamına uygulanır**.
 
 Öncelik sırası ve renkler **Ayarlar › Renkler** içinde tüm bantlar için veya gruplara göre (HF, VHF, UHF, Up) değiştirilir.
 
+### Koyu tema: gri satırlar ve kalın satırlar
+
+Koyu temalarda normal metin neredeyse beyazdır, bu yüzden gri ve kalın yazı açık temaya göre daha çok göze çarpar. Bunlar hata değildir: satırın ne olduğunu söyler.
+
+- **Gri** («diğer standart mesajlar» rengi, koyu temada varsayılan #9eb3a9, Ayarlar › Bildirimler'den değiştirilir):
+  - **DX'in** (DX alanındaki çağrı işareti) başka bir istasyonla QSO yapıyor: satırları griye döner, meşgul olduğunu ve tıklanmayacağını görürsün;
+  - **«her satırı renklendir»** açıkken, CQ veya 73 olmayan, başkaları arasındaki QSO'ların tüm satırları (raporlar, R-xx, RR73);
+  - **belirsiz çözümlemeler** (a priori «?» ile), «belirsiz» renginde.
+- **Kalın**:
+  - **sana** gelen mesajlar (önce senin çağrı işaretin), «benim çağrı işaretim» renginde (koyu temada açık yeşil, açık temada koyu kırmızı), JTDX'teki gibi;
+  - «her satırı renklendir» açıkken **yenilik** getiren satırlar (yeni DXCC, kare, önek veya çağrı işareti): yeniliğin rengi yalnızca noktalı karakterde olsa bile kalın yazı kalır.
+
+CQ ve 73 satırları «CQ» metin rengindedir (koyu temada neredeyse beyaz, açık temada siyah) ve varsa yeniliğin arka planını alır.
+
+
 ## Bant grubuna göre çalışılan
 
 Filtreler kartında **«Çalışılan = tüm bant grubu»**: grubun bir bandında çalışılan çağrı işareti (HF 1,8–28 MHz veya 50 MHz ve üstü) hepsinde çalışılmış sayılır. 50 MHz ve üstünde bantta yeni bir DXCC veya grid yine çalışılacak olarak kalır.

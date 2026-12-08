@@ -188,6 +188,21 @@ Els colors segueixen JTDX: **el color s'aplica sempre a tota la línia**.
 
 L'ordre de prioritat i els colors es canvien a **Configuració › Colors**, per a totes les bandes o per grups (HF, VHF, UHF, Up).
 
+### Tema fosc: línies grises i línies en negreta
+
+En els temes foscos el text normal és gairebé blanc, per això el gris i la negreta es noten més que amb el tema clar. No són errors: diuen què és la línia.
+
+- **Gris** (color «altres missatges estàndard», #9eb3a9 per defecte en el tema fosc, es canvia a Configuració › Notificacions):
+  - **el teu DX** (l'indicatiu del camp DX) està en QSO amb una altra estació: les seves línies passen a gris, així veus que està ocupat i que no cal clicar-les;
+  - amb **«acoloreix cada línia»** activat, totes les línies de QSO entre altres (reports, R-xx, RR73) que no són CQ o 73;
+  - les **descodificacions dubtoses** (a priori amb «?»), en el color «dubtós».
+- **Negreta**:
+  - els missatges **per a tu** (el teu indicatiu primer), en el color «el meu indicatiu» (verd clar en el tema fosc, vermell fosc en el clar), com a JTDX;
+  - amb «acoloreix cada línia», les línies que porten una **novetat** (DXCC, quadrícula, prefix o indicatiu nous): la negreta es manté encara que el color de la novetat sigui només al caràcter del punt.
+
+Les línies CQ i 73 tenen el color de text «CQ» (gairebé blanc en el tema fosc, negre en el clar) i el fons de la novetat, si n'hi ha.
+
+
 ## Treballat per grup de bandes
 
 A la targeta Filtres, **«Treballat = tot el grup de bandes»**: un indicatiu treballat en una banda del grup (HF 1,8–28 MHz, o des de 50 MHz) compta com a treballat a totes. Des de 50 MHz un DXCC o una quadrícula nous a la banda continuen per treballar.

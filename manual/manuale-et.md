@@ -188,6 +188,21 @@ Värvid on nagu JTDX-is: **värv kehtib alati kogu reale**.
 
 Prioriteetide järjekorda ja värve muudetakse menüüs **Seaded › Värvid**, kõigile sagedusaladele või rühmade kaupa (HF, VHF, UHF, Up).
 
+### Tume teema: hallid read ja paksus kirjas read
+
+Tumedates teemades on tavaline tekst peaaegu valge, seega hall ja paks kiri paistavad rohkem silma kui heledas teemas. Need pole vead: need ütlevad, mis rida see on.
+
+- **Hall** (värv «muud standardsõnumid», tumedas teemas vaikimisi #9eb3a9, muudetakse Seaded › Teavitused):
+  - **sinu DX** (kutsung DX-väljal) peab QSO-d teise jaamaga: tema read lähevad halliks, näed, et ta on hõivatud ja neid ei tasu klõpsata;
+  - kui **«värvi iga rida»** on sees, kõik teiste vaheliste QSO-de read (raportid, R-xx, RR73), mis pole CQ ega 73;
+  - **ebakindlad dekodeeringud** (a priori koos «?»), värviga «ebakindel».
+- **Paks kiri**:
+  - sõnumid **sulle** (sinu kutsung esimesena) värviga «minu kutsung» (tumedas teemas heleroheline, heledas tumepunane), nagu JTDX-is;
+  - kui «värvi iga rida» on sees, read, mis toovad **uudise** (uus DXCC, ruut, prefiks või kutsung): paks kiri jääb ka siis, kui uudise värv on ainult punktiga märgis.
+
+CQ ja 73 ridadel on teksti värv «CQ» (tumedas teemas peaaegu valge, heledas must) ja uudise taust, kui see on olemas.
+
+
 ## Töötatud sagedusalade rühma järgi
 
 Kaardil Filtrid **«Töötatud = kogu sagedusalade rühm»**: rühma ühel sagedusalal töötatud kutsung (HF 1,8–28 MHz või alates 50 MHz) loetakse töötatuks kõigil. Alates 50 MHz jääb uus DXCC või ruut sagedusalal endiselt töötamiseks.

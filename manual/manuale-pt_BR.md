@@ -188,6 +188,21 @@ As cores seguem o JTDX: **a cor se aplica sempre à linha inteira**.
 
 A ordem de prioridade e as cores se mudam em **Configurações › Cores**, para todas as bandas ou por grupos (HF, VHF, UHF, Up).
 
+### Tema escuro: linhas cinza e linhas em negrito
+
+Nos temas escuros o texto normal é quase branco, por isso o cinza e o negrito chamam mais atenção do que no tema claro. Não são defeitos: dizem o que é a linha.
+
+- **Cinza** (cor «outras mensagens padrão», #9eb3a9 por padrão no tema escuro, muda-se em Configurações › Notificações):
+  - **seu DX** (o indicativo no campo DX) está em QSO com outra estação: as linhas dele ficam cinza, você vê que está ocupado e que não são para clicar;
+  - com **«colorir cada linha»** ligado, todas as linhas de QSO entre outros (reportes, R-xx, RR73) que não são CQ ou 73;
+  - as **decodificações incertas** (a priori com «?»), na cor «incerto».
+- **Negrito**:
+  - as mensagens **para você** (seu indicativo primeiro), na cor «meu indicativo» (verde claro no tema escuro, vermelho escuro no claro), como no JTDX;
+  - com «colorir cada linha», as linhas que trazem uma **novidade** (DXCC, quadrícula, prefixo ou indicativo novos): o negrito continua mesmo quando a cor da novidade está só no caractere do ponto.
+
+As linhas CQ e 73 têm a cor de texto «CQ» (quase branco no tema escuro, preto no claro) e o fundo da novidade, se houver.
+
+
 ## Trabalhado por grupo de bandas
 
 No cartão Filtros, **«Trabalhado = todo o grupo de bandas»**: um indicativo trabalhado numa banda do grupo (HF 1,8–28 MHz, ou a partir de 50 MHz) conta como trabalhado em todas. A partir de 50 MHz um DXCC ou quadrado novo na banda continua por trabalhar.

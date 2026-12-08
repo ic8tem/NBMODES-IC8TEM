@@ -188,6 +188,21 @@ Farverne følger JTDX: **farven gælder altid hele linjen**.
 
 Prioriteten og farverne ændres i **Indstillinger › Farver**, for alle bånd eller pr. gruppe (HF, VHF, UHF, Up).
 
+### Mørkt tema: grå linjer og fede linjer
+
+I de mørke temaer er almindelig tekst næsten hvid, så gråt og fed skrift springer mere i øjnene end i det lyse tema. Det er ikke fejl: de fortæller, hvad linjen er.
+
+- **Grå** (farven «andre standardbeskeder», #9eb3a9 som standard i det mørke tema, ændres under Indstillinger › Notifikationer):
+  - **din DX** (kaldesignalet i DX-feltet) er i QSO med en anden station: hans linjer bliver grå, så du ser, at han er optaget, og at de ikke skal klikkes;
+  - med **«farv hver linje»** slået til, alle linjer fra QSO'er mellem andre (rapporter, R-xx, RR73), der ikke er CQ eller 73;
+  - **usikre dekodninger** (a priori med «?») i farven «usikker».
+- **Fed**:
+  - beskeder **til dig** (dit kaldesignal først) i farven «mit kaldesignal» (lysegrøn i det mørke tema, mørkerød i det lyse), som i JTDX;
+  - med «farv hver linje» linjer med noget **nyt** (ny DXCC, lokator, præfiks eller kaldesignal): fed skrift bliver, også når farven for det nye kun står i tegnet med prikken.
+
+CQ- og 73-linjer har tekstfarven «CQ» (næsten hvid i det mørke tema, sort i det lyse) og baggrunden for det nye, hvis der er noget.
+
+
 ## Kørt pr. båndgruppe
 
 I kortet Filtre, **«Kørt = hele båndgruppen»**: et kaldesignal kørt på ét bånd i gruppen (HF 1,8–28 MHz, eller fra 50 MHz og op) tæller som kørt på dem alle. Fra 50 MHz og op er et nyt DXCC eller locatorfelt på båndet stadig tilbage at køre.
