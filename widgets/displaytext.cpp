@@ -31,6 +31,7 @@
 #include "Network/LotWUsers.hpp"
 #include "NbmPskHeard.hpp"
 #include "NbmPskValidate.hpp"
+#include "NbmMsPriori.hpp"
 #include "NbmFalseDecode.hpp"
 #include "logbook/DirectedCq.hpp"
 #include "models/DecodeHighlightingModel.hpp"
@@ -1144,6 +1145,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     if (char const src = nbm::decodeSourceMark ())
       message = message.trimmed () + (src == 'B' ? QStringLiteral ("  (WM)")
                                                  : QStringLiteral ("  (%1)").arg (QChar {src}));
+    // IC8TEM-Claude (8/12, voce 23, IC8TEM: «mostrata, segnata, no auto-seq»): riconoscitore MS a priori. I pezzi di
+    // testo completati con un nominativo candidato vanno in fondo («?IC8TEM»); la riga dubbia resta, in grigio con «?»
+    {
+      auto const& ms = nbm::msPrioriMark ();
+      if (!ms.text.isEmpty ())
+        message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + ms.text;
+      if (ms.doubtful)
+        {
+          fg = QColor {0x9a, 0x9a, 0x9a};
+          bg = QColor {};
+          m_nbmBold = false;
+        }
+    }
     // LoTW: niente colore, solo il pallino in fondo a destra (aggiunto a fine riga)
     nbmLotwDot = style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
         != facts.highlights.end ();

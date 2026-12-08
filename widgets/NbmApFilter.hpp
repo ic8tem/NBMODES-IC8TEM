@@ -169,6 +169,8 @@ namespace nbm
     int waitingCount () const {return waitingIds_.size ();}
     bool activeFresh (QString const& band, qint64 nowMs) const;
     bool isActive (QString const& call) const;
+    // IC8TEM-Claude (8/12, voce 23): l'ultimo elenco PSKReporter della banda, fonte di candidati del riconoscitore MS
+    QSet<QString> const& activeCalls () const {return active_;}
     // a mano dalla finestra: mostra le righe scelte (dubbie o in attesa)
     QList<ApEntry> releaseByHand (QList<quint64> const& ids, qint64 nowMs);
     // nominativo fidato per la sessione: le sue trattenute in attesa si mostrano subito

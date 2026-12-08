@@ -262,7 +262,7 @@ e, dove serve, sul PC vecchio).
 | 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
 | 22 | ~~T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5~~ FATTA 8/12 (cloud-claude): righe doppie (7/12) + campo Frequenze che capisce «7.074.000», «14074 kHz», «18.100MHz», «21074000», «24,915», «28.074FT4» e dice cosa non ha capito (log 5/12: 5 scritte, 4 accettate, fuori banda 0) — **in compilazione** | breve | `widgets/NbmWideModes.hpp` `parseDials`, `widgets/NbmWideWatch.cpp` |
-| 23 | #12 riconoscitore MS a priori | lunga | `widgets/mainwindow_nbmlayout.cpp` (`MshvEngine::decoded`), `widgets/mainwindow.cpp` `nbmFastDecodeLine` |
+| 23 | ~~#12 riconoscitore MS a priori~~ FATTA 8/12 (ramo locale `v23-ms-priori`): pezzi FSK441/JTMS completati «?IC8TEM», righe MS dubbie grigie con «?» senza auto-sequenza; banco: vere grigie 0-0,7%, rumore grigio 89-94% — **da provare in aria** | lunga | `widgets/NbmMsPriori.*`, `widgets/mainwindow_mspriori.cpp`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`, `widgets/displaytext.cpp` |
 | 24 | ~~N5 decodifiche false nei modi MS~~ FATTA 8/12 (ramo locale `v24-false-ms`): regola, non rete; JTMS/FSK441/ISCAT/JT6M, righe sospette grigie con ⚠, mai tolte | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
@@ -782,14 +782,36 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 ### 23. #12 Riconoscitore MS a priori
 - **Fonte**: «PIANO APPROVATO (v1 = gate di confidenza appreso sulle decodifiche marginali, candidati = DX del QSO +
   banda recente + CALL3 locali + attivi su PSKReporter)».
-- **Situazione**: nessun codice (solo nei documenti).
-- **Dove intervenire**: lambda `MshvEngine::decoded` in `widgets/mainwindow_nbmlayout.cpp` e/o
-  `widgets/mainwindow.cpp` `nbmFastDecodeLine`.
-- **Riusabile**: `nbm::pskValidated()` (`widgets/NbmPskValidate.hpp`), `G7Locator::known`, `nbm::currentDxCall()`,
-  `m_decodedGridHistory`.
-- **Rischi**: le decodifiche a priori sono la fonte principale di falsi: segnare, non comandare l'auto-sequenza.
-- **Prova**: WAV MS veri (servono: è il motivo dello stallo al 5%).
-- **Dimensione**: lunga, bloccata dai WAV.
+- **Scelte di IC8TEM (8/12)**: «anche testo FSK441 completato»; candidati «prima dx del qso in corso, poi attivi su
+  pskreporter, poi call3 locale»; riga sospetta «mostrata, segnata, no auto-seq»; CPU «nessun limite».
+- **Situazione**: FATTA 8/12 (ramo locale `v23-ms-priori`, niente push). Nei modi MS non c'era nessuna decodifica a
+  priori (MSK144 di WSJT-X e di MSHV: `apmask=0`): il riconoscitore non decodifica di piu', giudica e completa le righe.
+  - Ogni riga MS che passa da `nbmFastDecodeLine` (MSK144 W/M/WM, display MS, secondo canale SDR; FSK441 della radio
+    quando la voce 10 le manda li') si confronta coi candidati: DX del QSO + mio nominativo + slot MA, poi PSKReporter
+    (`pskValidated`, `pskHeardMe`, elenco di banda del filtro a priori), poi CALL3.TXT (1,26 milioni di nominativi con
+    la forma di un nominativo, indice compatto ~20 MB costruito in un thread a parte in 0,3-0,4 s).
+  - Modi a caratteri (FSK441, FSK315, JTMS, ISCAT, JT6M): un pezzo storpiato o tagliato si completa col candidato
+    («C8TEM» -> «?IC8TEM» in fondo alla riga; il testo decodificato non cambia). Prima i nominativi gia' scritti nella
+    riga, poi le fonti in ordine; con piu' candidati ugualmente vicini nessuna proposta.
+  - Gate di confidenza (piano v1): regressione logistica a 8 ingressi per famiglia (MSK, testo), pesi di partenza a
+    mano, appresi in linea (nominativo che torna in un altro periodo entro 10 min = vera; riga senza nessun candidato
+    che non torna = falsa; pesi entro +-3 da quelli di partenza), file `MS-priori-appreso.txt` nella cartella dati,
+    si azzera cancellandolo.
+  - Riga dubbia: mostrata sempre (voce 74), grigia con «?»; non passa da Wait, risposta al CQ, auto-sequenza e
+    PSKReporter. Registro: righe «MS a priori».
+- **Prova**: `test_nbm_ms_priori` (QtTest, 10 prove: MSK144 vere/false, ordine delle fonti, pezzi, rumore, gate,
+  salvataggio). Banco `nbm_ms_priori_bench` (tools/mshv_ms, fuori da «all»): periodi simulati come `nbm_ms_gen` ->
+  DecoderMs -> riconoscitore, CALL3.TXT vero:
+  - FSK441 seme 1 (150 periodi): righe vere 135, grigie 1 (0,7%); rumore 35, grigie 33 (94%); pezzi 5 giusti, 1 sbagliato;
+  - FSK441 seme 2: vere 133, grigie 0; rumore 38, grigie 34 (89%); pezzi 13 giusti, 0 sbagliati (2 su righe di rumore);
+  - JTMS (90 periodi): vere 80, grigie 0; rumore 27, grigie 24 (89%); pezzi 6 giusti, 0 sbagliati;
+  - MSK144, `samples/MSK144` (2 WAV veri): 3 righe, nessuna grigia; periodi di solo rumore: nessuna riga da MSHV.
+  - Tempo: 3-7 ms in media per riga FSK441, 21 ms JTMS; al massimo 0,6 s su una riga JTMS lunga di rumore (scansione di
+    CALL3 nel thread della GUI; «nessun limite» di CPU, ma se in aria si sente va spostata in un thread).
+- **Resta**: prova in aria e su registrazioni MS vere con false decodifiche (nessun WAV FSK441/JTMS vero disponibile);
+  le righe FSK441 della radio arrivano in Attivita' di banda solo con la voce 10. Con la voce 24 (N5) i due segni si
+  sommano in fondo alla riga (`nbm::msPrioriMark` e' separato da `NbmFalseDecode.*`, non toccati).
+- **Dimensione**: lunga.
 
 ### 24. N5 decodifiche false nei modi MS
 - **Fonte**: «servono registrazioni vere dei modi MS con false decodifiche».
