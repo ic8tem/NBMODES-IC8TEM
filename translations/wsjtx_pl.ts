@@ -16548,6 +16548,11 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Log QSO jak w MSHV-IC8TEM: wyszukiwanie, edycja, dodawanie, usuwanie, duplikaty, statystyki, eksport ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Kliknięcie: włącza lub wyłącza filtry · Prawy przycisk: otwiera okno filtrów</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

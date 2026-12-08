@@ -17839,6 +17839,11 @@ Controlla l&apos;antenna</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Log dei QSO come in MSHV-IC8TEM: ricerca, modifica, aggiunta, eliminazione, doppi, statistica, esportazione ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Clic: accende o spegne i filtri · Tasto destro: apre la finestra dei filtri</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

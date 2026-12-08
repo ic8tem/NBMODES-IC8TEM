@@ -16006,6 +16006,11 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Journal des QSO comme dans MSHV-IC8TEM : recherche, modification, ajout, suppression, doublons, statistiques, export ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Clic : active ou désactive les filtres · Clic droit : ouvre la fenêtre des filtres</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

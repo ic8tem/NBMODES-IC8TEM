@@ -16009,6 +16009,11 @@ Operação split desligada: transmissão recusada</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Log de QSO como no MSHV-IC8TEM: pesquisa, edição, adição, eliminação, duplicados, estatísticas, exportação ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Clique: liga ou desliga os filtros · Clique direito: abre a janela dos filtros</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

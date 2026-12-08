@@ -27,7 +27,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.4.1${{ inputs.suffix }}
+      version: 1.4.2${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || 'Hamlib-4.7' }}
       artifact_retention_days: 30
 
@@ -36,7 +36,7 @@ jobs:
   archlinuxarm:
     uses: ./.github/workflows/nbmodes-archlinuxarm.yml
     with:
-      version: 1.4.1${{ inputs.suffix }}
+      version: 1.4.2${{ inputs.suffix }}
 
   draft:
     needs: [windows, archlinuxarm]
@@ -45,15 +45,15 @@ jobs:
     if: always() && needs.windows.result == 'success' && inputs.bozza != 'false'
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.4.1${{ inputs.suffix }}
+      NBM_VERSION: 1.4.2${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.4.1${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.4.2${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.4.1${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.4.2${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - uses: actions/download-artifact@v8
         if: needs.archlinuxarm.result == 'success'
@@ -69,6 +69,23 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.4.2 (8/12 mattina). Nuovo dalla 1.4.1:
+          - DECODIFICHE FT8 IN STILE JTDX: torna lo spazio fra dB e DT (DT positivo e negativo nella stessa colonna);
+            il pallino dopo 22 caratteri di messaggio (prima 37); le novita' (DXCC, quadrato, nominativo...) delle
+            righe non CQ colorano il carattere col pallino anche senza «colora ogni riga».
+          - VISTA NORMALE: quando non stanno accanto ai pulsanti grandi, Vol RX, AGC, Vol TX e livello vanno in
+            colonna a destra di Tx1-Tx6 (non piu' su una riga sotto i pulsanti); margini ai lati piu' stretti.
+          - VISTA COMPATTA: pulsanti 2x3 al posto di frequenza e orologio doppi; Tx1-Tx6 stretti con i volumi in
+            colonna alla loro destra; pulsante «Filtri» accanto a «TX 00/30» (clic: accesi/spenti, verde = accesi;
+            tasto destro: finestra dei filtri).
+          - MULTI ANSWER: con piu' RR73 che slot si registrano solo i QSO il cui RR73 va davvero in aria; gli altri
+            al periodo dopo.
+          - ASCOLTO A BANDA LARGA: il campo Frequenze capisce anche «7.074.000», «14074 kHz», «18.100MHz»,
+            «21074000», «24,915», «28.074FT4» e dice cosa non ha capito.
+          - ASTRONOMIA / EME: Tx Shift fino a ±999,999 MHz a passi di 1 kHz, con la frequenza di TX vera.
+          - LINUX: come nella 1.4.1 (Arch Linux ARM aarch64 e Arch/Manjaro/EndeavourOS x86_64, installatore e
+            archivio portatile).
 
           1.4.1 (7/12 pomeriggio). Nuovo dalla 1.4.0:
           - MSK144 e DISPLAY MS: i ping trovati col metodo di WSJT-X compaiono subito (prima, con la doppia passata,

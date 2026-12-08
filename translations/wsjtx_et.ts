@@ -16013,6 +16013,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO logi nagu MSHV-IC8TEM-is: otsing, muutmine, lisamine, kustutamine, duplikaadid, statistika, ADIF/Cabrillo/EDI eksport</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klõps: lülitab filtrid sisse või välja · Paremklõps: avab filtrite akna</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

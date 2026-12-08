@@ -16208,6 +16208,11 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO-napló, mint az MSHV-IC8TEM-ben: keresés, szerkesztés, hozzáadás, törlés, duplikátumok, statisztika, ADIF/Cabrillo/EDI export</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Kattintás: szűrők be- vagy kikapcsolása · Jobb kattintás: a szűrők ablakának megnyitása</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

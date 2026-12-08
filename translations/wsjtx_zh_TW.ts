@@ -16642,6 +16642,11 @@ Split operation is off: transmission refused</source>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>與 MSHV-IC8TEM 相同的 QSO 日誌:尋找、編輯、加入、刪除、重複、統計、ADIF/Cabrillo/EDI 匯出</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>按一下：開啟或關閉過濾器 · 按右鍵：開啟過濾器視窗</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

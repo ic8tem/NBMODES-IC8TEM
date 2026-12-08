@@ -16395,6 +16395,11 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>Log de QSO com a MSHV-IC8TEM: cerca, edició, alta, eliminació, duplicats, estadístiques, exportació ADIF/Cabrillo/EDI</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Clic: activa o desactiva els filtres · Clic dret: obre la finestra dels filtres</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

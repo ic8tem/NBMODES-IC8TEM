@@ -15887,6 +15887,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO žurnāls kā MSHV-IC8TEM: meklēšana, rediģēšana, pievienošana, dzēšana, dublikāti, statistika, ADIF/Cabrillo/EDI eksports</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klikšķis: ieslēdz vai izslēdz filtrus · Labais klikšķis: atver filtru logu</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

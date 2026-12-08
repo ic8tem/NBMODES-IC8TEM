@@ -8,7 +8,7 @@
 # Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
 
 pkgname=nbmodes-ic8tem
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, meteor scatter), based on WSJT-X"
 arch=('aarch64' 'x86_64')

@@ -16008,6 +16008,11 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>MSHV-IC8TEM&apos;deki gibi QSO logu: arama, düzenleme, ekleme, silme, tekrarlar, istatistikler, ADIF/Cabrillo/EDI dışa aktarma</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Tıklama: filtreleri açar veya kapatır · Sağ tıklama: filtre penceresini açar</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

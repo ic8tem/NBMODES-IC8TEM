@@ -17181,6 +17181,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation>QSO-log som i MSHV-IC8TEM: søg, redigér, tilføj, slet, dubletter, statistik, ADIF/Cabrillo/EDI-eksport</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>Klik: slår filtrene til eller fra · Højreklik: åbner filtervinduet</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
