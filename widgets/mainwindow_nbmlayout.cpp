@@ -1291,6 +1291,8 @@ namespace
   }
 }
 
+bool nbmIsSelectedPill (QWidget const * w);   // mainwindow.cpp
+
 void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 {
   m_nbmMock = new NbmMockup;
@@ -5515,8 +5517,10 @@ void MainWindow::nbmFillCompactCombos (bool force)
         for (auto * b : list) cb->addItem (b->text (), QVariant::fromValue<QObject *> (b));
         mk.compactBandSig = sig;
       }
+    // IC8TEM-Claude (8/12): la banda scelta e' il pulsante con lo stile «scelto» (non e' mai premuto): prima la
+    // tendina restava vuota
     int cur = -1;
-    for (int i = 0; i < list.size (); ++i) if (list[i]->isChecked ()) cur = i;
+    for (int i = 0; i < list.size (); ++i) if (list[i]->isChecked () || nbmIsSelectedPill (list[i])) cur = i;
     if (cb->currentIndex () != cur) {QSignalBlocker blk {cb}; cb->setCurrentIndex (cur);}
   }
   // modi (senza quelli nascosti in «Pulsanti di modi e bande»)

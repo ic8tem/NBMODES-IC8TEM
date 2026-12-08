@@ -202,6 +202,9 @@
 static QString g_nbmIdle {"QPushButton {background-color: #e1e1e1; border: 1px solid #adadad; border-radius: 0px; padding: 3px; outline: none;}"};
 static QString g_nbmIdleDark {"QPushButton {background-color: #505F69; border: 1px solid #32414B; color: #F0F0F0; border-radius: 4px; padding: 3px; outline: none;}"};
 static QString g_nbmSel {"QPushButton {background-color: #00ff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}"};
+// IC8TEM-Claude (8/12): la banda e il modo scelti si vedono dallo stile del pulsante (g_nbmSel, come in WSJT-X),
+// non dallo stato premuto: la tendina della banda nella barra in alto (vista compatta e MSHV) lo legge da qui
+bool nbmIsSelectedPill (QWidget const * w) {return w && w->styleSheet () == g_nbmSel;}
 // IC8TEM-Claude (5/12, tema scuro): stato «a riposo» del pulsante Nominativo DX (Wait & Call); grigio chiaro
 // di WSJT-X sui temi chiari e su WSJT-X classico, colori del tema sui temi scuri (vedi applyApplicationStyle)
 static QString g_nbmDxCallIdle {"background-color: #e1e1e1; color: #000000; border-color: #adadad;"};
