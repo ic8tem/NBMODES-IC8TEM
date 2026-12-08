@@ -86,6 +86,11 @@ jobs:
           - ASTRONOMIA / EME: Tx Shift fino a ±999,999 MHz a passi di 1 kHz, con la frequenza di TX vera.
           - FT8 COME JTDX 2.2.160 rc9: compensazione AGC (AGCc, menu Decodifica, spenta di serie: accenderla solo
             con l'AGC della radio acceso) e DT center automatico.
+          - FT8 ACTIVITY: giorno e orario nelle Opzioni (di serie mercoledi' 17:00-21:00 UTC, consigliato sempre); a fine
+            orario o alla chiusura del programma «Vuoi l'estratto ADIF del log da inviare?»: scegli dove salvarlo e si apre.
+            Locatore del QSO dal confronto di decodifiche, ON4KST, PSKReporter e cluster DM4X.
+          - CALL3.TXT: un solo file con i locatori dei log di IC8TEM, vhf.csv e call3 di JTDX (1.324.009 nominativi); cluster
+            DM4X per le sottolineature gialle subito e per correggere i locatori. Tema «Malva».
           - RIGHE: lo sfondo della novita' su tutta la riga; sigla a priori sempre dopo il paese; pallino nel primo
             carattere dopo la riga grigia del periodo. Pulsanti grandi piu' piccoli (10 pt). Manuale: perche' nel
             tema scuro ci sono righe grigie e in grassetto.

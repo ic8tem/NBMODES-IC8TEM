@@ -16024,6 +16024,84 @@ Operação split desligada: transmissão recusada</translation>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation>Como no JTDX (AGCc): equilibra o início e o fim do período FT8 quando o AGC do rádio os baixou (sinais fortes, fim da própria transmissão). Deixe-a desligada se o AGC do rádio estiver desligado.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
+        <translation>Queres o extrato ADIF do registo para enviar (FT8 Activity)?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
+        <translation>Recomendado: quarta-feira, 17:00–21:00 UTC (a noite FT8 Activity). Outros dias e horários também são permitidos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Day</source>
+        <translation>Dia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Start (UTC)</source>
+        <translation>Início (UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>End (UTC)</source>
+        <translation>Fim (UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Recommended: Wednesday 17:00–21:00 UTC</source>
+        <translation>Recomendado: quarta-feira 17:00–21:00 UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stop FT8 Activity by itself at the end time</source>
+        <translation>Parar o FT8 Activity sozinho à hora de fim</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
+At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
+        <translation>Regras de banda: FT8/FT4 em 144 e 432 MHz; modo livre em 1296 MHz.
+À hora de fim (ou ao fechar o programa) é-te perguntado se queres o extrato ADIF do registo para enviar: escolhes onde guardá-lo e abre-se.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
+        <translation>FT8 Activity terminada (%1–%2 UTC). Sessão: QSO %3 · Mult %4 · Pontos %5.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Do you want the ADIF extract of the log to send?</source>
+        <translation>Queres o extrato ADIF do registo para enviar?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
+        <source>FT8 Activity</source>
+        <translation>FT8 Activity</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>There are no QSOs of the FT8 Activity evening in the log.</source>
+        <translation>O registo não tem QSO da noite FT8 Activity.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Save the ADIF extract to send (%1 QSO)</source>
+        <translation>Guardar o extrato ADIF para enviar (%1 QSO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>Ficheiros ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Cannot write &quot;%1&quot;</source>
+        <translation>Não é possível escrever &quot;%1&quot;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
