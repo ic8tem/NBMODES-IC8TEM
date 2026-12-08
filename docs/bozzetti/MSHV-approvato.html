@@ -1,0 +1,49 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Disposizione MSHV (1.5.0) — approvato 8/12</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0f141a;font:13px Inter,Segoe UI,Arial,sans-serif;color:#e2e8f0;padding:16px}
+.note{background:#fff5dc;color:#3b2f10;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:12px}
+.win{border:1px solid #2c384f;border-radius:8px;overflow:hidden;background:#1b2330;max-width:1280px}
+.bar{display:flex;gap:8px;align-items:center;background:#1e293b;padding:6px 10px;border-bottom:1px solid #2c384f}
+.box{background:#273449;border:1px solid #3a4a63;border-radius:5px;padding:4px 10px}
+.freq{font:600 22px "DejaVu Sans Mono",monospace;background:#0b1220;border:1px solid #475569;border-radius:5px;padding:2px 12px}
+.clock{font:600 22px "DejaVu Sans Mono",monospace;color:#7dd3fc;background:#0b1a10;border-radius:5px;padding:2px 12px}
+.tx{background:#dc2626;color:#fff;font-weight:700;border-radius:5px;padding:4px 12px}
+.btn{background:#334155;border:1px solid #475569;border-radius:4px;padding:3px 8px;font-size:12px;display:inline-block}
+.on{background:#15803d;border-color:#22c55e}
+.pill{border:1px solid #475569;border-radius:12px;padding:2px 10px;font-size:12px;display:inline-block;margin:2px}
+.pill.sel{background:#2563eb;border-color:#2563eb}
+.row{display:flex;gap:8px;padding:6px 10px;align-items:center;flex-wrap:wrap}
+.lst{flex:1;background:#000;font:13px "DejaVu Sans Mono",monospace;padding:4px 6px;min-height:150px}
+.lst div{white-space:pre}.cq{background:#00ff32;color:#000}.me{background:#ff3b3b;color:#000}.tx2{background:#ffff00;color:#000}
+.wf{height:110px;background:linear-gradient(90deg,#10206b,#1d3fb0 40%,#10206b);position:relative;border-bottom:1px solid #000}
+.wf .ping{position:absolute;top:0;bottom:0;width:6px;background:#facc15}
+.curve{height:40px;background:#000;border-bottom:1px solid #2c384f}
+.lab{font-size:11px;color:#94a3b8}.red{outline:2px dashed #ef4444;outline-offset:3px}
+.sl{width:22px;height:110px;background:#334155;border-radius:4px;display:inline-block;margin:0 3px}
+table{border-collapse:collapse}td{padding:2px 6px}
+.card{background:#202b3b;border:1px solid #3a4a63;border-radius:6px;padding:8px;flex:1;min-width:240px}
+.card h4{margin:0 0 6px;font-size:12px;color:#cbd5e1}
+input.t{background:#0b1220;border:1px solid #475569;color:#e2e8f0;border-radius:4px;padding:3px 6px;width:100%}
+</style></head><body><div class="note"><b>Disposizione MSHV (1.5.0) — approvato 8/12</b> — IC8TEM: «si va bene, inizia a compilare. questa sarà quindi la versione 1.5.0». Scelta in Vista › Disposizione finestra, accanto a normale e compatta. Ricostruito dal bozzetto mostrato in chat.</div><div class="win"><div class="bar"><span class="btn">☰ ▾</span><span class="box">144 MHz ▾</span><span class="box">MSK144 ▾</span><span class="freq">144,360 000</span><span class="clock">10:52:36</span><span class="tx">TX 1st/odd</span><span class="btn on" title="Clic: filtri sì/no · clic destro: finestra filtri">Filtri</span><span style="flex:1"></span><span class="lab">CPU 12% · audio ok · radio ok</span></div>
+<div style="display:flex">
+ <div style="flex:1">
+  <div class="lab" style="padding:2px 8px">Periodo corrente</div><div class="wf"><div class="ping" style="left:12%"></div><div class="ping" style="left:63%"></div></div><div class="curve"></div>
+  <div class="lab" style="padding:2px 8px">Periodo precedente</div><div class="wf"><div class="ping" style="left:30%"></div></div><div class="curve"></div>
+ </div>
+ <div style="width:120px;padding:8px;text-align:center;background:#1e293b"><div class="lab">Tono · Contrasto</div><span class="sl"></span><span class="sl"></span><div style="margin-top:6px"><span class="btn">2D</span> <span class="btn">1D</span></div><div style="margin-top:4px"><span class="btn on">D1</span> <span class="btn">D2</span></div></div>
+</div>
+<div class="row"><span class="lab">Velocità</span><span class="box">1</span><span class="lab">Inizio</span><span class="box">200 Hz</span><span class="lab">Banda</span><span class="box">2500 Hz</span><span class="btn">Salva 1</span><span class="btn">Salva 2</span><span class="lab">Livello riga bianca</span><span class="box">━━━●━━ +2 dB</span><span class="btn">0 dB</span></div>
+<div class="row" style="background:#16202d"><span class="box">MSK144</span><span class="btn on">Decodifica tutto</span><span class="btn">Tempo reale</span><span class="lab">TX:</span><span class="box" style="font-family:monospace">DM5KM IC8TEM JN70</span><span style="flex:1"></span><span class="lab">S</span><span class="box">S7 ▮▮▮▮▮▮▮░░</span></div>
+<div class="row"><span class="pill">FT8</span><span class="pill">FT4</span><span class="pill">Q65</span><span class="pill sel">MSK144</span><span class="pill">MSKMS</span><span class="pill">FSK441</span><span class="pill">JTMS</span><span class="pill">ISCAT</span><span class="pill">JT6M</span><span class="pill">JT65</span><span class="pill">WSPR</span></div>
+<div class="row"><span class="pill">50</span><span class="pill">70</span><span class="pill sel">144</span><span class="pill">432</span><span class="pill">1296</span><span class="pill">10368</span></div>
+<div class="row" style="align-items:stretch">
+<div style="flex:1"><div class="lab">Attività di banda</div><div class="lst"><div>------ 2026-12-08  10:51:45 UTC - 2m - MSK144 ------</div><div class="cq">105145  -2  3.3 1489 &amp; CQ DM5KM JO43          DL ●</div><div>105215   1  0.2 1502 &amp; IK0NHT IZ7NLJ JN81        I</div></div></div>
+<div style="flex:1"><div class="lab">Frequenza RX</div><div class="lst"><div class="cq">105145   1 10.1 1493 &amp; CQ DM5KM JO43          DL ●</div><div class="tx2">105200  Tx      1500 &amp; DM5KM IC8TEM JN70</div><div class="me">105245   3  1.1 1500 &amp; IC8TEM DM5KM 26</div></div></div></div>
+<div class="row" style="background:#16202d"><span class="btn on">Monitor</span><span class="btn">Ferma RX</span><span class="btn">Cancella 1</span><span class="btn">Cancella 2</span><span class="btn">Decodifica</span><span class="btn">Reset QSO</span><span class="btn">Filtri</span><span class="btn">Ferma TX</span><span class="btn">Accorda</span><span class="btn">Abilita TX</span></div>
+<div class="row" style="align-items:flex-start">
+ <table><tr><td><span class="box" style="font-family:monospace;min-width:230px;display:inline-block">DM5KM IC8TEM JN70</span></td><td><span class="btn">Tx1</span></td></tr><tr><td><span class="box" style="font-family:monospace;min-width:230px;display:inline-block">DM5KM IC8TEM 26</span></td><td><span class="btn">Tx2</span></td></tr><tr><td><span class="box" style="font-family:monospace;min-width:230px;display:inline-block">IC8TEM DM5KM R26</span></td><td><span class="btn">Tx3</span></td></tr><tr><td><span class="box" style="font-family:monospace;min-width:230px;display:inline-block">DM5KM IC8TEM RRR</span></td><td><span class="btn">Tx4</span></td></tr><tr><td><span class="box" style="font-family:monospace;min-width:230px;display:inline-block">DM5KM IC8TEM 73</span></td><td><span class="btn">Tx5</span></td></tr><tr><td><span class="box" style="font-family:monospace;min-width:230px;display:inline-block">CQ IC8TEM JN70</span></td><td><span class="btn">Tx6</span></td></tr></table>
+ <div class="card" style="max-width:260px"><h4>Corrispondente</h4>DM5KM · JO43 · az 345° · 1342 km<br><span class="btn on">Auto Seq</span></div>
+ <div class="card" style="max-width:220px"><h4>Volumi</h4>RX ━━●━━<br>AGC ━●━━━<br>TX ━━━●━<br>Livello ━━●━━</div>
+ <div class="card"><h4>Coda Multi Answer</h4>3/3 slot · coda 2</div>
+</div>
+<div class="row red" style="margin:10px"><b>Icom LAN (da MSHV-IC8TEM)</b> — Impostazioni › Radio › «Icom LAN»: indirizzo, porte 50001/50002/50003, utente, password nel portachiavi; modello riconosciuto da solo; audio RX/TX in rete a 48 kHz, PTT via CAT.</div>
+</div></body></html>

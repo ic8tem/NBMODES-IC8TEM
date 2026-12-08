@@ -1,0 +1,40 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Finestra Filtri unica (punto 65) — approvato 8/12</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0f141a;font:13px Inter,Segoe UI,Arial,sans-serif;color:#e2e8f0;padding:16px}
+.note{background:#fff5dc;color:#3b2f10;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:12px}
+.win{border:1px solid #2c384f;border-radius:8px;overflow:hidden;background:#1b2330;max-width:1280px}
+.bar{display:flex;gap:8px;align-items:center;background:#1e293b;padding:6px 10px;border-bottom:1px solid #2c384f}
+.box{background:#273449;border:1px solid #3a4a63;border-radius:5px;padding:4px 10px}
+.freq{font:600 22px "DejaVu Sans Mono",monospace;background:#0b1220;border:1px solid #475569;border-radius:5px;padding:2px 12px}
+.clock{font:600 22px "DejaVu Sans Mono",monospace;color:#7dd3fc;background:#0b1a10;border-radius:5px;padding:2px 12px}
+.tx{background:#dc2626;color:#fff;font-weight:700;border-radius:5px;padding:4px 12px}
+.btn{background:#334155;border:1px solid #475569;border-radius:4px;padding:3px 8px;font-size:12px;display:inline-block}
+.on{background:#15803d;border-color:#22c55e}
+.pill{border:1px solid #475569;border-radius:12px;padding:2px 10px;font-size:12px;display:inline-block;margin:2px}
+.pill.sel{background:#2563eb;border-color:#2563eb}
+.row{display:flex;gap:8px;padding:6px 10px;align-items:center;flex-wrap:wrap}
+.lst{flex:1;background:#000;font:13px "DejaVu Sans Mono",monospace;padding:4px 6px;min-height:150px}
+.lst div{white-space:pre}.cq{background:#00ff32;color:#000}.me{background:#ff3b3b;color:#000}.tx2{background:#ffff00;color:#000}
+.wf{height:110px;background:linear-gradient(90deg,#10206b,#1d3fb0 40%,#10206b);position:relative;border-bottom:1px solid #000}
+.wf .ping{position:absolute;top:0;bottom:0;width:6px;background:#facc15}
+.curve{height:40px;background:#000;border-bottom:1px solid #2c384f}
+.lab{font-size:11px;color:#94a3b8}.red{outline:2px dashed #ef4444;outline-offset:3px}
+.sl{width:22px;height:110px;background:#334155;border-radius:4px;display:inline-block;margin:0 3px}
+table{border-collapse:collapse}td{padding:2px 6px}
+.card{background:#202b3b;border:1px solid #3a4a63;border-radius:6px;padding:8px;flex:1;min-width:240px}
+.card h4{margin:0 0 6px;font-size:12px;color:#cbd5e1}
+input.t{background:#0b1220;border:1px solid #475569;color:#e2e8f0;border-radius:4px;padding:3px 6px;width:100%}
+</style></head><body><div class="note"><b>Finestra Filtri unica (punto 65) — approvato 8/12</b> — IC8TEM: «bozzetto approvato, metti in testa ai commit per prossima versione». Sparisce la linguetta Filtri di WSJT-X nelle Impostazioni; le chiavi salvate restano le stesse. Ricostruito dal bozzetto mostrato in chat.</div><div class="win" style="max-width:900px"><div class="bar"><b>Filtri: DXCC, quadrati, continenti</b><span style="flex:1"></span><span class="btn on">Filtri accesi</span></div>
+<div class="row" style="align-items:stretch">
+<div class="card"><h4>Si applica a</h4><span class="pill sel">Attività di banda</span><span class="pill">Frequenza RX</span><span class="pill">solo per W&amp;P e CQ: il primo (si vede tutto)</span></div>
+<div class="card"><h4>Continenti</h4><span class="pill sel">EU</span><span class="pill">AF</span><span class="pill">AS</span><span class="pill">NA</span><span class="pill">SA</span><span class="pill">OC</span><span class="pill">AN</span></div></div>
+<div class="row" style="align-items:stretch">
+<div class="card"><h4>DXCC</h4><input class="t" value="I, DL, F, G, SP, OK"><div class="lab">nascondi · mostra solo</div></div>
+<div class="card"><h4>Quadrati</h4><input class="t" value="JN, JO, KN"><div class="lab">nascondi · mostra solo</div></div></div>
+<div class="row"><div class="card"><h4>Parole chiave (nominativo o parole del messaggio)</h4>
+<table style="width:100%"><tr><td class="lab">nascondi</td><td><input class="t" value="TEST, /QRP"></td></tr><tr><td class="lab">mostra solo</td><td><input class="t" value=""></td></tr><tr><td class="lab">passa sempre</td><td><input class="t" value="IK0NHT, IZ7NLJ, IU2SLB"></td></tr></table>
+<label><input type="checkbox" checked> guarda solo il nominativo di chi chiama</label></div></div>
+<div class="row" style="align-items:stretch">
+<div class="card"><h4>Stazioni lavorate e ignorate</h4><label><input type="checkbox" checked> nascondi lavorati in banda</label><br><label><input type="checkbox"> nascondi lavorati oggi</label><br><label style="margin-left:18px"><input type="checkbox" checked> lavorati oggi vale anche per ieri (UTC)</label><br><label><input type="checkbox" checked> nascondi elenco esclusi</label></div>
+<div class="card"><h4>Territori</h4>Nascondi <span class="pill">1</span><span class="pill sel">2</span><span class="pill">3</span><span class="pill">4</span><br>Evidenzia <span class="pill sel">1</span><span class="pill">2</span><span class="pill">3</span><span class="pill">4</span>
+<table style="width:100%"><tr><td class="lab">Territorio 1</td><td><input class="t" value="I, IS, IT9"></td></tr><tr><td class="lab">Territorio 2</td><td><input class="t" value="DL, OE, HB9"></td></tr><tr><td class="lab">Territorio 3</td><td><input class="t" value="SP, OK, OM"></td></tr><tr><td class="lab">Territorio 4</td><td><input class="t" value="UA, UR, EW"></td></tr></table></div></div>
+<div class="row" style="justify-content:flex-end"><span class="btn">Annulla</span><span class="btn on">OK</span></div></div></body></html>

@@ -958,3 +958,14 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   17:00-21:00 UTC, pulsante per tornarci; «ferma da sola a fine orario» facoltativo. L'estratto non si scrive piu' da solo
   nella cartella dei dati.
 - Linux (8/12): «arch64 linux non mi serve più» -> dalle prossime versioni solo il pacchetto x86_64 (Arch, Manjaro, EndeavourOS); la bozza 1.4.2 resta com'e'.
+- Tx pari (8/12): «tx pari non ne ho più bisogno in qualsiasi versione, perché rendi abilitato a questo servizio il bottone
+  tx 00/30 15/45; in msk144 e fsk441 il bottone indica 1st/odd o 2nd/even (a prescindere dalle traduzioni)».
+- Display MS (8/12): niente spettrogramma del ping selezionato; controllo del livello solo per la riga bianca (alzare e
+  abbassare); niente pannello «Decodifiche dei ping». Nel menu Vista «Grafico veloce» si chiama «Display meteor scatter».
+- Collaudo (8/12, 1.4.2): MSK144 a 50,280 MHz favorevole.
+- Versione 1.5.0 (8/12): «Disposizione MSHV» a finestra singola come MSHV-IC8TEM con i colori di adesso, scelta in Vista
+  accanto a normale e compatta (bozzetto `docs/bozzetti/MSHV-approvato.*`); controllo LAN delle radio Icom preso da
+  MSHV-IC8TEM.
+- Menu a tendina (8/12): «se vuoi revisionare i menù a tendina per tutte le versioni, puoi procedere: mi fai un excel con
+  le proposte» -> `docs/Menu-proposte-2026-12-08.xlsx`; si applicano solo le proposte con «Sì».
+- Bozzetti (8/12): «salva i bozzetti» -> ogni bozzetto mostrato va salvato in `docs/bozzetti/` (html + png).
