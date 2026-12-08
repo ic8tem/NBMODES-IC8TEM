@@ -198,7 +198,7 @@ In the dark themes normal text is almost white, so grey and bold stand out more 
   - **uncertain decodes** (a priori with «?»), in the «uncertain» colour.
 - **Bold**:
   - messages **for you** (your call first), in the «my call» colour (light green in the dark theme, dark red in the light theme), as in JTDX;
-  - with «colour every line» on, lines that bring something **new** (new DXCC, grid, prefix or call): the bold stays even when the colour of the novelty is only in the character with the dot.
+  - lines that bring something **new** (new DXCC, grid, prefix or call): the whole line gets the background colour of the novelty.
 
 CQ and 73 lines have the «CQ» text colour (almost white in the dark theme, black in the light theme) and the background of the novelty, if any.
 

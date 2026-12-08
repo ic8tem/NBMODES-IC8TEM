@@ -198,7 +198,7 @@ Nos temas escuros o texto normal é quase branco, por isso o cinzento e o negrit
   - as **descodificações incertas** (a priori com «?»), na cor «incerto».
 - **Negrito**:
   - as mensagens **para ti** (o teu indicativo primeiro), na cor «o meu indicativo» (verde claro no tema escuro, vermelho escuro no claro), como no JTDX;
-  - com «colorir cada linha», as linhas que trazem uma **novidade** (DXCC, quadrícula, prefixo ou indicativo novos): o negrito mantém-se mesmo quando a cor da novidade está só no carácter do ponto.
+  - as linhas que trazem uma **novidade** (DXCC, quadrícula, prefixo ou indicativo novos): toda a linha fica com o fundo da cor da novidade.
 
 As linhas CQ e 73 têm a cor de texto «CQ» (quase branco no tema escuro, preto no claro) e o fundo da novidade, se houver.
 

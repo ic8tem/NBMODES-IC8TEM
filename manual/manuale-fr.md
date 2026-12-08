@@ -198,7 +198,7 @@ Dans les thèmes sombres le texte normal est presque blanc, donc le gris et le g
   - les **décodages incertains** (a priori avec « ? »), dans la couleur « incertain ».
 - **Gras** :
   - les messages **pour toi** (ton indicatif en premier), dans la couleur « mon indicatif » (vert clair en thème sombre, rouge foncé en thème clair), comme dans JTDX ;
-  - avec « colorer chaque ligne », les lignes qui apportent une **nouveauté** (DXCC, carré, préfixe ou indicatif nouveau) : le gras reste même quand la couleur de la nouveauté n'est que dans le caractère au point.
+  - les lignes qui apportent une **nouveauté** (DXCC, carré, préfixe ou indicatif nouveau) : toute la ligne prend le fond de la couleur de la nouveauté.
 
 Les lignes CQ et 73 ont la couleur de texte « CQ » (presque blanc en thème sombre, noir en thème clair) et le fond de la nouveauté, s'il y en a une.
 

@@ -920,3 +920,6 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Filtri (8/12): «la finestra dei filtri proveniente da wsjt-x la puoi abbandonare»; bozzetto approvato della finestra
   unica (parole chiave, «solo per W&P», «oggi e ieri», definizioni dei territori nella finestra NBMODES); «metti in testa
   ai commit per prossima versione» -> COMMIT-MANCANTI voce 65.
+- Righe colorate (8/12): «bisogna colorare tutto il rigo»: la novita' (DXCC, quadrato, prefisso, nominativo) di una
+  riga non CQ/73 colora lo sfondo dell'intera riga, con o senza «colora ogni riga» e anche con «segno altri messaggi
+  standard» acceso (niente piu' segno a fine riga). Prova: test_displaytext `otherStandardColorsWholeLine`.

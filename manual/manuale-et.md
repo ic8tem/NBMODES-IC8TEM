@@ -198,7 +198,7 @@ Tumedates teemades on tavaline tekst peaaegu valge, seega hall ja paks kiri pais
   - **ebakindlad dekodeeringud** (a priori koos «?»), värviga «ebakindel».
 - **Paks kiri**:
   - sõnumid **sulle** (sinu kutsung esimesena) värviga «minu kutsung» (tumedas teemas heleroheline, heledas tumepunane), nagu JTDX-is;
-  - kui «värvi iga rida» on sees, read, mis toovad **uudise** (uus DXCC, ruut, prefiks või kutsung): paks kiri jääb ka siis, kui uudise värv on ainult punktiga märgis.
+  - read, mis toovad **uudise** (uus DXCC, ruut, prefiks või kutsung): kogu rida saab uudise värvi tausta.
 
 CQ ja 73 ridadel on teksti värv «CQ» (tumedas teemas peaaegu valge, heledas must) ja uudise taust, kui see on olemas.
 

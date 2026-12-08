@@ -198,7 +198,7 @@ In den dunklen Designs ist normaler Text fast weiß, deshalb fallen Grau und Fet
   - **unsichere Dekodierungen** (a priori mit «?»), in der Farbe «unsicher».
 - **Fett**:
   - Nachrichten **an dich** (dein Rufzeichen zuerst), in der Farbe «mein Rufzeichen» (hellgrün im dunklen, dunkelrot im hellen Design), wie bei JTDX;
-  - mit «jede Zeile färben» Zeilen mit etwas **Neuem** (neues DXCC, Locator, Präfix oder Rufzeichen): fett bleibt auch, wenn die Farbe der Neuheit nur im Zeichen mit dem Punkt steht.
+  - Zeilen mit etwas **Neuem** (neues DXCC, Locator, Präfix oder Rufzeichen): die ganze Zeile bekommt den Hintergrund in der Farbe der Neuheit.
 
 CQ- und 73-Zeilen haben die Textfarbe «CQ» (im dunklen Design fast weiß, im hellen schwarz) und gegebenenfalls den Hintergrund der Neuheit.
 

@@ -198,7 +198,7 @@ I de mörka temana är vanlig text nästan vit, så grått och fetstil syns mer 
   - **osäkra avkodningar** (a priori med «?») i färgen «osäker».
 - **Fetstil**:
   - meddelanden **till dig** (din anropssignal först) i färgen «min anropssignal» (ljusgrön i mörkt tema, mörkröd i ljust), som i JTDX;
-  - med «färga varje rad» rader med något **nytt** (ny DXCC, lokator, prefix eller anropssignal): fetstilen finns kvar även när färgen för det nya bara står i tecknet med pricken.
+  - rader med något **nytt** (ny DXCC, lokator, prefix eller anropssignal): hela raden får bakgrunden i färgen för det nya.
 
 CQ- och 73-rader har textfärgen «CQ» (nästan vit i mörkt tema, svart i ljust) och bakgrunden för det nya, om det finns.
 

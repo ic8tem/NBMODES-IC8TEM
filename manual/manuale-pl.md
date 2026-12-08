@@ -198,7 +198,7 @@ W ciemnych motywach zwykły tekst jest prawie biały, więc szarość i pogrubie
   - **niepewne dekodowania** (a priori z «?»), w kolorze «niepewne».
 - **Pogrubienie**:
   - wiadomości **do ciebie** (twój znak pierwszy), w kolorze «mój znak» (jasnozielony w ciemnym motywie, ciemnoczerwony w jasnym), jak w JTDX;
-  - przy «koloruj każdy wiersz» wiersze z **nowością** (nowy DXCC, lokator, prefiks lub znak): pogrubienie zostaje, nawet gdy kolor nowości jest tylko w znaku z kropką.
+  - wiersze z **nowością** (nowy DXCC, lokator, prefiks lub znak): cały wiersz dostaje tło w kolorze nowości.
 
 Wiersze CQ i 73 mają kolor tekstu «CQ» (prawie biały w ciemnym motywie, czarny w jasnym) i tło nowości, jeśli jest.
 

@@ -198,7 +198,7 @@ Tumšajās tēmās parastais teksts ir gandrīz balts, tāpēc pelēkais un trek
   - **nedrošas dekodēšanas** (a priori ar «?»), krāsā «nedrošs».
 - **Treknraksts**:
   - ziņojumi **tev** (tavs izsaukuma signāls pirmais), krāsā «mans izsaukuma signāls» (tumšajā tēmā gaiši zaļš, gaišajā tumši sarkans), kā JTDX;
-  - ar «krāsot katru rindu» rindas ar **jaunumu** (jauns DXCC, lokators, prefikss vai izsaukuma signāls): treknraksts paliek arī tad, ja jaunuma krāsa ir tikai rakstzīmē ar punktu.
+  - rindas ar **jaunumu** (jauns DXCC, lokators, prefikss vai izsaukuma signāls): visa rinda saņem jaunuma krāsas fonu.
 
 CQ un 73 rindām ir teksta krāsa «CQ» (tumšajā tēmā gandrīz balta, gaišajā melna) un jaunuma fons, ja tāds ir.
 

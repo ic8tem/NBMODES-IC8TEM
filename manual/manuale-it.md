@@ -198,7 +198,7 @@ Nei temi scuri il testo normale è quasi bianco, per cui il grigio e il grassett
   - le **decodifiche incerte** (a priori con «?»), nel colore «incerto».
 - **Grassetto**:
   - i messaggi **per te** (il tuo nominativo per primo), nel colore «mio nominativo» (verde chiaro nel tema scuro, rosso scuro nel tema chiaro), come in JTDX;
-  - con «colora ogni riga» acceso, le righe che portano una **novità** (DXCC, quadrato, prefisso o nominativo nuovi): il grassetto resta anche quando il colore della novità sta solo nel carattere col pallino.
+  - le righe che portano una **novità** (DXCC, quadrato, prefisso o nominativo nuovi): tutta la riga ha lo sfondo del colore della novità.
 
 Le righe CQ e 73 hanno il testo «CQ» (quasi bianco nel tema scuro, nero nel tema chiaro) e lo sfondo della novità, se c'è.
 

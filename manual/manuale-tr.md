@@ -198,7 +198,7 @@ Koyu temalarda normal metin neredeyse beyazdır, bu yüzden gri ve kalın yazı 
   - **belirsiz çözümlemeler** (a priori «?» ile), «belirsiz» renginde.
 - **Kalın**:
   - **sana** gelen mesajlar (önce senin çağrı işaretin), «benim çağrı işaretim» renginde (koyu temada açık yeşil, açık temada koyu kırmızı), JTDX'teki gibi;
-  - «her satırı renklendir» açıkken **yenilik** getiren satırlar (yeni DXCC, kare, önek veya çağrı işareti): yeniliğin rengi yalnızca noktalı karakterde olsa bile kalın yazı kalır.
+  - **yenilik** getiren satırlar (yeni DXCC, kare, önek veya çağrı işareti): satırın tamamı yeniliğin renginde arka plan alır.
 
 CQ ve 73 satırları «CQ» metin rengindedir (koyu temada neredeyse beyaz, açık temada siyah) ve varsa yeniliğin arka planını alır.
 

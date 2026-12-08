@@ -198,7 +198,7 @@ A sötét témákban a normál szöveg majdnem fehér, ezért a szürke és a f�
   - a **bizonytalan dekódolások** (a priori «?» jellel), a «bizonytalan» színben.
 - **Félkövér**:
   - a **neked szóló** üzenetek (a hívójeled az első), a «saját hívójel» színében (sötét témában világoszöld, világosban sötétpiros), mint a JTDX-ben;
-  - «minden sor színezése» mellett az **újdonságot** hozó sorok (új DXCC, lokátor, prefixum vagy hívójel): a félkövér akkor is megmarad, ha az újdonság színe csak a pöttyös karakterben látszik.
+  - az **újdonságot** hozó sorok (új DXCC, lokátor, prefixum vagy hívójel): az egész sor az újdonság színét kapja háttérnek.
 
 A CQ és 73 soroknak «CQ» szövegszíne van (sötét témában majdnem fehér, világosban fekete), és ha van, az újdonság háttere.
 
