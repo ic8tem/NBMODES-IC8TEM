@@ -5,6 +5,7 @@
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
+#include "NbmFalseDecode.hpp"
 #include "NbmG7.hpp"
 #include "NbmMaLogic.hpp"
 #include "NbmGpu.hpp"
@@ -3828,6 +3829,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
   if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
+  nbm::n5LineMode () = m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel;   // N5 (voce 24): modo vero della riga
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
 

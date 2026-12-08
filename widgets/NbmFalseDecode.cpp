@@ -125,4 +125,52 @@ namespace nbm
       }
     return 1.f / (1.f + std::exp (-z));
   }
+
+  // N5 (8/12, voce 24): misure in docs/COMMIT-MANCANTI.md, voce 24
+  QString& n5LineMode ()
+  {
+    static QString m;
+    return m;
+  }
+
+  bool n5MsTextMode (QString const& mode)
+  {
+    auto const m = mode.toUpper ();
+    return m == QLatin1String ("JTMS") || m == QLatin1String ("FSK441") || m == QLatin1String ("FSK315")
+      || m.startsWith (QLatin1String ("ISCAT")) || m == QLatin1String ("JT6M");
+  }
+
+  bool n5MsSuspect (QString const& message, QString const& myCall, QString const& dxCall)
+  {
+    static QRegularExpression const msRepRe {R"(^R?[23][6-9]$)"};
+    static QStringList const keys {"CQ", "QRZ", "RRR", "RR73", "RO", "73"};
+    auto const toks = message.toUpper ().split (' ', Qt::SkipEmptyParts);
+    if (toks.isEmpty ()) return true;
+    auto const isKey = [&] (QString const& t) {return keys.contains (t) || msRepRe.match (t).hasMatch ();};
+    bool shortOnly = true;
+    for (auto const& t : toks)
+      if (!isKey (t) || t == QLatin1String ("CQ") || t == QLatin1String ("QRZ")) shortOnly = false;
+    if (shortOnly) return false;                       // RRR, 73, R27 da soli
+    auto const my = myCall.toUpper ().section ('/', 0, 0);
+    auto const dx = dxCall.toUpper ().section ('/', 0, 0);
+    QStringList calls;
+    bool key = false;
+    for (auto const& t : toks)
+      {
+        if (isKey (t)) key = true;
+        auto const b = bare (t);
+        bool call = !b.isEmpty () && (b == my || b == dx);
+        for (auto const& part : b.split ('/'))
+          if (stdRe.match (part).hasMatch ()) call = true;
+        if (!call && b.size () >= 3)
+          {
+            bool alnum = true;
+            for (auto c : b) if (!c.isLetterOrNumber ()) alnum = false;
+            for (auto const& c : {my, dx})
+              if (alnum && c.size () > b.size () && c.endsWith (b)) call = true;   // «TEM» di IC8TEM
+          }
+        if (call && !calls.contains (b)) calls << b;
+      }
+    return calls.size () < (key ? 1 : 2);
+  }
 }

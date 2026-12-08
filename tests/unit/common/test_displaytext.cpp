@@ -25,6 +25,7 @@
 #include <memory>
 
 #include "commons.h"
+#include "widgets/NbmFalseDecode.hpp"
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
 #include "JttyReceiveLine.hpp"
@@ -458,6 +459,48 @@ private slots:
     end.setPosition (c.block ().position () + c.block ().length () - 1);       // ultimo carattere (paese)
     QCOMPARE (end.charFormat ().background ().style (), Qt::NoBrush);
     style = nbm::WorkedStyle {};
+  }
+
+  // N5 (8/12, voce 24): nei modi MS a testo la riga sospetta resta in Attivita' di banda, grigia con ⚠;
+  // la riga buona e MSK144 non si toccano
+  void n5MsSuspectLinesMarkedNotHidden ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+    nbm::currentDxCall () = "DL5WP";
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    auto const show = [&] (QString const& lineMode, QString const& msg) {
+        nbm::n5LineMode () = lineMode;
+        bool const shown = display.displayDecodedText (
+          DecodedText {QString::asprintf ("%06d%4d%5.1f%5d &  ", 113045, 12, 5.4, 387) + msg.leftJustified (37)},
+          "IC8TEM", "MSK144", false, logbook, "6m");
+        return shown ? lastBlockOf (display) : QTextCursor {};
+      };
+    auto const grey = [] (QTextCursor const& c) {
+        QTextCursor x {c.block ()};
+        x.setPosition (c.block ().position () + 12);
+        return x.charFormat ().foreground ().color () == QColor (0x9a, 0x9a, 0x9a);
+      };
+    auto c = show ("FSK441", "0# V !*0 K31 ,WX!3 ESK P K");     // falsa vera, dal banco con le scintille
+    QVERIFY (!c.isNull ());
+    QVERIFY (c.block ().text ().contains (QStringLiteral ("⚠")));
+    QVERIFY (grey (c));
+    c = show ("JTMS", "IC8TEM DL5WP 26");
+    QVERIFY (!c.isNull ());
+    QVERIFY (!c.block ().text ().contains (QStringLiteral ("⚠")));
+    c = show ("FSK441", "RRR TEM");                               // IC8TEM: in FSK441 si usa anche «RRR TEM»
+    QVERIFY (!c.block ().text ().contains (QStringLiteral ("⚠")));
+    c = show ("ISCAT-A", "EJ9EGKVJDLG1WDHG8EUX H0AF");
+    QVERIFY (c.block ().text ().contains (QStringLiteral ("⚠")));
+    c = show ("MSK144", "EJ9EGKVJDLG1WDHG8EUX H0AF");             // MSK144: 0 false misurate, non si giudica
+    QVERIFY (!c.isNull ());
+    QVERIFY (!c.block ().text ().contains (QStringLiteral ("⚠")));
+    nbm::n5LineMode ().clear ();
+    nbm::currentDxCall ().clear ();
   }
 
   // IC8TEM-Claude (8/12, schermo compatto): un periodo senza righe mostrate non lascia la sua riga grigia
