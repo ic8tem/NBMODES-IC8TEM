@@ -1546,6 +1546,43 @@ private slots:
     QVERIFY2 (fresh_command >= 0, qPrintable (harness.diagnostics ()));
   }
 
+  // IC8TEM-Claude (9/12, voce 36): il server TCI cade in ricezione e torna: nessun guasto, nuovo
+  // collegamento dopo circa 5 s, avvio rifatto (split spento) e frequenze di nuovo applicate.
+  void server_drop_in_receive_reconnects_without_failure ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    auto const first_generation = harness.server ().connection_generation ();
+
+    QElapsedTimer elapsed;
+    elapsed.start ();
+    harness.server ().close_client ();
+    QVERIFY (harness.server ().wait_for (
+      [&harness, first_generation] {return harness.server ().connection_generation () > first_generation;},
+      9000));
+    QVERIFY2 (elapsed.elapsed () >= 4000, qPrintable (QString::number (elapsed.elapsed ())));
+    auto const second_generation = harness.server ().connection_generation ();
+    QVERIFY (harness.server ().wait_for (
+      [&harness, second_generation]
+      {
+        for (auto const& m : harness.server ().messages (Direction::ClientToServer, QStringLiteral ("split_enable")))
+          if (m.connection_generation == second_generation) return true;
+        return false;
+      }, 4000));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+
+    auto requested = state_from (harness);
+    requested.frequency (14074125);
+    auto const update_cursor = harness.set (requested, 52);
+    QVERIFY2 (harness.wait_for_state (
+      update_cursor, 52,
+      [] (State const& state) {return state.frequency () == 14074125;}),
+      qPrintable (harness.diagnostics ()));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+  }
+
   void in_flight_disconnect_is_bounded ()
   {
     RigHarness harness;

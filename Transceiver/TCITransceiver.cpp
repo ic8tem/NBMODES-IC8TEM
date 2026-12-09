@@ -325,6 +325,36 @@ void TCITransceiver::onDisconnected()
 {
   inConnected = false;
   receive_discontinuity (JttyReceiveReason::InputError);
+  msgBuffer_.clear ();
+  ready_seen_ = false;
+  // IC8TEM-Claude (9/12, voce 36): il server TCI (ExpertSDR, Thetis...) e' caduto mentre si lavorava.
+  // Niente guasto e niente finestra: si riprova da soli ogni 5 s (link_tick). Se si stava trasmettendo la
+  // TX si ferma qui e la finestra lo sa al prossimo giro (resta ferma finche' l'operatore non la riabilita).
+  if (tci_Ready)
+    {
+      bool const transmitting = PTT_ || requested_PTT_ || m_state != Idle;
+      reconnect_.lost (QDateTime::currentMSecsSinceEpoch (), transmitting);
+      tci_Ready = false;
+      _power_ = false;
+      stream_audio_ = false;
+      PTT_ = false;
+      requested_PTT_ = false;
+      if (m_state != Idle)
+        {
+          m_state = Idle;
+          if (m_jttyDrainTimer && m_jttyDrainTimer->isActive ()) m_jttyDrainTimer->stop ();
+          Q_EMIT tci_mod_active (false);
+        }
+      CAT_WARNING ("TCI: collegamento perso" << (transmitting ? " in trasmissione (TX fermata)" : "")
+                   << ", nuovo tentativo fra 5 s");
+      // un timer suo: l'intervallo di poll del TCI porta anche i flag (audio, potenza...) e non serve qui
+      if (!linkTimer_)
+        {
+          linkTimer_ = new QTimer {this};
+          connect (linkTimer_, &QTimer::timeout, this, &TCITransceiver::link_tick);
+        }
+      linkTimer_->start (1000);
+    }
   CAT_TRACE ("TCITransceiver entered TCI onDisonnected and inConnected==false\n");
 }
 
@@ -338,6 +368,13 @@ void TCITransceiver::onError(QAbstractSocket::SocketError err)
   auto const error_name = error_index >= 0 && error_index < errortable.size ()
     ? errortable.at (error_index)
     : tr ("UnknownSocketError");
+  // IC8TEM-Claude (9/12, voce 36): durante il lavoro (o mentre si riprova) un errore della connessione non e'
+  // un guasto: lo segue la disconnessione, che fa partire i tentativi ogni 5 s. All'avvio resta un errore.
+  if (tci_Ready || reconnect_.retrying ())
+    {
+      CAT_WARNING ("TCI websocket: " << error_name);
+      return;
+    }
   error_ = tr ("TCI websocket error: %1").arg (error_name);
 }
 
@@ -447,6 +484,10 @@ int TCITransceiver::do_start ()
 
   tx_fifo = 0; tx_top_ = true;
   tci_Ready = false;
+  reconnect_.reset ();
+  if (linkTimer_) linkTimer_->stop ();
+  msgBuffer_.clear ();
+  ready_seen_ = false;
   ESDR3 = false;
   HPSDR = false;
   stream_channels_supported_ = false;
@@ -598,6 +639,8 @@ void TCITransceiver::do_stop ()
     CAT_TRACE ("TCI power down\n");
   }
   tci_Ready = false;
+  reconnect_.reset ();
+  if (linkTimer_) linkTimer_->stop ();
   if (commander_)
   {
     if (inConnected) commander_->close(QWebSocketProtocol::CloseCodeNormal,"end");
@@ -692,6 +735,31 @@ void TCITransceiver::do_stop ()
 }
 
 void TCITransceiver::onMessageReceived(const QString &str)
+{
+  // IC8TEM-Claude (9/12, voce 36): un comando puo' arrivare spezzato in due messaggi WebSocket; i pezzi si
+  // riuniscono. Un pezzo finale senza «;» passa appena arriva il comando dopo, o comunque dopo 50 ms.
+  auto const parts = msgBuffer_.feed (str, [this] (QString const& head) {return mapCmd_.contains (head);});
+  if (!parts.isEmpty ()) processMessage (parts.join (';'));
+  if (msgBuffer_.hasPending ())
+    {
+      if (!msgFlushTimer_)
+        {
+          msgFlushTimer_ = new QTimer {this};
+          msgFlushTimer_->setSingleShot (true);
+          connect (msgFlushTimer_, &QTimer::timeout, this, &TCITransceiver::flushPendingMessage);
+        }
+      msgFlushTimer_->start (50);
+    }
+  else if (msgFlushTimer_) msgFlushTimer_->stop ();
+}
+
+void TCITransceiver::flushPendingMessage ()
+{
+  auto const parts = msgBuffer_.flush ();
+  if (!parts.isEmpty ()) processMessage (parts.join (';'));
+}
+
+void TCITransceiver::processMessage(const QString &str)
 {
   qDebug() << "From WEB" << str;
   QStringList cmd_list = str.split(";", SkipEmptyParts);
@@ -951,6 +1019,7 @@ void TCITransceiver::onMessageReceived(const QString &str)
         break;
       case Cmd_Ready:
         printf("%s CmdReady : %s\n",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),args.join("|").toStdString().c_str());
+        ready_seen_ = true;
         tci_done7();
         break;
 
@@ -1512,6 +1581,12 @@ void TCITransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
         mysleep7 (static_cast<int> (2000 - deadline.elapsed ()));
       band_change2 = string_to_frequency (rx_frequency_) != f;
       if (!band_change2) update_rx_frequency (f, RigFrequency::Basis::Readback);
+      else if (!inConnected && reconnect_.retrying ()) {
+        // IC8TEM-Claude (9/12, voce 36): il server e' caduto durante il cambio: si rifa' dopo la riconnessione
+        busy_rx_frequency_ = false;
+        defer_frequency (RigFrequency::Path::Rx);
+        return;
+      }
       else {
         printf("%s TCI failed set rxfreq:%s->%s\n",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),rx_frequency_.toStdString().c_str(),requested_rx_frequency_.toStdString().c_str());
         error_ = tr ("TCI failed set rxfreq");
@@ -1520,7 +1595,11 @@ void TCITransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
         CAT_TRACE("TCI failed set rxfreq.  Requested Rx freq is:");
         CAT_TRACE(requested_rx_frequency_);
         printf("rx_frequency is %s and requested_rx_frequency is %s\n",rx_frequency_.toStdString().c_str(),requested_rx_frequency_.toStdString().c_str());
-        tci_Ready = false;
+        // IC8TEM-Claude (9/12, voce 36): una frequenza rifiutata dall'SDR non rovina il collegamento TCI
+        // (prima error_ e tci_Ready lo rendevano inutilizzabile fino al riavvio): si torna alla frequenza
+        // che l'SDR ha davvero e l'avviso resta quello non bloccante della frequenza non accettata.
+        error_.clear ();
+        requested_rx_frequency_ = rx_frequency_;
         busy_rx_frequency_ = false;
         throw error {tr ("TCI failed set rxfreq")};
       }
@@ -1634,6 +1713,7 @@ void TCITransceiver::do_mode (MODE m)
 
 void TCITransceiver::do_poll ()
 {
+  if (reconnect_.retrying ()) {tci_link_poll (); return;}
   if (!error_.isEmpty()) {tci_Ready = false; throw error {error_};}
   else if (!tci_Ready) throw error {tr ("TCI could not be opened")};
   update_split(split_);
@@ -2163,4 +2243,95 @@ qint16 TCITransceiver::postProcessSample (qint16 sample) const
     sample = s;
   }
   return sample;
+}
+
+// IC8TEM-Claude (9/12, voce 36 «V12 TCI robusto come JTDX-VU»): il server TCI e' caduto. Ogni 5 s si riapre la
+// connessione (mai una finestra); quando risponde di nuovo si rifa' l'avvio di do_start (split spento, RX2,
+// audio, sensori) e si rimette la frequenza dell'operatore. Se la caduta era in trasmissione la finestra
+// riceve un solo guasto, che ferma la TX e la lascia ferma finche' l'operatore non la riabilita.
+void TCITransceiver::link_tick ()
+{
+  // mai dentro un comando in corso (le attese dei comandi girano su loop annidati)
+  if (busy_rx_frequency_ || busy_other_frequency_ || busy_split_ || busy_mode_ || busy_PTT_ || busy_rx2_) return;
+  static thread_local bool inside {false};
+  if (inside) return;
+  inside = true;
+  try
+    {
+      tci_link_poll ();
+    }
+  catch (std::exception const& e)
+    {
+      inside = false;
+      if (linkTimer_) linkTimer_->stop ();
+      offline (QString::fromUtf8 (e.what ()));
+      return;
+    }
+  inside = false;
+  if (!reconnect_.retrying () && linkTimer_) linkTimer_->stop ();
+}
+
+void TCITransceiver::tci_link_poll ()
+{
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  if (reconnect_.takeTxStopped ())
+    throw error {tr ("TCI connection lost during transmission: transmission stopped")};
+  if (inConnected)
+    {
+      if (tci_resume ())
+        {
+          reconnect_.restored (QDateTime::currentMSecsSinceEpoch ());
+          CAT_WARNING ("TCI: collegamento ripristinato dopo " << reconnect_.lastDownMs () / 1000 << " s");
+        }
+      return;
+    }
+  if (!reconnect_.due (now) || !commander_) return;
+  int const n = reconnect_.attempt (now);
+  if (nbm::TciReconnect::shouldLog (n))
+    CAT_WARNING ("TCI: tentativo di riconnessione " << n << " a " << url_.toString ());
+  error_.clear ();
+  commander_->abort ();
+  commander_->open (url_);
+}
+
+bool TCITransceiver::tci_resume ()
+{
+  if (!ready_seen_) mysleep7 (2000);              // il server manda il saluto e poi «ready»
+  if (!inConnected) return false;
+  error_.clear ();
+  busy_split_ = true;
+  sendTextMessage (CmdSplitEnable + SmDP + "false" + SmTZ);
+  busy_split_ = false;
+  split_ = false;
+  tci_Ready = true;
+  if (!_power_)
+    {
+      if (rig_power_) rig_power (true);
+      QElapsedTimer waited;
+      waited.start ();
+      while (!_power_ && inConnected && waited.elapsed () < 2000)
+        mysleep7 (static_cast<int> (2000 - waited.elapsed ()));
+      if (!_power_ || !inConnected)
+        {
+          // SDR acceso ma non avviato: si riprova al prossimo tentativo, senza guasto
+          tci_Ready = false;
+          if (inConnected) commander_->abort ();
+          return false;
+        }
+    }
+  if (rx_ == "1" && !rx2_) rx2_enable (true);
+  if (tci_audio_)
+    {
+      stream_audio (true);
+      mysleep7 (500);
+    }
+  if (ESDR3)
+    sendTextMessage (CmdRxSensorsEnable + SmDP + (do_snr_ ? "true" : "false") + SmCM + "500" + SmTZ);
+  if (ESDR3)
+    sendTextMessage (CmdTxSensorsEnable + SmDP + (do_pwr_ ? "true" : "false") + SmCM + "500" + SmTZ);
+  // la frequenza dell'operatore (l'SDR riavviato puo' essere altrove)
+  if (!requested_rx_frequency_.isEmpty () && requested_rx_frequency_ != rx_frequency_)
+    sendTextMessage (CmdVFO + SmDP + rx_ + SmCM + "0" + SmCM + requested_rx_frequency_ + SmTZ);
+  if (stream_audio_) do_audio (true);
+  return inConnected && tci_Ready;
 }

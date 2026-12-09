@@ -134,6 +134,7 @@ Si aprono con **File › Impostazioni...** o con **F2**. Se le apri durante la r
 ## Radio (CAT)
 
 - Scegli la radio, la porta e la velocità come in WSJT-X. Per le radio SDR c'è il **TCI** (ExpertSDR, SunSDR e compatibili), con audio RX e TX via TCI senza riavvio.
+- Se il programma SDR chiude il TCI (o cade la rete), NBMODES riprova da solo ogni 5 s, senza finestre, e alla ripresa rimette audio e frequenza. Se il collegamento cade mentre trasmetti, la trasmissione si ferma e resta ferma finché non la riabiliti tu.
 - **Cerca CAT**: se non sai quali impostazioni usare, la ricerca automatica prova porta, velocità, handshake e RTS. Non trasmette mai. Si avvia anche dal popup di errore della radio.
 - **Split**: «Rig» o «Simula» (Fake It). Se ExpertSDR riaccende lo split da solo, NBMODES lo rispegne.
 - **Offset dei transverter**: in **Impostazioni › Frequenze**, per ogni banda, con offset RX e TX separati (colonna *Offset TX*; vuota = come RX).
