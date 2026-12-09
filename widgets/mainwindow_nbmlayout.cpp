@@ -43,6 +43,7 @@
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
 #include "logbook/NbmNotify.hpp"
+#include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
 #include <QPainter>
 #include <QScopedValueRollback>
 #include <QResizeEvent>      // IC8TEM-Claude (4/12, layout banda a tutta altezza)
@@ -4760,6 +4761,8 @@ void MainWindow::nbmEnsurePingDisplay ()
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
+          // IC8TEM-Claude (8/12, voce 10): Tx1..Tx6 nel formato del modo (FSK441 IARU o MSK144 a 77 bit)
+          if (m_mode == "MSK144") genStdMsgs (QString::number (ui->rptSpinBox->value ()));
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
           // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
@@ -4802,6 +4805,8 @@ void MainWindow::nbmEnsurePingDisplay ()
               auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
                 + msg.trimmed ().left (37).leftJustified (37);
               m_nbmFastModeLabel = m_nbmMshv->mode ();
+              m_nbmFskLastMs = ms;   // IC8TEM-Claude (8/12, voce 10): durata e forza del ping per il rapporto FSK441
+              m_nbmFskLastDb = db;
               nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               m_nbmFastModeLabel.clear ();
             }
@@ -10888,6 +10893,129 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
   std::fill_n (msgsent, 37, ' ');
   std::copy (text.cbegin (), text.cbegin () + std::min (37, int (text.size ())), msgsent);
   LOG_INFO ("TX MS " << m_nbmPing->msMode () << ": \"" << text.constData () << "\" " << n << " campioni a 48 kHz");
+  // IC8TEM-Claude (8/12, voce 10): il tipo di messaggio a 77 bit qui non c'e'. In FSK441 il 73 e il log li decide
+  // l'auto-sequenza FSK441 (nbmFsk441Apply): con un tipo vecchio rimasto da MSK144 la TX del 73 chiederebbe un
+  // secondo log
+  if (nbmFsk441Active ()) m_currentMessageType = -1;
+}
+
+// IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4, IC8TEM: «auto-sequenza come MSHV», «IARU classica», «rapporto
+// automatico dai ping», «log quando ricevo RRR e mando 73»). La radio resta in MSK144, il display MS e' in FSK441
+bool MainWindow::nbmFsk441Active () const
+{
+  return m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441";
+}
+
+void MainWindow::nbmFsk441GenMsgs ()
+{
+  QString const his = ui->dxCallEntry->text ().trimmed ().toUpper ();
+  QString const hisBase = nbm::fsk441::baseCall (his);
+  if (hisBase != m_nbmFskRptCall)
+    {
+      // nuovo corrispondente: rapporto, ping e log ripartono da capo
+      m_nbmFskRptCall = hisBase;
+      m_nbmFskRptSent.clear ();
+      m_nbmFskPingMs = 0;
+      m_nbmFskPingDb = -99;
+      m_nbmFskLogged.clear ();
+    }
+  QString const rpt = m_nbmFskRptSent.isEmpty () ? nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb) : m_nbmFskRptSent;
+  auto const m = nbm::fsk441::messages (m_config.my_callsign (), his, rpt);
+  ui->tx1->setText (m.tx[1]);
+  ui->tx2->setText (m.tx[2]);
+  ui->tx3->setText (m.tx[3]);
+  ui->tx4->setText (m.tx[4]);
+  ui->tx5->lineEdit ()->setText (m.tx[5]);
+  ui->tx6->setText (m.tx[6]);
+  if (!his.isEmpty ()) m_rptSent = rpt;
+  m_gen_message_is_cq = false;
+}
+
+namespace
+{
+  // testo FSK441 di una riga nel formato dei modi veloci ("hhmmss dB T DF &  messaggio"), senza le annotazioni
+  // (paese, distanza, provenienza) che la finestra aggiunge dopo lo spazio fisso
+  QString nbmFsk441Text (QString line)
+  {
+    int const nb = line.indexOf (QChar::Nbsp);
+    if (nb >= 0) line.truncate (nb);
+    int const amp = line.indexOf ('&');
+    return (amp >= 0 ? line.mid (amp + 1) : line).trimmed ();
+  }
+}
+
+bool MainWindow::nbmFsk441Decode (QString const& line)
+{
+  if (!nbmFsk441Active ()) return false;
+  QString const msg = nbmFsk441Text (line);
+  QString const my = m_config.my_callsign ();
+  QString const his = ui->dxCallEntry->text ().trimmed ().toUpper ();
+  auto const r = nbm::fsk441::parse (msg, my, his);
+  if (r.hasHis && nbm::fsk441::baseCall (his) == m_nbmFskRptCall)
+    {
+      // rapporto automatico: il ping piu' lungo e il piu' forte del corrispondente
+      m_nbmFskPingMs = std::max (m_nbmFskPingMs, m_nbmFskLastMs);
+      m_nbmFskPingDb = std::max (m_nbmFskPingDb, m_nbmFskLastDb);
+      if (m_nbmFskRptSent.isEmpty ()) nbmFsk441GenMsgs ();
+    }
+  if (!nbm::shown (ui->cbAutoSeq) || !ui->cbAutoSeq->isChecked () || !m_auto) return true;
+  auto const s = nbm::fsk441::next (m_ntx, msg, my, his);
+  if (s.ntx || s.log || s.stopTx)
+    nbmFsk441Apply (s.ntx, s.hisCall, s.reportRcvd, s.log, s.stopTx, s.why, msg);
+  else if (!s.why.isEmpty ())
+    LOG_INFO ("FSK441 auto-sequenza: \"" << msg << "\" non seguita: " << s.why);
+  return true;
+}
+
+bool MainWindow::nbmFsk441Pick (QString const& line)
+{
+  if (!nbmFsk441Active ()) return false;
+  QString const msg = nbmFsk441Text (line);
+  auto const s = nbm::fsk441::pick (msg, m_config.my_callsign ());
+  if (!s.ntx) return true;   // niente nominativo da chiamare: come WSJT-X, il doppio clic non cambia niente
+  m_nbmFskLastMs = 0;        // il ping della riga cliccata non e' noto: il rapporto si fa coi prossimi
+  m_nbmFskLastDb = -99;
+  nbmFsk441Apply (s.ntx, s.hisCall, s.reportRcvd, false, false, s.why, msg);
+  if (m_config.quick_call ()) auto_tx_mode (true);   // come il doppio clic di WSJT-X con «Double-click on call sets Tx enable»
+  return true;
+}
+
+void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const& rptRcvd, bool log, bool stopTx,
+                                 QString const& why, QString const& line)
+{
+  if (!hisCall.isEmpty () && nbm::fsk441::baseCall (hisCall) != nbm::fsk441::baseCall (ui->dxCallEntry->text ()))
+    {
+      ui->dxCallEntry->setText (hisCall);   // -> m_hisCall (on_dxCallEntry_textChanged)
+      nbmFsk441GenMsgs ();                  // nuovo corrispondente: azzera rapporto, ping e log
+      m_nbmFskPingMs = std::max (0, m_nbmFskLastMs);   // il ping che ha portato la risposta
+      m_nbmFskPingDb = m_nbmFskLastDb;
+    }
+  if (!rptRcvd.isEmpty ()) m_rptRcvd = rptRcvd;
+  // il rapporto si fissa alla prima TX che lo porta (IARU: non cambia durante il QSO)
+  if ((ntx == 2 || ntx == 3) && m_nbmFskRptSent.isEmpty ())
+    m_nbmFskRptSent = nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb);
+  nbmFsk441GenMsgs ();
+  if (ntx) setTxMsg (ntx);
+  LOG_INFO ("FSK441 auto-sequenza: \"" << line << "\" -> " << why << (ntx ? QStringLiteral (" (Tx%1)").arg (ntx) : QString {})
+            << " · DX " << m_hisCall << " · rapporto inviato " << m_nbmFskRptSent << " ricevuto " << m_rptRcvd
+            << " · ping DX " << m_nbmFskPingMs << " ms " << m_nbmFskPingDb << " dB");
+  QString const hisBase = nbm::fsk441::baseCall (m_hisCall);
+  if (log && !hisBase.isEmpty () && hisBase != m_nbmFskLogged)
+    {
+      m_nbmFskLogged = hisBase;
+      if (m_config.prompt_to_log () || m_config.autoLog ())
+        {
+          LOG_INFO ("FSK441: QSO con " << m_hisCall << " completo, registrazione (rapporti " << m_rptSent << "/" << m_rptRcvd << ")");
+          scheduleLogQso ();
+        }
+      else
+        LOG_INFO ("FSK441: QSO con " << m_hisCall << " completo; richiesta di log e log automatico spenti nelle impostazioni");
+    }
+  if (stopTx)
+    {
+      LOG_INFO ("FSK441: 73 ricevuto, fine delle TX automatiche");
+      cease_auto_Tx_after_QSO ();
+    }
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio

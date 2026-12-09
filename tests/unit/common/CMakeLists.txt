@@ -656,6 +656,12 @@ target_include_directories (test_nbm_ms_priori PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ms_priori Qt5::Test)
 add_test (NAME test_nbm_ms_priori COMMAND test_nbm_ms_priori)
 set_tests_properties (test_nbm_ms_priori PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (8/12, voce 10): FSK441, messaggi IARU, rapporto dai ping e auto-sequenza come MSHV con righe finte
+add_executable (test_nbm_fsk441_seq test_nbm_fsk441_seq.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441Seq.cpp)
+target_include_directories (test_nbm_fsk441_seq PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_fsk441_seq Qt5::Test)
+add_test (NAME test_nbm_fsk441_seq COMMAND test_nbm_fsk441_seq)
+set_tests_properties (test_nbm_fsk441_seq PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (5/12, S4): collaudo automatico rtl_tcp dall'inizio alla fine: finto rtl_tcp in tempo reale con un
 # periodo FT8 vero in I/Q a 8 bit, client vero, IqChannel, decoder vero (nbmodes-decoder); circa 90 s.

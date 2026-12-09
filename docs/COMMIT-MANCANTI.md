@@ -82,6 +82,7 @@ Contenuto deciso da IC8TEM l'8/12 sera: A1–A9, B1–B7 (65), 68 Icom LAN, 25/2
 |---|---|---|---|
 | 77 | Disposizione JTDX, fase 1 (bozzetto `docs/bozzetti/JTDX-approvato.*`): quarta scelta in Vista › Disposizione finestra con i widget esistenti; Attività di banda 49 caratteri, pallino e paese dopo 45. Fasi 2 (pulsanti mancanti) e 3 (CL, DT, AGCc, Bypass, 1 QSO, Risp. B4) da concordare | scritta (commit e00a869d2, ramo `jtdx-fase1`), unita in `lavoro-locale` per la 1.5.1; provata in laytest a 1600×1040 e 1366×768, da collaudare a vista | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` |
 | 78 | FSK441: 19 proposte con le risposte di IC8TEM in `docs/FSK441-proposte.md`. Ordine scelto da IC8TEM (8/12): blocco 1→2→3→4 (auto-sequenza IARU come MSHV, messaggi FSK441 propri, rapporto automatico dai ping, log a RRR+73), poi 6, 5, 15, 8, 7, 16, 17, 18, 9, 10, 14, 19, 12, 11 → 13 | blocco 1-4 in scrittura nella sessione della voce 10 (ramo `v10-fsk441`), non ancora compilato | vedi il file e la voce 10 |
+| 78 | FSK441: 19 proposte con le risposte di IC8TEM in `docs/FSK441-proposte.md`. Scelte da IC8TEM l'8/12 sera: blocco 1-4 (auto-sequenza IARU come MSHV, messaggi FSK441, rapporto dai ping, log a RRR + 73); le altre restano da scegliere | 1-4 scritte (ramo `v10-fsk441`), QtTest `test_nbm_fsk441_seq` 22/22 e QSO simulato `nbm_fsk441_qso_sim` riuscito su 8 semi su 8 (9/12); da collaudare a vista in laytest | `widgets/NbmFsk441Seq.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmFsk441*`, `widgets/mainwindow.cpp` |
 | 79 | Echo con CFOM (trovato dal banco 27): con radio a passi di 100 o 10 Hz l'eco si perde; le correzioni RX/TX arrotondate (negativi arrotondati male) lasciano uno scarto (-45 / -15 Hz) che con CFOM non si toglie. Togliere lo scarto e correggere l'arrotondamento; prova del banco Echo | da scrivere | `widgets/mainwindow.cpp`, `tests/unit/echo/` |
 | 9 | MSK144, resto della voce 9 (IC8TEM 8/12): interruttore «Somma delle trame dentro il ping» (di serie acceso) per WSJT-X e MSHV, mai medie fra ping o periodi; scritta «Automatico (WSJT-X + MSHV)» corretta; prova `test_msk144_frame_sum`, banco con `NBM_MSK_SINGLE` | scritta, compila, 46 prove MSK144 passano, provata in laytest 9/12 (menu, log, WAV decodificato accesa e spenta) (ramo `v9-msk144`); somma accesa = decodifiche identiche alla 1.5.0, spenta a −2 dB 9/280 contro 264 (ping 0,1 s) e 23 contro 280 (0,3 s) | `lib/nbm_mskavg.f90`, `lib/mskrtd.f90`, `lib/msk144spd.f90`, `lib/msk40spd.f90`, `mshv/HvDecoderMs/decodermsk144.cpp`, `decodermsk40.cpp`, `widgets/mainwindow_nbmlayout.cpp` |
 | 80 | Own Echo come MSHV-IC8TEM (IC8TEM 8/12: «Come MSHV»): aggiungere il Tx Shift alla correzione, come fa MSHV | da scrivere | `widgets/mainwindow.cpp` |
@@ -259,7 +260,7 @@ e, dove serve, sul PC vecchio).
 | 7 | Hound automatico con coda del Fox e ritorno all'FT8 normale | lunga | `widgets/mainwindow_slots.cpp` `configureHound`, `widgets/mainwindow.cpp` `readFromStdout`, `HoundTransmissionPolicy.*` |
 | 8 | ~~Attività di banda: evidenze e «chi mi chiama» sempre visibile~~ FATTA 9/12 (ramo locale `v8-evidenze`): DXCC/banda, quadrato nuovo e LoTW c'erano già; nuova striscia «chi mi chiama» in cima ad Attività di banda quando la riga non è in vista o è nascosta da «solo CQ» (max 3 stazioni, 4 periodi, rosso/blu DX, ≤ 1/3 dell'altezza; clic = va alla riga, doppio clic = risponde); prove laytest 1366/1920 — **da provare in aria** | media | `widgets/displaytext.cpp` `displayDecodedText`, `widgets/mainwindow.cpp` `readFromStdout`/`nbmFastDecodeLine` |
 | 9 | MSK144: ping in WAV, rinuncia QSO random, decoder automatici, display MS, mai medie | lunga | `widgets/mainwindow.cpp` `fastSink`/`nbmFastDecodeLine`, `widgets/NbmPingDisplay.*`, `lib/mskrtd.f90` |
-| 10 | FSK441: periodo, auto-sequenza IARU con rete, soglia bassa, testo parziale | lunga | `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp`, `widgets/mainwindow.cpp` `genStdMsgs` |
+| 10 | FSK441: periodo, auto-sequenza IARU con rete, soglia bassa, testo parziale — auto-sequenza IARU, messaggi, rapporto e log scritti 8/12 (ramo `v10-fsk441`, proposte 1-4 della voce 78); restano periodo, soglia, testo parziale e rete | lunga | `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp`, `widgets/mainwindow.cpp` `genStdMsgs` |
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
 | 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
@@ -617,6 +618,14 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Prova senza trasmettere**: `tools/mshv_ms/ms_gen.cpp` (periodi FSK441 simulati, anche con scintille) e
   `ms_ndecode.cpp`; banco QtTest per la macchina a stati IARU con righe finte; prova andata/ritorno del generatore.
 - **Dimensione**: lunga.
+- **Stato (8/12 sera, ramo `v10-fsk441`)**: scritta la parte «auto-sequenza IARU» senza rete, come MSHV (IC8TEM: «prima
+  come MSHV, poi la rete»), con messaggi FSK441 propri, rapporto automatico dai ping e log a RRR ricevuto + 73: proposte
+  1-4 di `docs/FSK441-proposte.md` (dettagli lì). Restano: periodo (proposta 6), soglia bassa (10), testo parziale (9),
+  rete (11, 13).
+  Verifica (9/12 notte): compila ed è collegato in `nbmodes.exe`; `test_nbm_fsk441_seq` 22/22; `nbm_fsk441_qso_sim` (generatore e
+  decoder FSK441 di MSHV, rumore e ping simulati, senza radio) completa il QSO CQ → 27 → R27 → RRR → 73 con log e fine TX
+  su 8 semi su 8. Il simulatore ha trovato un difetto del doppio clic (con il seme 2026 prendeva «Q1IC8TEM» da una riga
+  rovinata dal rumore): ora vince il nominativo dopo CQ che ricorre più volte. Da collaudare a vista in laytest.
 
 ### 11. Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU
 - **Decisione di IC8TEM**:

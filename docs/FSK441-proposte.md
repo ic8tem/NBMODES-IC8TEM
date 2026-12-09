@@ -1,6 +1,8 @@
 # FSK441 in NBMODES — proposte (8/12/2026)
 
-Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Riprende e completa la voce 10 di
+Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. **Aggiornamento 8/12 sera**: IC8TEM ha scelto il
+blocco 1-4 (QSO FSK441 completo), scritto nel ramo `v10-fsk441` (vedi «Stato» sotto le proposte 1-4). Le altre restano da
+scegliere. Riprende e completa la voce 10 di
 `docs/COMMIT-MANCANTI.md` e i punti 9-13 di `docs/REQUISITI-IC8TEM.md` (risposte del 5/12).
 
 ## Com'è fatto oggi (lettura del codice)
@@ -55,6 +57,15 @@ Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Ripre
   `tests/unit/` (QtTest con righe finte), `CMakeLists.txt`.
 - **Prova senza trasmettere**: QtTest della macchina a stati; `tools/mshv_ms/ms_gen.cpp` per periodi simulati;
   `--test-mode --rig-name=laytest`.
+- **Stato (8/12, ramo `v10-fsk441`)**: SCRITTA. `widgets/NbmFsk441Seq.{hpp,cpp}` (macchina a stati, solo logica),
+  agganciata in `MainWindow::nbmFastDecodeLine` al posto di attesa/risposta e auto-sequenza a 77 bit quando il display MS è
+  in FSK441 (solo il canale della radio, non il secondo canale SDR); serve «Auto Seq» acceso e la TX abilitata. Doppio clic
+  su una riga FSK441: `nbmFsk441Pick` (chi trasmette: il nominativo dopo CQ che ricorre di più, poi il secondo della coppia
+  «K1ABC G4XYZ», perché il testo arriva ripetuto e rovinato dal rumore; Tx1; con «Double-click on call sets Tx enable» abilita la TX). Avanzamento:
+  CQ → risposta «IC8TEM K1ABC» → Tx2; Tx1 → «26» → Tx3, «R26» → Tx4; Tx2 → «R26» → Tx4, «RRR» → Tx5; Tx3 → «RRR» → Tx5;
+  Tx4 → «73» → fine. Una riga per me da un altro nominativo durante il QSO non cambia niente (scritto nel verboso).
+  Prove: QtTest `test_nbm_fsk441_seq` (righe finte) e `nbm_fsk441_qso_sim` (QSO simulato con generatore e decoder
+  FSK441 di MSHV fra due stazioni finte). Da collaudare a vista con `--test-mode --rig-name=laytest`.
 
 ### 2. Messaggi FSK441 propri (IARU, rapporti, testo libero)
 - **Risposte**: IARU classica, rapporti 26/27/37…, testo libero anche per «CQ 370 …».
@@ -64,6 +75,10 @@ Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Ripre
 - **Difficoltà**: media.
 - **File toccati**: `widgets/mainwindow.cpp` (`genStdMsgs` ~11614, ramo TX ~9271),
   `widgets/mainwindow_nbmlayout.cpp` (`nbmGenMsTxWave` ~9545), `mshv/nbm_ms_txgen.hpp` (solo lettura dei limiti).
+- **Stato (8/12)**: SCRITTA. Tx1 «K1ABC IC8TEM», Tx2 «K1ABC IC8TEM 26», Tx3 «K1ABC IC8TEM R26», Tx4 «RRR», Tx5 «73»
+  (modificabile), Tx6 «CQ IC8TEM» (`nbmFsk441GenMsgs`, chiamata da `genStdMsgs` e `genCQMsg`; si rigenerano cambiando
+  modo nel display MS). Caratteri ammessi dal generatore MSHV: spazio, 0-9, A-Z, . , ? / # $. «CQ 370 …» resta della
+  proposta 7.
 
 ### 3. Rapporto automatico dai ping
 - **Risposte**: automatico, come MSHV.
@@ -72,6 +87,10 @@ Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Ripre
 - **Difficoltà**: bassa-media.
 - **File toccati**: `widgets/NbmPingDisplay.cpp` (durata e dB dei ping già misurati), `widgets/mainwindow.cpp`
   (`genStdMsgs`), lettura della regola in `mshv/HvDecoderMs/decoderfsk441.cpp`/MSHV.
+- **Stato (8/12)**: SCRITTA con la regola IARU: prima cifra dalla durata del ping più lungo del corrispondente (2 fino a
+  5 s, 3 fino a 20 s, 4 fino a 2 minuti, 5 oltre), seconda dal dB più forte (6 fino a 7 dB, 7 fino a 15, 8 fino a 23,
+  9 oltre: stima di S3/S5/S7, nel sorgente di MSHV qui non c'è una tabella da copiare). Il rapporto si fissa alla prima
+  TX che lo porta; senza ping misurati vale 26. Soglie da confrontare con MSHV sugli stessi WAV (proposta 12).
 
 ### 4. Registrazione nel log a RRR ricevuto + 73 inviato
 - **Risposte**: quando ricevo RRR e mando 73.
@@ -79,6 +98,10 @@ Raccolta requisiti con IC8TEM, 8/12. Nessun codice scritto: solo proposte. Ripre
   parte il 73 dopo un RRR decodificato.
 - **Difficoltà**: bassa (dopo la 1).
 - **File toccati**: `widgets/mainwindow.cpp` (logQSO, modo in ADIF), `logbook/` solo se il modo FSK441 non è ammesso.
+- **Stato (8/12)**: SCRITTA. Log (richiesta o automatico, come impostato) quando arriva RRR e si passa al 73, oppure,
+  se sono io a mandare RRR, quando arriva il 73 (e lì finiscono le TX automatiche). Un solo log per QSO. ADIF: MODE
+  FSK441 con rapporti inviato/ricevuto. Il 73 trasmesso in FSK441 non fa più partire il log di WSJT-X (tipo di messaggio
+  a 77 bit rimasto da MSK144).
 
 ### 5. CW ID a fine QSO in FSK441
 - **Risposte**: sì, a fine QSO.
