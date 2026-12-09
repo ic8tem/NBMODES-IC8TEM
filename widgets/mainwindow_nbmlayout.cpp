@@ -204,6 +204,53 @@
 
 namespace
 {
+  // IC8TEM-Claude (9/12, voce 14: in tedesco «Locatoren und DXCC…» tagliato a mezzo schermo): la fascia in alto
+  // della vista compatta si adatta alla larghezza. Se non ci sta: prima spazi stretti fra i comandi, poi la
+  // scritta corta del pulsante Locatori e DXCC (la scritta intera resta nel suggerimento)
+  class NbmCompactBarFit final : public QObject
+  {
+  public:
+    NbmCompactBarFit (QWidget * bar, QHBoxLayout * layout, QPushButton * grid, QString full, QString shortText)
+      : QObject {bar}, bar_ {bar}, layout_ {layout}, grid_ {grid}, full_ {std::move (full)}, short_ {std::move (shortText)}
+    {
+      bar->installEventFilter (this);
+    }
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::Resize || e->type () == QEvent::Show || e->type () == QEvent::LayoutRequest) fit ();
+      return false;
+    }
+  private:
+    void fit ()
+    {
+      if (busy_ || !grid_) return;
+      busy_ = true;
+      // stato voluto calcolato senza passaggi intermedi e applicato solo se cambia: ogni setSpacing/setText
+      // rimanda un LayoutRequest, e rimetterli a ogni giro faceva girare il ridisegno senza fine (voce 89)
+      int const w = bar_->width ();
+      int const cur = layout_->sizeHint ().width ();
+      int const gaps = std::max (0, layout_->count () - 1);
+      QFontMetrics const fm {grid_->font ()};
+      int const nowText = fm.horizontalAdvance (grid_->text ());
+      auto hint = [&] (int sp, QString const& t) {
+          return cur + gaps * (sp - layout_->spacing ()) + fm.horizontalAdvance (t) - nowText;
+        };
+      int const sp = hint (10, full_) > w ? 4 : 10;
+      QString const& t = hint (sp, full_) > w ? short_ : full_;
+      if (layout_->spacing () != sp) layout_->setSpacing (sp);
+      if (grid_->text () != t) grid_->setText (t);
+      busy_ = false;
+    }
+    QWidget * bar_;
+    QHBoxLayout * layout_;
+    QPointer<QPushButton> grid_;
+    QString full_, short_;
+    bool busy_ {false};
+  };
+}
+
+namespace
+{
   // IC8TEM-Claude (4/12, risorse): stato della misura di un chiamante (verboso, finestra, allarme). Chiave
   // (pid, creazione): un pid riusato da un processo nuovo non eredita la lettura del vecchio. Tempi su orologio
   // monotono (nbm::monoMs), non sull'ora del PC che la sincronizzazione può spostare
@@ -5467,6 +5514,7 @@ void MainWindow::nbmBuildCompact ()
       gw->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactGrid {padding: 4px 8px;}"));
       connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
       l->addWidget (gw);
+      new NbmCompactBarFit {bar, l, gw, gw->text (), tr ("DXCC…")};   // scritta corta se la fascia e' stretta
     }
   }
   l->addStretch (1);
