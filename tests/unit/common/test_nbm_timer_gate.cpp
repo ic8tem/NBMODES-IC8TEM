@@ -42,7 +42,7 @@ private slots:
         actNew.setCheckable (true);
         actOld.setChecked (startOn);
         actNew.setChecked (startOn);
-        View oldV {&actOld, &lines}, newV {&actNew, &lines};
+        View oldV {&actOld, &lines, {}, 0}, newV {&actNew, &lines, {}, 0};
         // prima: timer sempre acceso
         QTimer oldT;
         oldT.setInterval (20);
