@@ -15,7 +15,9 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QSignalBlocker>
+#include <QContextMenuEvent>
 #include <QFile>
+#include <QMouseEvent>
 #include <QPointer>
 #include <QMenu>
 #include <QTextStream>
@@ -270,6 +272,39 @@ void MainWindow::nbmWaitPounceTestHook ()
               put (m_nbmFt8Menu && m_nbmFt8Menu->actions ().contains (nbmWaitPounceAction ())
                    && m_nbmWinMenu && m_nbmWinMenu->actions ().contains (nbmGridAction ()),
                    QString {"vista %1: barra dei menu, Accessori › FT8/FT4 › Wait and Pounce e Accessori › Finestre › Locatori"}.arg (v));
+            // tasto destro vero su Abilita TX (pressione + menu contestuale al widget sotto il cursore, che li passa ai
+            // genitori come Windows): arma e disarma l'aggancio (voce 90) e non tocca Wait and Pounce
+            if (ui->autoButton->isVisible ())
+              {
+                auto const oldDx = ui->dxCallEntry->text ();
+                ui->dxCallEntry->setText (QStringLiteral ("IK0PRV"));
+                bool const wp0 = pounce;
+                auto rightClick = [this] {
+                    QPoint const inWin = ui->autoButton->mapTo (this, ui->autoButton->rect ().center ());
+                    QWidget * w = childAt (inWin);
+                    if (!w) w = ui->autoButton;
+                    QPoint const local = w->mapFrom (this, inWin);
+                    QPoint const global = mapToGlobal (inWin);
+                    QMouseEvent press {QEvent::MouseButtonPress, local, global, Qt::RightButton, Qt::RightButton, Qt::NoModifier};
+                    QApplication::sendEvent (w, &press);
+                    QMouseEvent release {QEvent::MouseButtonRelease, local, global, Qt::RightButton, Qt::NoButton, Qt::NoModifier};
+                    QApplication::sendEvent (w, &release);
+                    QContextMenuEvent menu {QContextMenuEvent::Mouse, local, global};
+                    QApplication::sendEvent (w, &menu);
+                    return w;
+                  };
+                auto * w = rightClick ();
+                bool const armed = m_nbmCallArm.armed ();
+                rightClick ();
+                bool const disarmed = !m_nbmCallArm.armed ();
+                put (armed && disarmed && pounce == wp0,
+                     QString {"vista %1: tasto destro su Abilita TX (sotto il cursore: %2) arma %3 e disarma %4 l'aggancio, W&P invariato %5"}
+                     .arg (v, w->objectName ().isEmpty () ? QString::fromLatin1 (w->metaObject ()->className ()) : w->objectName ())
+                     .arg (armed).arg (disarmed).arg (pounce == wp0));
+                ui->dxCallEntry->setText (oldDx);
+              }
+            else
+              put (false, QString {"vista %1: Abilita TX non visibile"}.arg (v));
             (*step) (i + 1);
           });
       };

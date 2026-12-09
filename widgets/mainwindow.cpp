@@ -12462,10 +12462,8 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
     if (hisCall !="") QDesktopServices::openUrl (QUrl {"https://www.qrzcq.com/call/" + hisCall});
     ui->ignoreButton->clearFocus();
   }
-  // Wait & Pounce (voce 99: lo stesso codice del pulsante W&P, in mainwindow_waitpounce.cpp)
-  if(ui->autoButton->hasFocus() && (event->button() & Qt::RightButton)) {
-    nbmWaitPounceClick ();
-  }
+  // Wait & Pounce: in WSJT-X era il tasto destro su Abilita TX. In NBMODES il tasto destro su Abilita TX e' solo l'aggancio
+  // del nominativo (voce 90, «aspettare il DX»); W&P ha il suo pulsante e la sua voce di menu (voce 99, mainwindow_waitpounce.cpp)
   if(ui->DecodeButton->hasFocus() && (event->button() & Qt::RightButton)) {   // Decode button
     clearHungDecoderStatus("Decode button right-click");
     ui->DecodeButton->clearFocus();

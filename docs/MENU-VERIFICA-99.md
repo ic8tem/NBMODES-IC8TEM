@@ -26,6 +26,11 @@ FT8, FT4, FST4, Q65, MSK144 (e modi MS di MSHV, che girano come MSK144), JT65, J
 FreqCal (niente risposta automatica al CQ): lì pulsanti e voce spariscono. Grigio se in Impostazioni › Generale le funzioni
 Wait sono spente o se si è Fox.
 
+Tasto destro su Abilita TX: solo l'aggancio del nominativo (voce 90, «aspettare il DX»). Fino a questa voce lo stesso tasto
+destro armava anche il W&P di WSJT-X (se Abilita TX aveva il fuoco): con «CQ: Nessuna» compariva «Wait & Pounce requires a CQ
+response mode» e il fuoco saltava su «CQ:». Tolto: W&P ora ha il suo pulsante. Provato con un tasto destro simulato (pressione,
+rilascio e menu contestuale al widget sotto il cursore) nelle quattro viste: arma e disarma l'aggancio, W&P invariato.
+
 ## Voci che mancavano dal menu ☰ (aggiunte)
 
 | Funzione o impostazione | Dove stava | Dove è ora nel menu |
