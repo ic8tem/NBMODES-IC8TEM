@@ -6952,8 +6952,6 @@ void MainWindow::nbmApplyCompactSide (bool on)
           mk.g19BandMin = band->minimumWidth ();
           band->setMinimumWidth (150);
         }
-      // colonna Paese: pallino e paese dopo 45 caratteri, come la vista JTDX
-      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (45);
       sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
       LOG_INFO ("Vista compatta G19: colonna destra di " << mk.rightCol->maximumWidth () << " px, "
                 << mk.g19Borrowed.size () << " widget prestati");
@@ -7020,7 +7018,6 @@ void MainWindow::nbmApplyCompactSide (bool on)
       if (auto * band = sp->widget (0))
         if (mk.g19BandMin >= 0) band->setMinimumWidth (mk.g19BandMin);
       mk.g19BandMin = -1;
-      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (mk.jtdxView ? 45 : 0);
       sp->setProperty ("nbmMshv", mk.mshvView || mk.jtdxView);
       if (mk.rhCols && !mk.g19LhCols.isEmpty ()) mk.rhCols->setText (mk.g19LhCols);
       LOG_INFO ("Vista compatta G19 tolta: " << returned << " widget tornati al loro posto");
