@@ -33,13 +33,13 @@ jobs:
 
   # IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»,
   # «Arch, Manjaro, EndeavourOS (x86_64)», «sia come installatore, sia come zip/archivio senza installare»)
-  archlinuxarm:
-    uses: ./.github/workflows/nbmodes-archlinuxarm.yml
+  archlinux:
+    uses: ./.github/workflows/nbmodes-archlinux.yml
     with:
       version: 1.4.1${{ inputs.suffix }}
 
   draft:
-    needs: [windows, archlinuxarm]
+    needs: [windows, archlinux]
     # IC8TEM-Claude (7/12): «compila senza pubblicare» = dispatch con bozza=false (nessuna bozza, niente aggiornamento).
     # Il pacchetto Arch Linux ARM entra nella bozza se e' riuscito; se no la bozza esce lo stesso con Windows.
     if: always() && needs.windows.result == 'success' && inputs.bozza != 'false'
@@ -56,7 +56,7 @@ jobs:
           name: wsjtx-1.4.1${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - uses: actions/download-artifact@v8
-        if: needs.archlinuxarm.result == 'success'
+        if: needs.archlinux.result == 'success'
         continue-on-error: true
         with:
           pattern: nbmodes-ic8tem-arch-*
