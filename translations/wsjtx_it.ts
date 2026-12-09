@@ -13784,6 +13784,11 @@ La sorgente è stata aperta in sola lettura.</translation>
         <translation>Poi completa le impostazioni generali: nominativo, locatore, radio (CAT) e audio.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
+        <source>More radios or more kinds of station? You can run several instances of NBMODES at the same time, one for each radio or setup (for example HF, VHF/UHF, QO-100 with the SDR): each one has its own settings, log and colour. Start each one with --rig-name=NAME, for example from a second desktop shortcut.</source>
+        <translation>Più radio o più tipi di impianto? Puoi aprire più istanze di NBMODES insieme, una per ogni radio o impianto (per esempio HF, VHF/UHF, QO-100 con l&apos;SDR): ognuna ha le sue impostazioni, il suo registro e il suo colore. Avvia ciascuna con --rig-name=NOME, per esempio da un secondo collegamento sul desktop.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4189"/>
         <source>Open settings</source>
         <translation>Apri le impostazioni</translation>
