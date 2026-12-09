@@ -1393,6 +1393,13 @@ Provata solo in `--test-mode`, a 1920x1080 con due istanze (`--rig-name=v60a` e 
 MA all'avvio; foto nella cartella delle note della sessione) e la sequenza normale→compatta→JTDX→compatta→MSHV→
 compatta→normale→compatta senza errori.
 
+O4 (9/12, commit a parte): Vol RX da -60 a +20 dB in tutti i modi (prima -20); niente piu' caselle numeriche per
+Vol RX, AGC e Vol TX: il valore e' scritto sotto l'etichetta e si cambia col cursore, con la rotella sopra il valore o
+col doppio clic (piccolo campo: Invio conferma, Esc chiude); in WSPR il valore di Vol RX resta visibile. Provata a
+vista solo in `--test-mode` (`--rig-name=v60a`, 1500x950) nelle viste normale, MSHV, JTDX e compatta: valori sotto le
+etichette, viste a posto. Doppio clic e rotella non provati a mano. Da guardare a parte (non O4): nella compatta
+allargata a 1500x950 il riquadro rosso prende ~100 px di altezza.
+
 ## Parte C – voci che chiedono solo una prova (niente codice)
 
 Non sono commit: restano da provare in aria, con hardware o a vista. Elencate per non perderle.
