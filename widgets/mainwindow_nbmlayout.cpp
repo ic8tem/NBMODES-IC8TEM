@@ -10163,6 +10163,9 @@ namespace
     QString token;
     QDateTime tokenExpiry;
     bool busy {false};
+    // IC8TEM-Claude (9/12, voce 19): generazione degli aerei (cresce a ogni giro riuscito) e finestre per locatore della tabella KST
+    quint64 planesGen {0};
+    nbm::aircraft::GridWindowsCache kstCache;
   };
 }
 Q_DECLARE_METATYPE (nbm::AsWindow)
@@ -10349,6 +10352,7 @@ void MainWindow::nbmAircraftPoll ()
         }
       st->lastOk = now;
       st->planes = planes;
+      ++st->planesGen;   // voce 19: la cache delle righe KST si rifà con gli aerei nuovi
       // G4 popup 3: quote del terreno e rifrazione dai dati di LIVETROPOVHF, se l'utente ha detto si'
       nbm::AsEnvironment env;
       QString envNote {"terra liscia, k 4/3"};
@@ -12691,7 +12695,8 @@ QList<nbm::KstStationRow> MainWindow::nbmKstRows (QList<nbm::KstUser> const& use
       auto const dx = nbm::GeoPoint::fromLocator (u.grid);
       if (!planes.isEmpty () && me.valid && dx.valid)
         {
-          auto const wins = nbm::aircraft::windows (me, dx, planes, now, 900, corridor);
+          // voce 19: una volta per locatore e per giro di Airscatter, non per ogni elenco utenti / utente che entra
+          auto const wins = as->kstCache.windows (me, u.grid, planes, as->planesGen, now, corridor);
           nbm::KstAir air = nbm::KstAir::None;
           for (auto const& w : wins)
             {

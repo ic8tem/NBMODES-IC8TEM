@@ -93,10 +93,13 @@ Doppler, azimut ed elevazione: 20 su 20 passati, 0 differenze.
    e nessuna stringa nuova; `NBM/AS/Prefilter=false` nel file ini lo spegne. Le finestre sono le stesse, quindi
    avvisi, messaggio KST e pallini della tabella KST non cambiano. Da provare: laytest con `NBM_AS_DEMO`, poi in
    aria a 144 MHz con la KST aperta.
-3. **Secondo passo (medio, se serve ancora):** in `nbmKstRows` togliere il ricalcolo per ogni utente. Le finestre
-   per locatore si calcolano una volta per giro di Airscatter (ogni 30 s) in una cache `griglia → KstAir`, e la
-   tabella KST la legge. Il calcolo pesante può andare in un thread (`QtConcurrent::run` sulla funzione pura
-   `windows()`, che non tocca la GUI): niente processo e niente RAM in più.
+3. **Cache per locatore (9/12, richiesta di IC8TEM):** `aircraft::GridWindowsCache` in `NbmAircraft.{hpp,cpp}`,
+   tenuta in `AsState` (`kstCache`, `planesGen` cresce a ogni giro riuscito di Airscatter). `nbmKstRows` chiede
+   le finestre alla cache: un calcolo per locatore e per giro (ogni 30 s), non più per ogni elenco utenti (ogni
+   120 s) e per ogni utente che entra; utenti con lo stesso locatore lo condividono. Si svuota se cambiano aerei,
+   il mio locatore o il corridoio. Lo stato Ora/Fra poco si valuta ancora con l'ora attuale, come prima. Test:
+   `gridCache` in `test_nbm_aircraft_prefilter`. Se un giorno servisse ancora, il primo calcolo di un giro può
+   andare in un thread (`QtConcurrent::run` sulla funzione pura `windows()`): niente processo e niente RAM in più.
 4. **Processo esterno: non farlo.** Costa RAM invece di risparmiarla, e Airscatter è legato al programma:
    `dxGridEntry`, frequenza, terreno e rifrazione di LIVETROPOVHF (`m_nbmLt`, in RAM e consultato a ogni passo
    del terreno), avvisi e finestre di dialogo. La tabella KST usa il log (`m_logBook`), PSKReporter e il voto dei

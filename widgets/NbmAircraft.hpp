@@ -8,6 +8,7 @@
 
 #include <QByteArray>
 #include <QDateTime>
+#include <QHash>
 #include <QList>
 #include <QString>
 #include <functional>
@@ -82,6 +83,27 @@ namespace nbm
                         double horizonKm);
     void setPrefilter (bool on);
     bool prefilter ();
+
+    // IC8TEM-Claude (9/12, voce 19): finestre per locatore della tabella KST, calcolate una volta per giro di
+    // Airscatter (generation cambia quando arrivano aerei nuovi, ogni 30 s) invece che a ogni elenco utenti o
+    // utente che entra. Si svuota se cambiano generazione, il mio locatore o il corridoio. Le finestre hanno ore
+    // assolute: chi legge le confronta con l'ora attuale come prima.
+    class GridWindowsCache
+    {
+    public:
+      QList<AsWindow> windows (GeoPoint const& me, QString const& grid, QList<Aircraft> const& planes,
+                               quint64 generation, QDateTime const& now, double corridorKm);
+      void clear ();
+      int computed () const {return computed_;}   // quante volte ha calcolato davvero (per i test)
+      int size () const {return byGrid_.size ();}
+
+    private:
+      quint64 generation_ {~quint64 (0)};
+      GeoPoint me_;
+      double corridorKm_ {-1.0};
+      QHash<QString, QList<AsWindow>> byGrid_;
+      int computed_ {0};
+    };
 
     // vista libera dal terreno tra la stazione (quota del suolo + antenna) e l'aereo
     bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env);

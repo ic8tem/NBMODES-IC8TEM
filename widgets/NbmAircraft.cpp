@@ -216,6 +216,34 @@ namespace nbm
       return true;
     }
 
+    void GridWindowsCache::clear ()
+    {
+      byGrid_.clear ();
+      generation_ = ~quint64 (0);
+      corridorKm_ = -1.0;
+      me_ = GeoPoint {};
+    }
+
+    QList<AsWindow> GridWindowsCache::windows (GeoPoint const& me, QString const& grid, QList<Aircraft> const& planes,
+                                               quint64 generation, QDateTime const& now, double corridorKm)
+    {
+      if (generation != generation_ || corridorKm != corridorKm_ || me.valid != me_.valid
+          || me.lat != me_.lat || me.lon != me_.lon)
+        {
+          byGrid_.clear ();
+          generation_ = generation;
+          corridorKm_ = corridorKm;
+          me_ = me;
+        }
+      auto const key = grid.trimmed ().toUpper ();
+      auto const it = byGrid_.constFind (key);
+      if (it != byGrid_.constEnd ()) return it.value ();
+      ++computed_;
+      auto const w = aircraft::windows (me, GeoPoint::fromLocator (key), planes, now, 900, corridorKm);
+      byGrid_.insert (key, w);
+      return w;
+    }
+
     QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
                              QDateTime const& now, int horizonS, double corridorKm, AsEnvironment const* env)
     {

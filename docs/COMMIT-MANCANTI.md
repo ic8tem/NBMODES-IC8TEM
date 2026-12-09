@@ -748,8 +748,9 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
     per ogni utente KST (ogni 120 s e a ogni utente che entra): 150 aerei x 100 utenti = ~19 s di finestra bloccata.
   - Prototipo: prefiltro prudente `aircraft::mayGiveWindow` (stesse finestre, 27-63x piu' svelto), **acceso** in
     `nbmSetupAircraft` (9/12, richiesta IC8TEM; `NBM/AS/Prefilter=false` lo spegne); QtTest `test_nbm_aircraft_prefilter` (16 percorsi, 0 differenze).
-  - Resta: cache griglia → aereo per `nbmKstRows`
-    (o calcolo in un thread).
+  - Cache per locatore (9/12, richiesta IC8TEM): `aircraft::GridWindowsCache` in `AsState`; `nbmKstRows` calcola
+    una volta per locatore e per giro di Airscatter (30 s) invece che a ogni elenco utenti/utente che entra.
+  - Resta: prova laytest/in aria a 144 MHz con la KST aperta; eventuale thread per il primo calcolo del giro.
 
 ### 20. Margini vuoti ai lati di Attività di banda
 - **Fonte**: «commit di grafica non impattante (in fondo alla coda)».
