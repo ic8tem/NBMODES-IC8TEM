@@ -213,6 +213,7 @@ set (wsjtx_CXXSRCS
   HighlightingRules.cpp
   Rr73Policy.cpp
   HoundTransmissionPolicy.cpp
+  HoundAutoTracker.cpp
   SuperFoxTxPlanner.cpp
   DecoderIpc.cpp
   DecoderBackend.hpp
@@ -288,6 +289,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmwanted.cpp
   widgets/mainwindow_autotest.cpp
   widgets/mainwindow_collaudo.cpp
+  widgets/mainwindow_houndauto.cpp
   widgets/mainwindow_late.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp

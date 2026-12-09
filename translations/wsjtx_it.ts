@@ -17608,6 +17608,66 @@ Controlla l&apos;antenna</translation>
         <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer attivo&lt;/b&gt; · in coda &lt;b&gt;%1&lt;/b&gt; · QSO in questa sessione %2 · 1 slot (limiti di LZ2HV, FT8 Activity o 1 scelto)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Hound automatico quando si sente un Fox</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
+        <translation>In FT8 normale, quando si decodifica il Fox di una DXpedition (messaggi composti «RR73;») passa in Hound senza cambiare la frequenza della radio, mostra la coda del Fox con la mia posizione stimata e torna all&apos;FT8 normale finito il QSO col Fox o quando il Fox non si sente più. Il TX non viene mai abilitato da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
+        <translation>Coda del Fox stimata dalle decodifiche: stazioni che chiamano il Fox nell&apos;ultimo minuto, il mio posto tra loro (da quando ho cominciato a chiamare), ritmo dei QSO del Fox negli ultimi 5 minuti. Il Fox non trasmette la sua coda vera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox queue</source>
+        <translation>Coda del Fox</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
+        <translation>Si sente il Fox %1: modo Hound automatico. Il TX resta spento: doppio clic sul Fox per chiamarlo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>QSO with Fox %1 complete: back to normal FT8.</source>
+        <translation>QSO col Fox %1 completato: ritorno all&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 no longer heard: back to normal FT8.</source>
+        <translation>Il Fox %1 non si sente più: ritorno all&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1: %2 calling</source>
+        <translation>Fox %1: %2 in chiamata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1</source>
+        <translation>, io ~%1°</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1 if I call now</source>
+        <translation>, io ~%1° se chiamo ora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, %1 QSO/min</source>
+        <translation>, %1 QSO/min</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, wait ~%1 min</source>
+        <translation>, attesa ~%1 min</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
         <source>Who hears me (PSK Reporter)…</source>
         <translation>Chi mi ascolta (PSK Reporter)…</translation>

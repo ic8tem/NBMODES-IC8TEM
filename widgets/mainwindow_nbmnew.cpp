@@ -55,6 +55,7 @@ bool MainWindow::nbmGridDistAz (QString const& hisGrid, int * km, int * az) cons
 
 void MainWindow::nbmSetupNewFeatures ()
 {
+  nbmHoundAutoSetup ();   // IC8TEM-Claude (9/12, voce 7): Hound automatico
   auto menu_of = [this] (QAction * a) -> QMenu * {
       for (auto * m : menuBar ()->findChildren<QMenu *> ())
         if (m->actions ().contains (a)) return m;

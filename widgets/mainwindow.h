@@ -101,6 +101,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "AutoRespondScoring.hpp"
 #include "AutoRespondPeriod.hpp"
 #include "HoundTransmissionPolicy.hpp"
+#include "HoundAutoTracker.hpp"
 #include "JttyLiveEntry.hpp"
 #include "JttyMacroSets.hpp"
 #include "JttyTransmitEcho.hpp"
@@ -1381,6 +1382,24 @@ private:
     bool tx1 {false};  // 6/12 (IC8TEM): messo in coda dal clic dell'operatore e non mi chiamava: si parte dal Tx1
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
   };
+  // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
+  void nbmHoundAutoSetup ();
+  void nbmHoundAutoObserve (DecodedText const&, bool diskData);
+  void nbmHoundAutoFeed (QString const& message, int frequency, qint64 period);
+  void nbmHoundAutoTick ();
+  void nbmHoundAutoApply (HoundAuto::Action, qint64 period);
+  void nbmHoundAutoShowQueue (qint64 period);
+  void nbmHoundAutoDemo ();
+  qint64 nbmHoundAutoPeriod () const;
+  HoundAuto::Context nbmHoundAutoContext () const;
+  HoundAuto::Tracker m_nbmHoundAuto;
+  QAction * m_nbmHoundAutoAct {nullptr};
+  QLabel * m_nbmHoundAutoLabel {nullptr};
+  QTimer * m_nbmHoundAutoTimer {nullptr};
+  qint64 m_nbmHoundAutoLastTick {-1};
+  qint64 m_nbmHoundAutoDemoPeriod {-1};   // prova a vista: periodo finto al posto dell'orologio
+  bool m_nbmHoundAutoBusy {false};        // true mentre e' il Hound automatico a cambiare modo
+  struct {int txFreq {0}; int rxFreq {0}; bool hold {false}; bool saved {false};} m_nbmHoundAutoSaved;
   void nbmMaSetup ();
   void nbmMaSet (bool on);
   void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda
