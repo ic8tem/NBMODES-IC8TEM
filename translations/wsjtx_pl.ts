@@ -17183,6 +17183,66 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <source>MSHV could not be started: %1</source>
         <translation>Nie można uruchomić MSHV: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Czatowanie na znak wyłączone: już nie czekam na %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Czatowanie na znak: czekam na %1, TX ruszy, gdy tylko zostanie zdekodowany</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Czatowanie na znak: najpierw wpisz znak w pole Znak DX, a potem kliknij prawym przyciskiem Włącz TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Najpierw wpisz znak w pole Znak DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Czatowanie na znak: %1 zdekodowany, wywołuję (najwyżej %2 nadawań)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Czatowanie na znak: brak odpowiedzi od %1, TX wyłączony, znów czekam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Czatowanie na znak wyłączone: QSO z %1 zapisane w logu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Czekam na %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Wywołuję %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO z %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Czatowanie na znak: %1. Gdy tylko %2 zostanie zdekodowany (nawet jeśli ukrywają go filtry Aktywności pasma), wywołanie jest przygotowywane jak dwukrotnym kliknięciem i TX zostaje włączony, najwyżej na czas watchdoga TX; bez odpowiedzi TX się zatrzymuje i czekanie wraca. Zapis QSO w logu, Zatrzymaj TX lub kolejne kliknięcie prawym przyciskiem je wyłącza.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Prawy przycisk: czekaj na znak z pola Znak DX i wywołaj go, gdy tylko zostanie zdekodowany.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

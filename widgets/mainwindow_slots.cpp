@@ -675,6 +675,7 @@ void MainWindow::reset_transmit_controls_after_stop ()
 
 void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 {
+  nbmCallArmHalt ();   // voce 90: Halt TX e' prioritario, l'aggancio si spegne
   requestTxStop (TxEvidence::TxStopReason::UserHalt);
 }
 

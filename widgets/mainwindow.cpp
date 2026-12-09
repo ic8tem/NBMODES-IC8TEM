@@ -5518,6 +5518,7 @@ void MainWindow::createStatusBar()                           //createStatusBar
 
   statusBar ()->addPermanentWidget (&watchdog_label);
   update_watchdog_label ();
+  nbmCallArmSetup ();   // voce 90: tasto destro su Abilita TX, scritta «In attesa di ...»
 
   statusBar ()->setAccessibleName (tr ("Application status"));
   statusBar ()->setAccessibleDescription (tr ("Current WSJT-X status messages and operating indicators."));
@@ -8701,6 +8702,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         QString text = decodedtext.string().replace("<", "").replace(">", "");
 
 
+        nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
@@ -9038,6 +9040,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
           if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
           nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
+          nbmCallArmComplete ();       // voce 90: scatto dell aggancio, cicli del watchdog
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -12684,6 +12687,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
             << " automatico " << (m_logDlg->isHidden () ? "si" : "no"));
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
   nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
+  nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
   // IC8TEM-Claude (9/12, V11): ogni QSO nel log (a mano o in automatico) blocca per 10 minuti le registrazioni
@@ -18630,6 +18634,7 @@ void MainWindow::check_button_color()
   // IC8TEM-Claude (4/12): i pulsanti delle bande spenti dall'operatore restano nascosti, subito, senza
   // il lampo del mostra-e-nascondi (la rete di sicurezza in TopBars::eventFilter resta)
   if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->setHiddenBands (tb->hiddenBands ());
+  nbmCallArmDecorate ();   // voce 90: bordo e fumetto dell aggancio sopra lo stile di Abilita TX
 }
 
 

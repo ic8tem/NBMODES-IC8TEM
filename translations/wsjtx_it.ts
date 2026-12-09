@@ -18598,6 +18598,66 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>Monitor off</source>
         <translation>Monitor spento</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Aggancio spento: non attendo più %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Aggancio: in attesa di %1, la TX parte appena lo decodifico</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Aggancio: scrivi prima un nominativo nel campo Nominativo DX, poi tasto destro su Abilita Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Scrivi prima un nominativo nel campo Nominativo DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Aggancio: %1 decodificato, lo chiamo (al massimo %2 trasmissioni)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Aggancio: nessuna risposta da %1, TX spenta, di nuovo in attesa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Aggancio spento: QSO con %1 nel log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>In attesa di %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Chiamo %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO con %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Aggancio: %1. Appena %2 viene decodificato (anche se nascosto dai filtri dell&apos;Attività di Banda) la chiamata si prepara come col doppio clic e la TX si accende, al massimo per il tempo del watchdog TX; senza risposta la TX si ferma e si torna in attesa. Il QSO nel log, Arresta Tx o un altro tasto destro lo spengono.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Tasto destro: attende il nominativo del campo Nominativo DX e lo chiama appena viene decodificato.</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

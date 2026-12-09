@@ -16643,6 +16643,66 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>MSHV could not be started: %1</source>
         <translation>MSHV başlatılamadı: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Çağrı işareti bekleme kapalı: artık %1 beklenmiyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Çağrı işareti bekleme: %1 bekleniyor, çözülür çözülmez TX başlar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Çağrı işareti bekleme: önce DX Çağrı İşareti alanına bir çağrı işareti yazın, sonra TX&apos;i Etkinleştir düğmesine sağ tıklayın</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Önce DX Çağrı İşareti alanına bir çağrı işareti yazın</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Çağrı işareti bekleme: %1 çözüldü, çağrılıyor (en fazla %2 gönderim)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Çağrı işareti bekleme: %1 yanıt vermedi, TX kapalı, yeniden bekleniyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Çağrı işareti bekleme kapalı: %1 ile QSO kaydedildi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>%1 bekleniyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>%1 çağrılıyor (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>%1 ile QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Çağrı işareti bekleme: %1. %2 çözülür çözülmez (Bant Aktivitesi filtreleri gizlese bile) çağrı çift tıklamadaki gibi hazırlanır ve TX etkinleşir, en fazla TX bekçi süresi boyunca; yanıt gelmezse TX durur ve yeniden beklenir. QSO&apos;nun kaydı, TX&apos;i Durdur veya yeni bir sağ tıklama onu kapatır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Sağ tıklama: DX Çağrı İşareti alanındaki çağrı işaretini bekle ve çözülür çözülmez çağır.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

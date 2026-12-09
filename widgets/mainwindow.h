@@ -68,6 +68,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Audio/TxRequest.hpp"
 #include "Audio/WavLoadCoordinator.hpp"
 #include "commons.h"
+#include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
 #include "lib/qra/q65/q65_limits.h"
 #include "FastDecode.hpp"
 #include "ReferenceSpectrum.hpp"
@@ -1517,6 +1518,18 @@ private:
   void nbmHuntUpdate ();
   void nbmHuntQueueAdd (QString const& call);
   void nbmHuntQsoLogged ();
+  // IC8TEM-Claude (9/12, voce 90): aggancio di un nominativo col tasto destro su Abilita TX (mainwindow_nbmcallarm.cpp)
+  void nbmCallArmSetup ();
+  void nbmCallArmToggle ();
+  void nbmCallArmCollect (DecodedText const&);
+  void nbmCallArmComplete ();
+  void nbmCallArmQsoLogged (QString const& call);
+  void nbmCallArmHalt ();
+  void nbmCallArmDecorate ();
+  nbm::CallArm m_nbmCallArm;
+  std::vector<DecodedText> m_nbmCallArmLines;
+  QLabel m_nbmCallArmLabel;
+  QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
   nbm::HuntSettings m_nbmHunt;
   bool m_nbmHuntOn {false};
   QPushButton * m_nbmHuntBtn {nullptr};

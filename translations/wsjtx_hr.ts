@@ -16650,6 +16650,66 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>MSHV could not be started: %1</source>
         <translation>MSHV se nije mogao pokrenuti: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Čekanje pozivnog znaka isključeno: više ne čekam %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Čekanje pozivnog znaka: čekam %1, Tx kreće čim se dekodira</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Čekanje pozivnog znaka: najprije upišite pozivni znak u polje DX pozivni znak, zatim desni klik na Omogući Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Najprije upišite pozivni znak u polje DX pozivni znak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Čekanje pozivnog znaka: %1 dekodiran, zovem (najviše %2 odašiljanja)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Čekanje pozivnog znaka: nema odgovora od %1, Tx isključen, ponovno čekam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Čekanje pozivnog znaka isključeno: QSO s %1 upisan u dnevnik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Čekam %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Zovem %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO s %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Čekanje pozivnog znaka: %1. Čim se %2 dekodira (čak i ako ga skrivaju filtri Aktivnosti na opsegu), poziv se priprema kao dvostrukim klikom i Tx se uključuje, najdulje koliko traje Tx watchdog; bez odgovora Tx se zaustavlja i ponovno se čeka. Upis QSO-a u dnevnik, Zaustavi Tx ili novi desni klik ga isključuju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Desni klik: čekaj pozivni znak iz polja DX pozivni znak i pozovi ga čim se dekodira.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

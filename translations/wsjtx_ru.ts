@@ -16862,6 +16862,66 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>MSHV could not be started: %1</source>
         <translation>Не удалось запустить MSHV: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Ожидание позывного выключено: больше не жду %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Ожидание позывного: жду %1, передача начнётся, как только он будет декодирован</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Ожидание позывного: сначала введите позывной в поле Позывной DX, затем щёлкните правой кнопкой по Разреш. TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Сначала введите позывной в поле Позывной DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Ожидание позывного: %1 декодирован, вызываю (не более %2 передач)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Ожидание позывного: нет ответа от %1, TX выключен, снова жду</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Ожидание позывного выключено: QSO с %1 записано в журнал</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Жду %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Вызываю %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO с %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Ожидание позывного: %1. Как только %2 будет декодирован (даже если он скрыт фильтрами Активности диапазона), вызов готовится как по двойному щелчку и передача разрешается, не дольше времени сторожевого таймера TX; без ответа передача останавливается и ожидание возобновляется. Запись QSO в журнал, Стоп TX или ещё один щелчок правой кнопкой выключают его.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Правая кнопка: ждать позывной из поля Позывной DX и вызвать его, как только он будет декодирован.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
