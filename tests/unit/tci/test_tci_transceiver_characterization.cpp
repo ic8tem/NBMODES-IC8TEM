@@ -682,7 +682,7 @@ private slots:
     request.synchronize = synchronize;
     request.tone_spacing = spacing;
     itone[0] = 2;
-    std::fill_n (nbm_foxwave (), 4096, 0.0f);
+    std::fill_n (foxcom_.wave, 4096, 0.0f);
     audio.start (request);
     QVERIFY2 (audio.pull (1024, channels), qPrintable (audio.diagnostics ()));
     QVERIFY (audio.rms (0, 32) < 0.03);
@@ -844,7 +844,7 @@ private slots:
     QFETCH (int, silent);
     QFETCH (int, offset);
     qint64 constexpr endpoint = 79 * 4 * 1920;
-    for (int i = 0; i <= endpoint; ++i) nbm_foxwave ()[i] = 0.2f + 0.1f * (i % 17) / 16;
+    for (int i = 0; i <= endpoint; ++i) foxcom_.wave[i] = 0.2f + 0.1f * (i % 17) / 16;
     RigHarness harness {clocked_rig_factory (now)};
     QVERIFY (harness.listen ());
     QVERIFY (harness.start ());
@@ -862,7 +862,7 @@ private slots:
           {
             qint64 const source = position + i - silent + offset;
             double const expected = position + i < silent || source > endpoint
-              ? 0 : 0.999 * nbm_foxwave ()[source];
+              ? 0 : 0.999 * foxcom_.wave[source];
             QVERIFY (std::abs (audio.sample (i) - expected) < 0.00004);
           }
         position += 4096;

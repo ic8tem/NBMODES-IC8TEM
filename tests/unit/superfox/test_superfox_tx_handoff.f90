@@ -3,6 +3,8 @@ program test_superfox_tx_handoff
   implicit none
 
   integer, parameter :: NN=79
+  integer, parameter :: NWAVE=(85+2)*41472*4
+  real :: wave(NWAVE)
   integer :: nslots, nfreq, i3bit(5), itone2(NN), itone3(151)
   integer :: nslots2, nDataSlots
   integer :: pack_error, i3
@@ -17,10 +19,11 @@ program test_superfox_tx_handoff
   character(len=13) :: got
   integer :: i
 
-  common/foxcom/nslots,nfreq,i3bit,cmsg,mycall,textMsg,bMoreCQs,bSendMsg
+  common/foxcom/wave,nslots,nfreq,i3bit,cmsg,mycall,textMsg,bMoreCQs,bSendMsg
   common/foxcom2/itone2,msgbits2
   common/foxcom3/nslots2,cmsg2,itone3
 
+  wave=0.0
   nslots=4
   nfreq=750
   i3bit=0

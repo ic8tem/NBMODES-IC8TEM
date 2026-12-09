@@ -123,13 +123,6 @@ namespace nbm
       last_[key] = nowMs;
       return true;
     }
-    // IC8TEM-Claude (9/12, voce 89): solo lettura, stesso criterio di allow (); serve a non contare nel log
-    // per un paese e una banda gia' frenati (il risultato era comunque vuoto)
-    bool blocked (QString const& country, QString const& band, qint64 nowMs) const
-    {
-      auto const it = last_.constFind (country.trimmed ().toUpper () + '|' + dxccBandKey (band));
-      return it != last_.cend () && nowMs - it.value () < interval_;
-    }
     void clear () {last_.clear ();}
   private:
     qint64 interval_;

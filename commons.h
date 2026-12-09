@@ -69,15 +69,8 @@ extern struct {
   float red[4096];
 } echocom_;
 
-/* IC8TEM-Claude (9/12, voce 89): l'onda TX precalcolata non sta piu' in foxcom (55 MB impegnati a ogni avvio):
-   nbm_foxwave () la alloca alla prima richiesta (lib/nbm_foxwave.f90, calloc, mai liberata);
-   nbm_foxwave_if_allocated () da' NULL se nessuno l'ha ancora chiesta. NBMODES (T1): Q65-300 a 48 kHz, il piu'
-   lungo dopo aver tolto FST4/FST4W (era FST4-1800, 348 MB) */
-#define NBM_FOXWAVE_N ((85+2)*41472*4)
-float * nbm_foxwave (void);
-float * nbm_foxwave_if_allocated (void);
-
 extern struct {
+  float wave[(85+2)*41472*4]; /* NBMODES (T1): Q65-300 a 48 kHz, il piu' lungo dopo aver tolto FST4/FST4W (era FST4-1800, 348 MB) */
   int   nslots;
   int   nfreq;
   int   i3bit[5];

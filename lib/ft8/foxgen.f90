@@ -79,9 +79,8 @@ subroutine foxgen(bSuperFox,fname)
   use fox_tx, only: foxgen_for_state
   use ft8_codec_context, only: get_ft8_codec_state
   use packjt77, only: pack77_state
-  use nbm_foxwave_mod, only: nbm_foxwave_wave
   parameter (NN=79,ND=58,NSPS=4*1920)
-  real, pointer, contiguous :: wave(:)   !voce 89: onda in nbm_foxwave_mod, allocata alla prima richiesta
+  parameter (NWAVE=(85+2)*41472*4) !the biggest waveform we generate (FST4-1800 at 48kHz)
   logical*1 bSuperFox,bMoreCQs,bSendMsg
   character*(*) fname
   character*40 cmsg,cmsg2
@@ -91,7 +90,7 @@ subroutine foxgen(bSuperFox,fname)
   integer*1 msgbits(77,5),msgbits2
   integer*1, target:: mycall
   type(pack77_state), pointer :: state
-  common/foxcom/nslots,nfreq,i3bit(5),cmsg(5),mycall(12),  &
+  common/foxcom/wave(NWAVE),nslots,nfreq,i3bit(5),cmsg(5),mycall(12),  &
        textMsg,bMoreCQs,bSendMsg
   common/foxcom2/itone2(NN),msgbits2(77)
   common/foxcom3/nslots2,cmsg2(5),itone3(151)
@@ -110,7 +109,6 @@ subroutine foxgen(bSuperFox,fname)
      go to 999
   endif
 
-  wave => nbm_foxwave_wave()
   wave=0.
   state => get_ft8_codec_state()
   call foxgen_for_state(state,nslots,cmsg,nfreq,wave,msgsent,itone,msgbits)

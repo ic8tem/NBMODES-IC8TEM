@@ -82,7 +82,6 @@ namespace HoundAuto
     int foxFrequency () const {return m_foxFrequency;}
     bool foxKnown () const {return !m_foxCall.isEmpty ();}
     QueueEstimate queue (qint64 period) const;
-    int trackedCallers () const {return m_callers.size ();}   // per le prove (voce 89)
 
     static QString baseCall (QString const&);
 

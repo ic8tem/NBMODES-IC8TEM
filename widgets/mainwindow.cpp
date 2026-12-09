@@ -8841,13 +8841,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
         }
 
         if (!deferCQSelection)
-          {
-            // voce 89: la classificazione di sopra vale anche per «CQ: DXCC+Dist» se riga, modo e banda coincidono
-            bool const same = decodeContext.mode == m_mode && decodeContext.band == nominalRxBand ()
-              && decodedtext0.string () == decodedtext.string ();
-            updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
-                                decodeContext.diskData, same ? &classification : nullptr);
-          }
+          updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
+                              decodeContext.diskData);
 
 
         playDecodeAlertSound(play_Wanted, play_DXcall);
@@ -9515,7 +9510,7 @@ void MainWindow::guiUpdate()
         if(m_mode=="MSK144" && nbmMsTxModeId () > 0) {
           // D5: TX in un modo MS di MSHV (FSK441, JTMS, ISCAT, JT6M) scelto nel display MS
           nbmGenMsTxWave (message, msgsent);
-          const_cast<int *> (itone)[0] = 0;   // <100: il Modulator usa nbm_foxwave ()
+          const_cast<int *> (itone)[0] = 0;   // <100: il Modulator usa foxcom_.wave
         } else if(m_mode=="MSK144") {
           genmsk_128_90_(message, &ichk, msgsent, const_cast<int *> (itone),
                          &m_currentMessageType, (FCL)37, (FCL)37);
@@ -9529,7 +9524,7 @@ void MainWindow::guiUpdate()
 
         if(m_mode=="FT8") {
           if(SpecOp::FOX!=m_specOp && nbmMaMultiWave (msgsent, const_cast<int *> (itone))) {
-            // Multi Answer, slot simultanei: onda gia' pronta in nbm_foxwave () (come il Fox)
+            // Multi Answer, slot simultanei: onda gia' pronta in foxcom_.wave (come il Fox)
           } else if(SpecOp::FOX==m_specOp and ui->tabWidget->currentIndex()==fox_queue_tab_index) {
             if (!foxTxSequencer()) return;
           } else {
@@ -9546,8 +9541,8 @@ void MainWindow::guiUpdate()
               float f0=ui->TxFreqSpinBox->value() - m_operatingFrequency.audioOffset ();
               int icmplx=0;
               int nwave=nsym*nsps;
-              gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,nbm_foxwave (),
-                           nbm_foxwave (),&icmplx,&nwave);
+              gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,foxcom_.wave,
+                           foxcom_.wave,&icmplx,&nwave);
               if(SpecOp::FOX == m_specOp) {
                 //Fox must generate the full Tx waveform, not just an itone[] array.
                 QString fm = QString::fromStdString(message).trimmed();
@@ -9586,8 +9581,8 @@ void MainWindow::guiUpdate()
             float f0=ui->TxFreqSpinBox->value() - m_operatingFrequency.audioOffset ();
             int nwave=(nsym+2)*nsps;
             int icmplx=0;
-            gen_ft4wave_(const_cast<int *>(itone),&nsym,&nsps,&fsample,&f0,nbm_foxwave (),
-                         nbm_foxwave (),&icmplx,&nwave);
+            gen_ft4wave_(const_cast<int *>(itone),&nsym,&nsps,&fsample,&f0,foxcom_.wave,
+                         foxcom_.wave,&icmplx,&nwave);
           }
         }
         if(m_mode=="FST4" or m_mode=="FST4W") {
@@ -9622,13 +9617,13 @@ void MainWindow::guiUpdate()
             if(m_mode=="FST4W") f0=ui->WSPRfreqSpinBox->value() - m_operatingFrequency.audioOffset () + 1.5*dfreq;
             int nwave=(nsym+2)*nsps;
             int icmplx=0;
-            if (nwave > int (NBM_FOXWAVE_N))   // T1: FST4 lunghi tolti (D6)
+            if (nwave > int (sizeof foxcom_.wave / sizeof foxcom_.wave[0]))   // T1: FST4 lunghi tolti (D6)
               {
                 LOG_WARN ("TX FST4: periodo troppo lungo per NBMODES (" << m_TRperiod << " s), trasmissione rifiutata");
                 return;
               }
             gen_fst4wave_(const_cast<int *>(itone),&nsym,&nsps,&nwave,
-                          &fsample,&hmod,&f0,&icmplx,nbm_foxwave (),nbm_foxwave ());
+                          &fsample,&hmod,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
           }
         }
         if(m_mode=="Q65") {
@@ -9655,7 +9650,7 @@ void MainWindow::guiUpdate()
             float f0=ui->TxFreqSpinBox->value()-m_operatingFrequency.audioOffset ();
             double toneSpacing=fsample/nsps4;
             genwave_(const_cast<int *>(itone),&nsym,&nsps4,&nwave,
-                     &fsample,&toneSpacing,&f0,&icmplx,nbm_foxwave (),nbm_foxwave ());
+                     &fsample,&toneSpacing,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
           }
         }
       }
@@ -14695,7 +14690,7 @@ void MainWindow::transmit (double snr)
     request.frequency_hz = f0;
     request.tone_spacing = m_toneSpacing;
     request.fast_mode = true;
-    if (nbmMsTxModeId () > 0 && !m_tune) request.tone_spacing = -5.0;   // D5: onda precalcolata in nbm_foxwave ()
+    if (nbmMsTxModeId () > 0 && !m_tune) request.tone_spacing = -5.0;   // D5: onda precalcolata in foxcom_.wave
     dispatchTxRequest (request);
   }
 
@@ -14744,7 +14739,7 @@ void MainWindow::transmit (double snr)
         freq=1500.0;
         int ifreq=freq;
         auto const message = ui->leEchoMessage->text().toLatin1();
-        gen_cw_wave_(message.constData(), &ifreq, nbm_foxwave (), (FCL)message.size());
+        gen_cw_wave_(message.constData(), &ifreq, foxcom_.wave, (FCL)message.size());
       } else {
         toneSpacing=ui->sbToneSpacing->value();
         int nsps4=4*framesPerSymbol;                           //48000 Hz sampling
@@ -14754,9 +14749,9 @@ void MainWindow::transmit (double snr)
         int icmplx=0;
         float f0=freq;
         genwave_(const_cast<int *>(itone),&nsym,&nsps4,&nwave,
-             &fsample,&toneSpacing,&f0,&icmplx,nbm_foxwave (),nbm_foxwave ());
+             &fsample,&toneSpacing,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
       }
-      toneSpacing=-5.0;  //Flag Modulator to use precomputed nbm_foxwave ()[].
+      toneSpacing=-5.0;  //Flag Modulator to use precomputed foxcom_.wave[].
     }
 
     m_msEchoTxStart=QDateTime::currentMSecsSinceEpoch();
@@ -16817,7 +16812,7 @@ void MainWindow::updateFoxQSOsInProgressDisplay()
 void MainWindow::clearSuperFoxPreparedTx()
 {
   clearFoxTxMessages();
-  if (float * w = nbm_foxwave_if_allocated ()) std::memset (w, 0, NBM_FOXWAVE_N * sizeof (float));   // voce 89: mai chiesta = gia' a zero
+  std::memset(foxcom_.wave, 0, sizeof foxcom_.wave);
 }
 
 void MainWindow::abortSuperFoxTxStart()
@@ -18162,12 +18157,9 @@ void MainWindow::check_button_color()
         && AutoRespondPolicy::None != autoRespondPolicy()) {
         autoButtonToolTip += "\nA direct caller may replace a pending CQ or QRZ.";
     }
-    // IC8TEM-Claude (9/12, voce 89): il fumetto ha gia' in coda quello dell'aggancio (voce 90): un solo setToolTip,
-    // e solo se cambia (prima due per giro di guiUpdate, ogni 100 ms); la descrizione accessibile resta quella base
-    if (ui->autoButton->toolTip() != autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ())
-      ui->autoButton->setToolTip(autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ());
+    ui->autoButton->setToolTip(autoButtonToolTip);
     ui->DX_Call_Button->setAccessibleDescription(ui->DX_Call_Button->toolTip());
-    ui->autoButton->setAccessibleDescription(autoButtonToolTip);
+    ui->autoButton->setAccessibleDescription(ui->autoButton->toolTip());
     if (m_config.alternate_erase_button()) {
         ui->EraseButton->setToolTip("Left-click to erase left window.\n"
                                     "Right-click to erase right window.");
@@ -19387,8 +19379,7 @@ bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_
 }
 
 void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QString& text, bool pounce,
-                                     QDateTime const& decodePeriodStart, bool diskData,
-                                     DecodeClassification const * known)
+                                     QDateTime const& decodePeriodStart, bool diskData)
 {
   bool const fullDuplexBlocked = ui->actionFull_Duplex_Mode->isChecked() && m_txing;
   bool const currentPeriodCaller = !diskData
@@ -19476,11 +19467,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   bool const selectCurrentPriority = currentPeriodCaller
     && AutoRespondPolicy::NewDxccThenDistance == periodPolicy;
   if (selectPouncePriority || selectCurrentPriority) {
-    // IC8TEM-Claude (9/12, voce 89): readFromStdout ha gia' classificato la stessa riga con lo stesso modo e la
-    // stessa banda (known); la LotW in piu' aggiunge solo Highlight::LotW, che qui non conta
-    DecodeClassification computed;
-    if (!known) computed = classifyDecode (decodedtext, m_mode, nominalRxBand (), m_logBook);
-    auto const& facts = known ? *known : computed;
+    auto const facts = classifyDecode (decodedtext, m_mode, nominalRxBand (), m_logBook);
     auto const has = [&facts] (DecodeHighlightingModel::Highlight h) {
       return std::find (facts.highlights.begin (), facts.highlights.end (), h) != facts.highlights.end ();
     };

@@ -2192,7 +2192,7 @@ quint16 TCITransceiver::readAudioData (float * data, qint32 maxSize, quint32 cha
         //transmit from a precomputed FT8 wave[] array:
         if(!m_tuning and (m_toneSpacing < 0.0)) {
           m_amp=32767.0;
-          sample=qRound(newVolume * m_amp*nbm_foxwave ()[m_ic]);
+          sample=qRound(newVolume * m_amp*foxcom_.wave[m_ic]);
         }
         samples = load (postProcessSample (sample), channels, samples);
         ++framesGenerated;

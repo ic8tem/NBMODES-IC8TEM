@@ -126,14 +126,10 @@ namespace nbm
     if (std::find (h.begin (), h.end (), H::DXCC) == h.end ()
         && std::find (h.begin (), h.end (), H::DXCCBand) == h.end ()) return {};
     auto const country = c.entity->identity (AD1CCty::EntityView::DXCC).name;
-    qint64 const now = nowMs < 0 ? QDateTime::currentMSecsSinceEpoch () : nowMs;
-    // IC8TEM-Claude (9/12, voce 89): freno prima di contare nel log (due scansioni di tutto il log per riga);
-    // da frenato il risultato era gia' vuoto, e allow () sotto registra come prima
-    if (throttle ().blocked (country, band, now)) return {};
     auto const status = dxccStatus (logbook.worked_before (), country, band);
     auto const kind = dxccAlertKind (status, rules.desktopAtno, rules.desktopNewBand);
     if (kind == DxccAlertKind::None) return {};
-    if (!throttle ().allow (country, band, now)) return {};
+    if (!throttle ().allow (country, band, nowMs < 0 ? QDateTime::currentMSecsSinceEpoch () : nowMs)) return {};
     return QString {"%1 %2 — %3"}.arg (kind == DxccAlertKind::Atno ? "ATNO" : band.trimmed ().toLower (),
                                        c.sender, dxccStatusText (status, band));
   }

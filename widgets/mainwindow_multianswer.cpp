@@ -1100,7 +1100,7 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
   float peak = 0.0f;
   for (int k = 0; k < nwave; ++k) peak = std::max (peak, std::abs (sum[size_t (k)]));
   float const g = peak > 0.0f ? 1.0f / peak : 1.0f;
-  for (int k = 0; k < nwave; ++k) nbm_foxwave ()[k] = sum[size_t (k)] * g;
+  for (int k = 0; k < nwave; ++k) foxcom_.wave[k] = sum[size_t (k)] * g;
   std::memcpy (itone, first, sizeof first);
   m_nbmMaWaveMsgs = m_nbmMaTxMsgs;
   auto const shown = (sent.value (0) + (sent.size () > 1 ? QStringLiteral (" +%1").arg (sent.size () - 1) : QString {}))

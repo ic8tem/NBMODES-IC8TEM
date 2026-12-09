@@ -79,7 +79,7 @@ namespace
       p.setX (qBound (0, p.x (), qMax (0, w->width () - width ())));
       move (p);
       show ();
-      if (w->children ().isEmpty () || w->children ().last () != this) raise ();   // voce 89: solo se serve
+      raise ();
     }
   protected:
     bool eventFilter (QObject *, QEvent * e) override
@@ -307,18 +307,11 @@ void MainWindow::nbmCallArmHalt ()
 
 void MainWindow::nbmCallArmDecorate ()
 {
-  // IC8TEM-Claude (9/12, voce 89): gira a ogni guiUpdate (100 ms). Scritta e coda del fumetto si rifanno solo
-  // quando cambia lo stato dell'aggancio (nbm::CallArmTexts); i testi mostrati sono gli stessi
   auto * b = ui->autoButton;
-  bool const armed = m_nbmCallArm.armed ();
-  if (m_nbmCallArmTexts.update (armed, m_nbmCallArm.state (), m_nbmCallArm.call (), m_nbmCallArm.cycles (),
-                                armed ? nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod) : 0)
-      && armed)
-    {
-      m_nbmCallArmLabel.setText (QLatin1Char (' ') + m_nbmCallArmTexts.text () + QLatin1Char (' '));
-      if (s_nbmCallArmBadge) s_nbmCallArmBadge->setText (m_nbmCallArmTexts.text ());
-    }
-  if (armed)
+  QString tip = b->toolTip ();
+  int const tipAt = tip.indexOf (QStringLiteral ("\n\n▶ "));
+  if (tipAt >= 0) tip.truncate (tipAt);
+  if (m_nbmCallArm.armed ())
     {
       if (m_nbmCallArmFrame && m_nbmCallArmFrame->isHidden ())
         {
@@ -326,18 +319,29 @@ void MainWindow::nbmCallArmDecorate ()
           m_nbmCallArmFrame->show ();
           m_nbmCallArmFrame->raise ();
         }
+      auto const call = m_nbmCallArm.call ();
+      QString const text = m_nbmCallArm.state () == nbm::CallArmState::Waiting
+        ? tr ("Waiting for %1").arg (call)
+        : m_nbmCallArm.state () == nbm::CallArmState::Calling
+        ? tr ("Calling %1 (%2/%3)").arg (call).arg (m_nbmCallArm.cycles ())
+            .arg (nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod))
+        : tr ("QSO with %1").arg (call);
+      m_nbmCallArmLabel.setText (QLatin1Char (' ') + text + QLatin1Char (' '));
       m_nbmCallArmLabel.setVisible (true);
-      if (s_nbmCallArmBadge) s_nbmCallArmBadge->place ();   // segue il pulsante (layout, viste)
+      if (s_nbmCallArmBadge) {s_nbmCallArmBadge->setText (text); s_nbmCallArmBadge->place ();}
+      tip += QStringLiteral ("\n\n▶ ")
+        + tr ("Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is "
+              "prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer "
+              "Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.")
+          .arg (text, call);
     }
   else
     {
       m_nbmCallArmLabel.setVisible (false);
       if (s_nbmCallArmBadge) {s_nbmCallArmBadge->clear (); s_nbmCallArmBadge->hide ();}
       if (m_nbmCallArmFrame) m_nbmCallArmFrame->hide ();
+      tip += QStringLiteral ("\n\n▶ ")
+        + tr ("Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.");
     }
-  QString tip = b->toolTip ();
-  int const tipAt = tip.indexOf (QStringLiteral ("\n\n▶ "));
-  if (tipAt >= 0) tip.truncate (tipAt);
-  tip += m_nbmCallArmTexts.tipSuffix ();
   if (tip != b->toolTip ()) b->setToolTip (tip);
 }
