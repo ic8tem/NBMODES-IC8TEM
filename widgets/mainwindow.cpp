@@ -8710,6 +8710,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
+        if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
 
 
@@ -9042,6 +9043,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           // lasciano un bersaglio solo all'ultima (una risposta debole arriva spesso solo nella finale)
           m_nbmDecodeFinalPass = !m_activeJt9Decode.nbmEarlyPass;
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
+          nbmWantedComplete ();   // voce 6: chiamata automatica dei Ricercati (mai con Caccia/MA)
           if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
           nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
           m_activeJt9Decode = {};

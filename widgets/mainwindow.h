@@ -72,6 +72,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "FastDecode.hpp"
 #include "ReferenceSpectrum.hpp"
 #include "Radio.hpp"
+#include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -1730,6 +1731,12 @@ private:
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
   QDateTime m_nbmMsPrioriCall3Time;
   int m_nbmMsPrioriSaved {0};
+  // IC8TEM-Claude (9/12, voce 6): chiamata automatica dei Ricercati (widgets/mainwindow_nbmwanted.cpp)
+  void nbmWantedCollect (DecodedText const&);
+  void nbmWantedComplete ();
+  void nbmWantedGuiTest ();   // prova a vista (NBM_WANTED_TEST, solo --test-mode)
+  nbm::WantedCallState m_nbmWanted;
+  std::vector<DecodedText> m_nbmWantedCands;
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;

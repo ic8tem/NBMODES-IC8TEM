@@ -4256,6 +4256,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                                "(callsign, country, locator; prefixes with * stay)"), &dlg};
         clearAtLog->setChecked (m_settings->value ("NBM/WantedClearAtLog", true).toBool ());
         v->addWidget (clearAtLog);
+        // IC8TEM-Claude (9/12, voce 6): chiamata automatica come l'autocall di JTDX (widgets/mainwindow_nbmwanted.cpp)
+        auto * autoCall = new QCheckBox {tr ("Call a Wanted station automatically when it calls CQ "
+                                             "(only with Enable Tx already on and no QSO in progress)"), &dlg};
+        autoCall->setObjectName (QStringLiteral ("nbmWantedAutoCall"));   // per NBM_WANTED_TEST (prova a vista)
+        autoCall->setChecked (m_settings->value ("NBM/WantedAutoCall", false).toBool ());
+        v->addWidget (autoCall);
         auto * bb = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
         connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
         connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
@@ -4263,6 +4269,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         dlg.resize (520, 380);
         if (dlg.exec () != QDialog::Accepted) return;
         m_settings->setValue ("NBM/WantedClearAtLog", clearAtLog->isChecked ());
+        m_settings->setValue ("NBM/WantedAutoCall", autoCall->isChecked ());
         // IC8TEM-Claude (4/12, JTDX-2): un QSO loggato mentre la finestra era aperta (AutoLog, exec
         // annidato) puo' aver gia' tolto delle voci: non rimetterle con la copia vecchia del riquadro
         QStringList goneMeanwhile;
@@ -4727,6 +4734,7 @@ void MainWindow::nbmApplyTooltips ()
                       << (ok ? "" : " (errore)"));
           });
       });
+  nbmWantedGuiTest ();   // voce 6: prova a vista (NBM_WANTED_TEST, solo --test-mode)
   // registro dettagliato: una riga all'avvio
     {
       QStringList missing;
