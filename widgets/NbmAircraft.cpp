@@ -193,9 +193,33 @@ namespace nbm
       return true;
     }
 
+    namespace
+    {
+      bool & prefilterFlag ()
+      {
+        static bool on = qEnvironmentVariableIntValue ("NBM_AS_PREFILTER") == 1;
+        return on;
+      }
+    }
+
+    void setPrefilter (bool on) {prefilterFlag () = on;}
+    bool prefilter () {return prefilterFlag ();}
+
+    bool mayGiveWindow (GeoPoint const& me, GeoPoint const& dx, Aircraft const& a, int horizonS, double corridorKm,
+                        double horizonKm)
+    {
+      double const reach = a.gsKt * 1.852 / 3600.0 * horizonS + 1.0;   // km, +1 km per gli arrotondamenti
+      GeoPoint const p {a.lat, a.lon, true};
+      if (distanceKm (me, p) - reach >= horizonKm) return false;
+      if (distanceKm (dx, p) - reach >= horizonKm) return false;
+      if (std::fabs (crossTrackKm (me, dx, p)) - reach >= corridorKm) return false;
+      return true;
+    }
+
     QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
                              QDateTime const& now, int horizonS, double corridorKm, AsEnvironment const* env)
     {
+      bool const pre = prefilter ();
       AsEnvironment const flat;
       AsEnvironment const& e = env ? *env : flat;
       double const reffK = kR * e.k;
@@ -210,6 +234,7 @@ namespace nbm
           if (a.altFt < 5000.0 || a.gsKt < 60.0) continue;   // solo aerei in volo di crociera o in salita
           double const kmPerS = a.gsKt * 1.852 / 3600.0;
           double const hor = std::sqrt (2.0 * reffK * std::max (0.0, a.altFt * 0.3048 / 1000.0));
+          if (pre && !mayGiveWindow (me, dx, a, horizonS, corridorKm, hor)) continue;   // voce 19
           GeoPoint const start {a.lat, a.lon, true};
           int inside = -1;
           int losAt = -1;

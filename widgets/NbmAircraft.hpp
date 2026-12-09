@@ -72,6 +72,17 @@ namespace nbm
     QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
                              QDateTime const& now, int horizonS = 900, double corridorKm = 25.0,
                              AsEnvironment const* env = nullptr);
+    // IC8TEM-Claude (9/12, voce 19): prefiltro prudente di windows(). In horizonS secondi l'aereo si sposta al
+    // massimo di R = velocita' x horizonS lungo il grande cerchio; distanza dalle stazioni e distanza dal cammino
+    // cambiano al massimo di R (sono 1-lipschitziane), quindi se gia' alla partenza mancano di piu' di R (+1 km di
+    // margine) l'aereo non puo' dare finestre e si salta senza i 901 passi. Stesso risultato, molto meno calcolo.
+    // Spento di serie: si accende con NBM_AS_PREFILTER=1 nell'ambiente (o setPrefilter); misure e passi
+    // successivi in docs/V19-PROCESSO-ESTERNO.md.
+    bool mayGiveWindow (GeoPoint const& me, GeoPoint const& dx, Aircraft const& a, int horizonS, double corridorKm,
+                        double horizonKm);
+    void setPrefilter (bool on);
+    bool prefilter ();
+
     // vista libera dal terreno tra la stazione (quota del suolo + antenna) e l'aereo
     bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env);
 
