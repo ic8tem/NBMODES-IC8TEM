@@ -573,6 +573,8 @@ public:
   Q_SIGNAL void decodes_from_top_changed (bool enabled) const;
   Q_SIGNAL void supplemental_history_sources_changed () const;
   Q_SIGNAL void worked_before_status_changed () const;
+  // IC8TEM-Claude (9/12, voce 18): bande mostrate cambiate in Impostazioni › Frequenze (NBM/HiddenBands)
+  Q_SIGNAL void hidden_bands_changed () const;
 
   //
   // These signals are emitted and reflect transceiver state changes

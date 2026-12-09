@@ -272,6 +272,7 @@
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmKeywordFilters.hpp"
 #include "widgets/NbmIcomLanSettings.hpp"   // NBMODES-IC8TEM (voce 68)
+#include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -1082,6 +1083,7 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
+  QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
@@ -3624,6 +3626,41 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   frequencies_actions_menu->addAction (reset_frequencies_action_);
   ui_->frequencies_actions_tool_button->setMenu (frequencies_actions_menu);
 
+  // IC8TEM-Claude (9/12, voce 18 «mostra/nascondi le bande come MSHV»): una casella per banda sotto le frequenze
+  // di lavoro. Le bande spente spariscono dalla fascia Banda, dalla tendina della fascia compatta e dalla
+  // disposizione MSHV; le frequenze restano nell'elenco (si torna su quella banda dalla tendina delle frequenze o
+  // dalla radio). Stessa scelta delle pillole in Vista › Pulsanti dei modi (NBM/HiddenBands)
+  {
+    auto * box = new QGroupBox {tr ("Bands shown")};
+    box->setObjectName (QStringLiteral ("nbmBandsShownBox"));
+    box->setToolTip (tr ("Switched off bands disappear from the Band strip, from the band list of the compact strip and "
+                         "from the MSHV arrangement. Their frequencies stay in the list above. "
+                         "Same choice as View › Mode and band buttons."));
+    auto * g = new QGridLayout {box};
+    g->setHorizontalSpacing (12);
+    g->setVerticalSpacing (2);
+    int const cols = 12;
+    int n = 0;
+    for (auto const& band : nbm::bandButtonBands ())
+      {
+        // «160m» -> «160 m», «1.25cm» -> «1,25 cm» secondo la lingua
+        int unit = band.size ();
+        while (unit > 0 && band.at (unit - 1).isLetter ()) --unit;
+        QString number = band.left (unit);
+        if (number.contains (QLatin1Char {'.'})) number.replace (QLatin1Char {'.'}, QLocale {}.decimalPoint ());
+        auto * cb = new QCheckBox {number + QLatin1Char {' '} + band.mid (unit), box};
+        cb->setProperty ("nbmBand", band);
+        g->addWidget (cb, n / cols, n % cols);
+        nbm_band_shown_ << cb;
+        ++n;
+      }
+    auto * all = new QPushButton {tr ("All"), box};
+    all->setToolTip (tr ("Show all the bands"));
+    g->addWidget (all, 0, cols, 1, 1);
+    connect (all, &QPushButton::clicked, this, [this] {for (auto * cb : nbm_band_shown_) cb->setChecked (true);});
+    ui_->verticalLayout_10->insertWidget (ui_->verticalLayout_10->indexOf (ui_->groupBox_2), box);
+  }
+
   //
   // setup stations table model & view
   //
@@ -4166,6 +4203,10 @@ void Configuration::impl::initialize_models ()
   if (notify_page_) notify_page_->load ();
   if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
   if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
+  {
+    auto const hidden = settings_->value ("NBM/HiddenBands").toStringList ();
+    for (auto * cb : nbm_band_shown_) cb->setChecked (!nbm::isBandHidden (hidden, cb->property ("nbmBand").toString ()));
+  }
   if (group_combo_) group_combo_->setCurrentIndex (0);
   if (group_separate_) {QSignalBlocker b {group_separate_}; group_separate_->setChecked (false); group_separate_->setEnabled (false);}
   ui_->highlighting_list_view->setEnabled (true);
@@ -6205,6 +6246,18 @@ void Configuration::impl::accept ()
 
   if (log_current_call_) settings_->setValue ("NBM/LogUseCurrentCall", log_current_call_->isChecked ());
   if (log_filter_from_) settings_->setValue ("NBM/LogFilterFrom", log_filter_from_->text ().trimmed ());
+  if (!nbm_band_shown_.isEmpty ())
+    {
+      QStringList off;
+      for (auto * cb : nbm_band_shown_) if (!cb->isChecked ()) off << cb->property ("nbmBand").toString ();
+      auto const before = settings_->value ("NBM/HiddenBands").toStringList ();
+      // confronto per bande: un solo pulsante dei due di 6 m salvato da prima non e' un cambio
+      if (nbm::hiddenBandsFromButtons (before) != off)
+        {
+          settings_->setValue ("NBM/HiddenBands", nbm::buttonsFromHiddenBands (off));
+          Q_EMIT self_->hidden_bands_changed ();
+        }
+    }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)

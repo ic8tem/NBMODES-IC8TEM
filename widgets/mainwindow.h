@@ -1696,6 +1696,7 @@ private:
   void nbmAircraftPoll ();
   void nbmLiveTropoOffer ();   // G4 popup 3
   void nbmModeButtonsDialog ();   // pulsanti dei modi (come MSHV)
+  void nbmApplyHiddenBands ();   // IC8TEM-Claude (9/12, voce 18): NBM/HiddenBands su pillole e tendina compatta/MSHV
   // rc5: collaudo automatico completo (widgets/mainwindow_autotest.cpp)
   struct NbmAutoTest;
   std::shared_ptr<NbmAutoTest> m_nbmAuto;

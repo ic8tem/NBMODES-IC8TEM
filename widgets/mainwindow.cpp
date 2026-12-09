@@ -2268,6 +2268,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
               m_nbmEmeStarting = false;
             });
         bars->setHiddenBands (m_settings->value ("NBM/HiddenBands").toStringList ());   // IC8TEM-Claude (4/12)
+        // IC8TEM-Claude (9/12, voce 18): bande spente in Impostazioni › Frequenze
+        connect (&m_config, &Configuration::hidden_bands_changed, this, &MainWindow::nbmApplyHiddenBands);
         connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
         {
           auto * act = new QAction {tr ("Mode and band buttons…"), this};
