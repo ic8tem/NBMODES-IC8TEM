@@ -1,5 +1,9 @@
-# NBMODES-IC8TEM - pacchetto per Arch Linux ARM (aarch64) e Arch Linux (x86_64)
-# IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»).
+# NBMODES-IC8TEM - pacchetto per Arch Linux ARM (aarch64: Raspberry Pi 4/5 e simili con Arch Linux ARM a 64 bit)
+# IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»; 9/12 voce 58:
+# un PKGBUILD per architettura, questo per aarch64, packaging/archlinux/PKGBUILD per x86_64).
+# Per compilarlo a mano: copiare qui accanto i file comuni  cp ../archlinux/{qt5-build.sh,nbmodes.sh,LEGGIMI-portatile.txt} .
+# (la CI, .github/workflows/nbmodes-archlinux.yml, lo fa da sola). Differenze da x86_64: solo arch=; il decoder SuperLDPC
+# AVX2/SSE2 resta fuori da solo (CMakeLists lo accende solo su x86_64), Qt 5.15 e Hamlib sono le stesse.
 # Tutto sotto /opt/nbmodes-ic8tem (cosi' non si scontra col pacchetto wsjtx), con Hamlib del ramo 4.7 compilata
 # accanto (stessa Hamlib della versione Windows), /usr/bin/nbmodes e la voce nel menu.
 # IC8TEM (7/12): «le distro linux le fai sia come installatore, sia come zip/archivio senza installare»: oltre al
@@ -8,13 +12,15 @@
 # Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
 
 pkgname=nbmodes-ic8tem
-pkgver=1.4.1
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, meteor scatter), based on WSJT-X"
-arch=('aarch64' 'x86_64')
+arch=('aarch64')
 url="https://github.com/ic8tem/NBMODES-IC8TEM"
 license=('GPL-3.0-or-later')
-# Qt5 non c'e' piu' nei repository di Arch: la porta il pacchetto (qt5-build.sh, in /opt/nbmodes-ic8tem/qt5)
+# Qt5 non c'e' piu' nei repository di Arch (niente qt5-base, qt5-multimedia, qt5-serialport, qt5-websockets): la porta
+# il pacchetto, Qt 5.15 (rami KDE) con OpenSSL 3.5, compilata da qt5-build.sh in /opt/nbmodes-ic8tem/qt5.
+# Hamlib 4.7 idem (in /opt/nbmodes-ic8tem/lib): quella di Arch puo' essere 4.6 o 5, non la stessa di Windows.
 depends=('fftw' 'boost-libs' 'libusb' 'portaudio' 'gcc-libs' 'libgfortran' 'zlib' 'dbus'
          'libxcb' 'libx11' 'libxext' 'libxrender' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libxkbcommon-x11'
          'fontconfig' 'freetype2' 'libpulse' 'alsa-lib' 'hicolor-icon-theme')

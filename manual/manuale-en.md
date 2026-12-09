@@ -85,6 +85,8 @@ This manual also opens inside the program: **Help › NBMODES manual…** shows 
 
 1. Run the installer `NBMODES-IC8TEM-…-win64.exe` and follow the steps. NBMODES installs next to WSJT-X and JTDX without touching them: folders, settings and logs are separate.
 2. The installer does not contain the SDRplay API or the Icom DLL for ExtIO: if you need them, download them from the manufacturers' sites.
+**Linux** (Arch Linux, Manjaro, EndeavourOS x86_64 and Arch Linux ARM aarch64; *packages prepared, not yet tested*): installer `sudo pacman -U nbmodes-ic8tem-…-<arch>.pkg.tar.zst` (everything in `/opt/nbmodes-ic8tem` with its own Qt 5.15 and Hamlib 4.7; start with `nbmodes` or from the menu) or portable archive `…-<arch>-portatile.tar.gz` to extract and start with `./nbmodes.sh` (the required system libraries are listed in `LEGGIMI.txt`). For CAT on a serial port the user must be in the `uucp` group.
+
 3. On the first start the **automatic acceptance test** runs: it checks audio, CAT, the decoder on test WAV files, folders and network, and writes the result to the detailed log (`COLLAUDO` lines). It never transmits.
 
 ## Guided first start

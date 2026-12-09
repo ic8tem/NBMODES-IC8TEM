@@ -1,0 +1,118 @@
+# NBMODES-IC8TEM - pacchetto per Arch Linux, Manjaro, EndeavourOS (x86_64)
+# IC8TEM-Claude (7/12, IC8TEM: «Arch, Manjaro, EndeavourOS (x86_64) compili pure questa»; 9/12 voce 58: un PKGBUILD per
+# architettura, questo per x86_64, packaging/archlinuxarm/PKGBUILD per Arch Linux ARM aarch64).
+# File comuni (qt5-build.sh, nbmodes.sh, LEGGIMI-portatile.txt) qui accanto; la CI e' .github/workflows/nbmodes-archlinux.yml.
+# Tutto sotto /opt/nbmodes-ic8tem (cosi' non si scontra col pacchetto wsjtx), con Hamlib del ramo 4.7 compilata
+# accanto (stessa Hamlib della versione Windows), /usr/bin/nbmodes e la voce nel menu.
+# IC8TEM (7/12): «le distro linux le fai sia come installatore, sia come zip/archivio senza installare»: oltre al
+# pacchetto, package() lascia accanto al PKGBUILD nbmodes-ic8tem-<ver>-<arch>-portatile.tar.gz (./nbmodes.sh).
+# Uso: makepkg -si    (sorgente: il tar.gz della release vX.Y.Z su GitHub, oppure lo stesso nome gia' qui accanto)
+# Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
+
+pkgname=nbmodes-ic8tem
+pkgver=1.6.0
+pkgrel=1
+pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, meteor scatter), based on WSJT-X"
+arch=('x86_64')
+url="https://github.com/ic8tem/NBMODES-IC8TEM"
+license=('GPL-3.0-or-later')
+# Qt5 non c'e' piu' nei repository di Arch (niente qt5-base, qt5-multimedia, qt5-serialport, qt5-websockets): la porta
+# il pacchetto, Qt 5.15 (rami KDE) con OpenSSL 3.5, compilata da qt5-build.sh in /opt/nbmodes-ic8tem/qt5.
+# Hamlib 4.7 idem (in /opt/nbmodes-ic8tem/lib): quella di Arch puo' essere 4.6 o 5, non la stessa di Windows.
+depends=('fftw' 'boost-libs' 'libusb' 'portaudio' 'gcc-libs' 'libgfortran' 'zlib' 'dbus'
+         'libxcb' 'libx11' 'libxext' 'libxrender' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libxkbcommon-x11'
+         'fontconfig' 'freetype2' 'libpulse' 'alsa-lib' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja' 'gcc-fortran' 'boost' 'git' 'python' 'perl' 'autoconf' 'automake' 'libtool'
+             'texinfo' 'pkgconf' 'libxkbcommon' 'xcb-proto' 'xorgproto')
+options=('!lto' '!debug')
+_hamlib_branch=Hamlib-4.7
+source=("$pkgname-$pkgver.tar.gz::https://github.com/ic8tem/NBMODES-IC8TEM/archive/refs/tags/v$pkgver.tar.gz"
+        "hamlib::git+https://github.com/Hamlib/Hamlib.git#branch=$_hamlib_branch"
+        "nbmodes.sh" "LEGGIMI-portatile.txt" "qt5-build.sh")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+_prefix=/opt/nbmodes-ic8tem
+
+build() {
+  # Qt 5.15 propria: gia' pronta in NBM_QT5_PREFIX (la CI la tiene in cache) oppure compilata qui (1-2 ore)
+  if [ -n "${NBM_QT5_PREFIX:-}" ] && [ -x "$NBM_QT5_PREFIX/bin/qmake" ]; then
+    _qt="$NBM_QT5_PREFIX"
+  else
+    _qt="$srcdir/qt5-stage$_prefix/qt5"
+    bash "$srcdir/qt5-build.sh" "$_qt" "$srcdir/qt5-src"
+  fi
+  echo "$_qt" > "$srcdir/qt5-path"
+
+  # Hamlib 4.7.x dentro /opt/nbmodes-ic8tem (anche per la compilazione di NBMODES qui sotto)
+  cd "$srcdir/hamlib"
+  ./bootstrap
+  ./configure --prefix="$_prefix" --enable-shared --disable-static --without-cxx-binding --without-readline \
+    --without-perl-binding --without-python-binding --without-tcl-binding --without-lua-binding
+  make
+  make DESTDIR="$srcdir/hamlib-stage" install
+  # il hamlib.pc installato punta a /opt/... (dove sara' dopo l'installazione): per compilare deve puntare alla copia qui
+  sed -i "s|^prefix=.*|prefix=$srcdir/hamlib-stage$_prefix|" "$srcdir/hamlib-stage$_prefix/lib/pkgconfig/hamlib.pc"
+
+  cd "$srcdir"
+  local src
+  src=$(find . -maxdepth 1 -type d -iname 'NBMODES-IC8TEM-*' | head -1)
+  cmake -S "$src" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$_prefix" \
+    -DCMAKE_PREFIX_PATH="$_qt;$srcdir/hamlib-stage$_prefix" \
+    -DCMAKE_INSTALL_RPATH="$_prefix/lib;$_prefix/qt5/lib" \
+    -DNBM_VERSION="${NBM_VERSION:-$pkgver}" \
+    -DWSJT_ENABLE_TESTS=OFF \
+    -DWSJT_GENERATE_DOCS=OFF \
+    -DWSJT_SKIP_MANPAGES=ON \
+    -DWSJT_BUILD_UTILS=OFF \
+    -DWSJT_SKIP_QMAP=ON \
+    -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+    -DNBM_WERROR=OFF
+  cmake --build build
+}
+
+package() {
+  cd "$srcdir"
+  make -C hamlib DESTDIR="$pkgdir" install
+  # la Qt5 del programma (senza intestazioni ne' strumenti di sviluppo)
+  local _qt
+  _qt=$(cat "$srcdir/qt5-path")
+  install -d "$pkgdir$_prefix/qt5"
+  cp -a "$_qt/lib" "$_qt/plugins" "$pkgdir$_prefix/qt5/"   # con libssl/libcrypto 3.5 per HTTPS
+  [ -d "$_qt/translations" ] && cp -a "$_qt/translations" "$pkgdir$_prefix/qt5/"
+  rm -rf "$pkgdir$_prefix/qt5/lib/cmake" "$pkgdir$_prefix/qt5/lib/pkgconfig" "$pkgdir$_prefix/qt5/lib/engines-3" \
+    "$pkgdir$_prefix/qt5/lib/ossl-modules"
+  find "$pkgdir$_prefix/qt5/lib" \( -name '*.prl' -o -name '*.la' -o -name '*.a' \) -delete
+  printf '[Paths]\nPrefix = ../qt5\n' > "$pkgdir$_prefix/bin/qt.conf"
+  DESTDIR="$pkgdir" cmake --install build
+  # niente intestazioni e librerie statiche di Hamlib nel pacchetto
+  rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
+  find "$pkgdir$_prefix/lib" -name '*.la' -delete
+  install -d "$pkgdir/usr/bin"
+  ln -s "$_prefix/bin/nbmodes" "$pkgdir/usr/bin/nbmodes"
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/nbmodes-ic8tem.desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Name=NBMODES-IC8TEM
+Comment=Narrow band digital modes for Amateur Radio (based on WSJT-X)
+Exec=$_prefix/bin/nbmodes
+Icon=nbmodes-ic8tem
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;HamRadio;
+StartupNotify=true
+EOF
+  local src
+  src=$(find . -maxdepth 1 -type d -iname 'NBMODES-IC8TEM-*' | head -1)
+  install -Dm644 "$src/icons/Unix/wsjtx_icon.png" "$pkgdir/usr/share/pixmaps/nbmodes-ic8tem.png"
+
+  # archivio portatile: la stessa cartella del programma, con l'avvio da li' e le istruzioni
+  local port="$srcdir/portatile/nbmodes-ic8tem"
+  rm -rf "$srcdir/portatile"
+  mkdir -p "$port"
+  cp -a "$pkgdir$_prefix/." "$port/"
+  install -m755 "$srcdir/nbmodes.sh" "$port/nbmodes.sh"
+  install -m644 "$srcdir/LEGGIMI-portatile.txt" "$port/LEGGIMI.txt"
+  tar -C "$srcdir/portatile" --owner=0 --group=0 -czf \
+    "$startdir/$pkgname-${NBM_VERSION:-$pkgver}-$CARCH-portatile.tar.gz" nbmodes-ic8tem
+}
