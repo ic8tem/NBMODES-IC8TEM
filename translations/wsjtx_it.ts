@@ -24949,6 +24949,66 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <source>E-mail</source>
         <translation>E-mail</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>Accesso QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>Utente e password dell&apos;abbonamento XML di QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>Accesso QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Nome, indirizzo e locatore vengono dal servizio XML di QRZ.com, che richiede un abbonamento XML a QRZ.com. La password resta nel portachiavi del sistema, mai nel file delle impostazioni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>il tuo nominativo su QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>salvata – lascia vuoto per tenerla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>password di QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Utente:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Password:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Utente vuoto e Salva: l&apos;accesso a QRZ.com viene tolto.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Portachiavi del sistema non disponibile: la password non si può salvare.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Togli accesso</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>
