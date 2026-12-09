@@ -25,6 +25,8 @@
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
+#include "revision_utils.hpp"
+#include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "NbmNotifyPage.hpp"
@@ -3734,6 +3736,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (alc, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/AlcAuto", on);});
     ui->menuTools->addAction (alc);
   }
+
+  // IC8TEM-Claude (10/12, voce 102, solo 1.7.1): Strumenti › Collaudo guidato IC-7300 (HF); non comanda la radio
+  nbm::installIc7300Checkup (ui->menuTools, this, [this] {return m_config.writeable_data_dir ().absolutePath ();},
+                             program_title ());
 
   // IC8TEM-Claude (5/12, B2): coppie RX/TX crossband (QO-100, RS-44, 160 m Asia), spente di serie
   {
