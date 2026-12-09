@@ -22769,6 +22769,24 @@ Choisissez Réessayer après avoir fermé l&apos;autre instance.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Puissance</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Puissance HF de la radio via CAT. NBMODES ne la modifie que lorsque vous déplacez ce curseur.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Puissance HF de la radio</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>

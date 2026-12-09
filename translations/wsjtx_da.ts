@@ -24059,6 +24059,24 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Radioens RF-effekt via CAT. NBMODES ændrer den kun, når du flytter denne skyder.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Radioens RF-effekt</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>

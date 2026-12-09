@@ -1234,7 +1234,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   `rfPowerIsReadAndWrittenOnlyOnRequest` con la radio finta (nessuna scrittura all'apertura ne' nel polling, 40 % →
   0,40, fuori scala → 100 %, senza RFPOWER in scrittura → nascosto, nessun PTT). Cattura a vista:
   `NBM_RFPOWER_DEMO=60 NBM_GRAB=<file.png> nbmodes --test-mode --rig-name=laytest-v47`. Manuali it/en e
-  `wsjtx_it.ts` aggiornati (le altre 19 lingue restano da tradurre: 3 stringhe in `nbm::RfPowerControl`).
+  le 3 stringhe di `nbm::RfPowerControl` tradotte in tutte le 20 lingue (lrelease-qt5 senza voci incompiute).
   **Da collaudare con la radio vera** (IC-7300/7610/9700) prima di spedire.
 
 ### 48. Benchmark WAV di fine progetto
