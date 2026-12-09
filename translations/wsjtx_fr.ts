@@ -24875,6 +24875,26 @@ En rouge si ce n&apos;est pas une date valide : rien n&apos;est alors filtré</t
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
         <translation>Affiche le nom/préfixe du pays du DX dans le message, avec la couleur de « Mon indicatif dans le message »</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>Notification du bureau : nouveau DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation>Une station d&apos;un DXCC jamais contacté dans le log apparaît dans l&apos;Activité de bande : notification Windows et message dans la barre d&apos;état, sans son. La ligne garde la couleur « Nouveau DXCC ».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>Notification du bureau : DXCC nouveau sur la bande</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
+        <translation>Un DXCC déjà contacté, mais jamais sur la bande utilisée : même notification, avec les bandes contactées et s&apos;il est confirmé sur LoTW</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>
@@ -26071,6 +26091,49 @@ par Costantino IC8TEM</translation>
         <location filename="../widgets/NbmMshv.cpp" line="1"/>
         <source>MSHV not found</source>
         <translation>MSHV introuvable</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>DXCC inconnu</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1 : jamais contacté (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1 : nouveau sur %2 (contacté sur %3, confirmé sur LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1 : nouveau sur %2 (contacté sur %3, non confirmé)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1 : confirmé sur LoTW sur %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1 : contacté sur %2, non confirmé</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC contactés %1, confirmés sur LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES : nouveau DXCC</translation>
     </message>
 </context>
 </TS>

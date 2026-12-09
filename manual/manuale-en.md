@@ -272,6 +272,8 @@ In the Filters card, **«Worked = whole band group»**: a callsign worked on one
 
 **Settings › Notifications** has the four JTDX items: other standard messages, RR73/73, inverted text and background, and the **marks** (red/blue, hide the AP character). **Sound alerts** are off by design.
 
+**Desktop notification for DXCC** (off by default): turn on «Desktop notification: new DXCC (ATNO)» and, if you like, «… DXCC new on the band». When a station of a country never worked in the log, or never worked on the band in use, appears in Band Activity, you get a Windows notification **without sound** and a message in the status bar, with the country status taken from the log: bands worked and whether it is confirmed on LoTW. The line has the «New DXCC» / «New DXCC on band» colour. The same country on the same band is announced once every 10 minutes. Everything comes from the log on the PC: no Club Log, no network.
+
 ## Filters
 
 - **Tools › Filters: DXCC, grids, continents…**: continents as pills, DXCC and grids to show or hide, «only new», and the **hide my continent** pill (taken from your callsign, as in JTDX). Filtered lines stay in ALL.TXT; **lines for you always pass**.

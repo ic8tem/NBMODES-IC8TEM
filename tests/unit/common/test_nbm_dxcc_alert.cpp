@@ -1,0 +1,236 @@
+// IC8TEM-Claude (9/12, voce 34 / V8, parte senza rete): stato DXCC dal log locale (lavorato / confermato LoTW /
+// mai lavorato = ATNO, per banda e in totale) e avviso del desktop per un paese ATNO o nuovo sulla banda.
+// Log ADIF e cty.dat FINTI scritti dalla prova in una cartella temporanea (QStandardPaths in modo test),
+// nominativi inventati: mai il log vero. Righe decodificate finte. Niente radio, niente rete, niente Club Log.
+#include <QtTest>
+#include <QFile>
+#include <QNetworkAccessManager>
+#include <QSettings>
+#include <QSignalSpy>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+
+#include <memory>
+
+#include "commons.h"
+#include "Configuration.hpp"
+#include "DecodeClassification.hpp"
+#include "MetaDataRegistry.hpp"
+#include "logbook/logbook.h"
+#include "logbook/NbmDxccStatus.hpp"
+#include "logbook/NbmNotify.hpp"
+#include "logbook/WorkedBefore.hpp"
+#include "widgets/NbmDxccAlert.hpp"
+#include "widgets/itoneAndicw.h"
+
+// simboli che il programma definisce in mainwindow.cpp
+namespace
+{
+  dec_data_t test_dec_data {};
+}
+
+dec_data_t& dec_data = test_dec_data;
+int volatile itone[MAX_NUM_SYMBOLS] {};
+int volatile icw[NUM_CW_SYMBOLS] {};
+float gran () {return 0;}
+
+class TestNbmDxccAlert final : public QObject
+{
+  Q_OBJECT
+
+  QTemporaryDir settings_dir_;
+  QNetworkAccessManager network_;   // mai usato per connessioni: serve solo al costruttore di Configuration
+  std::unique_ptr<QSettings> settings_;
+  std::unique_ptr<Configuration> configuration_;
+  std::unique_ptr<LogBook> logbook_;
+
+  static constexpr qint64 kMinute = 60 * 1000;
+
+  QString data_directory () const
+  {
+    return QStandardPaths::writableLocation (QStandardPaths::DataLocation);
+  }
+
+  bool write_data_file (QString const& name, QByteArray const& contents)
+  {
+    QFile file {QDir {data_directory ()}.filePath (name)};
+    return file.open (QIODevice::WriteOnly | QIODevice::Text) && file.write (contents) == contents.size ();
+  }
+
+  // riga decodificata finta (FT8) come in Attivita' di banda
+  DecodeClassification decode (QString const& message, QString const& band) const
+  {
+    return classifyDecode (DecodedText {"120000 -10  0.3 1500 ~  " + message}, "FT8", band, *logbook_);
+  }
+
+  QString alert (QString const& message, QString const& band, qint64 nowMs) const
+  {
+    return nbm::dxccAlertFor (decode (message, band), band, *logbook_, nowMs);
+  }
+
+  static void rules (bool atno, bool newBand)
+  {
+    nbm::notifyRules ().desktopAtno = atno;
+    nbm::notifyRules ().desktopNewBand = newBand;
+    nbm::dxccAlertReset ();
+  }
+
+private Q_SLOTS:
+  void initTestCase ()
+  {
+    register_types ();
+    QStandardPaths::setTestModeEnabled (true);
+    QCoreApplication::setOrganizationName ("WSJT-X");
+    QCoreApplication::setApplicationName ("test_nbm_dxcc_alert");
+    QVERIFY (settings_dir_.isValid ());
+    QVERIFY (QDir {}.mkpath (data_directory ()));
+    QVERIFY (write_data_file ("cty.dat", QByteArray {
+      "Test USA:5:8:NA:37:-96:-5:K\nK,W;\n"
+      "Test Canada:5:9:NA:45:-75:-5:VE\nVE;\n"
+      "Test Japan:25:45:AS:36:-138:-9:JA\nJA;\n"}));
+    // log finto: Stati Uniti in 20 m confermato LoTW e in 40 m non confermato; Canada solo in 20 m, non confermato;
+    // Giappone mai lavorato
+    QVERIFY (write_data_file ("nbmodes_log.adi", QByteArray {
+      "NBMODES prova voce 34<EOH>\n"
+      "<CALL:5>K1AAA<GRIDSQUARE:4>FN31<BAND:3>20M<MODE:3>FT8<QSO_DATE:8>20261201<TIME_ON:6>120000"
+      "<LOTW_QSL_RCVD:1>Y<EOR>\n"
+      "<CALL:5>W1BBB<GRIDSQUARE:4>FN42<BAND:3>40M<MODE:3>FT8<QSO_DATE:8>20261202<TIME_ON:6>200000"
+      "<LOTW_QSL_RCVD:1>N<EOR>\n"
+      "<CALL:6>VE1AAA<GRIDSQUARE:4>FN74<BAND:3>20M<MODE:3>FT4<QSO_DATE:8>20261203<TIME_ON:6>090000<EOR>\n"}));
+    settings_.reset (new QSettings {settings_dir_.filePath ("settings.ini"), QSettings::IniFormat});
+    settings_->clear ();
+    nbm::setWorkedFilter ({}, {});
+    nbm::setWorkedCutoffUtc ({});
+    configuration_.reset (new Configuration {&network_, QDir {settings_dir_.path ()}, settings_.get (), nullptr});
+    logbook_.reset (new LogBook {configuration_.get ()});
+    QSignalSpy finished {logbook_.get (), &LogBook::finished_loading};
+    QVERIFY (finished.count () >= 1 || finished.wait (10000));
+    QVERIFY (logbook_->worked_before ().call_worked ("K1AAA", {}, "20M"));
+  }
+
+  void cleanupTestCase ()
+  {
+    rules (false, false);
+    logbook_.reset ();
+    configuration_.reset ();
+    settings_.reset ();
+    QDir {data_directory ()}.removeRecursively ();
+  }
+
+  // (a) stato DXCC per banda e in totale dal log locale
+  void statusFromLog ()
+  {
+    auto const& wb = logbook_->worked_before ();
+    auto const usa20 = nbm::dxccStatus (wb, "Test USA", "20m");
+    QVERIFY (usa20.worked && usa20.confirmed && usa20.workedBand && usa20.confirmedBand);
+    QVERIFY (!usa20.atno () && !usa20.newBand ());
+    QCOMPARE (usa20.bandsWorked, (QStringList {"20M", "40M"}));
+    QCOMPARE (usa20.bandsConfirmed, (QStringList {"20M"}));
+    auto const usa40 = nbm::dxccStatus (wb, "Test USA", "40m");
+    QVERIFY (usa40.workedBand && !usa40.confirmedBand && usa40.confirmed);
+    auto const usa15 = nbm::dxccStatus (wb, "Test USA", "15m");
+    QVERIFY (usa15.newBand () && !usa15.workedBand);
+    auto const ve40 = nbm::dxccStatus (wb, "Test Canada", "40m");
+    QVERIFY (ve40.newBand () && !ve40.confirmed);
+    auto const ja = nbm::dxccStatus (wb, "Test Japan", "20m");
+    QVERIFY (ja.atno ());
+    QVERIFY (!nbm::dxccStatus (wb, {}, "20m").known ());
+    // totali: 2 DXCC lavorati, 1 confermato; in 20 m 2 e 1, in 40 m 1 e 0
+    QCOMPARE (nbm::dxccTotals (wb), qMakePair (2, 1));
+    QCOMPARE (nbm::dxccTotals (wb, "20m"), qMakePair (2, 1));
+    QCOMPARE (nbm::dxccTotals (wb, "40M"), qMakePair (1, 0));
+    // testi
+    QCOMPARE (nbm::dxccStatusText (ja, "20m"), QString {"Test Japan: never worked (ATNO)"});
+    QCOMPARE (nbm::dxccStatusText (ve40, "40m"), QString {"Test Canada: new on 40m (worked on 20m, not confirmed)"});
+    QCOMPARE (nbm::dxccStatusText (usa15, "15m"), QString {"Test USA: new on 15m (worked on 20m 40m, confirmed on LoTW)"});
+    QCOMPARE (nbm::dxccStatusText (usa20, "20m"), QString {"Test USA: confirmed on LoTW on 20m"});
+    QCOMPARE (nbm::dxccStatusText (usa40, "40m"), QString {"Test USA: worked on 40m, not confirmed"});
+  }
+
+  // decisione pura
+  void alertKind ()
+  {
+    nbm::DxccStatus atno;
+    atno.country = "X";
+    QCOMPARE (nbm::dxccAlertKind (atno, true, false), nbm::DxccAlertKind::Atno);
+    QCOMPARE (nbm::dxccAlertKind (atno, false, true), nbm::DxccAlertKind::None);   // un ATNO non e' «nuova banda»
+    nbm::DxccStatus nb = atno;
+    nb.worked = true;
+    QCOMPARE (nbm::dxccAlertKind (nb, true, false), nbm::DxccAlertKind::None);
+    QCOMPARE (nbm::dxccAlertKind (nb, false, true), nbm::DxccAlertKind::NewBand);
+    nb.workedBand = true;
+    QCOMPARE (nbm::dxccAlertKind (nb, true, true), nbm::DxccAlertKind::None);
+    QCOMPARE (nbm::dxccAlertKind (nbm::DxccStatus {}, true, true), nbm::DxccAlertKind::None);   // paese sconosciuto
+  }
+
+  // (b) spento di serie: nessun avviso finche' non si accende in Impostazioni › Notifiche
+  void offByDefault ()
+  {
+    QSettings fresh {settings_dir_.filePath ("vuoto.ini"), QSettings::IniFormat};
+    fresh.clear ();
+    nbm::notifyRules ().desktopAtno = true;
+    nbm::notifyRules ().desktopNewBand = true;
+    QVERIFY (!fresh.value ("NBM/Notify/DesktopAtno", false).toBool ());
+    rules (false, false);
+    QVERIFY (alert ("CQ JA1ABC PM95", "20m", 0).isEmpty ());
+    QVERIFY (alert ("CQ VE2XYZ FN46", "40m", 0).isEmpty ());
+  }
+
+  // (b) righe decodificate finte: ATNO, nuovo sulla banda, gia' lavorato
+  void alertsOnDecodes ()
+  {
+    rules (true, true);
+    auto const ja = decode ("CQ JA1ABC PM95", "20m");
+    // la riga ha il colore «DXCC nuovo» (riga evidenziata come gia' oggi)
+    QVERIFY (std::find (ja.highlights.begin (), ja.highlights.end (), DecodeHighlightingModel::Highlight::DXCC)
+             != ja.highlights.end ());
+    QCOMPARE (alert ("CQ JA1ABC PM95", "20m", 0), QString {"ATNO JA1ABC — Test Japan: never worked (ATNO)"});
+    QCOMPARE (alert ("CQ VE2XYZ FN46", "40m", 0),
+              QString {"40m VE2XYZ — Test Canada: new on 40m (worked on 20m, not confirmed)"});
+    QCOMPARE (alert ("CQ W1XYZ FN31", "15m", 0),
+              QString {"15m W1XYZ — Test USA: new on 15m (worked on 20m 40m, confirmed on LoTW)"});
+    QVERIFY (alert ("CQ W1XYZ FN31", "20m", 0).isEmpty ());     // gia' lavorato e confermato in 20 m
+    QVERIFY (alert ("CQ K9ZZZ EN52", "40m", 0).isEmpty ());     // gia' lavorato in 40 m
+    QVERIFY (!alert ("VE3ABC JA2XYZ -12", "20m", 20 * kMinute).isEmpty ());   // anche una risposta, non solo il CQ
+  }
+
+  // solo ATNO: il «nuovo sulla banda» tace
+  void onlyAtno ()
+  {
+    rules (true, false);
+    QVERIFY (alert ("CQ VE2XYZ FN46", "40m", 0).isEmpty ());
+    QVERIFY (!alert ("CQ JA1ABC PM95", "20m", 0).isEmpty ());
+  }
+
+  // freno: lo stesso paese sulla stessa banda una volta ogni 10 minuti (anche con un altro nominativo)
+  void throttle ()
+  {
+    rules (true, true);
+    QVERIFY (!alert ("CQ JA1ABC PM95", "20m", 0).isEmpty ());
+    QVERIFY (alert ("CQ JA1ABC PM95", "20m", 15 * 1000).isEmpty ());
+    QVERIFY (alert ("CQ JA3QRP PM74", "20m", 9 * kMinute).isEmpty ());
+    QVERIFY (!alert ("CQ JA1ABC PM95", "17m", 9 * kMinute).isEmpty ());   // altra banda: nuovo avviso
+    QVERIFY (!alert ("CQ JA1ABC PM95", "20m", 10 * kMinute).isEmpty ());
+    nbm::DxccAlertThrottle t {1000};
+    QVERIFY (t.allow ("Test Japan", "20m", 0));
+    QVERIFY (!t.allow ("TEST JAPAN", "20M", 999));
+    QVERIFY (t.allow ("Test Japan", "20m", 1000));
+  }
+
+  // dopo il QSO il paese non e' piu' nuovo sulla banda: niente avviso
+  void afterQso ()
+  {
+    rules (true, true);
+    QVERIFY (logbook_->add ("JA1ABC", "PM95", "20m", "FT8",
+                            "<CALL:6>JA1ABC<GRIDSQUARE:4>PM95<BAND:3>20M<MODE:3>FT8<QSO_DATE:8>20261209<TIME_ON:6>100000<EOR>"));
+    QTRY_VERIFY_WITH_TIMEOUT (nbm::dxccStatus (logbook_->worked_before (), "Test Japan", "20m").workedBand, 10000);
+    nbm::dxccAlertReset ();
+    QVERIFY (alert ("CQ JA1ABC PM95", "20m", 0).isEmpty ());
+    QCOMPARE (alert ("CQ JA1ABC PM95", "40m", 0),
+              QString {"40m JA1ABC — Test Japan: new on 40m (worked on 20m, not confirmed)"});
+  }
+};
+
+QTEST_MAIN (TestNbmDxccAlert);
+
+#include "test_nbm_dxcc_alert.moc"

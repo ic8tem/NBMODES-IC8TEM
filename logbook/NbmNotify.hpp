@@ -16,6 +16,10 @@ namespace nbm
     std::array<bool, NotifyCount> beep {};
     bool beepMyCall {false};
     bool beepFirstDecode {false};
+    // IC8TEM-Claude (9/12, voce 34): notifica del desktop (senza suono) per un DXCC mai lavorato (ATNO) e per un
+    // DXCC nuovo sulla banda; spente di serie (widgets/NbmDxccAlert.*)
+    bool desktopAtno {false};
+    bool desktopNewBand {false};
   };
 
   inline NotifyRules& notifyRules ()

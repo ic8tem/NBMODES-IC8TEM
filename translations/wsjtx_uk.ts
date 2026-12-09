@@ -24758,6 +24758,26 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
         <translation>Показувати країну/префікс DX у повідомленні кольором «Мій позивний у повідомленні»</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>Сповіщення на робочому столі: новий DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation>В «Активності діапазону» з&apos;являється станція DXCC, жодного разу не проведеного в журналі: сповіщення Windows і повідомлення в рядку стану, без звуку. Рядок зберігає колір «Новий DXCC».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>Сповіщення на робочому столі: DXCC новий на діапазоні</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
+        <translation>DXCC вже проведено, але жодного разу на поточному діапазоні: те саме сповіщення, з проведеними діапазонами та позначкою про підтвердження в LoTW</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>
@@ -25953,6 +25973,49 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmMshv.cpp" line="1"/>
         <source>MSHV not found</source>
         <translation>MSHV не знайдено</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>Невідомий DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1: жодного разу не проведено (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: новий на %2 (проведено на %3, підтверджено в LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: новий на %2 (проведено на %3, не підтверджено)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: підтверджено в LoTW на %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: проведено на %2, не підтверджено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — проведено DXCC %1, підтверджено в LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: новий DXCC</translation>
     </message>
 </context>
 </TS>

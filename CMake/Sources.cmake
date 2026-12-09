@@ -74,6 +74,7 @@ set (wsjt_qt_CXXSRCS
   Configuration.cpp
   widgets/NbmScreen.cpp
   widgets/NbmNotifyPage.cpp
+  widgets/NbmDxccAlert.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp

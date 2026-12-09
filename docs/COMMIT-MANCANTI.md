@@ -242,7 +242,7 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 31 | ~~V5 riconnessione ogni 5 s e controllo dell'audio della scheda~~ FATTA 9/12 (ramo locale `v31-riconnessione`): CAT e scheda audio ripartono da soli ogni 5 s senza finestre (mai in TX), stato nella riga Radio/Audio del riquadro Stato e nel registro, link Impostazioni e «Trova impostazioni CAT» nel riquadro rosso; prova `test_nbm_reconnect`; collaudo a vista CAT con laytest-v31 (porta locale vuota), audio solo con la prova | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 29 | ~~V2 controllo aggiornamenti come VU2CPL~~ FATTA 8/12 (1cdaedc + ramo locale `v29-aggiornamenti`): IC8TEM ha scelto il **canale «sviluppo»**: opzione CMake `NBM_SVILUPPO` (marca «sviluppo»), queste build si aggiornano solo dalle release `-dev` e le altre non le vedono mai; prova `test_nbm_version_compare` (dev_releases, channels). **Provata 9/12** (anche a vista) senza release vere (ramo locale `v29b-aggiorna`): corrette le `-devN` (`1.6.0-dev1` non era -dev e valeva quanto `1.6.0`), scelta della release su JSON finto (`pick`), elenco finto con `--test-mode` + `NBM_UPDATE_RELEASES_FILE` | breve | `widgets/NbmUpdater.cpp`, `widgets/NbmVersionCompare.hpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
-| 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
+| 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram — **parte senza rete scritta 9/12** (ramo locale `v34-atno`: stato DXCC dal log locale e notifica del desktop); restano Club Log online e Telegram | lunga | `logbook/NbmDxccStatus.hpp`, `widgets/NbmDxccAlert.*`, `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
@@ -1167,6 +1167,22 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Fonte**: «scarico dello stato DXCC … avvisi per ATNO, nuova banda, nuova banda+modo, con notifica sul desktop e su
   Telegram (… nel portachiavi del sistema)».
 - **Situazione**: `widgets/NbmLogUpload.hpp` `Service::ClubLog` fa solo l'invio dei QSO.
+  — 9/12 (ramo locale `v34-atno`), **parte senza rete fatta**: `logbook/NbmDxccStatus.hpp` (stato DXCC dal log locale:
+  lavorato / confermato LoTW / mai lavorato = ATNO, per banda e in totale, con `WorkedBefore::counts`/`distinct_counts`,
+  quindi con filtro e azzeramento fittizio del log), `widgets/NbmDxccAlert.*` (notifica del desktop **senza suono**:
+  su Windows `Shell_NotifyIcon` con `NIIF_NOSOUND`, perché `QSystemTrayIcon::showMessage` di Qt 5 farebbe suonare
+  Windows; altrove `QSystemTrayIcon`; più la barra di stato e una riga nel registro), freno di 10 minuti per paese e
+  banda. Caselle in Impostazioni › Notifiche, spente di serie (`NBM/Notify/DesktopAtno`, `NBM/Notify/DesktopNewBand`).
+  La riga resta evidenziata dai colori «DXCC nuovo» / «DXCC nuovo sulla banda» di `classifyDecode`. Prova
+  `test_nbm_dxcc_alert` (ADIF e cty.dat finti, righe decodificate finte). Testi in inglese con `tr`/`translate`
+  (contesti `nbm::DxccAlert` e `nbm::NotifyPage`): la traduzione italiana va aggiunta in `translations/wsjtx_it.ts`
+  (file della sessione 87, non toccato).
+  **Resta (parte online, con credenziali)**: (1) scarico dello stato DXCC da Club Log (chiave API e password
+  dell'utente in `NbmKeychain`, mai nel registro), al più una volta al giorno, salvato su disco e unito allo stato del
+  log locale (Club Log conta anche le QSL cartacee); (2) avviso «nuova banda+modo» (oggi solo banda; il modo si aggiunge
+  con le colonne FT8/FT4/altri di `WorkedBefore::counts`); (3) Telegram: token del bot e chat id nel portachiavi, invio
+  con `QNetworkAccessManager` dello stesso testo della notifica, col freno già scritto; (4) risposte Club Log e Telegram
+  finte nel banco QtTest.
 - **Dove intervenire**: nuovo modulo accanto a `widgets/NbmLogUpload.*`; credenziali con `widgets/NbmKeychain.*`;
   avvisi in `classifyDecode`/`DecodeClassification.hpp`. Gli avvisi **sonori** restano spenti («avvisi sonori mai»):
   solo notifica visiva e Telegram.

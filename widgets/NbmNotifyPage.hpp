@@ -71,6 +71,8 @@ namespace nbm
     QCheckBox * beepMyCall_;
     QCheckBox * beepFirst_;
     QCheckBox * showDx_ {nullptr};   // IC8TEM-Claude (7/12): JTDX «Show DX»
+    QCheckBox * desktopAtno_ {nullptr};      // IC8TEM-Claude (9/12, voce 34): notifica del desktop ATNO
+    QCheckBox * desktopNewBand_ {nullptr};   // ... e DXCC nuovo sulla banda
     QColor workedColor_;
     QGridLayout * table_;
     QMap<int, QPair<QLabel *, QLabel *>> swatches_;   // tipo -> (anteprima CQ, anteprima mio nominativo)

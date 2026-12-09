@@ -109,6 +109,7 @@
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
+#include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
 #include "FormColumnAlignment.hpp"
@@ -2289,6 +2290,27 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     }
     QTimer::singleShot (0, this, &MainWindow::nbmApplyGpuWaterfall);
+
+    // IC8TEM-Claude (9/12, voce 34): solo per le prove a vista (NBM_TEST_GUI + NBM_DXCC_DEMO): righe finte in
+    // Attivita' di banda e notifica del desktop per i DXCC nuovi (regole accese solo in memoria, per la prova)
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DXCC_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          nbm::notifyRules ().desktopAtno = nbm::notifyRules ().desktopNewBand = true;
+          // senza audio non parte nessun periodo: banda presa dalla frequenza in uso
+          auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+          ui->decodedTextBrowser->new_period ();
+          for (auto const * m : {"CQ 3Y0J JD15", "CQ T33T RI49", "CQ DL1ABC JO62"})
+            {
+              DecodedText const d {QStringLiteral ("120000 -12  0.2 1200 ~  ") + QString::fromLatin1 (m)};
+              ui->decodedTextBrowser->displayDecodedText (d, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook,
+                                                          band, m_config.ppfx ());
+              auto const c = classifyDecode (d, m_mode, band, m_logBook);
+              LOG_INFO ("Demo DXCC: banda " << band.toStdString () << ", " << c.sender.toStdString () << ", paese "
+                        << (c.entity ? c.entity->identity (AD1CCty::EntityView::DXCC).name.toStdString () : std::string {"?"})
+                        << ", segni " << c.highlights.size ());
+              nbm::dxccDesktopAlert (c, band, m_logBook, this);
+            }
+        });
 
     // Memoria libera sotto 500 MB: prima il waterfall alla CPU, poi meno thread FT8, poi pausa di G7VRD
     m_nbmRamWatch = new QTimer {this};
@@ -8667,6 +8689,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
     m_bestSP.observe ({m_decodeCycleGeneration, static_cast<quint64> (output.request), decodeContext},
                        decodedtext0);
     if (!decodeContext.diskData) nbmNotifyBeep (decodedtext0, classification.highlights);
+    // IC8TEM-Claude (9/12, voce 34): notifica del desktop per DXCC ATNO / nuovo sulla banda (spenta di serie)
+    if (!decodeContext.diskData) nbm::dxccDesktopAlert (classification, decodeContext.band, m_logBook, this);
     bool const deferCQSelection = m_bestSP.armed () && decodeContext.mode == "FT4"
       && decodedtext0.isStandardMessage () && parseDecodedMessage (decodedtext0.message ()).cq;
     if (!decodeContext.diskData) m_decodedGridHistory.observe(decodedtext0);

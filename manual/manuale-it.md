@@ -273,6 +273,8 @@ Nella scheda Filtri, **«Lavorato = tutto il gruppo di bande»**: un nominativo 
 
 **Impostazioni › Notifiche** ha le quattro voci di JTDX: altri messaggi standard, RR73/73, testo e sfondo invertiti, e i **segni** (rosso/blu, nascondi il carattere AP). Gli **avvisi sonori** sono spenti per scelta.
 
+**Notifica del desktop per i DXCC** (spenta di serie): accendi «Desktop notification: new DXCC (ATNO)» e, se vuoi, «… DXCC new on the band». Quando in Attività di banda compare una stazione di un paese mai lavorato nel log, o mai lavorato sulla banda in uso, arriva una notifica di Windows **senza suono** e un messaggio nella barra di stato, con lo stato del paese preso dal log: bande lavorate e se è confermato su LoTW. La riga ha il colore «DXCC nuovo» / «DXCC nuovo sulla banda». Lo stesso paese sulla stessa banda si annuncia una volta ogni 10 minuti. Tutto viene dal log del PC: niente Club Log, niente rete.
+
 ## Filtri
 
 - **Strumenti › Filtri: DXCC, quadrati, continenti…**: continenti come pillole, DXCC e quadrati da mostrare o nascondere, «solo nuovi» e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Le righe filtrate restano in ALL.TXT; **le righe per te passano sempre**.

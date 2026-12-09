@@ -938,3 +938,12 @@ target_link_libraries (test_nbm_smart_blanker Qt5::Test)
 add_test (NAME test_nbm_smart_blanker
   COMMAND ${CMAKE_COMMAND} -E env NBM_DECODER=$<TARGET_FILE:jt9> $<TARGET_FILE:test_nbm_smart_blanker>)
 set_tests_properties (test_nbm_smart_blanker PROPERTIES TIMEOUT 300)
+# IC8TEM-Claude (9/12, voce 34 / V8): stato DXCC dal log locale e notifica del desktop ATNO / nuovo sulla banda
+# (log ADIF e cty.dat finti, righe decodificate finte; niente rete)
+add_executable (test_nbm_dxcc_alert test_nbm_dxcc_alert.cpp)
+target_link_libraries (test_nbm_dxcc_alert wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
+set_tests_properties (test_nbm_dxcc_alert PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
