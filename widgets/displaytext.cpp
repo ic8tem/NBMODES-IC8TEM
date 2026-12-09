@@ -28,6 +28,7 @@
 #include <QLabel>
 #include <QSet>
 #include <QFontMetrics>
+#include <QtMath>
 #include <QResizeEvent>
 
 #include "Configuration.hpp"
@@ -179,6 +180,7 @@ DisplayText::DisplayText(QWidget *parent)
   // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima, solo quando la riga non si vede
   nbm_calls_me_strip_->setObjectName (QStringLiteral ("nbmCallsMeStrip"));
   nbm_calls_me_strip_->setTextFormat (Qt::RichText);
+  nbm_calls_me_strip_->setAlignment (Qt::AlignLeft | Qt::AlignTop);   // righe dall'alto: il clic sa quale riga
   nbm_calls_me_strip_->setAutoFillBackground (true);
   nbm_calls_me_strip_->setCursor (Qt::PointingHandCursor);
   nbm_calls_me_strip_->setToolTip (tr ("Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer"));
@@ -286,8 +288,16 @@ void DisplayText::nbmUpdateCallsMeStrip ()
     .arg (palette ().base ().color ().name ());
   if (nbm_calls_me_strip_->styleSheet () != sheet) nbm_calls_me_strip_->setStyleSheet (sheet);   // a ogni riga: solo se cambia
   if (nbm_calls_me_strip_->text () != html) nbm_calls_me_strip_->setText (html);
-  int const h = m_nbmCallsMeShown.size () * lineH + 4;
-  nbm_calls_me_strip_->setGeometry (margin, margin, qMax (0, viewport ()->width () - 2 * margin), h);
+  // la striscia parte dal bordo alto e finisce sul fondo di una riga: nessuna riga resta tagliata a meta'
+  // sopra o sotto (la riga parzialmente coperta viene coperta tutta)
+  int h = m_nbmCallsMeShown.size () * lineH + 4;
+  auto const under = cursorForPosition (QPoint {0, h - 1}).block ();
+  if (under.isValid ())
+    {
+      auto const r = layout->blockBoundingRect (under).translated (0, -dy);
+      if (r.top () < h - 1 && r.bottom () > h && r.bottom () < h + 2 * lineH) h = qCeil (r.bottom ());
+    }
+  nbm_calls_me_strip_->setGeometry (margin, 0, qMax (0, viewport ()->width () - 2 * margin), h);
   nbm_calls_me_strip_->raise ();
   nbm_calls_me_strip_->show ();
 }
@@ -304,7 +314,7 @@ bool DisplayText::eventFilter (QObject * watched, QEvent * event)
         {
           if (me->button () != Qt::LeftButton || m_nbmCallsMeShown.isEmpty ()) return true;
           auto const cr = nbm_calls_me_strip_->contentsRect ();
-          int const i = qBound (0, int ((me->pos ().y () - cr.top ()) * m_nbmCallsMeShown.size () / qMax (1, cr.height ()))
+          int const i = qBound (0, int ((me->pos ().y () - cr.top ()) / qMax (1, QFontMetrics {nbm_calls_me_strip_->font ()}.lineSpacing ()))
                                 , int (m_nbmCallsMeShown.size ()) - 1);
           m_nbmCallsMeClicked = m_nbmCallsMeShown.value (i);
           m_nbmCallsMeClick.start ();

@@ -680,6 +680,16 @@ private slots:
     QVERIFY2 (plain.contains ("-10 W1AAA K1ABC FN42"), qPrintable (plain));   // segnale e messaggio, senza ora/DT/frequenza
     QVERIFY (!plain.contains ("060522"));
     QVERIFY (QFontMetrics {strip->font ()}.horizontalAdvance (plain) <= strip->contentsRect ().width ());
+    // nessuna riga tagliata a meta': la striscia parte dal bordo alto e finisce sul fondo di una riga
+    QCOMPARE (strip->geometry ().top (), 0);
+    int const bottom = strip->geometry ().bottom () + 1;
+    int const dy = display.verticalScrollBar ()->value ();
+    for (auto b = display.cursorForPosition (QPoint {1, 1}).block (); b.isValid (); b = b.next ())
+      {
+        auto const r = display.document ()->documentLayout ()->blockBoundingRect (b).translated (0, -dy);
+        if (r.top () > bottom) break;
+        QVERIFY2 (!(r.top () < bottom - 1 && r.bottom () > bottom + 1), qPrintable (b.text ()));
+      }
     nbm::workedStyle () = nbm::WorkedStyle {};
   }
 
