@@ -17,6 +17,7 @@
 #include <functional>
 #include <memory>
 #include <vector>
+#include "NbmQo100.hpp"
 
 class QTimer;
 class SoundInput;
@@ -74,6 +75,13 @@ namespace nbm
     Q_SIGNAL void secondChannel (QVector<short> samples12k, qint64 utcMs) const;
     // T2 ascolto a banda larga: altri canali (config wideDials, frequenze RF) a 12 kHz
     Q_SIGNAL void wideChannel (int index, QVector<short> samples12k, qint64 utcMs) const;
+    // IC8TEM-Claude (9/12, QO-100): config qo100 (bool), qo100Track (aggancio continuo al beacon), qo100BeaconHz,
+    // qo100SearchHz, qo100DriftHz (correzione di partenza), qo100Spectrum (vista larga aperta: manda lo spettro).
+    // Ogni ~250 ms: spettro dell'I/Q (dB, bin 0 = freq0Rf in RF con il LO senza correzione) e misura del beacon.
+    // Con l'aggancio la deriva misurata si somma al LO dell'LNB (loOffsetHz): l'ascolto resta allineato.
+    Q_SIGNAL void qo100Update (QVector<float> spectrumDb, double freq0Rf, double binHz, bool found, double offsetHz,
+                               double snrDb, bool locked, bool inBand, double driftApplied) const;
+    Q_SLOT void resetQo100Drift ();                     // «Azzera la correzione»
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -82,6 +90,8 @@ namespace nbm
     void applyDial ();
     void applyNoiseBlanker ();                         // voce 50: accende/spegne/regola il blanker (con mutex_)
     void logNoiseBlanker (char const * when);
+    double lo () const;                                // LO del transverter/LNB + correzione del beacon (QO-100)
+    void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
 
     SoundInput * card_;
     QVariantMap config_;
@@ -108,6 +118,15 @@ namespace nbm
     bool sdrMain_ {false};
     qint64 frames_ {0};
     int overflows_ {0};
+    // IC8TEM-Claude (9/12, QO-100)
+    std::vector<std::complex<float>> qoRing_;          // ultimi campioni I/Q (protetto da mutex_)
+    size_t qoPos_ {0};
+    size_t qoFill_ {0};
+    bool qoOn_ {false};
+    double qoDrift_ {0};                               // correzione in uso (Hz, si somma al LO)
+    nbm::qo100::DriftFilter qoFilter_;
+    qint64 qoLastMs_ {0};
+    bool qoWasOn_ {false};
   };
 }
 

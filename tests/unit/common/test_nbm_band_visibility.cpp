@@ -10,7 +10,7 @@ private Q_SLOTS:
   void bandsInOrderWithoutDuplicates ()
   {
     auto const bands = nbm::bandButtonBands ();
-    QCOMPARE (bands.size (), 23);
+    QCOMPARE (bands.size (), 24);   // IC8TEM-Claude (9/12): + QO-100
     QCOMPARE (bands.first (), QStringLiteral ("160m"));
     QCOMPARE (bands.last (), QStringLiteral ("1.25cm"));
     QCOMPARE (bands.count (QStringLiteral ("6m")), 1);

@@ -146,6 +146,7 @@ namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUploa
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
+namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace Ui {
 class MainWindow;
 }
@@ -155,6 +156,7 @@ class QRadioButton;
 struct QMapDecodeRecord;
 class QFocusFrame;
 class QFrame;
+class QBoxLayout;
 class QButtonGroup;
 
 class QProcessEnvironment;
@@ -509,6 +511,7 @@ private slots:
   void on_pb902_clicked();
   void on_pb23_clicked();
   void on_pb13_clicked();
+  void on_pbQO100_clicked();   // IC8TEM-Claude (9/12, QO-100)
   void on_pb9_clicked();
   void on_pb5G_clicked();
   void on_pb10G_clicked();
@@ -1911,6 +1914,48 @@ private:
   void nbmCrossbandUpdateLabel ();
   void nbmSetDesiredCorrection (qint64 rx, qint64 tx);   // Doppler + correzione RX della coppia
   void nbmCrossbandOpenDialog ();            // Strumenti › Crossband RX/TX
+  // IC8TEM-Claude (9/12, QO-100, bozzetto QO100-proposta): widgets/mainwindow_qo100.cpp
+  bool nbmQo100Enabled () const;
+  bool nbmQo100SdrRx () const;
+  bool nbmQo100ListsWanted () const;
+  void nbmQo100Setup ();
+  void nbmQo100Apply (bool fromSettings);
+  qint64 nbmQo100RxCorrection (qint64 stored) const;
+  void nbmQo100SdrConfig (QVariantMap&);
+  void nbmQo100Update (QVector<float> spectrumDb, double freq0Rf, double binHz, bool found, double offsetHz,
+                       double snrDb, bool locked, bool inBand, double driftApplied);
+  void nbmQo100ResetDrift ();
+  void nbmQo100OpenView ();
+  void nbmQo100Tick ();
+  void nbmQo100BuildLists ();
+  void nbmQo100Lists (bool on);
+  void nbmQo100Audio (ReceiveAudio const&);
+  void nbmQo100SwitchMode (QString const& mode);
+  void nbmQo100CompanionClicked (QString const& line, QString const& word, Qt::KeyboardModifiers, QString const& token);
+  void nbmQo100Answer (QString const& line, QString const& word, Qt::KeyboardModifiers, QString const& token);
+  QString nbmQo100TxLine (qint64 uplinkHz) const;
+  QPointer<nbm::Qo100View> m_nbmQo100View;
+  QVariantMap m_nbmQo100Status;
+  qint64 m_nbmQo100LastSeenMs {0};
+  qint64 m_nbmQo100SavedMs {0};
+  QPointer<nbm::MshvEngine> m_nbmQo100Engine;
+  QVector<short> m_nbmQo100Buf;
+  qint64 m_nbmQo100Period {-1};
+  QString m_nbmQo100MainMode;                // modo della lista principale (motore TX)
+  QString m_nbmQo100CompMode;                // modo della lista d'ascolto (decoder di MSHV)
+  bool m_nbmQo100ListsOn {false};
+  QPointer<QWidget> m_nbmQo100Box;
+  QPointer<DisplayText> m_nbmQo100Comp;
+  QFrame * m_nbmQo100Col[2] {nullptr, nullptr};
+  QLabel * m_nbmQo100Head[2] {nullptr, nullptr};
+  QPointer<QBoxLayout> m_nbmQo100Host;
+  int m_nbmQo100HostIndex {0};
+  int m_nbmQo100HostStretch {0};
+  bool m_nbmQo100RhWasHidden {false};
+  QString m_nbmQo100PendingLine;
+  QString m_nbmQo100PendingWord;
+  Qt::KeyboardModifiers m_nbmQo100PendingMods;
+  QString m_nbmQo100PendingToken;
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
   int m_nbmPowerW {0};

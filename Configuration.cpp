@@ -1,6 +1,7 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
+#include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
 #include <QDateEdit>
 #include <QBoxLayout>
 #include <QCheckBox>
@@ -1086,6 +1087,7 @@ private:
   QString editing_group_;
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
+  nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
@@ -3853,6 +3855,22 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         h->addStretch (1);
         gl->addLayout (h, 4, 2);
       }
+    // IC8TEM-Claude (9/12, QO-100): linguetta «QO-100» subito dopo «Frequenze» (bozzetto QO100-proposta)
+    {
+      qo100_page_ = new nbm::Qo100Page {settings_};
+      qo100_page_->txOffsetFor = [this] (qint64 f) -> qint64 {
+          return next_stations_.tx_offset (Radio::Frequency (f));
+        };
+      auto * qs = new QScrollArea;
+      qs->setWidgetResizable (true);
+      qs->setFrameShape (QFrame::NoFrame);
+      qs->setObjectName ("qo100_tab_scroll_area");
+      qs->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
+      qs->setWidget (qo100_page_);
+      ui_->configuration_tabs->insertTab (ui_->configuration_tabs->indexOf (ui_->frequencies_tab) + 1, qs, tr ("QO-100"));
+      connect (qo100_page_, &nbm::Qo100Page::openWideView, self_, &Configuration::qo100_wide_view_requested);
+      connect (qo100_page_, &nbm::Qo100Page::resetDrift, self_, &Configuration::qo100_reset_drift_requested);
+    }
     notify_page_ = new nbm::NotifyPage {&next_decode_highlighing_model_, settings_, dark};
     // IC8TEM-Claude (4/12, C13): casella RR73/73 della scheda Notifiche = «Highlight also messages with 73 or RR73»
     notify_page_->bindRr73 (ui_->highlight_73_check_box);
@@ -4245,6 +4263,7 @@ void Configuration::impl::initialize_models ()
   next_group_items_ = group_items_;
   editing_group_.clear ();
   if (notify_page_) notify_page_->load ();
+  if (qo100_page_) qo100_page_->load ();
   if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
   if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
   {
@@ -5773,6 +5792,11 @@ void Configuration::impl::cat_auto_detect ()
   set_rig_invariants ();
 }
 
+void Configuration::nbm_qo100_status (QVariantMap const& status)
+{
+  if (m_->qo100_page_) m_->qo100_page_->setStatus (status);
+}
+
 void Configuration::nbm_set_prefill (QVariantMap const& values) {m_->nbm_prefill_ = values;}
 QVariantMap Configuration::nbm_prefill () const {return m_->nbm_prefill_;}
 
@@ -6307,6 +6331,7 @@ void Configuration::impl::accept ()
         }
     }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
+  if (qo100_page_ && qo100_page_->save ()) Q_EMIT self_->qo100_changed ();   // IC8TEM-Claude (9/12, QO-100)
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
     {

@@ -967,3 +967,10 @@ add_executable (test_nbm_tci_agc test_nbm_tci_agc.cpp)
 target_include_directories (test_nbm_tci_agc PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_tci_agc Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_tci_agc COMMAND test_nbm_tci_agc)
+
+# IC8TEM-Claude (9/12, QO-100): catena, inseguitore del beacon, banda QO-100 nell'ADIF
+add_executable (test_nbm_qo100 test_nbm_qo100.cpp ${CMAKE_SOURCE_DIR}/logbook/AdifQso.cpp)
+target_include_directories (test_nbm_qo100 PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qo100 Qt5::Test)
+add_test (NAME test_nbm_qo100 COMMAND test_nbm_qo100)
+set_tests_properties (test_nbm_qo100 PROPERTIES TIMEOUT 30)

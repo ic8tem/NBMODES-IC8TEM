@@ -40,6 +40,9 @@ namespace
     {"13cm",  2300000000u,  2450000000u},
     {"9cm",   3300000000u,  3500000000u},
     {"6cm",   5650000000u,  5925000000u},
+    // IC8TEM-Claude (9/12, QO-100): trasponder a banda stretta di QO-100 (discesa). Sta prima di 3cm, che lo
+    // contiene: Bands::find lo trova per primo. Non e' una banda ADIF: nel registro diventa 3cm (Bands::adif)
+    {"QO-100", 10489500000u, 10490000000u},
     {"3cm",   10000000000u, 10500000000u},
     {"1.25cm",24000000000u, 24250000000u},
     {"6mm",   47000000000u, 47200000000u},
@@ -89,6 +92,12 @@ int Bands::find (QString const& band) const
         }
     }
   return result;
+}
+
+// IC8TEM-Claude (9/12, QO-100): nome ADIF di una banda (QO-100 -> 3cm, le altre uguali)
+QString Bands::adif (QString const& band)
+{
+  return band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm") : band;
 }
 
 QString const& Bands::oob ()

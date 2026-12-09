@@ -75,6 +75,7 @@ set (wsjt_qt_CXXSRCS
   Configuration.cpp
   widgets/NbmScreen.cpp
   widgets/NbmNotifyPage.cpp
+  widgets/NbmQo100Page.cpp
   widgets/NbmDxccAlert.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
@@ -285,6 +286,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmCollaudo.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp
+  widgets/NbmQo100View.cpp
+  widgets/mainwindow_qo100.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
   widgets/mainwindow_jtty_receive.cpp

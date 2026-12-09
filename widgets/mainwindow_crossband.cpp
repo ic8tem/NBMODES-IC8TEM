@@ -41,7 +41,7 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
   bool const on = nbmCrossbandLoad (m_settings, &p, &corr);
   m_nbmXbandOn = on;
   m_nbmXband = on ? p : nbm::crossband::Profile {};
-  m_nbmXbandRxCorr = on ? corr : 0;
+  m_nbmXbandRxCorr = on ? nbmQo100RxCorrection (corr) : 0;   // IC8TEM-Claude (9/12, QO-100): radio sulla salita
   m_nbmXbandLastRefusal.clear ();
   if (!on && !wasOn)
     {
@@ -195,8 +195,9 @@ void MainWindow::nbmCrossbandUpdateLabel ()
     }
   auto const txDial = nbm::crossband::txDial (m_nbmXband, rx, qint64 (m_operatingFrequency.audioOffset ()));
   auto const name = shortName (m_nbmXband, tr ("Custom pair"));
-  auto const text = QStringLiteral ("⇄ ") + tr ("TX %1 MHz  (%2)")
-    .arg (up > 0 ? Radio::pretty_frequency_MHz_string (Frequency (up)) : QStringLiteral ("?"), name);
+  auto const qoLine = nbmQo100TxLine (up);   // IC8TEM-Claude (9/12, QO-100): «TX 2400,040 · radio 432,040 · beacon …»
+  auto const text = QStringLiteral ("⇄ ") + (!qoLine.isEmpty () ? qoLine : tr ("TX %1 MHz  (%2)")
+    .arg (up > 0 ? Radio::pretty_frequency_MHz_string (Frequency (up)) : QStringLiteral ("?"), name));
   if (m_nbmXbandLabel->text () != text) m_nbmXbandLabel->setText (text);
   bool const ok = nbmCrossbandRefusal (1000).isEmpty () && up > 0 && nbm::crossband::uplinkInRange (m_nbmXband, up);
   // rosso = la TX sarebbe rifiutata (manca lo split, modo, fuori trasponder...)
