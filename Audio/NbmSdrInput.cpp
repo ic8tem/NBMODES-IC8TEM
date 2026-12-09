@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmSmartBlanker.hpp"
 
 #include "Audio/soundin.h"
 #include "lib/nbm_iqchan.hpp"
@@ -192,6 +193,7 @@ namespace nbm
       };
     bool const changed = key (config) != key (config_);
     config_ = config;
+    applyNoiseBlanker ();
     // la sorgente audio e' gia' partita (scheda o SDR): se cambia il motore la si riavvia
     if (changed && lastSink_)
       start (lastDevice_, lastFrames_, lastSink_.data (), lastDownSample_, lastChannel_);
@@ -317,6 +319,14 @@ namespace nbm
         pt.start ();
         QMutexLocker lock {&mutex_};
         if (suspended_ || (!channel_ && !channel2_ && wide_.empty ())) return;
+        if (nb_)                                   // voce 50: impulsi tolti prima di ogni canale
+          {
+            nbOut_.clear ();
+            nb_->process (x, n, nbOut_);
+            x = nbOut_.data ();
+            n = int (nbOut_.size ());
+            if (n <= 0) return;
+          }
         for (size_t w = 0; w < wide_.size (); ++w)
           if (wide_[w]->inBand ())
             {
@@ -362,6 +372,7 @@ namespace nbm
       pending_.clear ();
       suspended_ = false;
     }
+    applyNoiseBlanker ();
     applyDial ();
     frames_ = 0;
     overflows_ = 0;
@@ -387,6 +398,11 @@ namespace nbm
   {
     timer_->stop ();
     sdrMain_ = false;
+    logNoiseBlanker ("chiusura");
+    {
+      QMutexLocker lock {&mutex_};
+      nb_.reset ();
+    }
     if (backend_)
       {
         backend_->close ();
@@ -450,7 +466,49 @@ namespace nbm
       {
         lastLog = now;
         LOG_INFO ("SDR: " << frames_ << " campioni a 48 kHz scritti, persi " << overflows_);
+        logNoiseBlanker ("ogni minuto");
       }
+  }
+
+  // voce 50: NB-smart acceso dalla configurazione (nbSmart/nbSmartDb) o, se la chiave non c'e',
+  // dalla variabile d'ambiente NBM_SDR_NBSMART ("1"/"on" = acceso a 14 dB, un numero = soglia in dB)
+  void SdrAudioInput::applyNoiseBlanker ()
+  {
+    bool on = config_.value ("nbSmart", false).toBool ();
+    double db = config_.value ("nbSmartDb", SmartBlanker::DefaultThresholdDb).toDouble ();
+    if (!config_.contains ("nbSmart"))
+      {
+        auto const env = qEnvironmentVariable ("NBM_SDR_NBSMART").trimmed ().toLower ();
+        bool num = false;
+        double const v = env.toDouble (&num);
+        on = env == "on" || env == "yes" || (num && v > 0);
+        if (num && v >= 6) db = v;
+      }
+    double const fs = backend_ ? backend_->sampleRate () : 0.0;
+    QMutexLocker lock {&mutex_};
+    if (!on || fs <= 0)
+      {
+        if (nb_) LOG_INFO ("SDR: NB-smart spento");
+        nb_.reset ();
+        return;
+      }
+    if (nb_ && nb_->sampleRate () == fs)
+      {
+        if (nb_->thresholdDb () != db) nb_->setThresholdDb (db);
+        return;
+      }
+    nb_.reset (new SmartBlanker {fs, db});
+    LOG_INFO ("SDR: NB-smart acceso, soglia " << nb_->thresholdDb () << " dB, " << fs / 1000.0 << " kS/s, ritardo massimo "
+              << nb_->maxLatency () << " campioni");
+  }
+
+  void SdrAudioInput::logNoiseBlanker (char const * when)
+  {
+    QMutexLocker lock {&mutex_};
+    if (!nb_ || nb_->samples () <= 0) return;
+    LOG_INFO ("SDR: NB-smart (" << when << "): " << nb_->pulses () << " impulsi tolti, "
+              << 100.0 * double (nb_->blankedSamples ()) / double (nb_->samples ()) << "% dei campioni interpolati, "
+              << nb_->longEvents () << " tratti alti lunghi lasciati stare");
   }
 
   void SdrAudioInput::suspend ()

@@ -881,3 +881,15 @@ target_include_directories (test_nbm_reconnect PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_reconnect Qt5::Test)
 add_test (NAME test_nbm_reconnect COMMAND test_nbm_reconnect)
 set_tests_properties (test_nbm_reconnect PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (9/12, voce 50): NB-smart sull'I/Q dell'SDR: I/Q sintetici (portante debole + rumore + impulsi),
+# SNR prima e dopo, nessun cambio senza impulsi; con jt9 anche un periodo FT8 vero con impulsi, prima e dopo
+add_executable (test_nbm_smart_blanker test_nbm_smart_blanker.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSmartBlanker.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+target_include_directories (test_nbm_smart_blanker PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_smart_blanker PRIVATE
+  NBM_SAMPLE_FT8_WAV="${CMAKE_SOURCE_DIR}/samples/FT8/210703_133430.wav")
+target_link_libraries (test_nbm_smart_blanker Qt5::Test)
+add_test (NAME test_nbm_smart_blanker
+  COMMAND ${CMAKE_COMMAND} -E env NBM_DECODER=$<TARGET_FILE:jt9> $<TARGET_FILE:test_nbm_smart_blanker>)
+set_tests_properties (test_nbm_smart_blanker PROPERTIES TIMEOUT 300)
