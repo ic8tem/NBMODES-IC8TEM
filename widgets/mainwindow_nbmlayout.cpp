@@ -7712,16 +7712,18 @@ void MainWindow::nbmFitMainArrangement ()
           // larghezza della scritta intera (in grassetto, come Monitor acceso) piu' i margini; per Accorda col suo
           // pulsantino della freccia, la somma dei due. Il minimo di Qt (minimumSizeHint) era piu' piccolo della scritta
           auto textW = [] (QWidget * w) -> int {
-              QList<QPushButton *> bs;
-              if (auto * p = qobject_cast<QPushButton *> (w)) bs << p;
-              else bs = w->findChildren<QPushButton *> (QString {}, Qt::FindDirectChildrenOnly);
+              // anche la freccia di Accorda (QToolButton senza scritta: la sua misura)
+              QList<QAbstractButton *> bs;
+              if (auto * p = qobject_cast<QAbstractButton *> (w)) bs << p;
+              else bs = w->findChildren<QAbstractButton *> (QString {}, Qt::FindDirectChildrenOnly);
               int s = 0, n = 0;
               for (auto * p : bs)
                 {
                   if (p->isHidden ()) continue;
                   QFont f = p->font ();
                   f.setBold (true);
-                  s += QFontMetrics {f}.horizontalAdvance (QString {p->text ()}.remove (QLatin1Char ('&'))) + 24;
+                  s += p->text ().isEmpty () ? p->sizeHint ().width ()
+                                             : QFontMetrics {f}.horizontalAdvance (QString {p->text ()}.remove (QLatin1Char ('&'))) + 24;
                   ++n;
                 }
               return n ? s + 10 * (n - 1) : w->minimumSizeHint ().width ();   // contenitore: spaziatura e margini
