@@ -5972,6 +5972,63 @@ Viga: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>heli sisend</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>heli väljund</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>päis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>kaust %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>kärbitud pakett</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>tee on liiga pikk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>tee pole lubatud: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>vigased andmed: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>%1 kirjutamine ebaõnnestus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>tühi pakett</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>bin/nbmodes.exe puudub</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Sisendheli tase WSJT-X skaalal, keskmistatud mõne sekundi jooksul. Parim vaiksel lainealal: umbes 20-45 dB. Punane: liiga madal (nõrgad signaalid kaovad) või liiga kõrge (ülekoormus, dekodeeringud kaovad kõigil).</translation>
@@ -25971,6 +26028,59 @@ autor Costantino IC8TEM</translation>
         <location filename="../widgets/NbmMshv.cpp" line="1"/>
         <source>MSHV not found</source>
         <translation>MSHV-d ei leitud</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Call3Updater</name>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: allalaadimine ebaõnnestus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: vigane fail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 uut)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 uut)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>allikad pole kättesaadavad või on liiga väikesed: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>eelmisest CALL3.TXT-st: %1 (+%2 6-märgilist)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>eetris õpitud lokaatorid: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>fikseeritud lokaatorid: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT kirjutamine ebaõnnestus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 kutsungit — %2. Eelmine on failis CALL3.bak.</translation>
     </message>
 </context>
 </TS>

@@ -5938,6 +5938,63 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>аудіовхід</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>аудіовихід</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>заголовок</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>тека %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>пакет обрізано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>задовгий шлях</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>недозволений шлях: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>хибні дані в %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>не вдається записати %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>порожній пакет</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>бракує bin/nbmodes.exe</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <location filename="../widgets/mainwindow.cpp" line="4822"/>
@@ -25839,6 +25896,59 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmMshv.cpp" line="1"/>
         <source>MSHV not found</source>
         <translation>MSHV не знайдено</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Call3Updater</name>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: помилка завантаження</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: хибний файл</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (нових: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>CALL3.TXT NBMODES: %1 (нових: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>джерела недоступні або замалі: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>з попереднього CALL3.TXT: %1 (+%2 з 6 символами)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>локатори, отримані в ефірі: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>фіксовані локатори: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>не вдалося записати CALL3.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>позивних: %1 — %2. Попередній файл у CALL3.bak.</translation>
     </message>
 </context>
 </TS>

@@ -278,39 +278,39 @@ namespace nbm
   {
     // formato: "NBMPKG1\n", poi per ogni file: uint32 lunghezza del percorso, percorso UTF-8,
     // uint32 lunghezza dei dati, dati nel formato di qCompress; un percorso lungo 0 chiude.
-    if (!package.startsWith (kMagic)) {*error = "intestazione"; return false;}
+    if (!package.startsWith (kMagic)) {*error = QCoreApplication::translate ("MainWindow", "header"); return false;}
     QDataStream in {package};
     in.setByteOrder (QDataStream::BigEndian);
     in.skipRawData (kMagic.size ());
     QDir root {dir};
-    if (!root.mkpath (".")) {*error = "cartella " + dir; return false;}
+    if (!root.mkpath (".")) {*error = QCoreApplication::translate ("MainWindow", "folder %1").arg (dir); return false;}
     int files = 0;
     for (;;)
       {
         quint32 pathLen = 0, dataLen = 0;
         in >> pathLen;
-        if (in.status () != QDataStream::Ok) {*error = "pacchetto troncato"; return false;}
+        if (in.status () != QDataStream::Ok) {*error = QCoreApplication::translate ("MainWindow", "truncated package"); return false;}
         if (!pathLen) break;
-        if (pathLen > 4096) {*error = "percorso troppo lungo"; return false;}
+        if (pathLen > 4096) {*error = QCoreApplication::translate ("MainWindow", "path too long"); return false;}
         QByteArray path (int (pathLen), '\0');
-        if (in.readRawData (path.data (), path.size ()) != path.size ()) {*error = "pacchetto troncato"; return false;}
+        if (in.readRawData (path.data (), path.size ()) != path.size ()) {*error = QCoreApplication::translate ("MainWindow", "truncated package"); return false;}
         in >> dataLen;
         QByteArray comp (int (dataLen), '\0');
         if (in.status () != QDataStream::Ok || in.readRawData (comp.data (), comp.size ()) != comp.size ())
-          {*error = "pacchetto troncato"; return false;}
+          {*error = QCoreApplication::translate ("MainWindow", "truncated package"); return false;}
         auto const rel = QDir::cleanPath (QString::fromUtf8 (path));
         if (rel.startsWith ("..") || rel.contains ("/../") || QDir::isAbsolutePath (rel) || rel.contains (':'))
-          {*error = "percorso non ammesso: " + rel; return false;}
+          {*error = QCoreApplication::translate ("MainWindow", "path not allowed: %1").arg (rel); return false;}
         auto const target = root.filePath (rel);
         QDir {}.mkpath (QFileInfo {target}.absolutePath ());
         QFile f {target};
         auto const raw = qUncompress (comp);
-        if (raw.isNull () && dataLen > 4) {*error = "dati non validi in " + rel; return false;}
-        if (!f.open (QIODevice::WriteOnly) || f.write (raw) != raw.size ()) {*error = "scrittura di " + rel; return false;}
+        if (raw.isNull () && dataLen > 4) {*error = QCoreApplication::translate ("MainWindow", "invalid data in %1").arg (rel); return false;}
+        if (!f.open (QIODevice::WriteOnly) || f.write (raw) != raw.size ()) {*error = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (rel); return false;}
         ++files;
       }
-    if (!files) {*error = "pacchetto vuoto"; return false;}
-    if (!QFileInfo::exists (root.filePath ("bin/nbmodes.exe"))) {*error = "manca bin/nbmodes.exe"; return false;}
+    if (!files) {*error = QCoreApplication::translate ("MainWindow", "empty package"); return false;}
+    if (!QFileInfo::exists (root.filePath ("bin/nbmodes.exe"))) {*error = QCoreApplication::translate ("MainWindow", "bin/nbmodes.exe missing"); return false;}
     return true;
   }
 
