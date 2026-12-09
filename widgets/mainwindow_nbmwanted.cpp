@@ -9,6 +9,7 @@
 #include "Logger.hpp"
 #include "Decoder/decodedtext.h"
 #include "DecodeClassification.hpp"
+#include "DecodedMessageReaction.hpp"
 #include "logbook/AD1CCty.hpp"
 #include "logbook/NbmLists.hpp"
 #include "widgets/NbmWantedCall.hpp"
