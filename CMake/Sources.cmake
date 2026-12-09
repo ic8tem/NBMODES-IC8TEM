@@ -61,6 +61,7 @@ set (wsjt_qt_CXXSRCS
   widgets/RestrictedSpinBox.cpp
   widgets/HelpTextWindow.cpp
   widgets/SettingsDialogLayout.cpp
+  widgets/NbmTheme.cpp   # nbm::themeStyleSheet/themeColor, usati da SettingsDialogLayout (voce 39)
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -227,7 +228,6 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
   widgets/NbmGpu.cpp
-  widgets/NbmTheme.cpp
   widgets/NbmStrips.cpp
   widgets/NbmCall3.cpp
   widgets/NbmCrossbandDialog.cpp
