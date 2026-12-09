@@ -1598,6 +1598,7 @@ private:
   void nbmMshvParallel (bool on, bool interactive);
   void nbmMshvSyncContent ();                      // O9: waterfall o display MS nella disposizione MSHV, secondo il modo
   void nbmMshvTighten (QWidget * root, bool on);   // O9: margini e spaziature a zero nella disposizione MSHV
+  void nbmMshvMsSide (bool on);                    // voce 95: comandi a destra di Tx1-Tx6 (vista MSHV, modi MS)
   double m_nbmStatDtSum {0.};
   double m_nbmDtCenter {0.};   // IC8TEM-Claude (7/12): DT medio FT8 per pesare i candidati (DT center di JTDX)
   QAction * m_nbmAgcc {nullptr};   // IC8TEM-Claude (7/12): compensazione AGC FT8 di JTDX

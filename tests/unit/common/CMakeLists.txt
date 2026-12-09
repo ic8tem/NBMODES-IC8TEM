@@ -811,6 +811,13 @@ target_link_libraries (test_nbm_settings_keep_keys Qt5::Test)
 add_test (NAME test_nbm_settings_keep_keys COMMAND test_nbm_settings_keep_keys)
 set_tests_properties (test_nbm_settings_keep_keys PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (9/12, voce 95): vista MSHV nei modi MS, comandi a destra di Tx1-Tx6 (widgets/NbmMshvMsCard.hpp)
+add_executable (test_nbm_mshv_ms_card test_nbm_mshv_ms_card.cpp)
+target_include_directories (test_nbm_mshv_ms_card PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_mshv_ms_card Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_mshv_ms_card COMMAND test_nbm_mshv_ms_card)
+set_tests_properties (test_nbm_mshv_ms_card PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # IC8TEM-Claude (7/12, voce 16): modi per regolamento ed estratto ADIF della serata FT8 Activity
 add_executable (test_nbm_band_rules test_nbm_band_rules.cpp)
 target_include_directories (test_nbm_band_rules PRIVATE ${CMAKE_SOURCE_DIR})

@@ -187,6 +187,7 @@
 #include <cmath>
 #include "NbmKeychain.hpp"
 #include "NbmMshvImport.hpp"
+#include "NbmMshvMsCard.hpp"
 #include <QTableWidget>
 #include <QHeaderView>
 #include <QTreeWidget>
@@ -690,6 +691,12 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewCompactAct;
   QPointer<QAction> viewMshvAct;
   QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
+  // IC8TEM-Claude (9/12, voce 95): vista MSHV nei modi MS, comandi a destra di Tx1-Tx6 (NbmMshvMsCard.hpp)
+  nbm::MshvMsCard msCard;
+  int msSideNeed {0};                      // larghezza minima della scheda con i comandi a destra (0 = da misurare)
+  QString msSideBase;                      // chiave delle misure (modo, pagina, carattere...) per cui vale msSideNeed
+  QBoxLayout * cmdRow2 {nullptr};          // riga Auto Seq, Genera messaggi standard, Log QSO...
+  QBoxLayout * cmdRow3 {nullptr};          // riga CQ/73, BP, Menu', Watchdog
   // IC8TEM-Claude (8/12, bozzetto JTDX-approvato, fase 1): disposizione JTDX. I widget di sempre (frequenza, DX, Tx1-Tx6,
   // pulsanti...) vengono prestati a tre contenitori (sopra Frequenza RX, sotto Frequenza RX, colonna stretta a destra)
   // e tornano esattamente al loro posto uscendo: layout, posizione, stretch, misure, genitore
@@ -2414,6 +2421,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmHuntStatus->hide ();
     moreV->addWidget (m_nbmHuntStatus);
     moreV->addLayout (row3);
+    mk.cmdRow2 = row2;   // voce 95
+    mk.cmdRow3 = row3;
     auto syncQso = [this] (int page) {ui->QSO_controls_widget->setVisible (page == 0);};
     connect (ui->controls_stack_widget, &QStackedWidget::currentChanged, this, syncQso);
     syncQso (ui->controls_stack_widget->currentIndex ());
@@ -6053,6 +6062,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
     }
   else
     {
+      nbmMshvMsSide (false);   // voce 95: i comandi tornano sotto Tx1-Tx6
       nbmMshvSyncContent ();   // tutti e due tornano finestre a se'
       if (changed && m_nbmPing && !m_nbmPing->embedded () && mk.pingWasOpen) m_nbmPing->showNormal ();
       mk.pingWasOpen = false;
@@ -6703,6 +6713,7 @@ void MainWindow::nbmApplyCompact (bool on)
   bool const changed = mk.compactView != on;
   mk.compactView = on;
   if (!mk.mshvView) nbmMshvTighten (ui->centralWidget, false);   // O9: prima le misure di prima, poi quelle della vista
+  if ((on || !mk.mshvView) && mk.msCard.side) nbmMshvMsSide (false);   // voce 95
   if (mk.compactAct && mk.compactAct->isChecked () != on)
     {
       QSignalBlocker b {mk.compactAct.data ()};
@@ -6921,6 +6932,44 @@ void MainWindow::nbmMshvSyncContent ()
     }
   LOG_INFO ("Disposizione MSHV: nella finestra " << (!in ? "niente (finestre a se')" : ms ? "il display MS" : "lo spettro (waterfall)")
             << " - modo " << m_mode.toStdString ());
+  nbmFitMainArrangementSoon ();   // voce 95: nei modi MS i comandi a destra di Tx1-Tx6, negli altri sotto
+}
+
+// IC8TEM-Claude (9/12, voce 95, IC8TEM: «ti devo chiedere un ridimensionamento della finestra per msk144 con stile mshv:
+// troppo spazio perso»). Vista MSHV con un modo MS: i comandi (F Tol, Rx, Rapporto, T/R; Auto Seq, Log QSO, Cancella...;
+// Genera messaggi, BP, Menu', Watchdog) passano a destra di Tx1-Tx6, che diventano stretti quanto un messaggio MS; il
+// nome della radio (doppione della fascia) sparisce; i volumi restano accanto ai pulsanti grandi. La scheda perde le
+// righe dei comandi e lo spazio va ai pannelli Attivita' di banda e Messaggi Tx. Lo decide nbmFitMainArrangement
+// (solo se la finestra e' abbastanza larga); uscendo dalla vista o dal modo MS tutto torna com'era.
+void MainWindow::nbmMshvMsSide (bool on)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  auto& c = mk.msCard;
+  if (c.side == on) return;
+  if (!c.row)
+    {
+      c.row = mk.infoRowLayout;
+      c.stack = ui->controls_stack_widget;
+      c.upper = mk.upperV;
+      c.commands = mk.qsoTop;
+      c.row2 = mk.cmdRow2;
+      c.row3 = mk.cmdRow3;
+      c.moveDown = ui->genStdMsgsPushButton;
+      for (QWidget * w : std::initializer_list<QWidget *> {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6}) c.fields << w;
+      c.hide << mk.rigInfo.data ();
+      for (QWidget * l : std::initializer_list<QWidget *> {m_submodeLabel, m_frequencyToleranceLabel, m_maxDriftLabel}) c.loose << l;
+    }
+  if (!c.row || !c.commands || !c.upper) return;
+  if (mk.leftCol) mk.leftCol->setUpdatesEnabled (false);
+  int const w = on ? nbm::mshvMsTxFieldWidth (ui->tx1) : 0;
+  nbm::setMshvMsSide (c, on, w);
+  nbmSetCardCompact (mk.compact);   // volumi accanto ai pulsanti grandi (la riga di Tx1-Tx6 e' piena)
+  if (!on) nbmPlaceTxRows (mk.txColumn);   // minimo dei campi come prima
+  if (mk.leftCol) mk.leftCol->setUpdatesEnabled (true);
+  if (mk.qsoCard) mk.qsoCard->updateGeometry ();
+  LOG_INFO ("Disposizione MSHV, modo " << m_mode.toStdString () << ": comandi "
+            << (on ? "a destra di Tx1-Tx6, campi Tx larghi " + std::to_string (w) + " px" : std::string {"sotto Tx1-Tx6 (come prima)"}));
 }
 
 // IC8TEM-Claude (8/12, voce 60, G19, bozzetto docs/bozzetti/Istanze-compatte-approvato.*; IC8TEM: «quale delle due
@@ -7914,10 +7963,16 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): il minimo della colonna sinistra e' solo suggerito
   auto * leftCol = dynamic_cast<NbmLeftColumn *> (left);
   if (left->minimumWidth () != 0) left->setMinimumWidth (0);   // mai un minimo imposto: vedi NbmLeftColumn
+  // IC8TEM-Claude (9/12, voce 95): vista MSHV con un modo MS (MSK144, FSK441, JTMS, ISCAT...), pagina dei messaggi
+  bool const msEligible = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.wspr && !mk.g19 && nbmIsMsMode ()
+      && ui->controls_stack_widget->currentIndex () == 0 && ui->tabWidget->currentIndex () == 0 && !qso->isHidden ();
+  if (!msEligible && mk.msCard.side) nbmMshvMsSide (false);
+  // display MS un po' piu' alti quando la finestra lo e' (nbm::mshvMsPanelHeight)
+  if (mk.mshvView && m_nbmPing && m_nbmPing->embedded ()) m_nbmPing->setEmbeddedPanelHeight (nbm::mshvMsPanelHeight (height ()));
   // IC8TEM-Claude (4/12, layout 1.3.13): fasce Modo/Banda compatte (senza le due righe «Vista ›») anche
   // quando e' bassa la FINESTRA, non solo lo schermo: circa 50 px in piu' per decodifiche e scheda
   bool const lowScreen = screen () && screen ()->availableGeometry ().height () < 800;
-  bool const compactBars = lowScreen || height () < 820;
+  bool const compactBars = lowScreen || height () < 820 || msEligible;   // voce 95: nella MSHV nei modi MS niente collegamenti «Vista ›»
   if (mk.bars && mk.bars->property ("nbmCompact").toBool () != compactBars) mk.bars->setCompact (compactBars);
   // ... e margini/spaziature del corpo piu' stretti (circa 20 px)
   // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
@@ -8070,9 +8125,20 @@ void MainWindow::nbmFitMainArrangement ()
   // del riquadro "TX ss" (cambia col periodo e compare al primo scatto dell'orologio)
   int txBoxW = 0;
   if (auto * txBox = qso->findChild<QLabel *> (QStringLiteral ("nbmTxBox"))) txBoxW = txBox->sizeHint ().width ();
-  QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
+  QString const keyBase = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
                           .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
                           .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1%2%3").arg (int (mk.compactView)).arg (int (mk.mshvView)).arg (int (mk.jtdxView));
+  // voce 95: comandi a destra di Tx1-Tx6 se la scheda ci sta in larghezza (misura di quella forma, 24 px di margine
+  // per entrarci); la forma fa parte della chiave delle misure
+  if (keyBase != mk.msSideBase) {mk.msSideBase = keyBase; mk.msSideNeed = 0;}
+  {
+    bool const side = nbm::mshvMsWantSide (msEligible, mk.msCard.side, W, mk.msSideNeed);
+    if (side != mk.msCard.side) nbmMshvMsSide (side);
+    // l'allineamento in colonna (updateMainWindowControlSizes) puo' essere tornato dopo un cambio di carattere
+    if (mk.msCard.side)
+      for (auto const& l : mk.msCard.loose) if (l && l->minimumWidth () != 0) l->setMinimumWidth (0);
+  }
+  QString const key = keyBase + (mk.msCard.side ? QStringLiteral ("|ms") : QStringLiteral ("|-"));
   int const huge = std::numeric_limits<int>::max () / 4;
   if (key != mk.fitKey)
     {
@@ -8090,7 +8156,7 @@ void MainWindow::nbmFitMainArrangement ()
       for (int h = 0; h < 3; ++h)
         {
           if (mk.setTall) mk.setTall (h);
-          nbmPlaceTxRows (colOk && h < 2);
+          nbmPlaceTxRows (colOk && h < 2 && !mk.msCard.side);
           for (int c = 0; c < 4; ++c)
             {
               nbmSetCardCompact (c);
@@ -8126,6 +8192,22 @@ void MainWindow::nbmFitMainArrangement ()
   int const bandNarrowMin = std::min (bandMin, nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0), true));
   int const rhMin = ui->rh_decodes_widget->isHidden () ? 0 : ui->rh_decodes_widget->minimumSizeHint ().width ();
   int const classicBand = (sp->widget (0) ? sp->widget (0)->minimumSizeHint ().width () : 0) + handle + rhMin;
+  if (mk.msCard.side)
+    {
+      int mn = huge;
+      for (int c = 0; c < 4; ++c)
+        for (int h = 0; h < 3; ++h) mn = std::min (mn, std::max (mk.needW[c][h], classicBand));
+      mk.msSideNeed = mn;
+      if (mn > W)
+        {
+          LOG_INFO ("Disposizione MSHV: comandi a destra di Tx1-Tx6 non entrano (servono " << mn << " px, ci sono " << W
+                    << " px): restano sotto");
+          nbmMshvMsSide (false);
+          mk.fitKey.clear ();
+          nbmFitMainArrangementSoon ();
+          return;
+        }
+    }
   // IC8TEM-Claude (4/12, layout 1.3.13): il riquadro degli errori va a capo (2-3 righe nelle colonne
   // strette) ma il suo minimo per Qt restava una riga: la finestra non cresceva e la scheda veniva
   // schiacciata sotto il suo minimo. Minimo = l'altezza vera alla larghezza della colonna.
@@ -8457,7 +8539,7 @@ void MainWindow::nbmFitMainArrangement ()
       left->setUpdatesEnabled (true);
     }
   if (overflow != mk.overflow && mk.setOverflow) mk.setOverflow (overflow);
-  bool const column = colOk && tall < 2;
+  bool const column = colOk && tall < 2 && !mk.msCard.side;
   mk.bandNarrow = narrow;   // IC8TEM-Claude (5/12, scelta disposizione): prima di spostare la scheda (minimo della banda)
   nbmSetMainArrangement (right, column);
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): il minimo del pannello segue il carattere
@@ -8628,7 +8710,8 @@ void MainWindow::nbmSetCardCompact (int level)
   // nascosta: li' restano sotto i pulsanti come prima.
   //   0 = accanto ai pulsanti grandi, 1 = sotto i pulsanti (solo WSPR), 2 = a destra di Tx1-Tx6
   // IC8TEM-Claude (8/12, bozzetto approvato v4): nella vista compatta sempre in colonna a destra di Tx1-Tx6
-  int const want = (level < 1 && !mk.compactView) ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
+  // voce 95: con i comandi a destra di Tx1-Tx6 la riga e' piena: i volumi restano accanto ai pulsanti grandi
+  int const want = mk.msCard.side ? 0 : (level < 1 && !mk.compactView) ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
   int const now = mk.bigRow->indexOf (vol) >= 0 ? 0
                 : (mk.infoRowLayout && mk.infoRowLayout->indexOf (vol) >= 0) ? 2 : 1;
   if (want != now)
@@ -8693,7 +8776,8 @@ void MainWindow::nbmSetCardCompact (int level)
         }
     }
   // comandi piu' stretti: due gruppi messi in colonna invece che in fila
-  auto const dir = level >= 3 ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
+  // voce 95: con i comandi a destra di Tx1-Tx6 si stringono gia' dal livello 1 (i volumi non si spostano)
+  auto const dir = level >= (mk.msCard.side ? 1 : 3) ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
   if (mk.modePanelLayout && mk.modePanelLayout->direction () != dir) mk.modePanelLayout->setDirection (dir);
   if (mk.seqLayout && mk.seqLayout->direction () != dir) mk.seqLayout->setDirection (dir);
   // riga info + Tx1-Tx6 sempre visibile, tranne in WSPR (niente QSO)
@@ -8794,6 +8878,7 @@ void MainWindow::nbmPlaceTxRows (bool column)
       g->addWidget (tb[i], row, col + 1);
       g->addWidget (tx[i], row, col + 2);
       tx[i]->setMinimumWidth (minTx);   // finestre strette: i messaggi si accorciano, non si sovrappongono
+      if (m_nbmMock && m_nbmMock->msCard.side) tx[i]->setFixedWidth (nbm::mshvMsTxFieldWidth (ui->tx1));   // voce 95
     }
   g->setColumnStretch (2, 1);
   if (!column) g->setColumnStretch (5, 1);

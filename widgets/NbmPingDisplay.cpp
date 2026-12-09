@@ -422,13 +422,14 @@ namespace nbm
       side_ = new QWidget {display};
       side_->setObjectName ("nbmPingSide");
       side_->setAttribute (Qt::WA_StyledBackground);
-      side_->setFixedWidth (112);
+      side_->setFixedWidth (86);   // IC8TEM-Claude (9/12, voce 95): era 112, colonna quasi vuota (foto di IC8FAX)
       auto * sv = new QVBoxLayout {side_};
-      sv->setContentsMargins (6, 4, 6, 4);
+      sv->setContentsMargins (3, 4, 3, 4);
       sv->setSpacing (4);
       auto * tl = new QLabel {tr ("Tone · Contrast"), side_};
       tl->setObjectName ("nbmMuted");
       tl->setAlignment (Qt::AlignCenter);
+      tl->setWordWrap (true);   // voce 95: «Tono · Contrasto» su due righe nella colonna stretta
       sv->addWidget (tl);
       auto * sliders = new QHBoxLayout;
       sliders->setSpacing (8);
@@ -464,7 +465,7 @@ namespace nbm
               x->setCheckable (true);
               x->setAutoExclusive (true);
               x->setObjectName ("nbmPingSideBtn");
-              x->setMinimumWidth (40);
+              x->setMinimumWidth (36);
               h->addWidget (x);
             }
           sv->addLayout (h);
@@ -938,12 +939,20 @@ namespace nbm
     bD2_->setEnabled (one);
     for (auto * pn : {full_, prev_})
       if (embedded_)
-        pn->setFixedHeight (one ? 236 : 112);
+        pn->setFixedHeight (one ? 2 * embeddedPanelH_ + 12 : embeddedPanelH_);
       else
         {
           pn->setMinimumHeight (190);
           pn->setMaximumHeight (QWIDGETSIZE_MAX);
         }
+  }
+
+  void PingDisplay::setEmbeddedPanelHeight (int h)
+  {
+    h = qBound (80, h, 400);
+    if (h == embeddedPanelH_) return;
+    embeddedPanelH_ = h;
+    if (embedded_) applyPanels ();
   }
 
   void PingDisplay::setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip)
