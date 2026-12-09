@@ -4,6 +4,7 @@
 #define DECODER_PROCESS_SUPERVISOR_HPP
 
 #include <QByteArray>
+#include <QElapsedTimer>
 #include <QObject>
 #include <QProcess>
 #include <QProcessEnvironment>
@@ -67,6 +68,13 @@ public:
   void failStartup (DecoderBackend::Failure::Kind, QString const& reason = {}, int code = 0);
   void prepareForClose ();
   void shutdownAtClose ();
+  // IC8TEM-Claude (9/12, voce 89): attesa della stretta di mano. Il primo controllo resta a 5 s; se il
+  // processo e' ancora vivo (PC carico: avvio lento) si aspetta ancora a passi di 5 s fino a startLimitMs
+  // in tutto, poi StartTimeout come prima. startLimitMs <= 5000 = il comportamento di prima.
+  void setStartLimit (int startLimitMs) {m_startLimitMs = startLimitMs;}
+  int startLimit () const {return m_startLimitMs;}
+  static constexpr int kStartStepMs = 5000;
+  static constexpr int kStartLimitMs = 30000;
 
   Phase phase () const {return m_phase;}
   bool starting () const;
@@ -103,6 +111,8 @@ private:
   QTimer m_terminateTimer;
   QTimer m_killTimer;
   QTimer m_startTimer;
+  QElapsedTimer m_startClock;
+  int m_startLimitMs {kStartLimitMs};
 };
 
 #endif
