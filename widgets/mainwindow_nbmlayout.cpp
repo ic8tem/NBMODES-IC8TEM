@@ -719,6 +719,11 @@ struct MainWindow::NbmMockup
   QSize g19RightMin, g19RightMax;
   int g19BandMin {-1};                     // minimo di Attivita' di banda prima della vista (mezzo schermo 1366: 150 px)
   QString g19LhCols;
+  // voce 60c (9/12): mezzo schermo 1366x768. Larghezza della colonna nella finestra larga (316 px o di piu') e in
+  // quella stretta (sotto 900 px: la piu' piccola dove Tx1-Tx6 e i pulsanti stanno interi); pulsanti su 4 o 3 colonne
+  int g19FullW {316}, g19NarrowW {0};
+  QPointer<QWidget> g19Buttons;
+  int g19BtnCols {4};
   // scheda Multi Answer della vista compatta
   QPointer<QWidget> maCard;
   QPointer<QWidget> maBox;                 // contenitore di maCard nella colonna G19 (NbmNoHfwBox)
@@ -6893,7 +6898,11 @@ void MainWindow::nbmApplyCompactSide (bool on)
           // tre righe di Tx sempre intere (anche con la finestra bassa)
           int const row = std::max (ui->tx1->sizeHint ().height (), ui->txb1->sizeHint ().height ());
           // (solo le righe: il minimo della scheda Tx dopo la vista normale arrivava a ~250 px e la finestra a 865)
-          ui->controls_stack_widget->setMinimumHeight (3 * row + 2 * 6 + 8 + 30);
+          // voce 60c (mezzo schermo 1366x768): niente 30 px in piu' (la barra delle schede e' nascosta): erano uno
+          // spazio vuoto sopra e sotto Tx1-Tx6; il massimo uguale, cosi' lo spazio che avanza va a Multi Answer
+          int const txH = 3 * row + 2 * 6 + 8;
+          ui->controls_stack_widget->setMinimumHeight (txH);
+          ui->controls_stack_widget->setMaximumHeight (txH + 6);
           v->addWidget (ui->controls_stack_widget);
         }
       {
@@ -6941,6 +6950,8 @@ void MainWindow::nbmApplyCompactSide (bool on)
       putB (ui->EraseButton, 1, 3);
       mk.g19Auto->show ();
       v->addWidget (bw);
+      mk.g19Buttons = bw;
+      mk.g19BtnCols = 4;
 
       // al loro posto: sotto Frequenza RX la colonna, poi Multi Answer che prende lo spazio che resta
       mk.rightLayout->insertWidget (std::max (rh, 0) + 1, mk.g19Side, 0);
@@ -6970,6 +6981,10 @@ void MainWindow::nbmApplyCompactSide (bool on)
       {
         QFontMetrics const fm {ui->tx1->font ()};
         int const w = std::max (316, 2 * (ui->txb1->sizeHint ().width () + fm.horizontalAdvance (QStringLiteral ("SP9ABC IC8TEM")) + 12) + 12);
+        // voce 60c: nella finestra stretta (mezzo schermo 1366) basta leggere «SP9ABC IC8T» nei Tx; i pulsanti li misura
+        // nbmFitMainArrangement
+        mk.g19FullW = w;
+        mk.g19NarrowW = std::max (260, 2 * (ui->txb1->sizeHint ().width () + fm.horizontalAdvance (QStringLiteral ("SP9ABC IC8T")) + 4) + 8);
         mk.g19RightMin = mk.rightCol->minimumSize ();
         mk.g19RightMax = mk.rightCol->maximumSize ();
         mk.rightCol->setMinimumWidth (w);
@@ -7111,8 +7126,12 @@ void MainWindow::nbmRefreshCompactMa ()
   if (mk.maSwitch && mk.maSwitch->isChecked () != on) {QSignalBlocker b {mk.maSwitch.data ()}; mk.maSwitch->setChecked (on);}
   if (mk.maSwitch && m_nbmMaAct) mk.maSwitch->setEnabled (m_nbmMaAct->isEnabled () || on);
   if (!on && mk.maQueueHead) mk.maQueueHead->hide ();
-  for (QWidget * w : std::initializer_list<QWidget *> {mk.maState, mk.maSlots, mk.maQueue, mk.maFoot})
+  for (QWidget * w : std::initializer_list<QWidget *> {mk.maState, mk.maSlots, mk.maQueue})
     if (w && w->isHidden () == on) w->setVisible (on);
+  // voce 60c (mezzo schermo 1366x768): nella finestra bassa il piè di pagina dei clic (due righe) lascia il posto alla
+  // coda; lo stesso testo resta nel fumetto della coda
+  bool const footOn = on && height () >= 800;
+  if (mk.maFoot && mk.maFoot->isHidden () == footOn) mk.maFoot->setVisible (footOn);
   if (mk.maOffText && mk.maOffText->isHidden () == !on) mk.maOffText->setVisible (!on);
   if (!on) return;
 
@@ -7254,6 +7273,23 @@ void MainWindow::nbmApplyInstanceLook (bool on)
                 h->setProperty ("nbmWasVisible", !h->isHidden ());
                 h->hide ();
               }
+          // IC8TEM-Claude (9/12, voce 60c): striscia di 3 px nel colore dell'istanza anche in cima allo Spettro (come la
+          // riga in alto della finestra principale), solo per le istanze con nome (O3: l'istanza senza nome non ha bordo)
+          auto * strip = m_wideGraph->findChild<QFrame *> (QStringLiteral ("nbmInstStrip"));
+          if (!strip && !inst.isEmpty ())
+            if (auto * vl = qobject_cast<QBoxLayout *> (m_wideGraph->layout ()))
+              {
+                strip = new QFrame {m_wideGraph.data ()};
+                strip->setObjectName ("nbmInstStrip");
+                strip->setFixedHeight (3);
+                vl->insertWidget (0, strip);
+              }
+          if (strip)
+            {
+              strip->setStyleSheet (QStringLiteral ("QFrame#nbmInstStrip {background: %1; border: none;}")
+                                    .arg (mk.instColor.isValid () ? mk.instColor.name () : QStringLiteral ("#1F6FD1")));
+              strip->show ();
+            }
         }
     }
   else if (mk.titleSaved)
@@ -7264,6 +7300,7 @@ void MainWindow::nbmApplyInstanceLook (bool on)
         {
           m_wideGraph->setWindowTitle (mk.savedGraphTitle);
           m_wideGraph->setWindowIcon (mk.savedGraphIcon);
+          if (auto * strip = m_wideGraph->findChild<QFrame *> (QStringLiteral ("nbmInstStrip"))) strip->hide ();
           if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
             if (h->property ("nbmCompactHidden").toBool ())
               {
@@ -7665,8 +7702,83 @@ void MainWindow::nbmFitMainArrangement ()
               sp->setSizes ({w, std::max (s[0] + s[1] - w, 100)});
           }
       // IC8TEM-Claude (8/12, voce 60, G19): la colonna destra della vista compatta resta di circa 316 px
+      // 9/12 (voce 60c, mezzo schermo 1366x768): sotto 900 px di finestra la colonna scende alla misura piu' piccola
+      // dove Tx1-Tx6 e gli 8 pulsanti stanno interi (Attivita' di banda si prende il resto); i pulsanti vanno su
+      // 3 colonne solo se su 4 non entrano nemmeno cosi' (scritte lunghe, tedesco). Sopra 900 px: 316 px o quanto
+      // serve ai pulsanti su 4 colonne
       if (mk.g19 && mk.rightCol && sp->indexOf (mk.rightCol) == 1)
         {
+          auto * bg = mk.g19Buttons ? qobject_cast<QGridLayout *> (mk.g19Buttons->layout ()) : nullptr;
+          // larghezza della scritta intera (in grassetto, come Monitor acceso) piu' i margini; per Accorda col suo
+          // pulsantino della freccia, la somma dei due. Il minimo di Qt (minimumSizeHint) era piu' piccolo della scritta
+          auto textW = [] (QWidget * w) -> int {
+              QList<QPushButton *> bs;
+              if (auto * p = qobject_cast<QPushButton *> (w)) bs << p;
+              else bs = w->findChildren<QPushButton *> (QString {}, Qt::FindDirectChildrenOnly);
+              int s = 0, n = 0;
+              for (auto * p : bs)
+                {
+                  if (p->isHidden ()) continue;
+                  QFont f = p->font ();
+                  f.setBold (true);
+                  s += QFontMetrics {f}.horizontalAdvance (QString {p->text ()}.remove (QLatin1Char ('&'))) + 24;
+                  ++n;
+                }
+              return n ? s + 10 * (n - 1) : w->minimumSizeHint ().width ();   // contenitore: spaziatura e margini
+            };
+          QList<QWidget *> btns;
+          int btnHint = 0;
+          if (bg)
+            for (int i = 0; i < bg->count (); ++i)
+              if (auto * b = bg->itemAt (i)->widget ())
+                {
+                  btns << b;
+                  btnHint = std::max (btnHint, textW (b));
+                }
+          int const gap = bg ? std::max (0, bg->horizontalSpacing ()) : 4;
+          // larghezza che serve con n colonne: per ogni colonna il pulsante piu' largo (minimo vero, scritta intera)
+          auto needCols = [&btns, &textW, gap] (int n) {
+              int s = (n - 1) * gap;
+              for (int c = 0; c < n; ++c)
+                {
+                  int m = 0;
+                  for (int i = c; i < btns.size (); i += n) m = std::max (m, textW (btns[i]));
+                  s += m;
+                }
+              return s;
+            };
+          int const need4 = btns.size () == 8 ? needCols (4) : 0;
+          bool const narrowWin = width () < 900;
+          int want = narrowWin ? std::max (mk.g19NarrowW, std::min (need4, mk.g19FullW + 24))
+                               : std::max (mk.g19FullW, need4);
+          int const cols = need4 <= want ? 4 : 3;
+          if (cols == 3) want = std::max (want, needCols (3));
+          if (mk.rightCol->minimumWidth () != want || mk.rightCol->maximumWidth () != want)
+            {
+              mk.rightCol->setMinimumWidth (want);
+              mk.rightCol->setMaximumWidth (want);
+              // testi a capo della scheda MA: l'altezza fissata in nbmApplyCompactSide vale per la larghezza nuova
+              for (QLabel * l : {mk.maOffText.data (), mk.maFoot.data ()})
+                if (l) l->setMinimumHeight (l->heightForWidth (want - 24));
+              LOG_INFO ("Vista compatta G19: colonna destra di " << want << " px (finestra " << width () << "x" << height ()
+                        << ", pulsanti su " << cols << " colonne, " << btnHint << " px l'uno)");
+            }
+          if (bg && cols != mk.g19BtnCols && btns.size () == 8)
+            {
+              for (auto * b : btns) bg->removeWidget (b);
+              for (int i = 0; i < btns.size (); ++i) bg->addWidget (btns[i], i / cols, i % cols);
+              mk.g19BtnCols = cols;
+            }
+          // la griglia divide lo spazio in parti uguali: ogni colonna almeno quanto il suo pulsante piu' largo
+          // (in tedesco «TX aktivieren» e «Abstimmen» erano tagliati)
+          if (bg && btns.size () == 8)
+            for (int c = 0; c < 4; ++c)
+              {
+                int m = 0;
+                if (c < cols)
+                  for (int i = c; i < btns.size (); i += cols) m = std::max (m, textW (btns[i]));
+                if (bg->columnMinimumWidth (c) != m) bg->setColumnMinimumWidth (c, m);
+              }
           int const w = mk.rightCol->minimumWidth ();
           auto const s = sp->sizes ();
           if (w > 0 && mk.rightCol->maximumWidth () == w && s.size () == 2 && s[1] != w)
