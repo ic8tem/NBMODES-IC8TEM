@@ -5905,63 +5905,6 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>音訊輸入</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>音訊輸出</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>檔頭</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>資料夾 %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>套件不完整</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>路徑過長</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>不允許的路徑：%1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>%1 中的資料無效</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>無法寫入 %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>空套件</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>缺少 bin/nbmodes.exe</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <location filename="../widgets/mainwindow.cpp" line="4822"/>
@@ -9476,8 +9419,8 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>解碼器未在三十秒內完成啟動交握。</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>解碼器未在五秒內完成啟動交握。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -9935,16 +9878,6 @@ to ensure the signal is clean and not distorted.</source>
         <location filename="../widgets/mainwindow.cpp" line="1738"/>
         <source>CQ: Min dB</source>
         <translation>CQ：最小 dB</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>多個電台回應我的CQ時：先選新的DXCC，再選本波段新的DXCC，再選本波段尚未聯絡過的呼號；相同時選最遠的電台。開啟Multi Answer時與「CQ：第一個」相同。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
@@ -11466,7 +11399,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
         <source>Hunt W&amp;&amp;P+</source>
-        <translation>獵取 W&amp;&amp;P+</translation>
+        <translation>狩獵 W&amp;&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1177"/>
@@ -14172,21 +14105,6 @@ The source was opened read-only.</source>
         <translation>音訊增益</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart：從 I/Q 中去除短促的脈衝雜訊（Linrad 方式）</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>在取得音訊之前去除明顯高於雜訊底的短脈衝（點火、靜電）；受影響的片段以內插銜接，而非歸零。強訊號不受影響。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>雜訊消隱器</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA 狀態</translation>
@@ -16777,11 +16695,6 @@ There is never an average between different pings or periods.</source>
         <translation>狩獵 W&amp;&amp;P+ 選項…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
-        <source>Hunt W&amp;&amp;P+</source>
-        <translation>狩獵 W&amp;&amp;P+</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Standard settings</source>
         <translation>預設設定</translation>
@@ -16899,12 +16812,6 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>需要用於提交的日誌 ADIF 摘錄嗎？</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
-        <source>FT8 Activity</source>
-        <translation>FT8 Activity</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>日誌中沒有 FT8 Activity 當晚的 QSO。</translation>
@@ -16950,19 +16857,9 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>1 天（較舊的行移入封存）</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>%1 days</source>
-        <translation>%1 天</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
         <source>Keep in the archive</source>
         <translation>封存中保留</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>Forever</source>
-        <translation>永久</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
@@ -17360,6 +17257,11 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>無法啟動 MSHV: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>解碼器未在三十秒內完成啟動交握。</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Remove</source>
         <translation>移除</translation>
@@ -17427,6 +17329,88 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>已移除時鐘校正：NBMODES 按原樣使用電腦時間</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>多個電台回應我的CQ時：先選新的DXCC，再選本波段新的DXCC，再選本波段尚未聯絡過的呼號；相同時選最遠的電台。開啟Multi Answer時與「CQ：第一個」相同。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart：從 I/Q 中去除短促的脈衝雜訊（Linrad 方式）</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>在取得音訊之前去除明顯高於雜訊底的短脈衝（點火、靜電）；受影響的片段以內插銜接，而非歸零。強訊號不受影響。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>雜訊消隱器</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>音訊輸入</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>音訊輸出</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>檔頭</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>資料夾 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>套件不完整</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>路徑過長</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>不允許的路徑：%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>%1 中的資料無效</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>無法寫入 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>空套件</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>缺少 bin/nbmodes.exe</translation>
     </message>
 </context>
 <context>
@@ -23655,24 +23639,6 @@ Choose Retry after closing the other instance.</source>
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>功率</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>透過 CAT 設定電台的射頻功率。只有當你移動此滑桿時 NBMODES 才會變更它。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>電台射頻功率</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -25196,10 +25162,8 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC 日期 YYYYMMDD，可在後面加上 hhmmss；分隔符號會被忽略。
-不是有效日期時顯示為紅色：此時不會進行任何篩選</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC 日期 YYYYMMDD，可在後面加上 hhmmss；分隔符號會被忽略。不是有效日期時顯示為紅色：此時不會進行任何篩選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -25210,6 +25174,13 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>未選擇 QSO:將日誌中全部 %1 個 QSO 傳送到 %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC 日期 YYYYMMDD，可在後面加上 hhmmss；分隔符號會被忽略。
+不是有效日期時顯示為紅色：此時不會進行任何篩選</translation>
     </message>
 </context>
 <context>
@@ -26885,6 +26856,24 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>功率</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>透過 CAT 設定電台的射頻功率。只有當你移動此滑桿時 NBMODES 才會變更它。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>電台射頻功率</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -26925,6 +26914,9 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES：新 DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

@@ -5954,63 +5954,6 @@ Error(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>entrada d'àudio</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>sortida d'àudio</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>capçalera</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>carpeta %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>paquet truncat</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>camí massa llarg</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>camí no permès: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>dades no vàlides a %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>no es pot escriure %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>paquet buit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>falta bin/nbmodes.exe</translation>
-    </message>
-    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   de K1JT</translation>
     </message>
@@ -8291,7 +8234,7 @@ Els missatges RR73 només s&apos;han d&apos;utilitzar quan estiguis raonablement
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
         <source>Shift+F6</source>
-        <translation type="vanished">Maj.+F6</translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
@@ -9594,16 +9537,6 @@ sobre les subbandes de WSPR.</translation>
         <translation>CQ: dB mín.</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Diverses respostes al meu CQ: primer un DXCC nou, després un DXCC nou en aquesta banda, després un indicatiu encara no treballat en aquesta banda; en cas d&apos;empat, l&apos;estació més llunyana. Amb Multi Answer activat funciona com «CQ: el primer».</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
@@ -10321,8 +10254,8 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>El descodificador no ha completat l&apos;inici en trenta segons.</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>El descodificador no ha completat l&apos;inici en cinc segons.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -13771,21 +13704,6 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>Guany d&apos;àudio</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart: elimina el soroll impulsiu breu de l&apos;I/Q (estil Linrad)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>Elimina els impulsos breus (encesa de motors, descàrregues) molt per sobre del soroll de fons abans d&apos;obtenir l&apos;àudio; el tram afectat s&apos;enllaça, no es posa a zero. Els senyals forts no es toquen.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>Supressor de soroll</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Estat LNA</translation>
@@ -16047,11 +15965,6 @@ Clic: selecciona · clic dret: respon ara, treu</translation>
         <translation>Contest</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3982"/>
-        <source>Shift+F6</source>
-        <translation>Shift+F6</translation>
-    </message>
-    <message>
         <source>About WSJT-X™</source>
         <translation>Quant a WSJT-X™</translation>
     </message>
@@ -16530,11 +16443,6 @@ Mai no hi ha cap mitjana entre pings o períodes diferents.</translation>
         <translation>Opcions de Caça W&amp;&amp;P+…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
-        <source>Hunt W&amp;&amp;P+</source>
-        <translation>Caça W&amp;&amp;P+</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Standard settings</source>
         <translation>Configuració de sèrie</translation>
@@ -16652,12 +16560,6 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>Vols l&apos;extracte ADIF del registre per enviar?</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
-        <source>FT8 Activity</source>
-        <translation>FT8 Activity</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>Al registre no hi ha QSO de la vetllada FT8 Activity.</translation>
@@ -16703,19 +16605,9 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>1 dia (les línies més antigues van a l&apos;arxiu)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>%1 days</source>
-        <translation>%1 dies</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
         <source>Keep in the archive</source>
         <translation>Conserva a l&apos;arxiu</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>Forever</source>
-        <translation>Per sempre</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
@@ -17113,6 +17005,11 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>No s&apos;ha pogut iniciar MSHV: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>El descodificador no ha completat l&apos;inici en trenta segons.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Remove</source>
         <translation>Treu</translation>
@@ -17180,6 +17077,88 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
     <message>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>Correcció del rellotge treta: NBMODES fa servir l&apos;hora del PC tal com és</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Diverses respostes al meu CQ: primer un DXCC nou, després un DXCC nou en aquesta banda, després un indicatiu encara no treballat en aquesta banda; en cas d&apos;empat, l&apos;estació més llunyana. Amb Multi Answer activat funciona com «CQ: el primer».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: elimina el soroll impulsiu breu de l&apos;I/Q (estil Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Elimina els impulsos breus (encesa de motors, descàrregues) molt per sobre del soroll de fons abans d&apos;obtenir l&apos;àudio; el tram afectat s&apos;enllaça, no es posa a zero. Els senyals forts no es toquen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Supressor de soroll</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>entrada d'àudio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>sortida d'àudio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>capçalera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>carpeta %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>paquet truncat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>camí massa llarg</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>camí no permès: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>dades no vàlides a %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>no es pot escriure %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>paquet buit</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>falta bin/nbmodes.exe</translation>
     </message>
 </context>
 <context>
@@ -23360,24 +23339,6 @@ Trieu Torna-ho a provar després de tancar l&apos;altra instància.</translation
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>Potència</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>Potència RF de la ràdio via CAT. NBMODES només la canvia quan mous aquest control lliscant.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>Potència RF de la ràdio</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -24901,10 +24862,8 @@ Es conserva una còpia del log.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>Data UTC AAAAMMDD, opcionalment seguida de hhmmss; els separadors no compten.
-En vermell si no és una data vàlida: aleshores no es filtra res</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Data UTC AAAAMMDD, opcionalment seguida de hhmmss; els separadors no compten. En vermell si no és una data vàlida: aleshores no es filtra res</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -24915,6 +24874,13 @@ En vermell si no és una data vàlida: aleshores no es filtra res</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>Cap QSO seleccionat: enviar tots els %1 QSO del registre a %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Data UTC AAAAMMDD, opcionalment seguida de hhmmss; els separadors no compten.
+En vermell si no és una data vàlida: aleshores no es filtra res</translation>
     </message>
 </context>
 <context>
@@ -26590,6 +26556,24 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Potència</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Potència RF de la ràdio via CAT. NBMODES només la canvia quan mous aquest control lliscant.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Potència RF de la ràdio</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -26630,6 +26614,9 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: DXCC nou</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

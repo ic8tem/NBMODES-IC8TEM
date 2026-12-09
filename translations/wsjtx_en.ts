@@ -5596,63 +5596,6 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <location filename="../widgets/mainwindow.cpp" line="4822"/>
@@ -8844,7 +8787,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9145,16 +9088,6 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="1738"/>
         <source>CQ: Min dB</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
@@ -12881,21 +12814,6 @@ The source was opened read-only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation type="unfinished"></translation>
@@ -14939,6 +14857,93 @@ Click: select · right click: answer now, remove</source>
     </message>
     <message>
         <source>Always pass messages with the following keywords:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -22344,6 +22349,9 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: new DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

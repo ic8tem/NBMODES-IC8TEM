@@ -5960,63 +5960,6 @@ Fel: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>ljudingång</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>ljudutgång</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>filhuvud</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>mapp %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>avkortat paket</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>sökvägen är för lång</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>sökväg inte tillåten: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>ogiltiga data i %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>kan inte skriva %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>tomt paket</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>bin/nbmodes.exe saknas</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Ljudingångens nivå på WSJT-X-skalan, medelvärde över några sekunder. Bäst på ett tyst band: cirka 20–45 dB. Rött: för låg (svaga signaler går förlorade) eller för hög (överstyrning, avkodningar går förlorade för alla).</translation>
@@ -9656,16 +9599,6 @@ finns redan i CALL3.TXT, vill du ersätta det?</translation>
         <translation>CQ: Min dB</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Flera svar på mitt CQ: först ett nytt DXCC, sedan ett nytt DXCC på detta band, sedan en signal som ännu inte körts på detta band; vid lika den mest avlägsna stationen. Med Multi Answer påslaget fungerar det som «CQ: Första».</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
@@ -12126,8 +12059,8 @@ NBMODES kan slå av den via CAT (Hamlib: IC-7300, IC-9700, IC-7610 och andra rad
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>Avkodaren slutförde inte uppstartshandskakningen inom trettio sekunder.</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>Avkodaren slutförde inte uppstartshandskakningen inom fem sekunder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -14721,21 +14654,6 @@ Kontrollera antennen</translation>
         <translation>Ljudförstärkning</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart: ta bort kortvariga impulsstörningar från I/Q (i Linrad-stil)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>Tar bort korta pulser (tändning, urladdningar) som ligger långt över brusgolvet innan ljudet tas fram; den drabbade biten överbryggas, nollställs inte. Starka signaler rörs inte.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>Störningsspärr</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA-läge</translation>
@@ -16134,11 +16052,6 @@ Det blir aldrig något medelvärde mellan olika pingar eller perioder.</translat
         <translation>Alternativ för jakt W&amp;&amp;P+…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
-        <source>Hunt W&amp;&amp;P+</source>
-        <translation>Jakt W&amp;&amp;P+</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Standard settings</source>
         <translation>Standardinställningar</translation>
@@ -16256,12 +16169,6 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <translation>Vill du ha ADIF-utdraget ur loggen att skicka in?</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
-        <source>FT8 Activity</source>
-        <translation>FT8 Activity</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>Loggen har inga QSO från FT8 Activity-kvällen.</translation>
@@ -16307,19 +16214,9 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <translation>1 dag (äldre rader arkiveras)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>%1 days</source>
-        <translation>%1 dagar</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
         <source>Keep in the archive</source>
         <translation>Behåll i arkivet</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>Forever</source>
-        <translation>För alltid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
@@ -16717,6 +16614,11 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <translation>MSHV kunde inte startas: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Avkodaren slutförde inte uppstartshandskakningen inom trettio sekunder.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Remove</source>
         <translation>Ta bort</translation>
@@ -16784,6 +16686,88 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
     <message>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>Klockkorrigering borttagen: NBMODES använder datorns tid som den är</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Flera svar på mitt CQ: först ett nytt DXCC, sedan ett nytt DXCC på detta band, sedan en signal som ännu inte körts på detta band; vid lika den mest avlägsna stationen. Med Multi Answer påslaget fungerar det som «CQ: Första».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: ta bort kortvariga impulsstörningar från I/Q (i Linrad-stil)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Tar bort korta pulser (tändning, urladdningar) som ligger långt över brusgolvet innan ljudet tas fram; den drabbade biten överbryggas, nollställs inte. Starka signaler rörs inte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Störningsspärr</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>ljudingång</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>ljudutgång</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>filhuvud</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>mapp %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>avkortat paket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>sökvägen är för lång</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>sökväg inte tillåten: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>ogiltiga data i %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>kan inte skriva %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>tomt paket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>bin/nbmodes.exe saknas</translation>
     </message>
 </context>
 <context>
@@ -22884,24 +22868,6 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>Effekt</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>Radions RF-effekt via CAT. NBMODES ändrar den bara när du flyttar det här reglaget.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>Radions RF-effekt</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -24425,10 +24391,8 @@ En kopia av loggen behålls.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC-datum ÅÅÅÅMMDD, eventuellt följt av hhmmss; avgränsare ignoreras.
-Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC-datum ÅÅÅÅMMDD, eventuellt följt av hhmmss; avgränsare ignoreras. Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -24439,6 +24403,13 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>Inget QSO valt: skicka alla %1 QSO i loggen till %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC-datum ÅÅÅÅMMDD, eventuellt följt av hhmmss; avgränsare ignoreras.
+Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</translation>
     </message>
 </context>
 <context>
@@ -26115,6 +26086,24 @@ av Costantino IC8TEM</translation>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Radions RF-effekt via CAT. NBMODES ändrar den bara när du flyttar det här reglaget.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Radions RF-effekt</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -26155,6 +26144,9 @@ av Costantino IC8TEM</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: nytt DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

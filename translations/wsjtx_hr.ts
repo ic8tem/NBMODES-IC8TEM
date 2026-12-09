@@ -5976,63 +5976,6 @@ Pogreška: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>audio ulaz</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>audio izlaz</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>zaglavlje</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>mapa %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>skraćeni paket</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>putanja je predugačka</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>putanja nije dopuštena: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>neispravni podaci u %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>nije moguće zapisati %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>prazan paket</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>nedostaje bin/nbmodes.exe</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Razina audio ulaza na WSJT-X skali, prosjek kroz nekoliko sekundi. Najbolje na tihom opsegu: oko 20-45 dB. Crveno: preniska (gube se slabi signali) ili previsoka (preopterećenje, svi gube dekodiranja).</translation>
@@ -9670,16 +9613,6 @@ već je u CALL3.TXT, želite li ga zamijeniti?</translation>
         <translation>CQ: Najmanje dB</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Više odgovora na moj CQ: najprije novi DXCC, zatim novi DXCC na ovom opsegu, zatim pozivni znak još neodrađen na ovom opsegu; kod izjednačenja najudaljenija stanica. S uključenim Multi Answer radi kao «CQ: Prvi».</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
@@ -12140,8 +12073,8 @@ NBMODES ga može isključiti preko CAT-a (Hamlib: IC-7300, IC-9700, IC-7610 i dr
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>Dekoder nije dovršio početno rukovanje unutar trideset sekundi.</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>Dekoder nije dovršio početno rukovanje unutar pet sekundi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -14737,21 +14670,6 @@ Provjerite antenu</translation>
         <translation>Pojačanje audia</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart: ukloni kratke impulsne smetnje iz I/Q (u stilu Linrada)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>Uklanja kratke impulse (paljenje, atmosferska pražnjenja) znatno iznad razine šuma prije dobivanja zvuka; pogođeni dio se premošćuje, ne postavlja na nulu. Jaki signali se ne diraju.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>Prigušivač smetnji</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Stanje LNA</translation>
@@ -16150,11 +16068,6 @@ Nikad nema prosjeka između različitih pingova ili perioda.</translation>
         <translation>Opcije lova W&amp;&amp;P+…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
-        <source>Hunt W&amp;&amp;P+</source>
-        <translation>Lov W&amp;&amp;P+</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Standard settings</source>
         <translation>Zadane postavke</translation>
@@ -16272,12 +16185,6 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <translation>Želiš li ADIF izvadak dnevnika za slanje?</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
-        <source>FT8 Activity</source>
-        <translation>FT8 Activity</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>U dnevniku nema QSO-a s večeri FT8 Activity.</translation>
@@ -16323,19 +16230,9 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <translation>1 dan (starije linije idu u arhivu)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>%1 days</source>
-        <translation>%1 dana</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
         <source>Keep in the archive</source>
         <translation>Zadrži u arhivi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>Forever</source>
-        <translation>Zauvijek</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
@@ -16733,6 +16630,11 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <translation>MSHV se nije mogao pokrenuti: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekoder nije dovršio početno rukovanje unutar trideset sekundi.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Remove</source>
         <translation>Ukloni</translation>
@@ -16800,6 +16702,88 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
     <message>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>Korekcija sata uklonjena: NBMODES koristi vrijeme računala kakvo jest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Više odgovora na moj CQ: najprije novi DXCC, zatim novi DXCC na ovom opsegu, zatim pozivni znak još neodrađen na ovom opsegu; kod izjednačenja najudaljenija stanica. S uključenim Multi Answer radi kao «CQ: Prvi».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: ukloni kratke impulsne smetnje iz I/Q (u stilu Linrada)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Uklanja kratke impulse (paljenje, atmosferska pražnjenja) znatno iznad razine šuma prije dobivanja zvuka; pogođeni dio se premošćuje, ne postavlja na nulu. Jaki signali se ne diraju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Prigušivač smetnji</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>audio ulaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>audio izlaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>zaglavlje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>mapa %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>skraćeni paket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>putanja je predugačka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>putanja nije dopuštena: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>neispravni podaci u %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>nije moguće zapisati %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>prazan paket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>nedostaje bin/nbmodes.exe</translation>
     </message>
 </context>
 <context>
@@ -22924,24 +22908,6 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>Snaga</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>RF snaga radija preko CAT-a. NBMODES je mijenja samo kada pomakneš ovaj klizač.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>RF snaga radija</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -24465,10 +24431,8 @@ Kopija dnevnika se čuva.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC datum GGGGMMDD, po želji s hhmmss; razdjelnici se zanemaruju.
-Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC datum GGGGMMDD, po želji s hhmmss; razdjelnici se zanemaruju. Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -24479,6 +24443,13 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>Nijedan QSO nije odabran: poslati svih %1 QSO-a iz dnevnika na %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC datum GGGGMMDD, po želji s hhmmss; razdjelnici se zanemaruju.
+Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
     </message>
 </context>
 <context>
@@ -26155,6 +26126,24 @@ autor Costantino IC8TEM</translation>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Snaga</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>RF snaga radija preko CAT-a. NBMODES je mijenja samo kada pomakneš ovaj klizač.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>RF snaga radija</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -26195,6 +26184,9 @@ autor Costantino IC8TEM</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: novi DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

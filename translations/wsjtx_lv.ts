@@ -5917,63 +5917,6 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>audio ieeja</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>audio izeja</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>galvene</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>mape %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>saīsināta pakotne</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>ceļš ir pārāk garš</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>neatļauts ceļš: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>nederīgi dati: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>nevar ierakstīt %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>tukša pakotne</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>trūkst bin/nbmodes.exe</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Ieejas audio līmenis WSJT-X skalā, vidējais dažu sekunžu laikā. Labākais klusā joslā: apmēram 20-45 dB. Sarkans: pārāk zems (vāji signāli zūd) vai pārāk augsts (pārslodze, dekodējumi zūd visiem).</translation>
@@ -9546,16 +9489,6 @@ jau ir CALL3.TXT, vai vēlaties to aizstāt?</translation>
         <translation>CQ: Min dB</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Vairākas atbildes uz manu CQ: vispirms jauns DXCC, tad šajā joslā jauns DXCC, tad šajā joslā vēl nestrādāts izsaukuma signāls; vienādības gadījumā vistālākā stacija. Ar ieslēgtu Multi Answer darbojas kā «CQ: First».</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
@@ -12013,8 +11946,8 @@ NBMODES var to izslēgt caur CAT (Hamlib: IC-7300, IC-9700, IC-7610 un citi radi
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>Dekoderis trīsdesmit sekunžu laikā nepabeidza startēšanas rokasspiedienu.</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>Dekoderis piecu sekunžu laikā nepabeidza startēšanas rokasspiedienu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -14344,7 +14277,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>Forever</source>
-        <translation>Mūžīgi</translation>
+        <translation>Uz visiem laikiem</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2343"/>
@@ -14607,21 +14540,6 @@ Pārbaudiet antenu</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6664"/>
         <source>Audio gain</source>
         <translation>Audio pastiprinājums</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart: noņemt īsus impulsu traucējumus no I/Q (Linrad stilā)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>Pirms audio iegūšanas noņem īsus impulsus (aizdedze, atmosfēras izlādes), kas ievērojami pārsniedz trokšņu līmeni; skartais posms tiek savienots, nevis nonullēts. Spēcīgi signāli netiek aizskarti.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>Trokšņu slāpētājs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
@@ -16022,11 +15940,6 @@ Starp dažādiem pingiem vai periodiem nekad netiek veikta vidējošana.</transl
         <translation>Medību W&amp;&amp;P+ opcijas…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
-        <source>Hunt W&amp;&amp;P+</source>
-        <translation>Medības W&amp;&amp;P+</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Standard settings</source>
         <translation>Noklusējuma iestatījumi</translation>
@@ -16144,12 +16057,6 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <translation>Vai vēlies žurnāla ADIF izrakstu nosūtīšanai?</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
-        <source>FT8 Activity</source>
-        <translation>FT8 Activity</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>Žurnālā nav FT8 Activity vakara QSO.</translation>
@@ -16195,19 +16102,9 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <translation>1 diena (vecākās rindas uz arhīvu)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>%1 days</source>
-        <translation>%1 dienas</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
         <source>Keep in the archive</source>
         <translation>Glabāt arhīvā</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>Forever</source>
-        <translation>Uz visiem laikiem</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
@@ -16605,6 +16502,11 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <translation>MSHV neizdevās palaist: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekoderis trīsdesmit sekunžu laikā nepabeidza startēšanas rokasspiedienu.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Remove</source>
         <translation>Noņemt</translation>
@@ -16672,6 +16574,88 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
     <message>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>Pulksteņa korekcija noņemta: NBMODES izmanto datora laiku, kāds tas ir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Vairākas atbildes uz manu CQ: vispirms jauns DXCC, tad šajā joslā jauns DXCC, tad šajā joslā vēl nestrādāts izsaukuma signāls; vienādības gadījumā vistālākā stacija. Ar ieslēgtu Multi Answer darbojas kā «CQ: First».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: noņemt īsus impulsu traucējumus no I/Q (Linrad stilā)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Pirms audio iegūšanas noņem īsus impulsus (aizdedze, atmosfēras izlādes), kas ievērojami pārsniedz trokšņu līmeni; skartais posms tiek savienots, nevis nonullēts. Spēcīgi signāli netiek aizskarti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Trokšņu slāpētājs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>audio ieeja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>audio izeja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>galvene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>mape %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>saīsināta pakotne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>ceļš ir pārāk garš</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>neatļauts ceļš: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>nederīgi dati: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>nevar ierakstīt %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>tukša pakotne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>trūkst bin/nbmodes.exe</translation>
     </message>
 </context>
 <context>
@@ -22621,24 +22605,6 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>Jauda</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>Radio RF jauda caur CAT. NBMODES to maina tikai tad, kad tu pārvieto šo slīdni.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>Radio RF jauda</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -24162,10 +24128,8 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC datums GGGGMMDD, pēc izvēles ar hhmmss; atdalītāji tiek ignorēti.
-Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC datums GGGGMMDD, pēc izvēles ar hhmmss; atdalītāji tiek ignorēti. Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -24176,6 +24140,13 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>Nav atlasīts neviens QSO: sūtīt visus %1 žurnāla QSO uz %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC datums GGGGMMDD, pēc izvēles ar hhmmss; atdalītāji tiek ignorēti.
+Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation>
     </message>
 </context>
 <context>
@@ -25852,6 +25823,24 @@ no Costantino IC8TEM</translation>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Jauda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Radio RF jauda caur CAT. NBMODES to maina tikai tad, kad tu pārvieto šo slīdni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Radio RF jauda</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -25892,6 +25881,9 @@ no Costantino IC8TEM</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: jauns DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

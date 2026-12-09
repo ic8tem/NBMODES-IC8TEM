@@ -6029,63 +6029,6 @@ Fejl(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>lydindgang</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>lydudgang</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>filhoved</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>mappe %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>afkortet pakke</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>stien er for lang</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>sti ikke tilladt: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>ugyldige data i %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>kan ikke skrive %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>tom pakke</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>bin/nbmodes.exe mangler</translation>
-    </message>
-    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   by K1JT</translation>
     </message>
@@ -11582,21 +11525,6 @@ Kilden blev åbnet skrivebeskyttet.</translation>
         <translation>Lydforstærkning</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart: fjern kort impulsstøj fra I/Q (Linrad-stil)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>Fjerner korte impulser (tænding, atmosfæriske udladninger) der ligger langt over støjgulvet, før lyden udledes; det ramte stykke udfyldes, nulstilles ikke. Stærke signaler berøres ikke.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>Støjudtager</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA-tilstand</translation>
@@ -12463,7 +12391,7 @@ Logudtræk: onsdagens QSO&apos;er i din ADIF-log og i ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
         <source>Shift+F6</source>
-        <translation type="vanished">Shift+F6</translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
@@ -14095,8 +14023,8 @@ Skift CQ: Ingen til en anden indstilling.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>Dekoderen fuldførte ikke sit opstartshandshake inden for tredive sekunder.</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>Dekoderen fuldførte ikke sit opstartshandshake inden for fem sekunder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -15126,16 +15054,6 @@ oven i WSPR-delbåndene.</translation>
         <location filename="../widgets/mainwindow.cpp" line="1738"/>
         <source>CQ: Min dB</source>
         <translation>CQ: Min. dB</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Flere svar på mit CQ: først et nyt DXCC, derefter et nyt DXCC på dette bånd, derefter et kaldesignal, der endnu ikke er kørt på dette bånd; ved lighed den fjerneste station. Med Multi Answer slået til virker det som «CQ: Første».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
@@ -16833,11 +16751,6 @@ Klik: vælg · højreklik: svar nu, fjern</translation>
         <translation>Contest</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3982"/>
-        <source>Shift+F6</source>
-        <translation>Shift+F6</translation>
-    </message>
-    <message>
         <source>About WSJT-X™</source>
         <translation>Om WSJT-X™</translation>
     </message>
@@ -17316,11 +17229,6 @@ Der er aldrig et gennemsnit mellem forskellige ping eller perioder.</translation
         <translation>Jagt W&amp;&amp;P+-indstillinger…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
-        <source>Hunt W&amp;&amp;P+</source>
-        <translation>Jagt W&amp;&amp;P+</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Standard settings</source>
         <translation>Standardindstillinger</translation>
@@ -17438,12 +17346,6 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <translation>Vil du have ADIF-udtrækket af loggen til indsendelse?</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
-        <source>FT8 Activity</source>
-        <translation>FT8 Activity</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>Loggen har ingen QSO&apos;er fra FT8 Activity-aftenen.</translation>
@@ -17489,19 +17391,9 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <translation>1 dag (ældre linjer arkiveres)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>%1 days</source>
-        <translation>%1 dage</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
         <source>Keep in the archive</source>
         <translation>Behold i arkivet</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
-        <source>Forever</source>
-        <translation>For altid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="1"/>
@@ -17899,6 +17791,11 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <translation>MSHV kunne ikke startes: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekoderen fuldførte ikke sit opstartshandshake inden for tredive sekunder.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Remove</source>
         <translation>Fjern</translation>
@@ -17966,6 +17863,88 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
     <message>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>Urkorrektion fjernet: NBMODES bruger pc-tiden, som den er</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Flere svar på mit CQ: først et nyt DXCC, derefter et nyt DXCC på dette bånd, derefter et kaldesignal, der endnu ikke er kørt på dette bånd; ved lighed den fjerneste station. Med Multi Answer slået til virker det som «CQ: Første».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: fjern kort impulsstøj fra I/Q (Linrad-stil)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Fjerner korte impulser (tænding, atmosfæriske udladninger) der ligger langt over støjgulvet, før lyden udledes; det ramte stykke udfyldes, nulstilles ikke. Stærke signaler berøres ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Støjudtager</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>lydindgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>lydudgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>filhoved</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>mappe %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>afkortet pakke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>stien er for lang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>sti ikke tilladt: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>ugyldige data i %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>kan ikke skrive %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>tom pakke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>bin/nbmodes.exe mangler</translation>
     </message>
 </context>
 <context>
@@ -24210,24 +24189,6 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>Effekt</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>Radioens RF-effekt via CAT. NBMODES ændrer den kun, når du flytter denne skyder.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>Radioens RF-effekt</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -25751,10 +25712,8 @@ En kopi af loggen gemmes.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC-dato ÅÅÅÅMMDD, eventuelt efterfulgt af hhmmss; skilletegn ignoreres.
-Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC-dato ÅÅÅÅMMDD, eventuelt efterfulgt af hhmmss; skilletegn ignoreres. Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -25765,6 +25724,13 @@ Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translati
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>Ingen QSO valgt: send alle %1 QSO&apos;er i loggen til %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC-dato ÅÅÅÅMMDD, eventuelt efterfulgt af hhmmss; skilletegn ignoreres.
+Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translation>
     </message>
 </context>
 <context>
@@ -27440,6 +27406,24 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Radioens RF-effekt via CAT. NBMODES ændrer den kun, når du flytter denne skyder.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Radioens RF-effekt</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -27480,6 +27464,9 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: nyt DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>

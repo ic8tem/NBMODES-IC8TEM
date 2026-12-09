@@ -6166,71 +6166,6 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
-        <source>Callsign info…</source>
-        <translation>Info nominativo…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
-        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
-        <translation>DXCC, zone, distanza e QSO nel log del nominativo DX (in grassetto ciò che è nuovo) e dati di QRZ.com</translation>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
-        <source>audio input</source>
-        <translation>ingresso audio</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
-        <source>audio output</source>
-        <translation>uscita audio</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
-        <source>header</source>
-        <translation>intestazione</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
-        <source>folder %1</source>
-        <translation>cartella %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
-        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
-        <source>truncated package</source>
-        <translation>pacchetto troncato</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
-        <source>path too long</source>
-        <translation>percorso troppo lungo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
-        <source>path not allowed: %1</source>
-        <translation>percorso non ammesso: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
-        <source>invalid data in %1</source>
-        <translation>dati non validi in %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
-        <source>cannot write %1</source>
-        <translation>scrittura di %1 non riuscita</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
-        <source>empty package</source>
-        <translation>pacchetto vuoto</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
-        <source>bin/nbmodes.exe missing</source>
-        <translation>manca bin/nbmodes.exe</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.cpp" line="10150"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
         <translation>Doppio clic: inizia i QSO col Tx1 (suo nominativo, mio nominativo e mio locatore) o direttamente col rapporto (Tx2). Con nominativi composti o non standard il Tx1 non si può saltare.</translation>
@@ -10994,16 +10929,6 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>CQ: dB minimi</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
-        <source>CQ: DXCC+Dist</source>
-        <translation>CQ: DXCC+Dist</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
-        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation>Più risposte al mio CQ: prima un DXCC nuovo, poi un DXCC nuovo su questa banda, poi un nominativo non ancora lavorato su questa banda; a parità la stazione più lontana. Con il Multi Answer acceso vale come «il primo».</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
@@ -11404,10 +11329,9 @@ Cambia &quot;CQ: nessuno&quot; in un&apos;altra opzione.</translation>
         <translation>Messaggi standard</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12165"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
         <source>Fox queue</source>
-        <translation>Coda Fox</translation>
+        <translation>Coda del Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12166"/>
@@ -14169,8 +14093,8 @@ NBMODES può spegnerlo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e le altre rad
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
-        <translation>Il decoder non ha completato l&apos;avvio entro trenta secondi.</translation>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>Il decoder non ha completato l&apos;avvio entro cinque secondi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
@@ -15704,26 +15628,6 @@ Controlla l&apos;antenna</translation>
         <translation>Tolto dai Ricercati: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
-        <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
-        <translation>Chiama da solo un Ricercato quando fa CQ (solo con Abilita TX già acceso e nessun QSO in corso)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
-        <source>Wanted auto-call: no answer, back to CQ</source>
-        <translation>Chiamata automatica Ricercati: nessuna risposta, torno al CQ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
-        <source>Wanted auto-call: no answer, Tx off</source>
-        <translation>Chiamata automatica Ricercati: nessuna risposta, TX spenta</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
-        <source>Wanted auto-call: calling %1</source>
-        <translation>Chiamata automatica Ricercati: chiamo %1</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
         <source>Wanted (W&amp;P)</source>
         <translation>Ricercati (W&amp;P)</translation>
@@ -17073,21 +16977,6 @@ Controlla l&apos;antenna</translation>
         <translation>Guadagno audio</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
-        <translation>NB-smart: togli i disturbi impulsivi brevi dall&apos;I/Q (stile Linrad)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation>Toglie gli impulsi brevi (accensioni, scariche) molto sopra il rumore di fondo prima di ricavare l&apos;audio; il tratto colpito viene raccordato, non azzerato. I segnali forti non vengono toccati.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
-        <source>Noise blanker</source>
-        <translation>Noise blanker</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Stato LNA</translation>
@@ -17688,66 +17577,6 @@ Controlla l&apos;antenna</translation>
         <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer attivo&lt;/b&gt; · in coda &lt;b&gt;%1&lt;/b&gt; · QSO in questa sessione %2 · 1 slot (limiti di LZ2HV, FT8 Activity o 1 scelto)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>Automatic Hound when a Fox is heard</source>
-        <translation>Hound automatico quando si sente un Fox</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
-        <translation>In FT8 normale, quando si decodifica il Fox di una DXpedition (messaggi composti «RR73;») passa in Hound senza cambiare la frequenza della radio, mostra la coda del Fox con la mia posizione stimata e torna all&apos;FT8 normale finito il QSO col Fox o quando il Fox non si sente più. Il TX non viene mai abilitato da solo.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
-        <translation>Coda del Fox stimata dalle decodifiche: stazioni che chiamano il Fox nell&apos;ultimo minuto, il mio posto tra loro (da quando ho cominciato a chiamare), ritmo dei QSO del Fox negli ultimi 5 minuti. Il Fox non trasmette la sua coda vera.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>Fox queue</source>
-        <translation>Coda del Fox</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
-        <translation>Si sente il Fox %1: modo Hound automatico. Il TX resta spento: doppio clic sul Fox per chiamarlo.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>QSO with Fox %1 complete: back to normal FT8.</source>
-        <translation>QSO col Fox %1 completato: ritorno all&apos;FT8 normale.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>Fox %1 no longer heard: back to normal FT8.</source>
-        <translation>Il Fox %1 non si sente più: ritorno all&apos;FT8 normale.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>Fox %1: %2 calling</source>
-        <translation>Fox %1: %2 in chiamata</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>, me ~#%1</source>
-        <translation>, io ~%1°</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>, me ~#%1 if I call now</source>
-        <translation>, io ~%1° se chiamo ora</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>, %1 QSO/min</source>
-        <translation>, %1 QSO/min</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
-        <source>, wait ~%1 min</source>
-        <translation>, attesa ~%1 min</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
         <source>Who hears me (PSK Reporter)…</source>
         <translation>Chi mi ascolta (PSK Reporter)…</translation>
@@ -18007,21 +17836,6 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>NBMODES manual…</source>
         <translation>Manuale NBMODES…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
-        <translation>Chi mi chiama nell&apos;ultimo periodo: clic su una riga per rispondere (come il doppio clic in Attività di banda)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Stations calling me under the TX box</source>
-        <translation>Chi mi chiama sotto il riquadro TX</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
-        <translation>Sotto «TX 00/30»: le righe di chi mi chiama nell&apos;ultimo periodo, clic = rispondo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -18782,6 +18596,193 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Monitor off</source>
         <translation>Monitor spento</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Il decoder non ha completato l&apos;avvio entro trenta secondi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
+        <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
+        <translation>Chiama da solo un Ricercato quando fa CQ (solo con Abilita TX già acceso e nessun QSO in corso)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, back to CQ</source>
+        <translation>Chiamata automatica Ricercati: nessuna risposta, torno al CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, Tx off</source>
+        <translation>Chiamata automatica Ricercati: nessuna risposta, TX spenta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: calling %1</source>
+        <translation>Chiamata automatica Ricercati: chiamo %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Più risposte al mio CQ: prima un DXCC nuovo, poi un DXCC nuovo su questa banda, poi un nominativo non ancora lavorato su questa banda; a parità la stazione più lontana. Con il Multi Answer acceso vale come «il primo».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Hound automatico quando si sente un Fox</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
+        <translation>In FT8 normale, quando si decodifica il Fox di una DXpedition (messaggi composti «RR73;») passa in Hound senza cambiare la frequenza della radio, mostra la coda del Fox con la mia posizione stimata e torna all&apos;FT8 normale finito il QSO col Fox o quando il Fox non si sente più. Il TX non viene mai abilitato da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
+        <translation>Coda del Fox stimata dalle decodifiche: stazioni che chiamano il Fox nell&apos;ultimo minuto, il mio posto tra loro (da quando ho cominciato a chiamare), ritmo dei QSO del Fox negli ultimi 5 minuti. Il Fox non trasmette la sua coda vera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
+        <translation>Si sente il Fox %1: modo Hound automatico. Il TX resta spento: doppio clic sul Fox per chiamarlo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>QSO with Fox %1 complete: back to normal FT8.</source>
+        <translation>QSO col Fox %1 completato: ritorno all&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 no longer heard: back to normal FT8.</source>
+        <translation>Il Fox %1 non si sente più: ritorno all&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1: %2 calling</source>
+        <translation>Fox %1: %2 in chiamata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1</source>
+        <translation>, io ~%1°</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1 if I call now</source>
+        <translation>, io ~%1° se chiamo ora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, %1 QSO/min</source>
+        <translation>, %1 QSO/min</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, wait ~%1 min</source>
+        <translation>, attesa ~%1 min</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>Callsign info…</source>
+        <translation>Info nominativo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
+        <translation>DXCC, zone, distanza e QSO nel log del nominativo DX (in grassetto ciò che è nuovo) e dati di QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
+        <translation>Chi mi chiama nell&apos;ultimo periodo: clic su una riga per rispondere (come il doppio clic in Attività di banda)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me under the TX box</source>
+        <translation>Chi mi chiama sotto il riquadro TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
+        <translation>Sotto «TX 00/30»: le righe di chi mi chiama nell&apos;ultimo periodo, clic = rispondo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: togli i disturbi impulsivi brevi dall&apos;I/Q (stile Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Toglie gli impulsi brevi (accensioni, scariche) molto sopra il rumore di fondo prima di ricavare l&apos;audio; il tratto colpito viene raccordato, non azzerato. I segnali forti non vengono toccati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Noise blanker</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>ingresso audio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>uscita audio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>intestazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>cartella %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>pacchetto troncato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>percorso troppo lungo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>percorso non ammesso: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>dati non validi in %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>scrittura di %1 non riuscita</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>pacchetto vuoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>manca bin/nbmodes.exe</translation>
     </message>
 </context>
 <context>
@@ -20718,11 +20719,6 @@ Errore(%2): %3</translation>
         <translation>TCI non è riuscito a impostare la freq RX</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
-        <source>TCI connection lost during transmission: transmission stopped</source>
-        <translation>Collegamento TCI perso durante la trasmissione: trasmissione fermata</translation>
-    </message>
-    <message>
         <source>TCI failed set mode</source>
         <translation type="vanished">TCI non è riuscito a impostare la modalità</translation>
     </message>
@@ -20775,6 +20771,11 @@ Errore(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
         <translation>TCI: split non disattivato</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
+        <source>TCI connection lost during transmission: transmission stopped</source>
+        <translation>Collegamento TCI perso durante la trasmissione: trasmissione fermata</translation>
     </message>
 </context>
 <context>
@@ -25126,24 +25127,6 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
 </context>
 <context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>Potenza</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>Potenza RF della radio via CAT. NBMODES la cambia solo quando muovi questo cursore.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>Potenza RF della radio</translation>
-    </message>
-</context>
-<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
@@ -25259,139 +25242,6 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
         <translation>Le colonne seguono l&apos;ordine in cui intervengono i decoder (1°, 2°…): multithread = BP+OSD (JTDX), poi superldpc (Decodium) se BP e OSD falliscono, poi SD (MSHV), poi FT8S (JTDX, solo in QSO). In QSO, SD e FT8S fanno anche un primo controllo veloce sul segnale del DX. Le colonne del decoder non in uso stanno a destra, con «—».</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::CallInfo</name>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>Callsign info</source>
-        <translation>Info nominativo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>From cty.dat and the log (new in bold)</source>
-        <translation>Da cty.dat e dal log (in grassetto ciò che è nuovo)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>No DX call</source>
-        <translation>Nessun nominativo DX</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>not configured</source>
-        <translation>non configurato</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>searching…</source>
-        <translation>ricerca…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>new</source>
-        <translation>nuovo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>never worked</source>
-        <translation>mai collegato</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>new on %1</source>
-        <translation>nuovo su %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>DXCC</source>
-        <translation>DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>not found in cty.dat</source>
-        <translation>non trovato in cty.dat</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Continent</source>
-        <translation>Continente</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>CQ zone</source>
-        <translation>Zona CQ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>ITU zone</source>
-        <translation>Zona ITU</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Locator</source>
-        <translation>Locatore</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Callsign</source>
-        <translation>Nominativo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Distance, azimuth</source>
-        <translation>Distanza, azimut</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>(from the DXCC centre)</source>
-        <translation>(dal centro del DXCC)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>QSOs in the log</source>
-        <translation>QSO nel log</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Last QSO</source>
-        <translation>Ultimo QSO</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Bands</source>
-        <translation>Bande</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Modes</source>
-        <translation>Modi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Name (log)</source>
-        <translation>Nome (log)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Not found on QRZ.com</source>
-        <translation>Non trovato su QRZ.com</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Name</source>
-        <translation>Nome</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Address</source>
-        <translation>Indirizzo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>E-mail</source>
-        <translation>E-mail</translation>
     </message>
 </context>
 <context>
@@ -26856,10 +26706,8 @@ Resta una copia del log.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
-Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>Data UTC AAAAMMGG, eventualmente seguita da hhmmss; i separatori non contano.
-In rosso se non è una data valida: in quel caso non si filtra niente</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Data UTC AAAAMMGG, eventualmente seguita da hhmmss; i separatori non contano. In rosso se non è una data valida: in quel caso non si filtra niente</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -26870,6 +26718,13 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
         <translation>Nessun QSO selezionato: inviare tutti i %1 QSO del log a %2?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Data UTC AAAAMMGG, eventualmente seguita da hhmmss; i separatori non contano.
+In rosso se non è una data valida: in quel caso non si filtra niente</translation>
     </message>
 </context>
 <context>
@@ -28552,6 +28407,157 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
 </context>
 <context>
+    <name>nbm::CallInfo</name>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Callsign info</source>
+        <translation>Info nominativo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>From cty.dat and the log (new in bold)</source>
+        <translation>Da cty.dat e dal log (in grassetto ciò che è nuovo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>No DX call</source>
+        <translation>Nessun nominativo DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>non configurato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>searching…</source>
+        <translation>ricerca…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new</source>
+        <translation>nuovo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>mai collegato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>nuovo su %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>non trovato in cty.dat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation>Continente</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>CQ zone</source>
+        <translation>Zona CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>ITU zone</source>
+        <translation>Zona ITU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>Distanza, azimut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(dal centro del DXCC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>QSO nel log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>Ultimo QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Bands</source>
+        <translation>Bande</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Modi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Nome (log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>Non trovato su QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Potenza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Potenza RF della radio via CAT. NBMODES la cambia solo quando muovi questo cursore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Potenza RF della radio</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DxccAlert</name>
     <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
@@ -28592,6 +28598,9 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: DXCC nuovo</translation>
+    </message>
+</context>
+<context>
     <name>nbm::Call3Updater</name>
     <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
