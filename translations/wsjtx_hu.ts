@@ -16670,6 +16670,93 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>A sávon már forgalmazott állomásoknak is válaszol (ki = A sávon korábban forgalmazott állomások figyelmen kívül hagyása)</translation>
+        <source>Slots in use of the slots allowed · stations in the queue · power of each slot</source>
+        <translation>Használt slotok a megengedettből · állomások a sorban · teljesítmény slotonként</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer on/off (also in ☰)</source>
+        <translation>Multi Answer be/ki (a ☰ menüben is)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Kikapcsolva. Itt vagy a ☰ › Multi Answer alatt kapcsold be: ez a kártya ekkor az adási slotokat és a hívóid sorát mutatja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Step</source>
+        <translation>Lépés</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tries</source>
+        <translation>Próbák</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations in QSO, one per transmit slot · right click: close, repeat, back to the queue</source>
+        <translation>QSO-ban lévő állomások, adási slotonként egy · jobb klikk: lezár, ismétel, vissza a sorba</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QUEUE</source>
+        <translation>SOR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who calls me, in the order of the options · double click: answer now · Ctrl+click: remove · right click: menu</source>
+        <translation>Akik hívnak, a beállítások szerinti sorrendben · dupla klikk: válasz most · Ctrl+klikk: eltávolít · jobb klikk: menü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>double click = answer now · Ctrl+click = remove · right click: close, repeat</source>
+        <translation>dupla klikk = válasz most · Ctrl+klikk = eltávolít · jobb klikk: lezár, ismétel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>T/R period: red = transmitting, green = my transmit period, grey = receive</source>
+        <translation>T/R periódus: piros = adás, zöld = saját adási periódus, szürke = vétel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Decodes in the last period</source>
+        <translation>Dekódolások az utolsó periódusban</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sound card in use for receiving</source>
+        <translation>Vételre használt hangkártya</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer slots</source>
+        <translation>Multi Answer slotok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
+        <translation>%1/%2 slot · sor %3 · %4 dB/slot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spectrum · %1</source>
+        <translation>Spektrum · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>compact view</source>
+        <translation>kompakt nézet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Transmitting</source>
+        <translation>Adás</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Monitor off</source>
+        <translation>Monitor ki</translation>
     </message>
 </context>
 <context>

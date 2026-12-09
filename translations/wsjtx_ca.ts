@@ -16857,6 +16857,93 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Respon també a les estacions ja treballades en aquesta banda (apagat = Ignora les estacions treballades abans a la banda)</translation>
+        <source>Slots in use of the slots allowed · stations in the queue · power of each slot</source>
+        <translation>Slots en ús dels permesos · estacions a la cua · potència de cada slot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer on/off (also in ☰)</source>
+        <translation>Multi Answer engegat/aturat (també al ☰)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Aturat. Engega&apos;l aquí o des de ☰ › Multi Answer: aquesta targeta mostrarà els slots de transmissió i la cua de qui et crida.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Step</source>
+        <translation>Pas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tries</source>
+        <translation>Intents</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations in QSO, one per transmit slot · right click: close, repeat, back to the queue</source>
+        <translation>Estacions en QSO, una per slot de transmissió · clic dret: tancar, repetir, tornar a la cua</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QUEUE</source>
+        <translation>CUA</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who calls me, in the order of the options · double click: answer now · Ctrl+click: remove · right click: menu</source>
+        <translation>Qui em crida, en l&apos;ordre de les opcions · doble clic: respon ara · Ctrl+clic: treu · clic dret: menú</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>double click = answer now · Ctrl+click = remove · right click: close, repeat</source>
+        <translation>doble clic = respon ara · Ctrl+clic = treu · clic dret: tancar, repetir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>T/R period: red = transmitting, green = my transmit period, grey = receive</source>
+        <translation>Període T/R: vermell = transmetent, verd = el meu període de transmissió, gris = recepció</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Decodes in the last period</source>
+        <translation>Descodificacions de l&apos;últim període</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sound card in use for receiving</source>
+        <translation>Targeta de so usada per rebre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer slots</source>
+        <translation>slots Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
+        <translation>%1/%2 slots · cua %3 · %4 dB/slot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spectrum · %1</source>
+        <translation>Espectre · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>compact view</source>
+        <translation>vista compacta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Transmitting</source>
+        <translation>Transmetent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Monitor off</source>
+        <translation>Monitor aturat</translation>
     </message>
 </context>
 <context>

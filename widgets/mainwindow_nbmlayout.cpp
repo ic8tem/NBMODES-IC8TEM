@@ -182,6 +182,7 @@
 #include "NbmMshvImport.hpp"
 #include <QTableWidget>
 #include <QHeaderView>
+#include <QTreeWidget>
 #include <QInputDialog>
 #include <QPlainTextEdit>
 #include <QTcpSocket>
@@ -475,10 +476,8 @@ struct MainWindow::NbmMockup
   QVBoxLayout * leftLayout {nullptr};
   QVBoxLayout * asideLayout {nullptr};
   QHBoxLayout * bigRow {nullptr};
-  // IC8TEM-Claude (7/12, bozzetto approvato della vista compatta): i sei pulsanti grandi in una griglia 2x3
+  // IC8TEM-Claude (7/12): Tune con la tendina della durata in un widget proprio (la griglia 2x3 della v4 non c'e' piu', voce 60)
   QPointer<QWidget> tuneW;                  // Tune con la tendina della durata, in un widget proprio
-  QPointer<QWidget> bigGrid;                // griglia della vista compatta (vuota fuori dalla vista)
-  QList<QPair<QPointer<QWidget>, int>> bigRowPlaces;   // pulsante -> posto nella riga, per rimetterlo
   QHBoxLayout * volRow {nullptr};
   QPointer<QWidget> qsoTop;
   QPointer<QScrollArea> qsoScroll;          // IC8TEM-Claude (4/12, layout 1.3.13): parte alta della scheda, scorre in verticale
@@ -662,6 +661,42 @@ struct MainWindow::NbmMockup
   QList<QPointer<QWidget>> jtdxOwn;        // fasi 2-3: comandi nuovi della vista (si cancellano uscendo)
   QList<std::function<void ()>> jtdxSyncs; // li riallinea all'impostazione che comandano
   QPointer<QTimer> jtdxSyncTimer;
+  // IC8TEM-Claude (8/12, voce 60, G19, bozzetto Istanze-compatte-approvato, IC8TEM: «quale delle due e' piu'
+  // compatta?» -> questa): corpo della vista compatta. La scheda dei comandi sparisce; i suoi widget vengono
+  // prestati (come nella vista JTDX) alla colonna destra stretta e tornano al loro posto uscendo
+  bool g19 {false};                        // colonna destra G19 applicata (compatta e non WSPR)
+  QList<Borrowed> g19Borrowed;
+  QPointer<QWidget> g19Side;               // DX Call/Locatore, Tx1-Tx6 su due colonne, 8 pulsanti
+  QPointer<QPushButton> g19Auto;           // «Auto» = Auto Seq come pulsante
+  int g19RhStretch {-1};                   // stretch di Frequenza RX prima della vista
+  QSize g19RightMin, g19RightMax;
+  int g19BandMin {-1};                     // minimo di Attivita' di banda prima della vista (mezzo schermo 1366: 150 px)
+  QString g19LhCols;
+  // scheda Multi Answer della vista compatta
+  QPointer<QWidget> maCard;
+  QPointer<QWidget> maBox;                 // contenitore di maCard nella colonna G19 (NbmNoHfwBox)
+  QPointer<QCheckBox> maSwitch;
+  QPointer<QLabel> maState;                // «3/3 slot · coda 2 · −4,8 dB/slot»
+  QPointer<QLabel> maOffText;
+  QPointer<QTreeWidget> maSlots;
+  QPointer<QLabel> maQueueHead;
+  QPointer<QTreeWidget> maQueue;
+  QPointer<QLabel> maFoot;
+  // fascia in basso: periodo, Ricezione, modo · profondita', decodifiche, scheda audio
+  QPointer<QWidget> compactFoot;
+  QPointer<QProgressBar> footPeriod;
+  QPointer<QLabel> footState;
+  QPointer<QLabel> footMode;
+  QPointer<QLabel> footCount;
+  QPointer<QLabel> footAudio;
+  QPointer<QProgressBar> compactLevel;     // barretta del livello accanto a Filtri
+  QPointer<QLabel> compactLevelDb;
+  // titolo, icona (barra di Windows) e finestra Spettro nel colore dell'istanza
+  QString savedTitle;
+  QIcon savedIcon;
+  QString savedGraphTitle;
+  QIcon savedGraphIcon;
+  bool titleSaved {false};
 };
 
 namespace
@@ -1170,6 +1205,41 @@ namespace
     return l;
   }
 
+  // IC8TEM-Claude (9/12, voce 60): contenitore che non passa l'«altezza per larghezza» dei testi a capo che
+  // contiene. Senza, la colonna destra della vista compatta dava a Multi Answer tutta la sua altezza e
+  // schiacciava DX Call, Tx1-Tx6 e i pulsanti sotto il loro minimo (pulsanti sopra Tx3-Tx6).
+  class NbmNoHfwBox final : public QWidget
+  {
+  public:
+    using QWidget::QWidget;
+    bool hasHeightForWidth () const override {return false;}
+    int heightForWidth (int) const override {return -1;}
+  };
+
+  // IC8TEM-Claude (9/12, voce 60): riquadro rosso degli errori senza «altezza per larghezza» verso la colonna:
+  // la sua altezza vera la mette nbmFitMainArrangement (minimo = heightForWidth alla larghezza della colonna).
+  // Con l'altezza per larghezza attiva la colonna sinistra dava al divisore meno del suo minimo (13 px nella
+  // vista compatta: pulsanti sopra Tx3-Tx6). heightForWidth resta quella di QLabel.
+  class NbmBannerLabel final : public QLabel
+  {
+  public:
+    using QLabel::QLabel;
+    bool hasHeightForWidth () const override {return false;}
+  protected:
+    // altezza = quella vera del testo alla larghezza attuale (testo nuovo o larghezza cambiata), messa dopo il
+    // disegno; fissa anche il massimo, se no lo spazio che avanza nella colonna finiva qui (vista JTDX)
+    void paintEvent (QPaintEvent * e) override
+    {
+      QLabel::paintEvent (e);
+      int const h = heightForWidth (width ());
+      if (h > 0 && (h != minimumHeight () || h != maximumHeight ()))
+        QTimer::singleShot (0, this, [this] {
+            int const hh = heightForWidth (width ());
+            if (hh > 0 && (hh != minimumHeight () || hh != maximumHeight ())) setFixedHeight (hh);
+          });
+    }
+  };
+
   // Layout (bozzetto approvato 3/12): card comprimibili. Il titolo diventa cliccabile con una
   // freccia; il clic apre/chiude il widget di contenuto. Lo stato si ricorda in NBM/Collapsed/<key>.
   class NbmCardToggle final : public QObject
@@ -1399,7 +1469,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // riquadro rosso degli errori (scheda audio, porte COM, CAT): resta finche' non si chiude
   {
-    auto * err = new QLabel {left};
+    auto * err = new NbmBannerLabel {left};
     err->setObjectName ("nbmErrorBanner");
     err->setWordWrap (true);
     err->setTextFormat (Qt::RichText);
@@ -4147,7 +4217,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   }
 
   if (qEnvironmentVariableIsSet ("NBM_LAYOUT_DEBUG"))
-    QTimer::singleShot (12000, this, [this] {
+    QTimer::singleShot (qEnvironmentVariableIntValue ("NBM_LAYOUT_DEBUG") > 1000 ? qEnvironmentVariableIntValue ("NBM_LAYOUT_DEBUG") : 12000, this, [this] {
         auto dump = [] (char const * n, QWidget * w) {
             if (w) LOG_INFO ("LAYOUTDBG " << n << " h=" << w->height () << " min=" << w->minimumSizeHint ().height ()
                              << " hint=" << w->sizeHint ().height () << " max=" << w->maximumHeight ());
@@ -4169,6 +4239,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         dump ("bottomScroll", m_nbmMock->bottomScroll);   // IC8TEM-Claude (4/12, layout 1.3.13)
         dump ("bottom", m_nbmMock->bottomW);
         dump ("window", this);
+        LOG_INFO ("LAYOUTDBG finestra minimumSize " << minimumSize ().height () << " layout min " << (layout () ? layout ()->minimumSize ().height () : -1)
+                  << " centrale min " << centralWidget ()->minimumSizeHint ().height () << " h " << centralWidget ()->height ());
+        // IC8TEM-Claude (9/12, voce 60): colonna destra della vista compatta G19, pezzo per pezzo
+        for (auto * l : {static_cast<QLayout *> (m_nbmMock->rightLayout), m_nbmMock->g19Side ? m_nbmMock->g19Side->layout () : nullptr})
+          if (l)
+            for (int i = 0; i < l->count (); ++i)
+              if (auto * it = l->itemAt (i))
+                LOG_INFO ("LAYOUTDBG G19 " << (l == m_nbmMock->rightLayout ? "colonna." : "lato.") << i << " "
+                          << (it->widget () ? it->widget ()->objectName () : QString {"-"}) << " vuoto=" << it->isEmpty ()
+                          << " y=" << it->geometry ().y () << " h=" << it->geometry ().height () << " min=" << it->minimumSize ().height ()
+                          << " hfw=" << it->hasHeightForWidth ());
         // IC8TEM-Claude (4/12, layout 1.3.13): larghezze minime delle righe dei comandi e dei volumi,
         // elemento per elemento (solo quelli visibili), per capire chi allarga la scheda
         std::function<void (QLayout *, QString const&, int)> rows = [&rows] (QLayout * l, QString const& path, int depth) {
@@ -4413,14 +4494,30 @@ void MainWindow::nbmApplyTooltips ()
                       : id == QLatin1String ("ft8") ? ui->actionFT8
                       : id == QLatin1String ("ft4") ? ui->actionFT4
                       : id == QLatin1String ("msk144") ? ui->actionMSK144 : nullptr;
+                  if (id == QLatin1String ("ma") && m_nbmMaAct) {m_nbmMaAct->setChecked (true); return;}   // voce 60: Multi Answer acceso
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
                 });
             grabAt = std::max (grabAt, 1000 + 2000 * int (views.size ()) + 3000);
+            grabAt += qEnvironmentVariableIntValue ("NBM_GRAB_EXTRA");   // voce 60: attesa in piu' (blocco dello stile)
           }
+        // IC8TEM-Claude (8/12, voce 60): dopo il cambio di vista la finestra si rimette alla misura della prova (uscendo
+        // dalla vista normale restava alta quanto il suo minimo) e lo Spettro largo uguale, alto NBM_GRAB_SPEC_H (350)
+        QTimer::singleShot (std::max (0, grabAt - 2500), this, [this, w, h, maxi] {
+            if (!maxi) resize (w, h);
+            if (m_wideGraph && qEnvironmentVariableIsSet ("NBM_GRAB_SPECTRUM"))
+              {
+                int const sh = qEnvironmentVariableIsSet ("NBM_GRAB_SPEC_H") ? qEnvironmentVariableIntValue ("NBM_GRAB_SPEC_H") : 350;
+                m_wideGraph->showNormal ();
+                m_wideGraph->resize (w, sh);
+              }
+          });
         QTimer::singleShot (grabAt, this, [this] {
             auto const file = qEnvironmentVariable ("NBM_GRAB");
             auto const ok = grab ().save (file);
+            // IC8TEM-Claude (8/12, voce 60): NBM_GRAB_SPECTRUM=<file.png> salva anche la finestra Spettro
+            if (m_wideGraph && qEnvironmentVariableIsSet ("NBM_GRAB_SPECTRUM") && m_wideGraph->isVisible ())
+              m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_GRAB_SPECTRUM"));
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
                       << (ok ? "" : " (errore)"));
           });
@@ -4588,7 +4685,7 @@ void MainWindow::nbmRefreshMockup ()
     bool const ma = m_nbmMaOn && !fox && !pileup;
     // IC8TEM-Claude (6/12, vista compatta): nella colonna destra la scheda c'e' solo quando serve; a Multi
     // Answer spento (FT8/FT4) il riquadro piccolo con l'interruttore
-    if (mk.listsInRight)
+    if (mk.listsInRight && !mk.g19)   // voce 60: con la colonna G19 decide nbmRefreshCompactMa
       {
         bool const any = fox || pileup || ma;
         bool moved = false;
@@ -4622,6 +4719,7 @@ void MainWindow::nbmRefreshMockup ()
       }
     if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }
+  nbmRefreshCompactMa ();   // IC8TEM-Claude (8/12, voce 60): scheda Multi Answer della vista compatta G19
   if (mk.statusCat)
     {
       bool const online = m_config.is_transceiver_online ();
@@ -4855,7 +4953,7 @@ void MainWindow::nbmSyncLowerPanel ()
   if (!m_nbmMock || !m_nbmMock->qsoCard) return;
   bool const want = ui->lower_panel_widget->isVisibleTo (this) || !ui->lower_panel_widget->isHidden ();
   m_nbmMock->qsoWant = want;
-  m_nbmMock->qsoCard->setVisible (want && !m_nbmMock->jtdxView);   // vista JTDX: la scheda resta nascosta (i comandi sono prestati)
+  m_nbmMock->qsoCard->setVisible (want && !m_nbmMock->jtdxView && !m_nbmMock->g19);   // vista JTDX e compatta G19: la scheda resta nascosta (i comandi sono prestati)
   ui->lower_panel_widget->hide ();
   nbmFitMainArrangementSoon ();   // IC8TEM-Claude (4/12, layout banda a tutta altezza): vista SWL
 }
@@ -5258,7 +5356,7 @@ void MainWindow::nbmBuildCompact ()
       // colorato solo per le istanze con nome (-r), per distinguere le finestre affiancate; l'istanza
       // senza nome non ha bordo
       bar->setStyleSheet (inst.isEmpty () ? QString {}
-                          : QStringLiteral ("QWidget#nbmCompactBar {border-top: 4px solid %1;}").arg (c));
+                          : QStringLiteral ("QWidget#nbmCompactBar {border-top: 3px solid %1;}").arg (c));
       if (m_nbmMock->compactInst)
         m_nbmMock->compactInst->setText (QStringLiteral ("<b style='color:%1'>●</b> <b>%2</b>").arg (c, inst.toHtmlEscaped ()));
     };
@@ -5354,6 +5452,24 @@ void MainWindow::nbmBuildCompact ()
         menu.exec (fb->mapToGlobal (pos));
       });
     l->addWidget (fb);
+    // IC8TEM-Claude (8/12, voce 60, IC8TEM: «il livello lo sposti affianco a filtri e riformuli compattando»):
+    // barretta del livello audio (colore dello stato: verde giusto, arancio e rosso troppo basso/alto) e i dB in piccolo
+    {
+      auto * lv = new QProgressBar {bar};
+      lv->setObjectName ("nbmCompactLevel");
+      lv->setRange (0, 90);
+      lv->setTextVisible (false);
+      lv->setFixedSize (64, 10);
+      lv->hide ();
+      l->addWidget (lv, 0, Qt::AlignVCenter);
+      mk.compactLevel = lv;
+      auto * db = new QLabel {bar};
+      db->setObjectName ("nbmMuted");
+      {QFont sf = db->font (); sf.setPointSizeF (sf.pointSizeF () * 0.85); db->setFont (sf);}
+      db->hide ();
+      l->addWidget (db);
+      mk.compactLevelDb = db;
+    }
     mk.compactFilter = fb;
     // IC8TEM-Claude (9/12, IC8TEM: «il pulsante locatori e dxcc lo metti nella vista compatta affianco a filtri»)
     {
@@ -5423,6 +5539,20 @@ void MainWindow::nbmBuildCompact ()
       // IC8TEM-Claude (7/12): carattere della vista compatta (MS Shell Dlg 2) acceso/spento con la vista
       applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
       nbmApplyCompact (on);
+      // IC8TEM-Claude (8/12, voce 60, G19): la prima volta lo Spettro va subito sotto la finestra, largo uguale e alto
+      // circa 350 px (bozzetto: finestra principale circa 950x640, Spettro circa 950x350); poi resta dove lo mette l'operatore
+      if (on && m_wideGraph && !m_settings->value ("NBM/Layout/CompactSpectrumPlaced", false).toBool ())
+        QTimer::singleShot (400, this, [this] {
+            if (!m_wideGraph || !m_nbmMock || !m_nbmMock->compactView) return;
+            QRect const avail = screen () ? screen ()->availableGeometry () : QRect {};
+            QRect const fg = frameGeometry ();
+            int const h = std::min (350, std::max (200, avail.isValid () ? avail.bottom () - fg.bottom () - 40 : 350));
+            m_wideGraph->showNormal ();
+            m_wideGraph->resize (width (), h);
+            m_wideGraph->move (fg.left (), fg.bottom () + 1);
+            m_settings->setValue ("NBM/Layout/CompactSpectrumPlaced", true);
+            LOG_INFO ("Vista compatta: Spettro messo sotto la finestra (" << width () << "x" << h << ")");
+          });
     });
   ui->menuView->addAction (act);
   addAction (act);   // la scorciatoia funziona anche con la barra dei menu nascosta
@@ -5438,6 +5568,7 @@ void MainWindow::nbmBuildCompact ()
       m_settings->setValue ("NBM/Instance/Color", c.name ());
       m_nbmMock->instColor = c;
       paint ();
+      if (m_nbmMock->compactView) nbmApplyInstanceLook (true);   // voce 60: icona e Spettro col colore nuovo
       LOG_INFO ("Colore dell'istanza scelto dall'operatore: " << c.name ().toStdString ());
     });
   ui->menuView->addAction (colorAct);
@@ -6194,6 +6325,7 @@ void MainWindow::nbmApplyCompact (bool on)
       mb->setVisible (!bar);
     }
   mk.compactBar->setVisible (bar);
+  if (auto * bl = mk.compactBar->layout ()) bl->setSpacing (on ? 6 : 10);   // voce 60: mezzo schermo, riga piu' fitta
   if (mk.compactMenuAct) mk.compactMenuAct->setEnabled (bar);   // fuori dalla vista il tasto resta libero
   // IC8TEM-Claude (8/12, vista JTDX): niente legenda e colonna destra stretta anche li' (la barra dei menu resta)
   if (mk.legendNormal) mk.legendNormal->setVisible (!bar && !mk.jtdxView && !mk.wspr);
@@ -6225,93 +6357,22 @@ void MainWindow::nbmApplyCompact (bool on)
   // IC8TEM-Claude (7/12, bozzetto approvato): Caccia W&P+ e ⚙ nel menu ☰, non sotto i comandi; pulsanti piu' vicini
   if (m_nbmHuntBtn) m_nbmHuntBtn->setVisible (!bar);
   if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->setVisible (!bar);
-  if (mk.bigRow) mk.bigRow->setSpacing (on ? 4 : 8);
-  // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «la vista compatta la voglio organizzata come vedi dalla
-  // foto»): i sei pulsanti grandi in una griglia 2x3 stretta (Abilita TX | Ferma TX, Monitor | Decodifica,
-  // Accorda | Stop) al posto della fila; uscendo dalla vista tornano nella fila, ognuno al suo posto
-  if (mk.bigRow && changed)
-    {
-      QList<QWidget *> const six {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton,
-                                  mk.tuneW.data (), ui->stopButton};
-      if (on && !six.contains (nullptr))
-        {
-          if (!mk.bigGrid)
-            {
-              mk.bigGrid = new QWidget {mk.qsoCard};
-              mk.bigGrid->setObjectName ("nbmBigGrid");
-              auto * g = new QGridLayout {mk.bigGrid};
-              g->setContentsMargins (0, 0, 0, 0);
-              g->setHorizontalSpacing (4);
-              g->setVerticalSpacing (4);
-            }
-          auto * g = static_cast<QGridLayout *> (mk.bigGrid->layout ());
-          mk.bigRowPlaces.clear ();
-          for (auto * w : six) mk.bigRowPlaces << qMakePair (QPointer<QWidget> {w}, mk.bigRow->indexOf (w));
-          for (int i = 0; i < six.size (); ++i)
-            {
-              bool const hidden = six[i]->isHidden ();
-              mk.bigRow->removeWidget (six[i]);
-              g->addWidget (six[i], i / 2, i % 2);
-              six[i]->setVisible (!hidden);
-            }
-          mk.bigRow->insertWidget (0, mk.bigGrid);   // il posto vero lo decide il blocco qui sotto
-          mk.bigGrid->show ();
-        }
-      else if (!on && mk.bigGrid && !mk.bigRowPlaces.isEmpty ())
-        {
-          mk.bigRow->removeWidget (mk.bigGrid);
-          if (mk.infoW && mk.infoW->layout ()) mk.infoW->layout ()->removeWidget (mk.bigGrid);
-          mk.bigGrid->hide ();
-          auto places = mk.bigRowPlaces;
-          std::sort (places.begin (), places.end (), [] (auto const& a, auto const& b) {return a.second < b.second;});
-          for (auto const& p : places)
-            if (p.first)
-              {
-                bool const hidden = p.first->isHidden ();
-                mk.bigGrid->layout ()->removeWidget (p.first);
-                mk.bigRow->insertWidget (std::max (0, std::min (p.second, mk.bigRow->count ())), p.first);
-                p.first->setVisible (!hidden);
-              }
-          mk.bigRowPlaces.clear ();
-        }
-      mk.bigRow->invalidate ();
-    }
-  // IC8TEM-Claude (8/12, bozzetto approvato v4, IC8TEM: «riformula la grafica della versione compatta»): nella
-  // vista compatta frequenza, orologio, «TX 00/30» e barra del periodo della scheda sono doppioni della fascia in
-  // alto: si nascondono e al loro posto (in cima al blocco a sinistra di Tx1-Tx6) va la griglia 2x3 dei pulsanti.
-  // I campi Tx1-Tx6 sono larghi quanto un messaggio e i volumi stanno in colonna alla loro destra
-  // (nbmSetCardCompact). In WSPR Tx1-Tx6 e il blocco non ci sono: la griglia resta sopra i volumi come prima.
+  // IC8TEM-Claude (8/12, voce 60, G19: IC8TEM ha scelto il bozzetto Istanze-compatte, il piu' compatto): la griglia
+  // 2x3 dei pulsanti e i Tx1-Tx6 stretti della v4 (voce 64) non servono piu': nella compatta la scheda dei comandi
+  // sparisce e i suoi widget vanno nella colonna destra (nbmApplyCompactSide). Resta solo la parte in comune con la
+  // disposizione MSHV: frequenza, orologio, «TX 00/30» e barra del periodo della scheda sono doppioni della fascia
+  if (mk.bigRow) mk.bigRow->setSpacing (8);
   {
-    bool const top = on && !mk.wspr && mk.infoW && mk.infoW->layout ();
-    if (mk.bigGrid && !mk.bigRowPlaces.isEmpty ())
-      {
-        auto * il = mk.infoW ? mk.infoW->layout () : nullptr;
-        bool const inTop = il && il->indexOf (mk.bigGrid) >= 0;
-        if (top != inTop)
-          {
-            bool const hidden = mk.bigGrid->isHidden ();
-            if (inTop) il->removeWidget (mk.bigGrid); else mk.bigRow->removeWidget (mk.bigGrid);
-            if (top) static_cast<QBoxLayout *> (il)->insertWidget (0, mk.bigGrid);
-            else mk.bigRow->insertWidget (0, mk.bigGrid);
-            mk.bigGrid->setVisible (!hidden);
-            mk.bigRow->invalidate ();
-          }
-      }
     auto * qso = mk.qsoCard.data ();
     QList<QWidget *> dup {ui->labDialFreq};
     if (qso)
       for (char const * n : {"nbmBigClock", "nbmTxBox", "nbmPeriodBar"})
         if (auto * w = qso->findChild<QWidget *> (QString::fromLatin1 (n))) dup << w;
-    // voce 67: nella disposizione MSHV i doppioni spariscono anche (la fascia li mostra), la griglia no
     bool const noDup = bar && !mk.wspr && mk.infoW && mk.infoW->layout ();
     for (auto * w : dup) if (w && w->isHidden () != noDup) w->setVisible (!noDup);
-    // campi Tx1-Tx6 stretti: un rapporto lungo («JL2TAW/P IC8TEM R-15») piu' cornice e tendina di Tx5
-    int const cap = top ? QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW/P IC8TEM R-15")) + 44
-                        : QWIDGETSIZE_MAX;
-    for (QWidget * t : std::initializer_list<QWidget *> {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6})
-      if (t) t->setMaximumWidth (cap);
-    if (mk.infoRowLayout) mk.infoRowLayout->setStretchFactor (ui->controls_stack_widget, top ? 0 : 1);
   }
+  nbmApplyCompactSide (on && !mk.wspr);
+  nbmApplyInstanceLook (on);
 
   // voce 67: si ricalcola sempre (anche quando cambia solo la disposizione MSHV): compatta = banda a tutta altezza,
   // MSHV = classica (le due decodifiche affiancate, la scheda sotto), altrimenti la scelta salvata
@@ -6456,6 +6517,641 @@ void MainWindow::nbmMshvSyncContent ()
     }
   LOG_INFO ("Disposizione MSHV: nella finestra " << (!in ? "niente (finestre a se')" : ms ? "il display MS" : "lo spettro (waterfall)")
             << " - modo " << m_mode.toStdString ());
+}
+
+// IC8TEM-Claude (8/12, voce 60, G19, bozzetto docs/bozzetti/Istanze-compatte-approvato.*; IC8TEM: «quale delle due
+// e' piu' compatta?» -> Istanze-compatte, pensata per mezzo schermo). Corpo della vista compatta:
+//  - a sinistra Attivita' di banda a tutta altezza con la colonna Paese (pallino e paese dopo 45 caratteri, come JTDX);
+//  - a destra una colonna stretta (circa 316 px) con, dall'alto: Frequenza RX (3 righe), DX Call e Locatore con i km,
+//    Tx1-Tx6 su due colonne con il prossimo messaggio evidenziato, 8 pulsanti su due righe (Abilita TX, Ferma TX,
+//    Monitor, Tune / Log QSO, Decodifica, Auto, Pulisci) e sotto, nello spazio che resta, la scheda Multi Answer;
+//  - la scheda dei comandi sparisce: i suoi widget vengono prestati (come nella vista JTDX) e tornano al loro posto
+//    uscendo, con layout, posizione, stretch e misure. In WSPR non si applica (la colonna delle schede resta).
+void MainWindow::nbmApplyCompactSide (bool on)
+{
+  if (!m_nbmMock || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard || !m_nbmMock->rightCol) return;
+  auto& mk = *m_nbmMock;
+
+  // scheda Multi Answer della vista (costruita una volta, nella colonna destra; visibile solo con G19)
+  if (!mk.maCard)
+    {
+      auto * c = card (mk.rightCol);
+      c->setObjectName ("nbmCard");
+      auto * cl = new QVBoxLayout {c};
+      cl->setContentsMargins (10, 6, 10, 6);
+      cl->setSpacing (3);
+      auto * head = new QHBoxLayout;
+      head->setSpacing (8);
+      head->addWidget (label (tr ("Multi Answer"), "nbmCardTitle", c));
+      mk.maState = new QLabel {c};
+      mk.maState->setStyleSheet (QStringLiteral ("QLabel {color: #1F6FD1;}"));
+      mk.maState->setToolTip (tr ("Slots in use of the slots allowed · stations in the queue · power of each slot"));
+      head->addWidget (mk.maState, 1);
+      mk.maSwitch = new QCheckBox {c};
+      mk.maSwitch->setObjectName ("nbmMaSwitch");
+      mk.maSwitch->setCursor (Qt::PointingHandCursor);
+      mk.maSwitch->setToolTip (tr ("Multi Answer on/off (also in ☰)"));
+      mk.maSwitch->setStyleSheet (QStringLiteral (
+          "QCheckBox#nbmMaSwitch::indicator {width: 30px; height: 16px; border-radius: 8px; background: #c6cbd2;"
+          " image: url(none);}"
+          "QCheckBox#nbmMaSwitch::indicator:checked {background: #1F6FD1;}"));
+      connect (mk.maSwitch.data (), &QCheckBox::toggled, this, [this] (bool want) {
+          if (!m_nbmMaAct) return;
+          if (!m_nbmMaAct->isEnabled ())
+            {
+              if (m_nbmMock && m_nbmMock->maSwitch) {QSignalBlocker b {m_nbmMock->maSwitch.data ()}; m_nbmMock->maSwitch->setChecked (m_nbmMaOn);}
+              return;
+            }
+          if (m_nbmMaAct->isChecked () != want) m_nbmMaAct->setChecked (want);   // stessa strada della voce del menu
+        });
+      head->addWidget (mk.maSwitch);
+      cl->addLayout (head);
+      mk.maOffText = label (tr ("Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you."),
+                            "nbmMuted", c);
+      mk.maOffText->setWordWrap (true);
+      cl->addWidget (mk.maOffText);
+      auto tree = [this, c] (QStringList const& heads) {
+          auto * t = new QTreeWidget {c};
+          t->setColumnCount (heads.size ());
+          t->setHeaderLabels (heads);
+          t->setRootIsDecorated (false);
+          t->setUniformRowHeights (true);
+          t->setFrameShape (QFrame::NoFrame);
+          t->setSelectionMode (QAbstractItemView::SingleSelection);
+          t->setHorizontalScrollBarPolicy (Qt::ScrollBarAlwaysOff);
+          t->setContextMenuPolicy (Qt::CustomContextMenu);
+          t->header ()->setStretchLastSection (false);
+          t->header ()->setSectionResizeMode (QHeaderView::ResizeToContents);
+          t->header ()->setSectionResizeMode (1, QHeaderView::Stretch);
+          t->header ()->setSectionsClickable (false);
+          // tasto destro: stesso menu delle tacche dello spettro (slot: chiudi, ripeti, in coda; coda: rispondi, togli)
+          connect (t, &QWidget::customContextMenuRequested, this, [this, t] (QPoint const& pos) {
+              auto * it = t->itemAt (pos);
+              if (!it) return;
+              t->setCurrentItem (it);
+              auto const key = it->data (0, Qt::UserRole).toString ();
+              if (!key.isEmpty ()) nbmMaMarkClicked (key, true, t->viewport ()->mapToGlobal (pos));
+            });
+          return t;
+        };
+      mk.maSlots = tree ({QStringLiteral ("#"), tr ("Callsign"), QStringLiteral ("Hz"), tr ("Step"), tr ("Tries")});
+      mk.maSlots->setToolTip (tr ("Stations in QSO, one per transmit slot · right click: close, repeat, back to the queue"));
+      connect (mk.maSlots.data (), &QTreeWidget::itemClicked, this, [this] (QTreeWidgetItem * it) {
+          auto const key = it ? it->data (0, Qt::UserRole).toString () : QString {};
+          if (!key.isEmpty ()) nbmMaMarkClicked (key, false, QCursor::pos ());   // come il clic sulla tacca: seleziona
+        });
+      cl->addWidget (mk.maSlots);
+      mk.maQueueHead = label (tr ("QUEUE"), "nbmMuted", c);
+      {QFont f = mk.maQueueHead->font (); f.setBold (true); mk.maQueueHead->setFont (f);}
+      cl->addWidget (mk.maQueueHead);
+      mk.maQueue = tree ({tr ("Callsign"), QStringLiteral ("dB"), QStringLiteral ("Hz"), QStringLiteral ("km"), QString {}});
+      mk.maQueue->setHeaderHidden (true);
+      mk.maQueue->setMinimumHeight (2 * mk.maQueue->fontMetrics ().height () + 8);   // poco spazio: la coda scorre
+      mk.maQueue->header ()->setSectionResizeMode (0, QHeaderView::Stretch);
+      mk.maQueue->header ()->setSectionResizeMode (1, QHeaderView::ResizeToContents);
+      mk.maQueue->setToolTip (tr ("Who calls me, in the order of the options · double click: answer now · Ctrl+click: remove · right click: menu"));
+      auto queueRow = [this] (QTreeWidgetItem * it) {
+          if (!it) return -1;
+          auto const key = it->data (0, Qt::UserRole).toString ();
+          if (!key.startsWith (QLatin1String ("queue:"))) return -1;
+          auto const call = key.mid (6);
+          for (int i = 0; i < m_nbmMaQueue.size (); ++i) if (m_nbmMaQueue[i].call == call) return i;
+          return -1;
+        };
+      connect (mk.maQueue.data (), &QTreeWidget::itemDoubleClicked, this, [this, queueRow] (QTreeWidgetItem * it) {
+          int const row = queueRow (it);
+          if (row >= 0) nbmMaAnswerNow (row, QStringLiteral ("doppio clic nella vista compatta"));
+        });
+      connect (mk.maQueue.data (), &QTreeWidget::itemClicked, this, [this, queueRow] (QTreeWidgetItem * it) {
+          if (!(QGuiApplication::keyboardModifiers () & Qt::ControlModifier)) return;
+          int const row = queueRow (it);
+          if (row < 0) return;
+          LOG_INFO ("MULTI ANSWER tolto dalla coda " << m_nbmMaQueue[row].call.toStdString () << " (vista compatta)");
+          m_nbmMaIgnored.insert (Radio::base_callsign (m_nbmMaQueue[row].call));
+          m_nbmMaQueue.removeAt (row);
+          nbmMaRefresh ();
+        });
+      cl->addWidget (mk.maQueue, 10);
+      mk.maFoot = label (tr ("double click = answer now · Ctrl+click = remove · right click: close, repeat"), "nbmMuted", c);
+      mk.maFoot->setWordWrap (true);
+      {QFont f = mk.maFoot->font (); f.setPointSizeF (f.pointSizeF () * 0.9); mk.maFoot->setFont (f);}
+      cl->addWidget (mk.maFoot);
+      cl->addStretch (1);   // spenta: interruttore e spiegazione in alto
+      c->hide ();
+      mk.maCard = c;
+    }
+
+  // fascia in basso (una volta): barra del periodo, Ricezione, modo · profondita', decodifiche, scheda audio
+  if (!mk.compactFoot)
+    {
+      auto * f = new QWidget {ui->centralWidget};
+      f->setObjectName ("nbmCompactFoot");
+      f->setAttribute (Qt::WA_StyledBackground);
+      auto * fl = new QHBoxLayout {f};
+      fl->setContentsMargins (8, 2, 8, 3);
+      fl->setSpacing (12);
+      mk.footPeriod = new QProgressBar {f};
+      mk.footPeriod->setObjectName ("nbmFootPeriod");
+      mk.footPeriod->setRange (0, 1000);
+      mk.footPeriod->setTextVisible (false);
+      mk.footPeriod->setFixedSize (140, 8);
+      mk.footPeriod->setToolTip (tr ("T/R period: red = transmitting, green = my transmit period, grey = receive"));
+      fl->addWidget (mk.footPeriod);
+      mk.footState = new QLabel {f};
+      {QFont b = mk.footState->font (); b.setBold (true); mk.footState->setFont (b);}
+      fl->addWidget (mk.footState);
+      mk.footMode = label ({}, "nbmMuted", f);
+      fl->addWidget (mk.footMode);
+      mk.footCount = label ({}, "nbmMuted", f);
+      mk.footCount->setToolTip (tr ("Decodes in the last period"));
+      fl->addWidget (mk.footCount);
+      fl->addStretch (1);
+      mk.footAudio = label ({}, "nbmMuted", f);
+      mk.footAudio->setToolTip (tr ("Sound card in use for receiving"));
+      fl->addWidget (mk.footAudio);
+      f->hide ();
+      ui->verticalLayout_6->addWidget (f, 0);
+      mk.compactFoot = f;
+    }
+  mk.compactFoot->setVisible (mk.compactView);
+
+  if (mk.g19 == on)
+    {
+      nbmRefreshCompactMa ();
+      return;
+    }
+
+  std::function<QLayout * (QLayout *, QWidget *)> findIn = [&findIn] (QLayout * l, QWidget * w) -> QLayout * {
+      if (!l || !w) return nullptr;
+      if (l->indexOf (w) >= 0) return l;
+      for (int i = 0; i < l->count (); ++i)
+        if (auto * r = findIn (l->itemAt (i)->layout (), w)) return r;
+      return nullptr;
+    };
+  auto * sp = ui->decodes_splitter;
+  QWidget * const rb[] {ui->txrb1, ui->txrb2, ui->txrb3, ui->txrb4, ui->txrb5, ui->txrb6};
+  QWidget * const tb[] {ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6};
+  QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
+  int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
+
+  if (on)
+    {
+      mk.g19 = true;
+      auto borrow = [&] (QWidget * w) -> QWidget * {
+          if (!w) return nullptr;
+          NbmMockup::Borrowed b;
+          b.w = w;
+          b.parent = w->parentWidget ();
+          b.minS = w->minimumSize ();
+          b.maxS = w->maximumSize ();
+          b.pol = w->sizePolicy ();
+          if (auto * l = findIn (b.parent ? b.parent->layout () : nullptr, w))
+            {
+              b.layout = l;
+              b.index = l->indexOf (w);
+              if (auto * it = l->itemAt (b.index)) b.align = it->alignment ();
+              if (auto * g = qobject_cast<QGridLayout *> (l)) g->getItemPosition (b.index, &b.row, &b.col, &b.rowSpan, &b.colSpan);
+              else if (auto * bx = qobject_cast<QBoxLayout *> (l)) b.stretch = bx->stretch (b.index);
+              l->removeWidget (w);
+            }
+          mk.g19Borrowed << b;
+          return w;
+        };
+      if (!mk.g19Side)
+        {
+          mk.g19Side = new QWidget {mk.rightCol};
+          mk.g19Side->setObjectName ("nbmG19Side");
+          auto * v = new QVBoxLayout {mk.g19Side};
+          v->setContentsMargins (0, 0, 0, 0);
+          v->setSpacing (6);
+          // il prossimo messaggio (pallino di WSJT-X acceso) ha il bordo blu
+          mk.g19Side->setStyleSheet (QStringLiteral ("QLineEdit[nbmNext=\"true\"], QComboBox[nbmNext=\"true\"]"
+                                                     " {border: 2px solid #1F6FD1; border-radius: 4px;}"));
+          mk.g19Auto = new QPushButton {tr ("Auto"), mk.g19Side};
+          mk.g19Auto->setObjectName ("nbmG19Auto");
+          mk.g19Auto->setCheckable (true);
+          mk.g19Auto->setToolTip (ui->cbAutoSeq->toolTip ());
+          mk.g19Auto->setStyleSheet (QStringLiteral ("QPushButton#nbmG19Auto:checked {background: #dff3e4; color: #0f5d2a; border: 1px solid #7cc58f;}"));
+          connect (mk.g19Auto.data (), &QPushButton::toggled, this, [this] (bool v) {if (ui->cbAutoSeq->isChecked () != v) ui->cbAutoSeq->setChecked (v);});
+          connect (ui->cbAutoSeq, &QCheckBox::toggled, mk.g19Auto.data (), [this] (bool v) {
+              if (m_nbmMock && m_nbmMock->g19Auto && m_nbmMock->g19Auto->isChecked () != v) m_nbmMock->g19Auto->setChecked (v);
+            });
+          mk.g19Auto->hide ();
+        }
+      mk.g19Auto->setChecked (ui->cbAutoSeq->isChecked ());
+      auto * v = static_cast<QVBoxLayout *> (mk.g19Side->layout ());
+
+      // DX Call e Locatore (con Az/km sotto)
+      auto * dxW = new QWidget {mk.g19Side};
+      dxW->setObjectName ("nbmG19Dx");
+      auto * dg = new QGridLayout {dxW};
+      dg->setContentsMargins (0, 0, 0, 0);
+      dg->setHorizontalSpacing (6);
+      dg->setVerticalSpacing (2);
+      auto putDx = [&] (QWidget * w, int r, int c, int cs = 1) {
+          if (!borrow (w)) return;
+          w->setMinimumWidth (0);
+          dg->addWidget (w, r, c, 1, cs);
+        };
+      putDx (ui->DX_Call_Button, 0, 0);
+      putDx (ui->label_4, 0, 1);
+      putDx (ui->dxCallEntry, 1, 0);
+      putDx (ui->dxGridEntry, 1, 1);
+      putDx (ui->labAz, 2, 0, 2);
+      dg->setColumnStretch (0, 1);
+      dg->setColumnStretch (1, 1);
+      v->addWidget (dxW);
+
+      // Tx1-Tx6 su due colonne: «Tx n» e il messaggio; il pallino di WSJT-X resta nascosto e decide il bordo blu
+      if (borrow (ui->controls_stack_widget))
+        {
+          ui->controls_stack_widget->setMinimumWidth (0);
+          // tre righe di Tx sempre intere (anche con la finestra bassa)
+          int const row = std::max (ui->tx1->sizeHint ().height (), ui->txb1->sizeHint ().height ());
+          // (solo le righe: il minimo della scheda Tx dopo la vista normale arrivava a ~250 px e la finestra a 865)
+          ui->controls_stack_widget->setMinimumHeight (3 * row + 2 * 6 + 8 + 30);
+          v->addWidget (ui->controls_stack_widget);
+        }
+      {
+        auto * tg = ui->gridLayout_6;
+        for (int i = 0; i < 6; ++i) {tg->removeWidget (rb[i]); tg->removeWidget (tb[i]); tg->removeWidget (tx[i]);}
+        for (int c = 0; c < 8; ++c) tg->setColumnStretch (c, 0);
+        for (int r = 0; r < 8; ++r) tg->setRowStretch (r, 0);
+        for (int i = 0; i < 6; ++i)
+          {
+            tg->addWidget (tb[i], i / 2, (i % 2) * 2);
+            tg->addWidget (tx[i], i / 2, (i % 2) * 2 + 1);
+            tx[i]->setMinimumWidth (0);
+            rb[i]->hide ();
+          }
+        tg->setColumnStretch (1, 1);
+        tg->setColumnStretch (3, 1);
+        tg->setRowStretch (3, 1);
+        tg->setHorizontalSpacing (4);
+        tg->setVerticalSpacing (3);
+        nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, false);
+      }
+
+      // 8 pulsanti su due righe
+      auto * bw = new QWidget {mk.g19Side};
+      bw->setObjectName ("nbmG19Buttons");
+      auto * bg = new QGridLayout {bw};
+      bg->setContentsMargins (0, 0, 0, 0);
+      bg->setSpacing (4);
+      // quattro pulsanti in ~75 px: meno margine dentro, cosi' «Monitor» e «Abilita TX» si leggono interi
+      bw->setStyleSheet (QStringLiteral ("QPushButton {padding-left: 2px; padding-right: 2px;}"));
+      auto putB = [&] (QWidget * w, int r, int c) {
+          if (!w) return;
+          if (w != mk.g19Auto.data () && !borrow (w)) return;
+          w->setMinimumWidth (0);
+          w->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+          bg->addWidget (w, r, c);
+        };
+      putB (ui->autoButton, 0, 0);
+      putB (ui->stopTxButton, 0, 1);
+      putB (ui->monitorButton, 0, 2);
+      putB (mk.tuneW.data (), 0, 3);
+      putB (ui->logQSOButton, 1, 0);
+      putB (ui->DecodeButton, 1, 1);
+      putB (mk.g19Auto.data (), 1, 2);
+      putB (ui->EraseButton, 1, 3);
+      mk.g19Auto->show ();
+      v->addWidget (bw);
+
+      // al loro posto: sotto Frequenza RX la colonna, poi Multi Answer che prende lo spazio che resta
+      mk.rightLayout->insertWidget (std::max (rh, 0) + 1, mk.g19Side, 0);
+      mk.g19Side->show ();
+      if (!mk.maBox)
+        {
+          mk.maBox = new NbmNoHfwBox {mk.rightCol};
+          mk.maBox->setObjectName ("nbmG19MaBox");
+          auto * bl = new QVBoxLayout {mk.maBox};
+          bl->setContentsMargins (0, 0, 0, 0);
+        }
+      if (mk.rightLayout->indexOf (mk.maCard) >= 0) mk.rightLayout->removeWidget (mk.maCard);
+      if (mk.maBox->layout ()->indexOf (mk.maCard) < 0) mk.maBox->layout ()->addWidget (mk.maCard);
+      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.g19Side) + 1, mk.maBox, 1);
+      mk.maBox->setVisible (!mk.maCard->isHidden ());
+      if (rh >= 0)
+        {
+          mk.g19RhStretch = mk.rightLayout->stretch (rh);
+          mk.rightLayout->setStretch (rh, 0);   // Frequenza RX: le sue 3 righe, il resto va a Multi Answer
+        }
+
+      // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)
+      mk.qsoWant = !mk.qsoCard->isHidden ();
+      mk.qsoCard->hide ();
+
+      // colonna destra di circa 316 px (di piu' solo se il carattere e' grande)
+      {
+        QFontMetrics const fm {ui->tx1->font ()};
+        int const w = std::max (316, 2 * (ui->txb1->sizeHint ().width () + fm.horizontalAdvance (QStringLiteral ("SP9ABC IC8TEM")) + 12) + 12);
+        mk.g19RightMin = mk.rightCol->minimumSize ();
+        mk.g19RightMax = mk.rightCol->maximumSize ();
+        mk.rightCol->setMinimumWidth (w);
+        mk.rightCol->setMaximumWidth (w);
+        // testi a capo della scheda MA: altezza fissata per la larghezza vera, se no la finestra si stringe
+        // sotto il dovuto e i pulsanti finiscono sopra Tx3-Tx6
+        for (QLabel * l : {mk.maOffText.data (), mk.maFoot.data ()})
+          if (l)
+            {
+              l->setMinimumHeight (l->heightForWidth (w - 24));
+              // senza «altezza per larghezza»: con questa la colonna dava a Multi Answer tutta la sua altezza
+              // e schiacciava DX Call, Tx1-Tx6 e i pulsanti sotto il minimo (179 px invece di 305)
+              QSizePolicy sp {l->sizePolicy ()};
+              sp.setHeightForWidth (false);
+              l->setSizePolicy (sp);
+            }
+        if (mk.maSlots) mk.maSlots->setMinimumHeight (mk.maSlots->header ()->sizeHint ().height () + mk.maSlots->fontMetrics ().height () + 8);
+        for (int ms : {0, 300})
+          QTimer::singleShot (ms, this, [this, w] {
+              if (!m_nbmMock || !m_nbmMock->g19) return;
+              auto * s = ui->decodes_splitter;
+              s->setSizes ({std::max (s->width () - s->handleWidth () - w, 100), w});
+            });
+      }
+      // Attivita' di banda puo' stringersi (barra orizzontale per il resto): due istanze anche su 1366 px di larghezza
+      if (auto * band = sp->widget (0))
+        {
+          mk.g19BandMin = band->minimumWidth ();
+          band->setMinimumWidth (150);
+        }
+      // colonna Paese: pallino e paese dopo 45 caratteri, come la vista JTDX
+      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (45);
+      sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
+      LOG_INFO ("Vista compatta G19: colonna destra di " << mk.rightCol->maximumWidth () << " px, "
+                << mk.g19Borrowed.size () << " widget prestati");
+    }
+  else
+    {
+      int returned = 0;
+      for (int i = mk.g19Borrowed.size () - 1; i >= 0; --i)
+        {
+          auto const b = mk.g19Borrowed[i];
+          QWidget * w = b.w;
+          if (!w) continue;
+          bool const hidden = w->isHidden ();
+          if (auto * cur = findIn (w->parentWidget () ? w->parentWidget ()->layout () : nullptr, w)) cur->removeWidget (w);
+          if (auto * g = qobject_cast<QGridLayout *> (b.layout.data ()))
+            g->addWidget (w, b.row, b.col, b.rowSpan, b.colSpan, b.align);
+          else if (auto * bx = qobject_cast<QBoxLayout *> (b.layout.data ()))
+            bx->insertWidget (std::max (0, std::min (b.index, bx->count ())), w, b.stretch, b.align);
+          else if (b.layout)
+            b.layout->addWidget (w);
+          if (w->parentWidget () != b.parent) w->setParent (b.parent);
+          w->setMinimumSize (b.minS);
+          w->setMaximumSize (b.maxS);
+          w->setSizePolicy (b.pol);
+          if (w->isHidden () != hidden) w->setVisible (!hidden);
+          ++returned;
+        }
+      mk.g19Borrowed.clear ();
+      // «Auto» sta nella griglia dei pulsanti, che qui sotto si cancella: torna figlio della colonna (non si perde)
+      if (mk.g19Auto && mk.g19Side)
+        {
+          if (auto * pl = findIn (mk.g19Auto->parentWidget () ? mk.g19Auto->parentWidget ()->layout () : nullptr, mk.g19Auto)) pl->removeWidget (mk.g19Auto);
+          mk.g19Auto->setParent (mk.g19Side);
+          mk.g19Auto->hide ();
+        }
+      if (mk.g19Side)
+        {
+          if (auto * pl = findIn (mk.rightLayout, mk.g19Side)) pl->removeWidget (mk.g19Side);
+          mk.g19Side->hide ();
+          // contenitori dei DX e dei pulsanti: si rifanno ogni volta (Auto resta, e' della vista)
+          for (auto * child : mk.g19Side->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))
+            if (child != mk.g19Auto.data ()) delete child;
+        }
+      if (mk.maCard) mk.maCard->hide ();
+      if (mk.maBox)
+        {
+          mk.rightLayout->removeWidget (mk.maBox);
+          mk.maBox->hide ();
+        }
+      int const rhNow = mk.rightLayout->indexOf (ui->rh_decodes_widget);
+      if (rhNow >= 0 && mk.g19RhStretch >= 0) mk.rightLayout->setStretch (rhNow, mk.g19RhStretch);
+      mk.g19RhStretch = -1;
+      for (int i = 0; i < 6; ++i)
+        {
+          tx[i]->setProperty ("nbmNext", false);
+          tx[i]->style ()->unpolish (tx[i]);
+          tx[i]->style ()->polish (tx[i]);
+        }
+      mk.g19 = false;
+      nbmPlaceTxRows (mk.txColumn);
+      mk.qsoCard->setVisible (mk.qsoWant);
+      mk.rightCol->setMinimumSize (mk.g19RightMin);
+      mk.rightCol->setMaximumSize (mk.g19RightMax);
+      if (auto * band = sp->widget (0))
+        if (mk.g19BandMin >= 0) band->setMinimumWidth (mk.g19BandMin);
+      mk.g19BandMin = -1;
+      for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) b->setNbmMarkerColumn (mk.jtdxView ? 45 : 0);
+      sp->setProperty ("nbmMshv", mk.mshvView || mk.jtdxView);
+      if (mk.rhCols && !mk.g19LhCols.isEmpty ()) mk.rhCols->setText (mk.g19LhCols);
+      LOG_INFO ("Vista compatta G19 tolta: " << returned << " widget tornati al loro posto");
+    }
+  mk.fitKey.clear ();
+  nbmRefreshCompactMa ();
+  nbmFitMainArrangementSoon ();
+}
+
+// scheda Multi Answer della vista compatta (G19): interruttore e stato; slot con barretta delle prove; coda con dB, Hz,
+// km ed etichette delle novita'; spenta, una riga di spiegazione. La testata di Frequenza RX dice «slot Multi Answer».
+void MainWindow::nbmRefreshCompactMa ()
+{
+  if (!m_nbmMock || !m_nbmMock->maCard) return;
+  auto& mk = *m_nbmMock;
+  bool const fox = m_config.special_op_id () == SpecOp::FOX;
+  bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
+  bool const ftx = m_mode == "FT8" || m_mode == "FT4";
+  bool const show = mk.g19 && !fox && !pileup && ftx;
+  if (mk.maCard->isHidden () == show)
+    {
+      mk.maCard->setVisible (show);
+      if (mk.maBox) mk.maBox->setVisible (show);
+      // senza la scheda Frequenza RX riprende l'altezza
+      int const rh = mk.rightLayout ? mk.rightLayout->indexOf (ui->rh_decodes_widget) : -1;
+      if (mk.g19 && rh >= 0) mk.rightLayout->setStretch (rh, show ? 0 : 1);
+    }
+  if (mk.g19)
+    {
+      // Fox e Pile-up Q65: la scheda «Code e liste» di sempre; il riquadro piccolo della 6/12 non serve piu'
+      if (mk.listsCard && mk.listsInRight && mk.listsCard->isHidden () == (fox || pileup)) mk.listsCard->setVisible (fox || pileup);
+      if (mk.maOffCard && !mk.maOffCard->isHidden ()) mk.maOffCard->hide ();
+      if (mk.rhCols)
+        {
+          if (mk.g19LhCols.isEmpty ()) mk.g19LhCols = mk.rhCols->text ();   // «per me e QSO in corso», per uscire
+          QString const t = m_nbmMaOn && ftx ? tr ("Multi Answer slots") : mk.g19LhCols;
+          if (mk.rhCols->text () != t) mk.rhCols->setText (t);
+        }
+    }
+  if (!show) return;
+
+  bool const on = m_nbmMaOn;
+  if (mk.maSwitch && mk.maSwitch->isChecked () != on) {QSignalBlocker b {mk.maSwitch.data ()}; mk.maSwitch->setChecked (on);}
+  if (mk.maSwitch && m_nbmMaAct) mk.maSwitch->setEnabled (m_nbmMaAct->isEnabled () || on);
+  if (!on && mk.maQueueHead) mk.maQueueHead->hide ();
+  for (QWidget * w : std::initializer_list<QWidget *> {mk.maState, mk.maSlots, mk.maQueue, mk.maFoot})
+    if (w && w->isHidden () == on) w->setVisible (on);
+  if (mk.maOffText && mk.maOffText->isHidden () == !on) mk.maOffText->setVisible (!on);
+  if (!on) return;
+
+  int const eff = nbmMaSlotsEffective ();
+  int const used = std::max (int (m_nbmMaSlots.size ()), m_nbmMaTarget.isEmpty () ? 0 : 1);
+  int const n = std::max (1, int (std::max (m_nbmMaSlots.size (), m_nbmMaTxMsgs.size ())));
+  QString const db = QString::number (20.0 * std::log10 (1.0 / n), 'f', 1).replace ('-', QChar (0x2212));
+  mk.maState->setText (tr ("%1/%2 slots · queue %3 · %4 dB/slot").arg (used).arg (eff).arg (m_nbmMaQueue.size ()).arg (db));
+
+  // slot: #, nominativo, Hz, passo, prove (barretta verde alla prima, arancio dopo)
+  {
+    struct Row {QString call; int hz; QString step; int tries; QString key;};
+    QList<Row> rows;
+    int const txHz = ui->TxFreqSpinBox->value ();
+    if (!m_nbmMaSlots.isEmpty ())
+      {
+        int k = 0;
+        for (auto const& sl : m_nbmMaSlots)
+          {
+            ++k;
+            int hz = txHz + 60 * (k - 1);
+            for (auto const& t : m_nbmMaTxMsgs)
+              {
+                auto const tm = QString {t.first}.remove ('<').remove ('>');
+                if (tm.startsWith (sl.call + ' ') || tm.contains (' ' + Radio::base_callsign (sl.call) + ' ')
+                    || tm.startsWith (Radio::base_callsign (sl.call) + ' '))
+                  {hz = t.second + m_operatingFrequency.audioOffset (); break;}
+              }
+            QString const step = sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
+              : sl.state == 1 ? (sl.rcvd.isEmpty () ? QStringLiteral ("RR73") : sl.rcvd + QStringLiteral (" → RR73")) : tr ("closing");
+            rows << Row {sl.call, hz, step, sl.tries, QStringLiteral ("slot:") + sl.call};
+          }
+      }
+    else if (!m_nbmMaTarget.isEmpty ())
+      rows << Row {m_nbmMaTarget, txHz, tr ("report"), m_nbmMaTries, QStringLiteral ("slot:") + m_nbmMaTarget};
+    QStringList sig;
+    for (auto const& r : rows) sig << QStringLiteral ("%1|%2|%3|%4").arg (r.call).arg (r.hz).arg (r.step).arg (r.tries);
+    auto * t = mk.maSlots.data ();
+    if (t->property ("nbmSig").toStringList () != sig)
+      {
+        t->setProperty ("nbmSig", sig);
+        t->clear ();
+        int k = 0;
+        for (auto const& r : rows)
+          {
+            auto * it = new QTreeWidgetItem {t};
+            it->setText (0, QString::number (++k));
+            it->setTextAlignment (0, Qt::AlignCenter);
+            it->setBackground (0, QColor {0x1F, 0x6F, 0xD1});
+            it->setForeground (0, Qt::white);
+            it->setText (1, r.call);
+            it->setText (2, QString::number (r.hz));
+            it->setText (3, r.step);
+            int const max = std::max (1, m_nbmMa.tries);
+            int const done = std::min (r.tries + 1, max);
+            it->setText (4, QString (done, QChar (0x2501)) + QString (max - done, QChar (0x2500)) + QStringLiteral (" %1/%2").arg (r.tries + 1).arg (max));
+            it->setForeground (4, r.tries > 0 ? QColor {0xd9, 0x8a, 0x00} : QColor {0x13, 0x96, 0x50});
+            it->setData (0, Qt::UserRole, r.key);
+          }
+      }
+    int const rowH = t->sizeHintForRow (0) > 0 ? t->sizeHintForRow (0) : t->fontMetrics ().height () + 4;
+    int const h = t->header ()->sizeHint ().height () + std::max (1, int (rows.size ())) * rowH + 4;
+    if (t->maximumHeight () != h) t->setFixedHeight (h);
+  }
+  // coda: nominativo, dB, Hz, km, etichetta (nuovo DXCC arancio, le altre novita' blu)
+  {
+    QStringList sig;
+    for (auto const& e : m_nbmMaQueue) sig << QStringLiteral ("%1|%2|%3|%4|%5").arg (e.call).arg (e.snr).arg (e.hz).arg (e.km).arg (e.tag);
+    auto * t = mk.maQueue.data ();
+    if (t->property ("nbmSig").toStringList () != sig)
+      {
+        t->setProperty ("nbmSig", sig);
+        t->clear ();
+        for (auto const& e : m_nbmMaQueue)
+          {
+            auto * it = new QTreeWidgetItem {t};
+            it->setText (0, e.call);
+            it->setText (1, QString::number (e.snr));
+            it->setText (2, QString::number (e.hz));
+            it->setText (3, e.km >= 0 ? QStringLiteral ("%1 km").arg (e.km) : QString {});
+            it->setText (4, e.tag);
+            if (!e.tag.isEmpty ())
+              {
+                bool const dxcc = e.tag.contains (QLatin1String ("DXCC"), Qt::CaseInsensitive);
+                it->setBackground (4, dxcc ? QColor {0xe8, 0x62, 0x2c} : QColor {0x1F, 0x6F, 0xD1});
+                it->setForeground (4, Qt::white);
+              }
+            it->setData (0, Qt::UserRole, QStringLiteral ("queue:") + e.call);
+          }
+      }
+    if (mk.maQueueHead->isHidden () == !m_nbmMaQueue.isEmpty ()) mk.maQueueHead->setVisible (!m_nbmMaQueue.isEmpty ());   // coda vuota: niente titolo
+  }
+}
+
+// colore dell'istanza (G19): titolo «NBMODES · <istanza>  banda · modo · vista compatta», icona con il quadratino
+// colorato (barra delle applicazioni di Windows) e finestra Spettro «Spettro · <istanza>» con la stessa icona.
+// Uscendo tornano titolo e icone di prima.
+void MainWindow::nbmApplyInstanceLook (bool on)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  QString const inst = nbm::instance::nameFromAppName (QApplication::applicationName ());
+  if (on)
+    {
+      if (!mk.titleSaved)
+        {
+          mk.savedTitle = windowTitle ();
+          mk.savedIcon = windowIcon ();
+          if (m_wideGraph)
+            {
+              mk.savedGraphTitle = m_wideGraph->windowTitle ();
+              mk.savedGraphIcon = m_wideGraph->windowIcon ();
+            }
+          mk.titleSaved = true;
+        }
+      // icona di sempre con un quadratino del colore dell'istanza in basso a destra
+      QPixmap pm {64, 64};
+      pm.fill (Qt::transparent);
+      {
+        QPainter p {&pm};
+        p.setRenderHint (QPainter::Antialiasing);
+        QIcon const base = mk.savedIcon.isNull () ? QApplication::windowIcon () : mk.savedIcon;
+        base.paint (&p, QRect {0, 0, 64, 64});
+        p.setPen (QPen {Qt::white, 3});
+        p.setBrush (mk.instColor.isValid () ? mk.instColor : QColor {0x1F, 0x6F, 0xD1});
+        p.drawRoundedRect (QRectF {34.5, 34.5, 27, 27}, 5, 5);
+      }
+      QIcon const icon {pm};
+      setWindowIcon (icon);
+      if (m_wideGraph)
+        {
+          m_wideGraph->setWindowIcon (icon);
+          if (!inst.isEmpty ()) m_wideGraph->setWindowTitle (tr ("Spectrum · %1").arg (inst));
+          // la testata del bozzetto Spettro (sottotitolo, tavolozza, velocita') non sta in mezzo schermo: via nella compatta
+          if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
+            if (!h->property ("nbmCompactHidden").toBool ())
+              {
+                h->setProperty ("nbmCompactHidden", true);
+                h->setProperty ("nbmWasVisible", !h->isHidden ());
+                h->hide ();
+              }
+        }
+    }
+  else if (mk.titleSaved)
+    {
+      setWindowTitle (mk.savedTitle);
+      setWindowIcon (mk.savedIcon);
+      if (m_wideGraph)
+        {
+          m_wideGraph->setWindowTitle (mk.savedGraphTitle);
+          m_wideGraph->setWindowIcon (mk.savedGraphIcon);
+          if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
+            if (h->property ("nbmCompactHidden").toBool ())
+              {
+                h->setProperty ("nbmCompactHidden", false);
+                h->setVisible (h->property ("nbmWasVisible").toBool ());
+              }
+        }
+      mk.titleSaved = false;
+    }
 }
 
 // IC8TEM-Claude (7/12, voce 17, IC8TEM: «pillola EME nelle bande: attiva solo Q65 e JT65 e toglie l'airscatter»).
@@ -6607,8 +7303,99 @@ void MainWindow::nbmRefreshCompactBar ()
       set (mk.compactAudio, end > 0 ? t.left (end + 4) : t);
       if (mk.compactAudio) mk.compactAudio->setToolTip (tr ("Audio level") + QStringLiteral (": ") + QTextDocumentFragment::fromHtml (t).toPlainText ());
     }
-  if (mk.statusCat) set (mk.compactCat, mk.statusCat->text ());
+  if (mk.statusCat && !mk.compactView) set (mk.compactCat, mk.statusCat->text ());   // voce 60: nella compatta «● CAT <porta>» (sotto)
   nbmFillCompactCombos (false);
+  // IC8TEM-Claude (8/12, voce 60, G19): nella vista compatta titolo con istanza, banda e modo; nome dell'istanza solo nel
+  // titolo; livello a barretta accanto a Filtri; «● CAT <porta>»; prossimo Tx evidenziato; fascia in basso
+  if (mk.compactView)
+    {
+      QString const inst = nbm::instance::nameFromAppName (QApplication::applicationName ());
+      QString const band = mk.compactBand ? mk.compactBand->currentText () : QString {};
+      QString const title = QStringLiteral ("NBMODES%1   %2%3 · %4").arg (inst.isEmpty () ? QString {} : QStringLiteral (" · ") + inst)
+          .arg (band.isEmpty () ? QString {} : band + QStringLiteral (" · ")).arg (m_mode).arg (tr ("compact view"));
+      if (windowTitle () != title) setWindowTitle (title);
+      if (mk.compactInst && !mk.compactInst->isHidden ()) mk.compactInst->hide ();
+      if (mk.compactAudio && !mk.compactAudio->isHidden ()) mk.compactAudio->hide ();
+      if (mk.compactLevel)
+        {
+          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
+          int const st = std::max (0, std::min (4, mk.audioState));
+          int const v = mk.audioAvg >= 0.f ? std::max (0, std::min (90, int (mk.audioAvg + 0.5f))) : 0;
+          auto const css = QStringLiteral ("QProgressBar#nbmCompactLevel {border: 1px solid #9aa0a6; border-radius: 3px; background: #e8eaed;}"
+                                           "QProgressBar#nbmCompactLevel::chunk {background: %1; border-radius: 2px;}").arg (col[st]);
+          if (mk.compactLevel->styleSheet () != css) mk.compactLevel->setStyleSheet (css);
+          if (mk.compactLevel->value () != v) mk.compactLevel->setValue (v);
+          QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
+          mk.compactLevel->setToolTip (tip);
+          mk.compactLevel->setVisible (true);
+          if (mk.compactLevelDb)
+            {
+              set (mk.compactLevelDb, mk.audioAvg >= 0.f ? QStringLiteral ("%1 dB").arg (v) : QStringLiteral ("—"));
+              mk.compactLevelDb->setToolTip (tip);
+              mk.compactLevelDb->setVisible (true);
+            }
+        }
+      if (mk.compactCat)
+        {
+          QString const rig = m_config.rig_name ();
+          QString port = m_settings->value (QStringLiteral ("Configuration/CATSerialPort")).toString ();
+          bool const net = rig.contains (QLatin1String ("NET"), Qt::CaseInsensitive) || rig.contains (QLatin1String ("LAN"), Qt::CaseInsensitive)
+              || rig.contains (QLatin1String ("FLRig"), Qt::CaseInsensitive) || rig.contains (QLatin1String ("TCI"), Qt::CaseInsensitive);
+          if (net || port.isEmpty ()) port = net ? QStringLiteral ("LAN") : QString {};
+          bool const none = rig.isEmpty () || rig == QLatin1String ("None");
+          bool const online = m_config.is_transceiver_online ();
+          set (mk.compactCat, none ? tr ("no radio").toHtmlEscaped ()
+                               : QStringLiteral ("<b style='color:%1'>● CAT%2</b>").arg (online ? "#139650" : "#d93025")
+                                     .arg (port.isEmpty () ? QString {} : QStringLiteral (" ") + port.toHtmlEscaped ()));
+          if (mk.statusCat) mk.compactCat->setToolTip (QTextDocumentFragment::fromHtml (mk.statusCat->text ()).toPlainText ());
+        }
+      if (mk.g19)
+        {
+          QWidget * const rb[] {ui->txrb1, ui->txrb2, ui->txrb3, ui->txrb4, ui->txrb5, ui->txrb6};
+          QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
+          for (int i = 0; i < 6; ++i)
+            {
+              bool const next = static_cast<QAbstractButton *> (rb[i])->isChecked ();
+              if (tx[i]->property ("nbmNext").toBool () != next)
+                {
+                  tx[i]->setProperty ("nbmNext", next);
+                  tx[i]->style ()->unpolish (tx[i]);
+                  tx[i]->style ()->polish (tx[i]);
+                }
+            }
+        }
+      if (mk.compactFoot)
+        {
+          double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
+          qint64 const perMs = std::max<qint64> (1000, qint64 (trp * 1000));
+          qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+          bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+          bool const mine = ((now / perMs) % 2 == 0) == ui->txFirstCheckBox->isChecked ();
+          if (mk.footPeriod)
+            {
+              mk.footPeriod->setValue (int ((now % perMs) * 1000 / perMs));
+              auto const css = QStringLiteral ("QProgressBar#nbmFootPeriod {border: none; border-radius: 4px; background: #dfe3e8;}"
+                                               "QProgressBar#nbmFootPeriod::chunk {background: %1; border-radius: 4px;}")
+                  .arg (txNow ? "#d93025" : mine ? "#139650" : "#9aa0a6");
+              if (mk.footPeriod->styleSheet () != css) mk.footPeriod->setStyleSheet (css);
+            }
+          set (mk.footState, txNow ? (m_tune ? tr ("Tune") : tr ("Transmitting")) : m_monitoring ? tr ("Receiving") : tr ("Monitor off"));
+          QString depth = QStringLiteral ("Normal");
+          if (ui->actionQuickDecode->isChecked ()) depth = QStringLiteral ("Fast");
+          else if (ui->actionDeepestDecode->isChecked ()) depth = QStringLiteral ("Deep");
+          set (mk.footMode, QStringLiteral ("%1 · %2").arg (m_mode, depth));
+          set (mk.footCount, tr ("%1 decodes").arg (m_nbmStatN));
+          set (mk.footAudio, m_config.audio_input_device ().isNull () ? QString {} : m_config.audio_input_device ().deviceName ());
+        }
+    }
+  else if (mk.mshvView)
+    {
+      if (mk.compactInst && mk.compactInst->isHidden ()) mk.compactInst->show ();
+      if (mk.compactAudio && mk.compactAudio->isHidden ()) mk.compactAudio->show ();
+      if (mk.compactLevel && !mk.compactLevel->isHidden ()) mk.compactLevel->hide ();
+      if (mk.compactLevelDb && !mk.compactLevelDb->isHidden ()) mk.compactLevelDb->hide ();
+      if (mk.statusCat) set (mk.compactCat, mk.statusCat->text ());
+    }
   // IC8TEM-Claude (8/12, voce 67): riga del modo sotto il display MS: messaggio in trasmissione (o quello scelto) e
   // livello audio in ricezione a barrette (NBMODES non legge lo S-meter della radio: e' il livello della scheda audio)
   if (mk.mshvView && m_nbmPing && m_nbmPing->embedded ())
@@ -6756,6 +7543,14 @@ void MainWindow::nbmFitMainArrangement ()
             if (w > 0 && band->maximumWidth () == w && s.size () == 2 && s[0] != w)
               sp->setSizes ({w, std::max (s[0] + s[1] - w, 100)});
           }
+      // IC8TEM-Claude (8/12, voce 60, G19): la colonna destra della vista compatta resta di circa 316 px
+      if (mk.g19 && mk.rightCol && sp->indexOf (mk.rightCol) == 1)
+        {
+          int const w = mk.rightCol->minimumWidth ();
+          auto const s = sp->sizes ();
+          if (w > 0 && mk.rightCol->maximumWidth () == w && s.size () == 2 && s[1] != w)
+            sp->setSizes ({std::max (s[0] + s[1] - w, 100), w});
+        }
       return;
     }
   int const W = left->width ();
@@ -6830,7 +7625,7 @@ void MainWindow::nbmFitMainArrangement ()
       // (resta quella di quando era nascosto, anche ~470 px all'avvio: 2 righe di troppo, ~44 px rubati)
       int const ew = std::abs (err->width () - W) <= 40 ? err->width () : W;
       int const hb = err->isHidden () ? 0 : err->heightForWidth (ew);
-      if (hb > 0 && err->minimumHeight () != hb) err->setMinimumHeight (hb);
+      if (hb > 0 && (err->minimumHeight () != hb || err->maximumHeight () != hb)) err->setFixedHeight (hb);   // 9/12: anche il massimo (NbmBannerLabel)
     }
   // altezza: quanto resta nella colonna sinistra tolte le altre righe (riquadro degli errori, opzioni)
   int others = 0, nOthers = 0;
@@ -7448,7 +8243,7 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
 void MainWindow::nbmPlaceTxRows (bool column)
 {
   // IC8TEM-Claude (8/12, vista JTDX): Tx1-Tx6 li sistema la vista (messaggio, pallino, Tx n); uscendo si torna qui
-  if (m_nbmMock && m_nbmMock->jtdxView) return;
+  if (m_nbmMock && (m_nbmMock->jtdxView || m_nbmMock->g19)) return;   // voce 60: anche la colonna G19 della vista compatta
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): Tx1-Tx6 in colonna (1..6) oppure nella griglia
   // 2x3 di prima; si spostano soltanto nella griglia, quindi segnali, scorciatoie Alt+N, pulsanti
   // prossimo/ora e nomi restano quelli di WSJT-X.

@@ -116,7 +116,7 @@ segnalano i difetti. Le voci marcate «scritto, da compilare» sono finite ma no
 | 38 | ~~D4 verifica di decoder SD e superldpc~~ FATTA 6/12 (prova test_nbm_ft8_sd_sldpc, cloud-claude) — solo prova automatica | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
 | 46 | ~~L4 manuale in tutte le lingue~~ FATTA 6-7/12: 20 lingue (cloud-claude, ultima 17d6c3f), PDF + finestra Aiuto › Manuale NBMODES… — collaudo a vista | lunga | `manual/` |
 | 59 | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
-| 60 | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; restano i punti elencati sotto «Vista compatta: cosa manca» (voce 60) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
+| 60 | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; **8/12 sera (ramo locale `v60-istanze`): corpo G19 (scelto da IC8TEM come il piu' compatto) — colonna destra 316 px con DX, Tx1-Tx6 su due colonne, 8 pulsanti e scheda Multi Answer del bozzetto, colonna Paese, titolo e icona nel colore dell'istanza, fascia in basso, livello a barretta accanto a Filtri**; 9/12: provata a 1920 con due istanze, corretti crash e pulsanti sopra Tx3-Tx6; restano scala 500-3000 Hz, striscia dello Spettro e 1366x768 (vedi «Vista compatta: cosa manca») | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
 | 52 | ~~FT8 da JTDX rc9: compensazione AGC (AGCc) e DT center automatico~~ FATTA 7/12 (34e6fdc); IC8TEM 8/12: «Nella 1.4.2» — **compilata nella 1.4.2** (bozza v1.4.2, run 48020166204), spenta di serie | media | `lib/ft8_engine_kernel.f90`, `widgets/mainwindow.cpp` |
 | 54 | ~~Passate SWL separate quando si e' solo in ascolto~~ FATTA 7/12 (cloud-claude) — **scritto, da compilare** | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
 | 64 | ~~Correzioni dopo l'uscita della 1.4.1 (8/12 mattina, schermate di IC8TEM)~~ FATTA 8/12 (cloud-claude) — **compilata nella 1.4.2** (bozza v1.4.2): righe FT8 col DT negativo in colonna e pallino dopo 22 caratteri; colore delle novita' nel carattere col pallino anche senza «colora ogni riga»; vista normale con volumi in colonna a destra di Tx1-Tx6; vista compatta (bozzetto v4): pulsanti 2x3 al posto di frequenza/orologio doppi, Tx1-Tx6 stretti, volumi in colonna, pulsante «Filtri» nella fascia (clic accende/spegne, tasto destro apre la finestra) — **aggiunte 8/12 mattina, compilate nella 1.4.2**: novita' con lo sfondo su tutta la riga; manuale «tema scuro: righe grigie e in grassetto» (21 lingue); pulsanti grandi piu' piccoli (10 pt); sigla a priori dopo il paese anche quando arriva prima; pallino nel primo carattere dopo la riga grigia del periodo | media | `widgets/NbmJtdxLine.hpp`, `widgets/displaytext.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplyCompact`/`nbmSetCardCompact`/`nbmBuildCompact` |
@@ -1227,6 +1227,52 @@ Restano (da fare dopo la prova a vista):
 - La gestione delle istanze (File › Istanze…, Istanze-proposta) NON e' approvata e non fa parte di G19.
 Prova: laytest con `-r` e due finestre affiancate a 1920x1080; Ctrl+Maiusc+P avanti e indietro, WSPR, Multi Answer
 acceso/spento, scorciatoie dei menu con la barra nascosta.
+
+**8/12 sera (ramo locale `v60-istanze`)** — IC8TEM, alla domanda «G19 o v4?»: «quale delle due e' piu' compatta?»:
+la piu' compatta e' Istanze-compatte (G19, mezzo schermo con lo Spettro a parte), quindi il corpo della vista compatta
+ora segue G19 e la griglia 2x3 / Tx1-Tx6 stretti / volumi della v4 (voce 64) escono dalla compatta (la vista normale
+non cambia). Sulla riga in alto IC8TEM: «il livello lo sposti affianco a filtri e riformuli compattando».
+Fatto (`nbmApplyCompactSide`, `nbmRefreshCompactMa`, `nbmApplyInstanceLook`, `nbmRefreshCompactBar`):
+- colonna destra di circa 316 px: Frequenza RX (3 righe; la testata dice «slot Multi Answer» con MA accesa),
+  DX Call e Locatore con Az/km, Tx1-Tx6 su due colonne con il prossimo messaggio bordato di blu, 8 pulsanti su due
+  righe (Abilita TX, Ferma TX, Monitor, Tune / Log QSO, Decodifica, Auto = Auto Seq, Pulisci), poi la scheda Multi
+  Answer. I widget sono prestati (come nella vista JTDX) e tornano al loro posto uscendo; in WSPR non si applica;
+- Attivita' di banda con colonna Paese (pallino e paese dopo 45 caratteri, come la vista JTDX); l'elenco delle colonne
+  nella testata resta nascosto (scelta di IC8TEM del 30/11);
+- finestra Spettro nella compatta senza la sua testata (sottotitolo, Tavolozza, Velocita'): non entra in mezzo schermo;
+- scheda Multi Answer del bozzetto: interruttore e stato «N/N slot · coda N · −x dB/slot», tabella degli slot
+  (#, Nominativo, Hz, Passo, Prove con barretta verde/arancio), CODA (nominativo, dB, Hz, km, etichetta della novita'
+  arancio per DXCC, blu per le altre), piè di pagina dei clic; spenta: interruttore e una riga. Fox e Pile-up Q65:
+  la scheda «Code e liste» di sempre; il riquadro piccolo con «Accendi» non c'e' piu';
+- riga in alto: barretta del livello e dB in piccolo accanto a Filtri, «● CAT <porta>» (LAN per le radio in rete),
+  nome dell'istanza solo nel titolo; striscia di 3 px nel colore dell'istanza;
+- titolo «NBMODES · <istanza>   banda · modo · vista compatta»; icona con il quadratino del colore dell'istanza
+  (barra di Windows) anche sullo Spettro, titolo «Spettro · <istanza>»; alla prima entrata lo Spettro va sotto la
+  finestra, largo uguale, alto circa 350 px (`NBM/Layout/CompactSpectrumPlaced`);
+- fascia in basso: barra del periodo (rosso TX, verde mio periodo, grigio), Ricezione/Trasmissione, modo · profondita',
+  decodifiche del periodo, scheda audio;
+- 18 scritte nuove tradotte in 20 lingue. Le viste MSHV e JTDX non cambiano (la riga in alto della MSHV resta com'era).
+Restano:
+- scala dello Spettro 500-3000 Hz: non forzata (cambierebbe Inizio/Bin scelti dall'operatore): da decidere;
+- striscia colorata di 3 px sulla finestra Spettro (c'e' solo icona e titolo);
+- impostazioni MA in ☰ › Decodifica › Multi Answer: restano in cima al ☰ (decisione del 7/12: «multi answer e
+  wait-pounce si chiama dal menù a tre barrette»);
+- piè di pagina MA: il bozzetto dice «doppio clic = in coda · Ctrl+doppio clic = slot subito», ma nell'elenco della
+  coda il doppio clic risponde subito e Ctrl+clic toglie (comportamento di sempre): scritto quello vero;
+- **1366x768 (IC8TEM 9/12: «per ora va così»)**: la compatta non scende sotto circa 750x726 px (la tengono larga
+  la riga in alto e la colonna destra di 316 px); a mezzo schermo servirebbero 683x768 con lo Spettro sotto. Da fare
+  a parte (idee: riga in alto su due righe e colonna ~280 px sotto 760 px di larghezza, caratteri piu' piccoli).
+Corretti nella prova (9/12):
+- crash rientrando nella compatta dopo esserne usciti (il pulsante Auto veniva cancellato con il contenitore dei pulsanti);
+- con la compatta all'avvio o con l'avviso rosso a capo i pulsanti coprivano Tx3-Tx6: i testi a capo (scheda Multi
+  Answer, riquadro rosso degli errori) chiedevano a Qt l'«altezza per larghezza» e la colonna finiva sotto il suo
+  minimo. Multi Answer sta in un contenitore che non la passa (`NbmNoHfwBox`), il riquadro rosso e' un
+  `NbmBannerLabel` che si mette da solo il minimo giusto alla larghezza attuale (vale per tutte le viste);
+- «Monitor» e «Abilita TX» tagliati nei pulsanti da ~75 px: meno margine dentro.
+- dopo la vista normale la compatta restava alta 865 px (il minimo della scheda Tx arrivava a ~250): ora il minimo e' solo quello delle tre righe di pulsanti, finestra ~750 px (foto v60-1920m).
+Provata solo in `--test-mode`, a 1920x1080 con due istanze (`--rig-name=v60a` e `v60b`: normale→compatta e compatta con
+MA all'avvio; foto nella cartella delle note della sessione) e la sequenza normale→compatta→JTDX→compatta→MSHV→
+compatta→normale→compatta senza errori.
 
 ## Parte C – voci che chiedono solo una prova (niente codice)
 
