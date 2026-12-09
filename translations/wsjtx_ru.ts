@@ -13540,6 +13540,21 @@ The source was opened read-only.</source>
         <translation>Усиление звука</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: убирать короткие импульсные помехи из I/Q (в стиле Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Убирает короткие импульсы (зажигание, атмосферные разряды), намного превышающие уровень шума, до получения звука; поражённый участок заполняется интерполяцией, а не обнуляется. Сильные сигналы не затрагиваются.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Подавитель импульсных помех</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Состояние LNA</translation>

@@ -14654,6 +14654,21 @@ Kontrollera antennen</translation>
         <translation>Ljudförstärkning</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: ta bort kortvariga impulsstörningar från I/Q (i Linrad-stil)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Tar bort korta pulser (tändning, urladdningar) som ligger långt över brusgolvet innan ljudet tas fram; den drabbade biten överbryggas, nollställs inte. Starka signaler rörs inte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Störningsspärr</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA-läge</translation>

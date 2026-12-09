@@ -446,7 +446,7 @@ Con l'SDR NBMODES può togliere i **disturbi impulsivi** (accensioni di motori, 
 - Il programma stima il **fondo** (rumore più i segnali presenti nella banda dell'SDR) e riconosce come impulso solo un tratto **breve** (fino a 1 ms) che lo supera di almeno **14 dB**.
 - Il tratto colpito **non viene azzerato** ma sostituito con un raccordo fra il campione buono prima e quello dopo, così non nascono «clic» nuovi.
 - Un segnale forte che si accende (un FT8 vicino, una portante, il CW) dura più di 1 ms e **non viene toccato**; senza impulsi l'audio resta identico.
-- È **spento di serie**. Per ora si accende con la variabile d'ambiente `NBM_SDR_NBSMART=1` (oppure con un numero, la soglia in dB, per esempio `NBM_SDR_NBSMART=15`); nel registro compaiono gli impulsi tolti ogni minuto.
+- È **spento di serie**: si accende con la casella **Noise blanker › NB-smart** in **File › Sorgente SDR in ricezione…**. Nel registro compaiono gli impulsi tolti ogni minuto.
 
 ### Doppio ascolto
 

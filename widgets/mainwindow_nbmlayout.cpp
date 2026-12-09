@@ -12038,6 +12038,8 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["rate"] = m_settings->value ("NBM/Sdr/Rate", 192000.0).toDouble ();
   c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
   c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
+  c["nbSmart"] = m_settings->value ("NBM/Sdr/NbSmart", false).toBool ();          // voce 50: NB-smart sull'I/Q
+  c["nbSmartDb"] = m_settings->value ("NBM/Sdr/NbSmartDb", 14.0).toDouble ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -12116,6 +12118,12 @@ void MainWindow::nbmSdrDialog ()
   gain->setSuffix (" dB");
   gain->setValue (m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ());
   form->addRow (tr ("Audio gain"), gain);
+  // voce 50: noise blanker «smart» stile Linrad sull'I/Q a banda larga (spento di serie)
+  auto * nbs = new QCheckBox {tr ("NB-smart: remove short impulse noise from the I/Q (Linrad style)")};
+  nbs->setChecked (m_settings->value ("NBM/Sdr/NbSmart", false).toBool ());
+  nbs->setToolTip (tr ("Removes short pulses (ignition, static crashes) that stand well above the noise floor "
+                       "before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched."));
+  form->addRow (tr ("Noise blanker"), nbs);
   auto * lna = new QSpinBox;
   lna->setRange (0, 27);
   lna->setValue (m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ());
@@ -12164,7 +12172,17 @@ void MainWindow::nbmSdrDialog ()
   v->addLayout (form);
   v->addWidget (buttons);
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
-    QTimer::singleShot (25000, &d, &QDialog::reject);
+    {
+      QTimer::singleShot (25000, &d, &QDialog::reject);
+      // voce 50: solo per le prove, NBM_GRAB_SDR=<file.png> salva la finestra SDR dopo 3 s
+      if (qEnvironmentVariableIsSet ("NBM_GRAB_SDR"))
+        QTimer::singleShot (3000, &d, [&d] {
+            auto const file = qEnvironmentVariable ("NBM_GRAB_SDR");
+            bool const ok = d.grab ().save (file);
+            LOG_INFO ("Prova NBM_GRAB_SDR: finestra SDR " << d.width () << "x" << d.height () << " salvata in " << file
+                      << (ok ? "" : " (errore)"));
+          });
+    }
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
   m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
@@ -12173,6 +12191,7 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/Rate", rate->currentData ());
   m_settings->setValue ("NBM/Sdr/LoOffsetHz", lo->value () * 1e6);
   m_settings->setValue ("NBM/Sdr/GainDb", gain->value ());
+  m_settings->setValue ("NBM/Sdr/NbSmart", nbs->isChecked ());
   m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());

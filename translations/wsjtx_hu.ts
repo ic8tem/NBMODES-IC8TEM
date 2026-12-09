@@ -13526,6 +13526,21 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>Hangerősítés</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: rövid impulzuszaj eltávolítása az I/Q-ból (Linrad módra)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>A hang előállítása előtt eltávolítja a zajszint fölé jóval kiemelkedő rövid impulzusokat (gyújtás, kisülések); az érintett szakaszt áthidalja, nem nullázza. Az erős jelekhez nem nyúl.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Zajkioltó</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA állapot</translation>

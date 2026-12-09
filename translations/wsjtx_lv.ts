@@ -14542,6 +14542,21 @@ Pārbaudiet antenu</translation>
         <translation>Audio pastiprinājums</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: noņemt īsus impulsu traucējumus no I/Q (Linrad stilā)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Pirms audio iegūšanas noņem īsus impulsus (aizdedze, atmosfēras izlādes), kas ievērojami pārsniedz trokšņu līmeni; skartais posms tiek savienots, nevis nonullēts. Spēcīgi signāli netiek aizskarti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Trokšņu slāpētājs</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA stāvoklis</translation>

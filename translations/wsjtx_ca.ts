@@ -13704,6 +13704,21 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>Guany d&apos;àudio</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: elimina el soroll impulsiu breu de l&apos;I/Q (estil Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Elimina els impulsos breus (encesa de motors, descàrregues) molt per sobre del soroll de fons abans d&apos;obtenir l&apos;àudio; el tram afectat s&apos;enllaça, no es posa a zero. Els senyals forts no es toquen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Supressor de soroll</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Estat LNA</translation>

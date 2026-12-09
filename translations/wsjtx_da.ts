@@ -11525,6 +11525,21 @@ Kilden blev åbnet skrivebeskyttet.</translation>
         <translation>Lydforstærkning</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: fjern kort impulsstøj fra I/Q (Linrad-stil)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Fjerner korte impulser (tænding, atmosfæriske udladninger) der ligger langt over støjgulvet, før lyden udledes; det ramte stykke udfyldes, nulstilles ikke. Stærke signaler berøres ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Støjudtager</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA-tilstand</translation>

@@ -11539,6 +11539,21 @@ El origen se ha abierto en modo de solo lectura.</translation>
         <translation>Ganancia de audio</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: elimina el ruido impulsivo breve del I/Q (estilo Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Elimina los impulsos breves (encendido de motores, descargas) muy por encima del ruido de fondo antes de obtener el audio; el tramo afectado se enlaza, no se pone a cero. Las señales fuertes no se tocan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Supresor de ruido</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Estado del LNA</translation>

@@ -14661,6 +14661,21 @@ Vérifiez votre antenne</translation>
         <translation>Gain audio</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart : supprimer les parasites impulsionnels brefs de l&apos;I/Q (style Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Supprime les impulsions brèves (allumage, décharges) bien au-dessus du bruit de fond avant d&apos;obtenir l&apos;audio ; le tronçon touché est raccordé, pas mis à zéro. Les signaux forts ne sont pas touchés.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Suppresseur de parasites</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>État LNA</translation>

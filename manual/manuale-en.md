@@ -445,7 +445,7 @@ With an SDR, NBMODES can remove **impulse noise** (engine ignition, static crash
 - The program estimates the **floor** (noise plus the signals inside the SDR bandwidth) and treats as a pulse only a **short** stretch (up to 1 ms) that exceeds it by at least **14 dB**.
 - The hit stretch is **not zeroed** but replaced with a ramp between the good sample before and the one after, so no new «clicks» are created.
 - A strong signal that switches on (a nearby FT8, a carrier, CW) lasts more than 1 ms and is **left untouched**; without pulses the audio is unchanged.
-- It is **off by default**. For now it is switched on with the environment variable `NBM_SDR_NBSMART=1` (or a number, the threshold in dB, for example `NBM_SDR_NBSMART=15`); the log shows the pulses removed every minute.
+- It is **off by default**: switch it on with the **Noise blanker › NB-smart** box in **File › SDR receive source…**. The log shows the pulses removed every minute.
 
 ### Dual listening
 
