@@ -24133,8 +24133,10 @@ Uma cópia do log é mantida.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>Data UTC AAAAMMDD, opcionalmente seguida de hhmmss; os separadores são ignorados. Em vermelho quando não é uma data válida: nesse caso nada é filtrado</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Data UTC AAAAMMDD, opcionalmente seguida de hhmmss; os separadores são ignorados.
+Em vermelho quando não é uma data válida: nesse caso nada é filtrado</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>

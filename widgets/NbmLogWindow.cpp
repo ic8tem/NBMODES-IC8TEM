@@ -140,7 +140,7 @@ namespace nbm
     fictWhen_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHmmSS"));
     fictWhen_->setMaximumWidth (130);
     // IC8TEM-Claude (9/12, voce 56): come si scrive la data; in rosso se non e' valida (allora non filtra niente)
-    fictWhen_->setToolTip (tr ("UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered"));
+    fictWhen_->setToolTip (tr ("UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.\nShown in red when it is not a valid date: then nothing is filtered"));
     fictOn_->setChecked (settings_->value ("NBM/Log/FictOn", false).toBool ());
     fictWhen_->setText (settings_->value ("NBM/Log/FictWhen").toString ());
     head->addWidget (fictOn_);
