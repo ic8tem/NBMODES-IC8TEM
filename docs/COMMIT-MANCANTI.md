@@ -267,6 +267,8 @@ e, dove serve, sul PC vecchio).
 | 3 | ~~Frequenza TX automatica (cerca un buco a ogni CQ)~~ CHIUSA 8/12 da IC8TEM: «No, la scelgo io» | — | — |
 | 4 | Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
 | 5 | ~~Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log)~~ FATTA 9/12 (ramo locale `v5-log-rr73`): scritto e compilato, da provare in aria; QtTest `test_nbm_log_guard` | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
+| 4 | ~~Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano~~ FATTO 9/12 (ramo v4-risposte, «CQ: DXCC+Dist») | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
+| 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
 | 6 | Wanted: chiamata automatica quando fanno CQ | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
 | 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
 | 6 | ~~Wanted: chiamata automatica quando fanno CQ~~ SCRITTA 9/12 (ramo `v6-wanted`): casella nella finestra Ricercati, spenta all'inizio; da provare in aria | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
@@ -476,6 +478,20 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Prova senza trasmettere**: banco QtTest (`tests/unit/common/test_auto_respond_scoring.cpp`,
   `test_auto_respond_selection_latch.cpp`) con un periodo finto di 3 risposte (vecchio vicino, DXCC nuovo, lontano).
 - **Dimensione**: media.
+- **Fatto (9/12, ramo `v4-risposte`)**: nuova scelta **CQ: DXCC+Dist** nel menu delle risposte al CQ (valore 5 in
+  `RespondCQ`). Ordine: DXCC nuovo, DXCC nuovo in banda, nominativo non lavorato in banda, poi distanza (locatore
+  della riga o noto, `nbm::gridDistanceKm`); a parità resta il primo arrivato. Logica in `AutoRespondPriority.hpp`
+  (nuovo), classifica in `AutoRespondScoring.hpp` (si azzera dove si azzerano Max Dist/dB), aggancio in
+  `updateRespondTarget` come Max Dist: la scelta migliora riga per riga nel periodo, la TX non parte più tardi.
+  Le novità vengono dai colori delle notifiche (`classifyDecode`, «per modo» compreso). Con la MA accesa
+  `effectivePolicy` la tratta come First (tutto come prima). «First» resta com'era: la nuova scelta va presa a mano.
+  Prova: `tests/unit/common/test_auto_respond_priority.cpp` (periodo finto con vecchio vicino, DXCC nuovo,
+  lontano, DXCC nuovo in banda, già lavorato, parità, MA accesa).
+  Esito 9/12: compilato in `wsjtx-build-v4`; test_auto_respond_priority, _period, _scoring passati; nbmodes.exe
+  parte con `avvia-prova.sh` (--test-mode, laytest-v4). Prova a vista con la foto interna (NBM_TEST_GUI +
+  NBM_CQ_MENU_DEMO=<png>: sceglie la voce, fotografa il menu aperto e il fumetto), in italiano e in tedesco: voce
+  e fumetto tradotti. Foto nella cartella delle note della sessione (v4-risposte/). Il menu mostra tutte le voci
+  senza scorrere (setMaxVisibleItems). Voce e fumetto tradotti in tutte le 22 lingue (lrelease-qt5 senza errori).
 
 ### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
 - **Stato (9/12 notte): scritto e compilato, da provare in aria** (ramo locale `v5-log-rr73`). Decisioni in

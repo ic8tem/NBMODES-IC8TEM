@@ -3,6 +3,8 @@
 
 #include <limits>
 
+#include "AutoRespondPriority.hpp"
+
 class AutoRespondScores final
 {
 public:
@@ -11,6 +13,7 @@ public:
     m_maximumDistance = std::numeric_limits<int>::lowest();
     m_maximumDb = std::numeric_limits<int>::lowest();
     m_minimumDb = std::numeric_limits<int>::max();
+    m_priority.reset();
   }
 
   bool wouldImproveDistance(int candidate) const
@@ -49,10 +52,22 @@ public:
     return true;
   }
 
+  // voce 4: «CQ: DXCC+Dist»
+  bool wouldImprovePriority(nbm::respond::Rank const& candidate) const
+  {
+    return m_priority.wouldImprove(candidate);
+  }
+
+  bool considerPriority(nbm::respond::Rank const& candidate)
+  {
+    return m_priority.consider(candidate);
+  }
+
 private:
   int m_maximumDistance {std::numeric_limits<int>::lowest()};
   int m_maximumDb {std::numeric_limits<int>::lowest()};
   int m_minimumDb {std::numeric_limits<int>::max()};
+  nbm::respond::PeriodPicker m_priority;
 };
 
 #endif

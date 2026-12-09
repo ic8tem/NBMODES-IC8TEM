@@ -244,6 +244,14 @@ add_executable (test_auto_respond_period
 target_link_libraries (test_auto_respond_period wsjt_qt wsjt_fort_common Qt5::Test)
 add_test (NAME test_auto_respond_period COMMAND test_auto_respond_period)
 
+# voce 4: piu' risposte al mio CQ, prima DXCC nuovi poi il piu' lontano
+add_executable (test_auto_respond_priority
+  test_auto_respond_priority.cpp
+  ${CMAKE_SOURCE_DIR}/AutoRespondPeriod.cpp
+)
+target_link_libraries (test_auto_respond_priority wsjt_qt wsjt_fort_common Qt5::Test)
+add_test (NAME test_auto_respond_priority COMMAND test_auto_respond_priority)
+
 add_executable (test_emulate_split_transceiver
   test_emulate_split_transceiver.cpp
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp

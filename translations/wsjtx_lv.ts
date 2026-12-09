@@ -9489,6 +9489,16 @@ jau ir CALL3.TXT, vai vēlaties to aizstāt?</translation>
         <translation>CQ: Min dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Vairākas atbildes uz manu CQ: vispirms jauns DXCC, tad šajā joslā jauns DXCC, tad šajā joslā vēl nestrādāts izsaukuma signāls; vienādības gadījumā vistālākā stacija. Ar ieslēgtu Multi Answer darbojas kā «CQ: First».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>

@@ -9613,6 +9613,16 @@ već je u CALL3.TXT, želite li ga zamijeniti?</translation>
         <translation>CQ: Najmanje dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Više odgovora na moj CQ: najprije novi DXCC, zatim novi DXCC na ovom opsegu, zatim pozivni znak još neodrađen na ovom opsegu; kod izjednačenja najudaljenija stanica. S uključenim Multi Answer radi kao «CQ: Prvi».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>

@@ -290,6 +290,8 @@ Con nominativi composti o non standard il Tx1 è obbligatorio. In Fox/Hound deci
 - La TX non parte se è troppo tardi: in FT8 entro 4,5 s dall'inizio del periodo, in FT4 entro 1,8 s. Oltre, il messaggio tagliato non si decodificherebbe più.
 - **Quando parte il tuo RR73** il QSO va subito nel log, senza aspettare il 73 dell'altro e senza la finestra di conferma (come il Fox), anche con «Chiedi di registrare il QSO» e «Registra automaticamente» spenti. Con 73 o RRR resta come in WSJT-X. Fox, Hound e NCCC Sprint registrano come prima.
 - **Niente doppio log**: lo stesso nominativo sulla stessa banda e nello stesso modo si registra in automatico una volta sola in 10 minuti (riga «gia' registrato da meno di 10 minuti» nel registro). Il pulsante **Log QSO** registra sempre.
+- **CQ: DXCC+Dist** (menu delle risposte al CQ): se più stazioni rispondono al tuo CQ nello stesso periodo, l'auto-sequenza sceglie prima un DXCC nuovo, poi un DXCC nuovo sulla banda, poi un nominativo non ancora lavorato sulla banda; a parità il più lontano. Con il Multi Answer acceso vale come *CQ: First* (decide il Multi Answer).
+- Il QSO si registra nel log come in WSJT-X. Con il Multi Answer lo stesso nominativo non si registra due volte in 10 minuti.
 
 ## Ricercati e DXpedition
 

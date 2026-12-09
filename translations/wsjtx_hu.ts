@@ -9472,6 +9472,16 @@ már szerepel a CALL3.TXT-ben, szeretné lecserélni?</translation>
         <translation>CQ: min. dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Több válasz a CQ-mra: először egy új DXCC, aztán egy ezen a sávon új DXCC, aztán egy ezen a sávon még nem forgalmazott hívójel; egyenlőség esetén a legtávolabbi állomás. Bekapcsolt Multi Answer mellett úgy működik, mint a «CQ: az első».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>

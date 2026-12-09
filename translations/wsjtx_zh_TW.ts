@@ -9880,6 +9880,16 @@ to ensure the signal is clean and not distorted.</source>
         <translation>CQ：最小 dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>多個電台回應我的CQ時：先選新的DXCC，再選本波段新的DXCC，再選本波段尚未聯絡過的呼號；相同時選最遠的電台。開啟Multi Answer時與「CQ：第一個」相同。</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>

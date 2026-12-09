@@ -9619,6 +9619,16 @@ WSJT-X arbeitet im Fox-Modus nicht
         <translation>CQ: Min. dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Mehrere Antworten auf meinen CQ-Ruf: zuerst ein neues DXCC, dann ein auf diesem Band neues DXCC, dann ein auf diesem Band noch nicht gearbeitetes Rufzeichen; bei Gleichstand die am weitesten entfernte Station. Mit eingeschaltetem Multi Answer wie «CQ: Erste».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2011"/>
         <source>Adapt to this computer...</source>
         <translation>An diesen Computer anpassen...</translation>

@@ -15064,6 +15064,16 @@ superponiendo las subbandas WSPR.</translation>
         <translation>CQ: dB mín.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Varias respuestas a mi CQ: primero un DXCC nuevo, luego un DXCC nuevo en esta banda, luego un indicativo aún no trabajado en esta banda; en caso de empate, la estación más lejana. Con Multi Answer activado funciona como «CQ: el primero».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
