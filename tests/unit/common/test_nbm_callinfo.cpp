@@ -184,6 +184,30 @@ private Q_SLOTS:
     QVERIFY (qrzHtml (n).contains ("Not found: ZZ9ZZZ"));
     QVERIFY (qrzHtml ({}, "not configured").contains ("not configured"));
   }
+  void qrzAccessForm ()
+  {
+    // primo inserimento
+    auto p = qrzSavePlan ("", " utentefinto ", "passfinta");
+    QCOMPARE (p.user, QStringLiteral ("utentefinto"));
+    QVERIFY (p.storePass);
+    QVERIFY (p.removeUser.isEmpty ());
+    // stesso utente, password lasciata vuota: si tiene quella salvata
+    p = qrzSavePlan ("utentefinto", "UTENTEFINTO", "");
+    QVERIFY (!p.storePass);
+    QVERIFY (p.removeUser.isEmpty ());
+    // cambio utente: si toglie la vecchia voce
+    p = qrzSavePlan ("utentefinto", "altrofinto", "x");
+    QVERIFY (p.storePass);
+    QCOMPARE (p.removeUser, QStringLiteral ("utentefinto"));
+    // utente vuoto: si toglie l'accesso
+    p = qrzSavePlan ("utentefinto", "  ", "ignorata");
+    QVERIFY (p.user.isEmpty ());
+    QVERIFY (!p.storePass);
+    QCOMPARE (p.removeUser, QStringLiteral ("utentefinto"));
+    // niente prima e niente ora
+    p = qrzSavePlan ("", "", "");
+    QVERIFY (p.user.isEmpty () && !p.storePass && p.removeUser.isEmpty ());
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmCallInfo)

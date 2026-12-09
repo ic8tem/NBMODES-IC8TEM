@@ -48,6 +48,8 @@ void MainWindow::nbmCallInfoSetup ()
               auto const file = qEnvironmentVariable ("NBM_CALLINFO_GRAB");
               auto const ok = m_nbmCallInfo->grab ().save (file);
               LOG_INFO ("Prova Info nominativo: finestra salvata in " << file.toStdString () << (ok ? "" : " (errore)"));
+              // maschera «Accesso QRZ.com»: si apre, se ne salva l'immagine e si chiude con Annulla
+              if (qEnvironmentVariableIsSet ("NBM_QRZFORM_GRAB")) m_nbmCallInfo->editQrzAccess ();
             });
       });
 }

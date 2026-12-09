@@ -3,7 +3,7 @@
 // WSJT-Z: DXCC, continente, zone, distanza e azimut da cty.dat e dal log (in grassetto cio' che e' nuovo),
 // QSO gia' fatti col nominativo, e un riquadro QRZ.com con nome, indirizzo, locatore ed e-mail.
 // QRZ usa solo credenziali gia' messe nel programma (portachiavi "NBMODES-IC8TEM/qrz-xml", utente in
-// NBM/QrzXml/User): se mancano il riquadro dice «non configurato» e non parte nessuna richiesta.
+// NBM/QrzXml/User, inseriti con la maschera «Accesso QRZ.com…» della finestra): se mancano il riquadro dice «non configurato» e non parte nessuna richiesta.
 #ifndef NBM_CALL_INFO_HPP
 #define NBM_CALL_INFO_HPP
 
@@ -31,6 +31,8 @@ namespace nbm
     void setStation (QString const& call, QString const& grid, QString const& myGrid,
                      QString const& band, QString const& mode);
     void refresh ();
+    // maschera «Accesso QRZ.com»: utente in NBM/QrzXml/User, password nel portachiavi del sistema
+    void editQrzAccess ();
     // facts calcolati dall'ultima refresh (per le prove)
     callinfo::Facts const& facts () const {return facts_;}
   protected:

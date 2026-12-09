@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "widgets/NbmCallInfo.hpp"
 
+#include <QDialogButtonBox>
 #include <QFile>
+#include <QFormLayout>
+#include <QHBoxLayout>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QTimer>
 #include <QFileInfo>
 #include <QLabel>
 #include <QNetworkAccessManager>
@@ -58,7 +64,16 @@ namespace nbm
     v->addWidget (heading (tr ("From cty.dat and the log (new in bold)"), this));
     local_ = box (this);
     v->addWidget (local_, 4);
-    v->addWidget (heading (QStringLiteral ("QRZ.com"), this));
+    auto * qrzRow = new QHBoxLayout;
+    qrzRow->addWidget (heading (QStringLiteral ("QRZ.com"), this));
+    qrzRow->addStretch (1);
+    auto * access = new QPushButton {tr ("QRZ.com access…"), this};
+    access->setObjectName (QStringLiteral ("nbmQrzAccessButton"));
+    access->setToolTip (tr ("User and password of the QRZ.com XML subscription"));
+    access->setAutoDefault (false);
+    connect (access, &QPushButton::clicked, this, &CallInfo::editQrzAccess);
+    qrzRow->addWidget (access);
+    v->addLayout (qrzRow);
     qrz_ = box (this);
     v->addWidget (qrz_, 1);
     resize (360, 520);
@@ -177,5 +192,80 @@ namespace nbm
         showQrz (r, reply->error () != QNetworkReply::NoError && !r.found () && r.error.isEmpty ()
                  ? reply->errorString () : QString {});
       });
+  }
+
+  void CallInfo::editQrzAccess ()
+  {
+    if (!settings_) return;
+    auto const oldUser = settings_->value (kQrzUserKey).toString ().trimmed ();
+    bool const kc = keychain::available ();
+    // si guarda solo se una password c'e': non si mostra mai
+    bool const hasPass = kc && !oldUser.isEmpty () && !keychain::load (kQrzService, oldUser).isEmpty ();
+
+    QDialog dlg {this};
+    dlg.setObjectName (QStringLiteral ("nbmQrzAccess"));
+    dlg.setWindowTitle (tr ("QRZ.com access"));
+    auto * v = new QVBoxLayout {&dlg};
+    auto * intro = new QLabel {tr ("Name, address and locator come from the QRZ.com XML service, which needs "
+                                   "a QRZ.com XML subscription. The password is kept in the system keychain, "
+                                   "never in the settings file."), &dlg};
+    intro->setWordWrap (true);
+    v->addWidget (intro);
+    auto * form = new QFormLayout;
+    auto * user = new QLineEdit {oldUser, &dlg};
+    user->setObjectName (QStringLiteral ("nbmQrzUser"));
+    user->setPlaceholderText (tr ("your callsign on QRZ.com"));
+    auto * pass = new QLineEdit {&dlg};
+    pass->setObjectName (QStringLiteral ("nbmQrzPassword"));
+    pass->setEchoMode (QLineEdit::Password);
+    pass->setPlaceholderText (hasPass ? tr ("saved – leave empty to keep it") : tr ("QRZ.com password"));
+    pass->setEnabled (kc);
+    form->addRow (tr ("User:"), user);
+    form->addRow (tr ("Password:"), pass);
+    v->addLayout (form);
+    auto * note = new QLabel {&dlg};
+    note->setObjectName (QStringLiteral ("nbmMuted"));
+    note->setWordWrap (true);
+    note->setText (kc ? tr ("Empty user and Save: the QRZ.com access is removed.")
+                      : tr ("System keychain not available: the password cannot be saved."));
+    v->addWidget (note);
+    auto * buttons = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
+    auto * removeBtn = buttons->addButton (tr ("Remove access"), QDialogButtonBox::DestructiveRole);
+    removeBtn->setEnabled (!oldUser.isEmpty () || hasPass);
+    connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    connect (removeBtn, &QPushButton::clicked, &dlg, [&dlg, user, pass] {
+        user->clear ();
+        pass->clear ();
+        dlg.accept ();
+      });
+    v->addWidget (buttons);
+    if (oldUser.isEmpty ()) user->setFocus (); else pass->setFocus ();
+    // prova a vista: immagine della maschera e chiusura con Annulla, senza salvare nulla
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_QRZFORM_GRAB"))
+      QTimer::singleShot (1500, &dlg, [&dlg] {
+          auto const file = qEnvironmentVariable ("NBM_QRZFORM_GRAB");
+          auto const ok = dlg.grab ().save (file);
+          LOG_INFO ("Prova maschera accesso QRZ: salvata in " << file.toStdString () << (ok ? "" : " (errore)"));
+          dlg.reject ();
+        });
+    if (dlg.exec () != QDialog::Accepted) return;
+
+    auto const plan = callinfo::qrzSavePlan (oldUser, user->text (), kc ? pass->text () : QString {});
+    if (!plan.removeUser.isEmpty () && kc) keychain::remove (kQrzService, plan.removeUser);
+    if (plan.user.isEmpty ()) settings_->remove (kQrzUserKey);
+    else settings_->setValue (kQrzUserKey, plan.user);
+    bool stored = false;
+    if (plan.storePass) stored = keychain::store (kQrzService, plan.user, pass->text ());
+    // nel registro niente credenziali: solo cosa e' stato fatto
+    std::string what {"tolto"};
+    if (!plan.user.isEmpty ())
+      what = std::string {"utente salvato, password "}
+        + (plan.storePass ? (stored ? "nel portachiavi" : "NON salvata") : "invariata");
+    LOG_INFO ("Accesso QRZ.com: " << what);
+    // nuova sessione con le credenziali nuove
+    qrzKey_.clear ();
+    qrzCache_.clear ();
+    lookupQrz ();
   }
 }

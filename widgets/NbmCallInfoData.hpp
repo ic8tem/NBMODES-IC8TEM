@@ -296,6 +296,29 @@ namespace nbm
       qint64 size_ {-1};
       QStringList records_;
     };
+    // maschera «Accesso QRZ.com»: cosa fare al Salva. Password vuota = si tiene quella gia' nel portachiavi
+    // (se l'utente non cambia); utente vuoto = si toglie l'accesso; cambio utente = si toglie la vecchia voce.
+    struct QrzSave
+    {
+      QString user;          // da scrivere in NBM/QrzXml/User (vuoto = togliere la chiave)
+      bool storePass {false};  // salvare la password nuova per «user»
+      QString removeUser;    // voce del portachiavi da togliere (vuoto = nessuna)
+    };
+
+    inline QrzSave qrzSavePlan (QString const& oldUser, QString const& newUser, QString const& newPass)
+    {
+      QrzSave p;
+      auto const o = oldUser.trimmed ();
+      p.user = newUser.trimmed ();
+      if (p.user.isEmpty ())
+        {
+          p.removeUser = o;
+          return p;
+        }
+      p.storePass = !newPass.isEmpty ();
+      if (!o.isEmpty () && o.compare (p.user, Qt::CaseInsensitive) != 0) p.removeUser = o;
+      return p;
+    }
   }
 }
 
