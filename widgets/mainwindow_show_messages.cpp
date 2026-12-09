@@ -7,12 +7,17 @@
 #include <QSplashScreen>
 #include <QStatusBar>
 #include <QTimer>
+#include <QDateTime>
 
 void MainWindow::showSoundInError(const QString& errorMsg)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-  nbmShowError (tr ("Error in Sound Input"), errorMsg);
-  MessageBox::critical_message (this, tr ("Error in Sound Input"), errorMsg);
+  // IC8TEM-Claude (9/12, voce 31): niente finestra bloccante; il riquadro rosso resta e la scheda audio si
+  // riavvia da sola ogni 5 s (nbmReconnectTick), in ricezione e mai durante la trasmissione
+  LOG_WARN ("Scheda audio: errore in ingresso \"" << errorMsg.toStdString () << "\": riavvio automatico ogni 5 s");
+  nbmShowError (tr ("Error in Sound Input"),
+                errorMsg + QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s."));
+  m_nbmAudioReconnect.failed (QDateTime::currentMSecsSinceEpoch ());
 }
 
 void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)

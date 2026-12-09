@@ -13395,6 +13395,41 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation>Nessun audio in ricezione</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES restarts the sound card by itself every 5 s.</source>
+        <translation>NBMODES riavvia da solo la scheda audio ogni 5 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
+        <translation>NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>reconnecting: attempt %1, next in %2 s</source>
+        <translation>riconnessione: tentativo %1, prossimo fra %2 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>reconnecting: attempt %1</source>
+        <translation>riconnessione: tentativo %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>CAT lost %1 s ago: %2</source>
+        <translation>CAT perso da %1 s: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>restarting the sound card: attempt %1, next in %2 s</source>
+        <translation>riavvio della scheda audio: tentativo %1, prossimo fra %2 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>restarting the sound card</source>
+        <translation>riavvio della scheda audio</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
         <source>CAT: missing replies</source>
         <translation>CAT: risposte mancanti</translation>

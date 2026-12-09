@@ -108,6 +108,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "QsoProgress.hpp"
 #include "widgets/NbmMultiAnswer.hpp"
 #include "widgets/NbmBandSchedule.hpp"
+#include "widgets/NbmReconnect.hpp"
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
 #include "BestSPController.hpp"
@@ -1843,6 +1844,13 @@ private:
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
   void nbmSyncGridColors (); // colori «quadrato/DXCC nuovo» della finestra Locatori dai colori decodifiche
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
+  // IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s, senza finestre, del CAT e della scheda audio
+  nbm::Reconnect m_nbmCatReconnect;
+  nbm::Reconnect m_nbmAudioReconnect;
+  QString m_nbmCatLastError;                  // motivo dell'ultimo guasto CAT (riquadro Stato e registro)
+  void nbmReconnectTick ();                   // chiamata dal controllo del riquadro Stato (ogni 500 ms)
+  void nbmCatReconnectStart (QString const& reason);
+  void nbmCatReconnectDone ();
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};

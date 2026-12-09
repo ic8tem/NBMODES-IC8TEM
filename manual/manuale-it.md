@@ -110,7 +110,7 @@ Sugli schermi più piccoli di 1600×900, in **Impostazioni › Generale › Sche
 
 ## Scheda Stato
 
-La scheda **Stato** riassume a griglia: radio e CAT, TX, potenza e ROS, attività in corso, ultima trasmissione, Doppler, rete, audio, uso di RAM e CPU. Se la radio non risponde, se manca l'audio per più di 10 secondi o se il CAT perde risposte, l'avviso compare qui e non in un popup.
+La scheda **Stato** riassume a griglia: radio e CAT, TX, potenza e ROS, attività in corso, ultima trasmissione, Doppler, rete, audio, uso di RAM e CPU. Se la radio non risponde, se manca l'audio per più di 10 secondi o se il CAT perde risposte, l'avviso compare qui e non in un popup. Il CAT si ricollega da solo e la scheda audio si riavvia da sola, un tentativo ogni 5 secondi (mai mentre trasmetti): la riga Radio o Audio mostra il tentativo e quanto manca al prossimo, il registro tiene i primi tentativi e poi uno al minuto. Dopo un guasto del CAT la trasmissione resta spenta finché non la riabiliti; il collegamento «Impostazioni» nel riquadro rosso apre la scheda Radio.
 
 ## Orologio e periodo
 
