@@ -1789,6 +1789,36 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->respondComboBox->setItemData (ui->respondComboBox->count () - 1,
       tr ("Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First."),
       Qt::ToolTipRole);
+  // solo per le prove (NBM_TEST_GUI + NBM_CQ_MENU_DEMO=<png>): a 15 s sceglie «CQ: DXCC+Dist», apre il menu e lo
+  // fotografa in <png>, poi mostra il fumetto della voce e lo fotografa in <png senza .png>-fumetto.png
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CQ_MENU_DEMO"))
+    QTimer::singleShot (15000, this, [this] {
+        auto * c = ui->respondComboBox;
+        int const i = c->findData (static_cast<int> (AutoRespondPolicy::NewDxccThenDistance));
+        auto const tipText = c->itemData (i, Qt::ToolTipRole).toString ();
+        c->setCurrentIndex (i);
+        LOG_INFO ("Prova menu CQ: «" << c->currentText ().toStdString () << "» fumetto «" << tipText.toStdString ()
+                  << "»" << (c->isVisible () ? "" : " (menu nascosto)"));
+        c->showPopup ();
+        QTimer::singleShot (1500, this, [this, c, tipText] {
+            auto const file = qEnvironmentVariable ("NBM_CQ_MENU_DEMO");
+            bool const ok = c->view ()->window ()->grab ().save (file);
+            LOG_INFO ("Prova menu CQ: menu salvato in " << file.toStdString () << (ok ? "" : " (errore)"));
+            c->hidePopup ();
+            QToolTip::showText (c->mapToGlobal (QPoint {0, c->height ()}), tipText, c);
+            QTimer::singleShot (800, this, [file] {
+                QString tipFile = file;
+                if (tipFile.endsWith (QLatin1String (".png"))) tipFile.chop (4);
+                tipFile += QLatin1String ("-fumetto.png");
+                for (auto * w : QApplication::topLevelWidgets ())
+                  if (w->inherits ("QTipLabel") && w->isVisible ())
+                    {
+                      bool const saved = w->grab ().save (tipFile);
+                      LOG_INFO ("Prova menu CQ: fumetto salvato in " << tipFile.toStdString () << (saved ? "" : " (errore)"));
+                    }
+              });
+          });
+      });
 
   RoundRobinSelection::initialize (*ui->RoundRobin, tr ("Random"));
 

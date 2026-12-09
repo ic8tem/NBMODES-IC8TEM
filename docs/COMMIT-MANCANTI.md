@@ -426,8 +426,9 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   Prova: `tests/unit/common/test_auto_respond_priority.cpp` (periodo finto con vecchio vicino, DXCC nuovo,
   lontano, DXCC nuovo in banda, già lavorato, parità, MA accesa).
   Esito 9/12: compilato in `wsjtx-build-v4`; test_auto_respond_priority, _period, _scoring passati; nbmodes.exe
-  parte con `avvia-prova.sh` (--test-mode, laytest-v4). Prova a vista del menu NON fatta (schermo in uso da
-  un'altra sessione): da guardare la voce «CQ: DXCC+Dist» e il suo suggerimento.
+  parte con `avvia-prova.sh` (--test-mode, laytest-v4). Prova a vista con la foto interna (NBM_TEST_GUI +
+  NBM_CQ_MENU_DEMO=<png>: sceglie la voce, fotografa il menu aperto e il fumetto), in italiano e in tedesco: voce
+  e fumetto tradotti. Foto nella cartella delle note della sessione (v4-risposte/).
 
 ### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
 - **Decisione di IC8TEM**: «Registrazione del QSO quando parte il mio RR73 (come il Fox)».
