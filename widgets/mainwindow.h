@@ -878,8 +878,10 @@ private:
                                                  bool play_Wanted, bool play_DXcall, bool hasDXCall);
   void playDecodeAlertSound(bool play_Wanted, bool play_DXcall);
   void playDecodeAlertSound(DecodeAlertSound sound);
+  // known: classificazione gia' calcolata della stessa riga, modo e banda (voce 89), o nullptr
   void updateRespondTarget(const DecodedText& dt, const QString& text, bool pounce,
-                           QDateTime const& decodePeriodStart, bool diskData);
+                           QDateTime const& decodePeriodStart, bool diskData,
+                           DecodeClassification const * known = nullptr);
   QString selectedTxMessage() const;
   AutoRespondPolicy autoRespondPolicy() const;
   bool pendingCqAutoRespondIntent() const;

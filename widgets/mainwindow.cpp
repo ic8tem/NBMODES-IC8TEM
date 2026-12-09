@@ -8840,8 +8840,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
         }
 
         if (!deferCQSelection)
-          updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
-                              decodeContext.diskData);
+          {
+            // voce 89: la classificazione di sopra vale anche per «CQ: DXCC+Dist» se riga, modo e banda coincidono
+            bool const same = decodeContext.mode == m_mode && decodeContext.band == nominalRxBand ()
+              && decodedtext0.string () == decodedtext.string ();
+            updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
+                                decodeContext.diskData, same ? &classification : nullptr);
+          }
 
 
         playDecodeAlertSound(play_Wanted, play_DXcall);
@@ -19352,7 +19357,8 @@ bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_
 }
 
 void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QString& text, bool pounce,
-                                     QDateTime const& decodePeriodStart, bool diskData)
+                                     QDateTime const& decodePeriodStart, bool diskData,
+                                     DecodeClassification const * known)
 {
   bool const fullDuplexBlocked = ui->actionFull_Duplex_Mode->isChecked() && m_txing;
   bool const currentPeriodCaller = !diskData
@@ -19440,7 +19446,11 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   bool const selectCurrentPriority = currentPeriodCaller
     && AutoRespondPolicy::NewDxccThenDistance == periodPolicy;
   if (selectPouncePriority || selectCurrentPriority) {
-    auto const facts = classifyDecode (decodedtext, m_mode, nominalRxBand (), m_logBook);
+    // IC8TEM-Claude (9/12, voce 89): readFromStdout ha gia' classificato la stessa riga con lo stesso modo e la
+    // stessa banda (known); la LotW in piu' aggiunge solo Highlight::LotW, che qui non conta
+    DecodeClassification computed;
+    if (!known) computed = classifyDecode (decodedtext, m_mode, nominalRxBand (), m_logBook);
+    auto const& facts = known ? *known : computed;
     auto const has = [&facts] (DecodeHighlightingModel::Highlight h) {
       return std::find (facts.highlights.begin (), facts.highlights.end (), h) != facts.highlights.end ();
     };

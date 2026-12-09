@@ -217,6 +217,27 @@ private Q_SLOTS:
     QVERIFY (t.allow ("Test Japan", "20m", 1000));
   }
 
+  // voce 89 (v4, «CQ: DXCC+Dist»): updateRespondTarget riusa la classificazione di readFromStdout, fatta con la
+  // LotW; senza LotW (come la rifaceva prima) DXCC, DXCCBand, CallBand e locatore sono gli stessi
+  void respondReusesClassification ()
+  {
+    using H = DecodeHighlightingModel::Highlight;
+    for (auto const& band : {QStringLiteral ("20m"), QStringLiteral ("40m"), QStringLiteral ("17m")})
+      for (auto const& msg : {QStringLiteral ("CQ JA1ABC PM95"), QStringLiteral ("CQ K1AAA FN31"),
+                              QStringLiteral ("CQ W1ZZZ FN42"), QStringLiteral ("CQ VE2XYZ FN46"),
+                              QStringLiteral ("CQ DX VE1AAA FN74"), QStringLiteral ("IC8TEM JA1ABC PM95")})
+        {
+          DecodedText const d {"120000 -10  0.3 1500 ~  " + msg};
+          auto const withLotw = classifyDecode (d, "FT8", band, *logbook_, &configuration_->lotw_users ());
+          auto const plain = classifyDecode (d, "FT8", band, *logbook_);
+          for (auto h : {H::DXCC, H::DXCCBand, H::CallBand})
+            QCOMPARE (std::count (withLotw.highlights.begin (), withLotw.highlights.end (), h),
+                      std::count (plain.highlights.begin (), plain.highlights.end (), h));
+          QCOMPARE (withLotw.grid, plain.grid);
+          QCOMPARE (withLotw.sender, plain.sender);
+        }
+  }
+
   // voce 89: blocked () dice quello che direbbe allow (), senza registrare nulla
   void throttleBlockedReadOnly ()
   {
