@@ -119,6 +119,7 @@
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTimer>
+#include <QCloseEvent>   // voce 100: finestra separata delle schede
 #include <QLineEdit>
 #include <QToolButton>
 #include <QMouseEvent>
@@ -540,6 +541,10 @@ struct MainWindow::NbmMockup
   QPointer<QScrollArea> qsoScroll;          // IC8TEM-Claude (4/12, layout 1.3.13): parte alta della scheda, scorre in verticale
   QPointer<QScrollArea> asideScroll;        // colonna Stato/Code/Decodifica, scorre in verticale
   QPointer<QSplitter> bodySplit;            // IC8TEM-Claude (5/12, colonna destra): parte principale | colonna delle schede
+  QPointer<QWidget> asideWindow;            // IC8TEM-Claude (9/12, voce 100): finestra separata della colonna (al primo uso)
+  bool asideDetached {false};               // la colonna sta nella finestra separata
+  bool asideNarrow {false};                 // vista con la colonna destra stretta (compatta, MSHV, JTDX)
+  int asideScrollMaxW {0};                  // larghezza massima della colonna nel divisore (per rimetterla)
   QPointer<QWidget> body;                   // corpo della finestra (margini compatti)
   QPointer<QListWidget> pileupList;
   QPointer<QLabel> pileupNote;
@@ -1143,6 +1148,37 @@ namespace
     int autoMax_ {400};
     int leftNeed_ {0};
     int cap_ {0};
+  };
+
+  // IC8TEM-Claude (9/12, voce 100, IC8TEM: «queste informazioni mi metti opzionale da menu a tendina che io possa
+  // vederle in una finestra separata»): finestra propria della colonna Stato / Code e liste / Decodifica. Figlia della
+  // finestra principale (stesso tema, si riduce a icona con lei). Chiusa con la X = voce del menu spenta; la
+  // posizione si ricorda (NBM/Layout/AsideWindowGeometry), salvata mezzo secondo dopo l'ultimo spostamento.
+  class NbmAsideWindow final : public QWidget
+  {
+  public:
+    explicit NbmAsideWindow (QWidget * parent) : QWidget {parent, Qt::Window}
+    {
+      setObjectName ("nbmAsideWindow");
+      setAttribute (Qt::WA_StyledBackground, true);
+      setProperty ("nbmWindow", true);   // sfondo del tema (NbmTheme: QWidget[nbmWindow="true"])
+      saveTimer_.setSingleShot (true);
+      saveTimer_.setInterval (500);
+      QObject::connect (&saveTimer_, &QTimer::timeout, this, [this] {if (onGeometry) onGeometry ();});
+    }
+    std::function<void ()> onClose;      // l'operatore l'ha chiusa con la X
+    std::function<void ()> onGeometry;   // spostata o ridimensionata
+  protected:
+    void closeEvent (QCloseEvent * e) override
+    {
+      // solo la X dell'operatore (evento del sistema): alla chiusura del programma la scelta resta accesa
+      if (e->spontaneous () && onClose) onClose ();
+      QWidget::closeEvent (e);
+    }
+    void moveEvent (QMoveEvent * e) override {QWidget::moveEvent (e); if (isVisible ()) saveTimer_.start ();}
+    void resizeEvent (QResizeEvent * e) override {QWidget::resizeEvent (e); if (isVisible ()) saveTimer_.start ();}
+  private:
+    QTimer saveTimer_;
   };
 
   // IC8TEM-Claude (4/12, layout 1.3.13): riquadro che scorre SOLO in orizzontale, per la riga dei pulsanti
@@ -3432,6 +3468,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Layout pillole bande/modi: " << (on ? "a destra" : "in alto"));
       });
     ui->menuView->addAction (m_nbmLayoutSideAct);
+    // IC8TEM-Claude (9/12, voce 100): schede della colonna in una finestra separata, spenta di serie
+    m_nbmAsideWindowAct = new QAction {tr ("Status and decode cards in a separate window"), this};
+    m_nbmAsideWindowAct->setObjectName (QStringLiteral ("nbmActAsideWindow"));
+    m_nbmAsideWindowAct->setCheckable (true);
+    m_nbmAsideWindowAct->setToolTip (tr ("Show the Status, Queues and lists and Decode cards in a window of their own, "
+                                         "which you can move anywhere (also in the compact, MSHV and JTDX views)"));
+    connect (m_nbmAsideWindowAct, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/Layout/AsideWindow", on);
+        nbmSetAsideWindow (on);
+      });
+    ui->menuView->addAction (m_nbmAsideWindowAct);
+    // all'avvio a finestra principale gia' mostrata (giro successivo del ciclo degli eventi)
+    if (m_settings->value ("NBM/Layout/AsideWindow", false).toBool ())
+      QTimer::singleShot (0, this, [this] {if (m_nbmAsideWindowAct) m_nbmAsideWindowAct->setChecked (true);});
     // IC8TEM-Claude (4/12, layout 1.3.12 corretto): Vista › Disposizione finestra: Automatica (come
     // prima, sceglie da sola), Attivita' di banda a tutta altezza, Classica. Una scelta che non entra
     // nella larghezza ripiega sulla disposizione piu' vicina che entra (e il log lo dice).
@@ -4885,6 +4935,9 @@ void MainWindow::nbmApplyTooltips ()
                       return;
                     }
                   if (id == QLatin1String ("ma") && m_nbmMaAct) {m_nbmMaAct->setChecked (true); return;}   // voce 60: Multi Answer acceso
+                  // voce 100: schede della colonna in finestra separata (asidewin) o di nuovo dentro (asidein)
+                  if (id == QLatin1String ("asidewin") && m_nbmAsideWindowAct) {m_nbmAsideWindowAct->setChecked (true); return;}
+                  if (id == QLatin1String ("asidein") && m_nbmAsideWindowAct) {m_nbmAsideWindowAct->setChecked (false); return;}
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
                 });
@@ -4911,6 +4964,9 @@ void MainWindow::nbmApplyTooltips ()
             // voce 80: NBM_GRAB_ASTRO=<file.png> salva anche la finestra Astro (Doppler, Own Echo, Tx Shift)
             if (m_astroWidget && qEnvironmentVariableIsSet ("NBM_GRAB_ASTRO") && m_astroWidget->isVisible ())
               m_astroWidget->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASTRO"));
+            // voce 100: NBM_GRAB_ASIDE=<file.png> salva anche la finestra separata delle schede
+            if (m_nbmMock && m_nbmMock->asideWindow && qEnvironmentVariableIsSet ("NBM_GRAB_ASIDE") && m_nbmMock->asideWindow->isVisible ())
+              m_nbmMock->asideWindow->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASIDE"));
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
                       << (ok ? "" : " (errore)"));
           });
@@ -5618,6 +5674,62 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
                                          t.toHtmlEscaped ().replace ('\n', "<br>"),
                                          tr ("close")));
   m_nbmMock->errorBanner->show ();
+}
+
+// IC8TEM-Claude (9/12, voce 100): sposta la colonna Stato / Code e liste / Decodifica (il riquadro che scorre, con
+// tutte le sue schede: niente doppioni, gli stessi widget) dal divisore del corpo a una finestra propria e indietro.
+// Spenta = tutto come prima. Nelle viste con la colonna stretta (compatta, MSHV, JTDX) la finestra mostra le schede
+// che li' non si vedono; «Code e liste» resta dove la mette nbmApplyCompact.
+void MainWindow::nbmSetAsideWindow (bool on)
+{
+  if (!m_nbmMock || !m_nbmMock->asideScroll) return;
+  auto& mk = *m_nbmMock;
+  auto * bs = dynamic_cast<NbmBodySplitter *> (mk.bodySplit.data ());
+  if (!bs || on == mk.asideDetached) return;
+  auto * sc = mk.asideScroll.data ();
+  if (on)
+    {
+      if (!mk.asideWindow)
+        {
+          auto * w = new NbmAsideWindow {this};
+          w->setWindowTitle (tr ("NBMODES - Status and decoding"));
+          auto * l = new QVBoxLayout {w};
+          l->setContentsMargins (8, 8, 8, 8);
+          w->onClose = [this] {if (m_nbmAsideWindowAct) m_nbmAsideWindowAct->setChecked (false);};
+          w->onGeometry = [this, w] {m_settings->setValue ("NBM/Layout/AsideWindowGeometry", w->saveGeometry ());};
+          mk.asideWindow = w;
+          if (!w->restoreGeometry (m_settings->value ("NBM/Layout/AsideWindowGeometry").toByteArray ()))
+            {
+              // prima volta: larga quanto la colonna, alta quanto la finestra principale, accanto a destra
+              int const wid = std::max (360, sc->width () + 16);
+              w->resize (wid, std::max (480, height ()));
+              w->move (frameGeometry ().right () - wid - 40, frameGeometry ().top () + 60);
+            }
+          LOG_INFO ("Colonna Stato/Code/Decodifica: finestra separata creata (primo uso)");
+        }
+      mk.asideScrollMaxW = sc->maximumWidth ();
+      mk.asideWindow->layout ()->addWidget (sc);   // la toglie dal divisore
+      sc->setMaximumWidth (QWIDGETSIZE_MAX);
+      sc->show ();
+      mk.asideWindow->show ();
+      mk.asideWindow->raise ();
+    }
+  else
+    {
+      if (mk.asideWindow)
+        {
+          m_settings->setValue ("NBM/Layout/AsideWindowGeometry", mk.asideWindow->saveGeometry ());
+          mk.asideWindow->hide ();
+        }
+      bs->insertWidget (1, sc);
+      bs->setStretchFactor (1, 0);
+      if (mk.asideScrollMaxW > 0) sc->setMaximumWidth (mk.asideScrollMaxW);
+      sc->setVisible (!mk.asideNarrow);
+      QTimer::singleShot (0, bs, [bs] {bs->apply ();});
+    }
+  mk.asideDetached = on;
+  LOG_INFO ("Colonna Stato/Code/Decodifica: " << (on ? "in una finestra separata" : "di nuovo nella finestra principale"));
+  nbmFitMainArrangementSoon ();   // la parte principale ha cambiato larghezza
 }
 
 void MainWindow::nbmApplyLayout ()
@@ -6879,7 +6991,8 @@ void MainWindow::nbmApplyCompact (bool on)
 
   // colonna destra stretta: senza la colonna delle schede; «Code e liste» (Multi Answer) sotto i comandi
   bool const narrow = (bar || mk.jtdxView) && !mk.wspr;
-  if (mk.asideScroll) mk.asideScroll->setVisible (!narrow);
+  mk.asideNarrow = narrow;
+  if (mk.asideScroll) mk.asideScroll->setVisible (mk.asideDetached || !narrow);   // voce 100: in finestra sempre
   if (mk.listsCard && mk.rightLayout && mk.asideLayout && narrow != mk.listsInRight)
     {
       auto * c = mk.listsCard.data ();
