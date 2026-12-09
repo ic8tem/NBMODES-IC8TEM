@@ -163,7 +163,8 @@ void MainWindow::nbmMenuTree ()
                         sub ("nbmMenuKeepWav"), ui->actionDelete_all_wav_files_in_SaveDir, SEP,
                         saveAllTxt->menuAction (), saveEvents->menuAction ()});
   auto * fileLog = newSub (ui->menuFile, tr ("Log"));
-  place (fileLog, {ui->actionOpen_log_directory, ui->actionOpen_ADIF_log_folder, SEP,
+  // voce 99: la finestra Log (come MSHV-IC8TEM) in cima a File › Log, non lasciata in fondo a File
+  place (fileLog, {act ("nbmActLogWindow"), SEP, ui->actionOpen_log_directory, ui->actionOpen_ADIF_log_folder, SEP,
                    sub ("nbmMenuImportQso"), sub ("nbmMenuLogUpload"), SEP,
                    ui->actionExport_Cabrillo_log, ui->actionExport_EME_Cabrillo_log, ui->reset_cabrillo_log_action, SEP,
                    ui->actionErase_wsjtx_log_adi, ui->actionErase_Tx_Log});
@@ -235,6 +236,9 @@ void MainWindow::nbmMenuTree ()
                         ui->actionExit});
 
   // ---- Vista ----
+  // voce 99: i due benchmark vanno in Strumenti › Prove e confronti (B5): tolti prima, se no place() li lasciava in
+  // fondo a Vista con un separatore in piu' fino allo spostamento
+  for (auto * b : {act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")}) if (b) detach (b);
   // «Disposizione finestra»: il sottomenu che c'era (tre scelte esclusive) piu' le altre voci di disposizione
   if (auto * arr = findChild<QMenu *> (QStringLiteral ("nbmMenuArrangement")))
     {
@@ -249,7 +253,7 @@ void MainWindow::nbmMenuTree ()
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), SEP,
+                        act ("nbmActModeBandButtons"), act ("nbmActTxCallsMe"), SEP,   // voce 99: Chi mi chiama, prima in fondo
                         viewLook->menuAction (), ui->actionSWL_Mode});
 
   // ---- Decodifica ----
@@ -267,6 +271,8 @@ void MainWindow::nbmMenuTree ()
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decPc->menuAction (), SEP,
                           ui->actionReduce_false_decodes, m_nbmAgcc, ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, SEP,
+                          // voce 99: le caselle della scheda Decodifica (vista normale) anche qui
+                          act ("nbmActNb2"), act ("nbmActDriftRecovery"), sub ("nbmMenuDriftMax"), act ("nbmActApHistory"), SEP,
                           m_nbmLateAct, act ("nbmActMskDouble"), act ("nbmActQ65Pileup")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
@@ -275,7 +281,7 @@ void MainWindow::nbmMenuTree ()
 
   // ---- Strumenti ----
   auto * toolsTx = newSub (ui->menuTools, tr ("TX power and SWR"));
-  place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc")});
+  place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc"), SEP, sub ("nbmMenuTuneDuration")});   // voce 99: durata di Accorda
   auto * toolsSrv = newSub (ui->menuTools, tr ("Servers for other programs"));
   place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci")});
   auto * toolsCal = newSub (ui->menuTools, tr ("Calibration"));
@@ -286,7 +292,7 @@ void MainWindow::nbmMenuTree ()
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
   place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
-  place (ui->menuTools, {act ("nbmActFilters"), act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), SEP,
+  place (ui->menuTools, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActWorkedByGroup"), SEP, act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), SEP,
                          toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});
 
   // ---- Aiuto ----

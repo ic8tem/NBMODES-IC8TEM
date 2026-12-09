@@ -2475,6 +2475,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       nbmApplyWorkedStyle ();
       nbmApplyLogFilter ();
     }
+    nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
 
@@ -12461,31 +12462,9 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
     if (hisCall !="") QDesktopServices::openUrl (QUrl {"https://www.qrzcq.com/call/" + hisCall});
     ui->ignoreButton->clearFocus();
   }
-  // Wait & Pounce
+  // Wait & Pounce (voce 99: lo stesso codice del pulsante W&P, in mainwindow_waitpounce.cpp)
   if(ui->autoButton->hasFocus() && (event->button() & Qt::RightButton)) {
-    if (!pounce && autoRespondPolicy () == AutoRespondPolicy::None) {
-      auto const message = tr ("Wait & Pounce requires a CQ response mode.\n"
-                               "Change CQ: None to another option.");
-      ui->respondComboBox->setFocus(Qt::OtherFocusReason);
-      QTimer::singleShot (100, this, [this, message] {
-        QToolTip::showText(ui->respondComboBox->mapToGlobal(ui->respondComboBox->rect().bottomLeft()),
-                           message, ui->respondComboBox, QRect {}, 5000);
-      });
-    } else {
-      if (!pounce && !m_auto && m_config.Wait_features_enabled() && SpecOp::FOX!=m_specOp) {
-        cancelAutomaticCQSelection ();
-        m_autoRespondScores.reset ();
-        pounce = true;
-        check_button_color();
-        cancelBestSPForCQSelection ();
-        cancelWaitRetry(true);
-        cancelWaitRetry(false);
-      } else {
-        cancelAutomaticCQSelection ();
-        check_button_color();
-      }
-      ui->autoButton->clearFocus();
-    }
+    nbmWaitPounceClick ();
   }
   if(ui->DecodeButton->hasFocus() && (event->button() & Qt::RightButton)) {   // Decode button
     clearHungDecoderStatus("Decode button right-click");

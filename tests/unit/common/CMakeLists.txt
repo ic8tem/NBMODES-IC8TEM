@@ -979,3 +979,10 @@ target_include_directories (test_nbm_qo100 PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_qo100 Qt5::Test)
 add_test (NAME test_nbm_qo100 COMMAND test_nbm_qo100)
 set_tests_properties (test_nbm_qo100 PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (9/12, voce 99): Wait and Pounce e Locatori e DXCC in ogni vista e nel menu ☰
+add_executable (test_nbm_wait_pounce test_nbm_wait_pounce.cpp)
+target_include_directories (test_nbm_wait_pounce PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wait_pounce Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_wait_pounce COMMAND test_nbm_wait_pounce)
+set_tests_properties (test_nbm_wait_pounce PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
