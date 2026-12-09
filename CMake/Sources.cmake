@@ -61,6 +61,7 @@ set (wsjt_qt_CXXSRCS
   widgets/RestrictedSpinBox.cpp
   widgets/HelpTextWindow.cpp
   widgets/SettingsDialogLayout.cpp
+  widgets/NbmTheme.cpp   # IC8TEM-Claude (9/12, 1.7.0): nella libreria, la usano Configuration e SettingsDialogLayout (voce 39)
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -231,7 +232,6 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
   widgets/NbmGpu.cpp
-  widgets/NbmTheme.cpp
   widgets/NbmStrips.cpp
   widgets/NbmCall3.cpp
   widgets/NbmCrossbandDialog.cpp
