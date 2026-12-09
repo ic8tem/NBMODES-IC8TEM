@@ -10258,6 +10258,11 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
         <translation>Tx no iniciada: a %1 s del començament del període es tallaria l&apos;inici del missatge; comença al següent període de Tx</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>Missatge de TX no canviat: a %1 s de l&apos;inici del període el missatge nou ja no es descodificaria; surt al proper període de TX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

@@ -242,7 +242,7 @@ e, dove serve, sul PC vecchio).
 
 | N. | Titolo | Dimensione | File principali |
 |---|---|---|---|
-| 0 | (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX — IC8TEM 8/12: «Cambiare la TX in aria» (confermato) | media | `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`, `widgets/NbmMaLogic.hpp` `lateLine`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`/`auto_sequence`, `Modulator/Modulator.cpp` |
+| 0 | (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX — IC8TEM 8/12: «Cambiare la TX in aria» (confermato) — **SCRITTA 8/12 sera** (ramo `v0-tx-tardiva`, misure in `docs/TX-IN-ARIA-MISURE.md`), da collaudare in aria | media | `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`, `widgets/NbmMaLogic.hpp` `lateLine`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`/`auto_sequence`, `Modulator/Modulator.cpp` |
 | 1 | FT8: più decodifiche deboli e più leggero sui PC vecchi | lunga | `widgets/mainwindow.cpp` `decode`, `NbmDecodeLoad.hpp`, `widgets/mainwindow_late.cpp`, `lib/ft8_decode.f90`, `lib/ft8var/` |
 | 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
 | 3 | ~~Frequenza TX automatica (cerca un buco a ogni CQ)~~ CHIUSA 8/12 da IC8TEM: «No, la scelgo io» | — | — |
@@ -304,6 +304,28 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Dimensione**: media.
 
 ### 0. (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX
+- **SCRITTA 8/12 sera** sul ramo `v0-tx-tardiva` (da `lavoro-locale`), compilata, QtTest `test_nbm_tx_switch` (10/10);
+  **da collaudare in aria**. Decisioni di IC8TEM (8/12, domande della sessione v0): limite «Finché si decodifica»;
+  registrazione «A fine periodo di TX»; Multi Answer «puoi cambiare entro 4,4sec in ft8 e 2,1sec in ft4 se non hai attivi
+  SMSG per quella stazione»; CQ → risposta della 1.3.31: «Sì, stessa regola».
+  - Scoperta: nello stesso QSO (-05, R-05, RR73, 73) i nominativi occupano i primi 58 bit, i simboli coincidono fino al 26
+    (FT8) / 37 (FT4): un cambio entro 4,42 s / 2,05 s manda in aria **esattamente** il messaggio nuovo. Il Modulator non
+    salta simboli: continua con l'onda nuova, quindi i simboli già andati non mancano ma sono **sbagliati** se diversi.
+  - Misure con `ft8sim`/`ft4sim` + decoder NBMODES, `jt9` di WSJT-X 2.7 e MSHV, senza a priori (`docs/TX-IN-ARIA-MISURE.md`):
+    NBMODES regge tutto, WSJT-X perde da 5,5 s nello stesso QSO, **MSHV è il più sensibile**: a -20 dB cala appena il
+    cambio non è esatto (1-2/15 a 5 s) e dal CQ alla risposta scende a 6/15 a 3 s già a -17 dB.
+  - Regole (`widgets/NbmTxSwitch.hpp`), tarate sul decoder più debole (MSHV): stesso QSO, singolo e MA, **solo cambio
+    esatto** (FT8 4,42 s per R-xx, 4,90 s per RR73; FT4 2,05 / 2,29 s); MA in più mai oltre 4,4 / 2,1 s e mai con SMSG per
+    quella stazione; nominativi diversi (CQ → risposta, anche la 1.3.31 a coda vuota) fino a 2,0 s FT8 (prima 3,0) /
+    1,5 s FT4 (prima 1,8); con più slot cambia solo lo slot interessato
+    (l'onda si rifà, gli altri slot restano identici). I tempi sono
+    quelli dell'audio in uscita: si contano 0,5 s di ritardo (guiUpdate + buffer audio). Oltre il limite il vecchio finisce
+    intero, il nuovo parte al periodo dopo (riga «CAMBIO TX IN ARIA» nel registro, avviso nella barra di stato, tradotto
+    nelle 22 lingue). RR73/73 cambiato in aria: QSO registrato a fine periodo di TX (`stopTx`), annullato da Halt.
+  - File: `widgets/NbmTxSwitch.hpp`, `widgets/mainwindow_txswitch.cpp` (nuovi), `widgets/mainwindow.cpp`
+    (`nbmFastDecodeLine`, `guiUpdate`, `stopTx`), `widgets/mainwindow_slots.cpp` (`requestTxStop`),
+    `widgets/mainwindow_multianswer.cpp` (`nbmMaCollect`, `nbmMaServeInPeriod`), `tests/unit/common/test_nbm_tx_switch.cpp`.
+  - Collaudo: laytest con WAV, poi in aria (QSO singolo, MA seriale, MA a 2-3 slot, RR73 trovato tardi a 3-5 s).
 - **Richiesta di IC8TEM** (6/12): «commit da mettere in testa: ... poi anche una partenza tardiva entro metà periodo ha
   senso». La parte breve è fatta nella 1.3.30 (partenza tardiva ammessa fino a 4,5 s in FT8 e 1,8 s in FT4, il massimo ancora
   decodificabile: `nbmTxTooLate`/`nbmTxLateLimitS`). Resta la

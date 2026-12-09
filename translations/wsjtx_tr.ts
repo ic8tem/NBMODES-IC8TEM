@@ -9946,6 +9946,11 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
         <translation>Tx başlatılmadı: periyot başladıktan %1 s sonra başlamak mesajın başını keserdi; bir sonraki Tx periyodunda başlar</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>TX mesajı değiştirilmedi: periyodun %1. saniyesinde yeni mesaj artık çözülemezdi; bir sonraki TX periyodunda gönderilir</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
         <translation>TX engellendi</translation>

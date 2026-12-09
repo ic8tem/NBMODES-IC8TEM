@@ -10136,6 +10136,11 @@ Change CQ: None to another option.</source>
         <translation>Az adás nem indult: a periódusba %1 s-mal belépve levágná az üzenet elejét; a következő Tx periódusban indul</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>Az adási üzenet nem változott: a periódus %1. másodpercében az új üzenet már nem lenne dekódolható; a következő adási periódusban megy ki</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

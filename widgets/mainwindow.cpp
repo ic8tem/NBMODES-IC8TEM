@@ -4219,7 +4219,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         }
     }
   if (!m_nbmSecondChannelLine || lateForMyQso)
-    auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
+    {
+      // IC8TEM-Claude (8/12, voce 0): a TX in corso auto_sequence chiede di rifare l'onda col messaggio nuovo;
+      // nbmTxSwitchLate decide se il cambio va in aria adesso (finche' si decodifica) o al prossimo periodo
+      bool const restartBefore = m_restart;
+      QString const onAir = m_currentMessage;
+      auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
+      if (lateForMyQso && !restartBefore) nbmTxSwitchLate (onAir);
+    }
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
   write_all("Rx",message);
@@ -9527,7 +9534,15 @@ void MainWindow::guiUpdate()
       else if((m_config.prompt_to_log() or m_config.autoLog()) && !m_tune && CALLING != m_QSOProgress)
         {
         if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
-        if (!(m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint())) scheduleLogQso();
+        if (m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint()) {}
+        // IC8TEM-Claude (8/12, voce 0, IC8TEM: «A fine periodo di TX»): RR73/73 messo in aria a periodo iniziato
+        // dalla fase tardiva: si registra quando la TX finisce (stopTx), un Halt prima della fine lo annulla
+        else if (m_restart && m_nbmTxSwitchInAir) {
+          m_nbmTxSwitchLogPending = true;
+          LOG_INFO ("CAMBIO TX IN ARIA: «" << m_currentMessage.simplified ().toStdString ()
+                    << "» in aria, il QSO si registra a fine periodo di TX");
+        }
+        else scheduleLogQso();
         }
       else
         {
@@ -9600,6 +9615,7 @@ void MainWindow::guiUpdate()
       }
     }
     m_restart=false;
+    m_nbmTxSwitchInAir = false;   // voce 0: vale solo per il ricalcolo appena fatto
 //----------------------------------------------------------------------
   } else {
     if (!m_auto && m_sentFirst73) {
@@ -10362,6 +10378,7 @@ void MainWindow::captureJttyTxEvidenceTotals (qint64 servedSamples,
 
 void MainWindow::stopTx()
 {
+  nbmTxSwitchTxEnded (false);   // IC8TEM-Claude (8/12, voce 0): QSO chiusi da un cambio in aria, a fine periodo
   auto const jttyStop = m_jttyTxLifecycle.beginStop ();
   bool const jttyTx = bool (jttyStop);
 #ifdef WIN32

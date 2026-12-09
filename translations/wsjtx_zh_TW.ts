@@ -10017,6 +10017,11 @@ WSJT-X 不會在與 WSPR 子頻段
         <translation>未開始發射：在週期開始 %1 s 後發射會截掉訊息開頭；將在下一個發射週期開始</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>未變更發射訊息：在週期開始 %1 秒後新訊息將無法解碼；將在下一個發射週期發送</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

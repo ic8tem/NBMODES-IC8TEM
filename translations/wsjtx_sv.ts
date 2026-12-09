@@ -9936,6 +9936,11 @@ Change CQ: None to another option.</source>
         <translation>Tx startades inte: %1 s in i perioden skulle klippa början av meddelandet; det startar i nästa Tx-period</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>TX-meddelandet ändrades inte: %1 s in i perioden skulle det nya meddelandet inte längre gå att avkoda; det sänds i nästa TX-period</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
         <translation>TX spärrad</translation>

@@ -9944,6 +9944,11 @@ Remplacez « CQ: Aucun » par une autre option.</translation>
         <translation>Tx non démarré : à %1 s dans la période, le début du message serait coupé ; il démarrera à la prochaine période Tx</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>Message TX non modifié : à %1 s du début de la période le nouveau message ne serait plus décodable ; il part à la prochaine période TX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
         <translation>TX bloqué</translation>
