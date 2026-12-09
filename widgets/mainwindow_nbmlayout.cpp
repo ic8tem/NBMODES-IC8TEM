@@ -3604,6 +3604,49 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (auto * full = m_nbmPing->findChildren<QWidget *> ().value (0)) Q_UNUSED (full);
           });
       });
+  // IC8TEM-Claude (9/12, voce 10, collaudo a vista senza mani): solo per le prove (NBM_TEST_GUI). NBM_FSK441_DEMO=<DX>
+  // mette MSK144 col display MS in FSK441, scrive il DX e rifa' Tx1-Tx6 come farebbe l'operatore; NBM_FSK441_WAV=a.wav;b.wav
+  // (12000 Hz, 30 s, nome aammgg_hhmmss) passa i periodi al display MS: MSHV li decodifica e le righe vanno in Band
+  // activity e nel rapporto dai ping. Niente TX: Enable Tx resta spento
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FSK441_DEMO"))
+    QTimer::singleShot (2500, this, [this] {
+        if (m_mode != "MSK144") on_actionMSK144_triggered ();
+        nbmEnsurePingDisplay ();
+        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_FSK441")) b->click ();
+        ui->dxCallEntry->setText (qEnvironmentVariable ("NBM_FSK441_DEMO").trimmed ().toUpper ());
+        nbmFsk441GenMsgs ();
+        LOG_INFO ("Prova FSK441: modo " << m_nbmPing->msMode () << ", DX " << ui->dxCallEntry->text () << ", Tx1 \""
+                  << ui->tx1->text () << "\" Tx6 \"" << ui->tx6->text () << "\"");
+        auto const wavs = qEnvironmentVariable ("NBM_FSK441_WAV").split (QLatin1Char (';'), Qt::SkipEmptyParts);
+        QString last;
+        for (auto const& name : wavs)
+          {
+            QFile f {name};
+            if (!f.open (QIODevice::ReadOnly)) {LOG_INFO ("Prova FSK441: " << name << " non aperto"); continue;}
+            auto const raw = f.readAll ().mid (44);
+            QVector<short> s (raw.size () / 2);
+            memcpy (s.data (), raw.constData (), s.size () * 2);
+            auto const base = QFileInfo {name}.completeBaseName ();
+            last = base.mid (base.indexOf ('_') + 1, 6);
+            for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, last, 30.0);
+            LOG_INFO ("Prova FSK441: " << name << " passato al display MS (" << s.size () << " campioni, " << last << ")");
+          }
+        if (!last.isEmpty ())
+          {
+            QVector<short> zero (3584, 0);
+            m_nbmPing->feed (zero.constData (), 3584, QStringLiteral ("235959"), 30.0);   // chiude l'ultimo periodo
+          }
+        // NBM_FSK441_OPEN=<file.wav>: gli stessi passi di File › Apri (on_actionOpen_triggered senza la finestra di scelta)
+        auto const open = qEnvironmentVariable ("NBM_FSK441_OPEN");
+        if (!open.isEmpty ())
+          {
+            LOG_INFO ("Prova FSK441: apro " << open << " come File › Apri");
+            m_path = open;
+            m_diskData = true;
+            on_stopButton_clicked ();
+            read_wav_file (open);
+          }
+      });
 
   // P2: WAV salvati conservati 3/7/14/30 giorni (menu File), controllo all'avvio e ogni 6 ore
   {

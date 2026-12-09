@@ -7,6 +7,8 @@
 // smette di trasmettere) e i
 // messaggi in aria sono quelli IARU che MSHV e WSJT decodificano come testo libero.
 // Uso: nbm_fsk441_qso_sim [seme]   (uscita 0 = QSO completo)
+//      nbm_fsk441_qso_sim --wav <file.wav> "<testo>" [seme]   (un periodo a 12000 Hz per il collaudo a vista)
+//      nbm_fsk441_qso_sim --decode <file.wav>...      (le righe che il decoder FSK441 di MSHV ricava da un WAV a 12000 Hz)
 #include "nbm_ms_txgen.hpp"
 #include "HvDecoderMs/decoderms.h"
 #include "widgets/NbmFsk441Seq.hpp"
@@ -41,7 +43,35 @@ namespace
 
   struct Line {int ms; int db; QString msg;};
 
-  QList<Line> airPeriod (DecoderMs& d, QString const& text, std::mt19937& rng)
+  // 30 s di canale FSK441 (rumore + 1-3 ping) a 11025 Hz
+  std::vector<int> channel (QString const& text, std::mt19937& rng);
+
+  // Per il collaudo a vista: un periodo in un WAV mono 16 bit a 12000 Hz da aprire con File › Apri
+  bool writeWav (QString const& path, QString const& text, std::mt19937& rng)
+  {
+    auto const raw = channel (text, rng);
+    int const n = 30 * 12000;
+    std::vector<short> pcm (n);
+    for (int i = 0; i < n; ++i)
+      {
+        double const x = i * 11025.0 / 12000.0;
+        int const j = std::min (int (x), int (raw.size ()) - 2);
+        double const f = x - j;
+        pcm[i] = short (raw[j] * (1 - f) + raw[j + 1] * f);
+      }
+    FILE * fp = std::fopen (path.toLocal8Bit ().constData (), "wb");
+    if (!fp) return false;
+    auto put32 = [fp] (unsigned v) {std::fwrite (&v, 4, 1, fp);};
+    auto put16 = [fp] (unsigned short v) {std::fwrite (&v, 2, 1, fp);};
+    std::fwrite ("RIFF", 1, 4, fp); put32 (36 + 2 * n); std::fwrite ("WAVEfmt ", 1, 8, fp);
+    put32 (16); put16 (1); put16 (1); put32 (12000); put32 (24000); put16 (2); put16 (16);
+    std::fwrite ("data", 1, 4, fp); put32 (2 * n);
+    std::fwrite (pcm.data (), 2, n, fp);
+    std::fclose (fp);
+    return true;
+  }
+
+  std::vector<int> channel (QString const& text, std::mt19937& rng)
   {
     std::vector<float> w;
     int const n = nbm_ms_txgen (text.toLatin1 ().constData (), kFsk441, w);
@@ -61,6 +91,46 @@ namespace
         for (int j = 0; j < k; ++j) if (t >= t0[j]) env += std::exp (-(t - t0[j]) / ta[j]);
         raw[i] = int (std::max (-32767.0, std::min (32767.0, g (rng) + 3000 * env * s)));
       }
+    return raw;
+  }
+
+  QList<Line> decodeRaw (DecoderMs& d, std::vector<int>& raw);
+
+  QList<Line> airPeriod (DecoderMs& d, QString const& text, std::mt19937& rng)
+  {
+    auto raw = channel (text, rng);
+    return decodeRaw (d, raw);
+  }
+
+  // Per il collaudo: un WAV mono 16 bit a 12000 Hz (come quelli di --wav) riportato a 11025 Hz e decodificato
+  bool readWav (QString const& path, std::vector<int>& raw)
+  {
+    FILE * fp = std::fopen (path.toLocal8Bit ().constData (), "rb");
+    if (!fp) return false;
+    std::vector<short> pcm;
+    char hdr[44];
+    if (std::fread (hdr, 1, 44, fp) == 44)
+      {
+        short s;
+        while (std::fread (&s, 2, 1, fp) == 1) pcm.push_back (s);
+      }
+    std::fclose (fp);
+    if (pcm.size () < 12000) return false;
+    int const n = int (pcm.size () * 11025.0 / 12000.0) - 1;
+    raw.resize (n);
+    for (int i = 0; i < n; ++i)
+      {
+        double const x = i * 12000.0 / 11025.0;
+        int const j = std::min (int (x), int (pcm.size ()) - 2);
+        double const f = x - j;
+        raw[i] = int (pcm[j] * (1 - f) + pcm[j + 1] * f);
+      }
+    return true;
+  }
+
+  QList<Line> decodeRaw (DecoderMs& d, std::vector<int>& raw)
+  {
+    int const N = int (raw.size ());
     QList<Line> out;
     auto c = QObject::connect (&d, &DecoderMs::EmitDecodetText, [&] (QStringList l, bool, bool) {
         // utc, t, durata ms, dB, ..., messaggio (6), DF (7): come nbm::MshvEngine
@@ -104,9 +174,33 @@ namespace
 int main (int argc, char ** argv)
 {
   QCoreApplication app (argc, argv);
+  if (argc > 3 && QByteArray {argv[1]} == "--wav")
+    {
+      // nbm_fsk441_qso_sim --wav <file.wav> "<testo>" [seme]
+      std::mt19937 wrng (argc > 4 ? atoi (argv[4]) : 441);
+      bool const ok = writeWav (QString::fromLocal8Bit (argv[2]), QString::fromLatin1 (argv[3]).toUpper (), wrng);
+      std::printf ("%s %s\n", ok ? "scritto" : "ERRORE", argv[2]);
+      return ok ? 0 : 1;
+    }
   std::mt19937 rng (argc > 1 ? atoi (argv[1]) : 441);
+  if (std::getenv ("NBM_LAZY")) DecoderMs::nbm_lazy_subdecoders = true;   // come nbm::MshvEngine nell'app
   auto * d = new DecoderMs {""};   // sul heap: buffer grandi
   d->setMode (kFsk441);
+  if (argc > 2 && QByteArray {argv[1]} == "--decode")
+    {
+      // nbm_fsk441_qso_sim --decode <file.wav>...   (le righe FSK441 che MSHV ne ricava)
+      int tot = 0;
+      for (int a = 2; a < argc; ++a)
+        {
+          std::vector<int> raw;
+          if (!readWav (QString::fromLocal8Bit (argv[a]), raw)) {std::printf ("%s: non letto\n", argv[a]); continue;}
+          auto const lines = decodeRaw (*d, raw);
+          std::printf ("%s: %d righe\n", argv[a], int (lines.size ()));
+          for (auto const& l : lines) std::printf ("    %d ms %d dB \"%s\"\n", l.ms, l.db, l.msg.toLatin1 ().constData ());
+          tot += int (lines.size ());
+        }
+      return tot ? 0 : 1;
+    }
   Station a; a.my = QStringLiteral ("IC8TEM"); a.ntx = 6;    // chiama CQ
   Station b; b.my = QStringLiteral ("OH5K");      // ascolta
   bool aFirst = true;

@@ -4005,13 +4005,16 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
             band = ' ' + m_config.bands ()->find (m_operatingFrequency.rx ());
           }
+          // IC8TEM-Claude (9/12, voce 10): con il display MS in FSK441/JTMS/ISCAT/JT6M la radio resta in MSK144, ma
+          // l'intestazione del periodo porta il modo che si sta ricevendo (come le righe di ALL.TXT)
+          QString const sepMode = (m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () != "MSK144") ? m_nbmPing->msMode () : m_mode;
           if (m_config.insert_blank ()) {
             if (ui->actionUse_Dark_Style->isChecked()) {
               if (m_config.detailed_blank()) {
                 if (m_config.DXCC()) {
-                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + m_mode + " ------"), "#a2a2a2", "#000000");
+                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode + " ------"), "#a2a2a2", "#000000");
                 } else {
-                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + m_mode), "#a2a2a2", "#000000");
+                  ui->decodedTextBrowser->insertText(("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode), "#a2a2a2", "#000000");
                 }
               } else {
                 ui->decodedTextBrowser->insertText(band.rightJustified(40, '-'), "#a2a2a2", "#000000");
@@ -4019,9 +4022,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
             } else {
               if (m_config.detailed_blank()) {
                 if (m_config.DXCC()) {
-                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + m_mode + " ------");
+                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode + " ------");
                 } else {
-                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + m_mode);
+                  ui->decodedTextBrowser->insertLineSpacer ("------ " + m_dateTimeSeqStart.toString("yyyy-MM-dd - hh:mm:ss' UTC - '") + m_currentBandPeriod + " - " + sepMode);
                 }
               } else {
                 ui->decodedTextBrowser->insertLineSpacer (band.rightJustified  (40, '-'));
@@ -6332,6 +6335,9 @@ void MainWindow::diskDat()                                   //diskDat()
       qApp->processEvents();                                //Update the waterfall
       if (!m_valid) return;
     }
+    // IC8TEM-Claude (9/12, voce 10): MSK144/FSK441 da file: il display MS passa il periodo a MSHV solo all'inizio del
+    // periodo dopo, che da un file non arriva; senza questo la decodifica di fine periodo (FSK441, JTMS, ...) dava 0 righe
+    if (m_mode == "MSK144" && m_nbmPing) m_nbmPing->finishPeriod ();
   } else {
     MessageBox::information_message(this, tr("No data read from disk. Wrong file format?"));
   }

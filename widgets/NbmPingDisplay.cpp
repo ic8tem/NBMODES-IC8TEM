@@ -706,6 +706,14 @@ namespace nbm
     if (modeLab_) modeLab_->setText (msMode_);
   }
 
+  void PingDisplay::finishPeriod ()
+  {
+    if (current_.columns <= 0 || completedSent_) return;
+    completedSent_ = true;
+    if (auto_->isChecked ()) runAuto (current_);
+    Q_EMIT periodCompleted (current_);
+  }
+
   void PingDisplay::feed (short const * d2, int k, QString const& utc, double trPeriod)
   {
     if (!d2 || k <= 0) return;
@@ -713,8 +721,11 @@ namespace nbm
       {
         if (current_.columns > 0)
           {
-            if (auto_->isChecked ()) runAuto (current_);
-            Q_EMIT periodCompleted (current_);
+            if (!completedSent_)
+              {
+                if (auto_->isChecked ()) runAuto (current_);
+                Q_EMIT periodCompleted (current_);
+              }
             // IC8TEM-Claude (6/12, voce 9d): il periodo che esce del tutto (le righe della doppia passata e dei
             // clic arrivano anche dopo la sua fine) entra nella statistica della sessione
             accountPeriod (previous_);
@@ -725,6 +736,7 @@ namespace nbm
             refreshList ();
           }
         current_.clear ();
+        completedSent_ = false;
         liveTried_.clear ();
         liveCols_ = 0;
         current_.utc = utc;
