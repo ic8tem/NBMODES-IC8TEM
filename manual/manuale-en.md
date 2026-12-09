@@ -153,6 +153,8 @@ On the frequency (QRG) you can:
 
 Open them with **File › Settings...** or **F2**. If you open them while receiving, the opening waits for the end of the period: you lose no decodes. On small screens the window stays inside the screen and every page scrolls.
 
+With an NBMODES theme (*View › Theme*) the window takes the style of the rest of the program: pill-shaped tabs, boxes as cards with rounded corners and **OK** in the theme colour. The settings are the same, in the same places. With the «WSJT-X classico» theme the window stays as it was.
+
 > **The wheel on fields.** A number box or a drop-down list changes value with the wheel **only after a click on the field**. Without a click, the wheel scrolls the page: nothing changes by mistake.
 
 ## Radio (CAT)

@@ -243,7 +243,7 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 29 | ~~V2 controllo aggiornamenti come VU2CPL~~ FATTA 8/12 (1cdaedc + ramo locale `v29-aggiornamenti`): IC8TEM ha scelto il **canale «sviluppo»**: opzione CMake `NBM_SVILUPPO` (marca «sviluppo»), queste build si aggiornano solo dalle release `-dev` e le altre non le vedono mai; prova `test_nbm_version_compare` (dev_releases, channels). **Provata 9/12** (anche a vista) senza release vere (ramo locale `v29b-aggiorna`): corrette le `-devN` (`1.6.0-dev1` non era -dev e valeva quanto `1.6.0`), scelta della release su JSON finto (`pick`), elenco finto con `--test-mode` + `NBM_UPDATE_RELEASES_FILE` | breve | `widgets/NbmUpdater.cpp`, `widgets/NbmVersionCompare.hpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
-| 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
+| 39 | G5 Impostazioni nello stile dei bozzetti — **scritta 9/12, bozzetto da approvare** (ramo locale `v39-impostazioni`, `docs/bozzetti/Impostazioni-proposta.*`) | lunga | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
@@ -1157,6 +1157,14 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 ### 39. G5 Impostazioni nello stile dei bozzetti
 - **Fonte**: «NON ANCORA (bozzetto mancante)».
 - **Blocco**: in `docs/bozzetti/` non c'è un bozzetto delle Impostazioni: prima va disegnato e approvato da IC8TEM.
+  — 9/12 (ramo locale `v39-impostazioni`): bozzetto `docs/bozzetti/Impostazioni-proposta.html/.png` **da approvare**, e
+  stile già scritto: `SettingsDialogLayout::styleSheet/applyStyle` (foglio di stile della sola finestra, colori del tema
+  scelto, rifatto a ogni apertura; vuoto col tema «WSJT-X classico»): linguette a pillola, riquadri come schede, caselle
+  col segno del Display MS, OK col colore d'accento; margini di pagina 9/10 px e 9 px ai lati dentro i riquadri. Nessuna
+  impostazione tolta o spostata, chiavi salvate invariate. Foto (1350x720 = spazio utile di 1366x768, temi Chiaro e
+  Notte): `NBM_TEST_GUI` + `NBM_SETTINGS_DEMO=<linguetta>` + `NBM_SETTINGS_GRAB=<file.png>` + `NBM_SETTINGS_W/H`, script
+  `NBMODES-build/run-v39-test.sh`. **Resta**: a 1366 la Generale scorre di lato perche' il riquadro Comportamento
+  (4 colonne di caselle) vuole 1368 px, gia' cosi' prima; stringerlo vuol dire spostare caselle: da decidere con IC8TEM.
 - **Dove intervenire**: `Configuration.ui`, `Configuration.cpp`.
 - **Rischi**: dialogo grande, legato a #14 (adattamento al contenuto) e agli schermi piccoli.
 - **Dimensione**: lunga.

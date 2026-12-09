@@ -3,6 +3,10 @@
 #include <QAbstractSpinBox>
 #include <QApplication>
 #include <QComboBox>
+#include <QDialogButtonBox>
+#include <QGridLayout>
+#include <QGroupBox>
+#include <QPushButton>
 #include <QDialog>
 #include <QEvent>
 #include <QFrame>
@@ -24,12 +28,31 @@
 #include <QWidget>
 
 #include "ui_Configuration.h"
+#include "widgets/NbmTheme.hpp"
 
 namespace
 {
   char const scroll_area_marker[] = "wsjtxSettingsPageScrollArea";
   char const wheel_forwarder_marker[] = "wsjtxSettingsWheelForwarder";
   char const field_wheel_guard_marker[] = "nbmSettingsFieldWheelGuard";
+  char const page_marker[] = "nbmSettingsPage";   // voce 39: fondo della pagina nel foglio di stile
+
+  // IC8TEM-Claude (9/12, voce 39 G5): margini dei bozzetti. Pagina 9/10 px dal bordo e 10 px tra i
+  // riquadri; dentro i riquadri 9 px ai lati (come lo stile di sistema: Generale › Comportamento e' gia' la pagina
+  // piu' larga e non deve crescere). Solo margini e spazi: nessun campo cambia posto.
+  void applyCardMargins (QWidget * page, QLayout * page_layout)
+  {
+    if (!page || !page_layout) return;
+    page_layout->setContentsMargins (9, 10, 9, 10);
+    if (auto * box = qobject_cast<QBoxLayout *> (page_layout)) box->setSpacing (qMax (box->spacing (), 10));
+    else if (auto * grid = qobject_cast<QGridLayout *> (page_layout)) grid->setSpacing (qMax (grid->spacing (), 10));
+    for (auto * group : page->findChildren<QGroupBox *> ())
+      if (auto * l = group->layout ())
+        {
+          auto const m = l->contentsMargins ();
+          l->setContentsMargins (qMax (m.left (), 9), qMax (m.top (), 4), qMax (m.right (), 9), qMax (m.bottom (), 8));
+        }
+  }
 
   // IC8TEM-Claude (6/12, V6 in REQUISITI: «la rotella cambia caselle numeriche e tendine solo dopo un
   // clic sul campo (scorrendo la pagina non si cambia niente per sbaglio)»): su una casella numerica o
@@ -251,6 +274,19 @@ void SettingsDialogLayout::install (Ui::configuration_dialog const& ui)
       installPageScrollArea (page);
     }
 
+  // IC8TEM-Claude (9/12, voce 39 G5): margini delle schede e segno per il fondo della pagina
+  for (int index = 0; index < ui.configuration_tabs->count (); ++index)
+    {
+      auto * page = ui.configuration_tabs->widget (index);
+      auto * scroll_area = findPageScrollArea (page);
+      auto * content = scroll_area ? scroll_area->widget () : page;
+      if (!content) continue;
+      content->setProperty (page_marker, true);
+      page->setProperty (page_marker, true);
+      applyCardMargins (content, content->layout ());
+    }
+  if (auto * ok = ui.configuration_dialog_button_box->button (QDialogButtonBox::Ok)) ok->setProperty ("nbmAccent", true);
+
   keepOneTableRowVisible (ui.frequencies_table_view);
   keepOneTableRowVisible (ui.stations_table_view);
   forwardWheelEvents (ui.highlighting_list_view->viewport (),
@@ -271,6 +307,45 @@ void SettingsDialogLayout::install (Ui::configuration_dialog const& ui)
     {
       guardFieldWheels (page);
     }
+}
+
+// IC8TEM-Claude (9/12, voce 39 G5): stile dei bozzetti approvati (Popup, Filtri unica, Display MS) con i
+// colori del tema. Agisce solo dentro la finestra Impostazioni (foglio di stile della finestra, non
+// dell'applicazione); i pulsanti con un loro stile (Prova CAT verde/rosso, Cloudlog) restano come sono.
+QString SettingsDialogLayout::styleSheet (QString const& theme_name)
+{
+  if (nbm::themeStyleSheet (theme_name).isEmpty ()) return {};   // «WSJT-X classico»: aspetto originale
+  QString sheet = QStringLiteral (R"QSS(
+QWidget[nbmSettingsPage="true"] { background-color: @back@; }
+QTabWidget#configuration_tabs::pane { border: 0; border-top: 1px solid @border@; top: -1px; }
+QTabWidget#configuration_tabs > QTabBar::tab { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 11px; padding: 3px 11px; margin: 4px 5px 7px 0; min-height: 16px; }
+QTabWidget#configuration_tabs > QTabBar::tab:selected { background: @accent@; color: @accentfore@; border-color: @accent@; }
+QTabWidget#configuration_tabs > QTabBar::tab:hover:!selected { border-color: @accent@; }
+QGroupBox { background-color: @card@; border: 1px solid @border@; border-radius: 8px; margin-top: 0; padding-top: 24px; font-weight: 600; color: @fore2@; }
+QGroupBox::title { subcontrol-origin: padding; subcontrol-position: top left; left: 10px; top: 5px; padding: 0; color: @fore2@; }
+QGroupBox QGroupBox { background-color: @panel@; border-radius: 6px; }
+QGroupBox QLabel, QGroupBox QCheckBox, QGroupBox QRadioButton { background: transparent; }
+QGroupBox::indicator, QCheckBox::indicator { width: 14px; height: 14px; border: 1px solid @muted@; border-radius: 3px; background: @panel@; }
+QGroupBox::indicator:hover, QCheckBox::indicator:hover { border-color: @accent@; }
+QGroupBox::indicator:checked, QCheckBox::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/check.png); }
+QGroupBox::indicator:disabled, QCheckBox::indicator:disabled { background: @head@; border-color: @border@; }
+QLineEdit, QComboBox { min-height: 20px; }
+QDialogButtonBox QPushButton { border-radius: 6px; padding: 4px 14px; min-width: 64px; }
+QPushButton[nbmAccent="true"] { background: @accent@; color: @accentfore@; border: 1px solid @accent@; font-weight: 600; }
+QPushButton[nbmAccent="true"]:disabled { background: @head@; color: @muted@; border-color: @border@; }
+)QSS");
+  for (auto const var : {"back", "panel", "card", "head", "border", "fore", "fore2", "muted",
+                         "accent", "accentfore", "pill", "pillfore", "pillborder"})
+    sheet.replace (QLatin1Char ('@') + QLatin1String (var) + QLatin1Char ('@'), nbm::themeColor (theme_name, var));
+  return sheet;
+}
+
+bool SettingsDialogLayout::applyStyle (QDialog& dialog, Ui::configuration_dialog const&, QString const& theme_name)
+{
+  auto const sheet = styleSheet (theme_name);
+  if (dialog.styleSheet () == sheet) return false;
+  dialog.setStyleSheet (sheet);
+  return true;
 }
 
 QScrollArea * SettingsDialogLayout::pageScrollArea (QWidget * page)
