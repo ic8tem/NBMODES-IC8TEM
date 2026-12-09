@@ -350,6 +350,7 @@ extern "C" void nbm_msk144_pick_ (short * id2, int * npts, float * t0, float * t
                                   int * ndepth, double const * pcoeffs, char * mycall, char * hiscall, char * datadir,
                                   char * lines, int * nlines, fortran_charlen_t, fortran_charlen_t, fortran_charlen_t,
                                   fortran_charlen_t);
+extern "C" void nbm_msk_set_single_ (int * n);   // lib/nbm_mskavg.f90, voce 9e
 
 extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
                          int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
@@ -3715,6 +3716,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // lenti»): la voce sperimentale diventa il sottomenu «Decoder MSK144» con Automatico (di serie), WSJT-X + MSHV,
   // solo WSJT-X, solo MSHV (NBM/Msk144Decoders). Automatico: PC con 2 core o meno, o mskrtd oltre il 35% del
   // tempo, = solo MSHV; altrimenti tutti e due. La vecchia chiave NBM/Msk144Dual non conta piu'.
+  // IC8TEM-Claude (8/12, voce 9): dalla voce 74 Automatico = sempre tutti e due (nbm::mskEffective); la scritta ora
+  // lo dice. Voce 9e (IC8TEM: interruttore, di serie acceso): «somma delle trame dentro il ping»
+  // (NBM/Msk144FrameSum). Spenta = WSJT-X e MSHV provano solo le trame singole; fra ping e fra periodi mai medie.
   {
     m_nbmMskChoice = int (nbm::mskDecodersFromKey (m_settings->value ("NBM/Msk144Decoders").toString ()));
     m_nbmMskSlow = nbm::mskSlowPc (nbm::cpuCount (), 0.0);
@@ -3724,7 +3728,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * grp = new QActionGroup {menu};
     grp->setExclusive (true);
     QList<QPair<nbm::MskDecoders, QString>> const items {
-      {nbm::MskDecoders::Auto, tr ("Automatic: both on fast PCs, MSHV only on slow PCs")},
+      {nbm::MskDecoders::Auto, tr ("Automatic (WSJT-X + MSHV)")},
       {nbm::MskDecoders::Both, tr ("WSJT-X + MSHV (double decode)")},
       {nbm::MskDecoders::Wsjtx, tr ("WSJT-X only")},
       {nbm::MskDecoders::Mshv, tr ("MSHV only")}};
@@ -3741,6 +3745,26 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             nbmApplyMskDecoders ("scelta dell'operatore");
           });
       }
+    // voce 9e: somma delle trame dentro lo stesso ping, per WSJT-X (mskrtd, msk144spd, msk40spd) e MSHV
+    menu->addSeparator ();
+    auto * sum = menu->addAction (tr ("Sum frames within a ping"));
+    sum->setObjectName (QStringLiteral ("nbmActMskFrameSum"));
+    sum->setCheckable (true);
+    sum->setToolTip (tr ("On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).\n"
+                         "Off: single frames only.\n"
+                         "There is never an average between different pings or periods."));
+    auto const applySum = [this] (bool on, char const * why) {
+      int single = on ? 0 : 1;
+      nbm_msk_set_single_ (&single);
+      nbm::MshvEngine::setMskFrameSum (on);
+      LOG_INFO ("MSK144 (" << why << "): somma delle trame dentro il ping " << (on ? "accesa" : "spenta (solo trame singole)"));
+    };
+    sum->setChecked (m_settings->value ("NBM/Msk144FrameSum", true).toBool ());
+    applySum (sum->isChecked (), "avvio");
+    connect (sum, &QAction::toggled, this, [this, applySum] (bool on) {
+        m_settings->setValue ("NBM/Msk144FrameSum", on);
+        applySum (on, "scelta dell'operatore");
+      });
     ui->menuTools->addMenu (menu);
     nbmApplyMskDecoders ("avvio");
   }

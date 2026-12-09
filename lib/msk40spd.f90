@@ -5,6 +5,7 @@ subroutine msk40spd(cbig,n,ntol,mycall,hiscall,bswl,nhasharray,   &
   use packjt77
   use msk_spectrum, only: msk_clip_spectrum_window,msk_peak_offset
   use timer_module, only: timer
+  use nbm_mskavg, only: nbm_msk_single   ! NBMODES voce 9e
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
 
   parameter (NSPM=240, MAXSTEPS=150, NFFT=NSPM, MAXCAND=5, NPATTERNS=6)
@@ -180,7 +181,9 @@ subroutine msk40spd(cbig,n,ntol,mycall,hiscall,bswl,nhasharray,   &
     fo=fc+ferrs(icand)
     xsnr=snrs(icand)
     do iav=1,NPATTERNS
-      navmask=navpatterns(1:3,iav) 
+      navmask=navpatterns(1:3,iav)
+! NBMODES voce 9e: somma delle trame spenta = solo le trame singole
+      if(nbm_msk_single.ne.0 .and. sum(navmask).gt.1) cycle
       call msk40sync(cdat,3,ntol0,deltaf,navmask,npeaks,fo,fest,npkloc,       &
                      nsyncsuccess,c)
       if( nsyncsuccess .eq. 0 ) cycle

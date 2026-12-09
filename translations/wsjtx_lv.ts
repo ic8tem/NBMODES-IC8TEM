@@ -15837,8 +15837,22 @@ Split darbība izslēgta: raidīšana atteikta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automātiski: ātros datoros abi, lēnos tikai MSHV</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automātiski (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Summēt kadrus viena pinga ietvaros</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Ieslēgts: dekoderi mēģina arī tā paša pinga 2 līdz 7 atkārtotu kadru summu (kā WSJT-X un MSHV).
+Izslēgts: tikai atsevišķi kadri.
+Starp dažādiem pingiem vai periodiem nekad netiek veikta vidējošana.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

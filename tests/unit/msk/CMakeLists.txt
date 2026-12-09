@@ -39,3 +39,9 @@ if (WSJT_ENABLE_TSAN)
   set_tests_properties (test_msk144_training_file PROPERTIES
     ENVIRONMENT "TSAN_OPTIONS=${wsjt_tsan_fortran_options}")
 endif ()
+
+# NBMODES voce 9e: interruttore «somma delle trame dentro il ping»
+add_executable (test_msk144_frame_sum test_msk144_frame_sum.f90)
+wsjt_link_common_fortran (test_msk144_frame_sum)
+add_test (NAME test_msk144_frame_sum COMMAND test_msk144_frame_sum)
+set_tests_properties (test_msk144_frame_sum PROPERTIES TIMEOUT 60)

@@ -16,6 +16,7 @@ namespace nbm
   MshvEngine::~MshvEngine () {release ();}
 
   QStringList MshvEngine::modes () {return {"JTMS", "FSK441", "FSK315", "ISCAT-A", "ISCAT-B", "JT6M"};}
+  void MshvEngine::setMskFrameSum (bool on) {DecoderMs::SetMskSingleFrames (!on);}   // voce 9e
 
   int MshvEngine::mshvModeId (QString const& n)
   {

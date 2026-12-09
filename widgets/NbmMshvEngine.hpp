@@ -24,6 +24,8 @@ namespace nbm
     ~MshvEngine () override;
     static QStringList modes ();             // nomi dei modi disponibili
     static int mshvModeId (QString const&);  // id del modo in MSHV (-1 se non c'e')
+    // NBMODES voce 9e: somma delle trame MSK144/MSK40 dentro lo stesso ping (false = solo trame singole)
+    static void setMskFrameSum (bool on);
     bool setMode (QString const& name);
     QString mode () const {return mode_;}
     // un periodo intero (fine periodo) o una zona cliccata (sinistro = stretta, destro = doppia)

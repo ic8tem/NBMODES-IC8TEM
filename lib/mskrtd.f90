@@ -6,6 +6,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 ! Called from hspec() at half-block increments, about 0.3 s
 
   use packjt77
+  use nbm_mskavg, only: nbm_msk_single   ! NBMODES voce 9e
 
   parameter (NZ=7168)                !Block size
   parameter (NSPM=864)               !Number of samples per message frame
@@ -146,6 +147,8 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   npat=NPATTERNS
   if( ndepth .eq. 1 ) npat=0
   if( ndepth .eq. 2 ) npat=2
+! NBMODES voce 9e: somma delle trame spenta = niente medie di 4/5/7 trame
+  if( nbm_msk_single .ne. 0 ) npat=0
   do iavg=1,npat
      iavmask=iavpatterns(1:8,iavg)
      navg=sum(iavmask)

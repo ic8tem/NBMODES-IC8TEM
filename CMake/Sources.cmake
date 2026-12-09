@@ -567,6 +567,7 @@ set (wsjt_FSRCS
   lib/hash.f90
   lib/hint65.f90
   lib/hspec.f90
+  lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90
   lib/indexx.f90
   lib/init_random_seed.f90

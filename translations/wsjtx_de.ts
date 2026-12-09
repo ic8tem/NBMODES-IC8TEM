@@ -16403,8 +16403,22 @@ Split-Betrieb ist aus: Senden verweigert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automatisch: beide auf schnellen PCs, nur MSHV auf langsamen</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatisch (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Rahmen innerhalb eines Pings summieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Ein: die Decoder versuchen auch die Summe von 2 bis 7 wiederholten Rahmen desselben Pings (wie WSJT-X und MSHV).
+Aus: nur einzelne Rahmen.
+Es gibt nie einen Mittelwert zwischen verschiedenen Pings oder Perioden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

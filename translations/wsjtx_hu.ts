@@ -16158,8 +16158,22 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automatikus: gyors PC-n mindkettő, lassún csak MSHV</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatikus (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Keretek összegzése egy pingen belül</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Be: a dekóderek ugyanazon ping 2–7 ismételt keretének összegét is kipróbálják (mint a WSJT-X és az MSHV).
+Ki: csak egyes keretek.
+Különböző pingek vagy periódusok között soha nincs átlagolás.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

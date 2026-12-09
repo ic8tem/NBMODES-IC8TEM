@@ -15,6 +15,14 @@
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include "decoderms.h"
 #include "../nhash.h"
+#include <atomic>
+
+// NBMODES voce 9e (8/12, IC8TEM: interruttore, di serie acceso): somma delle trame dentro lo stesso ping.
+// Spenta = solo trame singole: niente medie di 2-3 trame (msk144spd, msk40spd, detectmsk144), di 4/5/7 trame
+// (msk_144_40_rtd) e di 7 trame (opdetmsk144). Mai medie fra ping o fra periodi. Solo ricezione.
+static std::atomic<bool> s_nbm_msk_single {false};
+void DecoderMs::SetMskSingleFrames(bool single) {s_nbm_msk_single = single;}
+bool DecoderMs::MskSingleFrames() {return s_nbm_msk_single;}
 //2.28 included for small exe size
 static const char s8ms[8] =
     {
@@ -1046,6 +1054,7 @@ void DecoderMs::detectmsk144(double complex *cbig,int n,double s_istart,int &nme
 
                     for (int iav = 0; iav<8; iav++)//! Hopefully we can eliminate some of these after looking at more examples
                     {//do iav=1,7 ! try each of 7 averaging patterns, hope that one works
+                        if (iav >= 5 && s_nbm_msk_single) break;   // NBMODES voce 9e: 5-7 = somme di 2-3 trame
 
                         if ( iav == 0 )
                         {
@@ -1259,6 +1268,7 @@ void cshift_int2(int *a,int *b,int cou,int ish)
 
 void DecoderMs::opdetmsk144(double complex *cbig,int n,double s_istart,int &nmessages)
 {
+    if (s_nbm_msk_single) return;   // NBMODES voce 9e: media di 7 trame, solo con la somma accesa
     //int uu[5]={1,2,3,4,5};
     //int uu2[5];
     //qDebug()<<uu[0]<<uu[1]<<uu[2]<<uu[3]<<uu[4];
@@ -2225,6 +2235,8 @@ void DecoderMs::msk144spd(double complex *cbig,int n,int &nsuccess,QString &msgr
 
             for (int z = 0; z<3; z++)
                 navmask[z]=navpatterns_[iav][z];// navmask=navpatterns(1:3,iav)
+            // NBMODES voce 9e: somma delle trame spenta = solo le trame singole
+            if (s_nbm_msk_single && navmask[0]+navmask[1]+navmask[2] > 1) continue;
 
             int nsyncsuccess = 0;
             double fest = 0.0;
@@ -2528,6 +2540,7 @@ void DecoderMs::msk_144_40_rtd(double *dat,int,double s_istart,bool rpt_db_msk)
     npat=NPATTERNS;
     if ( ndepth == 1 ) npat=0;
     if ( ndepth == 2 ) npat=2;
+    if ( s_nbm_msk_single ) npat=0;   // NBMODES voce 9e: niente medie di 4/5/7 trame
     for (int iavg = 0; iavg < npat; iavg++)
     {//do iavg=1,npat
         for (int j = 0; j < 8; j++)

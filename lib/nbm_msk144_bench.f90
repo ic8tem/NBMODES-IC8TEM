@@ -1,6 +1,7 @@
 ! NBMODES-IC8TEM: prova da riga di comando della pulizia MS (ZAP e NB2) sui WAV MSK144.
 ! Uso: nbm_msk144_bench file.wav zap(0/1) nb(0/1) [t0 t1]  ->  righe decodificate e conteggio
 ! (t0 t1 in secondi: decodifica solo quella zona, come il clic sul ping o la scelta della rete N1)
+! NBM_MSK_SINGLE=1 nell'ambiente: solo trame singole (voce 9e)
 program nbm_msk144_bench
   integer*2, allocatable :: id2(:),cl(:)
   character*256 fname
@@ -20,6 +21,13 @@ program nbm_msk144_bench
   read(10,pos=nhdr+1) id2
   close(10)
   pcoeffs=0.d0
+! voce 9e: NBM_MSK_SINGLE=1 nell'ambiente = somma delle trame dentro il ping spenta (solo trame singole)
+  arg=' '
+  call get_environment_variable('NBM_MSK_SINGLE',arg)
+  if(arg(1:1).eq.'1') then
+     call nbm_msk_set_single(1)
+     write(*,'(a)') 'somma delle trame dentro il ping: SPENTA (solo trame singole)'
+  endif
   call nbm_mscleaner_reset()
   do i=1,npts,3584
      n=min(3584,npts-i+1)
