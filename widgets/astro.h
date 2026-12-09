@@ -130,6 +130,9 @@ private:
   int m_dop00;
   int m_ephemeris_result {-1};
   int ibShift {0};   // voce 80: prima non inizializzato
+  Frequency m_skedRx {0};   // voce 80: ultimo sked mostrato, per ridisegnare la riga Tx col Tx Shift
+  Frequency m_skedTx {0};
+  void show_sked_tx ();
   //int m_dx_two_way_dop;
   bool astroStart = true;
   double m_dgrd = 0.0; // added for Bob KA1GT 

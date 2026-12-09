@@ -83,6 +83,9 @@ Astro::Astro(QSettings * settings, Configuration const * configuration, QWidget 
   setBackgroundRole (QPalette::Base);
   setAutoFillBackground (true);
   connect (ui_->cbDopplerTracking, &QAbstractButton::toggled, ui_->doppler_widget, &QWidget::setVisible);
+  // voce 80: la riga Tx dello sked segue subito il Tx Shift (prima solo al cambio di frequenza)
+  connect (ui_->cbEnableShift, &QAbstractButton::toggled, this, [this] {show_sked_tx ();});
+  connect (ui_->sbibShift, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] {show_sked_tx ();});
   read_settings ();
   ui_->text_label->clear ();
 }
@@ -473,15 +476,24 @@ void Astro::nominal_frequency (Frequency rx, Frequency tx)
 {
   if (!ui_->cbLockSkedFreq->isChecked() or astroStart or QGuiApplication::keyboardModifiers().testFlag(Qt::ControlModifier)) {
     ui_->sked_frequency_label->setText (Radio::pretty_frequency_MHz_string (rx));
-    ui_->sked_tx_frequency_label->setText (Radio::pretty_frequency_MHz_string (tx));
-    // IC8TEM-Claude (8/12, voce 26 F3: «va mostrata la frequenza di trasmissione vera»): con Tx Shift acceso la
-    // frequenza di TX e' quella di sked RX piu' lo spostamento (prima «N/A Tx Shift!»)
-    if (ui_->cbEnableShift->isChecked()) {
-      qint64 const shifted = qint64 (rx) + qRound64 (ui_->sbibShift->value () * 1000000.0);
-      ui_->sked_tx_frequency_label->setText (shifted > 0 ? Radio::pretty_frequency_MHz_string (Frequency (shifted))
-                                                         : QStringLiteral ("N/A Tx Shift!"));
-    }
+    m_skedRx = rx;
+    m_skedTx = tx;
+    show_sked_tx ();
     if (rx > 450000) astroStart = false;
+  }
+}
+
+void Astro::show_sked_tx ()
+{
+  if (!m_skedRx && !m_skedTx) return;   // sked non ancora mostrato
+  // IC8TEM-Claude (8/12, voce 26 F3: «va mostrata la frequenza di trasmissione vera»): con Tx Shift acceso la
+  // frequenza di TX e' quella di sked RX piu' lo spostamento (prima «N/A Tx Shift!»)
+  if (ui_->cbEnableShift->isChecked()) {
+    qint64 const shifted = qint64 (m_skedRx) + nbm::echo::txShiftHz (true, ui_->sbibShift->value ());
+    ui_->sked_tx_frequency_label->setText (shifted > 0 ? Radio::pretty_frequency_MHz_string (Frequency (shifted))
+                                                       : QStringLiteral ("N/A Tx Shift!"));
+  } else {
+    ui_->sked_tx_frequency_label->setText (Radio::pretty_frequency_MHz_string (m_skedTx));
   }
 }
 
