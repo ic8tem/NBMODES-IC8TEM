@@ -5,6 +5,7 @@
 
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 #include <QAudio>
 #include <QAudioOutput>
@@ -289,14 +290,64 @@ bool DisplayText::eventFilter (QObject * watched, QEvent * event)
       else
         {
           m_nbmCallsMeClick.stop ();
-          auto const& e = m_nbmCallsMeClicked;
-          if (e.text.isEmpty ()) return true;
-          auto const found = nbmFindLine (document (), e.text);
-          Q_EMIT selectCallsign (found.isValid () ? nbmLineText (found) : e.text, e.sender, me->modifiers (), e.sender);
+          nbmAnswerCallsMe (m_nbmCallsMeClicked, me->modifiers ());
         }
       return true;
     }
   return QTextEdit::eventFilter (watched, event);
+}
+
+void DisplayText::nbmAnswerCallsMe (nbm::CallsMeEntry const& e, Qt::KeyboardModifiers modifiers)
+{
+  if (e.text.isEmpty ()) return;
+  auto const found = nbmFindLine (document (), e.text);
+  Q_EMIT selectCallsign (found.isValid () ? nbmLineText (found) : e.text, e.sender, modifiers, e.sender);
+}
+
+// IC8TEM-Claude (9/12, voce 40)
+int nbm::callsMeLineSecs (QString const& text)
+{
+  auto const t = text.trimmed ().section (QLatin1Char (' '), 0, 0);
+  if ((t.size () != 6 && t.size () != 4) || !std::all_of (t.begin (), t.end (), [] (QChar c) {return c.isDigit ();}))
+    return -1;
+  int const h = t.left (2).toInt (), m = t.mid (2, 2).toInt (), s = t.size () == 6 ? t.mid (4, 2).toInt () : 0;
+  if (h > 23 || m > 59 || s > 59) return -1;
+  return h * 3600 + m * 60 + s;
+}
+
+QList<nbm::CallsMeEntry> nbm::callsMeLastPeriod (QList<CallsMeEntry> const& entries, int nowSecs, double trPeriod)
+{
+  // in millisecondi: FT4 ha periodi di 7,5 s e l'ora della riga e' troncata al secondo (074607 = 07:46:07,5)
+  qint64 const tr = qMax<qint64> (1000, qint64 (std::lround (trPeriod * 1000.0)));
+  auto const start = [tr] (int secs) {return (qint64 (secs) * 1000 + 500) / tr * tr;};
+  auto const age = [nowSecs] (qint64 ms) {return ((qint64 (nowSecs) * 1000 - ms) % 86400000 + 86400000) % 86400000;};
+  // inizio del periodo piu' recente fra le righe (vicino ad «adesso», anche a cavallo della mezzanotte)
+  qint64 newest {-1};
+  for (auto const& e : entries)
+    {
+      int const s = callsMeLineSecs (e.text);
+      if (s >= 0 && (newest < 0 || age (start (s)) < age (newest))) newest = start (s);
+    }
+  QList<CallsMeEntry> out;
+  if (newest < 0 || age (newest) > 3 * tr) return out;   // fine del periodo + 2 periodi
+  for (auto const& e : entries)
+    {
+      int const s = callsMeLineSecs (e.text);
+      if (s >= 0 && start (s) == newest) out << e;
+    }
+  return out;
+}
+
+QString nbm::callsMeShortLine (QString const& text)
+{
+  // «hhmmss snr dt freq segno messaggio...»: se la riga non ha questa forma resta com'e'
+  auto const t = text.trimmed ().split (QLatin1Char (' '), Qt::SkipEmptyParts);
+  bool num1 {false}, num3 {false};
+  if (t.size () < 6 || callsMeLineSecs (text) < 0) return text.trimmed ();
+  t.at (1).toInt (&num1);
+  t.at (3).toInt (&num3);
+  if (!num1 || !num3) return text.trimmed ();
+  return t.at (1) + QLatin1Char (' ') + t.at (3) + QStringLiteral ("  ") + t.mid (5).join (QLatin1Char (' '));
 }
 
 void DisplayText::set_configuration (Configuration const * configuration, bool high_volume)

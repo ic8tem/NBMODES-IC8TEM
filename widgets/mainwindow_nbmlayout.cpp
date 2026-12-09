@@ -1741,6 +1741,74 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     clkRow->addWidget (txBox);
     clkRow->addStretch (1);
     info->addLayout (clkRow);
+    // IC8TEM-Claude (9/12, voce 40 U7, bozzetto MiChiama variante A): sotto «TX 00/30» le righe di chi mi chiama
+    // nell'ultimo periodo decodificato (le stesse della striscia della voce 8, rosso / blu se DX del QSO); clic su una
+    // riga = rispondo come col doppio clic in Attivita' di banda. Spenta di serie (Vista o tasto destro su «TX 00/30»)
+    {
+      auto * calls = new QLabel {qso};
+      calls->setObjectName (QStringLiteral ("nbmTxCallsMe"));
+      calls->setTextFormat (Qt::RichText);
+      calls->setTextInteractionFlags (Qt::LinksAccessibleByMouse);
+      calls->setSizePolicy (QSizePolicy::Ignored, QSizePolicy::Preferred);   // righe lunghe: tagliate, la scheda non si allarga
+      calls->setCursor (Qt::PointingHandCursor);
+      calls->setToolTip (tr ("Stations calling me in the last period: click a line to answer (as double click in Band Activity)"));
+      calls->setStyleSheet (QStringLiteral ("QLabel#nbmTxCallsMe {border: 1px solid #e02020; border-radius: 3px; padding: 0px 3px;}"));
+      calls->hide ();
+      info->addWidget (calls);
+      auto * act = new QAction {tr ("Stations calling me under the TX box"), this};
+      act->setObjectName (QStringLiteral ("nbmActTxCallsMe"));
+      act->setCheckable (true);
+      act->setChecked (m_settings->value ("NBM/TxCallsMe", false).toBool ());
+      act->setToolTip (tr ("Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer"));
+      connect (act, &QAction::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/TxCallsMe", on);
+          LOG_INFO ("Chi mi chiama sotto il riquadro TX: " << (on ? "acceso" : "spento"));
+        });
+      ui->menuView->addAction (act);
+      txBox->setContextMenuPolicy (Qt::ActionsContextMenu);
+      txBox->addAction (act);
+      auto shown = std::make_shared<QList<nbm::CallsMeEntry>> ();
+      connect (calls, &QLabel::linkActivated, this, [this, shown] (QString const& link) {
+          bool ok {false};
+          int const i = link.toInt (&ok);
+          if (!ok || i < 0 || i >= shown->size ()) return;
+          LOG_INFO ("Rispondo dal riquadro TX a " << shown->at (i).sender);
+          ui->decodedTextBrowser->nbmAnswerCallsMe (shown->at (i), QGuiApplication::keyboardModifiers ());
+        });
+      auto * callsTick = new QTimer {calls};
+      callsTick->setInterval (250);
+      connect (callsTick, &QTimer::timeout, this, [this, calls, act, shown] {
+          QList<nbm::CallsMeEntry> now;
+          if (act->isChecked ())
+            now = nbm::callsMeLastPeriod (ui->decodedTextBrowser->nbmCallsMe ().entries (),
+                                          nbm::clockfix::nowUtc ().time ().msecsSinceStartOfDay () / 1000,
+                                          m_TRperiod > 0 ? m_TRperiod : 15.0);
+          if (now.isEmpty ())
+            {
+              shown->clear ();
+              if (!calls->isHidden ()) calls->hide ();
+              return;
+            }
+          QFont f {ui->decodedTextBrowser->contentFont ()};
+          f.setBold (true);
+          if (calls->font () != f) calls->setFont (f);
+          QFontMetrics const fm {f};
+          int const w = qMax (40, calls->contentsRect ().width () - 8);
+          QString html;
+          for (int i = 0; i < now.size (); ++i)
+            {
+              auto const& e = now.at (i);
+              QString const c = e.partner ? QStringLiteral ("#2060e0") : QStringLiteral ("#e02020");
+              if (i) html += QStringLiteral ("<br>");
+              html += QStringLiteral ("<a href=\"%1\" style=\"color:%2; text-decoration:none; white-space:pre\">%3</a>")
+                .arg (i).arg (c, fm.elidedText (nbm::callsMeShortLine (e.text), Qt::ElideRight, w).toHtmlEscaped ());
+            }
+          *shown = now;
+          if (calls->text () != html) calls->setText (html);
+          if (calls->isHidden ()) calls->show ();
+        });
+      callsTick->start ();
+    }
     info->addWidget (per);
     auto * tick = new QTimer {this};
     tick->setInterval (200);
@@ -4041,6 +4109,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 show (QStringLiteral ("12%1%2 -%3  0.1 %4 ~  %5").arg (p + 1, 2, 10, QLatin1Char {'0'}).arg (15 * (i % 4), 2, 10, QLatin1Char {'0'})
                       .arg (10 + i, 2).arg (300 + 250 * i, 4).arg (QString::fromLatin1 (others[i])));
             }
+        });
+    // IC8TEM-Claude (9/12, voce 40): solo per le prove (NBM_TEST_GUI + NBM_TXCALLSME_DEMO): due righe a me nel periodo
+    // appena passato -> righe sotto «TX 00/30» (la voce viene accesa nelle impostazioni del rig-name di prova)
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXCALLSME_DEMO"))
+      QTimer::singleShot (3500, this, [this] {
+          if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActTxCallsMe"))) a->setChecked (true);
+          auto const me = m_config.my_callsign ().isEmpty () ? QStringLiteral ("IC8TEM") : m_config.my_callsign ();
+          nbm::currentDxCall () = QStringLiteral ("DL1ABC");
+          int const tr = m_TRperiod > 0 ? int (m_TRperiod) : 15;
+          int const now = nbm::clockfix::nowUtc ().time ().msecsSinceStartOfDay () / 1000;
+          int const t = ((now - now % tr - tr) % 86400 + 86400) % 86400;
+          auto const hms = QTime {0, 0}.addSecs (t).toString (QStringLiteral ("hhmmss"));
+          ui->decodedTextBrowser->new_period ();
+          for (auto const& m : {QStringLiteral (" -08  0.2  712 ~  CQ EA3XYZ JN11"), QStringLiteral (" -14  0.2 1512 ~  ") + me + QStringLiteral (" SP9HWY JO90"),
+                                QStringLiteral (" -11  0.1 1830 ~  F5ABC OH2BH KP20"), QStringLiteral (" -06  0.1  610 ~  ") + me + QStringLiteral (" DL1ABC -12")})
+            ui->decodedTextBrowser->displayDecodedText (DecodedText {hms + m}, me, m_mode, m_config.DXCC (), m_logBook,
+                                                        m_currentBandPeriod, m_config.ppfx ());
         });
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PILEUP_DEMO"))
       QTimer::singleShot (4000, this, [this, act] {
