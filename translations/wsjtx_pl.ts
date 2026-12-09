@@ -16857,6 +16857,96 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Układ jak w JTDX: aktywność pasma po lewej na całą wysokość, przyciski nad i pod oknem częstotliwości RX, wąska kolumna po prawej z mocą, Strojeniem, Monitorem i Stopem</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Slots in use of the slots allowed · stations in the queue · power of each slot</source>
+        <translation>Zajęte sloty z dozwolonych · stacje w kolejce · moc na slot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer on/off (also in ☰)</source>
+        <translation>Multi Answer wł./wył. (także w ☰)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Wyłączony. Włącz go tutaj lub z ☰ › Multi Answer: ta karta pokaże wtedy sloty nadawania i kolejkę wołających.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Step</source>
+        <translation>Krok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tries</source>
+        <translation>Próby</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations in QSO, one per transmit slot · right click: close, repeat, back to the queue</source>
+        <translation>Stacje w QSO, jedna na slot nadawania · prawy klik: zamknij, powtórz, z powrotem do kolejki</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QUEUE</source>
+        <translation>KOLEJKA</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who calls me, in the order of the options · double click: answer now · Ctrl+click: remove · right click: menu</source>
+        <translation>Kto mnie woła, w kolejności z opcji · dwuklik: odpowiedz teraz · Ctrl+klik: usuń · prawy klik: menu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>double click = answer now · Ctrl+click = remove · right click: close, repeat</source>
+        <translation>dwuklik = odpowiedz teraz · Ctrl+klik = usuń · prawy klik: zamknij, powtórz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>T/R period: red = transmitting, green = my transmit period, grey = receive</source>
+        <translation>Okres T/R: czerwony = nadawanie, zielony = mój okres nadawania, szary = odbiór</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Decodes in the last period</source>
+        <translation>Dekodowania z ostatniego okresu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sound card in use for receiving</source>
+        <translation>Karta dźwiękowa używana do odbioru</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer slots</source>
+        <translation>sloty Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
+        <translation>%1/%2 slotów · kolejka %3 · %4 dB/slot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spectrum · %1</source>
+        <translation>Widmo · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>compact view</source>
+        <translation>widok kompaktowy</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Transmitting</source>
+        <translation>Nadawanie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Monitor off</source>
+        <translation>Monitor wyłączony</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

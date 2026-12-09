@@ -16322,6 +16322,96 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation>Paigutus nagu JTDX-is: sagedusala tegevus vasakul täies kõrguses, juhtnupud RX-sageduse akna kohal ja all, paremal kitsas veerg võimsuse, häälestuse, monitori ja peatamisega</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Slots in use of the slots allowed · stations in the queue · power of each slot</source>
+        <translation>Kasutusel pesad lubatutest · jaamad järjekorras · iga pesa võimsus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer on/off (also in ☰)</source>
+        <translation>Multi Answer sisse/välja (ka ☰ menüüs)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Väljas. Lülita see siin või ☰ › Multi Answer kaudu sisse: see kaart näitab siis saatepesasid ja sind kutsujate järjekorda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Step</source>
+        <translation>Samm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tries</source>
+        <translation>Katsed</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations in QSO, one per transmit slot · right click: close, repeat, back to the queue</source>
+        <translation>Jaamad QSO-s, üks saatepesa kohta · paremklõps: sulge, korda, tagasi järjekorda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>QUEUE</source>
+        <translation>JÄRJEKORD</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who calls me, in the order of the options · double click: answer now · Ctrl+click: remove · right click: menu</source>
+        <translation>Kes mind kutsub, valikute järjekorras · topeltklõps: vasta kohe · Ctrl+klõps: eemalda · paremklõps: menüü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>double click = answer now · Ctrl+click = remove · right click: close, repeat</source>
+        <translation>topeltklõps = vasta kohe · Ctrl+klõps = eemalda · paremklõps: sulge, korda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>T/R period: red = transmitting, green = my transmit period, grey = receive</source>
+        <translation>T/R periood: punane = saatmine, roheline = minu saateperiood, hall = vastuvõtt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Decodes in the last period</source>
+        <translation>Viimase perioodi dekodeeringud</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sound card in use for receiving</source>
+        <translation>Vastuvõtuks kasutatav helikaart</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Multi Answer slots</source>
+        <translation>Multi Answeri pesad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
+        <translation>%1/%2 pesa · järjekord %3 · %4 dB/pesa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Spectrum · %1</source>
+        <translation>Spekter · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>compact view</source>
+        <translation>kompaktvaade</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Transmitting</source>
+        <translation>Saatmine</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Monitor off</source>
+        <translation>Monitor väljas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -747,6 +747,7 @@ void MainWindow::nbmMaRefresh ()
             tr ("TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ").toHtmlEscaped ())
                                 + m_nbmMaStatus->text ());
     }
+  nbmRefreshCompactMa ();   // IC8TEM-Claude (8/12, voce 60): scheda Multi Answer della vista compatta G19
 }
 
 // ------------------------------------------------------------------------------------------------

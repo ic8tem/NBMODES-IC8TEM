@@ -1743,6 +1743,10 @@ private:
   void nbmSyncViewActions ();
   void nbmFillCompactCombos (bool force);
   void nbmRefreshCompactBar ();
+  // IC8TEM-Claude (8/12, voce 60, G19): colonna destra, scheda Multi Answer, fascia in basso e colore dell'istanza
+  void nbmApplyCompactSide (bool on);
+  void nbmRefreshCompactMa ();
+  void nbmApplyInstanceLook (bool on);
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter
