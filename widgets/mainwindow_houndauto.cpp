@@ -68,6 +68,7 @@ HoundAuto::Context MainWindow::nbmHoundAutoContext () const
   HoundAuto::Context c;
   c.enabled = m_nbmHoundAutoAct && m_nbmHoundAutoAct->isChecked ();
   c.myCall = m_config.my_callsign ();
+  if (c.myCall.isEmpty () && m_nbmHoundAutoDemoPeriod > 0) c.myCall = QStringLiteral ("IC8TEM");   // solo la prova a vista
   c.normalFt8 = m_mode == "FT8" && m_specOp == SpecOp::NONE;
   c.houndActive = m_mode == "FT8" && m_specOp == SpecOp::HOUND;
   c.txEnabled = m_auto;
@@ -201,6 +202,11 @@ void MainWindow::nbmHoundAutoDemo ()
       this->grab ().save (QDir {grabDir}.filePath (name));
     };
   m_nbmHoundAutoDemoPeriod = 1000;
+  if (m_specOp == SpecOp::HOUND)   // il profilo di prova puo' essere rimasto in Hound: si parte dall'FT8 normale
+    {
+      ui->houndButton->setChecked (false);
+      configureHound (false, ModeEntry::RetunePolicy::Preserve);
+    }
   LOG_INFO ("Hound automatico: prova a vista con un Fox finto");
   auto * timer = new QTimer {this};
   timer->setInterval (2000);
