@@ -19,6 +19,8 @@
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QToolButton>
+#include <QLabel>
+#include <QAbstractTextDocumentLayout>
 #include <QTranslator>
 
 #include <cstdio>
@@ -550,6 +552,139 @@ private slots:
     QVERIFY (st == -1 || (st & 24) == 0);
     style = nbm::WorkedStyle {};
     nbm::currentDxCall ().clear ();
+  }
+
+  // IC8TEM-Claude (9/12, voce 8): elenco «chi mi chiama»: una riga per mittente, la piu' recente in cima,
+  // al massimo 3, via dopo 4 periodi
+  void callsMeListNewestPerSenderAndExpires ()
+  {
+    nbm::CallsMeList l;
+    l.add ("a", "K1ABC", false, 0);
+    l.add ("b", "W2XYZ", true, 0);
+    l.add ("c", "K1ABC/P", false, 1);   // stesso nominativo base: sostituisce la riga di prima
+    QCOMPARE (l.entries ().size (), 2);
+    QCOMPARE (l.entries ().at (0).text, QString {"c"});
+    QCOMPARE (l.entries ().at (1).text, QString {"b"});
+    QVERIFY (l.entries ().at (1).partner);
+    l.add ("d", "DL1AA", false, 2);
+    l.add ("e", "F5BB", false, 3);
+    QCOMPARE (l.entries ().size (), nbm::CallsMeList::kMaxLines);
+    QCOMPARE (l.entries ().at (0).text, QString {"e"});
+    l.retext ("e", "e (WM)");
+    QCOMPARE (l.entries ().at (0).text, QString {"e (WM)"});
+    l.expire (4);   // la riga del periodo 0 non c'e' piu' (gia' uscita per il massimo), quella del periodo 1 resta
+    QCOMPARE (l.entries ().size (), 3);
+    l.expire (5);   // periodo 1 via
+    QCOMPARE (l.entries ().size (), 2);
+    l.expire (7);
+    QCOMPARE (l.entries ().size (), 0);
+  }
+
+  // voce 8: la riga di chi mi chiama scorre via -> striscia in cima; clic -> la riga torna in vista;
+  // doppio clic -> come il doppio clic sul nominativo; dopo 4 periodi la striscia sparisce
+  void callsMeStripStaysVisible ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    display.resize (640, 160);
+    display.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&display));
+    auto const * strip = display.nbmCallsMeStrip ();
+    QVERIFY (strip);
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC FN42"},
+                                         "W1AAA", "FT8", true, logbook, "20m"));
+    QApplication::processEvents ();
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+    QVERIFY (!strip->isVisible ());   // la riga si vede: niente striscia
+    populateForScrolling (display, 40);
+    QVERIFY (strip->isVisible ());     // la riga e' uscita in alto: striscia
+    QVERIFY (strip->text ().contains ("K1ABC"));
+    QVERIFY (strip->text ().contains ("#e02020"));   // rosso
+    QVERIFY (strip->geometry ().top () < 10);
+
+    // clic: la riga torna in vista, la striscia si nasconde
+    auto const centre = strip->rect ().center ();
+    QTest::mouseClick (const_cast<QLabel *> (strip), Qt::LeftButton, {}, centre);
+    QTRY_VERIFY (!strip->isVisible ());   // dopo l'intervallo del doppio clic
+    bool seen {false};
+    for (auto b = display.cursorForPosition (QPoint {1, 1}).block (); b.isValid (); b = b.next ())
+      {
+        if (display.document ()->documentLayout ()->blockBoundingRect (b).top () - display.verticalScrollBar ()->value ()
+            > display.viewport ()->height ()) break;
+        if (b.text ().contains ("K1ABC")) seen = true;
+      }
+    QVERIFY (seen);
+
+    // torno al vivo: la striscia ricompare; doppio clic = selezione del nominativo
+    display.scrollToLiveActivity ();
+    QApplication::processEvents ();
+    QVERIFY (strip->isVisible ());
+    QStringList selected;
+    connect (&display, &DisplayText::selectCallsign,
+             [&selected] (QString const& line, QString const& word, Qt::KeyboardModifiers, QString const&) {
+               selected << line << word;
+             });
+    QTest::mouseDClick (const_cast<QLabel *> (strip), Qt::LeftButton, {}, strip->rect ().center ());
+    QCOMPARE (selected.size (), 2);
+    QCOMPARE (selected.at (1), QString {"K1ABC"});
+    QVERIFY (selected.at (0).contains ("W1AAA K1ABC FN42"));
+    QTest::qWait (QApplication::doubleClickInterval () + 100);
+    QVERIFY (strip->isVisible ());   // il doppio clic non porta anche alla riga
+
+    // il DX del QSO in corso: blu
+    nbm::currentDxCall () = "W2XYZ";
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -12  0.1 1200 ~  W1AAA W2XYZ -05"},
+                                         "W1AAA", "FT8", true, logbook, "20m"));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 2);
+    QVERIFY (display.nbmCallsMe ().entries ().at (0).partner);
+    nbm::currentDxCall ().clear ();
+
+    // dopo 4 periodi non c'e' piu'
+    for (int i = 0; i < nbm::CallsMeList::kKeepPeriods; ++i) display.new_period ();
+    QApplication::processEvents ();
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 0);
+    QVERIFY (!strip->isVisible ());
+    style = nbm::WorkedStyle {};
+  }
+
+  // voce 8: con «solo CQ» la riga a me non si scrive ma va nella striscia; la finestra Frequenza Rx non ha striscia
+  void callsMeStripWithCqOnlyAndNotInRxWindow ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+    nbm::workedStyle ().n2Mode = 0;
+    DisplayText band;
+    band.set_configuration (configuration_.get (), true);
+    band.resize (640, 160);
+    band.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&band));
+    QVERIFY (!band.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC FN42"},
+                                       "W1AAA", "FT8", true, logbook, "20m", false, true));
+    QApplication::processEvents ();
+    QCOMPARE (band.nbmCallsMe ().entries ().size (), 1);
+    QVERIFY (band.nbmCallsMeStrip ()->isVisible ());
+    QVERIFY (band.nbmCallsMeStrip ()->text ().contains (QStringLiteral ("·")));
+    // un CQ non e' per me
+    QVERIFY (band.displayDecodedText (DecodedText {"060522 -10  0.3  900 ~  CQ DL1AA JO62"},
+                                      "W1AAA", "FT8", true, logbook, "20m", false, true));
+    QCOMPARE (band.nbmCallsMe ().entries ().size (), 1);
+
+    DisplayText rx;
+    rx.set_configuration (configuration_.get ());
+    QVERIFY (rx.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC FN42"},
+                                    "W1AAA", "FT8", true, logbook, "20m"));
+    QCOMPARE (rx.nbmCallsMe ().entries ().size (), 0);
+    nbm::workedStyle () = nbm::WorkedStyle {};
   }
 
   void hideHintChar ()

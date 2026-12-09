@@ -80,7 +80,7 @@ Se usi più radio o più stazioni, ogni configurazione di WSJT-X è un **profilo
 
 ## Le zone della finestra
 
-- **Attività di banda** (a sinistra): tutte le decodifiche del periodo.
+- **Attività di banda** (a sinistra): tutte le decodifiche del periodo. In evidenza: nuovo DXCC o nuova banda, quadrato nuovo (sfondo della riga, in grassetto), utenti LoTW (pallino) e chi ti chiama (riga rossa; blu se è il DX del QSO in corso). Se la riga di chi ti chiama esce dalla vista (l'elenco scorre o lo stai rileggendo più in alto) o è nascosta da «solo CQ», resta in una striscia in cima ad Attività di banda per 4 periodi, al massimo le ultime 3 stazioni (sugli schermi piccoli non più di un terzo dell'elenco): la freccia dice se la riga è sopra (↑) o sotto (↓), «·» se non è scritta. Clic sulla striscia = la riga torna in vista; doppio clic = rispondi, come il doppio clic sul nominativo.
 - **Frequenza Rx**: le righe della tua frequenza di ricezione e del QSO in corso.
 - **Scheda dei comandi**: messaggi Tx1–Tx6, frequenza, orologio, pulsanti grandi (Abilita TX, Ferma TX, Monitor, Accorda), volumi RX e TX.
 - **Colonna di destra**: le schede comprimibili **Stato**, **Code e liste**, **Decodifica**, FT8 Activity e Filtri. Trascina la striscia sul bordo per allargarla o stringerla; doppio clic per tornare alla larghezza automatica.
