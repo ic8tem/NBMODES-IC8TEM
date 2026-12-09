@@ -562,6 +562,14 @@ add_executable (test_nbm_aircraft_prefilter
 target_link_libraries (test_nbm_aircraft_prefilter Qt5::Test)
 add_test (NAME test_nbm_aircraft_prefilter COMMAND test_nbm_aircraft_prefilter)
 
+# IC8TEM-Claude (9/12, voce 89): riquadro degli errori senza ridisegni continui, stessa altezza della 1.6.0
+add_executable (test_nbm_banner_fit test_nbm_banner_fit.cpp)
+target_link_libraries (test_nbm_banner_fit Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_banner_fit COMMAND test_nbm_banner_fit)
+set_tests_properties (test_nbm_banner_fit PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (4/12, prove simulate): banco di prove simulate (niente radio, rete o porte seriali)
 # Wanted / DXpedition: evidenziazione e rimozione dopo un QSO registrato (cty.dat e log finti)
 add_executable (test_nbm_wanted_sim test_nbm_wanted_sim.cpp)

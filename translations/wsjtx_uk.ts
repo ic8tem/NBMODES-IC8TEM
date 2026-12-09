@@ -9602,8 +9602,8 @@ WSJT-X не працюватиме в режимі експедиції
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Декодер не завершив запуск протягом п&apos;яти секунд.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Декодер не завершив запуск протягом тридцяти секунд.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

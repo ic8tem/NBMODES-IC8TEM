@@ -23,6 +23,7 @@
 #include <QInputDialog>
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
+#include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
@@ -1263,29 +1264,8 @@ namespace
     int heightForWidth (int) const override {return -1;}
   };
 
-  // IC8TEM-Claude (9/12, voce 60): riquadro rosso degli errori senza «altezza per larghezza» verso la colonna:
-  // la sua altezza vera la mette nbmFitMainArrangement (minimo = heightForWidth alla larghezza della colonna).
-  // Con l'altezza per larghezza attiva la colonna sinistra dava al divisore meno del suo minimo (13 px nella
-  // vista compatta: pulsanti sopra Tx3-Tx6). heightForWidth resta quella di QLabel.
-  class NbmBannerLabel final : public QLabel
-  {
-  public:
-    using QLabel::QLabel;
-    bool hasHeightForWidth () const override {return false;}
-  protected:
-    // altezza = quella vera del testo alla larghezza attuale (testo nuovo o larghezza cambiata), messa dopo il
-    // disegno; fissa anche il massimo, se no lo spazio che avanza nella colonna finiva qui (vista JTDX)
-    void paintEvent (QPaintEvent * e) override
-    {
-      QLabel::paintEvent (e);
-      int const h = heightForWidth (width ());
-      if (h > 0 && (h != minimumHeight () || h != maximumHeight ()))
-        QTimer::singleShot (0, this, [this] {
-            int const hh = heightForWidth (width ());
-            if (hh > 0 && (hh != minimumHeight () || hh != maximumHeight ())) setFixedHeight (hh);
-          });
-    }
-  };
+  // IC8TEM-Claude (9/12, voce 89): il riquadro rosso degli errori (voce 60) sta in widgets/NbmBannerFit.hpp
+  using NbmBannerLabel = nbm::BannerLabel;
 
   // Layout (bozzetto approvato 3/12): card comprimibili. Il titolo diventa cliccabile con una
   // freccia; il clic apre/chiude il widget di contenuto. Lo stato si ricorda in NBM/Collapsed/<key>.
@@ -3678,6 +3658,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     if (qEnvironmentVariableIsSet ("NBM_AUTOTEST"))
       QTimer::singleShot (20000, this, [this] {nbmAutoTestStart (true);});
   }
+  // IC8TEM-Claude (9/12, voce 89): misura delle risorse con il decoder al lavoro. Solo --test-mode con
+  // NBM_TEST_WAVSTART=<wav>: dal file dopo quello indicato decodifica la cartella (File › Decode remaining files in
+  // directory, i WAV si leggono soltanto), appena l'azione e' abilitata (decoder pronto). Niente radio, niente TX.
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_WAVSTART"))
+    {
+      auto * poll = new QTimer {this};
+      connect (poll, &QTimer::timeout, this, [this, poll] {
+          if (!ui->actionDecode_remaining_files_in_directory->isEnabled ()) return;
+          poll->deleteLater ();
+          m_path = qEnvironmentVariable ("NBM_TEST_WAVSTART");
+          LOG_INFO ("voce 89: prova con decodifica da " << m_path);
+          on_actionDecode_remaining_files_in_directory_triggered ();
+        });
+      QTimer::singleShot (qEnvironmentVariableIntValue ("NBM_TEST_WAVDELAY_S") > 0
+                          ? 1000 * qEnvironmentVariableIntValue ("NBM_TEST_WAVDELAY_S") : 15000,
+                          poll, [poll] {poll->start (1000);});
+    }
   // G4 popup 9: SDRangel non avviato (i passi arrivano dal thread dell'audio)
   connect (&nbm::SdrAngelStatus::instance (), &nbm::SdrAngelStatus::failed, this,
            [this] (QStringList lines, QString logPath) {nbmSdrAngelFailed (lines, logPath);}, Qt::QueuedConnection);
@@ -7745,7 +7742,9 @@ void MainWindow::nbmFitMainArrangement ()
       // IC8TEM-Claude (5/12, scelta disposizione): alla larghezza della colonna, non a quella del riquadro
       // (resta quella di quando era nascosto, anche ~470 px all'avvio: 2 righe di troppo, ~44 px rubati)
       int const ew = std::abs (err->width () - W) <= 40 ? err->width () : W;
-      int const hb = err->isHidden () ? 0 : err->heightForWidth (ew);
+      // 9/12 (voce 89): altezza vera anche se il riquadro era piu' alto (heightForWidth non scende sotto il minimo)
+      auto const * banner = dynamic_cast<nbm::BannerLabel const *> (err);
+      int const hb = err->isHidden () ? 0 : (banner ? banner->naturalHeightFor (ew) : err->heightForWidth (ew));
       if (hb > 0 && (err->minimumHeight () != hb || err->maximumHeight () != hb)) err->setFixedHeight (hb);   // 9/12: anche il massimo (NbmBannerLabel)
     }
   // altezza: quanto resta nella colonna sinistra tolte le altre righe (riquadro degli errori, opzioni)

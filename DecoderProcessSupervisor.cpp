@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "DecoderProcessSupervisor.hpp"
 
+#include <algorithm>
 #include <utility>
 
 #include <QIODevice>
@@ -66,6 +67,19 @@ DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
       m_process.waitForReadyRead (0);
       if (m_process.bytesAvailable ()) Q_EMIT outputAvailable ();
       if (!starting ()) return;
+      // IC8TEM-Claude (9/12, voce 89, voci 6 e 8 con la CPU al 100 %): il decoder vivo ma non ancora pronto
+      // non si da' per perso dopo 5 s; si aspetta ancora fino a m_startLimitMs. Un decoder che esce o non parte
+      // fallisce subito come prima (processFinished, processError).
+      auto const waited = m_startClock.elapsed ();
+      if (QProcess::NotRunning != m_process.state () && waited + 100 < m_startLimitMs)
+        {
+          drainDiagnostics (false);
+          m_diagnostics.append (QByteArrayLiteral ("NBMODES: decoder non ancora pronto dopo ")
+                                + QByteArray::number (int ((waited + 500) / 1000))
+                                + QByteArrayLiteral (" s (PC carico?): attesa prolungata\n"));
+          m_startTimer.start (int (std::min<qint64> (kStartStepMs, m_startLimitMs - waited)));
+          return;
+        }
       failStartup (DecoderBackend::Failure::Kind::StartTimeout);
     });
 }
@@ -90,7 +104,8 @@ void DecoderProcessSupervisor::launch ()
   m_process.setProcessEnvironment (command.environment);
   m_process.start (command.program, command.arguments,
                    QIODevice::ReadWrite | QIODevice::Unbuffered);
-  m_startTimer.start (5000);
+  m_startClock.start ();
+  m_startTimer.start (kStartStepMs);
   Q_EMIT launched ();
 }
 

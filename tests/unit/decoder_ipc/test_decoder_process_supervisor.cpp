@@ -52,6 +52,8 @@ namespace
         std::fputs ("fatal: no handshake\n", stderr);
         return 7;
       }
+    // IC8TEM-Claude (9/12, voce 89): "slow" = avvio lento come su un PC carico, pronto dopo 8 s
+    if ("slow" == behaviour) std::this_thread::sleep_for (std::chrono::milliseconds (8000));
     if ("silent" != behaviour)
       {
         std::fputs ("ready\n", stdout);
@@ -164,6 +166,8 @@ private Q_SLOTS:
   void initTestCase ();
   void handshakeMakesTheDecoderReady ();
   void missingHandshakeFailsAtTheFiveSecondDeadline ();
+  void slowHandshakeUnderLoadBecomesReady ();
+  void silentDecoderFailsAtTheStartLimit ();
   void launchFailureFailsStartup ();
   void exitBeforeHandshakeDrainsOutputThenFailsStartup ();
   void unexpectedExitReportsCodeAndStderrTail ();
@@ -200,6 +204,7 @@ void TestDecoderProcessSupervisor::handshakeMakesTheDecoderReady ()
 void TestDecoderProcessSupervisor::missingHandshakeFailsAtTheFiveSecondDeadline ()
 {
   Harness harness {"silent"};
+  harness.supervisor.setStartLimit (5000);   // IC8TEM-Claude (9/12, voce 89): limite 5 s = comportamento di prima
   QElapsedTimer clock;
   clock.start ();
   harness.supervisor.start ();
@@ -212,6 +217,42 @@ void TestDecoderProcessSupervisor::missingHandshakeFailsAtTheFiveSecondDeadline 
   QCOMPARE (harness.supervisor.phase (), DecoderProcessSupervisor::Phase::Failed);
   QCOMPARE (harness.transport.startupFailures, 1);
   QCOMPARE (harness.ready.count (), 0);
+}
+
+// IC8TEM-Claude (9/12, voce 89): con la CPU al 100 % il decoder puo' metterci piu' di 5 s a rispondere.
+// Vivo e lento: si aspetta (limite predefinito 30 s) e diventa pronto, senza errori; nel diagnostico una riga.
+void TestDecoderProcessSupervisor::slowHandshakeUnderLoadBecomesReady ()
+{
+  Harness harness {"slow"};
+  QCOMPARE (harness.supervisor.startLimit (), int (DecoderProcessSupervisor::kStartLimitMs));
+  QElapsedTimer clock;
+  clock.start ();
+  harness.supervisor.start ();
+  QTRY_COMPARE_WITH_TIMEOUT (harness.ready.count (), 1, 25000);
+  QVERIFY2 (clock.elapsed () >= 7500, qPrintable (QStringLiteral ("pronto dopo %1 ms").arg (clock.elapsed ())));
+  QCOMPARE (harness.failures.count (), 0);
+  QCOMPARE (harness.transport.startupFailures, 0);
+  QCOMPARE (harness.transport.commands, 1);   // nessun secondo avvio
+  QVERIFY (harness.supervisor.running ());
+  bool noted = false;
+  for (auto const& l : harness.diagnosticLines) noted = noted || l.contains ("attesa prolungata");
+  QVERIFY (noted);
+}
+
+// vivo ma muto: StartTimeout al limite, non prima
+void TestDecoderProcessSupervisor::silentDecoderFailsAtTheStartLimit ()
+{
+  Harness harness {"silent"};
+  harness.supervisor.setStartLimit (12000);
+  QElapsedTimer clock;
+  clock.start ();
+  harness.supervisor.start ();
+  QTRY_COMPARE_WITH_TIMEOUT (harness.failures.count (), 1, 30000);
+  QVERIFY2 (clock.elapsed () >= 11400 && clock.elapsed () < 15000,
+            qPrintable (QStringLiteral ("failed after %1 ms").arg (clock.elapsed ())));
+  QCOMPARE (harness.failure ().kind, Kind::StartTimeout);
+  QCOMPARE (harness.supervisor.phase (), DecoderProcessSupervisor::Phase::Failed);
+  QCOMPARE (harness.transport.startupFailures, 1);
 }
 
 void TestDecoderProcessSupervisor::launchFailureFailsStartup ()

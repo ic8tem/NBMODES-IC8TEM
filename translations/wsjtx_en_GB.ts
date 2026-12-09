@@ -8787,7 +8787,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

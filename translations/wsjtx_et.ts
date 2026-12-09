@@ -12072,8 +12072,8 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Dekooder ei lõpetanud käivituskätlemist viie sekundi jooksul.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekooder ei lõpetanud käivituskätlemist kolmekümne sekundi jooksul.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

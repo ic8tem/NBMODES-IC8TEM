@@ -10254,8 +10254,8 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>El descodificador no ha completat l&apos;inici en cinc segons.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>El descodificador no ha completat l&apos;inici en trenta segons.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

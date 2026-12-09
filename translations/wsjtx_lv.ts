@@ -11946,8 +11946,8 @@ NBMODES var to izslēgt caur CAT (Hamlib: IC-7300, IC-9700, IC-7610 un citi radi
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Dekoderis piecu sekunžu laikā nepabeidza startēšanas rokasspiedienu.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekoderis trīsdesmit sekunžu laikā nepabeidza startēšanas rokasspiedienu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

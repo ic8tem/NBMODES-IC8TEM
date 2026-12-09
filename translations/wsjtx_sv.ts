@@ -12059,8 +12059,8 @@ NBMODES kan slå av den via CAT (Hamlib: IC-7300, IC-9700, IC-7610 och andra rad
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Avkodaren slutförde inte uppstartshandskakningen inom fem sekunder.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Avkodaren slutförde inte uppstartshandskakningen inom trettio sekunder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

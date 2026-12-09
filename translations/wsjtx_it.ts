@@ -14094,8 +14094,8 @@ NBMODES può spegnerlo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e le altre rad
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Il decoder non ha completato l&apos;avvio entro cinque secondi.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Il decoder non ha completato l&apos;avvio entro trenta secondi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
