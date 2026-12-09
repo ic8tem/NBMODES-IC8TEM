@@ -23,6 +23,7 @@
 #include <QInputDialog>
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
+#include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
@@ -1216,29 +1217,8 @@ namespace
     int heightForWidth (int) const override {return -1;}
   };
 
-  // IC8TEM-Claude (9/12, voce 60): riquadro rosso degli errori senza «altezza per larghezza» verso la colonna:
-  // la sua altezza vera la mette nbmFitMainArrangement (minimo = heightForWidth alla larghezza della colonna).
-  // Con l'altezza per larghezza attiva la colonna sinistra dava al divisore meno del suo minimo (13 px nella
-  // vista compatta: pulsanti sopra Tx3-Tx6). heightForWidth resta quella di QLabel.
-  class NbmBannerLabel final : public QLabel
-  {
-  public:
-    using QLabel::QLabel;
-    bool hasHeightForWidth () const override {return false;}
-  protected:
-    // altezza = quella vera del testo alla larghezza attuale (testo nuovo o larghezza cambiata), messa dopo il
-    // disegno; fissa anche il massimo, se no lo spazio che avanza nella colonna finiva qui (vista JTDX)
-    void paintEvent (QPaintEvent * e) override
-    {
-      QLabel::paintEvent (e);
-      int const h = heightForWidth (width ());
-      if (h > 0 && (h != minimumHeight () || h != maximumHeight ()))
-        QTimer::singleShot (0, this, [this] {
-            int const hh = heightForWidth (width ());
-            if (hh > 0 && (hh != minimumHeight () || hh != maximumHeight ())) setFixedHeight (hh);
-          });
-    }
-  };
+  // IC8TEM-Claude (9/12, voce 89): il riquadro rosso degli errori (voce 60) sta in widgets/NbmBannerFit.hpp
+  using NbmBannerLabel = nbm::BannerLabel;
 
   // Layout (bozzetto approvato 3/12): card comprimibili. Il titolo diventa cliccabile con una
   // freccia; il clic apre/chiude il widget di contenuto. Lo stato si ricorda in NBM/Collapsed/<key>.
