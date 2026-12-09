@@ -780,6 +780,9 @@ public:
     void SetThrLevel(int);
     void SetMsk144RxEqual(int);
     void SetMskNoise(int nb,bool zap);//IC8TEM
+    // NBMODES voce 9e: somma delle trame MSK144 dentro lo stesso ping (true = solo trame singole, per tutte le istanze)
+    static void SetMskSingleFrames(bool single);
+    static bool MskSingleFrames();
     void SetMsh(uint8_t);
     void SetVarDecodeFtPar(bool,int,int);
 

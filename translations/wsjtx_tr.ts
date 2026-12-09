@@ -15968,8 +15968,22 @@ Split çalışma kapalı: gönderim reddedildi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Otomatik: hızlı PC&apos;lerde ikisi birden, yavaşlarda yalnızca MSHV</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Otomatik (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Bir ping içindeki çerçeveleri topla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Açık: kod çözücüler aynı pingin tekrarlanan 2 ile 7 çerçevesinin toplamını da dener (WSJT-X ve MSHV gibi).
+Kapalı: yalnızca tek çerçeveler.
+Farklı pingler veya periyotlar arasında asla ortalama alınmaz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

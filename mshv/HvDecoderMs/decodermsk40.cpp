@@ -539,6 +539,7 @@ void DecoderMs::detectmsk40(double complex *cbig,int n,double s_istart)
 
                     for (int iav = 0; iav<4; iav++)//! Frame averaging patterns
                     {//do iav=1,4 ! try each of 7 averaging patterns, hope that one works
+                        if (iav >= 1 && MskSingleFrames()) break;   // NBMODES voce 9e: 1-3 = somme di 2-3 trame
 
                         if ( iav == 0 )
                         {
@@ -1485,6 +1486,8 @@ void DecoderMs::msk40spd(double complex *cbig,int n,int &nsuccess,QString &msgre
 
             for (int z = 0; z<3; z++)
                 navmask[z]=navpatterns_[iav][z];// navmask=navpatterns(1:3,iav)
+            // NBMODES voce 9e: somma delle trame spenta = solo le trame singole
+            if (MskSingleFrames() && navmask[0]+navmask[1]+navmask[2] > 1) continue;
 
             int nsyncsuccess = 0;
             double fest = 0.0;

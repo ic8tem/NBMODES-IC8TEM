@@ -15959,8 +15959,22 @@ Split-drift är av: sändning nekad</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automatiskt: båda på snabba datorer, bara MSHV på långsamma</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatiskt (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Summera ramar inom en ping</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>På: avkodarna prövar även summan av 2 till 7 upprepade ramar i samma ping (som WSJT-X och MSHV).
+Av: bara enstaka ramar.
+Det blir aldrig något medelvärde mellan olika pingar eller perioder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

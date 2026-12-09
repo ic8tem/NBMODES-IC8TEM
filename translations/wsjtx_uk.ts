@@ -15920,8 +15920,22 @@ Split operation is off: transmission refused</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Автоматично: обидва на швидких ПК, лише MSHV на повільних</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Автоматично (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Сумувати кадри всередині пінгу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Увімк.: декодери пробують також суму від 2 до 7 повторених кадрів одного пінгу (як WSJT-X і MSHV).
+Вимк.: лише окремі кадри.
+Усереднення між різними пінгами чи періодами немає ніколи.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

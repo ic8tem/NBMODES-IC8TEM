@@ -83,6 +83,7 @@ Contenuto deciso da IC8TEM l'8/12 sera: A1–A9, B1–B7 (65), 68 Icom LAN, 25/2
 | 77 | Disposizione JTDX, fase 1 (bozzetto `docs/bozzetti/JTDX-approvato.*`): quarta scelta in Vista › Disposizione finestra con i widget esistenti; Attività di banda 49 caratteri, pallino e paese dopo 45. Fasi 2 (pulsanti mancanti) e 3 (CL, DT, AGCc, Bypass, 1 QSO, Risp. B4) da concordare | scritta (commit e00a869d2, ramo `jtdx-fase1`), unita in `lavoro-locale` per la 1.5.1; provata in laytest a 1600×1040 e 1366×768, da collaudare a vista | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` |
 | 78 | FSK441: 19 proposte con le risposte di IC8TEM in `docs/FSK441-proposte.md`. Ordine scelto da IC8TEM (8/12): blocco 1→2→3→4 (auto-sequenza IARU come MSHV, messaggi FSK441 propri, rapporto automatico dai ping, log a RRR+73), poi 6, 5, 15, 8, 7, 16, 17, 18, 9, 10, 14, 19, 12, 11 → 13 | blocco 1-4 in scrittura nella sessione della voce 10 (ramo `v10-fsk441`), non ancora compilato | vedi il file e la voce 10 |
 | 79 | Echo con CFOM (trovato dal banco 27): con radio a passi di 100 o 10 Hz l'eco si perde; le correzioni RX/TX arrotondate (negativi arrotondati male) lasciano uno scarto (-45 / -15 Hz) che con CFOM non si toglie. Togliere lo scarto e correggere l'arrotondamento; prova del banco Echo | da scrivere | `widgets/mainwindow.cpp`, `tests/unit/echo/` |
+| 9 | MSK144, resto della voce 9 (IC8TEM 8/12): interruttore «Somma delle trame dentro il ping» (di serie acceso) per WSJT-X e MSHV, mai medie fra ping o periodi; scritta «Automatico (WSJT-X + MSHV)» corretta; prova `test_msk144_frame_sum`, banco con `NBM_MSK_SINGLE` | scritta, compila, 46 prove MSK144 passano, provata in laytest 9/12 (menu, log, WAV decodificato accesa e spenta) (ramo `v9-msk144`); somma accesa = decodifiche identiche alla 1.5.0, spenta a −2 dB 9/280 contro 264 (ping 0,1 s) e 23 contro 280 (0,3 s) | `lib/nbm_mskavg.f90`, `lib/mskrtd.f90`, `lib/msk144spd.f90`, `lib/msk40spd.f90`, `mshv/HvDecoderMs/decodermsk144.cpp`, `decodermsk40.cpp`, `widgets/mainwindow_nbmlayout.cpp` |
 | 80 | Own Echo come MSHV-IC8TEM (IC8TEM 8/12: «Come MSHV»): aggiungere il Tx Shift alla correzione, come fa MSHV | da scrivere | `widgets/mainwindow.cpp` |
 | 81 | Osservazione O1 di IC8TEM: a «MIOCALL DX R <locatore>» Tx4 risponde sempre RR73 per quel QSO, qualunque sia la scelta RRR/RR73 salvata (effetto `ForceRr73ForPartner`). O2 (righe grigie) non e' un difetto: «Colora ogni riga» era stato riacceso a mano dopo la revisione 2 delle impostazioni di serie | fatta 8/12 (55a662494 + 747ac4887), QtTest `rogerGridForcesRr73`; da collaudare in aria | `DecodedMessageReaction.cpp`, `widgets/mainwindow.cpp` |
 | 82 | Osservazione O5 di IC8TEM: il DX in corso spariva da Attività di banda con i Filtri e «solo novità». Ora il DX in corso (casella DX Call o QSO aperto) passa sempre; «R-10», «73», «RR73» non contano più come locatori, quindi con «solo novità» rapporti e 73 seguono il mittente come i CQ | fatta 8/12 (1576f6839), QtTest in `test_nbm_decode_filter`; da collaudare a vista | `logbook/NbmFilters.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts` |
@@ -532,6 +533,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
     in tutti i modi MS con Auto acceso mentre si chiama il DX, non col CQ);
   - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC — FATTA 6/12 (cloud-claude: sottomenu
     «Decoder MSK144», `NBM/Msk144Decoders`, `widgets/NbmMskDecoders.hpp`; lento = 2 core o mskrtd oltre il 35%);
+    dall'8/12 (voce 74) Automatico = sempre tutti e due, la misura del PC resta solo nel log;
   - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione — FATTA 6/12 (cloud-claude:
     elenco con righe «—» per i ping non decodificati, doppio clic/tasto destro per decodificarli, `widgets/NbmPingStats.hpp`);
   - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco — VERIFICATA 6/12 (niente codice):
@@ -540,7 +542,30 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
     blocco e l'altro solo la stima del rumore e i messaggi gia' visti (per non ripetere le righe), mai l'audio. Le
     sole medie sono quelle delle trame **dentro un blocco di 0,6 s** (2-3 trame in `msk144spd`, 4/5/7 in Deep in
     `mskrtd`; NAVG=7 in `decodermsk144.cpp` di MSHV), cioe' dentro lo stesso ping. Domanda a IC8TEM (6/12 sera):
-    togliere anche queste? Finche' non risponde restano.
+    togliere anche queste? **Risposta 8/12: interruttore, di serie acceso** — FATTO 8/12 (ramo `v9-msk144`):
+    Decodifica › Decoder MSK144 › «Somma delle trame dentro il ping» (`NBM/Msk144FrameSum`, di serie acceso = come
+    prima). Spento = solo trame singole in WSJT-X (`lib/nbm_mskavg.f90`: `msk144spd`/`msk40spd` saltano le maschere
+    di 2-3 trame, `mskrtd` niente 4/5/7) e in MSHV (`DecoderMs::SetMskSingleFrames`: `msk144spd`, `msk40spd`,
+    `detectmsk144`/`detectmsk40` senza le somme, `msk_144_40_rtd` senza 4/5/7, `opdetmsk144` saltato). Riga nel
+    log verboso a ogni cambio. Solo ricezione, protocollo in aria invariato. Prova `test_msk144_frame_sum`; banco
+    `nbm_msk144_bench` con `NBM_MSK_SINGLE=1` nell'ambiente.
+  - **(c bis)** 8/12: la scritta «Automatic: both on fast PCs, MSHV only on slow PCs» era rimasta dalla 9c, ma dalla
+    voce 74 Automatico = sempre tutti e due: ora «Automatic (WSJT-X + MSHV)» (20 lingue). Comportamento invariato.
+  - **Numeri del banco (8-9/12)**: ping simulati `msk144sim` (14 ping per file da 15 s, 20 file per livello),
+    ping decodificati su 280, finestra di 0,3 s per ping come il clic. Da 0 a +8 dB, ping da 0,1 e 0,3 s: 280/280
+    sempre (1.5.0). Ping da 0,1 s: −2 dB 264, −4 dB 53, −6 dB 1, −8/−10 dB 0, identici fra 1.5.0 e ramo nuovo con
+    la somma accesa. WAV `samples/MSK144`: 1 e 2 messaggi.
+    Somma accesa contro somma spenta (ramo nuovo), ping decodificati su 280:
+
+    | Ping | −2 dB | −4 dB | −6 dB |
+    |---|---|---|---|
+    | 0,1 s, somma accesa (= 1.5.0) | 264 | 53 | 1 |
+    | 0,1 s, somma spenta | 9 | 0 | 0 |
+    | 0,3 s, somma accesa | 280 | 273 | 218 |
+    | 0,3 s, somma spenta | 23 | 0 | 0 |
+
+    WAV `samples/MSK144` uguali (1 e 2 messaggi). Spegnerla costa quasi tutti i ping vicini alla soglia: per
+    questo resta accesa di serie.
 - **Dove intervenire**:
   - (a) `widgets/mainwindow.cpp` `fastSink` (~3422, oggi `save_wave_file` dell'intero periodo); spezzoni da
     `PingPeriod::samples` con `PingDecode.t`/`durationMs` (`widgets/NbmPingDisplay.hpp`); `Audio/WavFile.hpp`.

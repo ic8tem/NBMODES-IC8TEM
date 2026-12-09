@@ -15966,8 +15966,22 @@ Fonctionnement en split désactivé : émission refusée</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automatique : les deux sur les PC rapides, MSHV seul sur les lents</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatique (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Sommer les trames dans un même ping</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Activé : les décodeurs essaient aussi la somme de 2 à 7 trames répétées du même ping (comme WSJT-X et MSHV).
+Désactivé : trames seules uniquement.
+Il n&apos;y a jamais de moyenne entre des pings ou des périodes différents.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

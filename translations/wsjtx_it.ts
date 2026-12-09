@@ -17894,8 +17894,22 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automatico: tutti e due sui PC veloci, solo MSHV su quelli lenti</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatico (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Somma delle trame dentro il ping</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Acceso: i decoder provano anche la somma di 2-7 trame ripetute dello stesso ping (come WSJT-X e MSHV).
+Spento: solo trame singole.
+Non c&apos;è mai una media fra ping o periodi diversi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

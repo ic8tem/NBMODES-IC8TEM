@@ -15973,8 +15973,22 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automaatne: kiiretel arvutitel mõlemad, aeglastel ainult MSHV</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automaatne (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Liida kaadrid ühe pingi sees</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Sees: dekoodrid proovivad ka sama pingi 2 kuni 7 korduva kaadri summat (nagu WSJT-X ja MSHV).
+Väljas: ainult üksikud kaadrid.
+Eri pingide või perioodide vahel ei keskmistata kunagi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

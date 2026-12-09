@@ -16508,8 +16508,22 @@ Praca split wyłączona: nadawanie odrzucone</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
-        <translation>Automatycznie: oba na szybkich PC, tylko MSHV na wolnych</translation>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatycznie (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sum frames within a ping</source>
+        <translation>Sumuj ramki w obrębie pingu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
+Off: single frames only.
+There is never an average between different pings or periods.</source>
+        <translation>Wł.: dekodery próbują także sumy od 2 do 7 powtórzonych ramek tego samego pingu (jak WSJT-X i MSHV).
+Wył.: tylko pojedyncze ramki.
+Nigdy nie ma uśredniania między różnymi pingami ani okresami.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
