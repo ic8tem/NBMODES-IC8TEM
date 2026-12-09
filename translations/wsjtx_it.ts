@@ -2966,6 +2966,11 @@ Errore: %2 - %3</translation>
         <translation>Torna all&apos;attività in corso</translation>
     </message>
     <message>
+        <location filename="../widgets/displaytext.cpp" line="160"/>
+        <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
+        <translation>Chi mi chiama, sempre in vista anche quando l&apos;elenco scorre: clic per vedere la riga, doppio clic per rispondere</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>Return to the live activity position</source>
         <translation>Torna alla posizione dell&apos;attività in tempo reale</translation>

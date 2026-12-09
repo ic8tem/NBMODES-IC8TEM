@@ -11,6 +11,7 @@
 #include <QSound>
 #include <QDir>
 #include <QCoreApplication>
+#include <QApplication>
 #include <QTimer>
 #include <QMouseEvent>
 #include <QDateTime>
@@ -23,6 +24,9 @@
 #include <QRegularExpression>
 #include <QScrollBar>
 #include <QToolButton>
+#include <QLabel>
+#include <QSet>
+#include <QFontMetrics>
 #include <QResizeEvent>
 
 #include "Configuration.hpp"
@@ -69,6 +73,14 @@ namespace
     QColor color;
     explicit NbmMarkData (QColor c) : color {c} {}
   };
+  // IC8TEM-Claude (9/12, voce 8): riga della striscia «chi mi chiama» nel documento (dal fondo, ultime 600)
+  QTextBlock nbmFindLine (QTextDocument const * doc, QString const& text)
+  {
+    int n = 0;
+    for (auto b = doc->lastBlock (); b.isValid () && n < 600; b = b.previous (), ++n)
+      if (b.text ().trimmed () == text) return b;
+    return {};
+  }
 }
 
 using SpecOp = Configuration::SpecialOperatingActivity;
@@ -85,6 +97,7 @@ DisplayText::DisplayText(QWidget *parent)
   , modified_vertical_scrollbar_max_ {-1}
   , return_to_live_button_ {new QToolButton {viewport ()}}
   , live_scroll_position_ {0}
+  , nbm_calls_me_strip_ {new QLabel {viewport ()}}
 {
   setReadOnly (true);
   setUndoRedoEnabled (false);
@@ -142,6 +155,148 @@ DisplayText::DisplayText(QWidget *parent)
       updateReturnToLiveButton ();
     });
   connect (verticalScrollBar (), &QScrollBar::rangeChanged, this, &DisplayText::scrollRangeChanged);
+
+  // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima, solo quando la riga non si vede
+  nbm_calls_me_strip_->setObjectName (QStringLiteral ("nbmCallsMeStrip"));
+  nbm_calls_me_strip_->setTextFormat (Qt::RichText);
+  nbm_calls_me_strip_->setAutoFillBackground (true);
+  nbm_calls_me_strip_->setCursor (Qt::PointingHandCursor);
+  nbm_calls_me_strip_->setToolTip (tr ("Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer"));
+  nbm_calls_me_strip_->installEventFilter (this);
+  m_nbmCallsMeClick.setSingleShot (true);
+  m_nbmCallsMeClick.setInterval (QApplication::doubleClickInterval ());
+  connect (&m_nbmCallsMeClick, &QTimer::timeout, this, [this] {
+      auto const found = nbmFindLine (document (), m_nbmCallsMeClicked.text);
+      if (!found.isValid ()) return;
+      auto const r = document ()->documentLayout ()->blockBoundingRect (found);
+      auto * sb = verticalScrollBar ();
+      int const target = qBound (sb->minimum (), int (r.top ()) - nbm_calls_me_strip_->height () - 6, sb->maximum ());
+      sb->setValue (target);
+      userScrolledTo (target);
+      nbmUpdateCallsMeStrip ();
+    });
+  nbm_calls_me_strip_->hide ();
+}
+
+// IC8TEM-Claude (9/12, voce 8): una riga per mittente, la piu' recente in cima, al massimo kMaxLines
+void nbm::CallsMeList::add (QString const& text, QString const& sender, bool partner, int period)
+{
+  auto const key = sender.isEmpty () ? text : Radio::base_callsign (sender);
+  for (auto it = m_entries.begin (); it != m_entries.end ();)
+    {
+      auto const k = it->sender.isEmpty () ? it->text : Radio::base_callsign (it->sender);
+      it = k == key ? m_entries.erase (it) : std::next (it);
+    }
+  m_entries.prepend ({text, sender, partner, period});
+  while (m_entries.size () > kMaxLines) m_entries.removeLast ();
+}
+
+void nbm::CallsMeList::expire (int period)
+{
+  for (auto it = m_entries.begin (); it != m_entries.end ();)
+    it = period - it->period >= kKeepPeriods ? m_entries.erase (it) : std::next (it);
+}
+
+void DisplayText::nbmNoteCallsMe (QString const& text, QString const& sender, bool partner)
+{
+  if (!high_volume_) return;   // solo Attivita' di banda
+  m_nbmCallsMe.add (text, sender, partner, m_nbmPeriodCount);
+  nbmUpdateCallsMeStrip ();
+}
+
+void DisplayText::nbmUpdateCallsMeStrip ()
+{
+  m_nbmCallsMeShown.clear ();
+  auto const& all = m_nbmCallsMe.entries ();
+  if (all.isEmpty () || !high_volume_)
+    {
+      nbm_calls_me_strip_->hide ();
+      return;
+    }
+  QFont f {char_font_};
+  f.setBold (true);
+  nbm_calls_me_strip_->setFont (f);
+  int const lineH = QFontMetrics {f}.lineSpacing ();
+  int const margin = 3;
+  // una riga gia' in vista non si ripete in cima (contano tutte le righe della vista: se la striscia la coprisse,
+  // la riga in cima al documento non potrebbe mai tornare in vista)
+  int const visibleTop {0};
+  QSet<QString> visible;
+  auto * layout = document ()->documentLayout ();
+  int const dy = verticalScrollBar ()->value ();
+  int firstVisibleBlock {-1}, lastVisibleBlock {-1};
+  for (auto b = cursorForPosition (QPoint {0, visibleTop}).block (); b.isValid (); b = b.next ())
+    {
+      auto const r = layout->blockBoundingRect (b).translated (0, -dy);
+      if (r.top () >= viewport ()->height ()) break;
+      if (r.top () >= visibleTop && r.bottom () <= viewport ()->height ())
+        {
+          visible.insert (b.text ().trimmed ());
+          if (firstVisibleBlock < 0) firstVisibleBlock = b.blockNumber ();
+          lastVisibleBlock = b.blockNumber ();
+        }
+    }
+  // schermi piccoli: la striscia non copre piu' di un terzo di Attivita' di banda (almeno una riga, la piu' recente)
+  int const maxShown = qMax (1, viewport ()->height () / (3 * qMax (1, lineH)));
+  QString html;
+  for (auto const& e : all)
+    {
+      if (visible.contains (e.text)) continue;
+      if (m_nbmCallsMeShown.size () >= maxShown) break;
+      // freccia: la riga e' sopra o sotto la vista; «·» se non e' nell'elenco (filtro «solo CQ»)
+      QString arrow {QStringLiteral ("·")};
+      auto const b = nbmFindLine (document (), e.text);
+      if (b.isValid ())
+        arrow = lastVisibleBlock >= 0 && b.blockNumber () > lastVisibleBlock ? QStringLiteral ("↓") : QStringLiteral ("↑");
+      QColor const c = e.partner ? QColor {0x20, 0x60, 0xe0} : QColor {0xe0, 0x20, 0x20};
+      if (!html.isEmpty ()) html += QStringLiteral ("<br>");
+      html += QStringLiteral ("<span style=\"color:%1; white-space:pre\">%2 %3</span>")
+        .arg (c.name (), arrow, e.text.toHtmlEscaped ());
+      m_nbmCallsMeShown << e;
+    }
+  if (m_nbmCallsMeShown.isEmpty ())
+    {
+      nbm_calls_me_strip_->hide ();
+      return;
+    }
+  auto const sheet = QStringLiteral ("QLabel#nbmCallsMeStrip {background:%1; border:1px solid #e02020; padding:0px 2px;}")
+    .arg (palette ().base ().color ().name ());
+  if (nbm_calls_me_strip_->styleSheet () != sheet) nbm_calls_me_strip_->setStyleSheet (sheet);   // a ogni riga: solo se cambia
+  if (nbm_calls_me_strip_->text () != html) nbm_calls_me_strip_->setText (html);
+  int const h = m_nbmCallsMeShown.size () * lineH + 4;
+  nbm_calls_me_strip_->setGeometry (margin, margin, qMax (0, viewport ()->width () - 2 * margin), h);
+  nbm_calls_me_strip_->raise ();
+  nbm_calls_me_strip_->show ();
+}
+
+// clic sulla striscia: porta la riga in vista (dopo l'intervallo del doppio clic); doppio clic: come il doppio
+// clic sul nominativo della riga
+bool DisplayText::eventFilter (QObject * watched, QEvent * event)
+{
+  if (watched == nbm_calls_me_strip_
+      && (event->type () == QEvent::MouseButtonPress || event->type () == QEvent::MouseButtonDblClick))
+    {
+      auto const * me = static_cast<QMouseEvent *> (event);
+      if (event->type () == QEvent::MouseButtonPress)
+        {
+          if (me->button () != Qt::LeftButton || m_nbmCallsMeShown.isEmpty ()) return true;
+          auto const cr = nbm_calls_me_strip_->contentsRect ();
+          int const i = qBound (0, int ((me->pos ().y () - cr.top ()) * m_nbmCallsMeShown.size () / qMax (1, cr.height ()))
+                                , int (m_nbmCallsMeShown.size ()) - 1);
+          m_nbmCallsMeClicked = m_nbmCallsMeShown.value (i);
+          m_nbmCallsMeClick.start ();
+        }
+      else
+        {
+          m_nbmCallsMeClick.stop ();
+          auto const& e = m_nbmCallsMeClicked;
+          if (e.text.isEmpty ()) return true;
+          auto const found = nbmFindLine (document (), e.text);
+          Q_EMIT selectCallsign (found.isValid () ? nbmLineText (found) : e.text, e.sender, me->modifiers (), e.sender);
+        }
+      return true;
+    }
+  return QTextEdit::eventFilter (watched, event);
 }
 
 void DisplayText::set_configuration (Configuration const * configuration, bool high_volume)
@@ -170,6 +325,7 @@ void DisplayText::set_configuration (Configuration const * configuration, bool h
 void DisplayText::clear ()
 {
   m_nbmLastBySender.clear ();
+  m_nbmCallsMe.clear ();   // voce 8
   if (click_state_ == ClickState::Captured)
     {
       click_state_ = ClickState::Canceled;
@@ -251,6 +407,7 @@ void DisplayText::updateReturnToLiveButton ()
       return_to_live_button_->raise ();
     }
   return_to_live_button_->setVisible (wanted);
+  nbmUpdateCallsMeStrip ();   // voce 8: la striscia segue lo scorrimento
 }
 
 void DisplayText::resizeEvent (QResizeEvent * e)
@@ -334,7 +491,9 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
       QTextCursor c {b};
       c.setPosition (b.position () + at + 1);
       c.setPosition (b.position () + at + 2, QTextCursor::KeepAnchor);
+      auto const before = t.trimmed ();
       c.insertText (QStringLiteral ("WM"));
+      m_nbmCallsMe.retext (before, b.text ().trimmed ());   // voce 8: la striscia segue il segno (WM)
       return true;
     };
   int n = 0;
@@ -690,6 +849,8 @@ void DisplayText::new_period ()
       anchor_offset = cursorRect (view_anchor).top ();
     }
 
+  // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
+  m_nbmCallsMe.expire (++m_nbmPeriodCount);
   if (m_config->decodes_from_top ()) {
     document ()->setMaximumBlockCount (4800);
     document ()->setMaximumBlockCount (5000);
@@ -854,6 +1015,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   int nbmMark {0};
   QColor nbmMarkColor;
   bool nbmMyCallLine {false}, nbmTxLine {false};
+  bool nbmCallsMePartner {false};
   auto is_73 = decodedText.messageWords().filter (message_73_regexp).size();
   if (decodedText.string ().contains (" CQ ")) {
     if (m_config->alert_CQ()) {
@@ -869,7 +1031,25 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   else
     {
-      if (bCQonly) return false;
+      if (bCQonly)
+        {
+          // IC8TEM-Claude (9/12, voce 8): con «solo CQ» la riga a me non si scrive, ma chi mi chiama resta in vista
+          // nella striscia in cima
+          if (myCall.size () && high_volume_)
+            {
+              auto const tw = decodedText.string ().mid (mode == "FT8" || mode == "FT4" || mode == "MSK144" ? 24 : 22)
+                .split (' ', SkipEmptyParts);
+              if ((tw.size () && tw[0].contains (myCall)) || decodedText.clean_string ().contains ("; " + myCall))
+                {
+                  auto const& dx = nbm::currentDxCall ();
+                  auto const raw = decodedText.string ();
+                  nbmNoteCallsMe (raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp)).trimmed (),
+                                  facts.sender, dx.size () > 2 && !facts.sender.isEmpty ()
+                                  && Radio::base_callsign (facts.sender) == Radio::base_callsign (dx));
+                }
+            }
+          return false;
+        }
     }
   auto message = decodedText.string();
   auto const& dxCall = facts.sender;
@@ -1093,6 +1273,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             m_nbmStrike = m_nbmUnderline = false;   // NBMODES: chi chiama me non e' mai barrato
             m_nbmBold = true;                       // rosso grassetto come in JTDX
             nbmMyCallLine = true;
+            {
+              auto const& dx = nbm::currentDxCall ();   // voce 8: blu nella striscia se e' il DX del QSO
+              nbmCallsMePartner = dx.size () > 2 && !facts.sender.isEmpty ()
+                && Radio::base_callsign (facts.sender) == Radio::base_callsign (dx);
+            }
             // IC8TEM-Claude (4/12, C13): segni JTDX a fine riga, rosso per chi mi chiama,
             // blu se e' il DX del QSO in corso
             auto const& ms = nbm::workedStyle ();
@@ -1360,6 +1545,14 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         if (m.captured (5).size ()) second += ' ' + m.captured (5);
         second += m.captured (6);
         insertText (second, bg, fg, decodedText.call (), dxCall);
+        // voce 8: nella striscia «chi mi chiama» solo il rigo col mio nominativo
+        if (nbmMyCallLine)
+          {
+            if (toMe (m.captured (2)))
+              nbmNoteCallsMe (document ()->lastBlock ().previous ().text ().trimmed (), facts.sender, nbmCallsMePartner);
+            else if (toMe (m.captured (3)))
+              nbmNoteCallsMe (document ()->lastBlock ().text ().trimmed (), facts.sender, nbmCallsMePartner);
+          }
         return true;
       }
   }
@@ -1396,6 +1589,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   insertText (nbmJtdxStyle ? message : message.trimmed (), bg, fg, decodedText.call (), dxCall);
   if (!decodesFromTop ()) nbmRemember ();
+  // IC8TEM-Claude (9/12, voce 8): chi mi chiama resta in vista (striscia in cima) anche se la riga scorre via
+  if (nbmMyCallLine) nbmNoteCallsMe (document ()->lastBlock ().text ().trimmed (), facts.sender, nbmCallsMePartner);
   return true;
 }
 

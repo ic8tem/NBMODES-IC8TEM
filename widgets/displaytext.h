@@ -14,6 +14,7 @@
 #include "DecodeClassification.hpp"
 
 class QAction;
+class QLabel;
 class QResizeEvent;
 class QToolButton;
 class Configuration;
@@ -50,6 +51,29 @@ namespace nbm
   WorkedStyle& workedStyle ();
   QString& colourBand ();      // C5: banda della riga in corso (colori del suo gruppo)
   QString& currentDxCall ();   // C2: nominativo del QSO in corso (le sue righe con altri vanno in grigio)
+
+  // IC8TEM-Claude (9/12, voce 8, IC8TEM: «chi chiama me (sempre visibile anche se scorre)»): le ultime righe
+  // indirizzate a me, tenute 4 periodi come m_nbmHuntCallers; la piu' recente per prima, una sola per mittente
+  struct CallsMeEntry
+  {
+    QString text;          // riga come scritta in Attivita' di banda
+    QString sender;        // mittente (vuoto se non riconosciuto)
+    bool partner {false};  // e' il DX del QSO in corso (blu), altrimenti rosso
+    int period {0};        // numero del periodo in cui e' arrivata
+  };
+  class CallsMeList
+  {
+  public:
+    static constexpr int kKeepPeriods {4};
+    static constexpr int kMaxLines {3};
+    void add (QString const& text, QString const& sender, bool partner, int period);
+    void expire (int period);   // toglie le righe arrivate kKeepPeriods periodi fa o prima
+    void retext (QString const& from, QString const& to) {for (auto& e : m_entries) if (e.text == from) e.text = to;}
+    QList<CallsMeEntry> const& entries () const {return m_entries;}
+    void clear () {m_entries.clear ();}
+  private:
+    QList<CallsMeEntry> m_entries;
+  };
 }
 
 #include <functional>
@@ -131,6 +155,9 @@ private:
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
 public:
   static QString nbmLineText (QTextBlock const& block);
+  // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima ad Attivita' di banda (per le prove)
+  nbm::CallsMeList const& nbmCallsMe () const {return m_nbmCallsMe;}
+  QLabel const * nbmCallsMeStrip () const {return nbm_calls_me_strip_;}
   // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
   bool nbmUpgradeSourceMark (QString const& hms, QString const& msg);
 private:
@@ -167,6 +194,16 @@ private:
   int live_scroll_position_;
   std::function<void (QMenu *, QString const&)> nbm_context_hook_;
   std::function<void (QMenu *, QString const&)> nbm_call_menu_hook_;   // IC8TEM-Claude (5/12, Tx1 dal clic destro)
+  // IC8TEM-Claude (9/12, voce 8): «chi mi chiama» sempre visibile
+  nbm::CallsMeList m_nbmCallsMe;
+  int m_nbmPeriodCount {0};
+  QLabel * nbm_calls_me_strip_;
+  QList<nbm::CallsMeEntry> m_nbmCallsMeShown;   // righe nella striscia, nell'ordine (clic -> riga)
+  QTimer m_nbmCallsMeClick;                     // clic singolo dopo l'intervallo del doppio clic
+  nbm::CallsMeEntry m_nbmCallsMeClicked;
+  void nbmNoteCallsMe (QString const& text, QString const& sender, bool partner);
+  void nbmUpdateCallsMeStrip ();
+  bool eventFilter (QObject *, QEvent *) override;   // clic sulla striscia
 };
 
 #endif // DISPLAYTEXT_H

@@ -3859,6 +3859,29 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))
       QTimer::singleShot (5000, this, [this] {nbmTxLimitsOk ();});
+    // IC8TEM-Claude (9/12, voce 8): solo per le schermate di prova (NBM_TEST_GUI + NBM_CALLSME_DEMO): righe finte in
+    // Attivita' di banda, due mi chiamano e poi scorrono via -> striscia «chi mi chiama» in cima
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CALLSME_DEMO"))
+      QTimer::singleShot (3000, this, [this] {
+          auto const me = m_config.my_callsign ().isEmpty () ? QStringLiteral ("IC8TEM") : m_config.my_callsign ();
+          nbm::currentDxCall () = QStringLiteral ("DL1ABC");
+          auto const show = [this, &me] (QString const& line) {
+              ui->decodedTextBrowser->displayDecodedText (DecodedText {line}, me, m_mode, m_config.DXCC (), m_logBook,
+                                                          m_currentBandPeriod, m_config.ppfx ());
+            };
+          ui->decodedTextBrowser->new_period ();
+          show (QStringLiteral ("120000 -08  0.2  712 ~  ") + me + QStringLiteral (" K1ABC FN42"));
+          show (QStringLiteral ("120000 -15  0.1 1405 ~  ") + me + QStringLiteral (" DL1ABC -12"));
+          static char const * const others[] {"CQ EA3XYZ JN11", "CQ DX JA1AAA PM95", "F5ABC OH2BH KP20", "CQ SP9ABC KN09",
+                                              "G4ABC W1AW R-05", "CQ VK3UM QF22", "I0ABC ON4XX RR73", "CQ LZ1AA KN12"};
+          for (int p = 0; p < 3; ++p)
+            {
+              ui->decodedTextBrowser->new_period ();
+              for (int i = 0; i < 8; ++i)
+                show (QStringLiteral ("12%1%2 -%3  0.1 %4 ~  %5").arg (p + 1, 2, 10, QLatin1Char {'0'}).arg (15 * (i % 4), 2, 10, QLatin1Char {'0'})
+                      .arg (10 + i, 2).arg (300 + 250 * i, 4).arg (QString::fromLatin1 (others[i])));
+            }
+        });
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PILEUP_DEMO"))
       QTimer::singleShot (4000, this, [this, act] {
           act->trigger ();

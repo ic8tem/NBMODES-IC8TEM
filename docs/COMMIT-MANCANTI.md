@@ -255,7 +255,7 @@ e, dove serve, sul PC vecchio).
 | 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
 | 6 | Wanted: chiamata automatica quando fanno CQ | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
 | 7 | Hound automatico con coda del Fox e ritorno all'FT8 normale | lunga | `widgets/mainwindow_slots.cpp` `configureHound`, `widgets/mainwindow.cpp` `readFromStdout`, `HoundTransmissionPolicy.*` |
-| 8 | Attività di banda: evidenze e «chi mi chiama» sempre visibile | media | `widgets/displaytext.cpp` `displayDecodedText`, `widgets/mainwindow.cpp` `readFromStdout`/`nbmFastDecodeLine` |
+| 8 | ~~Attività di banda: evidenze e «chi mi chiama» sempre visibile~~ FATTA 9/12 (ramo locale `v8-evidenze`): DXCC/banda, quadrato nuovo e LoTW c'erano già; nuova striscia «chi mi chiama» in cima ad Attività di banda quando la riga non è in vista o è nascosta da «solo CQ» (max 3 stazioni, 4 periodi, rosso/blu DX, ≤ 1/3 dell'altezza; clic = va alla riga, doppio clic = risponde); prove laytest 1366/1920 — **da provare in aria** | media | `widgets/displaytext.cpp` `displayDecodedText`, `widgets/mainwindow.cpp` `readFromStdout`/`nbmFastDecodeLine` |
 | 9 | MSK144: ping in WAV, rinuncia QSO random, decoder automatici, display MS, mai medie | lunga | `widgets/mainwindow.cpp` `fastSink`/`nbmFastDecodeLine`, `widgets/NbmPingDisplay.*`, `lib/mskrtd.f90` |
 | 10 | FSK441: periodo, auto-sequenza IARU con rete, soglia bassa, testo parziale | lunga | `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp`, `widgets/mainwindow.cpp` `genStdMsgs` |
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
@@ -476,6 +476,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Dimensione**: lunga.
 
 ### 8. Attività di banda: nuovi DXCC/banda, chi chiama me sempre visibile, locatori nuovi, utenti LoTW
+- **FATTA 9/12** (ramo `v8-evidenze`): striscia `nbmCallsMeStrip` in `DisplayText` (solo Attività di banda), elenco `nbm::CallsMeList`; prove `callsMe*` in `test_displaytext.cpp`; dimostrazione `NBM_TEST_GUI` + `NBM_CALLSME_DEMO`. LoTW resta il pallino (acceso di serie).
 - **Decisione di IC8TEM**: «in evidenza: nuovi DXCC/banda, chi chiama me (sempre visibile anche se scorre), locatori
   nuovi, utenti LoTW - tutte e quattro».
 - **Cosa deve fare**: le quattro evidenze ben visibili in Attività di banda. Le righe di chi mi chiama non devono uscire
