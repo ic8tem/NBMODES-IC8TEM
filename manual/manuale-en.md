@@ -110,7 +110,7 @@ On screens smaller than 1600×900, **Settings › General › Screen** has the *
 
 ## Status card
 
-The **Status** card shows in a grid: radio and CAT, TX, power and SWR, current activity, last transmission, Doppler, network, audio, RAM and CPU use. If the radio does not answer, if audio is missing for more than 10 seconds or if CAT loses replies, the warning appears here and not in a popup.
+The **Status** card shows in a grid: radio and CAT, TX, power and SWR, current activity, last transmission, Doppler, network, audio, RAM and CPU use. If the radio does not answer, if audio is missing for more than 10 seconds or if CAT loses replies, the warning appears here and not in a popup. CAT reconnects by itself and the sound card restarts by itself, one attempt every 5 seconds (never while you transmit): the Radio or Audio row shows the attempt and the time to the next one, the log keeps the first attempts and then one a minute. After a CAT failure transmission stays off until you enable it again; the «Settings» link in the red box opens the Radio tab.
 
 ## Clock and period
 

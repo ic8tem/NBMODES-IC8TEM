@@ -14177,6 +14177,8 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
         QString {"online=%1"}.arg (s.online () ? "true" : "false"));
     }
   Transceiver::TransceiverState old_state {m_rigState};
+  // IC8TEM-Claude (9/12, voce 31): la radio risponde di nuovo dopo i tentativi automatici ogni 5 s
+  if (s.online () && m_nbmCatReconnect.retrying ()) nbmCatReconnectDone ();
   bool const high_swr = stopForHighSWR (s);
   // IC8TEM-Claude (5/12, B2): crossband, PTT premuto da qualunque percorso (anche JTTY, beacon)
   // con la radio non sul dial TX della coppia: TX fermata subito, prima di far partire l'audio
@@ -14317,51 +14319,11 @@ void MainWindow::rigFailure (QString const& reason)
     }
   else
     {
+      // IC8TEM-Claude (9/12, voce 31 «V5 riconnessione ogni 5 s»): niente finestra bloccante. Riquadro rosso
+      // (con il collegamento alle Impostazioni), stato nel riquadro Stato e nel registro, e un nuovo tentativo
+      // ogni 5 s finche' la radio non risponde (nbmReconnectTick). m_first_error resta false fino ad allora.
       if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-      m_rigErrorMessageBox.setDetailedText (reason + "\n\nTimestamp: "
-#if QT_VERSION >= QT_VERSION_CHECK (5, 8, 0)
-                                            + QDateTime::currentDateTimeUtc ().toString (Qt::ISODateWithMs)
-#else
-                                            + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-ddTHH:mm:ss.zzzZ")
-#endif
-                                            );
-
-      nbmShowError (tr ("Rig Control Error"), reason);
-      // don't call slot functions directly to avoid recursion
-      m_rigErrorMessageBox.exec ();
-      auto const clicked_button = m_rigErrorMessageBox.clickedButton ();
-      if (clicked_button == m_configurations_button)
-        {
-          ui->menuConfig->exec (QCursor::pos ());
-        }
-      else if (clicked_button == m_catSearchButton)
-        {
-          // apre le Impostazioni sulla scheda Radio e lì parte la ricerca automatica delle impostazioni CAT
-          m_config.request_cat_auto_detect ();
-          QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
-        }
-      else
-        {
-          switch (m_rigErrorMessageBox.standardButton (clicked_button))
-            {
-            case MessageBox::Ok:
-              m_config.select_tab (1);
-              QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
-              break;
-
-            case MessageBox::Retry:
-              m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
-              QTimer::singleShot (0, this, SLOT (rigOpen ()));
-              break;
-
-            case MessageBox::Cancel:
-              QTimer::singleShot (0, this, SLOT (close ()));
-              break;
-
-            default: break;     // squashing compile warnings
-            }
-        }
-      m_first_error = true;     // reset
+      nbmCatReconnectStart (reason);
     }
 }
 

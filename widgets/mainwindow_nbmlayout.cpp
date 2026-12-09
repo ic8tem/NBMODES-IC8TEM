@@ -1406,6 +1406,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->setTextInteractionFlags (Qt::TextBrowserInteraction);
     err->hide ();
     connect (err, &QLabel::linkActivated, err, &QWidget::hide);
+    // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
+    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
+        if ((link != QLatin1String ("settings") && link != QLatin1String ("catsearch")) || inSettings) return;
+        if (link == QLatin1String ("catsearch")) m_config.request_cat_auto_detect ();   // ricerca automatica nella scheda Radio
+        else m_config.select_tab (1);
+        QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
+      });
     mk.errorBanner = err;
     leftLayout->addWidget (err);
   }
@@ -4131,6 +4138,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * t = new QTimer {this};
     connect (t, &QTimer::timeout, this, [this] {
         nbmRefreshStatusCard ();
+        nbmReconnectTick ();       // IC8TEM-Claude (9/12, voce 31): CAT e scheda audio, un tentativo ogni 5 s
         nbmRefreshCompactBar ();   // IC8TEM-Claude (6/12, vista compatta): fa nulla fuori dalla vista compatta
         static int tick = 0;
         if (++tick % 4 == 0) nbmRefreshMockup ();   // ogni 2 s: Code e liste (coda Fox), CAT, PSK Reporter
@@ -4617,10 +4625,22 @@ void MainWindow::nbmRefreshMockup ()
   if (mk.statusCat)
     {
       bool const online = m_config.is_transceiver_online ();
-      QString const text = rig.isEmpty () || rig == "None" ? tr ("no radio").toHtmlEscaped ()
+      QString text = rig.isEmpty () || rig == "None" ? tr ("no radio").toHtmlEscaped ()
         : QString {"%1 <span style='color:%2'>●</span> %3"}.arg (rig.toHtmlEscaped (), online ? "#139650" : "#d93025",
                                                                  (online ? tr ("connected") : tr ("not connected")).toHtmlEscaped ());
+      // IC8TEM-Claude (9/12, voce 31): riconnessione automatica in corso
+      QString tip;
+      if (m_nbmCatReconnect.retrying ())
+        {
+          qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+          int const next = m_nbmCatReconnect.secondsToNext (now);
+          text = QString {"%1 <span style='color:#d93025'>●</span> %2"}.arg (rig.toHtmlEscaped (),
+            (next ? tr ("reconnecting: attempt %1, next in %2 s").arg (m_nbmCatReconnect.attempts ()).arg (next)
+                  : tr ("reconnecting: attempt %1").arg (m_nbmCatReconnect.attempts () + 1)).toHtmlEscaped ());
+          tip = tr ("CAT lost %1 s ago: %2").arg (m_nbmCatReconnect.downMs (now) / 1000).arg (m_nbmCatLastError);
+        }
       if (mk.statusCat->text () != text) mk.statusCat->setText (text);
+      if (mk.statusCat->toolTip () != tip) mk.statusCat->setToolTip (tip);
     }
   if (mk.statusTx)
     {
@@ -4683,13 +4703,17 @@ void MainWindow::nbmRefreshMockup ()
     if (!m_monitoring || m_diskData || m_transmitting) {mk.monitorSince = 0; return;}
     if (!mk.monitorSince) mk.monitorSince = now;
     qint64 const last = qMax (m_nbmLastRxAudioMs, mk.monitorSince);
+    auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
+    bool const sdr = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+    // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s
+    bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
     if (now - last > 10000)
       {
+        if (soundcard) m_nbmAudioReconnect.failed (now);
         if (!mk.noAudioWarned)
           {
             mk.noAudioWarned = true;
-            auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
-            QString const source = (sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()) ? tr ("the SDR")
+            QString const source = sdr ? tr ("the SDR")
               : m_tci_audio ? tr ("the radio's TCI audio")
               : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
                                               ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
@@ -4697,8 +4721,9 @@ void MainWindow::nbmRefreshMockup ()
                       << (m_tci_audio ? "TCI" : "scheda audio") << ", ingresso \""
                       << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
                       << (mk.rxGain ? mk.rxGain->value () : 0) << " dB");
-            nbmShowError (tr ("No receive audio"),
-                          tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source));
+            QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
+            if (soundcard) text += QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s.");
+            nbmShowError (tr ("No receive audio"), text);
           }
       }
     else if (mk.noAudioWarned)
@@ -4708,6 +4733,119 @@ void MainWindow::nbmRefreshMockup ()
         if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("No receive audio"))) mk.errorBanner->hide ();
       }
   }
+}
+
+// IC8TEM-Claude (9/12, voce 31 «V5 riconnessione ogni 5 s e controllo dell'audio della scheda»): CAT e scheda
+// audio ripartono da soli, un tentativo ogni 5 s, senza finestre; lo stato e' nel riquadro Stato e nel registro.
+// Mai durante la trasmissione. La logica dei tempi e' in nbm::Reconnect (prova test_nbm_reconnect).
+void MainWindow::nbmCatReconnectStart (QString const& reason)
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  m_nbmCatLastError = reason.simplified ();
+  if (m_nbmCatReconnect.retrying ())
+    {
+      // un tentativo non e' riuscito: niente riquadro nuovo, solo il registro (i primi 5, poi uno al minuto)
+      if (nbm::Reconnect::shouldLog (m_nbmCatReconnect.attempts ()))
+        LOG_WARN ("CAT: tentativo di riconnessione " << m_nbmCatReconnect.attempts () << " non riuscito: "
+                  << m_nbmCatLastError.toStdString ());
+      return;
+    }
+  // il nuovo tentativo immediato l'ha gia' fatto rigFailure (m_first_error): il prossimo fra 5 s
+  m_nbmCatReconnect.failed (now, nbm::Reconnect::kIntervalMs);
+  LOG_WARN ("CAT: collegamento con la radio \"" << m_config.rig_name ().toStdString () << "\" perso ("
+            << m_nbmCatLastError.toStdString () << "): nuovo tentativo automatico ogni 5 s, senza finestre");
+  nbmShowError (tr ("Rig Control Error"), reason + QStringLiteral ("\n")
+                + tr ("NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again."));
+  if (m_nbmMock && m_nbmMock->errorBanner)
+    {
+      // collegamento alle Impostazioni (scheda Radio) prima di «chiudi»
+      auto t = m_nbmMock->errorBanner->text ();
+      t.replace (QStringLiteral ("<a href=\"close\">"),
+                 QStringLiteral ("<a href=\"settings\">%1</a> &nbsp;&nbsp;<a href=\"catsearch\">%2</a> &nbsp;&nbsp;<a href=\"close\">")
+                 .arg (tr ("Settings").toHtmlEscaped (), tr ("Find CAT settings...").toHtmlEscaped ()));
+      m_nbmMock->errorBanner->setText (t);
+    }
+}
+
+void MainWindow::nbmCatReconnectDone ()
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  int const n = m_nbmCatReconnect.attempts ();
+  if (!m_nbmCatReconnect.restored (now)) return;
+  m_first_error = true;       // il prossimo guasto ha di nuovo il suo tentativo immediato
+  LOG_INFO ("CAT: radio di nuovo collegata dopo " << n << " tentativi automatici ("
+            << m_nbmCatReconnect.lastDownMs () / 1000 << " s senza CAT)");
+  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (tr ("Rig Control Error")))
+    m_nbmMock->errorBanner->hide ();
+}
+
+void MainWindow::nbmReconnectTick ()
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+
+  // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
+  if (m_nbmCatReconnect.retrying ())
+    {
+      QString const rig = m_config.rig_name ();
+      if (rig.isEmpty () || rig == QLatin1String ("None"))
+        {
+          LOG_INFO ("CAT: nessuna radio scelta, riconnessione automatica fermata");
+          m_nbmCatReconnect.reset ();
+          m_first_error = true;
+        }
+      else if (m_nbmCatReconnect.due (now, txNow || inSettings || m_closing))
+        {
+          int const n = m_nbmCatReconnect.attempt (now);
+          if (nbm::Reconnect::shouldLog (n))
+            LOG_INFO ("CAT: tentativo di riconnessione " << n << " con \"" << rig.toStdString () << "\" (senza CAT da "
+                      << m_nbmCatReconnect.downMs (now) / 1000 << " s)");
+          m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
+          rigOpen ();
+        }
+    }
+
+  // scheda audio: solo la scheda (TCI e SDR hanno i loro collegamenti), solo in ricezione
+  if (m_nbmAudioReconnect.retrying ())
+    {
+      auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
+      bool const sdr = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+      bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
+      if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMs))
+        {
+          int const n = m_nbmAudioReconnect.attempts ();
+          m_nbmAudioReconnect.restored (now);
+          LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
+                    << m_nbmAudioReconnect.lastDownMs () / 1000 << " s)");
+          if (m_nbmMock && m_nbmMock->errorBanner
+              && (m_nbmMock->errorBanner->text ().contains (tr ("No receive audio"))
+                  || m_nbmMock->errorBanner->text ().contains (tr ("Error in Sound Input"))))
+            m_nbmMock->errorBanner->hide ();
+        }
+      else if (!soundcard || !m_monitoring || m_diskData || m_closing)
+        {
+          // l'operatore ha fermato il Monitor o cambiato sorgente: si riparte dal controllo dei 10 s
+          m_nbmAudioReconnect.reset ();
+          if (m_nbmMock && m_nbmMock->statusAudio) m_nbmMock->statusAudio->setText (QStringLiteral ("—"));
+        }
+      else if (m_nbmAudioReconnect.due (now, txNow))
+        {
+          int const n = m_nbmAudioReconnect.attempt (now);
+          if (nbm::Reconnect::shouldLog (n))
+            LOG_WARN ("Scheda audio: riavvio automatico dell'ingresso \""
+                      << m_config.audio_input_device ().deviceName ().toStdString () << "\", tentativo " << n
+                      << " (riavvii in corso da " << m_nbmAudioReconnect.downMs (now) / 1000 << " s)");
+          startSoundcardInputStream ();
+        }
+      if (m_nbmMock && m_nbmMock->statusAudio && m_nbmAudioReconnect.retrying ())
+        {
+          int const next = m_nbmAudioReconnect.secondsToNext (now);
+          QString const t = QStringLiteral ("<b style='color:#d93025'>● %1</b>").arg (
+            (next ? tr ("restarting the sound card: attempt %1, next in %2 s").arg (m_nbmAudioReconnect.attempts ()).arg (next)
+                  : tr ("restarting the sound card")).toHtmlEscaped ());
+          if (m_nbmMock->statusAudio->text () != t) m_nbmMock->statusAudio->setText (t);
+        }
+    }
 }
 
 void MainWindow::nbmSyncLowerPanel ()
