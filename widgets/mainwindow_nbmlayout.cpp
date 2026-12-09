@@ -224,11 +224,20 @@ namespace
     {
       if (busy_ || !grid_) return;
       busy_ = true;
+      // stato voluto calcolato senza passaggi intermedi e applicato solo se cambia: ogni setSpacing/setText
+      // rimanda un LayoutRequest, e rimetterli a ogni giro faceva girare il ridisegno senza fine (voce 89)
       int const w = bar_->width ();
-      layout_->setSpacing (10);
-      grid_->setText (full_);
-      if (layout_->sizeHint ().width () > w) layout_->setSpacing (4);
-      if (layout_->sizeHint ().width () > w) grid_->setText (short_);
+      int const cur = layout_->sizeHint ().width ();
+      int const gaps = std::max (0, layout_->count () - 1);
+      QFontMetrics const fm {grid_->font ()};
+      int const nowText = fm.horizontalAdvance (grid_->text ());
+      auto hint = [&] (int sp, QString const& t) {
+          return cur + gaps * (sp - layout_->spacing ()) + fm.horizontalAdvance (t) - nowText;
+        };
+      int const sp = hint (10, full_) > w ? 4 : 10;
+      QString const& t = hint (sp, full_) > w ? short_ : full_;
+      if (layout_->spacing () != sp) layout_->setSpacing (sp);
+      if (grid_->text () != t) grid_->setText (t);
       busy_ = false;
     }
     QWidget * bar_;
