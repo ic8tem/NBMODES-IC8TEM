@@ -239,6 +239,8 @@ void MainWindow::nbmMenuTree ()
   if (auto * arr = findChild<QMenu *> (QStringLiteral ("nbmMenuArrangement")))
     {
       if (m_nbmLayoutSideAct) {detach (m_nbmLayoutSideAct); arr->addSeparator (); arr->addAction (m_nbmLayoutSideAct);}
+      // voce 100: schede Stato / Code e liste / Decodifica in una finestra separata
+      if (m_nbmAsideWindowAct) {detach (m_nbmAsideWindowAct); arr->addAction (m_nbmAsideWindowAct);}
     }
   auto * viewQsy = newSub (ui->menuView, tr ("QSY"));
   place (viewQsy, {ui->actionQSYMessage_Creator, ui->actionQSY_Monitor, ui->actionEnable_QSY_Popups});

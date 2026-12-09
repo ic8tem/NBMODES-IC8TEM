@@ -1829,6 +1829,9 @@ private:
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
   QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
   QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)
+  // IC8TEM-Claude (9/12, voce 100): Vista › schede Stato / Code e liste / Decodifica in una finestra separata
+  QAction * m_nbmAsideWindowAct {nullptr};
+  void nbmSetAsideWindow (bool on);
   void nbmApplyLayout ();           // applica il layout scelto: pillole in alto (A) oppure a destra (B)
   // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale»): Vista › Compatta, due istanze affiancate
   void nbmBuildCompact ();
