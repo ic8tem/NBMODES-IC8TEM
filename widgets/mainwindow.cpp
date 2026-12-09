@@ -198,6 +198,7 @@
 #include "widgets/QSYMessageParser.h"
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
+#include "Audio/ShortPeriodDecodePolicy.hpp"
 
 #define FCL fortran_charlen_t
 
@@ -992,6 +993,18 @@ MainWindow::MainWindow(QDir const& temp_directory,
             continue;
           }
         auto const previousEpoch = m_receiveConsumer.epoch ();
+        // IC8TEM-Claude (9/12, voce 55, come JTDX): primo blocco di un periodo nuovo. Se al periodo
+        // appena finito mancano pochi blocchi (audio perso dalla scheda o dal PC), lo si decodifica
+        // adesso, prima che accept() azzeri il buffer per il periodo nuovo.
+        if (block && block->start == 0 && previousEpoch != 0 && block->epoch > previousEpoch)
+          {
+            bool fresh = false;
+            {
+              QMutexLocker lock {&dec_data_mutex ()};
+              fresh = block->source && block->epoch == block->source->epoch;
+            }
+            if (fresh) nbmTryShortPeriodDecode ();
+          }
         if (!m_receiveConsumer.accept (block, dec_data))
           {
             // IC8TEM-Claude (4/12, impostazioni e decodifiche): blocco del periodo che si stava
@@ -999,6 +1012,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
             // a cavallo del cambio periodo): il resto del periodo si perde. Una riga per periodo.
             {
               static quint64 lateEpochLogged = 0;
+              static quint64 lateWarnedEpoch = 0;
               bool late = false;
               {
                 QMutexLocker lock {&dec_data_mutex ()};
@@ -1013,6 +1027,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
               if (late && m_ihsym < m_hsymStop && block->epoch != lateEpochLogged)
                 {
                   lateEpochLogged = block->epoch;
+                }
+              // IC8TEM-Claude (9/12, voce 55): se mancano pochi blocchi si decodifica lo stesso (con silenzio)
+              if (late && m_ihsym < m_hsymStop && block->epoch == lateEpochLogged && nbmTryShortPeriodDecode ())
+                {
+                  LOG_WARN (QString {"Periodo in ritardo: audio del periodo arrivato dopo il cambio di periodo, "
+                                     "campioni da %1: decodificato lo stesso"}.arg (block->start));
+                }
+              else if (late && m_ihsym < m_hsymStop && block->epoch == lateEpochLogged
+                       && m_nbmShortDecodedEpoch != block->epoch && lateWarnedEpoch != block->epoch)
+                {
+                  lateWarnedEpoch = block->epoch;
                   LOG_WARN (QString {"Periodo perso: audio del periodo arrivato dopo il cambio di periodo "
                                      "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
                                      "passo %2 di %3: la decodifica finale non e' partita"}
@@ -1038,6 +1063,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
           {
             m_referenceInput.reset ();
             beginDecoderInput ();
+            // IC8TEM-Claude (9/12, voce 55): dati del periodo appena cominciato. Il periodo e' quello
+            // del cambio di periodo piu' vicino all'inizio dei suoi campioni (12 campioni al ms).
+            m_nbmEpochAligned = block->periodAligned;
+            m_nbmEpochMode = m_mode;
+            m_nbmEpochTRperiod = m_TRperiod;
+            auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
+            auto const startMs = QDateTime::currentMSecsSinceEpoch () - qint64 {block->end ()} / 12;
+            m_nbmEpochPeriodIndex = (startMs + periodMs / 2) / periodMs;
           }
         auto const frames = block->end ();
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
@@ -3355,7 +3388,8 @@ void MainWindow::dataSink(qint64 frames)
   if(m_multithreadFT8 && m_ft8DecoderStart==1) m_earlyDecode2 = 46; // ft8md
 
   if(m_ihsym==m_hsymStop) bCallDecoder=true;
-  if(m_mode=="FT8" && !m_diskData && !(m_multithreadFT8 && m_ft8DecoderStart>1)) {  //ft8md Try to call MTD two times when "Very early" has been selected
+  if(m_mode=="FT8" && !m_diskData && !m_nbmShortPeriodDecoding   // voce 55: con blocchi mancanti solo la finale
+     && !(m_multithreadFT8 && m_ft8DecoderStart>1)) {  //ft8md Try to call MTD two times when "Very early" has been selected
     if(m_ihsym==m_earlyDecode) bCallDecoder=true;
     if(m_ihsym==m_earlyDecode2 && !(m_multithreadFT8 && m_ft8DecoderStart!=1)) bCallDecoder=true;
   }
@@ -3483,7 +3517,8 @@ void MainWindow::dataSink(qint64 frames)
     dec_data.params.nzhsym=m_hsymStop;
     if(m_mode=="FT8" and m_ihsym==m_earlyDecode and !m_diskData && !(m_multithreadFT8 && m_ft8DecoderStart>1)) dec_data.params.nzhsym=m_earlyDecode;
     if(m_mode=="FT8" and m_ihsym==m_earlyDecode2 and !m_diskData && !(m_multithreadFT8 && m_ft8DecoderStart!=1)) dec_data.params.nzhsym=m_earlyDecode2;
-    QDateTime now {QDateTime::currentDateTimeUtc ()};
+    // voce 55: con blocchi mancanti la decodifica parte dopo il cambio di periodo, con l'ora del periodo finito
+    QDateTime now {QDateTime::fromMSecsSinceEpoch (nbmDecodeClockMs (), Qt::UTC)};
     m_dateTime = now.toString ("yyyy-MMM-dd hh:mm");
     if(m_mode!="WSPR") {
       if (m_mode=="FT8" && m_multithreadFT8 && m_ihsym>47) last=now;  // ft8md
@@ -3508,7 +3543,8 @@ void MainWindow::dataSink(qint64 frames)
 #endif
       if (!deferLiveAudioTestFinal)
         {
-          if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData && m_ihsym == m_hsymStop) nbmLateSnapshot (k);   // D9: audio per la fase tardiva
+          if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData && m_ihsym == m_hsymStop
+              && !m_nbmShortPeriodDecoding) nbmLateSnapshot (k);   // D9: audio per la fase tardiva (non c'e' con blocchi mancanti)
           decode (ft8Stage, liveAudioTestFinalPeriod); //Start decoder
         }
     }
@@ -6572,7 +6608,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     if(m_mode=="Q65" and m_specOp==SpecOp::Q65_PILEUP) {
       m_q65PileupCopiedLastRxCall.clear();  // starting a decode pass over fresh audio
     }
-    m_dateTimeSeqStart = qt_truncate_date_time_to (QDateTime::currentDateTimeUtc (), m_TRperiod * 1.e3);
+    m_dateTimeSeqStart = qt_truncate_date_time_to (QDateTime::fromMSecsSinceEpoch (nbmDecodeClockMs (), Qt::UTC),
+                                                   m_TRperiod * 1.e3);   // voce 55: ora del periodo decodificato
     auto t = m_dateTimeSeqStart.time ();
     dec_data.params.nutc = t.hour () * 100 + t.minute ();
     if (m_TRperiod < 60. || m_mode == "Q65" || m_mode == "FST4" || m_mode == "FST4W")
@@ -7445,7 +7482,57 @@ bool MainWindow::pendingFt8DecodeOperatingContextMatchesCurrent (
 qint64 MainWindow::currentFt8DecodePeriod () const
 {
   auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
-  return QDateTime::currentMSecsSinceEpoch () / periodMs;
+  return nbmDecodeClockMs () / periodMs;
+}
+
+// IC8TEM-Claude (9/12, voce 55): orologio della decodifica. Di solito l'ora attuale; durante la
+// decodifica di un periodo a cui mancavano blocchi (partita dopo il cambio di periodo) e' riportato
+// a 50 ms prima della fine di quel periodo, cosi' le decodifiche ne portano l'ora giusta.
+qint64 MainWindow::nbmDecodeClockMs () const
+{
+  return QDateTime::currentMSecsSinceEpoch () - m_nbmDecodeClockShiftMs;
+}
+
+// IC8TEM-Claude (9/12, voce 55, come JTDX «decodifica comunque con 46 blocchi su 52»): chiamata quando
+// il periodo in ricezione e' finito (primo blocco del periodo nuovo, oppure audio arrivato dopo il
+// cambio di periodo) senza arrivare al passo della decodifica. Se mancano pochi blocchi li riempie
+// di silenzio, li fa passare da dataSink() e cosi' parte la decodifica finale. Vero se e' partita.
+bool MainWindow::nbmTryShortPeriodDecode ()
+{
+  if (m_diskData || !m_monitoring || m_transmitting || m_nbmShortPeriodDecoding) return false;
+  if (m_mode != "FT8" && m_mode != "FT4") return false;
+  if (m_wav_load_coordinator.isLoading ()) return false;
+  auto const epoch = m_receiveConsumer.epoch ();
+  if (!epoch || epoch == m_nbmShortDecodedEpoch || !m_nbmEpochAligned) return false;
+  if (m_nbmEpochMode != m_mode || m_nbmEpochTRperiod != m_TRperiod) return false;
+  auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
+  auto const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  if (nowMs / periodMs != m_nbmEpochPeriodIndex + 1) return false;   // solo il periodo appena finito
+  int const step = int (m_FFTSize);
+  int const blocks = ShortPeriodDecodePolicy::periodBlocks (int (periodMs), step);
+  int const received = m_ihsym;
+  if (!ShortPeriodDecodePolicy::decodeAnyway (received, m_hsymStop, blocks)) return false;
+  int k = dec_data.params.kin;
+  if (k <= 0 || k + (m_hsymStop - received) * step > NTMAX * RX_SAMPLE_RATE) return false;
+
+  m_nbmShortDecodedEpoch = epoch;
+  LOG_INFO (QString {"Decodifica con %1/%2 blocchi audio (%3 mancanti riempiti di silenzio, decodifica al blocco %4), %5"}
+            .arg (received).arg (blocks).arg (blocks - received).arg (m_hsymStop).arg (m_mode));
+  m_nbmDecodeClockShiftMs = nowMs - ((m_nbmEpochPeriodIndex + 1) * periodMs - 50);
+  m_nbmShortPeriodDecoding = true;
+  for (int guard = 0; m_ihsym < m_hsymStop && guard < 64; ++guard)
+    {
+      int const next = k + step;
+      std::fill (dec_data.d2 + k, dec_data.d2 + next, short {0});
+      k = next;
+      dec_data.params.kin = k;
+      dataSink (k);
+    }
+  m_nbmShortPeriodDecoding = false;
+  m_nbmDecodeClockShiftMs = 0;
+  showStatusMessage (tr ("Audio lost: period decoded anyway with %1 of %2 audio blocks "
+                         "(missing blocks filled with silence)").arg (received).arg (blocks));
+  return true;
 }
 
 void MainWindow::beginDecoderInput ()

@@ -175,6 +175,8 @@ Late lines can be clicked like the others. If a late line is an answer to you an
 
 > On Windows 7 Decodium does not start (it needs Qt6): the late phase continues with beta8 and MSHV.
 
+**Lost audio** (as in JTDX): if a few audio blocks of an FT8/FT4 period are missing (up to 6 of 52 in FT8, lost by the sound card, the USB link or a busy PC) the decode starts anyway, with the missing blocks filled with silence, and the status bar says so; with more blocks missing the period is not decoded and the «Audio lost» warning appears. In the log: `Decodifica con N/52 blocchi audio`.
+
 ## Slow PCs: candidate list thinning
 
 If decoding does not keep up, NBMODES lightens it in steps (**Decode › PC power**):

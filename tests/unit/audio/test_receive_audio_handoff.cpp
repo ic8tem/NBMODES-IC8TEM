@@ -695,6 +695,32 @@ private Q_SLOTS:
 
   void queued_prefix_without_reuse () { notificationTest (false); }
   void queued_period_must_retain_identity () { notificationTest (true); }
+  // IC8TEM-Claude (9/12, voce 55): solo il periodo nato al cambio di periodo dell'orologio e' marcato
+  // allineato (si puo' decodificare lo stesso se gli mancano pochi blocchi); quello cominciato a meta'
+  // periodo (Monitor, cambio di scheda) no.
+  void period_boundary_marks_blocks_aligned ()
+  {
+    Detector detector {12000, 1.0, 1};
+    detector.setBlockSize (block);
+    QVERIFY (detector.initialize (QIODevice::WriteOnly, AudioDevice::Mono));
+    detector.setStreamDescriptor (descriptor (true));
+    std::vector<ReceiveAudio> blocks;
+    connect (&detector, &Detector::audioBlock, this,
+             [&] (ReceiveAudio audio) { blocks.push_back (audio); });
+    QVERIFY (writeSamples (detector, committed, patternA));
+    QCOMPARE (blocks.size (), std::size_t {2});
+    QVERIFY (!blocks[0]->periodAligned);
+    QVERIFY (!blocks[1]->periodAligned);
+    QVERIFY (writeSamples (detector, block, patternB));
+    QCOMPARE (blocks.size (), std::size_t {3});
+    QCOMPARE (blocks[2]->start, 0);
+    QVERIFY (blocks[2]->epoch != blocks[1]->epoch);
+    QVERIFY (blocks[2]->periodAligned);
+    detector.setStreamDescriptor (descriptor (false));
+    QVERIFY (writeSamples (detector, block, patternA));
+    QCOMPARE (blocks.size (), std::size_t {4});
+    QVERIFY (!blocks[3]->periodAligned);
+  }
   void reference_measurement_vs_append () { consumerRace (false); }
   void reference_measurement_vs_reset () { consumerRace (true); }
   void reference_application_preserves_uncommitted_suffix ()

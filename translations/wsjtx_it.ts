@@ -18003,6 +18003,11 @@ Controlla l&apos;antenna</translation>
         <translation>Audio perso: l&apos;ultimo periodo è arrivato in ritardo e non è stato decodificato (%1% ricevuto). Cause: scheda audio o USB, PC troppo carico, oppure cambio di modo/periodo</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Audio lost: period decoded anyway with %1 of %2 audio blocks (missing blocks filled with silence)</source>
+        <translation>Audio perso: periodo decodificato lo stesso con %1 blocchi audio su %2 (quelli mancanti riempiti di silenzio)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
         <translation>Clic: accende o spegne i filtri · Tasto destro: apre la finestra dei filtri</translation>

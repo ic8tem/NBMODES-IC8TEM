@@ -175,6 +175,8 @@ Le righe tardive si possono cliccare come le altre. Se una tardiva è una rispos
 
 > Su Windows 7 Decodium non parte (richiede Qt6): la fase tardiva continua con beta8 e MSHV.
 
+**Audio perso** (come JTDX): se al periodo FT8/FT4 mancano pochi blocchi audio (fino a 6 su 52 in FT8, persi dalla scheda audio, dall'USB o dal PC impegnato) la decodifica parte lo stesso, con i blocchi mancanti riempiti di silenzio, e la barra di stato lo dice; con più blocchi mancanti il periodo non si decodifica e compare l'avviso «Audio perso». Nel registro: `Decodifica con N/52 blocchi audio`.
+
 ## PC lenti: riduzione dei candidati
 
 Se la decodifica non sta nel tempo, NBMODES la alleggerisce a gradini (**Decodifica › Potenza del PC**):
