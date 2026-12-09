@@ -86,6 +86,7 @@ namespace nbm
       QString last;
       for (auto const& r : records)
         {
+          if (!r.contains (c, Qt::CaseInsensitive)) continue;   // voce 89: scarta subito i QSO di altri nominativi
           if (nbm::logbook::field (r, "CALL").trimmed ().toUpper () != c) continue;
           ++h.qsos;
           auto const band = nbm::logbook::field (r, "BAND").toLower ();

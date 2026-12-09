@@ -6,6 +6,7 @@
 #define NBM_LOGBOOK_HPP
 
 #include <QDate>
+#include <QHash>
 #include <QList>
 #include <QMap>
 #include <QRegularExpression>
@@ -21,10 +22,22 @@ namespace nbm
   namespace logbook
   {
     // valore di un campo ADIF (vuoto se manca), nome senza distinzione di maiuscole
+    // IC8TEM-Claude (9/12, voce 89): espressione del campo compilata una volta per nome e per thread (prima a
+    // ogni chiamata: con 30.000 QSO l'info nominativo bloccava la finestra 1,6-1,8 s). Stesso risultato
+    inline QRegularExpression const& fieldRe (QString const& name)
+    {
+      thread_local QHash<QString, QRegularExpression> cache;
+      auto const key = name.toUpper ();
+      auto it = cache.find (key);
+      if (it == cache.end ())
+        it = cache.insert (key, QRegularExpression {QStringLiteral ("<%1:(\\d+)(?::[^>]*)?>").arg (QRegularExpression::escape (name)),
+                                                    QRegularExpression::CaseInsensitiveOption});
+      return *it;
+    }
+
     inline QString field (QString const& rec, QString const& name)
     {
-      QRegularExpression const re {QStringLiteral ("<%1:(\\d+)(?::[^>]*)?>").arg (QRegularExpression::escape (name)),
-                                   QRegularExpression::CaseInsensitiveOption};
+      auto const& re = fieldRe (name);
       auto const m = re.match (rec);
       return m.hasMatch () ? rec.mid (m.capturedEnd (), m.captured (1).toInt ()) : QString {};
     }
@@ -32,8 +45,7 @@ namespace nbm
     // cambia (o aggiunge, o toglie se vuoto) un campo; gli altri campi restano come sono
     inline QString setField (QString rec, QString const& name, QString const& value)
     {
-      QRegularExpression const re {QStringLiteral ("<%1:(\\d+)(?::[^>]*)?>").arg (QRegularExpression::escape (name)),
-                                   QRegularExpression::CaseInsensitiveOption};
+      auto const& re = fieldRe (name);
       auto const m = re.match (rec);
       QString const tag = value.isEmpty () ? QString {} : QStringLiteral ("<%1:%2>%3").arg (name.toUpper ()).arg (value.size ()).arg (value);
       if (m.hasMatch ())
