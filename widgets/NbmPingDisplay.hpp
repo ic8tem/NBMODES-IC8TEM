@@ -92,6 +92,9 @@ namespace nbm
     // della riga bianca, ZAP e NB2; poi la riga del modo con Decodifica tutto, Tempo reale, TX e livello audio
     void setEmbedded (bool on);
     bool embedded () const {return embedded_;}
+    // IC8TEM-Claude (9/12, voce 95): altezza di ciascuno dei due pannelli dentro la finestra (2D; 1D = il doppio).
+    // La sceglie la finestra principale dalla sua altezza (nbm::mshvMsPanelHeight)
+    void setEmbeddedPanelHeight (int h);
     void setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip);
     // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
     std::function<QString (PingPeriod const&)> savePath;
@@ -152,6 +155,7 @@ namespace nbm
     PingPeriod const * autoPeriod_ {nullptr};
     // ---- voce 67 (disposizione MSHV)
     bool embedded_ {false};
+    int embeddedPanelH_ {112};
     QVBoxLayout * v_ {nullptr};
     QWidget * head_ {nullptr};
     QWidget * levelW_ {nullptr};
