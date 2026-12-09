@@ -451,6 +451,15 @@ La **correzione RX** compensa la deriva dell'LNB di QO-100: regolala finché il 
 
 Gli SDR che NBMODES non comanda direttamente si comandano con SDRangel.
 
+### NB-smart (noise blanker sull'I/Q)
+
+Con l'SDR NBMODES può togliere i **disturbi impulsivi** (accensioni di motori, scariche, recinti elettrici) prima di ricavare l'audio, alla maniera del blanker di Linrad (SM5BSZ): sul flusso I/Q a banda larga un impulso dura pochi campioni ed è molto più alto del rumore di fondo, mentre dopo il filtro stretto sarebbe già spalmato sul segnale.
+
+- Il programma stima il **fondo** (rumore più i segnali presenti nella banda dell'SDR) e riconosce come impulso solo un tratto **breve** (fino a 1 ms) che lo supera di almeno **14 dB**.
+- Il tratto colpito **non viene azzerato** ma sostituito con un raccordo fra il campione buono prima e quello dopo, così non nascono «clic» nuovi.
+- Un segnale forte che si accende (un FT8 vicino, una portante, il CW) dura più di 1 ms e **non viene toccato**; senza impulsi l'audio resta identico.
+- È **spento di serie**: si accende con la casella **Noise blanker › NB-smart** in **File › Sorgente SDR in ricezione…**. Nel registro compaiono gli impulsi tolti ogni minuto.
+
 ### Doppio ascolto
 
 Dallo stesso flusso I/Q NBMODES può ascoltare **due frequenze insieme** (per esempio MSK144 a 144,360 e FSK441 a 144,370), con due decoder e due display MS. La trasmissione resta una sola, dalla radio.

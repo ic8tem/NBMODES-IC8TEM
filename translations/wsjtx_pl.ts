@@ -13815,6 +13815,21 @@ pominięte (brak znaku lub daty): %4
         <translation>Wzmocnienie audio</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: usuń krótkie zakłócenia impulsowe z I/Q (w stylu Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Usuwa krótkie impulsy (zapłon, wyładowania) wyraźnie powyżej poziomu szumu przed uzyskaniem audio; trafiony odcinek jest łączony, nie zerowany. Silne sygnały nie są ruszane.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Wygaszacz zakłóceń</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Stan LNA</translation>

@@ -20,7 +20,7 @@
 
 class QTimer;
 class SoundInput;
-namespace nbm {class IqChannel;}
+namespace nbm {class IqChannel; class SmartBlanker;}
 
 namespace nbm
 {
@@ -53,7 +53,9 @@ namespace nbm
     ~SdrAudioInput () override;
 
     // config: enabled (bool), backend (QString), device (file o DLL), centerHz, rate,
-    // loOffsetHz (RF - FI del transverter), gainDb
+    // loOffsetHz (RF - FI del transverter), gainDb,
+    // nbSmart (bool, voce 50: noise blanker «smart» sull'I/Q, spento di serie), nbSmartDb (soglia, 14 dB);
+    // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void startSecondOnly ();                    // popup 7 con audio TCI: solo il secondo canale dall'SDR                 // frequenza della radio (RF)
@@ -78,12 +80,16 @@ namespace nbm
     void stopSdr ();
     void pump ();
     void applyDial ();
+    void applyNoiseBlanker ();                         // voce 50: accende/spegne/regola il blanker (con mutex_)
+    void logNoiseBlanker (char const * when);
 
     SoundInput * card_;
     QVariantMap config_;
     std::unique_ptr<IqBackend> backend_;
     QMutex mutex_;                                     // protegge channel_ e pending_
     std::unique_ptr<IqChannel> channel_;
+    std::unique_ptr<SmartBlanker> nb_;                 // voce 50: noise blanker sull'I/Q (nullptr = spento)
+    std::vector<std::complex<float>> nbOut_;
     std::vector<short> pending_;
     std::unique_ptr<IqChannel> channel2_;
     std::vector<short> pending2_;

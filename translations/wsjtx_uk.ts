@@ -13278,6 +13278,21 @@ The source was opened read-only.</source>
         <translation>Підсилення звуку</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: прибирати короткі імпульсні завади з I/Q (у стилі Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Прибирає короткі імпульси (запалювання, атмосферні розряди), що значно перевищують рівень шуму, до отримання звуку; уражену ділянку заповнюють інтерполяцією, а не обнуляють. Сильні сигнали не зачіпаються.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Подавлювач імпульсних завад</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Стан LNA</translation>

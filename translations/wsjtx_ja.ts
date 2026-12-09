@@ -11253,6 +11253,21 @@ NBMODESのログに取り込み: %3
         <translation>オーディオゲイン</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: I/Q から短いインパルスノイズを除去 (Linrad 方式)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>音声を取り出す前に、ノイズフロアより大きく突出した短いパルス (点火ノイズ、空電) を除去します。該当区間はゼロにせず補間でつなぎます。強い信号には手を触れません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>ノイズブランカ</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>LNA 状態</translation>

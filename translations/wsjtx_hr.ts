@@ -14680,6 +14680,21 @@ Provjerite antenu</translation>
         <translation>Pojačanje audia</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: ukloni kratke impulsne smetnje iz I/Q (u stilu Linrada)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation>Uklanja kratke impulse (paljenje, atmosferska pražnjenja) znatno iznad razine šuma prije dobivanja zvuka; pogođeni dio se premošćuje, ne postavlja na nulu. Jaki signali se ne diraju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Prigušivač smetnji</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
         <translation>Stanje LNA</translation>
