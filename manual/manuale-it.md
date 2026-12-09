@@ -30,6 +30,7 @@ Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…
 
 - **Meno CPU a riposo**: il riquadro rosso degli avvisi non si ridisegna più di continuo; a riposo nbmodes scende da circa 57-81% di un core a meno dell'1% (FT8, FT4, MSK144, Q65). L'avvio del decoder aspetta fino a 30 s se il PC è carico.
 - **Hound automatico**: con un Fox in banda NBMODES passa in Hound e torna all'FT8 normale dopo l'RR73; la coda del Fox si vede in «Code e liste».
+- **Aggancio del nominativo**: tasto destro su «Abilita TX» col Nominativo DX compilato: appena quel nominativo viene decodificato (anche se i filtri lo nascondono) NBMODES lo chiama per la durata del watchdog TX, poi torna in attesa; un altro tasto destro annulla.
 - **Wanted**: chiamata automatica al CQ dei nominativi della lista Ricercati.
 - **Più risposte al CQ** senza Multi Answer: nuova scelta «CQ: DXCC+Dist».
 - **Cursore Potenza via CAT** accanto a Vol TX, solo se la radio lo permette (scrive solo quando lo muovi).

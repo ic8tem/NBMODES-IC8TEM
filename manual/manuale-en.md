@@ -30,6 +30,7 @@ This manual also opens inside the program: **Help › NBMODES manual…** shows 
 
 - **Much lower idle CPU**: the red notice no longer repaints continuously; idle nbmodes drops from about 57-81% of a core to under 1% (FT8, FT4, MSK144, Q65). Decoder start waits up to 30 s on a busy PC.
 - **Automatic Hound** with the Fox queue shown in «Queues and lists».
+- **Callsign hook**: right-click «Enable Tx» with the DX Call filled: as soon as that call is decoded (even if filtered) NBMODES calls it for the Tx watchdog time, then waits again; right-click again to cancel.
 - **Wanted**: automatic call on CQ from callsigns in the Wanted list.
 - **More answers to my CQ** without Multi Answer: new «CQ: DXCC+Dist» choice.
 - **RF Power slider via CAT** next to TX Vol, only if the rig supports it.
