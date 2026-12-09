@@ -12069,8 +12069,8 @@ NBMODES onu CAT üzerinden kapatabilir (Hamlib: IC-7300, IC-9700, IC-7610 ve AGC
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Kod çözücü başlangıç el sıkışmasını beş saniye içinde tamamlamadı.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Kod çözücü başlangıç el sıkışmasını otuz saniye içinde tamamlamadı.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

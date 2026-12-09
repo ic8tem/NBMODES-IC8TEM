@@ -10090,8 +10090,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Декодер не завершил стартовый обмен за пять секунд.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Декодер не завершил стартовый обмен за тридцать секунд.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

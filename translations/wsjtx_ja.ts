@@ -13907,8 +13907,8 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>デコーダーが5秒以内に起動ハンドシェイクを完了しませんでした。</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>デコーダーが30秒以内に起動ハンドシェイクを完了しませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

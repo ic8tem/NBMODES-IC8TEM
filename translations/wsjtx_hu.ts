@@ -10132,8 +10132,8 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>A dekóder öt másodpercen belül nem fejezte be az indítási kézfogást.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>A dekóder harminc másodpercen belül nem fejezte be az indítási kézfogást.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

@@ -14023,8 +14023,8 @@ Skift CQ: Ingen til en anden indstilling.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Dekoderen fuldførte ikke sit opstartshandshake inden for fem sekunder.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekoderen fuldførte ikke sit opstartshandshake inden for tredive sekunder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

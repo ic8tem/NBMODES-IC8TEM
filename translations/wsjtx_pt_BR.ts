@@ -12075,8 +12075,8 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>O decodificador não concluiu a inicialização em cinco segundos.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>O decodificador não concluiu a inicialização em trinta segundos.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

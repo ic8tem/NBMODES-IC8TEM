@@ -9419,8 +9419,8 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>解碼器未在五秒內完成啟動交握。</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>解碼器未在三十秒內完成啟動交握。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

@@ -10039,8 +10039,8 @@ WSJT-X arbeitet im Fox-Modus nicht
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Der Decoder hat seinen Start-Handshake nicht innerhalb von fünf Sekunden abgeschlossen.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Der Decoder hat seinen Start-Handshake nicht innerhalb von dreißig Sekunden abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

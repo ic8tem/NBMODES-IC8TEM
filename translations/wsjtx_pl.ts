@@ -10133,8 +10133,8 @@ jeśli nakłada się on na podpasma WSPR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>Dekoder nie ukończył uzgadniania startowego w ciągu pięciu sekund.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>Dekoder nie ukończył uzgadniania startowego w ciągu trzydziestu sekund.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

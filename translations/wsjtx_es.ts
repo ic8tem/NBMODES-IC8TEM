@@ -14038,8 +14038,8 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
-        <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>El decodificador no completó el arranque en cinco segundos.</translation>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>El decodificador no completó el arranque en treinta segundos.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>

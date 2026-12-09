@@ -7385,7 +7385,7 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
                             .arg (failure.code));
       return;
     case Kind::StartTimeout:
-      failDecoderStartup (tr ("The decoder did not complete its startup handshake within five seconds."));
+      failDecoderStartup (tr ("The decoder did not complete its startup handshake within thirty seconds."));
       return;
     case Kind::HandshakeInvalid:
       failDecoderStartup (tr ("The decoder reported an incompatible or unexpected startup handshake (version %1).")
