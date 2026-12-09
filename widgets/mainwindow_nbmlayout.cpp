@@ -46,6 +46,7 @@
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
 #include <QPainter>
+#include <QToolTip>
 #include <QScopedValueRollback>
 #include <QResizeEvent>      // IC8TEM-Claude (4/12, layout banda a tutta altezza)
 #include <QFontMetrics>
@@ -4333,6 +4334,32 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             QTimer::singleShot (1500, this, [this] {
                 if (!m_nbmLogWindow) return;
                 auto const file = qEnvironmentVariable ("NBM_LOGWIN_GRAB");
+                // NBM_LOGWIN_TIP: apre anche il fumetto del campo data e lo mette nella foto
+                auto * when = m_nbmLogWindow->findChild<QLineEdit *> (QStringLiteral ("nbmFictWhen"));
+                if (qEnvironmentVariableIsSet ("NBM_LOGWIN_TIP") && when)
+                  {
+                    QToolTip::showText (when->mapToGlobal (QPoint {when->width () / 2, when->height () + 4}), when->toolTip (), when);
+                    QTimer::singleShot (900, this, [this, file] {
+                        if (!m_nbmLogWindow) return;
+                        QPixmap const win = m_nbmLogWindow->grab ();
+                        QWidget * tip = nullptr;
+                        for (auto * w : QApplication::topLevelWidgets ())
+                          if (w->inherits ("QTipLabel") && w->isVisible ()) tip = w;
+                        QRect all {m_nbmLogWindow->mapToGlobal (QPoint {0, 0}), win.size () / win.devicePixelRatio ()};
+                        if (tip) all = all.united (tip->geometry ());
+                        QPixmap shot {all.size ()};
+                        shot.fill (Qt::white);
+                        QPainter p {&shot};
+                        p.drawPixmap (m_nbmLogWindow->mapToGlobal (QPoint {0, 0}) - all.topLeft (), win);
+                        if (tip) p.drawPixmap (tip->geometry ().topLeft () - all.topLeft (), tip->grab ());
+                        p.end ();
+                        bool const ok = shot.save (file);
+                        LOG_INFO ("Finestra Log: foto di prova col fumetto " << (tip ? "aperto" : "NON aperto") << (ok ? ", salvata in " : ", NON salvata in ") << file.toStdString ());
+                        QToolTip::hideText ();
+                        m_nbmLogWindow->close ();
+                      });
+                    return;
+                  }
                 bool const ok = m_nbmLogWindow->grab ().save (file);
                 LOG_INFO ("Finestra Log: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << file.toStdString ());
                 m_nbmLogWindow->close ();

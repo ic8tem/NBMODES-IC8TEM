@@ -24062,8 +24062,10 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC datums GGGGMMDD, pēc izvēles ar hhmmss; atdalītāji tiek ignorēti. Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC datums GGGGMMDD, pēc izvēles ar hhmmss; atdalītāji tiek ignorēti.
+Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>

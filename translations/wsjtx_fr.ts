@@ -24361,8 +24361,10 @@ Une copie du journal est conservée.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>Date UTC AAAAMMJJ, éventuellement suivie de hhmmss ; les séparateurs sont ignorés. En rouge si ce n&apos;est pas une date valide : rien n&apos;est alors filtré</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Date UTC AAAAMMJJ, éventuellement suivie de hhmmss ; les séparateurs sont ignorés.
+En rouge si ce n&apos;est pas une date valide : rien n&apos;est alors filtré</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>

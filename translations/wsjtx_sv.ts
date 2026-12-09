@@ -24325,8 +24325,10 @@ En kopia av loggen behålls.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC-datum ÅÅÅÅMMDD, eventuellt följt av hhmmss; avgränsare ignoreras. Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC-datum ÅÅÅÅMMDD, eventuellt följt av hhmmss; avgränsare ignoreras.
+Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>

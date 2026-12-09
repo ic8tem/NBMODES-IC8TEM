@@ -24244,8 +24244,10 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>Дата UTC РРРРММДД, за бажанням із ггххсс; роздільники ігноруються. Червоним, якщо дата недійсна: тоді нічого не фільтрується</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Дата UTC РРРРММДД, за бажанням із ггххсс; роздільники ігноруються.
+Червоним, якщо дата недійсна: тоді нічого не фільтрується</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>

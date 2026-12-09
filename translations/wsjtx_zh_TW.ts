@@ -25096,8 +25096,10 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC 日期 YYYYMMDD，可在後面加上 hhmmss；分隔符號會被忽略。不是有效日期時顯示為紅色：此時不會進行任何篩選</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC 日期 YYYYMMDD，可在後面加上 hhmmss；分隔符號會被忽略。
+不是有效日期時顯示為紅色：此時不會進行任何篩選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>

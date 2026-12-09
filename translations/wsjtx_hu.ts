@@ -24517,8 +24517,10 @@ A naplóról másolat marad.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation>UTC dátum ÉÉÉÉHHNN, utána opcionálisan óóppmm; az elválasztókat figyelmen kívül hagyja. Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translation>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC dátum ÉÉÉÉHHNN, utána opcionálisan óóppmm; az elválasztókat figyelmen kívül hagyja.
+Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
