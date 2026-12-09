@@ -3972,6 +3972,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
       ui->menuFile->insertAction (ui->menuFile->actions ().value (1), logAct);
       addAction (logAct);
+      // IC8TEM-Claude (9/12, voce 56): prova a vista senza mani, come NBM_FILTER_GRAB: con NBM_TEST_GUI,
+      // NBM_LOGWIN_GRAB=<file.png> apre la finestra Log dopo 6 s, la salva 1,5 s dopo e la chiude
+      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_LOGWIN_GRAB"))
+        QTimer::singleShot (6000, this, [this, logAct] {
+            logAct->trigger ();
+            QTimer::singleShot (1500, this, [this] {
+                if (!m_nbmLogWindow) return;
+                auto const file = qEnvironmentVariable ("NBM_LOGWIN_GRAB");
+                bool const ok = m_nbmLogWindow->grab ().save (file);
+                LOG_INFO ("Finestra Log: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << file.toStdString ());
+                m_nbmLogWindow->close ();
+              });
+          });
     }
     // #18: riconfigurazione guidata a step (non azzera niente)
     auto * wiz = new QAction {tr ("Guided reconfiguration…"), this};
