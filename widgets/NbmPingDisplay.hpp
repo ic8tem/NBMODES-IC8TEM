@@ -66,6 +66,9 @@ namespace nbm
     explicit PingDisplay (QWidget * parent = nullptr);
     // dal fastSink: campioni del periodo in corso fino a k
     void feed (short const * d2, int k, QString const& utc, double trPeriod);
+    // IC8TEM-Claude (9/12, voce 10): fine del file aperto con File › Apri: il periodo va subito a MSHV (periodCompleted)
+    // senza aspettare il periodo dopo, che da un file non arriva; il display resta com'e'
+    void finishPeriod ();
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
     void addDecodeLine (QString const& line, bool picked = false);
     void addDecode (PingDecode d);
@@ -108,6 +111,7 @@ namespace nbm
     PingPeriod previous_;
     bool showPrevious_ {false};
     int lastK_ {0};
+    bool completedSent_ {false};   // periodCompleted gia' mandato per current_ (finishPeriod)
     double selT0_ {-1}, selT1_ {-1};
     bool selWide_ {false};
     PingPanel * zoom_;
