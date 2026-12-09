@@ -655,6 +655,34 @@ private slots:
   }
 
   // voce 8: con «solo CQ» la riga a me non si scrive ma va nella striscia; la finestra Frequenza Rx non ha striscia
+  // IC8TEM-Claude (9/12, voce 8): Attivita' di banda stretta (1366): la striscia non taglia il messaggio a destra
+  void callsMeStripFitsNarrowView ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+    nbm::workedStyle ().n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    display.resize (220, 160);
+    display.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&display));
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC FN42"},
+                                         "W1AAA", "FT8", true, logbook, "20m"));
+    populateForScrolling (display, 40);
+    auto const * strip = display.nbmCallsMeStrip ();
+    QVERIFY (strip->isVisible ());
+    QTextDocument doc;
+    doc.setHtml (strip->text ());
+    auto const plain = doc.toPlainText ();
+    QVERIFY2 (plain.contains ("-10 W1AAA K1ABC FN42"), qPrintable (plain));   // segnale e messaggio, senza ora/DT/frequenza
+    QVERIFY (!plain.contains ("060522"));
+    QVERIFY (QFontMetrics {strip->font ()}.horizontalAdvance (plain) <= strip->contentsRect ().width ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+  }
+
   void callsMeStripWithCqOnlyAndNotInRxWindow ()
   {
     createConfiguration (false);
