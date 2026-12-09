@@ -264,6 +264,8 @@ With compound or nonstandard callsigns Tx1 is required. In Fox/Hound the double-
 
 **Accessories › FT8/FT4 › Wanted (W&P) and DXpedition lists…**: callsigns, prefixes (with `*`), DXCC entities and locators. Matching lines get their color. When you log a QSO with a wanted station, it is removed from the list by itself.
 
+With the **Call a Wanted station automatically when it calls CQ** box (off at first) NBMODES answers a wanted station's CQ by itself, like JTDX autocall: FT8/FT4 only, only with **Enable Tx** already on (it never turns it on), no QSO in progress, Hunt W&P+ and Multi Answer off. Directed CQs (CQ DX, CQ NA…) are respected; a station already worked on the band is not called. If it does not answer (or answers someone else) it is dropped, NBMODES goes back to CQ and does not call it again for 10 minutes.
+
 # Multi Answer
 
 **Multi Answer** (from LZ2HV's MSHV) answers several stations: one after the other, or together in **simultaneous slots** like the WSJT-X Fox. Switch it on with **Accessories › FT8/FT4 › Multi Answer**; options are in **Multi Answer options…**.

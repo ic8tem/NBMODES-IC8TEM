@@ -15558,6 +15558,26 @@ Controlla l&apos;antenna</translation>
         <translation>Tolto dai Ricercati: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
+        <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
+        <translation>Chiama da solo un Ricercato quando fa CQ (solo con Abilita TX già acceso e nessun QSO in corso)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, back to CQ</source>
+        <translation>Chiamata automatica Ricercati: nessuna risposta, torno al CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, Tx off</source>
+        <translation>Chiamata automatica Ricercati: nessuna risposta, TX spenta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: calling %1</source>
+        <translation>Chiamata automatica Ricercati: chiamo %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
         <source>Wanted (W&amp;P)</source>
         <translation>Ricercati (W&amp;P)</translation>

@@ -254,7 +254,7 @@ e, dove serve, sul PC vecchio).
 | 3 | ~~Frequenza TX automatica (cerca un buco a ogni CQ)~~ CHIUSA 8/12 da IC8TEM: «No, la scelgo io» | — | — |
 | 4 | Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
 | 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
-| 6 | Wanted: chiamata automatica quando fanno CQ | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
+| 6 | ~~Wanted: chiamata automatica quando fanno CQ~~ SCRITTA 9/12 (ramo `v6-wanted`): casella nella finestra Ricercati, spenta all'inizio; da provare in aria | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
 | 7 | Hound automatico con coda del Fox e ritorno all'FT8 normale | lunga | `widgets/mainwindow_slots.cpp` `configureHound`, `widgets/mainwindow.cpp` `readFromStdout`, `HoundTransmissionPolicy.*` |
 | 8 | Attività di banda: evidenze e «chi mi chiama» sempre visibile | media | `widgets/displaytext.cpp` `displayDecodedText`, `widgets/mainwindow.cpp` `readFromStdout`/`nbmFastDecodeLine` |
 | 9 | MSK144: ping in WAV, rinuncia QSO random, decoder automatici, display MS, mai medie | lunga | `widgets/mainwindow.cpp` `fastSink`/`nbmFastDecodeLine`, `widgets/NbmPingDisplay.*`, `lib/mskrtd.f90` |
@@ -455,6 +455,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Prova senza trasmettere**: estendere `test_nbm_wanted_sim.cpp` con un CQ di un ricercato e controllare il messaggio
   scelto. In laytest con un WAV: riga nel verboso, senza PTT.
 - **Dimensione**: media.
+- **Stato (9/12, ramo `v6-wanted`)**: SCRITTA. Decisione in `widgets/NbmWantedCall.hpp` (`nbm::decideWantedCall`), agganci in `widgets/mainwindow_nbmwanted.cpp` (`nbmWantedCollect` accanto a `nbmHuntCollect`, `nbmWantedComplete` dopo `nbmHuntComplete`). Casella «Chiama da solo un Ricercato quando fa CQ» nella finestra Ricercati (`NBM/WantedAutoCall`, spenta all'inizio). Regole: solo FT8/FT4, solo con Abilita TX gia' acceso (non la accende mai), niente con QSO in corso, RR73 in aria, operatore che chiama un altro, Caccia o MA accese; CQ diretti rispettati (DX = altro continente, continente = il mio, POTA/SOTA/WWFF/IOTA/QRP si', numeri/TEST/altro no); gia' lavorato sulla banda = no; fra piu' Ricercati il piu' forte. Rinuncia dopo 3 chiamate (un periodo prima del watchdog) o se risponde a un altro: 10 minuti di blocco, ritorno al CQ (o TX spenta se prima non si faceva CQ). Righe «RICERCATI auto» nel registro. Prova: `tests/unit/common/test_nbm_wanted_call.cpp` (CQ finti: nominativo, DXCC, locatore, CQ diretti, QSO in corso, gia' lavorato, opzione spenta, rinuncia). Da provare in aria.
 
 ### 7. Hound automatico con coda del Fox e ritorno all'FT8 normale
 - **Decisione di IC8TEM**: «passaggio automatico in Hound quando c'e' un Fox/SuperFox (sopra i 1000 Hz), coda del Fox

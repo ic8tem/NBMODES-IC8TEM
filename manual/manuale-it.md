@@ -264,6 +264,8 @@ Con nominativi composti o non standard il Tx1 è obbligatorio. In Fox/Hound deci
 
 **Accessori › FT8/FT4 › Elenchi Ricercati (W&P) e DXpedition…**: nominativi, prefissi (con `*`), entità DXCC e locatori. Le righe che corrispondono hanno il loro colore. Quando registri un QSO con un ricercato, la voce si toglie da sola dall'elenco.
 
+Con la casella **Chiama da solo un Ricercato quando fa CQ** (spenta all'inizio) NBMODES risponde da solo al CQ di un ricercato, come l'autocall di JTDX: solo in FT8/FT4, solo con **Abilita TX** già acceso (non la accende mai), senza QSO in corso e con Caccia W&P+ e Multi Answer spente. I CQ diretti (CQ DX, CQ NA…) si rispettano; chi è già lavorato sulla banda non si chiama. Se non risponde (o risponde a un altro) lo lascia, torna al CQ e non lo richiama per 10 minuti.
+
 # Multi Answer
 
 Il **Multi Answer** (dal programma MSHV di LZ2HV) risponde a più stazioni: in fila una dopo l'altra oppure insieme, in **slot simultanei** come il Fox di WSJT-X. Si accende da **Accessori › FT8/FT4 › Multi Answer**; le opzioni sono in **Opzioni Multi Answer…**.
