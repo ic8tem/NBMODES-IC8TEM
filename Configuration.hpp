@@ -345,6 +345,7 @@ public:
   bool udp_no_low_confidence () const;
   bool udp_cq_and_me_only () const;
   bool clear_dx_on_exit () const;   // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
+  bool tci_auto_agc () const;       // IC8TEM-Claude (9/12, voce 91): NBMODES regola il guadagno RX via TCI (NBM/TciAutoAgc)
   bool erase_BandActivity () const;
   bool set_RXtoTX () const;
   bool Individual_Contest_Name() const;
@@ -511,6 +512,8 @@ public:
   Q_SLOT void transceiver_receive_stop_reason (JttyReceiveReason);
   Q_SLOT void transceiver_agc_off ();   // NBMODES (G11)
   Q_SLOT void transceiver_rf_power (int percent);   // NBMODES (voce 47): potenza RF 0-100 % via CAT
+  Q_SLOT void transceiver_rx_gain_step (int step_db);   // NBMODES (voce 91): un passo del guadagno RX via TCI
+  Q_SLOT void transceiver_rx_gain_restore ();           // voce 91: guadagno RX com'era all'avvio
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);
 

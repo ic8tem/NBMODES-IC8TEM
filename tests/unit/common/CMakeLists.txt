@@ -954,3 +954,9 @@ add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
 set_tests_properties (test_nbm_dxcc_alert PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+# IC8TEM-Claude (9/12, voce 91): regolatore lento del guadagno RX via TCI (isteresi, un passo ogni N periodi,
+# niente in TX, limiti), logica pura con livelli finti; niente radio
+add_executable (test_nbm_tci_agc test_nbm_tci_agc.cpp)
+target_include_directories (test_nbm_tci_agc PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tci_agc Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_tci_agc COMMAND test_nbm_tci_agc)

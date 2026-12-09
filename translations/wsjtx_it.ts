@@ -1005,6 +1005,16 @@
         <translation>Cerca impostazioni CAT</translation>
     </message>
     <message>
+        <location filename="../Configuration.cpp" line="2793"/>
+        <source>Allow NBMODES to adjust AGC</source>
+        <translation>Consenti a NBMODES di regolare l&apos;AGC</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2795"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Con una radio TCI (SunSDR/ExpertSDR) NBMODES regola piano il guadagno di ricezione (guadagno AGC) perché il livello d&apos;ingresso resti vicino a 30 dB sulla barretta del livello. Solo in ricezione, al massimo un passo di 3 dB ogni due periodi, entro 20 dB dal valore trovato all&apos;avvio; il valore di partenza torna quando spegni l&apos;opzione o chiudi la radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Prova le porte seriali, le velocità, l&apos;handshake e la linea RTS finché la radio risponde, poi propone le impostazioni che funzionano.&lt;/p&gt;&lt;p&gt;La radio deve essere accesa e collegata. Non trasmette mai.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>

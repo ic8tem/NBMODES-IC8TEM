@@ -211,6 +211,7 @@ class Cloudlog;
 #include "logbook/NbmFilters.hpp"
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
+#include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
 
 #ifdef WIN32
 class MMTTYIF;
@@ -1922,6 +1923,10 @@ private:
   qint64 m_nbmAlcLastStep {0};
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
+  // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta
+  void nbmTciAgcFeed (float db, float peakDb);
+  nbm::tciagc::State m_nbmTciAgc;
+  int m_nbmTciAgcIhsym {0};
   bool nbmIsMsMode () const;
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
