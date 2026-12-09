@@ -9193,6 +9193,25 @@ void MainWindow::nbmLevel (float db, float peakDb)
   m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
 }
 
+void MainWindow::nbmTciAgcFeed (float db, float peakDb)
+{
+  // IC8TEM-Claude (9/12, voce 91, proposta di IZ0JNY): «Consenti a NBMODES di regolare l'AGC».
+  // Solo con la radio TCI collegata e la spunta accesa; la decisione è in Audio/NbmTciAgc.hpp:
+  // media del periodo, isteresi attorno a 30 dB, un passo ogni N periodi, periodi con TX scartati.
+  bool const enabled = m_config.tci_auto_agc () && m_config.is_transceiver_online () && !m_diskData;
+  if (m_ihsym < m_nbmTciAgcIhsym)   // m_ihsym riparte: è finito un periodo
+    {
+      int const step = nbm::tciagc::endPeriod (m_nbmTciAgc, nbm::tciagc::Params {}, enabled);
+      if (step)
+        {
+          LOG_INFO ("AGC TCI (voce 91): livello medio fuori fascia, passo " << step << " dB");
+          m_config.transceiver_rx_gain_step (step);
+        }
+    }
+  m_nbmTciAgcIhsym = m_ihsym;
+  if (enabled) nbm::tciagc::feed (m_nbmTciAgc, db, peakDb, m_transmitting || m_tune || g_iptt == 1);
+}
+
 QString MainWindow::nbmVerifyCall3 () const
 {
   // verifica generale di CALL3.TXT con le regole di LIVETROPOVHF: righe NOMINATIVO,LOCATORE,...;

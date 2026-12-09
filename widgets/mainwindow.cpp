@@ -3356,6 +3356,7 @@ void MainWindow::dataSink(qint64 frames)
   if(m_ihsym <=0) return;
   if(ui) ui->signal_meter_widget->setValue(m_px,m_pxmax); // Update thermometer
   if(ui) nbmLevel (m_px, m_pxmax);   // NBMODES: barra MS stile MSHV
+  nbmTciAgcFeed (m_px, m_pxmax);     // voce 91: guadagno RX via TCI (solo con la spunta)
   if(m_monitoring || m_diskData) {
     m_wideGraph->dataSink2(s,m_df3,m_ihsym,m_diskData,m_px);
   }

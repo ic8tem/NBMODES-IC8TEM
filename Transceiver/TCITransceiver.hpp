@@ -113,6 +113,8 @@ public slots:
   void enqueue_jtty_pcm (QByteArray const& samples, TxAudioQueueEpoch epoch,
                          qint64 enqueueId) noexcept override;
   void clear_jtty_pcm (TxAudioQueueEpoch epoch) noexcept override;
+  void rx_gain_step (int step_db) override;   // IC8TEM-Claude (voce 91): agc_gain, un passo deciso da nbm::tciagc
+  void rx_gain_restore () override;          // voce 91: torna al guadagno trovato all avvio
 
 private slots:
   void onBinaryReceived(const QByteArray &data);
@@ -289,6 +291,12 @@ private:
   bool tx_audio_;
   bool requested_PTT_;
   bool PTT_;
+  // IC8TEM-Claude (voce 91): guadagno RX (agc_gain) letto dalla radio e regolato da NBMODES
+  int agc_gain_ {0};
+  int agc_gain_base_ {0};         // valore trovato all avvio (o messo a mano dall operatore): centro dei limiti
+  bool agc_gain_known_ {false};
+  bool agc_gain_changed_ {false}; // NBMODES lo ha cambiato: da rimettere a posto allo spegnimento
+  int agc_gain_pending_ {0};      // passo chiesto prima della prima lettura
   bool requested_split_;
   bool split_;
   bool started_split_;

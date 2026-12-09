@@ -149,6 +149,7 @@ extern "C" {
   void   fil4_state_(qint16*, qint32*, qint16*, qint32*, float*);
 }
 #include "ReceiveAudio.hpp"
+#include "Audio/NbmTciAgc.hpp"
 
 extern float gran();		// Noise generator (for tests only)
 
@@ -615,6 +616,7 @@ void TCITransceiver::do_stop ()
   if (endingContinuous) Q_EMIT continuousReceptionStopped (m_jttyPublisher.mailbox ());
   CAT_TRACE ("TCITransceiver TCI close\n");
   if (!commander_) return;
+  if (tci_Ready && inConnected) rx_gain_restore ();   // voce 91: il guadagno RX torna com'era
   if (stream_audio_ && tci_Ready && inConnected && _power_) {
     stream_audio (false);
     mysleep7(500);
@@ -925,6 +927,31 @@ void TCITransceiver::processMessage(const QString &str)
         }
         break;
       case Cmd_Volume:
+        break;
+      case Cmd_AgcGain:
+        // IC8TEM-Claude (voce 91): agc_gain:<rx>,<dB>; risposta, eco del nostro comando o manopola dell operatore
+        if (!has_required_args (args, 2) || args.at (0) != rx_) break;
+        {
+          bool ok {false};
+          double const g = args.at (1).toDouble (&ok);
+          if (!ok) break;
+          int const gain = int (std::lround (g));
+          if (!agc_gain_known_ || gain != agc_gain_)
+            {
+              // prima lettura o cambio fatto da altri: diventa il nuovo centro dei limiti
+              agc_gain_base_ = gain;
+              agc_gain_changed_ = false;
+            }
+          agc_gain_ = gain;
+          bool const first = !agc_gain_known_;
+          agc_gain_known_ = true;
+          if (first && agc_gain_pending_)
+            {
+              int const step = agc_gain_pending_;
+              agc_gain_pending_ = 0;
+              rx_gain_step (step);
+            }
+        }
         break;
       case Cmd_Trx:
         printf("%s Cmd_Trx : %s\n",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),args.join("|").toStdString().c_str());
@@ -2249,6 +2276,40 @@ qint16 TCITransceiver::postProcessSample (qint16 sample) const
 // connessione (mai una finestra); quando risponde di nuovo si rifa' l'avvio di do_start (split spento, RX2,
 // audio, sensori) e si rimette la frequenza dell'operatore. Se la caduta era in trasmissione la finestra
 // riceve un solo guasto, che ferma la TX e la lascia ferma finche' l'operatore non la riabilita.
+// IC8TEM-Claude (voce 91, proposta di IZ0JNY): guadagno RX regolato da NBMODES. Solo con il TCI pronto
+// e mai in TX; il passo arriva già deciso (nbm::tciagc::endPeriod), qui si applica entro il valore
+// trovato all'avvio ± rangeDb. Senza ancora una lettura si chiede agc_gain:<rx>; e il passo si
+// applica alla risposta.
+void TCITransceiver::rx_gain_step (int step_db)
+{
+  if (!commander_ || !inConnected || !tci_Ready || !_power_ || PTT_ || requested_PTT_) return;
+  int const range = nbm::tciagc::Params {}.rangeDb;
+  if (!agc_gain_known_)
+    {
+      agc_gain_pending_ = qBound (-range, agc_gain_pending_ + step_db, range);
+      sendTextMessage (CmdAgcGain + SmDP + rx_ + SmTZ);
+      return;
+    }
+  if (!step_db) return;
+  int const v = nbm::tciagc::applyStep (agc_gain_, step_db, agc_gain_base_ - range, agc_gain_base_ + range);
+  if (v == agc_gain_) return;
+  CAT_INFO ("TCI (voce 91): agc_gain " << agc_gain_ << " -> " << v << " dB (avvio " << agc_gain_base_ << ")");
+  agc_gain_ = v;
+  agc_gain_changed_ = true;
+  sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (v) + SmTZ);
+}
+
+void TCITransceiver::rx_gain_restore ()
+{
+  agc_gain_pending_ = 0;
+  if (!agc_gain_known_ || !agc_gain_changed_ || !commander_ || !inConnected) return;
+  agc_gain_changed_ = false;
+  if (agc_gain_ == agc_gain_base_) return;
+  CAT_INFO ("TCI (voce 91): agc_gain rimesso a " << agc_gain_base_ << " dB");
+  agc_gain_ = agc_gain_base_;
+  sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (agc_gain_base_) + SmTZ);
+}
+
 void TCITransceiver::link_tick ()
 {
   // mai dentro un comando in corso (le attese dei comandi girano su loop annidati)

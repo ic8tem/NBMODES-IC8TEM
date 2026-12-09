@@ -992,6 +992,8 @@ private:
   Q_SIGNAL void agc_off () const;
   Q_SIGNAL void rf_power_query () const;          // NBMODES (voce 47)
   Q_SIGNAL void rf_power_set (int percent) const; // NBMODES (voce 47)
+  Q_SIGNAL void rx_gain_step (int step_db) const; // NBMODES (voce 91)
+  Q_SIGNAL void rx_gain_restore () const;         // NBMODES (voce 91)
   Q_SIGNAL void receive_drain (quint64 requestId) const;
 
   PerformanceTrace::Phase construction_trace_;
@@ -1338,6 +1340,8 @@ private:
   bool clear_DXgrid_;
   // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita (ClearCallGridExit)
   bool clear_dx_on_exit_;
+  bool tci_auto_agc_ {false};               // IC8TEM-Claude (9/12, voce 91, IZ0JNY): NBM/TciAutoAgc
+  QCheckBox * tci_agc_check_box_ {nullptr};  // pagina Radio, sotto il riquadro CAT, solo con TCI
   bool erase_BandActivity_;
   bool set_RXtoTX_;
   bool alert_CQ_;
@@ -1642,6 +1646,7 @@ bool Configuration::highlight_DXgrid () const {return m_->highlight_DXgrid_;}
 bool Configuration::clear_DXgrid () const {return m_->clear_DXgrid_;}
 // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
 bool Configuration::clear_dx_on_exit () const {return m_->clear_dx_on_exit_;}
+bool Configuration::tci_auto_agc () const {return m_->tci_auto_agc_ && m_->is_tci_;}
 bool Configuration::erase_BandActivity () const {return m_->erase_BandActivity_;}
 bool Configuration::set_RXtoTX () const {return m_->set_RXtoTX_;}
 bool Configuration::alert_CQ () const {return m_->alert_CQ_;}
@@ -1864,6 +1869,17 @@ void Configuration::transceiver_receive_context (quint64 context)
 void Configuration::transceiver_agc_off ()
 {
   Q_EMIT m_->agc_off ();
+}
+
+// NBMODES (voce 91): guadagno RX via TCI, un passo deciso dal regolatore lento della finestra principale
+void Configuration::transceiver_rx_gain_step (int step_db)
+{
+  if (m_->rig_active_ && m_->is_tci_ && m_->tci_auto_agc_) Q_EMIT m_->rx_gain_step (step_db);
+}
+
+void Configuration::transceiver_rx_gain_restore ()
+{
+  if (m_->rig_active_ && m_->is_tci_) Q_EMIT m_->rx_gain_restore ();
 }
 
 // NBMODES (voce 47): potenza RF via CAT, chiamata solo dal cursore Potenza mosso dall'operatore
@@ -2783,6 +2799,19 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
     cat_layout->insertWidget (1, icomlan_box_);
   icomlan_box_->setVisible (false);
+
+  // IC8TEM-Claude (9/12, voce 91, proposta di IZ0JNY): con il TCI NBMODES può regolare da solo il guadagno
+  // di ricezione (agc_gain) per tenere il livello della barretta attorno a 30 dB. Spenta di serie.
+  tci_agc_check_box_ = new QCheckBox {tr ("Allow NBMODES to adjust AGC"), ui_->CAT_control_group_box};
+  tci_agc_check_box_->setObjectName ("tci_agc_check_box");
+  tci_agc_check_box_->setToolTip (tr ("<html><head/><body><p>With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the "
+                                      "receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. "
+                                      "Only while receiving, at most one 3 dB step every two periods, within 20 dB of the "
+                                      "value found at start; the original value is restored when the option is turned off "
+                                      "or the radio is closed.</p></body></html>"));
+  if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
+    cat_layout->insertWidget (2, tci_agc_check_box_);
+  tci_agc_check_box_->setVisible (false);
 
   // IC8TEM-Claude (4/12): ricerca automatica delle impostazioni CAT, accanto a «Test CAT»
   cat_auto_detect_button_ = new QPushButton {tr ("Find CAT settings"), this};
@@ -4259,6 +4288,7 @@ void Configuration::impl::initialize_models ()
   ui_->cbHighlightDXgrid->setChecked(highlight_DXgrid_);
   ui_->cbClearDXgrid->setChecked(clear_DXgrid_);
   ui_->cbClearDxOnExit->setChecked (clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
+  if (tci_agc_check_box_) tci_agc_check_box_->setChecked (tci_auto_agc_);   // voce 91
   ui_->cbEraseBandActivity->setChecked(erase_BandActivity_);
   ui_->cbRxToTxAfterQSO->setChecked(set_RXtoTX_);
   ui_->cbCQ->setChecked(alert_CQ_);
@@ -4734,6 +4764,7 @@ void Configuration::impl::read_settings ()
   highlight_DXgrid_ = settings_->value("highlight_DXgrid",true).toBool ();
   clear_DXgrid_ = settings_->value("clear_DXgrid",false).toBool ();
   clear_dx_on_exit_ = settings_->value ("NBM/ClearDxOnExit", false).toBool ();   // IC8TEM-Claude (4/12, da JTDX)
+  tci_auto_agc_ = settings_->value ("NBM/TciAutoAgc", false).toBool ();   // IC8TEM-Claude (9/12, voce 91)
   erase_BandActivity_ = settings_->value("erase_BandActivity",false).toBool ();
   set_RXtoTX_ = settings_->value("set_RXtoTX",false).toBool ();
   alert_CQ_ = settings_->value("alert_CQ",false).toBool ();
@@ -5054,6 +5085,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("ShowOTP", ShowOTP_);
   settings_->setValue ("clear_DXgrid", clear_DXgrid_);
   settings_->setValue ("NBM/ClearDxOnExit", clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
+  settings_->setValue ("NBM/TciAutoAgc", tci_auto_agc_);   // IC8TEM-Claude (9/12, voce 91)
   settings_->setValue ("erase_BandActivity", erase_BandActivity_);
   settings_->setValue ("set_RXtoTX", set_RXtoTX_);
   settings_->setValue ("alert_CQ", alert_CQ_);
@@ -5171,6 +5203,7 @@ void Configuration::impl::set_rig_invariants ()
   ui_->tci_audio_check_box->setVisible(is_tci_);
   ui_->tci_tx_audio_check_box->setVisible(is_tci_);
   ui_->TCI_spin_box->setVisible(is_tci_);
+  if (tci_agc_check_box_) tci_agc_check_box_->setVisible (is_tci_);   // voce 91
 //  ui_->refresh_push_button->setVisible(is_tci_);
   if (is_tci_ && (tci_audio_ || tci_tx_audio_)) {
     find_audio_devices ();
@@ -6315,6 +6348,12 @@ void Configuration::impl::accept ()
   highlight_DXgrid_ = ui_->cbHighlightDXgrid->isChecked();
   clear_DXgrid_ = ui_->cbClearDXgrid->isChecked();
   clear_dx_on_exit_ = ui_->cbClearDxOnExit->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
+  if (tci_agc_check_box_)   // voce 91: spenta adesso -> il guadagno RX torna com'era
+    {
+      bool const was = tci_auto_agc_;
+      tci_auto_agc_ = tci_agc_check_box_->isChecked ();
+      if (was && !tci_auto_agc_ && rig_active_ && is_tci_) Q_EMIT rx_gain_restore ();
+    }
   erase_BandActivity_ = ui_->cbEraseBandActivity->isChecked();
   set_RXtoTX_ = ui_->cbRxToTxAfterQSO->isChecked();
   ZZ00_ = ui_->cbZZ00->isChecked();
@@ -8592,6 +8631,10 @@ bool Configuration::impl::open_rig (bool force)
                                        rig.get (), &Transceiver::query_rf_power);
           rig_connections_ << connect (this, &Configuration::impl::rf_power_set,
                                        rig.get (), &Transceiver::set_rf_power);
+          rig_connections_ << connect (this, &Configuration::impl::rx_gain_step,      // voce 91
+                                       rig.get (), &Transceiver::rx_gain_step);
+          rig_connections_ << connect (this, &Configuration::impl::rx_gain_restore,
+                                       rig.get (), &Transceiver::rx_gain_restore);
           rig_connections_ << connect (rig.get (), &Transceiver::rf_power_level,
                                        self_, &Configuration::transceiver_rf_power_level);
           rf_power_asked_ = false;

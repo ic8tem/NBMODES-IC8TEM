@@ -46,6 +46,8 @@ public:
   void receive_stop_reason (JttyReceiveReason reason) override
   { wrapped_->receive_stop_reason (reason); }
   void set_agc_off () override { wrapped_->set_agc_off (); }
+  void rx_gain_step (int step_db) override { wrapped_->rx_gain_step (step_db); }   // voce 91
+  void rx_gain_restore () override { wrapped_->rx_gain_restore (); }
   void query_rf_power () override { wrapped_->query_rf_power (); }
   void set_rf_power (int percent) override { wrapped_->set_rf_power (percent); }
   void requestContinuousReceiveDrain (quint64 requestId) override
