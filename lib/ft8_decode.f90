@@ -152,6 +152,9 @@ contains
     integer itone(NN)
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
+    real, allocatable :: dd_prev(:)        ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata prima
+    logical lsame                          ! la passata prima non ha sottratto nulla
+    real syncprev                          ! soglia della passata prima
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
          ndec_early=>this%ndec_early,itone_save=>this%itone_save, &
@@ -268,9 +271,17 @@ contains
 ! ndepth=1: 1 pass, bp  
 ! ndepth=2: subtraction, 3 passes, bp+osd (no subtract refinement) 
 ! ndepth=3: subtraction, 3 passes, bp+osd
+! IC8TEM-Claude (9/12, voce 1 «FT8 piu' decodifiche deboli e piu' leggero»): con ndepth=3 le passate 3 e 4
+! scendono alla soglia 1,1 (era 1,3 e solo 3 passate). Per pagarle: se la passata prima non ha sottratto
+! nulla il residuo e' identico, quindi i candidati sopra la sua soglia darebbero lo stesso esito e si saltano
+! (sync8 da' gli stessi candidati sopra 1,3 con qualsiasi soglia piu' bassa); con la stessa soglia si salta
+! l'intera passata. Banco in docs/COMMIT-MANCANTI.md, voce 1.
     npass=3
     imetric=1
     if(ndepth.eq.1) npass=2
+    if(ndepth.eq.3) npass=4
+    lsame=.false.
+    syncprev=99.
     do ipass=1,npass
       newdat=.true.
       syncmin=1.3
@@ -284,18 +295,24 @@ contains
         imetric=2
 !        if(ndecodes.eq.0) imetric=2 
         lsubtract=.true.
-      elseif(ipass.eq.3) then
+      elseif(ipass.ge.3) then
         imetric=2
 !        if((ndecodes-n2).eq.0) cycle
         if(ndecodes.eq.0) cycle
         lsubtract=.true. 
       endif 
+      if(ipass.ge.3 .and. ndepth.eq.3) syncmin=1.1
+      lsame=.false.
+      if(ipass.ge.3 .and. allocated(dd_prev)) lsame=all(dd.eq.dd_prev)
+      if(lsame .and. syncmin.ge.syncprev) exit
+      if(ipass.ge.2 .and. ipass.lt.npass) dd_prev=dd
       call timer('sync8   ',0)
       maxc=MAXCAND
       call sync8(dd,NPTS,ifa,ifb,syncmin,nfqso,maxc,candidate,ncand,sbase)
       call timer('sync8   ',1)
       do icand=1,ncand
         sync=candidate(3,icand)
+        if(lsame .and. sync.ge.syncprev) cycle   ! voce 1: gia' provato sullo stesso residuo
         f1=candidate(1,icand)
         xdt=candidate(2,icand)
         xbase=10.0**(0.1*(sbase(nint(f1/3.125))-40.0))
@@ -337,6 +354,7 @@ contains
         if(.not.ldiskdat .and. nzhsym.eq.41 .and.                        &
              tseq.ge.13.4d0) go to 800                 !Bail out before done
       enddo  ! icand
+      syncprev=syncmin
    enddo  ! ipass
 
 800 ndec_early=0
