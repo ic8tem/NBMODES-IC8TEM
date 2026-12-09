@@ -13,6 +13,8 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
+#include "widgets/NbmPskConfirm.hpp"
+#include "widgets/NbmApPskQuery.hpp"
 #include "Decoder/DecoderAnnotations.hpp"
 #include "widegraph.h"
 #include <QCoreApplication>
@@ -411,7 +413,19 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
           auto const f = parseDecodedMessage (msg);
           DecodedText const snrDt {l};
           if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign () && snrDt.snr () <= -20)
-            m_nbmPskVal->request (f.sender);
+            {
+              // IC8TEM-Claude (9/12, voce 12): mittente gia' nell'elenco PSKReporter fresco della banda (risposta
+              // del filtro a priori): confermata subito, nessuna richiesta in piu' per nominativo
+              auto const band = nbm::ApPskQuery::bandKey (apCtx.periodFrequency, apCtx.mode);
+              if (nbm::pskConfirmCache ().confirmed (f.sender, band, QDateTime::currentMSecsSinceEpoch ()))
+                {
+                  nbm::pskValidated ().insert (f.sender.toUpper ());
+                  LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": " << f.sender.toStdString ()
+                            << " confermato dall'elenco PSKReporter della banda, nessuna richiesta");
+                }
+              else
+                m_nbmPskVal->request (f.sender);
+            }
         }
       // stessa riga del decoder con la marca "(L)" (tardiva) nella colonna delle sigle a priori (6/12, IC8TEM):
       // Attivita' di banda e ALL.TXT; il doppio clic la riconosce come le altre righe

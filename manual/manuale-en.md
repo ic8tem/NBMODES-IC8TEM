@@ -222,7 +222,8 @@ A-priori decodes (marked a1…a9, q1…q3) are the weakest but also the most at 
 
 - holds AP decodes weaker than the threshold (by default −22 dB) and writes them only to ALL.TXT;
 - shows them with the **[PSK]** mark when the sender is active on PSK Reporter in the last 5 minutes, or **[RIP]** when the same message comes back in a later period;
-- **always shows at once** the messages for you from the station you are in QSO with.
+- **always shows at once** the messages for you from the station you are in QSO with;
+- the same PSK Reporter answer (no extra request) also confirms the a-priori decodes of the **wide band** (before only the repetition) and the weak lines of the **late phase** (≤ −20 dB), always and only as a confirmation: a sender that is missing is never discarded for that. With `--test-mode` the program sends no spots to PSK Reporter.
 
 From 50 MHz up the filter is off by default («Also from 50 MHz up» box). The benchmark window shows statistics and lets you show held lines by hand (**[MAN]** mark, never passed to the auto-sequence) or trust a sender for the session.
 

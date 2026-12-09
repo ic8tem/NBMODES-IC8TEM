@@ -223,7 +223,8 @@ Le decodifiche a priori (segnate a1…a9, q1…q3) sono le più deboli ma anche 
 
 - trattiene le decodifiche AP più deboli della soglia (di serie −22 dB) e le scrive solo in ALL.TXT;
 - le mostra con la marca **[PSK]** quando il mittente risulta attivo su PSK Reporter negli ultimi 5 minuti, o **[RIP]** quando lo stesso messaggio torna in un periodo successivo;
-- mostra **sempre subito** i messaggi per te della stazione con cui sei in QSO.
+- mostra **sempre subito** i messaggi per te della stazione con cui sei in QSO;
+- la stessa risposta di PSK Reporter (nessuna richiesta in più) conferma anche le a priori della **banda larga** (prima solo la ripetizione) e le righe deboli della **fase tardiva** (≤ −20 dB), sempre e solo come conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
 
 Da 50 MHz in su il filtro è spento di serie (casella «Anche dai 50 MHz in su»). La finestra Benchmark mostra le statistiche e permette di mostrare a mano le righe trattenute (marca **[MAN]**, mai passate all'auto-sequenza) o di fidarsi di un mittente per la sessione.
 

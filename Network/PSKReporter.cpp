@@ -19,6 +19,7 @@
 #include <QTimer>
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
 #include <QRandomGenerator>
+#include <QStandardPaths>
 #endif
 
 #include "Logger.hpp"
@@ -366,6 +367,8 @@ bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Ra
                                      , QString const& mode, int snr, QDateTime qSpotTime)
 {
   LOG_LOG_LOCATION (m_->logger_, trace, "call: " << qPrintable (call) << " grid: " << qPrintable (grid) << " freq: " << freq << " mode: " << qPrintable (mode) << " snr: " << snr);
+  // IC8TEM-Claude (9/12, voce 12): con --test-mode niente spot a PSK Reporter (ne' collegamento)
+  if (QStandardPaths::isTestModeEnabled ()) return false;
   m_->check_connection ();
   // remove any earlier spots of this call to reduce pskreporter load
 #ifdef DEBUGPSK
@@ -422,6 +425,7 @@ bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Ra
 void PSKReporter::sendReport (bool last)
 {
   LOG_LOG_LOCATION (m_->logger_, trace, "last: " << last);
+  if (QStandardPaths::isTestModeEnabled ()) return;   // IC8TEM-Claude (9/12, voce 12): --test-mode, niente spot
   m_->check_connection ();
   if (m_->socket_ && QAbstractSocket::ConnectedState == m_->socket_->state ())
     {

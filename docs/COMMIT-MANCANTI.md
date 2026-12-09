@@ -273,7 +273,7 @@ e, dove serve, sul PC vecchio).
 | 9 | MSK144: ping in WAV, rinuncia QSO random, decoder automatici, display MS, mai medie | lunga | `widgets/mainwindow.cpp` `fastSink`/`nbmFastDecodeLine`, `widgets/NbmPingDisplay.*`, `lib/mskrtd.f90` |
 | 10 | FSK441: periodo, auto-sequenza IARU con rete, soglia bassa, testo parziale — auto-sequenza IARU, messaggi, rapporto e log scritti 8/12 (ramo `v10-fsk441`, proposte 1-4 della voce 78); restano periodo, soglia, testo parziale e rete | lunga | `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp`, `widgets/mainwindow.cpp` `genStdMsgs` |
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
-| 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
+| 12 | PSK Reporter come conferma delle decodifiche, allargato — scritta 9/12 sul ramo `v12-pskr` (archivio comune `NbmPskConfirm`, banda larga e fase tardiva; prove con risposte finte), da provare in aria | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
 | 22 | ~~T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5~~ FATTA 8/12 (cloud-claude): righe doppie (7/12) + campo Frequenze che capisce «7.074.000», «14074 kHz», «18.100MHz», «21074000», «24,915», «28.074FT4» e dice cosa non ha capito (log 5/12: 5 scritte, 4 accettate, fuori banda 0) — **in compilazione** | breve | `widgets/NbmWideModes.hpp` `parseDials`, `widgets/NbmWideWatch.cpp` |
 | 23 | ~~#12 riconoscitore MS a priori~~ FATTA 8/12 (ramo locale `v23-ms-priori`): pezzi FSK441/JTMS completati «?IC8TEM», righe MS dubbie grigie con «?» senza auto-sequenza; banco: vere grigie 0-0,7%, rumore grigio 89-94% — **da provare in aria** | lunga | `widgets/NbmMsPriori.*`, `widgets/mainwindow_mspriori.cpp`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`, `widgets/displaytext.cpp` |
@@ -711,6 +711,22 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Prova senza trasmettere**: `tests/unit/common/test_nbm_ap_filter.cpp` con risposte PSK finte; finestra Benchmark
   sui WAV.
 - **Dimensione**: media.
+- **Fatto (9/12, ramo `v12-pskr`)**: `widgets/NbmPskConfirm.*` (nuovo): archivio comune delle risposte PSKReporter per
+  banda (`pskConfirmCache`), alimentato dalle risposte (e dagli errori) che il filtro a priori riceve gia'
+  (`ApFilterService`, `widgets/NbmApBenchmark.cpp`): **nessuna richiesta di rete in piu'**, limite comune invariato.
+  Esiti: confermato, non nell'elenco, elenco troncato, elenco vecchio (> 5 min), nessun dato, rete assente, mittente
+  non verificabile. Usi nuovi, sempre e solo conferma:
+  - banda larga (`widgets/NbmMshvEngine.cpp`, decoder MSHV FT8/FT4 della banda larga e del secondo canale):
+    `apWidePass` = ripetizione come prima, oppure mittente nell'elenco fresco della banda (canali vicini dello stesso
+    modo entro 5 kHz); le "a7" mai; riga "AP-filtro: MSHV ... confermata (X attivo su PSKReporter)" nel verboso;
+  - fase tardiva sotto la soglia (`widgets/mainwindow_late.cpp`, righe <= -20 dB): mittente gia' nell'elenco fresco
+    della banda -> confermato subito (`pskValidated`) senza accodare la richiesta per nominativo di `PskValidate`;
+  - `Network/PSKReporter.cpp`: con `--test-mode` niente spot ne' collegamento a PSK Reporter.
+  Prove: `tests/unit/common/test_nbm_ap_filter.cpp` (`pskConfirmFromFakeAnswer`, `pskConfirmPartialAndEmpty`,
+  `pskConfirmNetworkDown`, `widePassConfirmsByPsk`, `sharedCacheIsOne`): risposte XML finte in stringa; conferma,
+  mancata conferma, dati vecchi, rete assente; niente rete. Nessuna stringa nuova visibile (solo registro).
+  Resta: prova in aria (banda larga accesa sulla stessa banda della radio) e, se serve, richieste PSK anche per le
+  bande della sola banda larga (oggi solo la banda della radio, per non superare il limite).
 
 ### 13. Banda larga + TCI sullo stesso canale, con rete che osserva e corregge
 - **Decisione di IC8TEM**: «la rete OSSERVA (campioni in arrivo, stato del TCI, errori) e CORREGGE DA SOLA; … solo azioni

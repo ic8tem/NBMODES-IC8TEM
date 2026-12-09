@@ -2,6 +2,7 @@
 // IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter (esempi in scatola) e macchina
 // a stati trattenuta/confermata/dubbia con un orologio finto. Niente decoder, rete o finestre.
 #include "widgets/NbmApFilter.hpp"
+#include "widgets/NbmPskConfirm.hpp"
 
 #include <QtTest>
 
@@ -48,6 +49,19 @@ namespace
     "  <receptionReport receiverCallsign=\"GM0UDL\" receiverLocator=\"IO77vo\" senderCallsign=\"F4MAK\" senderLocator=\"JN18TV\" "
     "frequency=\"14076247\" flowStartSeconds=\"1796462181\" mode=\"FT8\" sNR=\"-10\" />\n"
     "</receptionReports>\n"};
+}
+
+namespace
+{
+  // IC8TEM-Claude (9/12, voce 12): risposta PSKReporter finta (stringa) -> insieme dei mittenti
+  QSet<QString> fakeAnswer (QByteArray const& xml)
+  {
+    ApPskParser p;
+    p.reset ();
+    p.feed (xml);
+    p.finish ();
+    return p.ok () ? p.senders () : QSet<QString> {};
+  }
 }
 
 class TestNbmApFilter : public QObject
@@ -633,6 +647,116 @@ private slots:
     // a7: mai, nemmeno dopo una normale
     QVERIFY (g.pass ("14074000|FT8", "CQ W1AW FN31", {}, "120000", 15, t));
     QVERIFY (!g.pass ("14074000|FT8", "CQ W1AW FN31", "a7", "120030", 15, t + 30000));
+  }
+  // ---- IC8TEM-Claude (9/12, voce 12): archivio comune PSKReporter, solo conferma. Risposte finte, niente rete.
+  void pskConfirmFromFakeAnswer ()
+  {
+    PskConfirmCache c;
+    qint64 const t = 5000000;
+    QCOMPARE (c.verdict ("F4MAK", kBand, t), PskVerdict::NoData);
+    c.noteAnswer (kBand, fakeAnswer (kXml), t);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 1000), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("f4mak", kBand, t + 1000), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("II2ZME", kBand, t + 1000), PskVerdict::Confirmed);       // base di II2ZME/9
+    QCOMPARE (c.verdict ("EA8/5B4ATR", kBand, t + 1000), PskVerdict::Confirmed);   // con prefisso
+    QCOMPARE (c.verdict ("K5TR", kBand, t + 1000), PskVerdict::NotListed);         // solo ricevitore: non conferma
+    QCOMPARE (c.verdict ("K1ABC", kBand, t + 1000), PskVerdict::NotListed);
+    QCOMPARE (c.verdict ("F4MAK", QStringLiteral ("FT8 7074"), t + 1000), PskVerdict::NoData);   // altra banda
+    // canale vicino della banda larga (stesso modo, entro 5 kHz): stesso elenco; piu' lontano o altro modo: no
+    QCOMPARE (c.verdict ("F4MAK", QStringLiteral ("FT8 14076"), t + 1000), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("K1ABC", QStringLiteral ("FT8 14071"), t + 1000), PskVerdict::NotListed);
+    QCOMPARE (c.verdict ("F4MAK", QStringLiteral ("FT8 14080"), t + 1000), PskVerdict::NoData);
+    QCOMPARE (c.verdict ("F4MAK", QStringLiteral ("FT4 14074"), t + 1000), PskVerdict::NoData);
+    QCOMPARE (c.verdict ("F4MAK", QStringLiteral ("FT8"), t + 1000), PskVerdict::NoData);
+    QCOMPARE (c.verdict ("<...>", kBand, t + 1000), PskVerdict::Unverifiable);
+    QCOMPARE (c.verdict ({}, kBand, t + 1000), PskVerdict::Unverifiable);
+    // dati vecchi: oltre 5 minuti non conferma piu'
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + PskConfirmCache::kFreshMs), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + PskConfirmCache::kFreshMs + 1), PskVerdict::Stale);
+    // risposta piu' vecchia arrivata dopo: ignorata
+    c.noteAnswer (kBand, {QStringLiteral ("K1ABC")}, t - 1000);
+    QCOMPARE (c.verdict ("K1ABC", kBand, t + 1000), PskVerdict::NotListed);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 1000), PskVerdict::Confirmed);
+  }
+
+  void pskConfirmPartialAndEmpty ()
+  {
+    PskConfirmCache c;
+    qint64 const t = 5000000;
+    c.noteAnswer (kBand, fakeAnswer (kXml), t, false);   // elenco troncato dal server
+    QCOMPARE (c.verdict ("F4MAK", kBand, t), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("K1ABC", kBand, t), PskVerdict::Partial);
+    // risposta vuota (nessun rapporto) e risposta non valida: nessuno confermato
+    c.noteAnswer (kBand, fakeAnswer ("<?xml version=\"1.0\"?>\n<receptionReports>\n</receptionReports>\n"), t + 1000);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 2000), PskVerdict::NotListed);
+    c.noteAnswer (kBand, fakeAnswer ("<html><body>Too many requests</body></html>"), t + 3000);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 4000), PskVerdict::NotListed);
+  }
+
+  void pskConfirmNetworkDown ()
+  {
+    PskConfirmCache c;
+    qint64 const t = 5000000;
+    c.noteFailed (kBand, t);                     // rete assente, nessun dato
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 1000), PskVerdict::NetworkDown);
+    c.noteAnswer (kBand, fakeAnswer (kXml), t + 2000);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 3000), PskVerdict::Confirmed);
+    // la rete cade dopo: l'elenco fresco vale ancora fino alla scadenza, chi manca resta non confermato
+    c.noteFailed (kBand, t + 60000);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 61000), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("K1ABC", kBand, t + 61000), PskVerdict::NetworkDown);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 2000 + PskConfirmCache::kFreshMs + 1), PskVerdict::NetworkDown);
+    // una risposta nuova cancella il guasto
+    c.noteAnswer (kBand, {QStringLiteral ("K1ABC")}, t + 120000);
+    QCOMPARE (c.verdict ("K1ABC", kBand, t + 121000), PskVerdict::Confirmed);
+    QCOMPARE (c.verdict ("F4MAK", kBand, t + 121000), PskVerdict::NotListed);
+  }
+
+  void widePassConfirmsByPsk ()
+  {
+    PskConfirmCache c;
+    ApRepeatGate g;
+    qint64 const t = 5000000;
+    QString const sc = QStringLiteral ("14074000|FT8");
+    QString why;
+    // niente dati: come prima, la prima a priori non passa
+    QVERIFY (!apWidePass (g, c, sc, "CQ F4MAK JN18", "a1", "120000", 15, kBand, t, &why));
+    QVERIFY (why.contains ("nessun elenco"));
+    // elenco fresco con il mittente: passa al primo periodo
+    c.noteAnswer (kBand, fakeAnswer (kXml), t);
+    QVERIFY (apWidePass (g, c, sc, "CQ 5B4ATR KM64", "a1", "120015", 15, kBand, t + 1000, &why));
+    QVERIFY (why.contains ("PSKReporter"));
+    QVERIFY (apWidePass (g, c, sc, "IC8TEM F4MAK -18", "a2", "120015", 15, kBand, t + 1000, &why));
+    // mittente assente: no (conferma, mai il contrario); a7: mai, anche se attivo
+    QVERIFY (!apWidePass (g, c, sc, "CQ K1ABC FN42", "a1", "120015", 15, kBand, t + 1000, &why));
+    QVERIFY (!apWidePass (g, c, sc, "CQ F4MAK JN18", "a7", "120030", 15, kBand, t + 2000, &why));
+    QCOMPARE (why, QStringLiteral ("a7, mai"));
+    // mittente <...>: no
+    QVERIFY (!apWidePass (g, c, sc, "<...> IC8TEM JN70", "a2", "120015", 15, kBand, t + 1000, &why));
+    // altra banda o elenco vecchio: no
+    QVERIFY (!apWidePass (g, c, "7074000|FT8", "CQ F4MAK JN18", "a1", "120015", 15, QStringLiteral ("FT8 7074"), t + 1000, &why));
+    QVERIFY (!apWidePass (g, c, sc, "CQ II2ZME JN62", "a1", "121000", 15, kBand, t + PskConfirmCache::kFreshMs + 5000, &why));
+    QVERIFY (why.contains ("vecchio"));
+    // rete assente e niente elenco: resta la ripetizione
+    PskConfirmCache down;
+    down.noteFailed (kBand, t);
+    ApRepeatGate g2;
+    QVERIFY (!apWidePass (g2, down, sc, "CQ F4MAK JN18", "a1", "120000", 15, kBand, t, &why));
+    QVERIFY (why.contains ("non raggiungibile"));
+    QVERIFY (apWidePass (g2, down, sc, "CQ F4MAK JN18", "a1", "120030", 15, kBand, t + 30000, &why));
+    QVERIFY (why.contains ("ripetuta"));
+    // righe normali passano sempre
+    QVERIFY (apWidePass (g2, down, sc, "CQ K1ABC FN42", {}, "120030", 15, kBand, t + 30000, &why));
+  }
+
+  void sharedCacheIsOne ()
+  {
+    pskConfirmCache ().clear ();
+    pskConfirmCache ().noteAnswer (kBand, {QStringLiteral ("K1ABC")}, 1000);
+    QVERIFY (pskConfirmCache ().confirmed ("K1ABC", kBand, 2000));
+    QCOMPARE (pskConfirmCache ().bands (), 1);
+    pskConfirmCache ().clear ();
+    QCOMPARE (pskConfirmCache ().bands (), 0);
   }
 };
 
