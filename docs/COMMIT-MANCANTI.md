@@ -1,5 +1,24 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Dopo la 1.7.0 (9/12 sera): stato per ripartire
+
+**1.7.0 consegnata** alle 15.49: `installer/NBMODES-IC8TEM-1.7.0-windows-x64-setup.exe`, SHA-256 d7adae29aaa5bb60c3c7774a5b12dc18d54b769feeaebde66150a51572311faa, sorgente lavoro-locale e134a447c (con la correzione 13 cm per IU8RYQ). Prove: 220/225; le 5 rosse (frequency_editors, operating_band, displaytext::callsMeStripFitsNarrowView, compact_controls e _scaled) lo erano già prima (virgola italiana, font in offscreen).
+
+**Rami pronti per la prossima versione** (non uniti, niente push):
+- `v89-voci`: ottimizzazioni CPU v34/v7/v66/v6/v40/v4/v90 + MSHV al primo uso (e1cf38392, 119f9bca7) + onda TX al primo uso (b31ff9f83); privata 615 -> 215 MB, exe 420 -> 62 MB; contiene già lavoro-locale e134a447c; prove verdi. Tabelle in `v89-risorse` (c8609f88c).
+- `v91-tci-agc` 575c1c4dd: AGC automatico via TCI (spunta, spento di serie); non provato con SunSDR vera.
+- `v92-qo100-offset` 31a03069f: frequenza decodificata sotto zero = non nota (non si avvolge). Il caso IU8RYQ era l offset +1967 con il segno sbagliato.
+- `v94-primo-avvio-istanze` 00ecb0167: promemoria multi-istanza nel benvenuto (non visto a schermo).
+- `v45-lingue` 155a35db6: 37 lingue, destra-sinistra, «160 m» in arabo.
+- `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
+- `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
+
+**In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 93 MSK144 di IC8FAX senza decodifiche (`v93-msk144-rt`, cartelle src-v93ms / wsjtx-build-v93ms); voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
+
+**Già nella 1.7.0, solo da provare in aria**: voci 73, 74, 78 (FSK441 blocco 1-4), 81.
+
+**Da fare**: vista compatta (prima riga di Frequenza RX tagliata a metà, Tx1-Tx6 troppo strette, fascia a 960 px); aiuto sul segno dell offset transverter; correggere le 5 prove che dipendono dalla virgola italiana / dai font.
+
 ## 1.7.0 (9/12, ore 13, IC8TEM: «per le 14 vorrei una nuova versione; se hai modifiche impattanti facciamo 1.7»)
 
 **Unite** in lavoro-locale (compilate, prove passate, prova a vista in --test-mode): voci 89 (CPU/RAM: riquadro rosso, attesa del decoder, aggancio NBM_TEST_WAVSTART), 88 (fumetti a capo), 1 (FT8 3ª passata), 53 (solo banco: il decoder FT4 di JTDX NON entra, perde decodifiche), 48 (banco ripulito, v48-banco-2), 8 (striscia «chi mi chiama»), 10 (FSK441 da file), 60 O4 (Vol RX −60 dB), 60c (compatta 1366×768), 19 (Airscatter: prefiltro e cache), 2 (orologio: traduzioni, due righe), 56 (fumetto data), 12 (PSK Reporter), 6 (Wanted), 4 (risposte al CQ), 7 (Hound automatico), 66 (info nominativo), 40 («Mi chiama» nel riquadro TX, variante A), 36 (TCI, in parte), 47 (Potenza via CAT), 50 (NB smart), 34 (DXCC/ATNO dal log locale), 45 (lingue: qtbase e 8 lingue nuove, in parte), 87 (stringhe senza tr()), 39 (Impostazioni), 58 (PKGBUILD Arch: NON provati, serve un push e il workflow su GitHub, decide IC8TEM); fascia compatta adattiva (NbmCompactBarFit).
