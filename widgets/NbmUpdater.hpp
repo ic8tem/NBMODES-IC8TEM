@@ -58,6 +58,7 @@ namespace nbm
   private:
     void setStatus (QString const&);
     void onReleases (QNetworkReply *);
+    void onReleaseList (QByteArray const& json, bool fake);   // fake: elenco di prova, niente scaricamento
     void download (QString const& url, QString const& version, QString const& digest, int hops = 0);
     void onPackage (QNetworkReply *, QString const& version, QString const& digest);
     QString stagingRoot () const;

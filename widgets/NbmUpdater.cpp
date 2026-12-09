@@ -117,6 +117,24 @@ namespace nbm
 
   void Updater::checkNow (bool manual)
   {
+    // IC8TEM-Claude (9/12, voce 29 provata): solo con --test-mode, NBM_UPDATE_RELEASES_FILE indica un file JSON
+    // come la risposta di GitHub (/releases): niente rete, niente scaricamento, si mostra solo la scelta
+    auto const fakeList = qEnvironmentVariable ("NBM_UPDATE_RELEASES_FILE");
+    if (QStandardPaths::isTestModeEnabled () && !fakeList.isEmpty ())
+      {
+        if (busy_) return;
+        QFile f {fakeList};
+        if (!f.open (QIODevice::ReadOnly))
+          {
+            setStatus (QCoreApplication::translate ("MainWindow", "Test: release list %1 not readable").arg (QDir::toNativeSeparators (fakeList)));
+            return;
+          }
+        busy_ = true;
+        manual_ = manual;
+        LOG_INFO ("AGGIORNAMENTO (prova): elenco delle release da " << QDir::toNativeSeparators (fakeList).toStdString ());
+        onReleaseList (f.readAll (), true);
+        return;
+      }
 #ifndef Q_OS_WIN
     Q_UNUSED (manual);
     return;
@@ -153,33 +171,19 @@ namespace nbm
         return;
       }
     if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
+    onReleaseList (reply->readAll (), false);
+  }
+
+  void Updater::onReleaseList (QByteArray const& json, bool fake)
+  {
     QString const chan = channel ();
     bool const collaudo = chan != "stabile";   // collaudo e sviluppo vedono anche le bozze (serve il token)
     bool const haveToken = !token ().isEmpty ();
     auto const failed = settings_->value ("NBM/Update/Failed").toStringList ();
-    QString bestVersion, bestUrl, bestDigest;
-    int drafts = 0;
-    for (auto const& v : QJsonDocument::fromJson (reply->readAll ()).array ())
-      {
-        auto const r = v.toObject ();
-        bool const draft = r["draft"].toBool ();
-        bool const pre = r["prerelease"].toBool ();
-        if (draft) ++drafts;
-        QString version = r["tag_name"].toString ();
-        if (version.startsWith ('v')) version.remove (0, 1);
-        // voce 29: canale (stabile / collaudo / sviluppo) e suffisso in version::channelAccepts
-        if (version.isEmpty () || !version::channelAccepts (chan, current_, version, draft, pre) || failed.contains (version)) continue;
-        if (compareVersions (version, current_) <= 0) continue;
-        if (!bestVersion.isEmpty () && compareVersions (version, bestVersion) <= 0) continue;
-        for (auto const& a : r["assets"].toArray ())
-          {
-            auto const asset = a.toObject ();
-            if (!asset["name"].toString ().endsWith (".nbmpkg")) continue;
-            bestVersion = version;
-            bestUrl = asset["url"].toString ();
-            bestDigest = asset["digest"].toString ();
-          }
-      }
+    // voce 29: canale (stabile / collaudo / sviluppo), suffisso e ordine in version::pickRelease (provata da sola)
+    auto const pick = version::pickRelease (json, chan, current_, failed);
+    QString const bestVersion = pick.version, bestUrl = pick.url, bestDigest = pick.digest;
+    int const drafts = pick.drafts;
     if (bestVersion.isEmpty ())
       {
         busy_ = false;
@@ -193,6 +197,13 @@ namespace nbm
       {
         busy_ = false;
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (bestVersion));
+        return;
+      }
+    if (fake)
+      {
+        busy_ = false;
+        LOG_INFO ("AGGIORNAMENTO (prova): sarebbe scaricata la " << bestVersion.toStdString () << " (canale " << chan.toStdString () << ")");
+        setStatus (QCoreApplication::translate ("MainWindow", "Test: version %1 would be downloaded (channel %2)").arg (bestVersion, chan));
         return;
       }
     LOG_INFO ("AGGIORNAMENTO: trovata la " << bestVersion.toStdString () << ", la scarico");

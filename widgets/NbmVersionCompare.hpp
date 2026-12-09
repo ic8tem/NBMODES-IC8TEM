@@ -6,6 +6,10 @@
 #ifndef NBM_VERSION_COMPARE_HPP
 #define NBM_VERSION_COMPARE_HPP
 
+#include <QByteArray>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QList>
 #include <QRegularExpression>
 #include <QString>
@@ -22,7 +26,16 @@ namespace nbm
       int rcNum {0};
       QString rcLetters;
       QString suffix;
+      bool dev {false};    // voce 29: suffisso che finisce con -dev o -devN
+      int devNum {0};      // N di -devN (0 per -dev)
     };
+
+    // IC8TEM-Claude (9/12, voce 29 provata): "-dev", "-dev1", "-local-dev2" (maiuscole o minuscole)
+    inline QRegularExpression const& devRe ()
+    {
+      static QRegularExpression const re {"-dev(\\d*)$", QRegularExpression::CaseInsensitiveOption};
+      return re;
+    }
 
     // "v1.0.4-rc5d-h5" -> base {1,0,4}, rc 5, lettere "d", suffisso "-h5"
     // "1.3.32-local"   -> base {1,3,32}, suffisso "-local"
@@ -48,10 +61,19 @@ namespace nbm
         {
           p.suffix = "-" + rest;
         }
+      auto const d = devRe ().match (p.suffix);
+      if (d.hasMatch ())
+        {
+          p.dev = true;
+          p.devNum = d.captured (1).toInt ();
+        }
       return p;
     }
 
-    // <0, 0, >0; il suffisso (-h5, -local...) non conta nell'ordine
+    // <0, 0, >0; il suffisso (-h5, -local...) non conta nell'ordine, tranne -dev:
+    // IC8TEM-Claude (9/12, voce 29 provata): a parita' di versione e rc la -dev viene prima (1.6.0-dev1 < 1.6.0,
+    // 1.6.0-rc2-dev < 1.6.0-rc2) e le -devN vanno in ordine (-dev < -dev1 < -dev2). Prima 1.6.0-dev1, -dev2 e
+    // 1.6.0 erano uguali: la build di sviluppo non vedeva mai la -dev2 dopo la -dev1 della stessa versione.
     inline int compare (QString const& a, QString const& b)
     {
       auto const pa = parse (a), pb = parse (b);
@@ -61,24 +83,32 @@ namespace nbm
           if (x != y) return x < y ? -1 : 1;
         }
       if (pa.hasRc != pb.hasRc) return pa.hasRc ? -1 : 1;   // la versione finale viene dopo le rc
-      if (!pa.hasRc) return 0;
-      if (pa.rcNum != pb.rcNum) return pa.rcNum < pb.rcNum ? -1 : 1;
-      // lettere: "z" < "aa"
-      if (pa.rcLetters.size () != pb.rcLetters.size ()) return pa.rcLetters.size () < pb.rcLetters.size () ? -1 : 1;
-      return QString::compare (pa.rcLetters, pb.rcLetters);
+      if (pa.hasRc)
+        {
+          if (pa.rcNum != pb.rcNum) return pa.rcNum < pb.rcNum ? -1 : 1;
+          // lettere: "z" < "aa"
+          if (pa.rcLetters.size () != pb.rcLetters.size ()) return pa.rcLetters.size () < pb.rcLetters.size () ? -1 : 1;
+          int const l = QString::compare (pa.rcLetters, pb.rcLetters);
+          if (l) return l < 0 ? -1 : 1;
+        }
+      if (pa.dev != pb.dev) return pa.dev ? -1 : 1;
+      if (pa.devNum != pb.devNum) return pa.devNum < pb.devNum ? -1 : 1;
+      return 0;
     }
 
     inline QString suffixOf (QString const& v) {return parse (v).suffix;}
 
     // IC8TEM-Claude (8/12, voce 29 / V2, decisione IC8TEM: «canale sviluppo»): le release del canale
     // «sviluppo» hanno il suffisso che finisce con -dev (1.5.1-dev, 1.5.1-rc2-dev, 1.5.1-rc2-local-dev).
-    inline bool isDev (QString const& v) {return suffixOf (v).endsWith ("-dev", Qt::CaseInsensitive);}
+    // IC8TEM-Claude (9/12): anche -devN (1.6.0-dev1), prima ignorate dal canale sviluppo
+    inline bool isDev (QString const& v) {return parse (v).dev;}
 
-    // suffisso senza il -dev finale: "-local-dev" -> "-local", "-dev" -> ""
+    // suffisso senza il -dev finale: "-local-dev" -> "-local", "-dev2" -> ""
     inline QString channelSuffix (QString const& v)
     {
       auto s = suffixOf (v);
-      if (s.endsWith ("-dev", Qt::CaseInsensitive)) s.chop (4);
+      auto const d = devRe ().match (s);
+      if (d.hasMatch ()) s.chop (d.capturedLength (0));
       return s;
     }
 
@@ -93,6 +123,43 @@ namespace nbm
       if (channel == QLatin1String {"stabile"} && (draft || pre)) return false;
       if (isDev (tag) != dev) return false;
       return channelSuffix (tag) == channelSuffix (current);
+    }
+
+    // IC8TEM-Claude (9/12, voce 29 provata senza release vere): la scelta della release dall'elenco
+    // dell'API GitHub (/releases) tolta da Updater::onReleases, cosi' la prova le da' un JSON finto.
+    struct Pick
+    {
+      QString version;     // vuoto = niente di nuovo
+      QString url;
+      QString digest;
+      int drafts {0};
+    };
+
+    inline Pick pickRelease (QByteArray const& json, QString const& channel, QString const& current,
+                             QStringList const& failed = {})
+    {
+      Pick best;
+      for (auto const& v : QJsonDocument::fromJson (json).array ())
+        {
+          auto const r = v.toObject ();
+          bool const draft = r["draft"].toBool ();
+          bool const pre = r["prerelease"].toBool ();
+          if (draft) ++best.drafts;
+          QString version = r["tag_name"].toString ();
+          if (version.startsWith ('v')) version.remove (0, 1);
+          if (version.isEmpty () || !channelAccepts (channel, current, version, draft, pre) || failed.contains (version)) continue;
+          if (compare (version, current) <= 0) continue;
+          if (!best.version.isEmpty () && compare (version, best.version) <= 0) continue;
+          for (auto const& a : r["assets"].toArray ())
+            {
+              auto const asset = a.toObject ();
+              if (!asset["name"].toString ().endsWith (".nbmpkg")) continue;
+              best.version = version;
+              best.url = asset["url"].toString ();
+              best.digest = asset["digest"].toString ();
+            }
+        }
+      return best;
     }
   }
 }

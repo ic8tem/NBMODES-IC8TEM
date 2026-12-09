@@ -232,6 +232,8 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 28 | ~~V1 impostazioni che non perdono chiavi (verifica)~~ FATTA 7/12 (`test_nbm_settings_keep_keys`) — **in compilazione 8/12** | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
 | 29 | ~~V2 controllo aggiornamenti come VU2CPL~~ FATTA 8/12 (1cdaedc + ramo locale `v29-aggiornamenti`): IC8TEM ha scelto il **canale «sviluppo»**: opzione CMake `NBM_SVILUPPO` (marca «sviluppo»), queste build si aggiornano solo dalle release `-dev` e le altre non le vedono mai; prova `test_nbm_version_compare` (dev_releases, channels) | breve | `widgets/NbmUpdater.cpp`, `widgets/NbmVersionCompare.hpp` |
 | 31 | ~~V5 riconnessione ogni 5 s e controllo dell'audio della scheda~~ FATTA 9/12 (ramo locale `v31-riconnessione`): CAT e scheda audio ripartono da soli ogni 5 s senza finestre (mai in TX), stato nella riga Radio/Audio del riquadro Stato e nel registro, link Impostazioni e «Trova impostazioni CAT» nel riquadro rosso; prova `test_nbm_reconnect`; collaudo a vista CAT con laytest-v31 (porta locale vuota), audio solo con la prova | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
+| 29 | ~~V2 controllo aggiornamenti come VU2CPL~~ FATTA 8/12 (1cdaedc + ramo locale `v29-aggiornamenti`): IC8TEM ha scelto il **canale «sviluppo»**: opzione CMake `NBM_SVILUPPO` (marca «sviluppo»), queste build si aggiornano solo dalle release `-dev` e le altre non le vedono mai; prova `test_nbm_version_compare` (dev_releases, channels). **Provata 9/12** (anche a vista) senza release vere (ramo locale `v29b-aggiorna`): corrette le `-devN` (`1.6.0-dev1` non era -dev e valeva quanto `1.6.0`), scelta della release su JSON finto (`pick`), elenco finto con `--test-mode` + `NBM_UPDATE_RELEASES_FILE` | breve | `widgets/NbmUpdater.cpp`, `widgets/NbmVersionCompare.hpp` |
+| 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
@@ -989,8 +991,26 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   - Il controllo automatico resta come per le altre build (90 s, poi 30 min, 60 min dopo un errore; spento in
     `--test-mode`). Le build delle sessioni (senza l'opzione) non cambiano.
   - Prova: `test_nbm_version_compare` → `dev_releases` e `channels` (17 casi stabile/collaudo/sviluppo).
-  - Per pubblicare una build di sviluppo: compilare con `-DNBM_SVILUPPO=ON` e versione con `-dev`, release GitHub
-    con tag `v<versione>-dev` e il `.nbmpkg` allegato.
+  - Per pubblicare una build di sviluppo: compilare con `-DNBM_SVILUPPO=ON` e versione con `-dev` o `-devN`, release
+    GitHub con tag `v<versione>-dev` (o `-dev2`, `-dev3`...) e il `.nbmpkg` allegato.
+  - **PROVATA 9/12** (ramo locale `v29b-aggiorna`, nessuna release creata, nessuna richiesta a GitHub):
+    - Difetto trovato e corretto: `1.6.0-dev1` non era riconosciuta come -dev (il canale sviluppo la ignorava) e
+      `1.6.0-dev1`, `-dev2` e `1.6.0` valevano uguali (dopo la -dev1 la -dev2 della stessa versione non arrivava mai).
+      Ora a parita' di versione e rc la -dev viene prima: `1.5.1 < 1.6.0-dev1 < 1.6.0`, `-dev < -dev1 < -dev2 < -dev10`,
+      `1.6.0-rc1-dev < 1.6.0-rc1` (come prima `1.5.1-rc2-dev < 1.5.1-dev`).
+    - La scelta della release dall'elenco GitHub e' tolta da `Updater::onReleases` e messa in
+      `nbm::version::pickRelease` (stesso codice), provata in `test_nbm_version_compare` → `dev_order` (9 casi),
+      `pick` (8 casi: stabile e collaudo ignorano le -dev, sviluppo propone la -dev piu' nuova anche se bozza, niente
+      proposta se gia' all'ultima o col suffisso diverso), `pick_edge_cases` (versione fallita saltata, ordine
+      qualsiasi, risposta vuota o non valida).
+    - Prova a vista senza rete: con `--test-mode` e la variabile `NBM_UPDATE_RELEASES_FILE=<file .json>` (stesso
+      formato di `/releases`) «Controlla ora» legge il file al posto di GitHub e scrive nello stato «Prova: sarebbe
+      scaricata la X (canale Y)»: non scarica nulla. Senza `--test-mode` la variabile non conta.
+    - **Prova a vista FATTA 9/12** (build `1.6.0-dev1` con `-DNBM_SVILUPPO=ON`, `--test-mode --rig-name=laytest-v29`,
+      `NBM_TEST_GUI=1`, elenco finto con 1.5.2, 1.6.0-rc1, 1.6.0-dev1/2/3): Aiuto › Aggiornamenti automatici mostra il
+      canale fisso «Solo build di sviluppo (release con -dev)»; «Controlla ora» → «Prova: sarebbe scaricata la
+      1.6.0-dev3 (canale sviluppo)». Nota: con `--test-mode` senza `NBM_TEST_GUI=1` la disposizione NBMODES (e con
+      lei il menu Aggiornamenti) non si costruisce: la voce non c'e' nel menu Aiuto.
 - **Fonte**: «se GitHub non risponde tace e riprova dopo un'ora; versioni in ordine anche con rc …; le compilazioni di
   sviluppo non controllano da sole; una finestra aperta dal controllo automatico non ruba la tastiera».
 - **Situazione**: `widgets/NbmUpdater.cpp` `compareVersions` ordina già bene (numerico, rc prima della finale) ma

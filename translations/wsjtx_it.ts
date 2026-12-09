@@ -14375,6 +14375,16 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Scarico la %1…</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="128"/>
+        <source>Test: release list %1 not readable</source>
+        <translation>Prova: l&apos;elenco delle release %1 non si legge</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="128"/>
+        <source>Test: version %1 would be downloaded (channel %2)</source>
+        <translation>Prova: sarebbe scaricata la %1 (canale %2)</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="263"/>
         <source>Download of %1 failed: %2</source>
         <translation>Scaricamento della %1 non riuscito: %2</translation>
