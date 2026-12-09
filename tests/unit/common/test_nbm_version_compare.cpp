@@ -8,6 +8,33 @@ using nbm::version::suffixOf;
 using nbm::version::isDev;
 using nbm::version::channelSuffix;
 using nbm::version::channelAccepts;
+using nbm::version::pickRelease;
+
+namespace
+{
+  // IC8TEM-Claude (9/12, voce 29 provata senza release vere): risposta finta come quella dell'API GitHub
+  // /repos/.../releases (stesse chiavi usate dal codice), con stabili, collaudo e -dev mescolate
+  QByteArray release (QString const& tag, bool draft, bool pre, bool withPackage = true)
+  {
+    QString const asset = withPackage
+      ? QString {R"({"name":"NBMODES-IC8TEM-%1.nbmpkg","url":"https://api.github.com/repos/x/y/releases/assets/%1","digest":"sha256:%1"})"}.arg (tag)
+      : QString {R"({"name":"NBMODES-IC8TEM-%1-windows-x64-setup.exe","url":"u","digest":"d"})"}.arg (tag);
+    return QString {R"({"tag_name":"v%1","draft":%2,"prerelease":%3,"assets":[%4]})"}
+      .arg (tag, draft ? "true" : "false", pre ? "true" : "false", asset).toUtf8 ();
+  }
+
+  QByteArray list (QByteArrayList const& rels) {return "[" + rels.join (',') + "]";}
+
+  QByteArray const kList = "["
+    + release ("1.5.1", false, false) + ","
+    + release ("1.6.0-dev1", false, true) + ","
+    + release ("1.6.0-dev3", true, false) + ","   // bozza: la -dev piu' nuova
+    + release ("1.6.0-dev2", false, true) + ","
+    + release ("1.6.0-rc1", true, false) + ","
+    + release ("1.5.2", false, false) + ","
+    + release ("1.7.0-dev", false, true, false)   // senza .nbmpkg: non si propone
+    + "]";
+}
 
 class TestNbmVersionCompare : public QObject
 {
@@ -77,9 +104,84 @@ private Q_SLOTS:
     QCOMPARE (channelSuffix ("1.5.1-rc2-local-dev"), QString {"-local"});
     QCOMPARE (channelSuffix ("1.5.1-dev"), QString {});
     QCOMPARE (channelSuffix ("1.5.1-local"), QString {"-local"});
-    // l'ordine non cambia con -dev
+    // ordine con -dev: prima della stessa versione senza -dev, le -devN in ordine
     QVERIFY (compare ("1.5.1-rc1-dev", "1.5.1-rc2-dev") < 0);
     QVERIFY (compare ("1.5.1-rc2-dev", "1.5.1-dev") < 0);
+    // 9/12: anche le -devN (prima non erano -dev e valevano quanto la finale)
+    QVERIFY (isDev ("1.6.0-dev1"));
+    QVERIFY (isDev ("v1.6.0-rc1-local-dev12"));
+    QVERIFY (!isDev ("1.6.0-devel2"));
+    QCOMPARE (channelSuffix ("1.6.0-dev1"), QString {});
+    QCOMPARE (channelSuffix ("1.6.0-rc1-local-dev12"), QString {"-local"});
+  }
+
+  // 9/12 (voce 29 provata): ordine richiesto 1.5.1 < 1.6.0-dev1 < 1.6.0
+  void dev_order_data ()
+  {
+    QTest::addColumn<QString> ("older");
+    QTest::addColumn<QString> ("newer");
+    QTest::newRow ("1.5.1<1.6.0-dev1") << "1.5.1" << "1.6.0-dev1";
+    QTest::newRow ("1.6.0-dev1<1.6.0") << "1.6.0-dev1" << "1.6.0";
+    QTest::newRow ("dev<dev1") << "1.6.0-dev" << "1.6.0-dev1";
+    QTest::newRow ("dev1<dev2") << "1.6.0-dev1" << "1.6.0-dev2";
+    QTest::newRow ("dev9<dev10") << "1.6.0-dev9" << "1.6.0-dev10";
+    QTest::newRow ("rc1-dev<rc1") << "1.6.0-rc1-dev" << "1.6.0-rc1";
+    QTest::newRow ("rc1<dev1 (dev della finale)") << "1.6.0-rc1" << "1.6.0-dev1";
+    QTest::newRow ("1.6.0-dev3<1.6.1-dev1") << "1.6.0-dev3" << "1.6.1-dev1";
+    QTest::newRow ("local-dev1<local-dev2") << "1.6.0-local-dev1" << "1.6.0-local-dev2";
+  }
+
+  void dev_order ()
+  {
+    QFETCH (QString, older);
+    QFETCH (QString, newer);
+    QVERIFY2 (compare (older, newer) < 0, qPrintable (older + " < " + newer));
+    QVERIFY2 (compare (newer, older) > 0, qPrintable (newer + " > " + older));
+  }
+
+  // 9/12 (voce 29 provata): la scelta sull'elenco finto, per canale
+  void pick_data ()
+  {
+    QTest::addColumn<QString> ("channel");
+    QTest::addColumn<QString> ("current");
+    QTest::addColumn<QString> ("expected");   // vuoto = nessuna proposta
+    QTest::newRow ("stabile ignora le -dev") << "stabile" << "1.5.1" << "1.5.2";
+    QTest::newRow ("collaudo ignora le -dev") << "collaudo" << "1.5.1" << "1.6.0-rc1";
+    QTest::newRow ("sviluppo: la -dev piu' nuova") << "sviluppo" << "1.5.1-dev" << "1.6.0-dev3";
+    QTest::newRow ("sviluppo da dev1") << "sviluppo" << "1.6.0-dev1" << "1.6.0-dev3";
+    QTest::newRow ("sviluppo gia' all'ultima") << "sviluppo" << "1.6.0-dev3" << "";
+    QTest::newRow ("stabile gia' all'ultima") << "stabile" << "1.5.2" << "";
+    QTest::newRow ("collaudo gia' all'ultima") << "collaudo" << "1.6.0-rc1" << "";
+    QTest::newRow ("stabile, suffisso diverso") << "stabile" << "1.5.0-local" << "";
+  }
+
+  void pick ()
+  {
+    QFETCH (QString, channel);
+    QFETCH (QString, current);
+    QFETCH (QString, expected);
+    auto const p = pickRelease (kList, channel, current);
+    QCOMPARE (p.version, expected);
+    QCOMPARE (p.drafts, 2);
+    if (!expected.isEmpty ())
+      {
+        QVERIFY (p.url.endsWith ("/" + expected));
+        QCOMPARE (p.digest, "sha256:" + expected);
+      }
+  }
+
+  void pick_edge_cases ()
+  {
+    // una versione gia' fallita si salta: si propone la precedente
+    QCOMPARE (pickRelease (kList, "sviluppo", "1.5.1-dev", {"1.6.0-dev3"}).version, QString {"1.6.0-dev2"});
+    // ordine dell'elenco qualsiasi
+    QCOMPARE (pickRelease (list ({release ("1.6.0-dev2", false, true), release ("1.6.0-dev10", false, true),
+                                  release ("1.6.0-dev9", false, true)}), "sviluppo", "1.6.0-dev1").version,
+              QString {"1.6.0-dev10"});
+    // risposta vuota o non valida: nessuna proposta
+    QCOMPARE (pickRelease ("[]", "sviluppo", "1.6.0-dev1").version, QString {});
+    QCOMPARE (pickRelease ("{\"message\":\"Not Found\"}", "stabile", "1.5.1").version, QString {});
+    QCOMPARE (pickRelease ("non json", "stabile", "1.5.1").version, QString {});
   }
 
   void channels_data ()
