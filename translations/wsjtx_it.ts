@@ -999,6 +999,10 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>The name %1 cannot be found (%2).</source>
+        <translation>Il nome %1 non si trova (%2).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="2642"/>
         <location filename="../Configuration.cpp" line="5352"/>
         <source>Find CAT settings</source>
@@ -29302,6 +29306,61 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source> · beacon %1</source>
         <translation> · beacon %1</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Non è un nome di computer o un indirizzo IP valido.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Indirizzo IPv4 non valido: servono quattro numeri da 0 a 255, per esempio 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Indirizzo IPv6 non valido.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>Un indirizzo IPv6 va scritto tra parentesi quadre: [indirizzo]:porta.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Scrivi l’indirizzo senza parentesi quadre.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>La porta deve essere un numero da 1 a 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Qui va solo l’indirizzo: la porta ha il suo campo.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Manca il nome o l’indirizzo del server.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Qui serve un indirizzo IP: i nomi non funzionano (questo computer: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>È un gruppo multicast: qui serve l’indirizzo di un computer.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Questo gruppo multicast non è supportato (indirizzo Ethernet ambiguo). Scegline un altro, per esempio 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>A questo indirizzo non si può spedire niente.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Dopo # va il numero del ricevitore, per esempio #2.</translation>
     </message>
 </context>
 </TS>

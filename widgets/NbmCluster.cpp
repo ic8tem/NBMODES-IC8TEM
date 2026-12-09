@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmCluster.hpp"
+#include "../NbmAddressCheck.hpp"
 
 #include <QRegularExpression>
 #include <QTcpSocket>
@@ -107,9 +108,9 @@ namespace nbm
     buffer_.clear ();
     loggedIn_ = false;
     current_ = hostPort.trimmed ();
-    auto const parts = current_.split (':');
-    auto const host = parts.value (0);
-    auto const port = quint16 (parts.value (1, "7300").toUInt ());
+    QString host;
+    quint16 port {0};
+    address::splitHostPort (current_, 7300, &host, &port);   // voce 105: anche «[IPv6]:porta»
     if (host.isEmpty () || !port)
       {
         Q_EMIT stateChanged (tr ("no server"));

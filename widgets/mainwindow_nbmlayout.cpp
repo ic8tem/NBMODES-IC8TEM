@@ -145,6 +145,7 @@
 #include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
 #include "NbmKstChat.hpp"
+#include "../NbmAddressCheck.hpp"   // IC8TEM-Claude (9/12, voce 105)
 #include "NbmKstDialog.hpp"
 #include "NbmStrips.hpp"
 #include "NbmTheme.hpp"
@@ -11579,6 +11580,29 @@ void MainWindow::nbmClusterRefresh ()
   table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
 }
 
+// IC8TEM-Claude (9/12, voce 105): riga sotto un campo «computer:porta» di DX cluster e KST. Si controlla
+// quando l'operatore ha finito; non apre finestre e non impedisce di salvare.
+static QLabel * nbmAddressLabel (QDialog * dialog, QLineEdit * edit, nbm::address::Field field)
+{
+  auto * label = new QLabel {dialog};
+  label->setObjectName ("nbmAddressError");
+  label->setWordWrap (true);
+  label->hide ();
+  auto show = [edit, label, field] {
+    auto const text = nbm::address::message (nbm::address::check (edit->text (), field).problem);
+    label->setText (QStringLiteral ("⚠ ") + text);
+    label->setVisible (!text.isEmpty ());
+    edit->setAccessibleDescription (text);
+  };
+  QObject::connect (edit, &QLineEdit::editingFinished, label, show);
+  QObject::connect (edit, &QLineEdit::textChanged, label, [edit, label, show] {
+      if (edit->hasFocus ()) label->hide ();
+      else show ();   // scritto dal programma (elenco, «Aggiungi server…»)
+    });
+  show ();
+  return label;
+}
+
 void MainWindow::nbmClusterSettings ()
 {
   QDialog dlg {this};
@@ -11606,7 +11630,14 @@ void MainWindow::nbmClusterSettings ()
   auto * srow = new QHBoxLayout;
   srow->addWidget (server, 1);
   srow->addWidget (add);
-  g->addLayout (srow, 0, 1);
+  auto * scolumn = new QVBoxLayout;   // voce 105
+  scolumn->addLayout (srow);
+  auto * serverError = nbmAddressLabel (&dlg, server->lineEdit (), nbm::address::Field::Cluster);
+  scolumn->addWidget (serverError);
+  connect (server, QOverload<int>::of (&QComboBox::activated), serverError, [server] (int) {
+      Q_EMIT server->lineEdit ()->editingFinished ();
+    });
+  g->addLayout (scolumn, 0, 1);
   auto * call = new QLineEdit {m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString (), &dlg};
   g->addWidget (new QLabel {tr ("Callsign"), &dlg}, 1, 0);
   g->addWidget (call, 1, 1);
@@ -11640,6 +11671,7 @@ void MainWindow::nbmClusterSettings ()
   brow->addWidget (useBackup);
   brow->addWidget (backup, 1);
   v->addLayout (brow);
+  v->addWidget (nbmAddressLabel (&dlg, backup, nbm::address::Field::Cluster));   // voce 105
   // IC8TEM-Claude (4/12, JTDX-2): abilita la voce "Spot to DXSummit…" sulle decodifiche (spenta di base, come in JTDX)
   auto * dxSummit = new QCheckBox {tr ("Enable DXSummit spotting"), &dlg};
   dxSummit->setChecked (m_settings->value ("NBM/DxSummit/Enabled", false).toBool ());
@@ -11660,11 +11692,13 @@ void MainWindow::nbmClusterSettings ()
   buttons->addWidget (save);
   v->addLayout (buttons);
   connect (test, &QPushButton::clicked, &dlg, [server, result] {
-      auto const parts = server->currentText ().trimmed ().split (':');
+      QString host;
+      quint16 port {0};
+      nbm::address::splitHostPort (server->currentText (), 7300, &host, &port);
       QTcpSocket probe;
       result->setText (tr ("testing…"));
       result->repaint ();
-      probe.connectToHost (parts.value (0), quint16 (parts.value (1, "7300").toUInt ()));
+      probe.connectToHost (host, port);
       bool const ok = probe.waitForConnected (5000);
       result->setText (ok ? tr ("✓ %1 answers").arg (server->currentText ()) : tr ("✗ %1: %2").arg (server->currentText (), probe.errorString ()));
       LOG_INFO ("DX cluster, prova collegamento " << server->currentText () << ": " << (ok ? "OK" : probe.errorString ()));
@@ -11673,6 +11707,9 @@ void MainWindow::nbmClusterSettings ()
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (save, &QPushButton::clicked, &dlg, &QDialog::accept);
   if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  // voce 105: foto di prova, come NBM_FILTER_GRAB
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_GRAB"))
+    QTimer::singleShot (1500, &dlg, [&dlg] {dlg.grab ().save (qEnvironmentVariable ("NBM_CLUSTER_GRAB")); dlg.reject ();});
   if (dlg.exec () != QDialog::Accepted) return;
   QStringList list;
   for (int i = 0; i < server->count (); ++i) list << server->itemText (i);
@@ -14822,6 +14859,8 @@ void MainWindow::nbmSetupKst ()
   m_nbmChatMenu->addAction (m_nbmKstAct);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("KST chat settings…"), this};
   connect (set, &QAction::triggered, this, [this] {nbmKstSettings ();});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_KST_GRAB"))
+    QTimer::singleShot (5000, this, [this] {nbmKstSettings ();});   // voce 105
   m_nbmChatMenu->addAction (set);
 }
 
@@ -15043,6 +15082,7 @@ void MainWindow::nbmKstSettings ()
   pass->setEchoMode (QLineEdit::Password);
   pass->setPlaceholderText (nbm::keychain::available () ? tr ("saved in the system keychain") : tr ("for this session only"));
   form->addRow (tr ("Server"), server);
+  form->addRow (nbmAddressLabel (&d, server, nbm::address::Field::Kst));   // voce 105
   form->addRow (tr ("Chat group"), group);
   form->addRow (tr ("Users command"), users);
   form->addRow (tr ("Name"), name);
@@ -15051,6 +15091,8 @@ void MainWindow::nbmKstSettings ()
   form->addRow (bb);
   connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
   connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_KST_GRAB"))   // voce 105: foto di prova
+    QTimer::singleShot (1500, &d, [&d] {d.grab ().save (qEnvironmentVariable ("NBM_KST_GRAB")); d.reject ();});
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/KST/Server", server->text ().trimmed ());
   m_settings->setValue ("NBM/KST/Room", group->currentData ().toString ());

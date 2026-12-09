@@ -1000,6 +1000,13 @@ target_link_libraries (test_nbm_qo100 Qt5::Test)
 add_test (NAME test_nbm_qo100 COMMAND test_nbm_qo100)
 set_tests_properties (test_nbm_qo100 PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (9/12, voce 105): controllo degli indirizzi di rete (nbm::address, parte pura)
+add_executable (test_nbm_address_check test_nbm_address_check.cpp)
+target_include_directories (test_nbm_address_check PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_address_check Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_address_check COMMAND test_nbm_address_check)
+set_tests_properties (test_nbm_address_check PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (9/12, voce 97): ricezione in un solo periodo in MSK144 e FSK441 (decisione pura nbm::rxperiod)
 add_executable (test_nbm_rx_period test_nbm_rx_period.cpp)
 target_include_directories (test_nbm_rx_period PRIVATE ${CMAKE_SOURCE_DIR})
