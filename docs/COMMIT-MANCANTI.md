@@ -12,6 +12,7 @@
 - `v45-lingue` 155a35db6: 37 lingue, destra-sinistra, «160 m» in arabo.
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
+- `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
 
 **In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 93 MSK144 di IC8FAX senza decodifiche (`v93-msk144-rt`, cartelle src-v93ms / wsjtx-build-v93ms); voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
 
