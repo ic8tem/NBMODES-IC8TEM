@@ -6,6 +6,8 @@
 #include "DecodedMessageReaction.hpp"
 #include "qt_helpers.hpp"
 #include "Logger.hpp"
+#include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11)
+#include "models/Bands.hpp"
 
 #include <cmath>
 #include <algorithm>
@@ -239,7 +241,7 @@ QsoLogData MainWindow::captureLogQso ()
   return data;
 }
 
-void MainWindow::scheduleLogQso (bool automatic)
+void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
 {
   auto const context = currentQsoCompletion ();
   if (automatic && context->phase != QsoCompletion::Phase::Ordinary
@@ -268,6 +270,20 @@ void MainWindow::scheduleLogQso (bool automatic)
     if ((m_specOp == SpecOp::NA_VHF || m_specOp == SpecOp::WW_DIGI) && m_config.autoLog ()) return;
   }
   auto data = captureLogQso ();
+  // IC8TEM-Claude (9/12, V11, IC8TEM: «lo stesso nominativo, banda e modo entro 10 minuti si registra una volta sola;
+  // il pulsante Log QSO registra sempre»): le registrazioni automatiche (RR73 mio, 73 dell'altro, Hound, ...) di un
+  // QSO gia' nel log da meno di 10 minuti non si fanno; quella a mano si
+  {
+    auto const band = m_config.bands ()->find (data.dialFreq);
+    if (!nbm::logguard::allowLog (m_nbmLogGuard, automatic, data.call, band, data.mode,
+                                  QDateTime::currentMSecsSinceEpoch ()))
+      {
+        LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
+                  << " gia' registrato da meno di 10 minuti: niente seconda registrazione automatica");
+        return;
+      }
+  }
+  data.nbmNoDialog = automatic && noDialog;
   if (context->confirmedAt.isValid ())
     data.dateTimeOff = qMax (data.dateTimeOn, context->confirmedAt);
   if (context->logState != QsoCompletion::LogState::Accepted)

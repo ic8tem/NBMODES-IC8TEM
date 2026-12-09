@@ -252,7 +252,7 @@ e, dove serve, sul PC vecchio).
 | 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
 | 3 | ~~Frequenza TX automatica (cerca un buco a ogni CQ)~~ CHIUSA 8/12 da IC8TEM: «No, la scelgo io» | — | — |
 | 4 | Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
-| 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
+| 5 | ~~Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log)~~ FATTA 9/12 (ramo locale `v5-log-rr73`): scritto e compilato, da provare in aria; QtTest `test_nbm_log_guard` | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
 | 6 | Wanted: chiamata automatica quando fanno CQ | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
 | 7 | Hound automatico con coda del Fox e ritorno all'FT8 normale | lunga | `widgets/mainwindow_slots.cpp` `configureHound`, `widgets/mainwindow.cpp` `readFromStdout`, `HoundTransmissionPolicy.*` |
 | 8 | Attività di banda: evidenze e «chi mi chiama» sempre visibile | media | `widgets/displaytext.cpp` `displayDecodedText`, `widgets/mainwindow.cpp` `readFromStdout`/`nbmFastDecodeLine` |
@@ -417,6 +417,8 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Dimensione**: media.
 
 ### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
+- **Stato (9/12 notte): scritto e compilato, da provare in aria** (ramo locale `v5-log-rr73`). Decisioni in
+  `widgets/NbmLogGuard.hpp` (`endLog`, `allowLog`/`noteLogged`), prova `tests/unit/common/test_nbm_log_guard.cpp`.
 - **Decisione di IC8TEM**: «Registrazione del QSO quando parte il mio RR73 (come il Fox)».
 - **Cosa deve fare**: il QSO va nel log appena parte la mia trasmissione di RR73, senza aspettare il 73 dell'altro e
   senza la finestra di conferma, e mai due volte. Va fatto insieme a **V11**: «lo stesso nominativo, banda e modo entro

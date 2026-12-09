@@ -9,6 +9,7 @@
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
 #include "NbmG7.hpp"
 #include "NbmMaLogic.hpp"
+#include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
@@ -9573,15 +9574,35 @@ void MainWindow::guiUpdate()
     // IC8TEM-Claude (miglioria 3/12): in Multi Answer a slot simultanei (MAP) la sequenza, il log e il
     // ritorno al CQ li gestisce nbmMaMultiStep (vedi sotto, «disable TX on 73»)
     bool const nbmMaDriving = m_nbmMaOn && nbmMaSlotsEffective () > 1 && !m_nbmMaTxMsgs.isEmpty ();
-    if (firstRepeat || m_sentFirst73 || (is_73 && CALLING == m_QSOProgress)) {
+    // IC8TEM-Claude (9/12, voce 5): quando parte il mio RR73 il QSO va nel log subito, senza la finestra di
+    // conferma e anche con «Chiedi di registrare»/«Registra in automatico» spenti (come il Fox); il 73
+    // dell'altro che arriva dopo non lo registra una seconda volta (guardia V11 in scheduleLogQso)
+    nbm::logguard::EndOfQso endState;
+    endState.endMessage = firstRepeat || m_sentFirst73 || (is_73 && CALLING == m_QSOProgress);
+    endState.rr73 = nbm::logguard::carriesRr73 (msg_parts);
+    endState.tune = m_tune;
+    endState.calling = CALLING == m_QSOProgress;
+    endState.maDriving = nbmMaDriving;
+    endState.ownLogPath = SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
+      || (m_mode == "FT4" && SpecOp::NA_VHF == m_specOp && m_config.NCCC_Sprint ());
+    endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog ();
+    endState.hasDxCall = !m_hisCall.isEmpty ();
+    auto const endLog = nbm::logguard::endLog (endState);
+    if (endLog != nbm::logguard::EndLog::NotEnd) {
       m_qsoStop=t2;
       if(m_config.id_after_73 ()) {
         icw[0] = m_ncw;
       }
       // IC8TEM-Claude (4/12, collaudo): con la MA a slot il QSO e' gia' registrato da nbmMaLogSlot quando
       // parte l'RR73; qui si registrava una seconda volta (CT7AUJ e R7OV doppi nel registro) e la TX si spegneva
-      if (nbmMaDriving) {}
-      else if((m_config.prompt_to_log() or m_config.autoLog()) && !m_tune && CALLING != m_QSOProgress)
+      if (endLog == nbm::logguard::EndLog::MaHandles) {}
+      else if (endLog == nbm::logguard::EndLog::AutoAtRr73)
+        {
+        if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
+        LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
+        scheduleLogQso (true, true);
+        }
+      else if (endLog == nbm::logguard::EndLog::Upstream)
         {
         if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         if (!(m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint())) scheduleLogQso();
@@ -12537,6 +12558,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
+  // IC8TEM-Claude (9/12, V11): ogni QSO nel log (a mano o in automatico) blocca per 10 minuti le registrazioni
+  // automatiche dello stesso nominativo, banda e modo (vedi scheduleLogQso)
+  nbm::logguard::noteLogged (m_nbmLogGuard, call, m_config.bands ()->find (dial_freq),
+                             request ? request->data.mode : mode, QDateTime::currentMSecsSinceEpoch ());
   QString date = QSO_date_on.toString("yyyyMMdd");
   m_lastloggedcall=call; //ft8md
   if (!m_logBook.add (call, grid, m_config.bands()->find(dial_freq), mode, ADIF))
