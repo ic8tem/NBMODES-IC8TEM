@@ -218,3 +218,70 @@ loro rami non sono stati toccati. Le misure dell'exe unito arriveranno quando la
 
 v19-esterno (già un'ottimizzazione, cache limitata), v60-istanze, v58-arch, v47-potenza, v56-azzera, v10-fsk441,
 v48-banco-2, v53-ft4, v8-evidenze (codice nuovo).
+
+## 1.7.0 misurata (lavoro-locale e134a447c), 9/12
+
+Stesse condizioni di prima (`v89-misure/unita/giro2.sh`, `--test-mode`, rig di prova, `NBM_TEST_GUI=1`, 20 s di
+avvio scartati). Exe: **1.7.0** = wsjtx-tests-fix; **1.6.0** = pacchetto; **v89** = wsjtx-build-v89 (9646de232);
+**v89v** = 1.7.0 + ramo v89-voci + MSHV (e1cf38392, sotto).
+
+### A riposo (40 s per prova; CPU in % di un core, memoria in MB)
+
+| Modo | exe | CPU media | CPU picco | WS medio | privata max | finestra: mediana / p99 / max |
+|---|---|---|---|---|---|---|
+| FT8 | 1.7.0 | 0,3 % | 2,5 % | 107 | 615 | 0,1 / 1,6 / 10,6 ms |
+| FT8 | 1.6.0 | 82,3 % | 91,6 % | 117 | 626 | 0,8 / 3,9 / 13,5 ms |
+| FT8 | v89 | 0,6 % | 3,8 % | 105 | 612 | 0,1 / 1,9 / 13,5 ms |
+| FT8 | **v89v** | 0,5 % | 2,5 % | 105 | **282** | 0,1 / 2,7 / 6,8 ms |
+| FT4 | 1.7.0 | 0,5 % | 2,4 % | 106 | 613 | 0,1 / 2,1 / 20,2 ms |
+| FT4 | 1.6.0 | 81,3 % | 87,7 % | 117 | 625 | 0,6 / 17,0 / 23,7 ms |
+| FT4 | v89 | 0,5 % | 2,4 % | 105 | 613 | 0,1 / 1,8 / 14,1 ms |
+| FT4 | **v89v** | 0,7 % | 3,6 % | 105 | **282** | 0,1 / 1,7 / 6,8 ms |
+| MSK144 | 1.7.0 | 0,5 % | 3,7 % | 106 | 614 | 0,1 / 1,5 / 1,6 ms |
+| MSK144 | 1.6.0 | 80,7 % | 89,8 % | 119 | 628 | 0,6 / 8,1 / 13,6 ms |
+| MSK144 | v89 | 0,5 % | 2,4 % | 107 | 614 | 0,1 / 2,0 / 14,3 ms |
+| MSK144 | **v89v** | 0,6 % | 4,9 % | 108 | **285** | 0,1 / 3,0 / 40,5 ms |
+| Q65 | 1.7.0 | 0,5 % | 4,8 % | 103 | 611 | 0,1 / 1,6 / 1,9 ms |
+| Q65 | 1.6.0 | 80,7 % | 90,2 % | 117 | 626 | 0,6 / 3,2 / 17,0 ms |
+| Q65 | v89 | 0,3 % | 2,4 % | 102 | 610 | 0,1 / 1,8 / 2,8 ms |
+| Q65 | **v89v** | 0,4 % | 2,4 % | 102 | **279** | 0,1 / 1,6 / 9,5 ms |
+
+Decoder a riposo: 0 %, 13 MB in tutti. Nessuna crescita di memoria. Nessun blocco della finestra oltre 100 ms.
+
+### Con decodifica: registrazioni FT8 (90 s, file dopo file, 2 giri)
+
+Si parte da un file della cartella delle registrazioni seguito da 40 periodi interi (sola lettura, sul posto;
+la prova precedente partiva da uno spezzone corto e non aveva decodificato nulla: rifatta).
+
+| Giro | exe | nbmodes CPU media / picco | WS | privata max | decoder CPU media / picco | decoder WS / privata | righe decodificate | finestra p99 / max |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1.7.0 | 14,6 / 23,4 % | 126 | 621 | 304 / 381 % | 80 / 160 | 1951 | 28,4 / 57,1 ms |
+| 1 | v89v | 14,5 / 24,6 % | 126 | **290** | 304 / 387 % | 79 / 160 | 1982 | 28,0 / 92,3 ms |
+| 2 | 1.7.0 | 14,2 / 21,7 % | 127 | 624 | 302 / 378 % | 79 / 158 | 1951 | 25,9 / 35,8 ms |
+| 2 | v89v | 14,9 / 31,2 % | 126 | **290** | 297 / 383 % | 80 / 160 | 1951 | 28,3 / 70,2 ms |
+
+I file si decodificano uno dopo l'altro alla massima velocità (non ogni 15 s): il decoder usa ~3 core e
+nbmodes ~15 % di un core per tutta la prova; in ricezione vera la media si divide per ~5. Le 1982 righe del
+giro 1 sono un file in più finito nei 90 s, non righe diverse (giro 2: 1951 e 1951).
+
+### MSHV: 330 MB di zeri dentro nbmodes.exe (commit e1cf38392 sul ramo v89-voci)
+
+`nm` sull'exe 1.7.0: `.data` = 359 MB, di cui 330 MB sono 18 array statici di `mshv/HvDecoderMs/decoderpom.cpp`
+(buffer FFT per 6 thread). Sono zeri, ma con `-fdata-sections` GCC per Windows li mette in `.data` invece che in
+`.bss`: finivano dentro il file (nbmodes.exe 420 MB) e nella memoria privata di ogni avvio. Ora si allocano al
+primo uso (calloc, allineati a 64 byte, mai liberati perché i piani FFTW tengono l'indirizzo).
+
+- nbmodes.exe: **420 → 73 MB** su disco (`.data` 359 → 12,6 MB); privata a riposo **~613 → ~282 MB**; con
+  decodifica FT8 **~622 → 290 MB**. CPU e tempi della finestra uguali.
+- Prova di risultato identico: 64 WAV generati con `nbm_ms_gen` (modi MSHV 0-7, 4 ampiezze, con e senza QRM)
+  decodificati da `nbm_ms_ndecode` compilato prima e dopo: 167 righe (103 decodifiche), file uguali byte per
+  byte. Usando un modo MS i buffer tornano solo per i thread che lavorano.
+
+### Altri blocchi grossi rimasti (proposte, non fatte)
+
+- `foxcom_` (common Fortran di `lib/ft8/foxgen.f90`, onda TX del Fox): 55 MB in `.bss`, impegnati a ogni
+  avvio anche senza Fox. Andrebbe allocata al primo uso; tocca Fortran e il C++ che la legge: da fare con cura.
+- `ca_65` e `rfilt_65` (`mshv/HvDecoderMs/decoderjt65.cpp`): 10 MB, stesso difetto di `.data`; stessa correzione.
+- Riserva di heap di 512 MB nel collegamento (`-Wl,--heap,0x20000000`, CMakeLists.txt:1417): solo spazio di
+  indirizzi riservato, non impegnato: non pesa, si può lasciare.
+- Il resto dell'exe (`.text` 19 MB, risorse Qt 25 MB in sola lettura) è condiviso e non conta come privato.
