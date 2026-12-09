@@ -74,6 +74,15 @@ namespace nbm
   private:
     QList<CallsMeEntry> m_entries;
   };
+
+  // IC8TEM-Claude (9/12, voce 40, bozzetto MiChiama A): righe di chi mi chiama sotto il riquadro «TX 00/30»
+  // secondi del giorno dell'ora in testa alla riga (hhmmss o hhmm), -1 se la riga non comincia con un'ora
+  int callsMeLineSecs (QString const& text);
+  // le righe dell'ultimo periodo decodificato (inizio periodo piu' recente fra le righe), finche' non sono
+  // passati piu' di 2 periodi dalla sua fine; nowSecs = secondi UTC del giorno, trPeriod in secondi
+  QList<CallsMeEntry> callsMeLastPeriod (QList<CallsMeEntry> const& entries, int nowSecs, double trPeriod);
+  // riga accorciata per il riquadro stretto: senza ora e DT (uguali per tutto il periodo), «dB Hz messaggio»
+  QString callsMeShortLine (QString const& text);
 }
 
 #include <functional>
@@ -158,6 +167,8 @@ public:
   // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima ad Attivita' di banda (per le prove)
   nbm::CallsMeList const& nbmCallsMe () const {return m_nbmCallsMe;}
   QLabel const * nbmCallsMeStrip () const {return nbm_calls_me_strip_;}
+  // voce 40: rispondere a una riga di chi mi chiama come col doppio clic sulla riga (anche se e' scorsa via)
+  void nbmAnswerCallsMe (nbm::CallsMeEntry const& e, Qt::KeyboardModifiers modifiers);
   // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
   bool nbmUpgradeSourceMark (QString const& hms, QString const& msg);
 private:

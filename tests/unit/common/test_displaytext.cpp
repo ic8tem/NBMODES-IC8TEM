@@ -715,6 +715,65 @@ private slots:
     nbm::workedStyle () = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (9/12, voce 40): righe sotto «TX 00/30» = solo quelle dell'ultimo periodo decodificato
+  void txCallsMeLastPeriod ()
+  {
+    QCOMPARE (nbm::callsMeLineSecs ("074615 -14  0.2 1512 ~  IC8TEM SP9HWY JO90"), 7 * 3600 + 46 * 60 + 15);
+    QCOMPARE (nbm::callsMeLineSecs ("0746 -14  0.2 1512 :  IC8TEM SP9HWY JO90"), 7 * 3600 + 46 * 60);
+    QCOMPARE (nbm::callsMeLineSecs ("CQ DL1AA JO62"), -1);
+    QCOMPARE (nbm::callsMeLineSecs ("256000 -1"), -1);
+    auto const e = [] (QString const& t, QString const& who) {return nbm::CallsMeEntry {t, who, false, 0};};
+    QList<nbm::CallsMeEntry> const l {e ("074630 -10  0.1  900 ~  IC8TEM K1ABC FN42", "K1ABC"),
+                                      e ("074630 -14  0.2 1512 ~  IC8TEM SP9HWY JO90", "SP9HWY"),
+                                      e ("074600 -06  0.1  610 ~  IC8TEM DL1ABC -12", "DL1ABC")};
+    int const t0 = 7 * 3600 + 46 * 60 + 30;
+    auto out = nbm::callsMeLastPeriod (l, t0 + 14, 15.0);   // appena decodificato il periodo 07:46:30
+    QCOMPARE (out.size (), 2);
+    QCOMPARE (out.at (0).sender, QString {"K1ABC"});
+    QCOMPARE (out.at (1).sender, QString {"SP9HWY"});
+    QCOMPARE (nbm::callsMeLastPeriod (l, t0 + 15 + 30, 15.0).size (), 2);   // trasmetto il periodo dopo: restano
+    QCOMPARE (nbm::callsMeLastPeriod (l, t0 + 15 + 31, 15.0).size (), 0);   // passati 2 periodi: via
+    QCOMPARE (nbm::callsMeLastPeriod ({}, t0, 15.0).size (), 0);
+    // a cavallo della mezzanotte
+    QList<nbm::CallsMeEntry> const night {e ("235945 -10  0.1  900 ~  IC8TEM K1ABC FN42", "K1ABC")};
+    QCOMPARE (nbm::callsMeLastPeriod (night, 5, 15.0).size (), 1);
+    // FT4: periodi di 7,5 s, l'ora della riga e' troncata al secondo
+    QList<nbm::CallsMeEntry> const ft4 {e ("074607 -10  0.1  900 +  IC8TEM K1ABC FN42", "K1ABC"),
+                                        e ("074600 -10  0.1  900 +  IC8TEM W2XYZ FN31", "W2XYZ")};
+    out = nbm::callsMeLastPeriod (ft4, t0 - 30 + 15, 7.5);
+    QCOMPARE (out.size (), 1);
+    QCOMPARE (out.at (0).sender, QString {"K1ABC"});
+    // riga accorciata per il riquadro: senza ora e DT
+    QCOMPARE (nbm::callsMeShortLine ("074630 -14  0.2 1512 ~  IC8TEM SP9HWY JO90"), QString {"-14 1512  IC8TEM SP9HWY JO90"});
+    QCOMPARE (nbm::callsMeShortLine ("IC8TEM SP9HWY JO90"), QString {"IC8TEM SP9HWY JO90"});
+  }
+
+  // voce 40: il clic sotto «TX 00/30» risponde come il doppio clic sulla riga in Attivita' di banda
+  void txCallsMeAnswerLikeDoubleClick ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+    nbm::workedStyle ().n2Mode = 0;
+    DisplayText band;
+    band.set_configuration (configuration_.get (), true);
+    QVERIFY (band.displayDecodedText (DecodedText {"060530 -10  0.3  815 ~  W1AAA K1ABC FN42"},
+                                      "W1AAA", "FT8", true, logbook, "20m"));
+    QCOMPARE (band.nbmCallsMe ().entries ().size (), 1);
+    auto const last = nbm::callsMeLastPeriod (band.nbmCallsMe ().entries (), 6 * 3600 + 5 * 60 + 44, 15.0);
+    QCOMPARE (last.size (), 1);
+    QSignalSpy select {&band, &DisplayText::selectCallsign};
+    band.nbmAnswerCallsMe (last.at (0), Qt::NoModifier);
+    QCOMPARE (select.size (), 1);
+    QVERIFY (select.at (0).at (0).toString ().contains (QStringLiteral ("W1AAA K1ABC FN42")));
+    QCOMPARE (select.at (0).at (1).toString (), QString {"K1ABC"});
+    band.nbmAnswerCallsMe (nbm::CallsMeEntry {}, Qt::NoModifier);   // riga vuota: niente
+    QCOMPARE (select.size (), 1);
+    nbm::workedStyle () = nbm::WorkedStyle {};
+  }
+
   void hideHintChar ()
   {
     createConfiguration (false);

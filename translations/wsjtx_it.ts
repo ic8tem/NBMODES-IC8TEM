@@ -17940,6 +17940,21 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
+        <translation>Chi mi chiama nell&apos;ultimo periodo: clic su una riga per rispondere (come il doppio clic in Attività di banda)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me under the TX box</source>
+        <translation>Chi mi chiama sotto il riquadro TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
+        <translation>Sotto «TX 00/30»: le righe di chi mi chiama nell&apos;ultimo periodo, clic = rispondo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>FT8 decoder benchmark…</source>
         <translation>Benchmark dei decoder FT8…</translation>
     </message>

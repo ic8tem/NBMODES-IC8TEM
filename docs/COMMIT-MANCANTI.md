@@ -1227,6 +1227,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Dimensione**: lunga.
 
 ### 40. U7 «Mi chiama» nel riquadro TX
+- **FATTA 9/12** (ramo `v40-michiama`, bozzetto nuovo `docs/bozzetti/MiChiama-proposta.html`, variante A «sobria», da far vedere a IC8TEM): label `nbmTxCallsMe` sotto «TX 00/30» nella scheda QSO con le righe di chi mi chiama dell'ultimo periodo decodificato (elenco della voce 8, `nbm::callsMeLastPeriod`, max 3, rosso / blu se DX del QSO, via dopo 2 periodi); clic = `DisplayText::nbmAnswerCallsMe` = doppio clic in Attività di banda. Spenta di serie: Vista › «Chi mi chiama sotto il riquadro TX» (`NBM/TxCallsMe`) o tasto destro su «TX 00/30». Prove `txCallsMe*` in `test_displaytext.cpp`; demo `NBM_TEST_GUI` + `NBM_TXCALLSME_DEMO`. Niente lampeggio, suono o segni C13 nuovi; la coda MA non è toccata.
 - **Fonte**: «avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare)».
 - **Blocco**: `docs/bozzetti/MiChiama-proposta.*` esiste ma non è approvato.
 - **Dove intervenire**: riquadro TX in `widgets/mainwindow_nbmlayout.cpp`; segni C13 in `widgets/displaytext.cpp`; coda
