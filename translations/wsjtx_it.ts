@@ -18357,6 +18357,75 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Rispondi anche alle stazioni già lavorate in questa banda (spento = Ignora le stazioni lavorate prima sulla banda)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Togli</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Torna all&apos;orologio del PC così com&apos;è (correzione 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Nascondi l&apos;avviso finché la misura non cambia</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Correggi da solo</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Applica la correzione proposta appena l&apos;orologio è fuori di oltre 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>DT medio</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Scarto dell&apos;orologio del PC dal server NTP: %1 · DT medio degli ultimi %2 periodi FT8/FT4: %3 · correzione in uso: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>non misurato</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>decodifiche insufficienti</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>La correzione sposta solo i periodi di NBMODES (ricezione, trasmissione, ora UTC delle decodifiche); l&apos;orologio di Windows non si tocca. Meglio ancora: tenere Windows sincronizzato (per esempio Meinberg NTP). Tasto destro: correggi da solo.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Orologio avanti %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Orologio indietro %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Correggi %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>Da ora NBMODES usa l&apos;ora del PC %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ corretto %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Correzione dell&apos;orologio %1 s: NBMODES ora usa l&apos;ora del PC %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Correzione dell&apos;orologio tolta: NBMODES usa l&apos;ora del PC così com&apos;è</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

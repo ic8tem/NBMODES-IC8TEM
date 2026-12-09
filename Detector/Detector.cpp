@@ -10,6 +10,7 @@
 #include <cstddef>
 #include "commons.h"
 #include "DecDataMutex.hpp"
+#include "widgets/NbmClockFix.hpp"
 
 #include "moc_Detector.cpp"
 
@@ -234,8 +235,9 @@ qint64 Detector::writeData (char const * data, qint64 maxSize)
   QVector<ReceiveAudio> audio;
   bool continuousNotify = false;
   bool const continuous = m_receivePolicy == ReceivePolicy::ContinuousJtty;
-  qint64 const now_ms = m_stream_clock.timestamp (
-    QDateTime::currentMSecsSinceEpoch ());
+  // IC8TEM-Claude (9/12, voce 2): i periodi in ricezione cominciano all'ora corretta (orologio del PC - correzione)
+  qint64 const now_ms = nbm::clockfix::fromPc (m_stream_clock.timestamp (
+    QDateTime::currentMSecsSinceEpoch ()));
   m_stream_clock.advance (frames_received);
   qint64 const period_ms = static_cast<qint64> (1000.0 * m_period);
   qint64 const day_ms = now_ms % 86400000;
