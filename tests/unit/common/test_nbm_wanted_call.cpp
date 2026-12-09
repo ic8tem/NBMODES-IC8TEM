@@ -7,6 +7,62 @@
 
 using namespace nbm;
 
+// IC8TEM-Claude (9/12, voce 89): decideWantedCall della 1.7.0 copiata com'era, per la prova di risultato identico
+namespace nbm
+{
+  inline WantedDecision decideWantedCallOld (WantedCallContext const& ctx, WantedCallState const& st
+                                          , QVector<WantedCq> const& cqs, CallList const& list)
+  {
+    WantedDecision d;
+    auto const why = [&d] (WantedAction a, QString const& r, bool drop = false) {
+      d.action = a; d.reason = r; d.drop = drop; return d;
+    };
+    // 1. un bersaglio gia' in corso
+    if (!st.target.isEmpty ())
+      {
+        if (!ctx.enabled || !ctx.modeOk || ctx.huntOn || ctx.maOn)
+          return why (WantedAction::Forget, QStringLiteral ("opzione spenta o Caccia/MA accese"));
+        if (ctx.hisCall != st.target || ctx.callingCq)
+          return why (WantedAction::Forget, QStringLiteral ("l'operatore ha cambiato chiamata"));
+        if (ctx.qsoInProgress) return why (WantedAction::Keep, QStringLiteral ("QSO in corso"));
+        if (!ctx.txEnabled) return why (WantedAction::Forget, QStringLiteral ("TX fermata"), true);
+        if (st.targetBusy) return why (WantedAction::GiveUp, QStringLiteral ("risponde a un altro"), true);
+        if (st.tries >= ctx.maxTries && ctx.finalPass)
+          return why (WantedAction::GiveUp, QStringLiteral ("nessuna risposta dopo %1 chiamate").arg (st.tries), true);
+        return why (WantedAction::Keep, QStringLiteral ("chiamata %1/%2").arg (st.tries).arg (ctx.maxTries));
+      }
+    // 2. guardie
+    if (!ctx.enabled) return why (WantedAction::None, QStringLiteral ("opzione spenta"));
+    if (list.entries.isEmpty ()) return why (WantedAction::None, QStringLiteral ("elenco vuoto"));
+    if (!ctx.modeOk) return why (WantedAction::None, QStringLiteral ("solo FT8/FT4"));
+    if (!ctx.txEnabled) return why (WantedAction::None, QStringLiteral ("Abilita TX spento"));
+    if (ctx.huntOn || ctx.maOn) return why (WantedAction::None, QStringLiteral ("Caccia o Multi Answer accese"));
+    if (ctx.qsoInProgress) return why (WantedAction::None, QStringLiteral ("QSO in corso con %1").arg (ctx.hisCall));
+    if (ctx.sendingFinal) return why (WantedAction::None, QStringLiteral ("RR73/73 in aria"));
+    if (!ctx.callingCq && !ctx.hisCall.isEmpty ())
+      return why (WantedAction::None, QStringLiteral ("l'operatore chiama %1").arg (ctx.hisCall));
+    // 3. il Ricercato piu' forte fra i CQ del periodo
+    QStringList skipped;
+    for (int i = 0; i < cqs.size (); ++i)
+      {
+        auto const& c = cqs[i];
+        if (c.call.isEmpty () || c.call == ctx.myCall || c.lowConfidence) continue;
+        if (!list.matches (c.call, c.entity, c.grid)) continue;
+        if (c.workedOnBand) {skipped << c.call + QStringLiteral (" gia' lavorato"); continue;}
+        auto const dr = st.dropped.constFind (c.call);
+        if (dr != st.dropped.cend () && ctx.now - dr.value () < wantedDropMs)
+          {skipped << c.call + QStringLiteral (" lasciato da poco"); continue;}
+        QString no;
+        if (!wantedCqForMe (c.modifier, ctx.myContinent, c.continent, &no)) {skipped << c.call + ": " + no; continue;}
+        if (d.index < 0 || c.snr > cqs[d.index].snr) d.index = i;
+      }
+    if (d.index >= 0)
+      return why (WantedAction::Call, QStringLiteral ("CQ di un Ricercato (%1 dB)").arg (cqs[d.index].snr));
+    d.index = -1;
+    return why (WantedAction::None, skipped.join (", "));
+  }
+}
+
 class TestNbmWantedCall final
   : public QObject
 {
@@ -43,6 +99,60 @@ class TestNbmWantedCall final
   static CallList list (QStringList const& e) {CallList l; l.entries = e; return l;}
 
 private slots:
+  // voce 89: la decisione divisa (guardie senza CQ, poi CQ) e' identica a quella della 1.7.0 in tutti i casi, e
+  // quando le guardie decidono i CQ non contano (nbmWantedComplete puo' non classificarli)
+  void sameDecisionAsBefore ()
+  {
+    QList<QVector<WantedCq>> const cqSets {
+      {},
+      {cq ("CQ K1ABC FN42", "United States", "NA", -5)},
+      {cq ("CQ W9XYZ EN37", "United States", "NA", -2), cq ("CQ DX K1ABC FN42", "United States", "NA", -12),
+       cq ("CQ JA1ZZZ PM95", "Japan", "AS", 3)}};
+    QList<CallList> const lists {list ({}), list ({"K1ABC"}), list ({"K*", "JA1ZZZ"})};
+    int n = 0, decidedEarly = 0;
+    for (int bits = 0; bits < (1 << 9); ++bits)
+      for (QString const his : {"", "K1ABC", "W9XYZ"})
+        for (QString const target : {"", "K1ABC"})
+          for (bool busy : {false, true})
+            for (int tries : {0, 9})
+              {
+                auto c = cqing ();
+                c.enabled = bits & 1; c.modeOk = bits & 2; c.txEnabled = bits & 4; c.huntOn = bits & 8;
+                c.maOn = bits & 16; c.qsoInProgress = bits & 32; c.sendingFinal = bits & 64; c.callingCq = bits & 128;
+                c.finalPass = bits & 256; c.hisCall = his;
+                WantedCallState st;
+                st.target = target;
+                st.targetBusy = busy;
+                st.tries = tries;
+                if (tries) st.dropped.insert ("W9XYZ", c.now - 1000);
+                for (auto const& l : lists)
+                  {
+                    WantedDecision early;
+                    bool const decided = decideWantedWithoutCqs (c, st, l, early);
+                    decidedEarly += decided;
+                    for (auto const& cqs : cqSets)
+                      {
+                        auto const a = decideWantedCallOld (c, st, cqs, l);
+                        auto const b = decideWantedCall (c, st, cqs, l);
+                        QCOMPARE (int (b.action), int (a.action));
+                        QCOMPARE (b.index, a.index);
+                        QCOMPARE (b.drop, a.drop);
+                        QCOMPARE (b.reason, a.reason);
+                        if (decided)
+                          {
+                            QCOMPARE (int (early.action), int (a.action));
+                            QCOMPARE (early.reason, a.reason);
+                            QCOMPARE (early.drop, a.drop);
+                            QCOMPARE (early.index, a.index);
+                          }
+                        ++n;
+                      }
+                  }
+              }
+    qInfo ("casi confrontati %d; decisi senza guardare i CQ %d su %d", n, decidedEarly, n / 3);
+    QVERIFY (decidedEarly > 0 && decidedEarly < n / 3);
+  }
+
   void modifier ()
   {
     QCOMPARE (wantedCqModifier ("CQ DX K1ABC FN42", "K1ABC"), QString {"DX"});
