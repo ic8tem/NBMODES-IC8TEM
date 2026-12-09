@@ -13,7 +13,7 @@ for L in $LANGS; do
   # HTML semplice per QTextBrowser (sottoinsieme di HTML 4 e CSS che Qt sa mostrare)
   pandoc "$SRC" -f markdown+ascii_identifiers -t html4 -s --toc --toc-depth=2 --number-sections \
     --metadata pagetitle="NBMODES" --template=template-qt.html -o manual_$L.html
-  ${PYTHON:-python3} qt-anchors.py manual_$L.html
+  node qt-anchors.js manual_$L.html
   # HTML per la stampa (CSS completo) e PDF A4
   pandoc "$SRC" -f markdown+ascii_identifiers -t html5 -s --toc --toc-depth=2 --number-sections \
     --css=print.css --embed-resources --standalone -o /tmp/nbm_manual_print_$L.html
