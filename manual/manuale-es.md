@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manual de usuario"
-subtitle: "Versión 1.4.0 · diciembre de 2026"
+subtitle: "Versión 1.5.0 · diciembre de 2026"
 lang: es
 toc-title: "Índice"
 ---
@@ -25,6 +25,34 @@ En resumen, respecto a WSJT-X tiene:
 Este manual también se abre dentro del programa: **Ayuda › Manual de NBMODES…** muestra una ventana con índice cliqueable, búsqueda (Ctrl+F) y el botón **Abrir el PDF** para imprimirlo.
 
 > **Sobre los nombres.** En este manual los mandos se escriben como aparecen en español: *Menú › Submenú › Elemento*. En otro idioma los nombres cambian, pero la posición es la misma.
+
+# Novedades de la 1.5.0
+
+- **Vista MSHV** (*Ver › Disposición de la ventana principal › Vista MSHV*): una sola ventana como en MSHV, con la pantalla MS dentro (periodo actual y anterior, Tono/Contraste, 2D/1D, D1/D2, Velocidad, Inicio y Banda, Guardar 1/Guardar 2, ZAP, NB2), Actividad en la banda y Frecuencia de RX una al lado de la otra. Desde el mismo menú se vuelve a la vista normal o compacta.
+- **Icom LAN**: nueva radio «Icom LAN» en *Ajustes › Radio*: CAT, PTT y audio a 48 kHz por el cable de red, sin tarjeta de sonido ni cable USB; usuario y contraseña en el llavero del sistema, modelo reconocido automáticamente. *Aún no probado con una radio real.*
+- **Una sola ventana de Filtros**: la pestaña Filtros de WSJT-X pasa a formar parte de la ventana Filtros de NBMODES; las palabras clave y los indicativos que ocultar están en un solo campo.
+- **Meteor scatter**: el «Gráfico rápido» ahora es *Ver › Pantalla de meteor scatter*; la pantalla ya no amplía el ping seleccionado, tiene un control deslizante «Nivel de la línea blanca» (±20 dB) y ya no tiene el panel «Decodificaciones de pings». En MSK144/FSK441 el botón TX dice «TX 1st/odd» / «TX 2nd/even». La decodificación de un clic en la pantalla se ejecuta aparte y ya no bloquea la ventana.
+- **MSK144**: cada ping va enseguida a los decodificadores de WSJT-X y de MSHV y aparece enseguida en Actividad en la banda; en los modos meteor scatter ningún filtro quita líneas; «Automático» usa siempre los dos decodificadores.
+- **Nuevo chat KST**: sala en lista desplegable, filtros por distancia, «Para mí», «Solo QRV en este modo», «Ocultar trabajados»; mensajes en una tabla compacta y botones para indicativo DX, Sked?, QRV aquí, rotor, aircraft scatter.
+- **Decodificaciones como en JTDX 2.2.160**: colores por defecto tomados de JTDX; en las líneas CQ/73 el fondo llega hasta el punto; en las líneas coloreadas el texto es negro sobre fondos claros y blanco sobre fondos oscuros, también tras cambiar de tema. Cuando un periodo no muestra ninguna línea, su línea gris no se queda: la sustituye la del periodo siguiente.
+- **Menús**: «FT8 Activity» sin el día; «Compensación AGC FT8» justo debajo de «Reducir las falsas decodificaciones»; los dos bancos de pruebas en *Herramientas › Pruebas y comparaciones*; nombres de los temas traducidos.
+- **Registro detallado**: el archivo guarda solo el último día, el resto va al archivo histórico (*Archivo › Registro detallado*).
+- **EME y banco de pruebas**: Doppler comparado con MSHV-IC8TEM y con un cálculo independiente (NBMODES es correcto hasta 10 GHz); Q65-60D y Echo probados con señales simuladas; comparación LDPC(128,90) frente a LDPC(174,91) en `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: solo queda el paquete x86_64.
+
+# Novedades de la 1.4.1 y la 1.4.2
+
+- **Decodificaciones al estilo JTDX**: el DT positivo y el negativo están en la misma columna; el carácter con el punto LoTW va justo después de la línea gris del periodo; luego el país y la marca a priori (a1…a9, (L)). Una novedad (DXCC, cuadrícula, prefijo, indicativo) colorea el fondo de toda la línea, en negrita.
+- **Vista compacta**: frecuencia, reloj y «TX 00/30» solo en la franja superior; los seis botones grandes en una cuadrícula de 2×3; Tx1–Tx6 estrechos con Vol RX, AGC, Vol TX y nivel en columna a su derecha; un botón **Filtros** junto a «TX 00/30» (clic = filtros activados/desactivados, verde = activados; clic derecho = ventana de filtros).
+- **Vista normal**: cuando no hay sitio junto a los botones grandes, los volúmenes van en columna a la derecha de Tx1–Tx6. Botones grandes más pequeños (10 pt) y márgenes laterales más estrechos.
+- **Tema «Malva»** en *Ver › Tema*.
+- **FT8 como en JTDX 2.2.160**: compensación del AGC (*Decodifica › Compensación AGC FT8*, apagada por defecto: actívela solo con el AGC de la radio encendido) y DT center automático.
+- **Multi Answer**: con más RR73 que slots, solo se registran los QSO cuyo RR73 sale realmente al aire.
+- **CALL3.TXT**: un solo archivo con 1.324.009 indicativos (fuentes descargadas, locators fijos de los logs de IC8TEM, vhf.csv, call3 de JTDX) y el cluster **DM4X**, que corrige los locators declarados por las estaciones.
+- **FT8 Activity**: día y hora en UTC, extracto ADIF para enviar al final de la velada o al cerrar, locator a partir de la comparación de varias fuentes (véase el capítulo FT8 Activity).
+- **Escucha de banda ancha**: el campo Frecuencias acepta también «7.074.000», «14074 kHz», «28.074FT4» y dice qué no ha entendido.
+- **EME**: Tx Shift hasta ±999,999 MHz en pasos de 1 kHz, con la frecuencia de TX real.
+- **Linux**: paquetes para Arch Linux ARM (aarch64) y Arch/Manjaro/EndeavourOS (x86_64), instalador (`sudo pacman -U …`) o archivo para usar sin instalar (`./nbmodes.sh`).
 
 # Instalación y primer arranque
 
@@ -123,7 +151,7 @@ Como en WSJT-X. Además, la tarjeta Estado tiene un indicador del nivel de entra
 ## General: secuencia automática
 
 - **Vigilante de TX**: minutos de transmisión sin intervención tras los cuales la TX se detiene. El mismo valor está también en la ventana principal.
-- **Repeticiones, luego CQ**: tras cuántas transmisiones del mismo mensaje sin respuesta el programa vuelve al CQ (4 por defecto, 0 = nunca). Vale con *Secuencia Auto.* activada, no con Multi Answer, Fox/Hound y concursos.
+- **Repeticiones sin respuesta** y **luego CQ**: tras cuántas transmisiones del mismo mensaje sin respuesta la secuencia automática se rinde (4 por defecto, 0 = nunca). Con *luego CQ* apagado (por defecto) la transmisión se detiene (Activar TX apagado, el indicativo DX se queda); con *luego CQ* activado se borra el DX y el programa vuelve al CQ. Vale con *Secuencia Auto.* activada, no con Multi Answer, Fox/Hound y concursos.
 - **MS: abandonar tras**: en los QSO aleatorios por meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), con Auto activado, tras cuántos minutos sin un ping de la estación llamada el programa vuelve al CQ (10 por defecto, 0 = nunca).
 - **Filtrado del log** (bajo los datos de la estación): «Usar el indicativo actual» y «Filtrar el log a partir de fecha/hora». Garantizan que solo cuenten como «ya trabajados» los QSO correctos.
 
@@ -285,8 +313,9 @@ Para la velada de **ft8activity.it**: **Accesorios › FT8/FT4 › FT8 Activity 
 - Al activarla, elija la **hora de inicio de la velada**: los QSO anteriores no cuentan como ya trabajados. El log no se modifica.
 - Un solo slot, sin SMSG. El marcador cuenta QSO, multiplicadores (cuadrículas de 4 caracteres) y puntuación.
 - Al activarla NBMODES comprueba **CALL3.TXT** y lanza todas las actualizaciones (LoTW, CALL3, locators que faltan desde G7VRD) con un resumen.
-- Es una cita de los miércoles: si está activada al arrancar pero no es miércoles, queda apagada ese día y vuelve sola el miércoles siguiente.
-- En **Opciones de FT8 Activity…** puede limitarla a una franja horaria: al final de la franja se detiene sola (por ese día) y muestra el resumen de la sesión.
+- **Día y hora** (*Opciones de FT8 Activity…*): siempre se recomienda **miércoles 17:00–21:00 UTC**, que es también el valor por defecto; se pueden elegir otros días y horas, siempre en UTC. Si está activada al arrancar pero hoy no es el día elegido, queda apagada ese día y vuelve sola la vez siguiente.
+- **Extracto ADIF para enviar**: a la hora de fin aparece el resumen de la velada con la pregunta «¿Quieres el extracto ADIF del registro para enviar?»; la misma pregunta es una casilla en la ventana de cierre del programa. Si responde que sí, elige dónde guardarlo (`FT8Activity_<date>_<call>.adi`) y el archivo se abre. Con «Detener FT8 Activity sola a la hora de fin» se detiene también el marcador.
+- **Locator del QSO**: con la actividad activada, el locator registrado sale de la comparación de las fuentes, en este orden: decodificaciones, chat ON4KST (si está conectado), PSK Reporter, cluster DM4X. Una fuente inferior solo puede afinar el locator de 6 caracteres dentro del mismo cuadrado. La comparación está en el registro detallado (líneas «FT8 Activity, locatore»).
 
 # Meteor scatter
 
@@ -337,6 +366,8 @@ En las líneas de los modos MS aparecen los **ángulos de los puntos calientes**
 ## DX cluster
 
 **Accesorios › Chat & Cluster › DX cluster…**: ventana con filtros de banda y modo; clic = QSY e indicativo DX, doble clic = llamar. Desde el clic derecho en una decodificación puede enviar un spot al cluster o a DXSummit (siempre con confirmación).
+
+**Cluster DM4X** (dm4x.ddns.net:8500, spots de PSK Reporter): se conecta solo cuando el subrayado de PSK Reporter está activado, con su indicativo y «-7». Quien le spotea queda subrayado en amarillo enseguida, durante 30 minutos; el locator de 6 caracteres declarado por quien hace el spot corrige CALL3.TXT. La conexión se espera hasta 60 s, y los nuevos intentos se hacen a partir de 60 s.
 
 ## Quién me oye y aviso tropo/Es
 
@@ -401,7 +432,7 @@ Desde el mismo flujo I/Q NBMODES puede escuchar **dos frecuencias a la vez** (po
 - **QRZ Logbook y Club Log**: *Archivo › Log › Subida del log (QRZ, Club Log)*. Al final del QSO se sube; las credenciales quedan en el almacén; si una subida falla, queda en cola.
 - **Opciones de JTDX** (apagadas por defecto): distancia en el comentario del QSO, doble clic que copia el indicativo, DX Call y Grid vacíos al salir.
 - **Programa de bandas FT8**: una tabla de 24 horas UTC con la banda de cada hora; el cambio nunca ocurre durante la TX o un QSO.
-- **CALL3.TXT y LoTW**: *Archivo › Listas y bases de datos* actualiza CALL3.TXT y la lista LoTW, también cada día, y rellena los locators que faltan desde G7VRD.
+- **CALL3.TXT y LoTW**: *Archivo › Listas y bases de datos* actualiza CALL3.TXT y la lista LoTW, también cada día, y rellena los locators que faltan desde G7VRD. El CALL3.TXT instalado con el programa ya contiene los locators fijos de los logs de IC8TEM (bloque `// [NBMODES-FISSI]`), vhf.csv y el call3 de JTDX; en el primer arranque de una versión nueva su CALL3.TXT se reescribe una sola vez (el anterior queda en CALL3.bak). Sus entradas manuales quedan por encima de todo.
 - **Locators cambiados**: cuando una estación transmite un locator distinto del de CALL3 durante al menos 3 periodos en 2 minutos distintos, NBMODES lo actualiza. Una pequeña red aprende de los resultados reales y solo puede volverse más estricta.
 
 # Herramientas de control

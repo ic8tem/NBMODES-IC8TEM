@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Felhasználói kézikönyv"
-subtitle: "1.4.0-s verzió · 2026. december"
+subtitle: "1.5.0-s verzió · 2026. december"
 lang: hu
 toc-title: "Tartalom"
 ---
@@ -25,6 +25,34 @@ Röviden, a WSJT-X-hez képest ezt kapod:
 Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézikönyv…** egy ablakot mutat kattintható tartalomjegyzékkel, kereséssel (Ctrl+F) és a nyomtatáshoz **PDF megnyitása** gombbal.
 
 > **A nevekről.** Ebben a kézikönyvben a parancsok úgy szerepelnek, ahogy magyarul megjelennek: *Menü › Almenü › Menüpont*. Más nyelven a nevek változnak, de a helyük ugyanaz marad.
+
+# Újdonságok az 1.5.0-s verzióban
+
+- **MSHV nézet** (*Nézet › A főablak elrendezése › MSHV nézet*): egyetlen ablak, mint az MSHV-ben, benne az MS kijelzővel (aktuális és előző periódus, Tone/Contrast, 2D/1D, D1/D2, Speed, Start és Band, Save 1/Save 2, ZAP, NB2), a Sávaktivitás és az RX frekvencia egymás mellett. Ugyanebben a menüben térhetsz vissza a normál vagy a kompakt nézethez.
+- **Icom LAN**: új «Icom LAN» rádió a *Beállítások › Rádió* alatt: CAT, PTT és 48 kHz-es hang a hálózati kábelen, hangkártya és USB-kábel nélkül; a felhasználónév és a jelszó a rendszer kulcstartójában, a modellt automatikusan felismeri. *Valódi rádióval még nincs kipróbálva.*
+- **Egyetlen Szűrők ablak**: a WSJT-X Szűrők lapja most az NBMODES Szűrők ablakának része; az elrejtendő kulcsszavak és hívójelek egyetlen mezőben vannak.
+- **Meteorszórás**: a «Fast Graph» most *Nézet › Meteorszórás kijelző*; a kijelző már nem nagyítja ki a kiválasztott pinget, van egy «Fehér vonal szintje» csúszkája (±20 dB), és nincs «Ping dekódolások» panelje. MSK144/FSK441 módban a TX gomb felirata «TX 1./páratlan» / «TX 2./páros». A kijelzőn kattintásra indított dekódolás külön fut, és már nem fagyasztja le az ablakot.
+- **MSK144**: minden ping azonnal a WSJT-X és az MSHV dekóderhez is eljut, és azonnal megjelenik a Sávaktivitásban; meteorszórásos üzemmódokban egyetlen szűrő sem távolít el sorokat; az «Automatikus» mindig mindkét dekódert használja.
+- **Új KST chat**: legördülő szobaválasztó, távolság szerinti szűrők, «Nekem», «Csak QRV az üzemmódban», «Megdolgozottak elrejtése»; az üzenetek kompakt táblázatban, gombok a DX híváshoz, Sked?, QRV itt, rotor, aircraft scatter.
+- **Dekódolások, mint a JTDX 2.2.160-ban**: a JTDX-ből átvett alapértelmezett színek; a CQ/73 sorokon a háttér a pontnál megáll; a színes sorokon a szöveg világos háttéren fekete, sötéten fehér, témaváltás után is. Ha egy periódusban nincs sor, a szürke vonala nem marad meg: a következő periódus vonala váltja fel.
+- **Menük**: «FT8 Activity» nap nélkül; az «FT8 AGC-kompenzáció» közvetlenül a «Téves dekódolások csökkentése» alatt; mindkét teljesítményteszt az *Eszközök › Tesztek és összehasonlítások* alatt; lefordított témanevek.
+- **Részletes napló**: a fájl csak az utolsó napot tartja meg, a többi az archívumba kerül (*Fájl › Részletes napló*).
+- **EME és tesztpad**: a Doppler összevetve az MSHV-IC8TEM-mel és egy független számítással (az NBMODES 10 GHz-ig pontos); a Q65-60D és az Echo szimulált jelekkel tesztelve; az LDPC(128,90) és az LDPC(174,91) összehasonlítása a `docs/LDPC-128-90-vs-174-91.md` fájlban.
+- **Linux**: csak az x86_64 csomag maradt.
+
+# Újdonságok az 1.4.1-es és 1.4.2-es verzióban
+
+- **JTDX-stílusú dekódolások**: a pozitív és negatív DT ugyanabban az oszlopban; a LoTW pontos karakter közvetlenül a periódus szürke vonala után jön; utána az ország és az a priori jelölés (a1…a9, (L)). Egy újdonság (DXCC, lokátor, prefixum, hívójel) az egész sor hátterét színezi, félkövéren.
+- **Kompakt nézet**: a frekvencia, az óra és a «TX 00/30» csak a felső sávban; a hat nagy gomb 2×3-as rácsban; keskeny Tx1–Tx6, jobbra tőlük oszlopban az RX hangerő, az AGC, a TX hangerő és a szint; **Szűrők** gomb a «TX 00/30» mellett (kattintás = szűrők be/ki, zöld = be; jobb kattintás = szűrők ablak).
+- **Normál nézet**: ha nincs hely a nagy gombok mellett, a hangerők a Tx1–Tx6 jobb oldalán egy oszlopba kerülnek. Kisebb nagy gombok (10 pt) és keskenyebb oldalmargók.
+- **«Malva» (mályva) téma** a *Nézet › Téma* alatt.
+- **FT8, mint a JTDX 2.2.160-ban**: AGC-kompenzáció (*Dekódolás › FT8 AGC-kompenzáció*, alapból kikapcsolva: csak bekapcsolt rádiós AGC mellett kapcsold be) és automatikus DT-középre állítás.
+- **Multi Answer**: ha több RR73 van, mint időrés, csak azok a QSO-k kerülnek a naplóba, amelyek RR73-a ténylegesen adásba megy.
+- **CALL3.TXT**: egyetlen fájl 1 324 009 hívójellel (letöltött források, IC8TEM naplóiból származó rögzített lokátorok, vhf.csv, JTDX call3) és a **DM4X** cluster, amely kijavítja az állomások által megadott lokátorokat.
+- **FT8 Activity**: nap és idő UTC-ben, beküldendő ADIF-kivonat az est végén vagy bezáráskor, lokátor több forrás összevetéséből (lásd az FT8 Activity fejezetet).
+- **Szélessávú vétel**: a Frekvenciák mező elfogadja a «7.074.000», «14074 kHz», «28.074FT4» alakot is, és jelzi, mit nem értett.
+- **EME**: Tx Shift ±999,999 MHz-ig 1 kHz-es lépésekben, a valódi adási frekvenciával.
+- **Linux**: csomagok Arch Linux ARM-hez (aarch64) és Arch/Manjaro/EndeavourOS-hez (x86_64), telepítő (`sudo pacman -U …`) vagy telepítés nélkül használható archívum (`./nbmodes.sh`).
 
 # Telepítés és első indítás
 
@@ -123,7 +151,7 @@ Mint a WSJT-X-ben. Ezen felül az Állapot kártyán van egy bemeneti szintjelz�
 ## Általános: automatikus sorrend
 
 - **TX felügyelet**: beavatkozás nélküli adási percek, amelyek után a TX leáll. Ugyanez az érték a főablakban is megtalálható.
-- **Ismétlések, majd CQ**: ugyanazt az üzenetet hányszor küldve válasz nélkül tér vissza a program a CQ-hoz (alapértelmezés 4, 0 = soha). Bekapcsolt *Auto-Vál.* mellett érvényes, Multi Answer, Fox/Hound és versenyek esetén nem.
+- **Ismétlések válasz nélkül** és **majd CQ**: ugyanazt az üzenetet hányszor küldve válasz nélkül adja fel az automatikus sorrend (alapértelmezés 4, 0 = soha). Kikapcsolt *majd CQ* mellett (alapértelmezés) az adás leáll (TX engedélyezése kikapcsol, a DX hívás megmarad); bekapcsolt *majd CQ* mellett a DX törlődik, és a program visszatér a CQ-hoz. Bekapcsolt *Auto-Vál.* mellett érvényes, Multi Answer, Fox/Hound és versenyek esetén nem.
 - **MS: feladás ennyi után**: véletlen meteorszórásos QSO-kban (MSK144, FSK441, JTMS, ISCAT, JT6M), bekapcsolt Auto mellett, hány perc után tér vissza a program a CQ-hoz, ha nincs ping a hívott állomástól (alapértelmezés 10, 0 = soha).
 - **A napló szűrése** (az állomásadatok alatt): «A jelenlegi hívójel használata» és «Napló szűrése dátumtól/időtől». Ezek biztosítják, hogy csak a megfelelő QSO-k számítsanak «korábbi QSO»-nak.
 
@@ -285,8 +313,9 @@ Az **ft8activity.it** esthez: **Kiegészítők › FT8/FT4 › Szerdai FT8 Activ
 - Bekapcsoláskor válaszd ki az **est kezdési idejét**: a korábbi QSO-k nem számítanak korábbi QSO-nak. A napló nem változik.
 - Csak egy időrés, SMSG nélkül. Az eredménytábla a QSO-kat, a szorzókat (4 karakteres lokátornégyzetek) és a pontszámot számolja.
 - Bekapcsoláskor az NBMODES ellenőrzi a **CALL3.TXT**-t, és elindít minden frissítést (LoTW, CALL3, hiányzó lokátorok a G7VRD-ből) összefoglalóval.
-- Ez szerdai esemény: ha induláskor be van kapcsolva, de nem szerda van, aznap kikapcsolva marad, és a következő szerdán magától visszajön.
-- Az **FT8 Activity beállítások…** alatt egy időablakra korlátozhatod: az ablak végén (arra a napra) magától leáll, és megmutatja a munkamenet összefoglalóját.
+- **Nap és időpont** (*FT8 Activity beállítások…*): mindig ajánlott a **szerda 17:00–21:00 UTC**, ez az alapértelmezés is; más napok és időpontok is választhatók, mindig UTC-ben. Ha induláskor be van kapcsolva, de ma nem a választott nap van, aznap kikapcsolva marad, és legközelebb magától visszajön.
+- **Beküldendő ADIF-kivonat**: a záró időpontban megjelenik az est összefoglalója a «Kéred a napló beküldendő ADIF-kivonatát?» kérdéssel; ugyanez a kérdés jelölőnégyzetként szerepel a program bezárásakor felugró ablakban. Igen válasz esetén kiválasztod, hová mentse (`FT8Activity_<date>_<call>.adi`), és a fájl megnyílik. Az «FT8 Activity magától leáll a záró időpontban» beállítással az eredménytábla is leáll.
+- **A QSO lokátora**: bekapcsolt aktivitás mellett a naplózott lokátor a források összevetéséből származik, ebben a sorrendben: dekódolások, ON4KST chat (ha csatlakozva vagy), PSK Reporter, DM4X cluster. Egy alacsonyabb rendű forrás csak finomíthatja a 6 karakteres lokátort ugyanazon a négyzeten belül. Az összevetés a részletes naplóban van («FT8 Activity, locatore» sorok).
 
 # Meteorszórás
 
@@ -337,6 +366,8 @@ Az MS üzemmódú sorokon megjelennek a **forró pontok szögei** A és B (közv
 ## DX cluster
 
 **Kiegészítők › Chat & Cluster › DX cluster…**: ablak sáv- és üzemmódszűrőkkel; kattintás = QSY és DX hívás, dupla kattintás = hívás. Egy dekódoláson jobb kattintással spotot küldhetsz a clusterbe vagy a DXSummitra (mindig megerősítéssel).
+
+**DM4X cluster** (dm4x.ddns.net:8500, PSK Reporter spotok): magától csatlakozik, ha a PSK Reporter aláhúzás be van kapcsolva, a hívójeleddel és «-7» utótaggal. Aki spotol téged, azonnal sárga aláhúzást kap 30 percre; a spotoló által megadott 6 karakteres lokátor kijavítja a CALL3.TXT-t. A kapcsolódásra legfeljebb 60 s-ot vár, új próbálkozások 60 s-tól felfelé.
 
 ## Ki hall engem és tropo/Es riasztás
 
@@ -401,7 +432,7 @@ Az **Eszközök › HF szélessávú vétel (SDR)…** sok csatornát dekódol e
 - **QRZ Logbook és Club Log**: *Fájl › Napló › Napló feltöltése (QRZ, Club Log)*. A QSO végén feltölti; a hitelesítő adatok a kulcstartóban maradnak; ha egy feltöltés sikertelen, várólistán marad.
 - **Beállítások a JTDX-ből** (alapértelmezésben kikapcsolva): távolság a QSO megjegyzésben, a hívójelet másoló dupla kattintás, üres DX Call és Grid kilépéskor.
 - **FT8 sávbeosztás**: 24 órás UTC táblázat minden órára egy sávval; a váltás soha nem történik TX vagy QSO közben.
-- **CALL3.TXT és LoTW**: a *Fájl › Listák és adatbázisok* frissíti a CALL3.TXT-t és a LoTW listát, naponta is, és kitölti a hiányzó lokátorokat a G7VRD-ből.
+- **CALL3.TXT és LoTW**: a *Fájl › Listák és adatbázisok* frissíti a CALL3.TXT-t és a LoTW listát, naponta is, és kitölti a hiányzó lokátorokat a G7VRD-ből. A programmal telepített CALL3.TXT már tartalmazza az IC8TEM naplóiból származó rögzített lokátorokat (`// [NBMODES-FISSI]` blokk), a vhf.csv-t és a JTDX call3-at; egy új verzió első indításakor a CALL3.TXT-d egyszer újraíródik (az előző a CALL3.bak fájlban marad). A kézi bejegyzéseid mindennél előrébb maradnak.
 - **Megváltozott lokátorok**: ha egy állomás legalább 3 periódusban, 2 különböző percben a CALL3-tól eltérő lokátort ad, az NBMODES frissíti. Egy kis hálózat a valós eredményekből tanul, és csak szigorúbbá válhat.
 
 # Ellenőrző eszközök

@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Korisnički priručnik"
-subtitle: "Inačica 1.4.0 · prosinac 2026."
+subtitle: "Inačica 1.5.0 · prosinac 2026."
 lang: hr
 toc-title: "Sadržaj"
 ---
@@ -25,6 +25,34 @@ Ukratko, u usporedbi s WSJT-X-om dobivate:
 Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** prikazuje prozor sa sadržajem na koji se može kliknuti, pretraživanjem (Ctrl+F) i gumbom **Otvori PDF** za ispis.
 
 > **O nazivima.** U ovom su priručniku naredbe napisane onako kako izgledaju na hrvatskom: *Izbornik › Podizbornik › Stavka*. Na drugom jeziku nazivi se mijenjaju, ali položaj ostaje isti.
+
+# Što je novo u 1.5.0
+
+- **MSHV prikaz** (*Pogled › Raspored glavnog prozora › MSHV prikaz*): jedan prozor kao u MSHV-u, s MS prikazom unutra (trenutno i prethodno razdoblje, Tone/Contrast, 2D/1D, D1/D2, Speed, Start i Band, Save 1/Save 2, ZAP, NB2), Aktivnost na opsegu i RX frekvencija jedna uz drugu. Istim se izbornikom vraćate na normalni ili kompaktni prikaz.
+- **Icom LAN**: novi uređaj «Icom LAN» u *Postavke › Uređaj*: CAT, PTT i zvuk od 48 kHz preko mrežnog kabela, bez zvučne kartice i USB kabela; korisničko ime i lozinka u spremištu ključeva sustava, model se prepoznaje automatski. *Još nije isprobano sa stvarnim uređajem.*
+- **Jedan prozor Filtri**: kartica Filtri iz WSJT-X-a sada je dio prozora Filtri NBMODES-a; ključne riječi i pozivni znakovi za skrivanje su u jednom polju.
+- **Meteor scatter**: «Fast Graph» je sada *Pogled › Meteor scatter prikaz*; prikaz više ne povećava odabrani ping, ima klizač «Razina bijele crte» (±20 dB) i nema okno «Dekodiranja pingova». U MSK144/FSK441 gumb TX glasi «TX 1./neparno» / «TX 2./parno». Dekodiranje klika na prikazu radi zasebno i više ne zamrzava prozor.
+- **MSK144**: svaki ping ide odmah u oba dekodera, WSJT-X i MSHV, i odmah se pojavljuje u Aktivnosti na opsegu; u meteor scatter vrstama rada nijedan filtar ne uklanja redove; «Automatski» uvijek koristi oba dekodera.
+- **Novi KST chat**: padajući popis soba, filtri po udaljenosti, «Za mene», «Samo QRV u vrsti rada», «Sakrij odrađene»; poruke u kompaktnoj tablici i gumbi za DX poziv, Sked?, QRV ovdje, rotator, aircraft scatter.
+- **Dekodiranja kao u JTDX-u 2.2.160**: zadane boje preuzete iz JTDX-a; na CQ/73 redovima pozadina staje na točki; na obojenim redovima tekst je crn na svijetlim pozadinama i bijel na tamnim, i nakon promjene teme. Kad razdoblje ne prikaže nijedan red, njegova siva crta ne ostaje: zamjenjuje je crta sljedećeg razdoblja.
+- **Izbornici**: «FT8 Activity» bez dana; «FT8 AGC kompenzacija» odmah ispod «Smanji lažna dekodiranja»; obje usporedbe u *Alati › Testovi i usporedbe*; prevedeni nazivi tema.
+- **Detaljni dnevnik**: datoteka čuva samo zadnji dan, ostalo ide u arhivu (*Datoteka › Detaljni dnevnik*).
+- **EME i ispitni stol**: Doppler uspoređen s MSHV-IC8TEM i s neovisnim izračunom (NBMODES je točan do 10 GHz); Q65-60D i Echo ispitani simuliranim signalima; usporedba LDPC(128,90) i LDPC(174,91) u `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: ostaje samo paket za x86_64.
+
+# Što je novo u 1.4.1 i 1.4.2
+
+- **Dekodiranja u stilu JTDX-a**: pozitivni i negativni DT su u istom stupcu; znak s točkom LoTW-a dolazi odmah nakon sive crte razdoblja; zatim država i a priori oznaka (a1…a9, (L)). Novost (DXCC, lokator, prefiks, pozivni znak) boji pozadinu cijelog reda, podebljano.
+- **Kompaktni prikaz**: frekvencija, sat i «TX 00/30» samo u gornjoj traci; šest velikih gumba u mreži 2×3; uski Tx1–Tx6 s glasnoćom RX, AGC-om, glasnoćom TX i razinom u stupcu desno od njih; gumb **Filtri** pokraj «TX 00/30» (klik = filtri uključeni/isključeni, zeleno = uključeni; desni klik = prozor filtara).
+- **Normalni prikaz**: kad nema mjesta pokraj velikih gumba, glasnoće idu u stupac desno od Tx1–Tx6. Manji veliki gumbi (10 pt) i uže bočne margine.
+- **Tema «Malva»** (sljez) u *Pogled › Tema*.
+- **FT8 kao u JTDX-u 2.2.160**: AGC kompenzacija (*Dekodiranje › FT8 AGC kompenzacija*, zadano isključena: uključite je samo s uključenim AGC-om uređaja) i automatsko centriranje DT-a.
+- **Multi Answer**: s više RR73 nego utora, upisuju se samo QSO-ovi čiji RR73 stvarno ide u eter.
+- **CALL3.TXT**: jedna datoteka s 1.324.009 pozivnih znakova (preuzeti izvori, fiksni lokatori iz IC8TEM-ovih dnevnika, vhf.csv, JTDX call3) i cluster **DM4X**, koji ispravlja lokatore koje stanice prijavljuju.
+- **FT8 Activity**: dan i vrijeme u UTC-u, ADIF izvadak za slanje na kraju večeri ili pri zatvaranju, lokator iz usporedbe više izvora (vidi poglavlje FT8 Activity).
+- **Širokopojasno slušanje**: polje Frekvencije prihvaća i «7.074.000», «14074 kHz», «28.074FT4» i javlja što nije razumjelo.
+- **EME**: Tx Shift do ±999,999 MHz u koracima od 1 kHz, sa stvarnom frekvencijom odašiljanja.
+- **Linux**: paketi za Arch Linux ARM (aarch64) i Arch/Manjaro/EndeavourOS (x86_64), instalacijski paket (`sudo pacman -U …`) ili arhiva za korištenje bez instalacije (`./nbmodes.sh`).
 
 # Instalacija i prvo pokretanje
 
@@ -123,7 +151,7 @@ Kao u WSJT-X-u. Uz to, kartica Stanje ima pokazivač ulazne razine i javlja nedo
 ## Općenito: automatski slijed
 
 - **TX čuvar**: minute odašiljanja bez intervencije nakon kojih se TX zaustavlja. Ista vrijednost je i u glavnom prozoru.
-- **Ponavljanja, zatim CQ**: nakon koliko slanja iste poruke bez odgovora se program vraća na CQ (zadano 4, 0 = nikad). Vrijedi s uključenim *Auto Seq*, ne s Multi Answerom, Fox/Houndom i u natjecanjima.
+- **Ponavljanja bez odgovora** i **zatim CQ**: nakon koliko slanja iste poruke bez odgovora automatski slijed odustaje (zadano 4, 0 = nikad). S isključenim *zatim CQ* (zadano) odašiljanje se zaustavlja (Omogući TX isključen, DX poziv ostaje); s uključenim *zatim CQ* DX se briše i program se vraća na CQ. Vrijedi s uključenim *Auto Seq*, ne s Multi Answerom, Fox/Houndom i u natjecanjima.
 - **MS: odustani nakon**: u nasumičnim meteor scatter QSO-ovima (MSK144, FSK441, JTMS, ISCAT, JT6M), s uključenim Auto, nakon koliko minuta bez pinga stanice koju zovete se program vraća na CQ (zadano 10, 0 = nikad).
 - **Filtriranje dnevnika** (ispod podataka stanice): «Koristi trenutni pozivni znak» i «Filtriraj dnevnik od datuma/vremena». Osiguravaju da se kao «već odrađeno» računaju samo pravi QSO-ovi.
 
@@ -285,8 +313,9 @@ Za večer **ft8activity.it**: **Dodaci › FT8/FT4 › FT8 Activity srijedom**.
 - Pri uključivanju odaberite **vrijeme početka večeri**: raniji QSO-ovi se ne računaju kao već odrađeni. Dnevnik se ne mijenja.
 - Samo jedan utor, bez SMSG. Tablica rezultata broji QSO-ove, množitelje (lokatori od 4 znaka) i bodove.
 - Pri uključivanju NBMODES provjerava **CALL3.TXT** i pokreće sva ažuriranja (LoTW, CALL3, lokatori koji nedostaju iz G7VRD-a) sa sažetkom.
-- To je događaj srijedom: ako je uključen pri pokretanju, a nije srijeda, taj dan ostaje isključen i sam se vraća sljedeće srijede.
-- U **Opcije FT8 Activity…** možete ga ograničiti na vremenski prozor: na kraju prozora sam se zaustavlja (za taj dan) i prikazuje sažetak sesije.
+- **Dan i vrijeme** (*Opcije FT8 Activity…*): uvijek se preporučuje **srijeda 17:00–21:00 UTC**, što je i zadano; mogu se odabrati i drugi dani i vremena, uvijek u UTC-u. Ako je uključen pri pokretanju, a danas nije odabrani dan, taj dan ostaje isključen i sam se vraća sljedeći put.
+- **ADIF izvadak za slanje**: u vrijeme završetka pojavljuje se sažetak večeri s pitanjem «Želite li ADIF izvadak dnevnika za slanje?»; isto je pitanje okvir za označavanje u skočnom prozoru pri zatvaranju programa. Ako odgovorite da, birate gdje ga spremiti (`FT8Activity_<date>_<call>.adi`) i datoteka se otvara. S «Sam zaustavi FT8 Activity u vrijeme završetka» zaustavlja se i tablica rezultata.
+- **Lokator QSO-a**: s uključenom aktivnošću upisani lokator dolazi iz usporedbe izvora, ovim redom: dekodiranja, ON4KST chat (ako ste spojeni), PSK Reporter, DM4X cluster. Niži izvor može samo precizirati lokator od 6 znakova unutar istog kvadrata. Usporedba je u detaljnom dnevniku (redovi «FT8 Activity, locatore»).
 
 # Meteor scatter
 
@@ -337,6 +366,8 @@ Na redovima MS vrsta rada pojavljuju se **kutovi vrućih točaka** A i B (izravn
 ## DX cluster
 
 **Dodaci › Chat & Cluster › DX cluster…**: prozor s filtrima opsega i vrsta rada; klik = QSY i DX poziv, dvostruki klik = pozovi. Desnim klikom na dekodiranje možete poslati spot u cluster ili na DXSummit (uvijek s potvrdom).
+
+**DM4X cluster** (dm4x.ddns.net:8500, spotovi PSK Reportera): spaja se sam kad je uključeno podcrtavanje PSK Reportera, s vašim pozivnim znakom i «-7». Tko vas spotira odmah se podcrtava žuto, na 30 minuta; lokator od 6 znakova koji prijavi spoter ispravlja CALL3.TXT. Spajanje se čeka do 60 s, novi pokušaji od 60 s naviše.
 
 ## Tko me čuje i tropo/Es upozorenje
 
@@ -401,7 +432,7 @@ Iz istog I/Q toka NBMODES može slušati **dvije frekvencije zajedno** (na primj
 - **QRZ Logbook i Club Log**: *Datoteka › Dnevnik › Slanje loga (QRZ, Club Log)*. Na kraju QSO-a se šalje; vjerodajnice ostaju u spremištu ključeva; ako slanje ne uspije, ostaje u redu.
 - **Opcije iz JTDX-a** (zadano isključene): udaljenost u komentaru QSO-a, dvostruki klik koji kopira pozivni znak, prazni DX Call i Grid pri izlasku.
 - **Raspored FT8 opsega**: 24-satna UTC tablica s opsegom za svaki sat; promjena se nikad ne događa tijekom TX-a ili QSO-a.
-- **CALL3.TXT i LoTW**: *Datoteka › Popisi i baze podataka* ažurira CALL3.TXT i popis LoTW-a, i svaki dan, te popunjava lokatore koji nedostaju iz G7VRD-a.
+- **CALL3.TXT i LoTW**: *Datoteka › Popisi i baze podataka* ažurira CALL3.TXT i popis LoTW-a, i svaki dan, te popunjava lokatore koji nedostaju iz G7VRD-a. CALL3.TXT instaliran s programom već sadrži fiksne lokatore iz IC8TEM-ovih dnevnika (blok `// [NBMODES-FISSI]`), vhf.csv i JTDX call3; pri prvom pokretanju nove inačice vaš se CALL3.TXT jednom prepisuje (prethodni ostaje u CALL3.bak). Vaši ručni unosi ostaju iznad svega.
 - **Promijenjeni lokatori**: kad stanica šalje lokator različit od CALL3 barem 3 razdoblja u 2 različite minute, NBMODES ga ažurira. Mala mreža uči iz stvarnih ishoda i može postati samo stroža.
 
 # Alati za provjeru

@@ -114,7 +114,7 @@ segnalano i difetti. Le voci marcate «scritto, da compilare» sono finite ma no
 | 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) — solo prova automatica | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
 | 37 | ~~JTDX-2: filtro «nascondi il mio continente»~~ FATTA 6/12 (c9a9147, cloud-claude) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
 | 38 | ~~D4 verifica di decoder SD e superldpc~~ FATTA 6/12 (prova test_nbm_ft8_sd_sldpc, cloud-claude) — solo prova automatica | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
-| 46 | ~~L4 manuale in tutte le lingue~~ FATTA 6-7/12: 20 lingue (cloud-claude, ultima 17d6c3f), PDF + finestra Aiuto › Manuale NBMODES… — collaudo a vista | lunga | `manual/` |
+| 46 | ~~L4 manuale in tutte le lingue~~ FATTA 6-7/12: 20 lingue (cloud-claude, ultima 17d6c3f), PDF + finestra Aiuto › Manuale NBMODES… — 9/12 notte (ramo v46-manuale): le 19 lingue diverse da it/en portate in pari con manuale-en 1.5.0 (capitoli «Novità 1.5.0» e «Novità 1.4.1/1.4.2», ripetizioni/poi CQ, FT8 Activity giorno-orario/ADIF/locatore, cluster DM4X, CALL3 fissi); **HTML e PDF da rifare**: manca pandoc sulla macchina (qt-anchors ora è in node, 21bd5a660) — collaudo a vista | lunga | `manual/` |
 | 59 | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
 | 60 | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; **8/12 sera (ramo locale `v60-istanze`): corpo G19 (scelto da IC8TEM come il piu' compatto) — colonna destra 316 px con DX, Tx1-Tx6 su due colonne, 8 pulsanti e scheda Multi Answer del bozzetto, colonna Paese, titolo e icona nel colore dell'istanza, fascia in basso, livello a barretta accanto a Filtri**; 9/12: provata a 1920 con due istanze, corretti crash e pulsanti sopra Tx3-Tx6; restano scala 500-3000 Hz, striscia dello Spettro e 1366x768 (vedi «Vista compatta: cosa manca») | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
 | 52 | ~~FT8 da JTDX rc9: compensazione AGC (AGCc) e DT center automatico~~ FATTA 7/12 (34e6fdc); IC8TEM 8/12: «Nella 1.4.2» — **compilata nella 1.4.2** (bozza v1.4.2, run 48020166204), spenta di serie | media | `lib/ft8_engine_kernel.f90`, `widgets/mainwindow.cpp` |
@@ -1171,7 +1171,8 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 
 ### 46. L4 manuale in tutte le lingue
 - **Fonte**: «Riscrittura completa del manuale in tutte le lingue di L2».
-- **Situazione**: c'è solo `doc/user_guide/en/*.adoc` di WSJT-X.
+- **Situazione** (9/12 notte): `manual/manuale-<lingua>.md` in 21 lingue, tutte con gli stessi 71 titoli di manuale-en/it 1.5.0 (stessi livelli e stesse righe). Etichette dei menu prese dai `translations/wsjtx_<lingua>.ts` dove esistono; nuove etichette («Ripetizioni senza risposta», «poi CQ», comandi della vista MSHV) tradotte a mano finché non entrano nei .ts.
+- **Resta**: rifare `manual_<lingua>.html` e `NBMODES-manuale-<lingua>.pdf` con `sh manual/build-manual.sh`: servono pandoc (assente), node e Chrome (ci sono); `qt-anchors.js` è già in node. Poi aggiungere le novità della 1.6.0 a tutte le lingue.
 - **Dimensione**: lunga.
 
 ### 47. Slider di potenza via CAT (in fondo alla coda)
