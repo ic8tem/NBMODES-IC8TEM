@@ -110,6 +110,54 @@ private Q_SLOTS:
     QCOMPARE (q.callers, 0);
   }
 
+  // voce 89: chi non chiama da un minuto si toglie in tick (). La coda resta quella del modello (attivi = ultima
+  // chiamata entro callerWindow, chi torna dopo la pausa riparte dal fondo) per due ore di DXpedition con 600
+  // chiamanti, e l'elenco interno non cresce oltre i chiamanti recenti
+  void oldCallersForgottenSameQueue ()
+  {
+    Tracker t;
+    t.observe (dec ("K1ABC RR73; W9XYZ <KH1/KH7Z> -08", 600, 100), normal ());
+    t.observe (dec ("W9XYZ RR73; G4ABC <KH1/KH7Z> -03", 600, 101), normal ());
+    t.switchedToHound (101);
+    struct M {qint64 first; qint64 last;};
+    QHash<QString, M> model;
+    qint64 myFirst = -1;
+    int maxTracked = 0;
+    for (qint64 p = 102; p < 102 + 480; ++p)   // 480 periodi FT8 = 2 ore
+      {
+        bool const tx = p >= 110;
+        QCOMPARE (t.tick (p, hound (tx)), Action::None);
+        if (tx && myFirst < 0) myFirst = p;
+        for (int k = -1; k < 600; ++k)
+          {
+            if (k < 0)   // il Fox trasmette in ogni periodo (QSO con stazioni che non sono fra i chiamanti)
+              {
+                t.observe (dec (QStringLiteral ("Z%1AA RR73; Z%1BB <KH1/KH7Z> -08").arg (p % 10), 600, p), hound (tx));
+                continue;
+              }
+            // ognuno resta 15 minuti (60 periodi) e chiama a fasi, 3 periodi su 11; alcuni fanno pause lunghe
+            qint64 const born = 102 + (k * 420) / 600;
+            if (p < born || p >= born + 60 || (p + k) % 11 >= 3 || (k % 7 == 0 && (p / 20) % 2)) continue;
+            auto const call = QStringLiteral ("W%1%2%3X").arg (k % 10).arg (QChar ('A' + (k / 10) / 26)).arg (QChar ('A' + (k / 10) % 26));
+            t.observe (dec (QStringLiteral ("KH1/KH7Z %1 AA00").arg (call), 1000 + k, p), hound (tx));
+            auto it = model.find (call);
+            if (it == model.end ()) model.insert (call, M {p, p});
+            else {if (p - it->last >= Tracker::callerWindow) it->first = p; it->last = p;}
+          }
+        int callers = 0, ahead = 0;
+        for (auto const& m : model)
+          if (p - m.last < Tracker::callerWindow) {++callers; if (myFirst >= 0 && m.first < myFirst) ++ahead;}
+        auto const q = t.queue (p);
+        QVERIFY (q.valid);
+        QCOMPARE (q.callers, callers);
+        if (myFirst >= 0) QCOMPARE (q.myPosition, ahead + 1);
+        maxTracked = std::max (maxTracked, t.trackedCallers ());
+        QVERIFY (t.trackedCallers () <= callers + 600);   // al piu' i chiamanti di questo periodo in piu'
+      }
+    qInfo ("chiamanti distinti %d, al massimo in memoria %d", int (model.size ()), maxTracked);
+    QVERIFY (maxTracked < int (model.size ()));
+  }
+
   void returnAfterRr73 ()
   {
     Tracker t;

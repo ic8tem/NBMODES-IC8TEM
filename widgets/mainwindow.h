@@ -1404,6 +1404,8 @@ private:
   QTimer * m_nbmHoundAutoTimer {nullptr};
   qint64 m_nbmHoundAutoLastTick {-1};
   qint64 m_nbmHoundAutoDemoPeriod {-1};   // prova a vista: periodo finto al posto dell'orologio
+  qint64 m_nbmHoundAutoQueuePeriod {0};    // voce 89: coda da mostrare dopo la raffica di righe
+  bool m_nbmHoundAutoQueuePending {false};
   bool m_nbmHoundAutoBusy {false};        // true mentre e' il Hound automatico a cambiare modo
   struct {int txFreq {0}; int rxFreq {0}; bool hold {false}; bool saved {false};} m_nbmHoundAutoSaved;
   void nbmMaSetup ();
