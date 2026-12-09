@@ -60,6 +60,7 @@
 #include "widgets/NbmGpu.hpp"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
+#include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
 #include "MetaDataRegistry.hpp"
 #include "qt_helpers.hpp"
 #include "L10nLoader.hpp"
@@ -309,6 +310,7 @@ int main(int argc, char *argv[])
   auto const env = QProcessEnvironment::systemEnvironment ();
 
   ExceptionCatchingApplication a(argc, argv);
+  nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   bool startup_smoke_test {false};
   bool automated_test {false};
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST

@@ -124,6 +124,7 @@ set (wsjt_qt_CXXSRCS
   CountryNames.cpp
   HelpText.cpp
   FoxGuardBands.cpp
+  widgets/NbmToolTipWrap.cpp
   )
 
 set (wsjt_qtmm_CXXSRCS
