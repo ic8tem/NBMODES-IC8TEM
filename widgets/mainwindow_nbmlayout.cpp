@@ -115,6 +115,9 @@
 #include <QLineEdit>
 #include <QToolButton>
 #include <QMouseEvent>
+#include <QDoubleValidator>
+#include <QShortcut>
+#include <QWheelEvent>
 #include <QLocale>
 #include <QAbstractButton>
 #include <QAbstractSpinBox>
@@ -461,7 +464,7 @@ struct MainWindow::NbmMockup
   MsLevelBar * msBar {nullptr};
   QString lastMode;
   QPointer<QSlider> rxGain;
-  QPointer<QSpinBox> rxGainValue;   // opzione 1 (3/12): valore dB editabile, non più etichetta
+  QPointer<QLabel> rxGainValue;   // O4 (9/12): valore dB sotto l'etichetta (doppio clic, rotella), non piu' casella
   bool noAudioWarned {false};
   bool catMeterWarned {false};   // IC8TEM-Claude (5/12): avviso letture CAT mancanti, una volta per sessione
   qint64 monitorSince {0};
@@ -1226,6 +1229,65 @@ namespace
             if (hh > 0 && (hh != minimumHeight () || hh != maximumHeight ())) setFixedHeight (hh);
           });
     }
+  };
+
+  // IC8TEM-Claude (9/12, O4): il valore in dB scritto sotto l'etichetta del cursore, al posto della casella
+  // numerica (colonna dei volumi piu' stretta). Si cambia col cursore, con la rotella sopra il valore o col
+  // doppio clic, che apre un piccolo campo dove scrivere il numero (Invio conferma, Esc chiude).
+  class NbmSliderValue final : public QLabel
+  {
+  public:
+    NbmSliderValue (QSlider * s, double scale, int decimals, QString const& suffix, QWidget * parent)
+      : QLabel {parent}, s_ {s}, scale_ {scale}, dec_ {decimals}, suffix_ {suffix}
+    {
+      setObjectName ("nbmMuted");
+      setCursor (Qt::PointingHandCursor);
+      QObject::connect (s, &QSlider::valueChanged, this, [this] (int) {refresh ();});
+      refresh ();
+    }
+    void refresh ()
+    {
+      if (s_) setText (QLocale {}.toString (s_->value () / scale_, 'f', dec_) + suffix_);
+    }
+  protected:
+    void wheelEvent (QWheelEvent * e) override
+    {
+      int const d = e->angleDelta ().y ();
+      if (!s_ || !d) {e->ignore (); return;}
+      s_->setValue (s_->value () + (d > 0 ? 1 : -1) * std::max (1, s_->singleStep ()));
+      e->accept ();
+    }
+    void mouseDoubleClickEvent (QMouseEvent * e) override
+    {
+      e->accept ();
+      if (!s_) return;
+      auto * ed = new QLineEdit;
+      ed->setWindowFlags (Qt::Popup);
+      ed->setAttribute (Qt::WA_DeleteOnClose);
+      ed->setValidator (new QDoubleValidator {s_->minimum () / scale_, s_->maximum () / scale_, dec_, ed});
+      ed->setText (QLocale {}.toString (s_->value () / scale_, 'f', dec_));
+      ed->selectAll ();
+      ed->setFixedWidth (fontMetrics ().horizontalAdvance (QStringLiteral ("-000.0")) + 16);
+      ed->move (mapToGlobal (QPoint {0, height ()}));
+      QPointer<QSlider> s = s_;
+      double const scale = scale_;
+      QObject::connect (ed, &QLineEdit::returnPressed, ed, [ed, s, scale] {
+          bool ok = false;
+          double v = QLocale {}.toDouble (ed->text (), &ok);
+          if (!ok) v = ed->text ().toDouble (&ok);
+          if (ok && s) s->setValue (qRound (v * scale));
+          ed->close ();
+        });
+      auto * esc = new QShortcut {QKeySequence {Qt::Key_Escape}, ed};
+      QObject::connect (esc, &QShortcut::activated, ed, &QWidget::close);
+      ed->show ();
+      ed->setFocus ();
+    }
+  private:
+    QPointer<QSlider> s_;
+    double scale_;
+    int dec_;
+    QString suffix_;
   };
 
   // Layout (bozzetto approvato 3/12): card comprimibili. Il titolo diventa cliccabile con una
@@ -2184,32 +2246,33 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * rxGrp = new QHBoxLayout;
     rxGrp->setSpacing (8);
     auto * rxLabel = label (tr ("Vol RX"), "nbmMuted", qso);
-    rxGrp->addWidget (rxLabel);
+    // O4 (9/12): etichetta e valore uno sopra l'altro, a sinistra del cursore
+    auto labelOver = [] (QHBoxLayout * grp, QLabel * l, QLabel * v) {
+        auto * col = new QVBoxLayout;
+        col->setSpacing (0);
+        col->addWidget (l);
+        col->addWidget (v);
+        grp->addLayout (col);
+      };
     volRow->addLayout (rxGrp);
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
-    mk.rxGain->setRange (-20, 20);
+    mk.rxGain->setRange (-60, 20);   // O4 (9/12, IC8TEM): fino a -60 dB in tutti i modi
     mk.rxGain->setPageStep (3);
     mk.rxGain->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile, lo slider non scende sotto
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
-    // opzione 1 (3/12): valore dB editabile a fianco; si può digitare anche quando lo slider è corto
-    mk.rxGainValue = new QSpinBox {qso};
-    mk.rxGainValue->setRange (-20, 20);
-    mk.rxGainValue->setSuffix (tr (" dB"));
-    mk.rxGainValue->setValue (mk.rxGain->value ());
+    mk.rxGainValue = new NbmSliderValue {mk.rxGain, 1., 0, tr (" dB"), qso};
     mk.rxGainValue->setToolTip (tr ("Receive volume in dB: type a value or use the slider"));
+    labelOver (rxGrp, rxLabel, mk.rxGainValue);
     auto applyGain = [this] (int db) {
         nbm::setRxGainDb (db);
         m_settings->setValue ("NBM/RxGainDb", db);
       };
-    connect (mk.rxGain, &QSlider::valueChanged, mk.rxGainValue, &QSpinBox::setValue);
-    connect (mk.rxGainValue, QOverload<int>::of (&QSpinBox::valueChanged), mk.rxGain, &QSlider::setValue);
     connect (mk.rxGain, &QSlider::valueChanged, this, applyGain);
     connect (mk.rxGain, &QSlider::sliderReleased, this, [this] {
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
       });
     applyGain (mk.rxGain->value ());
     rxGrp->addWidget (mk.rxGain);
-    rxGrp->addWidget (mk.rxGainValue);
     QLabel * agcLabel {nullptr};
     // AGC (ripiego): attenuazione RX in software 0…−80 dB, memorizzata per banda, quando l'AGC della
     // radio non si abbassa via CAT. Slider orizzontale accanto a Vol RX; ricaricato al cambio banda.
@@ -2218,16 +2281,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * agcGrp = new QHBoxLayout;
       agcGrp->setSpacing (8);
       agcLabel = label (tr ("AGC"), "nbmMuted", qso);
-      agcGrp->addWidget (agcLabel);
       volRow->addLayout (agcGrp);
       auto * atten = new QSlider {Qt::Horizontal, qso};
       atten->setRange (-80, 0);
       atten->setPageStep (10);
       atten->setMinimumWidth (80);   // opzione 3 (3/12): larghezza minima usabile
       atten->setToolTip (tr ("Software RX attenuation 0…−80 dB, stored per band: use it when the radio's AGC cannot be lowered over CAT"));
-      auto * attenValue = new QSpinBox {qso};   // opzione 1 (3/12): valore dB editabile
-      attenValue->setRange (-80, 0);
-      attenValue->setSuffix (tr (" dB"));
+      auto * attenValue = new NbmSliderValue {atten, 1., 0, tr (" dB"), qso};   // O4 (9/12)
       attenValue->setToolTip (tr ("RX attenuation in dB: type a value or use the slider"));
       m_nbmRxAtten = atten;
       m_nbmRxAttenValue = attenValue;
@@ -2238,9 +2298,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         atten->setValue (m_settings->value ("NBM/RxAttenDb/" + band, 0).toInt ());
       }
       nbm::setRxAttenDb (atten->value ());
-      {QSignalBlocker b {attenValue}; attenValue->setValue (atten->value ());}
-      connect (atten, &QSlider::valueChanged, attenValue, &QSpinBox::setValue);
-      connect (attenValue, QOverload<int>::of (&QSpinBox::valueChanged), atten, &QSlider::setValue);
+      attenValue->refresh ();
       connect (atten, &QSlider::valueChanged, this, [this] (int db) {
           nbm::setRxAttenDb (db);
           m_settings->setValue ("NBM/RxAttenDb/" + m_nbmRxAtten->property ("nbmBand").toString (), db);
@@ -2248,8 +2306,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       connect (atten, &QSlider::sliderReleased, this, [this] {
           LOG_INFO ("AGC (attenuazione RX software): " << m_nbmRxAtten->value () << " dB");
         });
+      labelOver (agcGrp, agcLabel, attenValue);
       agcGrp->addWidget (atten);
-      agcGrp->addWidget (attenValue);
     }
 
     detach (ui->label);
@@ -2259,30 +2317,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->outAttenuation->setOrientation (Qt::Horizontal);
     ui->outAttenuation->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile
     ui->outAttenuation->setMinimumHeight (0);
-    // opzione 1 (3/12): valore dB editabile per Vol TX (outAttenuation è in decimi di dB)
-    auto * txSpin = new QDoubleSpinBox {qso};
-    txSpin->setRange (ui->outAttenuation->minimum () / 10.0, ui->outAttenuation->maximum () / 10.0);
-    txSpin->setDecimals (1);
-    txSpin->setSingleStep (0.5);
-    txSpin->setSuffix (tr (" dB"));
-    txSpin->setValue (ui->outAttenuation->value () / 10.0);
-    txSpin->setToolTip (tr ("TX attenuation in dB: type a value or use the slider"));
-    connect (ui->outAttenuation, &QSlider::valueChanged, this, [txSpin] (int v) {
-        double const d = v / 10.0;
-        if (txSpin && txSpin->value () != d) { QSignalBlocker b {txSpin}; txSpin->setValue (d); }
-      });
-    connect (txSpin, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] (double db) {
-        int const tenths = int (db * 10.0 + (db >= 0 ? 0.5 : -0.5));
-        if (ui->outAttenuation->value () != tenths) ui->outAttenuation->setValue (tenths);
-      });
+    // O4 (9/12): valore dB di Vol TX sotto l'etichetta (outAttenuation e' in decimi di dB)
+    auto * txValue = new NbmSliderValue {ui->outAttenuation, 10., 1, tr (" dB"), qso};
+    txValue->setToolTip (tr ("TX attenuation in dB: type a value or use the slider"));
     volRow->addSpacing (10);
     // IC8TEM-Claude (4/12, layout 1.3.13): Vol TX in un gruppo proprio, che nelle schede strette
     // scende sulla seconda riga dei volumi (nbmSetCardCompact)
     auto * txGrp = new QHBoxLayout;
     txGrp->setSpacing (8);
-    txGrp->addWidget (ui->label);
+    labelOver (txGrp, ui->label, txValue);
     txGrp->addWidget (ui->outAttenuation);
-    txGrp->addWidget (txSpin);
     volRow->addLayout (txGrp);
     mk.volTxGrp = txGrp;
     // in colonna i cursori partono tutti dalla stessa linea: etichette larghe quanto la piu' lunga
@@ -3746,7 +3790,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 int const db = m_settings->value ("NBM/RxAttenDb/" + ab, 0).toInt ();
                 {QSignalBlocker blk {m_nbmRxAtten}; m_nbmRxAtten->setValue (db);}
                 nbm::setRxAttenDb (db);
-                if (m_nbmRxAttenValue) { QSignalBlocker vb {m_nbmRxAttenValue}; m_nbmRxAttenValue->setValue (db); }
+                if (auto * v = dynamic_cast<NbmSliderValue *> (m_nbmRxAttenValue.data ())) v->refresh ();
               }
           }
         double const rf = double (m_operatingFrequency.rx ());
@@ -8852,7 +8896,7 @@ void MainWindow::nbmRefreshWspr ()
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
       if (mk.compactView || mk.mshvView) nbmApplyCompact (mk.compactView);   // voce 67: anche nella disposizione MSHV
       ui->DecodeButton->setVisible (!wspr);
-      if (mk.rxGainValue) mk.rxGainValue->setVisible (!wspr);
+      if (mk.rxGainValue) mk.rxGainValue->setVisible (true);   // O4 (9/12): il valore sta sotto l'etichetta, visibile in tutti i modi
       ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));
       // IC8TEM-Claude (4/12, layout banda a tutta altezza): il secondo pannello del divisore ora e' la
       // colonna Frequenza RX + comandi: si nasconde solo Frequenza RX, i comandi tornano sotto (classica)

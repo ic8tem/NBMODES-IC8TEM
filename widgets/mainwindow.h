@@ -1582,7 +1582,7 @@ private:
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
   QSlider * m_nbmRxAtten {nullptr};           // AGC-60: attenuazione RX software per banda
-  QPointer<QSpinBox> m_nbmRxAttenValue;       // valore dB editabile dello slider AGC-60 (opzione 1, 3/12)
+  QPointer<QLabel> m_nbmRxAttenValue;         // valore dB dello slider AGC-60, sotto l'etichetta (O4, 9/12)
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13

@@ -5,7 +5,7 @@
 //
 // Guadagno digitale applicato ai campioni in ingresso prima della decodifica, dello spettro e
 // dello strumento di livello. Vale sia per la scheda audio (Detector) sia per l'audio TCI.
-// Il cursore va da -20 a +20 dB; 0 dB = nessuna modifica.
+// Il cursore va da -60 a +20 dB (IC8TEM 9/12, O4: fino a -60 in tutti i modi); 0 dB = nessuna modifica.
 
 #include <atomic>
 #include <cmath>
@@ -20,7 +20,7 @@ namespace nbm
 
   inline void setRxGainDb (int db)
   {
-    db = qBound (-20, db, 20);
+    db = qBound (-60, db, 20);
     g_rx_gain.store (static_cast<float> (std::pow (10.0, db / 20.0)), std::memory_order_relaxed);
   }
 
