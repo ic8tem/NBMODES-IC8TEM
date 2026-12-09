@@ -5328,6 +5328,8 @@ void MainWindow::nbmEnsurePingDisplay ()
           // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
           if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual || m_nbmMsk144MshvOnly)
             {
+              // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione: MSHV non lo decodifica
+              if (m_mode == "MSK144" && !nbmRxPeriodOk (p.utc.left (6).toInt (), false, "fine periodo (MSHV)")) return;
               m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
               m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
             }
@@ -5406,6 +5408,14 @@ void MainWindow::nbmEnsurePingDisplay ()
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 {
+  // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): niente decodifica
+  // automatica dei ping; il clic dell'operatore decodifica lo stesso
+  if (m_nbmPing)
+    {
+      bool const manual = m_nbmPing->manualPicking ();
+      if (!nbmRxPeriodOk (m_nbmPing->pickSource ().utc.left (6).toInt (), manual,
+                          manual ? "clic sul display MS" : "decodifica automatica dei ping")) return;
+    }
   if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () != "MSK144")
     {
       auto const& per = m_nbmPing->pickSource ();
@@ -5742,6 +5752,7 @@ void MainWindow::nbmBuildCompact ()
   mk.compactPeriod->setProperty ("nbmTxToggle", true);
   mk.compactPeriod->setCursor (Qt::PointingHandCursor);
   mk.compactPeriod->installEventFilter (this);
+  l->addWidget (nbmMakeRxPeriodCombo (bar));   // IC8TEM-Claude (9/12, voce 97): RX in un solo periodo, accanto a «TX 1st/odd»
   // IC8TEM-Claude (8/12, bozzetto approvato, IC8TEM: «il bottone filtri ... affianco al bottone 00/30 15/45 nella fascia
   // in alto», «no il contrario», «accompagna con un fumetto»): clic = filtri accesi/spenti (verde = accesi, come la
   // casella «Filtri» della vista normale), tasto destro = finestra dei filtri

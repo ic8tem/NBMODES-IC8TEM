@@ -394,6 +394,7 @@ Per la serata di **ft8activity.it**: **Accessori › FT8/FT4 › Wednesday FT8 A
 - **File WAV**: con «Salva le decodificate» un WAV corto per ogni ping decodificato (0,5 s prima e 1,5 s dopo), non il periodo intero.
 - **ZAP e NB2**: tolgono portanti fisse e impulsi brevi senza toccare i ping.
 - Nei modi MS l'**AGC va spento**: NBMODES lo chiede con un popup e lo spegne via CAT quando può.
+- **RX in un solo periodo** (MSK144 e FSK441, accanto a «TX 1st/odd» in tutte le viste): **RX: entrambi i periodi** (di serie), **solo 1° (dispari)** o **solo 2° (pari)**. Serve nelle zone affollate, contro le stazioni forti non desiderate. Nel periodo escluso non si decodifica niente (tempo reale, ping automatici, fine periodo di MSHV) e niente arriva in Attività di banda; il display MS lo mostra velato di grigio con «RX escluso», e un **clic** sul display lo decodifica lo stesso. Con **Abilita TX** acceso la scelta non vale: decide la sequenza e il periodo del corrispondente si riceve sempre. La scelta è salvata per modo e, quando è attiva, il controllo è color ambra. Nel registro: «RX periodo escluso … saltato».
 
 ## Display MS
 

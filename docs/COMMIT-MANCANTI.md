@@ -15,6 +15,7 @@
 - `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
 
 **Unione verso la 1.7.1 (9/12 sera)**: in lavoro-locale v89-voci, v89-risorse, v91, v92, v93-qo100-banda (QO-100), v94, v80, v45, v66, v39 (fino a 9282f886e). Compila; ctest 937/946, rosse solo le gia note (displaytext, frequency_editors, operating_band, compact_controls e _scaled); prove grafiche best_sp, wait_features, operating_band_echo verdi con WSJT_ENABLE_TESTS=ON. Pronte da unire: v95, v96, v97, v98, v99 (80ba826e0), v100; in corso: v93-msk144-rt.
+- `v97-rx-un-periodo` (voce 97, IC8TEM 9/12 sera, urgente): in MSK144 e FSK441 «RX: entrambi i periodi / solo 1° (dispari) / solo 2° (pari)», salvato per modo, di serie entrambi. Nel periodo escluso niente mskrtd, ping automatici, fine periodo MSHV né righe in Attività di banda; il display MS lo vela «RX escluso», il clic decodifica lo stesso; con Abilita TX acceso decide la sequenza. QtTest test_nbm_rx_period 22/22, prova in --test-mode con i WAV (120500 saltato con «solo 2°», decodificato con «solo 1°»; 120530 decodificato con «solo 2°»). Da provare in aria; manuale HTML/PDF da rigenerare (pandoc).
 
 **In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 93 MSK144 di IC8FAX senza decodifiche (`v93-msk144-rt`, cartelle src-v93ms / wsjtx-build-v93ms); voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
 
