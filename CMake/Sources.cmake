@@ -305,6 +305,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_mspriori.cpp
   widgets/mainwindow_rxperiod.cpp
   widgets/mainwindow_nbmmenus.cpp
+  widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txswitch.cpp
   widgets/NbmImport.cpp

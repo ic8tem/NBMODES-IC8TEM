@@ -18803,6 +18803,31 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Aggancio spento: non attendo più %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>W&amp;&amp;P</source>
+        <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>DXCC…</source>
+        <translation>DXCC…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Largest drift searched</source>
+        <translation>Drift massimo cercato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: arm, and the station chosen by «CQ:» among those calling CQ is called (in WSJT-X: right click on Enable Tx)</source>
+        <translation>Wait and Pounce: si arma e, fra chi chiama CQ, si chiama la stazione scelta da «CQ:» (come il tasto destro su Abilita TX in WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: turn on «Enable Wait features» in Settings › General to use it</source>
+        <translation>Wait and Pounce: per usarlo accendi «Funzioni di attesa (Wait)» in Impostazioni › Generale</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
         <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
         <translation>Aggancio: in attesa di %1, la TX parte appena lo decodifico</translation>

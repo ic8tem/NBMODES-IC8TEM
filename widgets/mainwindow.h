@@ -1637,6 +1637,15 @@ private:
   void nbmArrangeMenus ();
   void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento
   void nbmMenuTestHooks ();     // IC8TEM-Claude (5/12, menu ad albero): NBM_MENU_DUMP / NBM_MENU_GRAB (solo prove)
+  // IC8TEM-Claude (9/12, voce 99): Wait and Pounce e Locatori e DXCC in ogni vista e nel menu ☰ (mainwindow_waitpounce.cpp)
+  void nbmWaitPounceSetup ();
+  void nbmWaitPounceClick ();   // = clic destro su Abilita TX
+  void nbmWaitPounceSync ();
+  void nbmWaitPounceTestHook ();
+  QAction * nbmWaitPounceAction ();
+  QAction * nbmGridAction ();
+  QToolButton * nbmWaitPounceButton (QWidget * parent, QString const& name);
+  QToolButton * nbmGridButton (QWidget * parent, QString const& name, QString const& text = QString {});
   void nbmArrangeTxGrid ();
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): Attivita' di banda a tutta altezza, Tx1-Tx6 in colonna
   void nbmPlaceTxRows (bool column);                    // Tx1-Tx6 in colonna (true) o in griglia 2x3

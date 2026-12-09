@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (9/12, voce 99): Wait and Pounce e Locatori e DXCC in ogni vista e nel menu ☰ (widgets/NbmWaitPounce.hpp).
+// Quattro contenitori come le quattro viste (normale, compatta G19, MSHV, JTDX), ognuno coi suoi pulsanti legati
+// alla stessa azione, e un menu ☰ riempito come in mainwindow_nbmlayout.cpp. La prova a programma avviato
+// (NBM_WP_CHECK) controlla le viste vere.
+#include <QApplication>
+#include <QHBoxLayout>
+#include <QMenu>
+#include <QSignalSpy>
+#include <QTest>
+#include <QToolButton>
+#include <QVBoxLayout>
+#include "widgets/NbmWaitPounce.hpp"
+
+class NbmWaitPounceTest : public QObject
+{
+  Q_OBJECT
+
+  struct Views
+  {
+    QWidget window;
+    QAction * wp {nullptr};
+    QAction * grid {nullptr};
+    QMenu * ham {nullptr};
+    QList<QWidget *> views;
+    bool pounce {false};
+    int clicks {0};
+
+    Views ()
+    {
+      wp = new QAction {QStringLiteral ("Wait and Pounce"), &window};
+      wp->setObjectName (QStringLiteral ("nbmActWaitPounce"));
+      wp->setIconText (QStringLiteral ("W&&P"));
+      wp->setCheckable (true);
+      // come MainWindow: il clic passa dalla logica, poi la spunta torna quella di pounce
+      QObject::connect (wp, &QAction::triggered, &window, [this] {
+          ++clicks;
+          pounce = !pounce;
+          nbm::wp::sync (wp, nbm::wp::linkedButtons (&window, wp), pounce, true, true);
+        });
+      grid = new QAction {QStringLiteral ("Locators and DXCC…"), &window};
+      grid->setObjectName (QStringLiteral ("nbmActGridWindow"));
+      auto * v = new QVBoxLayout {&window};
+      for (auto const& name : {"normal", "compact", "mshv", "jtdx"})
+        {
+          auto * view = new QWidget {&window};
+          view->setObjectName (QString::fromLatin1 (name));
+          auto * l = new QHBoxLayout {view};
+          l->addWidget (nbm::wp::makeButton (wp, view, QStringLiteral ("wp_") + name));
+          l->addWidget (nbm::wp::makeButton (grid, view, QStringLiteral ("grid_") + name));
+          v->addWidget (view);
+          views << view;
+        }
+      ham = new QMenu {&window};
+      nbm::wp::addOperating (ham, {new QAction {QStringLiteral ("Multi Answer"), ham}, wp, grid});
+    }
+
+    void show (int i)
+    {
+      for (int k = 0; k < views.size (); ++k) views[k]->setVisible (k == i);
+      window.show ();
+      QCoreApplication::processEvents ();
+    }
+
+    QList<QToolButton *> visibleIn (QAction * a)
+    {
+      QList<QToolButton *> out;
+      for (auto * b : nbm::wp::linkedButtons (&window, a)) if (b->isVisible ()) out << b;
+      return out;
+    }
+  };
+
+private Q_SLOTS:
+  void modesWithWaitPounce ()
+  {
+    for (auto const* m : {"FT8", "FT4", "FST4", "Q65", "MSK144", "JT65", "JT9"})
+      QVERIFY2 (nbm::wp::modeHasWaitPounce (QString::fromLatin1 (m)), m);
+    for (auto const* m : {"WSPR", "FST4W", "Echo", "JT4", "FreqCal", ""})
+      QVERIFY2 (!nbm::wp::modeHasWaitPounce (QString::fromLatin1 (m)), m);
+  }
+
+  void everyViewHasBothButtons ()
+  {
+    Views v;
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, true);
+    for (int i = 0; i < v.views.size (); ++i)
+      {
+        v.show (i);
+        auto const wps = v.visibleIn (v.wp);
+        auto const grids = v.visibleIn (v.grid);
+        QVERIFY2 (wps.size () == 1, qPrintable (v.views[i]->objectName ()));
+        QVERIFY2 (grids.size () == 1, qPrintable (v.views[i]->objectName ()));
+        QCOMPARE (wps.first ()->text (), QStringLiteral ("W&&P"));
+        QCOMPARE (wps.first ()->parentWidget (), v.views[i]);
+      }
+  }
+
+  void hamburgerHasTheSameActions ()
+  {
+    Views v;
+    QVERIFY (v.ham->actions ().contains (v.wp));
+    QVERIFY (v.ham->actions ().contains (v.grid));
+    nbm::wp::addOperating (v.ham, {v.wp, nullptr, v.grid});   // ad ogni apertura: niente doppioni
+    QCOMPARE (v.ham->actions ().count (v.wp), 1);
+    QCOMPARE (v.ham->actions ().count (v.grid), 1);
+    QVERIFY (v.ham->actions ().indexOf (v.wp) < v.ham->actions ().indexOf (v.grid));
+    QSignalSpy opened {v.grid, &QAction::triggered};
+    v.show (1);
+    v.visibleIn (v.grid).first ()->click ();   // il pulsante apre la stessa finestra della voce
+    QCOMPARE (opened.count (), 1);
+  }
+
+  void checksStaySynchronized ()
+  {
+    Views v;
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, true);
+    v.show (2);
+    v.visibleIn (v.wp).first ()->click ();   // pulsante della vista MSHV
+    QCOMPARE (v.clicks, 1);
+    QVERIFY (v.pounce);
+    QVERIFY (v.wp->isChecked ());
+    for (auto * b : nbm::wp::linkedButtons (&v.window, v.wp)) QVERIFY2 (b->isChecked (), qPrintable (b->objectName ()));
+    // la voce del menu ☰ e' la stessa azione: stessa spunta
+    QVERIFY (v.ham->actions ()[v.ham->actions ().indexOf (v.wp)]->isChecked ());
+    v.wp->trigger ();   // dal menu
+    QVERIFY (!v.pounce);
+    for (auto * b : nbm::wp::linkedButtons (&v.window, v.wp)) QVERIFY (!b->isChecked ());
+    // WSJT-X cambia pounce da solo (timeout, QSO finito): sync aggiorna tutto senza far scattare il clic
+    QSignalSpy trig {v.wp, &QAction::triggered};
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), true, true, true);
+    QCOMPARE (trig.count (), 0);
+    for (auto * b : nbm::wp::linkedButtons (&v.window, v.wp)) QVERIFY (b->isChecked ());
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, true);
+    for (auto * b : nbm::wp::linkedButtons (&v.window, v.wp)) QVERIFY (!b->isChecked ());
+  }
+
+  void hiddenWhereItMakesNoSense ()
+  {
+    Views v;
+    v.show (0);
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, false, true);   // WSPR, Echo...
+    QVERIFY (!v.wp->isVisible ());
+    QVERIFY (v.visibleIn (v.wp).isEmpty ());
+    QCOMPARE (v.visibleIn (v.grid).size (), 1);   // Locatori resta
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, true);
+    QCOMPARE (v.visibleIn (v.wp).size (), 1);
+    // doppione nascosto dalla vista: sync non lo rimette
+    auto * b = v.visibleIn (v.wp).first ();
+    nbm::wp::setViewHidden (b, true);
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, true);
+    QVERIFY (!b->isVisible ());
+    nbm::wp::setViewHidden (b, false);
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, true);
+    QVERIFY (b->isVisible ());
+    // funzioni Wait spente: pulsanti e voce disabilitati insieme
+    nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, false);
+    QVERIFY (!b->isEnabled ());
+  }
+};
+
+QTEST_MAIN (NbmWaitPounceTest)
+#include "test_nbm_wait_pounce.moc"

@@ -11,6 +11,7 @@
 // Le funzioni del bozzetto non ancora disponibili sono grigie con "in arrivo".
 
 #include "mainwindow.h"
+#include "NbmWaitPounce.hpp"
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
@@ -2443,6 +2444,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       m_nbmWatchdogSpin = wd;
     }
     row3->addStretch (1);
+    // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (lo stesso del clic destro su Abilita TX) prima di Caccia W&P+
+    row3->addWidget (nbmWaitPounceButton (more, QStringLiteral ("nbmNormalWp")));
     // Caccia W&P+ a destra, sotto la riga dei comandi (come nel bozzetto)
     if (m_nbmHuntBtn) row3->addWidget (m_nbmHuntBtn);
     if (auto * gear = more->findChild<QPushButton *> ("nbmHuntGear")) row3->addWidget (gear);
@@ -2802,6 +2805,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
       auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
+      nb->setObjectName (QStringLiteral ("nbmNb2Box"));   // voce 99: anche nel menu (Decodifica)
       nb->setToolTip (tr ("FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked "
                           "in a copy of the audio and decoded again; only new messages are added."));
       nb->setChecked (m_settings->value ("NBM/NoiseBlanker", false).toBool ());
@@ -2820,6 +2824,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * driftRow = new QHBoxLayout;
       driftRow->setSpacing (6);
       auto * drift = new QCheckBox {tr ("Drift recovery (from 144 MHz)"), c};
+      drift->setObjectName (QStringLiteral ("nbmDriftBox"));   // voce 99: anche nel menu (Decodifica)
       auto * driftMax = new QComboBox {c};
       driftMax->setObjectName ("nbmDriftMax");
       driftMax->setSizeAdjustPolicy (QComboBox::AdjustToContents);
@@ -2859,6 +2864,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     {
       // D4: AP storico = decodifica "hint" di JTDX con i nominativi gia' sentiti (ft8md)
       auto * ap = new QCheckBox {tr ("AP history"), c};
+      ap->setObjectName (QStringLiteral ("nbmApHistoryBox"));   // voce 99: anche nel menu (Decodifica)
       ap->setToolTip (tr ("FT8: a priori decoding with the callsigns already heard (JTDX hint decoding)."));
       ap->setChecked (m_settings->value ("NBM/ApHistory", true).toBool ());
       m_hint = ap->isChecked ();
@@ -2891,6 +2897,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       nbmLoadFilter ();
       auto * frow = new QHBoxLayout;
       auto * fbox = new QCheckBox {tr ("Filters"), c};
+      fbox->setObjectName (QStringLiteral ("nbmFiltersOnBox"));   // voce 99: anche nel menu (Strumenti)
       m_nbmFilterBox = fbox;   // #2: per spegnerlo dal tabellone Activity
       fbox->setToolTip (tr ("DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)"));
       fbox->setChecked (m_nbmFilter.enabled);
@@ -2949,12 +2956,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               nbmGridWindow ();
             });
         auto * gw = new QPushButton {tr ("Locators and DXCC…"), c};
+        gw->setObjectName (QStringLiteral ("nbmAsideGrid"));
         gw->setToolTip (tr ("Map of the locators and DXCC entities heard and worked"));
         connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
         l->addWidget (gw, 0, Qt::AlignLeft);
-        auto * act = new QAction {tr ("Locators and DXCC…"), this};
-        connect (act, &QAction::triggered, this, [this] {nbmGridWindow ();});
-        m_nbmWinMenu->addAction (act);   // Accessori ▸ Finestre
+        m_nbmWinMenu->addAction (nbmGridAction ());   // Accessori ▸ Finestre (voce 99: la stessa azione del menu ☰)
       }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
       act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
@@ -5700,6 +5706,7 @@ void MainWindow::nbmBuildCompact ()
   l->setSpacing (10);
 
   auto * menuBtn = new QToolButton {bar};
+  menuBtn->setObjectName (QStringLiteral ("nbmHamburger"));   // voce 99: per la prova NBM_WP_CHECK
   menuBtn->setText (QStringLiteral ("☰"));
   menuBtn->setPopupMode (QToolButton::InstantPopup);
   menuBtn->setAutoRaise (true);
@@ -5733,6 +5740,8 @@ void MainWindow::nbmBuildCompact ()
           menu->addAction (huntAct);
           menu->addAction (huntOpts);
         }
+      // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (spunta = pulsanti W&P) e Locatori e DXCC, stesse azioni dei pulsanti
+      nbm::wp::addOperating (menu, {nbmWaitPounceAction (), nbmGridAction ()});
       menu->addSeparator ();
       if (auto * mb = menuBar ())
         for (auto * a : mb->actions ())
@@ -5873,6 +5882,8 @@ void MainWindow::nbmBuildCompact ()
       mk.compactLevelDb = db;
     }
     mk.compactFilter = fb;
+    // IC8TEM-Claude (9/12, voce 99): Wait and Pounce anche nella fascia (vista compatta G19 e MSHV)
+    l->addWidget (nbmWaitPounceButton (bar, QStringLiteral ("nbmCompactWp")));
     // IC8TEM-Claude (9/12, IC8TEM: «il pulsante locatori e dxcc lo metti nella vista compatta affianco a filtri»)
     {
       auto * gw = new QPushButton {tr ("Locators and DXCC…"), bar};
@@ -6542,7 +6553,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           });
         bg->addWidget (clr, 4, 1);
       }
-      for (int r = 0; r < 5; ++r) bg->setRowStretch (r, 1);
+      // IC8TEM-Claude (9/12, voce 99): W&P | Locatori e DXCC (stesse azioni delle altre viste e del menu)
+      bg->addWidget (nbmWaitPounceButton (gridW, QStringLiteral ("nbmJtdxWp")), 5, 0);
+      bg->addWidget (nbmGridButton (gridW, QStringLiteral ("nbmJtdxGrid"), tr ("DXCC…")), 5, 1);
+      for (auto * b : gridW->findChildren<QToolButton *> ()) b->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
+      for (int r = 0; r < 6; ++r) bg->setRowStretch (r, 1);
       bl->addWidget (gridW, 0);
       auto * txCol = new QWidget {mk.jtdxBottom};
       txCol->setObjectName ("nbmJtdxTx");
@@ -6887,6 +6902,9 @@ void MainWindow::nbmApplyCompact (bool on)
   if (!narrow && mk.maOffCard) mk.maOffCard->hide ();
   // IC8TEM-Claude (7/12, bozzetto approvato): Caccia W&P+ e ⚙ nel menu ☰, non sotto i comandi; pulsanti piu' vicini
   if (m_nbmHuntBtn) m_nbmHuntBtn->setVisible (!bar);
+  // voce 99: nelle viste con la fascia il W&P sta nella fascia; quello della scheda (che va a destra) si nasconde
+  nbm::wp::setViewHidden (findChild<QToolButton *> (QStringLiteral ("nbmNormalWp")), bar);
+  nbmWaitPounceSync ();
   if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->setVisible (!bar);
   // IC8TEM-Claude (8/12, voce 60, G19: IC8TEM ha scelto il bozzetto Istanze-compatte, il piu' compatto): la griglia
   // 2x3 dei pulsanti e i Tx1-Tx6 stretti della v4 (voce 64) non servono piu': nella compatta la scheda dei comandi
