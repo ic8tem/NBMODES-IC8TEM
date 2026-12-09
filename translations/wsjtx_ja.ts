@@ -17815,6 +17815,64 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>bin/nbmodes.exe がありません</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>コール待ち受け解除: %1 をもう待ちません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>コール待ち受け: %1 を待っています。デコードされたらすぐに送信を開始します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>コール待ち受け: まずDXコール欄にコールサインを入力し、送信許可を右クリックしてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>まずDXコール欄にコールサインを入力してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>コール待ち受け: %1 をデコード、呼び出し中 (最大 %2 回送信)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>コール待ち受け: %1 から応答なし、送信停止、再び待機します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>コール待ち受け解除: %1 との QSO をログに記録しました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>%1 を待機中</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>%1 を呼び出し中 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>%1 と QSO 中</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>コール待ち受け: %1。%2 がデコードされると (バンドアクティビティのフィルターで隠れていても)、ダブルクリックと同様に呼び出しを準備して送信を許可します。送信は最大で送信ウォッチドッグの時間までです。応答がなければ送信を止めて再び待機します。QSO のログ記録、送信停止、または再度の右クリックで解除します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>右クリック: DXコール欄のコールサインを待ち、デコードされたらすぐに呼び出します。</translation>
     </message>
 </context>
 <context>

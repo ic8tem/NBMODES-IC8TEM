@@ -17217,6 +17217,64 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>bin/nbmodes.exe fehlt</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Rufzeichen-Wächter aus: warte nicht mehr auf %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Rufzeichen-Wächter: warte auf %1, TX startet, sobald es dekodiert wird</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Rufzeichen-Wächter: zuerst ein Rufzeichen in das Feld DX-Rufzeichen eingeben, dann Rechtsklick auf Tx aktivieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Zuerst ein Rufzeichen in das Feld DX-Rufzeichen eingeben</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Rufzeichen-Wächter: %1 dekodiert, rufe (höchstens %2 Aussendungen)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Rufzeichen-Wächter: keine Antwort von %1, TX aus, warte erneut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Rufzeichen-Wächter aus: QSO mit %1 geloggt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Warte auf %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Rufe %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO mit %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Rufzeichen-Wächter: %1. Sobald %2 dekodiert wird (auch wenn von den Filtern der Bandaktivität ausgeblendet), wird der Anruf wie per Doppelklick vorbereitet und TX aktiviert, höchstens für die Zeit des TX-Watchdogs; ohne Antwort stoppt TX und es wird erneut gewartet. QSO loggen, TX stoppen oder ein weiterer Rechtsklick schaltet ihn aus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Rechtsklick: auf das Rufzeichen im Feld DX-Rufzeichen warten und es rufen, sobald es dekodiert wird.</translation>
     </message>
 </context>
 <context>

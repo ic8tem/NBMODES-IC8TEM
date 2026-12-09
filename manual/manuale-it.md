@@ -61,6 +61,7 @@ Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…
 - **Vista JTDX**: CL, AutoTX e Tx/Rx Split; fasi 2 e 3 con i comandi che mancavano.
 - **Filtri** (voce 86): tasto destro sul pulsante Filtri della compatta con le opzioni generali (solo LoTW, nascondi lavorati, gruppo di bande, solo nuovi); pulsante **Locatori e DXCC** accanto a Filtri; il DX in corso resta sempre visibile (O5).
 - **Ripetizioni senza risposta** (O10): casella «poi CQ»; spenta di serie la TX si ferma.
+- **Aggancio di un nominativo** (voce 90): scrivi il nominativo in **Nominativo DX** e fai tasto destro su **Abilita TX** (in tutte le viste): il pulsante prende un bordo arancione e in basso compare «In attesa di …». Appena quel nominativo viene decodificato come mittente, anche se i Filtri lo nascondono, la chiamata si prepara come col doppio clic e la TX parte, al massimo per il tempo del watchdog TX; senza risposta la TX si ferma e si torna in attesa. Se risponde il QSO prosegue con l'auto-sequenza normale. Si spegne col QSO nel log, con Arresta Tx o con un altro tasto destro; con Fox/Hound, Multi Answer o Caccia accesi non scatta.
 - **Auto-sequenza** (O1/O2): a «MIOCALL DX R locatore» Tx4 risponde sempre RR73.
 - **Vista compatta** (O3): niente riga colorata in cima per l'istanza senza nome; blocco al cambio di vista dimezzato.
 - **Meteor scatter**: riconoscitore MS a priori (voce 23); righe sospette in grigio con ⚠ (voce 24).

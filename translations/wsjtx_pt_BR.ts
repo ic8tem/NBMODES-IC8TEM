@@ -16784,6 +16784,64 @@ No horário de fim (ou ao fechar o programa) você será perguntado se quer o ex
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>falta bin/nbmodes.exe</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Espera de indicativo desligada: não espero mais por %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Espera de indicativo: aguardando %1, a Tx começa assim que for decodificado</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Espera de indicativo: digite primeiro um indicativo no campo Indicativo DX e depois clique com o botão direito em Habilitar Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Digite primeiro um indicativo no campo Indicativo DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Espera de indicativo: %1 decodificado, chamando (no máximo %2 transmissões)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Espera de indicativo: sem resposta de %1, Tx desligada, aguardando de novo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Espera de indicativo desligada: QSO com %1 registrado</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Aguardando %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Chamando %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO com %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Espera de indicativo: %1. Assim que %2 for decodificado (mesmo se oculto pelos filtros da Atividade da banda) a chamada é preparada como com um clique duplo e a Tx é habilitada, no máximo pelo tempo do watchdog de Tx; sem resposta a Tx para e volta a aguardar. Registrar o QSO, Interromper Tx ou outro clique direito a desligam.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Clique direito: aguarda o indicativo do campo Indicativo DX e o chama assim que for decodificado.</translation>
     </message>
 </context>
 <context>

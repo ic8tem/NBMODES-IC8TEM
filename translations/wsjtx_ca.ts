@@ -17159,6 +17159,64 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>falta bin/nbmodes.exe</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Espera d&apos;indicatiu desactivada: ja no espero %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Espera d&apos;indicatiu: esperant %1, la TX comença tan aviat com es descodifiqui</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Espera d&apos;indicatiu: escriu primer un indicatiu al camp Indicatiu DX i després fes clic dret a Activa TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Escriu primer un indicatiu al camp Indicatiu DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Espera d&apos;indicatiu: %1 descodificat, el crido (com a màxim %2 transmissions)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Espera d&apos;indicatiu: cap resposta de %1, TX aturada, torno a esperar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Espera d&apos;indicatiu desactivada: QSO amb %1 registrat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Esperant %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Cridant %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO amb %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Espera d&apos;indicatiu: %1. Tan aviat com es descodifiqui %2 (encara que l&apos;amaguin els filtres de l&apos;Activitat de banda) la crida es prepara com amb un doble clic i s&apos;activa la TX, com a màxim durant el temps del watchdog de TX; sense resposta la TX s&apos;atura i torna a esperar. Registrar el QSO, Atura TX o un altre clic dret la desactiven.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Clic dret: espera l&apos;indicatiu del camp Indicatiu DX i el crida tan aviat com es descodifiqui.</translation>
     </message>
 </context>
 <context>

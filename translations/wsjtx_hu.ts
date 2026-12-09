@@ -16977,6 +16977,64 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>hiányzik a bin/nbmodes.exe</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Hívójel-figyelés kikapcsolva: már nem várok %1 állomásra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Hívójel-figyelés: várok %1 állomásra, a TX elindul, amint dekódolom</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Hívójel-figyelés: először írjon be egy hívójelet a DX Hívójel mezőbe, majd kattintson jobb gombbal a TX engedélyezése gombra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Először írjon be egy hívójelet a DX Hívójel mezőbe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Hívójel-figyelés: %1 dekódolva, hívom (legfeljebb %2 adás)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Hívójel-figyelés: nincs válasz %1 állomástól, TX kikapcsolva, újra várok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Hívójel-figyelés kikapcsolva: QSO %1 állomással naplózva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Várakozás: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Hívom: %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Hívójel-figyelés: %1. Amint %2 dekódolásra kerül (akkor is, ha a Sávaktivitás szűrői elrejtik), a hívás úgy készül el, mint dupla kattintással, és a TX bekapcsol, legfeljebb a TX watchdog idejéig; válasz nélkül a TX leáll, és újra vár. A QSO naplózása, a TX leállítása vagy egy újabb jobb kattintás kikapcsolja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Jobb kattintás: várja a DX Hívójel mezőben lévő hívójelet, és hívja, amint dekódolásra kerül.</translation>
     </message>
 </context>
 <context>

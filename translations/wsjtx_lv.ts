@@ -16656,6 +16656,64 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>trūkst bin/nbmodes.exe</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Izsaukuma gaidīšana izslēgta: vairs negaidu %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>Izsaukuma gaidīšana: gaidu %1, Tx sāksies, tiklīdz tas tiks dekodēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>Izsaukuma gaidīšana: vispirms ierakstiet izsaukuma signālu laukā DX izsaukuma signāls, tad ar labo pogu noklikšķiniet uz Iespējot Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>Vispirms ierakstiet izsaukuma signālu laukā DX izsaukuma signāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>Izsaukuma gaidīšana: %1 dekodēts, izsaucu (ne vairāk kā %2 raidījumi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>Izsaukuma gaidīšana: nav atbildes no %1, Tx izslēgts, gaidu atkal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>Izsaukuma gaidīšana izslēgta: QSO ar %1 ierakstīts žurnālā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>Gaidu %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>Izsaucu %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO ar %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Izsaukuma gaidīšana: %1. Tiklīdz %2 tiek dekodēts (pat ja to slēpj Joslas aktivitātes filtri), izsaukums tiek sagatavots kā ar dubultklikšķi un Tx tiek ieslēgts, ne ilgāk kā Tx sargsuņa laiks; bez atbildes Tx apstājas un gaidīšana atsākas. QSO ierakstīšana žurnālā, Apturēt Tx vai vēl viens labās pogas klikšķis to izslēdz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Labā poga: gaidīt izsaukuma signālu no lauka DX izsaukuma signāls un izsaukt to, tiklīdz tas tiek dekodēts.</translation>
     </message>
 </context>
 <context>

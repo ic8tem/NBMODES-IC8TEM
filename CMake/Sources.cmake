@@ -242,6 +242,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPskConfirm.cpp
   widgets/NbmMsPriori.cpp
   widgets/NbmFsk441Seq.cpp
+  widgets/NbmCallArm.cpp
   widgets/NbmApPskQuery.cpp
   widgets/NbmApBenchmark.cpp
   widgets/NbmKstChat.cpp
@@ -268,6 +269,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmWhoHearsMe.cpp
   widgets/mainwindow_nbmnew.cpp
+  widgets/mainwindow_nbmcallarm.cpp
   widgets/NbmNtp.cpp
   widgets/NbmGridWindow.cpp
   widgets/NbmCallInfo.cpp

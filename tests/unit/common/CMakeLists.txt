@@ -712,6 +712,13 @@ target_include_directories (test_nbm_fsk441_seq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_fsk441_seq Qt5::Test)
 add_test (NAME test_nbm_fsk441_seq COMMAND test_nbm_fsk441_seq)
 set_tests_properties (test_nbm_fsk441_seq PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (9/12, voce 90): aggancio di un nominativo col tasto destro su Abilita TX (armare, scatto prima dei
+# filtri, cicli del watchdog, ritorno all'attesa, disarmo al log)
+add_executable (test_nbm_call_arm test_nbm_call_arm.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCallArm.cpp)
+target_include_directories (test_nbm_call_arm PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_call_arm Qt5::Test)
+add_test (NAME test_nbm_call_arm COMMAND test_nbm_call_arm)
+set_tests_properties (test_nbm_call_arm PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (5/12, S4): collaudo automatico rtl_tcp dall'inizio alla fine: finto rtl_tcp in tempo reale con un
 # periodo FT8 vero in I/Q a 8 bit, client vero, IqChannel, decoder vero (nbmodes-decoder); circa 90 s.

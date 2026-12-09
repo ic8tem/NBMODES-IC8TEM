@@ -59,6 +59,7 @@ This manual also opens inside the program: **Help › NBMODES manual…** shows 
 - **JTDX view**: CL, AutoTX and Tx/Rx Split; phases 2 and 3 with the missing controls.
 - **Filters** (item 86): right click on the compact Filters button for the general options (LoTW only, hide worked, band group, only new); **Locators and DXCC** button next to Filters; the current DX always stays visible (O5).
 - **Repeats without reply** (O10): "then CQ" box; off by default, TX stops.
+- **Call lock** (item 90): type the callsign in **DX Call** and right-click **Enable Tx** (in every view): the button gets an orange border and «Waiting for …» appears at the bottom. As soon as that callsign is decoded as sender, even if the Filters hide it, the call is prepared as with a double-click and Tx starts, for at most the Tx watchdog time; with no answer Tx stops and it waits again. If it answers, the QSO goes on with the normal auto-sequence. Logging the QSO, Halt Tx or another right-click turns it off; with Fox/Hound, Multi Answer or Hunt on it does not fire.
 - **Auto-sequence** (O1/O2): to "MYCALL DX R locator" Tx4 always answers RR73.
 - **Compact view** (O3): no coloured line on top for the unnamed instance; the freeze when changing view is halved.
 - **Meteor scatter**: a-priori MS recogniser (item 23); suspicious lines grey with ⚠ (item 24).
