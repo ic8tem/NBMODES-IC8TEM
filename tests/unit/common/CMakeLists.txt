@@ -823,3 +823,11 @@ target_include_directories (test_nbm_icomlan PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_icomlan Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_icomlan COMMAND test_nbm_icomlan)
 set_tests_properties (test_nbm_icomlan PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria (fase tardiva) - decisioni pure di widgets/NbmTxSwitch.hpp
+# sui toni veri di ft8code/ft4code
+add_executable (test_nbm_tx_switch test_nbm_tx_switch.cpp)
+target_include_directories (test_nbm_tx_switch PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tx_switch Qt5::Test)
+add_test (NAME test_nbm_tx_switch COMMAND test_nbm_tx_switch)
+set_tests_properties (test_nbm_tx_switch PROPERTIES TIMEOUT 30)

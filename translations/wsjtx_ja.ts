@@ -13911,6 +13911,11 @@ Change CQ: None to another option.</source>
         <translation>送信を開始しません: 期間開始から %1 秒ではメッセージの先頭が欠けるため、次の送信期間に開始します</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>送信メッセージを変更しません: 期間開始から %1 秒では新しいメッセージはもう復号できないため、次の送信期間に送信します</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

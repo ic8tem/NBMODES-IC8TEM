@@ -14027,6 +14027,11 @@ Skift CQ: Ingen til en anden indstilling.</translation>
         <translation>Tx ikke startet: %1 s inde i perioden ville begyndelsen af beskeden blive skåret af; den starter i næste Tx-periode</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>TX-besked ikke ændret: %1 s inde i perioden kunne den nye besked ikke længere afkodes; den sendes i næste TX-periode</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

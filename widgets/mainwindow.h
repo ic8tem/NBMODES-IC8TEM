@@ -1484,6 +1484,16 @@ private:
   bool nbmMaMultiWave (char * msgsent, int * itone);
   bool nbmMaEchoTx ();   // 4/12: una riga TX per slot nella finestra RX/TX e in ALL.TXT
   void nbmMaLogSlot (NbmMaSlot const&);
+  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria quando la fase tardiva trova la risposta del DX
+  // (widgets/mainwindow_txswitch.cpp, decisioni in widgets/NbmTxSwitch.hpp)
+  bool m_nbmTxSwitchInAir {false};        // il prossimo m_restart viene da un cambio in aria della fase tardiva
+  bool m_nbmTxSwitchLogPending {false};   // RR73/73 cambiato in aria: si registra a fine periodo di TX
+  QList<NbmMaSlot> m_nbmTxSwitchMaLogs;   // slot MA passati all'RR73 in aria: si registrano a fine periodo di TX
+  int nbmTxTones (QString const& text, int * tones) const;   // toni FT8/FT4 di un messaggio (0 = non codificabile)
+  double nbmTxSwitchNowS () const;        // istante (s nel periodo) in cui un'onda rifatta adesso esce davvero
+  void nbmTxSwitchLate (QString const& before);   // QSO singolo / MA seriale: dopo auto_sequence di una riga tardiva
+  void nbmTxSwitchMaSlot (QString const& call);   // MA a slot: lo slot di call passa all'RR73 nell'onda in aria
+  void nbmTxSwitchTxEnded (bool halted);  // fine del periodo di TX: registra (o annulla dopo Halt) i QSO in attesa
   QPointer<QLabel> m_nbmMaStatus;
   void nbmHuntComplete ();
   void nbmHuntSet (bool on, QString const& why = {});

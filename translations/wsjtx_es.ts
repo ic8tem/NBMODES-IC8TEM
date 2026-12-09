@@ -14042,6 +14042,11 @@ Cambie «CQ: ninguno» por otra opción.</translation>
         <translation>TX no iniciada: a %1 s del inicio del periodo se cortaría el principio del mensaje; empezará en el siguiente periodo de TX</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>Mensaje de TX no cambiado: a %1 s del inicio del período el mensaje nuevo ya no se decodificaría; sale en el próximo período de TX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

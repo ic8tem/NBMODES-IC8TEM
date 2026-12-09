@@ -9949,6 +9949,11 @@ Muuda CQ: None mõneks teiseks valikuks.</translation>
         <translation>Tx ei alanud: %1 s perioodi algusest lõikaks sõnumi alguse ära; see algab järgmises Tx-perioodis</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>TX-sõnumit ei muudetud: %1 s pärast perioodi algust poleks uus sõnum enam dekodeeritav; see läheb välja järgmises TX-perioodis</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
         <translation>TX blokeeritud</translation>

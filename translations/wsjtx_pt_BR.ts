@@ -9952,6 +9952,11 @@ Mude CQ: None para outra opção.</translation>
         <translation>Tx não iniciado: a %1 s do início do período cortaria o início da mensagem; começa no próximo período de Tx</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>Mensagem de TX não alterada: a %1 s do início do período a nova mensagem não seria mais decodificada; sai no próximo período de TX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
         <translation>TX bloqueado</translation>

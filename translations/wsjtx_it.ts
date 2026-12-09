@@ -13278,6 +13278,11 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>TX non avviata: a %1 s dall&apos;inizio del periodo si taglierebbe l&apos;inizio del messaggio; parte al prossimo periodo di TX</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>Messaggio TX non cambiato: a %1 s dall&apos;inizio del periodo il messaggio nuovo non si decodificherebbe più; parte al prossimo periodo di TX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2059"/>
         <source>calls you</source>
         <translation>ti chiama</translation>

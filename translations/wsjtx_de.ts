@@ -10060,6 +10060,11 @@ WSJT-X arbeitet im Fox-Modus nicht
         <translation>Tx nicht gestartet: %1 s nach Periodenbeginn würde der Anfang der Nachricht abgeschnitten; sie startet in der nächsten Tx-Periode</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>TX-Nachricht nicht geändert: %1 s nach Periodenbeginn wäre die neue Nachricht nicht mehr dekodierbar; sie geht in der nächsten TX-Periode raus</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

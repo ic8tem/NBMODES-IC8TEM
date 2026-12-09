@@ -10413,6 +10413,11 @@ WSJT-X 不会在与标准 FT8 子频段
         <translation>未开始发射: 在周期开始 %1 秒后发射会截掉消息开头; 将在下一个发射周期开始</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
+        <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
+        <translation>未更改发射消息：在周期开始 %1 秒后新消息将无法解码；将在下一个发射周期发送</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>

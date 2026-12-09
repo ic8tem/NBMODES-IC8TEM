@@ -37,6 +37,7 @@ extern "C" {
 #include "logbook/AD1CCty.hpp"
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
+#include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 
 namespace
 {
@@ -107,9 +108,11 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
   // IC8TEM-Claude (4/12, log 12:48:49 «IC8TEM WB3BBG R-04» trovato solo dalla fase tardiva, 4,9 s dopo l'inizio
   // della mia TX: lo slot ripeteva -08 un periodo in piu'). Una riga tardiva sicura per uno slot lo fa avanzare
   // subito: al periodo dopo parte l'RR73. La TX gia' in aria non si tocca (ripartire a 5 s e' indecodificabile).
+  // 8/12 (voce 0): se il cambio e' ancora esatto l'RR73 entra subito nell'onda in aria (nbmTxSwitchMaSlot)
   if (inSlot && m_nbmLateLine && !d.isLowConfidence () && m_nbmMaOn)
     {
       auto const w2 = w.value (2);
+      bool rr73Now = false;
       for (auto& sl : m_nbmMaSlots)
         {
           if (sl.call != sender) continue;
@@ -128,8 +131,13 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
               LOG_INFO ("MULTI ANSWER fase tardiva: " << sender.toStdString () << " " << w2.toStdString ()
                         << (repeat ? ", ripeto l'RR73" : ", al prossimo periodo RR73"));
               nbmMaRefresh ();
+              rr73Now = !repeat;   // un RR73 da ripetere non e' nell'onda in aria: si aggiunge al periodo dopo
             }
         }
+      // IC8TEM-Claude (8/12, voce 0, IC8TEM: «puoi cambiare entro 4,4sec in ft8 e 2,1sec in ft4 se non hai attivi
+      // SMSG per quella stazione»): con gli slot simultanei l'RR73 entra subito nell'onda in aria se il cambio e'
+      // esatto; altrimenti resta «al prossimo periodo RR73»
+      if (rr73Now) nbmTxSwitchMaSlot (sender);
     }
   if (inSlot) return;
   // IC8TEM-Claude (6/12, IC8TEM: «decod tardiva non ha messo in lista on4ya», log 10:09:02): ON4YA era nel campo
@@ -201,7 +209,13 @@ void MainWindow::nbmMaServeInPeriod (QString const& linePeriod, QString const& c
 {
   if (!m_nbmMaOn || (m_mode != "FT8" && m_mode != "FT4")) return;
   if (!m_auto && (m_tx_watchdog || m_nbmMaHalt)) return;
-  double const limitS = std::min (3.0, nbmTxLateLimitS ());
+  // IC8TEM-Claude (8/12, voce 0, IC8TEM: «Si', stessa regola»): col CQ gia' in aria la parte trasmessa non manca ma e'
+  // SBAGLIATA (i nominativi cambiano dal primo simbolo dati): il limite e' quello dei simboli sbagliati misurati con
+  // ft8sim/ft4sim (nbm::txswitch::crossLimitS), meno il ritardo del buffer audio. A TX ferma vale come prima la
+  // partenza tardiva (simboli mancanti, nbmTxLateLimitS).
+  double const limitS = m_transmitting
+    ? std::max (0.0, nbm::txswitch::crossLimitS (m_mode) - nbm::txswitch::latencyS ())
+    : std::min (3.0, nbmTxLateLimitS ());
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   if (!nbm::ma::answerInPeriod (now, m_TRperiod, linePeriod, limitS)) return;
   if (nbmMaSlotsEffective () > 1)
