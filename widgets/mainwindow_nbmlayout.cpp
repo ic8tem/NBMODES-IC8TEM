@@ -196,6 +196,7 @@
 #include "Transceiver/NbmCatHealth.hpp"
 #include "widgets/NbmManualWindow.hpp"
 #include "widgets/NbmDecoderBench.hpp"
+#include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 
 namespace
 {
@@ -12514,10 +12515,24 @@ void MainWindow::nbmModeButtonsDialog ()
         offBandNames << b->text ();
       }
   m_settings->setValue ("NBM/HiddenBands", offBands);
-  bars->setHiddenBands (offBands);
+  nbmApplyHiddenBands ();
+  LOG_INFO ("Pulsanti delle bande: nascosti " << (offBandNames.isEmpty () ? QString {"nessuno"} : offBandNames.join (", ")).toStdString ());
+}
+
+// IC8TEM-Claude (9/12, voce 18 «mostra/nascondi le bande come MSHV»): applica NBM/HiddenBands (scritta dalle pillole
+// qui sopra o da Impostazioni › Frequenze) alla fascia Banda; la tendina della fascia compatta e quella della
+// disposizione MSHV prendono le pillole visibili, quindi si rifanno subito
+void MainWindow::nbmApplyHiddenBands ()
+{
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  if (!bars) return;
+  auto const hidden = m_settings->value ("NBM/HiddenBands").toStringList ();
+  bars->setHiddenBands (hidden);
   check_button_color ();          // rimostra quelle riaccese (gruppo HF o VHF/UHF del momento)
   bars->refreshSideWidths ();
-  LOG_INFO ("Pulsanti delle bande: nascosti " << (offBandNames.isEmpty () ? QString {"nessuno"} : offBandNames.join (", ")).toStdString ());
+  if (m_nbmMock && (m_nbmMock->compactView || m_nbmMock->mshvView)) nbmFillCompactCombos (true);
+  auto const bands = nbm::hiddenBandsFromButtons (hidden);
+  LOG_INFO ("Bande nascoste: " << (bands.isEmpty () ? QString {"nessuna"} : bands.join (", ")).toStdString ());
 }
 
 // ---------------------------------------------------------------- #8 chat KST (ON4KST)

@@ -84,7 +84,7 @@ Se usi più radio o più stazioni, ogni configurazione di WSJT-X è un **profilo
 - **Frequenza Rx**: le righe della tua frequenza di ricezione e del QSO in corso.
 - **Scheda dei comandi**: messaggi Tx1–Tx6, frequenza, orologio, pulsanti grandi (Abilita TX, Ferma TX, Monitor, Accorda), volumi RX e TX.
 - **Colonna di destra**: le schede comprimibili **Stato**, **Code e liste**, **Decodifica**, FT8 Activity e Filtri. Trascina la striscia sul bordo per allargarla o stringerla; doppio clic per tornare alla larghezza automatica.
-- **Pillole dei modi e delle bande**: in alto oppure a destra in colonna (**Vista › Bande e modi a destra**). Con **Vista › Pulsanti dei modi e delle bande…** scegli quali pillole mostrare.
+- **Pillole dei modi e delle bande**: in alto oppure a destra in colonna (**Vista › Bande e modi a destra**). Con **Vista › Pulsanti dei modi e delle bande…** scegli quali pillole mostrare. Le bande si possono spegnere anche in **File › Impostazioni › Frequenze › Bande mostrate** (come in MSHV): è la stessa scelta, e una banda spenta sparisce anche dalla tendina delle bande della fascia compatta e dalla disposizione MSHV; le sue frequenze restano nell'elenco.
 
 ## Disposizione automatica e schermi piccoli
 

@@ -2469,6 +2469,22 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>QSO random in meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): con Auto acceso, dopo questi minuti senza un ping della stazione che chiami si torna al CQ (0 = mai).</translation>
     </message>
+    <message>
+        <source>Bands shown</source>
+        <translation>Bande mostrate</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list above. Same choice as View › Mode and band buttons.</source>
+        <translation>Le bande spente spariscono dalla fascia Banda, dalla tendina delle bande della fascia compatta e dalla disposizione MSHV. Le loro frequenze restano nell&apos;elenco qui sopra. È la stessa scelta di Vista › Pulsanti dei modi e delle bande.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tutte</translation>
+    </message>
+    <message>
+        <source>Show all the bands</source>
+        <translation>Mostra tutte le bande</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
