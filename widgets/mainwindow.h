@@ -141,6 +141,7 @@ namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHe
 namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
+namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
 namespace Ui {
 class MainWindow;
 }
@@ -205,6 +206,7 @@ class Cloudlog;
 #include <deque>
 #include "logbook/NbmFilters.hpp"
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
+#include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 
 #ifdef WIN32
 class MMTTYIF;
@@ -1338,6 +1340,19 @@ private:
   QAction * m_nbmHideTelemetry {nullptr};
   // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
   QPointer<QLabel> m_nbmStatLabel;
+  // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio nella testata e correzione dell'ora del programma
+  QPointer<QWidget> m_nbmClockBox;
+  QPointer<QLabel> m_nbmClockText;
+  QPointer<QToolButton> m_nbmClockFixBtn;
+  QPointer<QToolButton> m_nbmClockUndoBtn;
+  QPointer<QToolButton> m_nbmClockHideBtn;
+  nbm::NtpCheck * m_nbmNtp {nullptr};
+  nbm::clockfix::DtTracker m_nbmDtTrack;
+  QString m_nbmDtTrackMode;
+  double m_nbmClockHidden {1e9};       // proposta ignorata con la ✕ (riappare se cambia di oltre 0,2 s)
+  double m_nbmClockSuggest {0.};
+  void nbmClockFixRefresh ();
+  void nbmClockFixApply (double seconds, QString const& why);
   QPointer<QSpinBox> m_nbmWatchdogSpin;
   QPointer<nbm::GridWindow> m_nbmGridWin;
   void nbmGridWindow ();

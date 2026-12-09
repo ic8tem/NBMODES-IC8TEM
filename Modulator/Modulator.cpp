@@ -9,6 +9,7 @@
 #endif
 #include <QDebug>
 #include "widgets/itoneAndicw.h"  //w3sz tci
+#include "widgets/NbmClockFix.hpp"  // IC8TEM-Claude (9/12, voce 2): ora corretta del programma
 //#include "widgets/mainwindow.h" // TODO: G4WJS - break this dependency //w3sz tci
 #include "Audio/AudioOutputSink.hpp"
 #include "commons.h"
@@ -112,7 +113,8 @@ Modulator::Modulator (unsigned frameRate, double periodLengthInSeconds,
 
 void Modulator::start (TxEvidence::TxRequest request, AudioOutputSink * stream)
 {
-  startAt (request, stream, QDateTime::currentMSecsSinceEpoch ());
+  // IC8TEM-Claude (9/12, voce 2): con la correzione dell'orologio la TX si allinea all'ora corretta
+  startAt (request, stream, nbm::clockfix::nowMs ());
 }
 
 void Modulator::startAt (TxEvidence::TxRequest request, AudioOutputSink * stream,
@@ -181,19 +183,23 @@ void Modulator::startAt (TxEvidence::TxRequest request, AudioOutputSink * stream
     {
       // calculate number of silent frames to send, so that audio will
       // start at the nominal time "delay_ms" into the Tx sequence.
+      // IC8TEM-Claude (9/12, voce 2): con la correzione dell'orologio un avvio negli ultimi istanti del
+      // periodo e' un anticipo sul periodo seguente (silenzio fino a delay_ms), non un ritardo di 14 s
+      qint64 const shift = nbm::clockfix::startShiftMs (mstr, qint64 (1000.0 * m_period), delay_ms,
+                                                        nbm::clockfix::earlyWindowMs ());
       if (request.synchronize)
         {
-          if(delay_ms > mstr) {
+          if(shift > 0) {
             m_silentFrames =
-              std::uint64_t {delay_ms - mstr} * m_frameRate / 1000;
+              std::uint64_t (shift) * m_frameRate / 1000;
           }
         }
  
       // adjust for late starts
-      if(!m_silentFrames && mstr >= delay_ms)
+      if(!m_silentFrames && shift <= 0)
         {
           auto const initialFrame =
-            std::uint64_t {mstr - delay_ms} * m_frameRate / 1000;
+            std::uint64_t (-shift) * m_frameRate / 1000;
           Q_ASSERT (initialFrame <= std::numeric_limits<unsigned>::max ());
           m_ic = static_cast<unsigned> (initialFrame);
         }
@@ -265,7 +271,7 @@ void Modulator::close ()
 
 qint64 Modulator::readData (char * data, qint64 maxSize)
 {
-  return readDataAt (data, maxSize, QDateTime::currentMSecsSinceEpoch ());
+  return readDataAt (data, maxSize, nbm::clockfix::nowMs ());
 }
 
 qint64 Modulator::readDataAt (char * data, qint64 maxSize, qint64 utcMs)

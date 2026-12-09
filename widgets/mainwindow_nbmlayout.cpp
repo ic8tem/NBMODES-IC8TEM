@@ -196,6 +196,7 @@
 #include "Transceiver/NbmCatHealth.hpp"
 #include "widgets/NbmManualWindow.hpp"
 #include "widgets/NbmDecoderBench.hpp"
+#include "widgets/NbmClockFix.hpp"
 
 namespace
 {
@@ -1433,6 +1434,55 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_nbmStatLabel->setToolTip (tr ("Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations"));
           hl->addSpacing (16);
           hl->addWidget (m_nbmStatLabel);
+          // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio dentro la testata (non una finestra che blocca):
+          // «⚠ Orologio avanti 0,72 s (NTP)  [Correggi +0,72 s] [✕]»; con la correzione in uso «⏱ corretto ... [Togli]»
+          // riga sua sotto la testata (nella testata stretta il testo si tagliava)
+          auto * box = new QFrame {head->parentWidget ()};
+          box->setObjectName ("nbmClockWarn");
+          box->setContextMenuPolicy (Qt::CustomContextMenu);
+          auto * bl = new QHBoxLayout {box};
+          bl->setContentsMargins (10, 3, 6, 3);
+          bl->setSpacing (4);
+          m_nbmClockBox = box;
+          m_nbmClockText = new QLabel {box};
+          m_nbmClockText->setObjectName ("nbmClockWarnText");
+          bl->addWidget (m_nbmClockText);
+          auto button = [box, bl] (QString const& name) {
+            auto * b = new QToolButton {box};
+            b->setObjectName (name);
+            b->setAutoRaise (false);
+            b->setCursor (Qt::PointingHandCursor);
+            bl->addWidget (b);
+            return b;
+          };
+          m_nbmClockFixBtn = button (QStringLiteral ("nbmClockFix"));
+          m_nbmClockUndoBtn = button (QStringLiteral ("nbmClockUndo"));
+          m_nbmClockUndoBtn->setText (tr ("Remove"));
+          m_nbmClockUndoBtn->setToolTip (tr ("Go back to the PC clock as it is (correction 0 s)"));
+          m_nbmClockHideBtn = button (QStringLiteral ("nbmClockHide"));
+          m_nbmClockHideBtn->setText (QStringLiteral ("✕"));
+          m_nbmClockHideBtn->setToolTip (tr ("Hide this warning until the measure changes"));
+          bl->addStretch (1);
+          connect (m_nbmClockFixBtn, &QToolButton::clicked, this, [this] {nbmClockFixApply (m_nbmClockSuggest, QStringLiteral ("a mano"));});
+          connect (m_nbmClockUndoBtn, &QToolButton::clicked, this, [this] {nbmClockFixApply (0., QStringLiteral ("tolta a mano"));});
+          connect (m_nbmClockHideBtn, &QToolButton::clicked, this, [this] {
+              m_nbmClockHidden = m_nbmClockSuggest;
+              nbmClockFixRefresh ();
+            });
+          connect (box, &QWidget::customContextMenuRequested, this, [this, box] (QPoint const& pos) {
+              QMenu menu {box};
+              auto * autoFix = menu.addAction (tr ("Correct automatically"));
+              autoFix->setCheckable (true);
+              autoFix->setChecked (m_settings->value ("NBM/ClockFixAuto", false).toBool ());
+              autoFix->setToolTip (tr ("Apply the proposed correction as soon as the clock is off by more than 0.5 s"));
+              if (menu.exec (box->mapToGlobal (pos)) == autoFix)
+                {
+                  m_settings->setValue ("NBM/ClockFixAuto", autoFix->isChecked ());
+                  nbmClockFixRefresh ();
+                }
+            });
+          box->hide ();
+          QTimer::singleShot (4000, this, [this] {nbmClockFixRefresh ();});   // primo controllo (poi NTP e decodifiche)
         }
       hl->addStretch (1);
       auto * cols = label (h.right, "nbmPanelCols", head);
@@ -1477,6 +1527,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         hl->addWidget (clr);
       }
       h.layout->insertWidget (0, head);
+      if (h.title == ui->lh_decodes_title_label && m_nbmClockBox) h.layout->insertWidget (1, m_nbmClockBox);   // voce 2
       h.headings->hide ();
       h.headings->setMaximumHeight (0);   // WSJT-X la rimostra al cambio modo: resta a zero
       h.layout->setSpacing (0);
@@ -1614,7 +1665,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * tick = new QTimer {this};
     tick->setInterval (200);
     connect (tick, &QTimer::timeout, this, [this, bigClock, txBox] {
-        auto const t = QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss");
+        auto const t = nbm::clockfix::nowUtc ().toString ("hh:mm:ss");   // voce 2: ora corretta
         if (bigClock->text () != t) bigClock->setText (t);
         auto const txt = nbmTxSecsText ();
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
@@ -1624,7 +1675,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (txBox->styleSheet () != css) txBox->setStyleSheet (css);
       });
     connect (tick, &QTimer::timeout, this, [this, per] {
-        qint64 const ms = QDateTime::currentMSecsSinceEpoch ();
+        qint64 const ms = nbm::clockfix::nowMs ();
         double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
         qint64 const perMs = qint64 (trp * 1000);
         qint64 const idx = (ms % 86400000) / perMs;
@@ -1633,7 +1684,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         bool const mine = ui->txFirstCheckBox->isChecked () == even;
         per->setValue (int (into * 1000));
         int const left = int (std::ceil ((1.0 - into) * trp));
-        per->setFormat (tr ("%1 UTC · %2 · %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
+        per->setFormat (tr ("%1 UTC · %2 · %3 s").arg (QDateTime::fromMSecsSinceEpoch (ms, Qt::UTC).toString ("hh:mm:ss"))
                         .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left));
         // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
@@ -3183,6 +3234,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addWidget (clock);
     auto * ntp = new nbm::NtpCheck {this};
     ntp->setServer (m_settings->value ("NBM/NtpServer", "pool.ntp.org").toString ());
+    m_nbmNtp = ntp;   // voce 2: la misura serve anche all'avviso nella testata
+    connect (ntp, &nbm::NtpCheck::measured, this, [this] {nbmClockFixRefresh ();});
     connect (clock, &QWidget::customContextMenuRequested, this, [this, ntp] {
         bool ok {false};
         auto const srv = QInputDialog::getText (this, tr ("NTP server"), tr ("NTP server to compare the PC clock with:"),
@@ -3201,7 +3254,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           {
             double const off = ntp->offsetSeconds ();
             t += QStringLiteral ("NTP %1%2 s").arg (off >= 0 ? "+" : "").arg (off, 0, 'f', off > -1 && off < 1 ? 2 : 1);
-            if (qAbs (off) > 0.5)
+            // voce 2: con la correzione in uso si mostra anche quella; il rosso guarda quanto resta fuori
+            double const corr = nbm::clockfix::correctionSeconds ();
+            if (corr != 0.) t += QStringLiteral (" · corr %1%2").arg (corr >= 0 ? "+" : "").arg (corr, 0, 'f', 2);
+            if (qAbs (off - corr) > 0.5)
               css = QStringLiteral ("QLabel#nbmClock {font-weight: 700; padding: 0 6px; color: white; background: #c0392b; border-radius: 4px;}");
           }
         else if (!ntp->error ().isEmpty ())
@@ -11217,7 +11273,7 @@ void MainWindow::nbmDecodeStatsDone ()
     }
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.;
   qint64 const perMs = qint64 (trp * 1000);
-  qint64 into = QDateTime::currentMSecsSinceEpoch () % perMs;
+  qint64 into = nbm::clockfix::nowMs () % perMs;
   // consegna: secondi dopo la fine del periodo decodificato (negativa per le decodifiche anticipate)
   double delay = into / 1000.;
   if (delay > trp / 2) delay -= trp;
@@ -11228,6 +11284,11 @@ void MainWindow::nbmDecodeStatsDone ()
   auto const dt = m_nbmStatN ? m_nbmStatDtSum / m_nbmStatN : 0.;
   // IC8TEM-Claude (7/12): DT medio FT8 smorzato sui periodi, per pesare i candidati come il DT center di JTDX
   if (m_mode == "FT8" && m_nbmStatN >= 3) m_nbmDtCenter = 0.7 * m_nbmDtCenter + 0.3 * dt;
+  // IC8TEM-Claude (9/12, voce 2): DT medio per l'avviso dell'orologio, solo FT8/FT4 (negli altri modi il DT
+  // non dice l'ora: MSK144 e i modi MS lo danno dal ping); al cambio di modo si ricomincia
+  if (m_mode != m_nbmDtTrackMode) {m_nbmDtTrack.clear (); m_nbmDtTrackMode = m_mode;}
+  if ((m_mode == "FT8" || m_mode == "FT4") && !m_transmitting) m_nbmDtTrack.addPeriod (dt, m_nbmStatN);
+  nbmClockFixRefresh ();
   // tutte le decodifiche del periodo, comprese quelle filtrate o nascoste (richiesta del 30/11)
   QString const count = m_nbmStatShown < m_nbmStatN
     ? tr ("%1 decodes (%2 shown)").arg (m_nbmStatN).arg (m_nbmStatShown)
@@ -11238,6 +11299,104 @@ void MainWindow::nbmDecodeStatsDone ()
                            .arg (delay >= 0 ? "+" + QString::number (delay, 'f', 1) : QString::number (delay, 'f', 1))
                            .arg (QString::number (avg, 'f', 1))
                            .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
+}
+
+// IC8TEM-Claude (9/12, COMMIT-MANCANTI voce 2): avviso dell'orologio nella testata di Attivita' di banda.
+// Misure: scarto NTP (barra di stato) e DT medio delle decodifiche FT8/FT4; regole in widgets/NbmClockFix.hpp.
+void MainWindow::nbmClockFixRefresh ()
+{
+  if (!m_nbmClockBox || !m_nbmClockText) return;
+  namespace cf = nbm::clockfix;
+  cf::Measures m;
+  if (m_nbmNtp && m_nbmNtp->valid ())
+    {
+      m.ntpValid = true;
+      m.ntpOffset = m_nbmNtp->offsetSeconds ();
+      m.ntpDelay = m_nbmNtp->delaySeconds ();
+    }
+  // prove a vista senza toccare l'orologio di Windows: NBM_TEST_GUI=1 NBM_TEST_CLOCK_NTP=0.72 finge lo scarto NTP
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TEST_CLOCK_NTP"))
+    {
+      m.ntpValid = true;
+      m.ntpOffset = qEnvironmentVariable ("NBM_TEST_CLOCK_NTP").toDouble ();
+      m.ntpDelay = 0.03;
+    }
+  bool const dtMode = m_mode == "FT8" || m_mode == "FT4";
+  m.dtReady = dtMode && m_nbmDtTrack.ready ();
+  m.dtMedian = m_nbmDtTrack.median ();
+  m.correction = cf::correctionSeconds ();
+  auto const a = cf::advise (m);
+  m_nbmClockSuggest = a.suggested;
+  auto sec = [] (double s) {return (s >= 0 ? QStringLiteral ("+") : QString {}) + QString::number (s, 'f', 2);};
+  bool const autoFix = m_settings->value ("NBM/ClockFixAuto", false).toBool ();
+  if (a.warn && a.canFix && autoFix)
+    {
+      nbmClockFixApply (a.suggested, a.source == cf::Source::Ntp ? QStringLiteral ("automatica da NTP")
+                                                                  : QStringLiteral ("automatica dal DT medio"));
+      return;
+    }
+  bool const hidden = a.warn && qAbs (a.suggested - m_nbmClockHidden) < 0.2;
+  QString const src = a.source == cf::Source::Ntp ? QStringLiteral ("NTP") : tr ("avg DT");
+  QString tip = tr ("PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s")
+    .arg (m.ntpValid ? sec (m.ntpOffset) + " s" : tr ("not measured"))
+    .arg (m_nbmDtTrack.periods ())
+    .arg (m.dtReady ? sec (m.dtMedian) + " s" : tr ("not enough decodes"))
+    .arg (sec (m.correction));
+  tip += "\n" + tr ("The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); "
+                    "the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). "
+                    "Right click: correct automatically.");
+  QString css;
+  if (a.warn && !hidden)
+    {
+      m_nbmClockText->setText (a.error >= 0 ? tr ("⚠ Clock ahead %1 s (%2)").arg (QString::number (a.error, 'f', 2), src)
+                                            : tr ("⚠ Clock behind %1 s (%2)").arg (QString::number (-a.error, 'f', 2), src));
+      m_nbmClockFixBtn->setText (tr ("Correct %1 s").arg (sec (a.suggested)));
+      m_nbmClockFixBtn->setToolTip (tr ("NBMODES uses PC time %1 s from now on").arg (sec (-a.suggested)));
+      m_nbmClockFixBtn->setVisible (a.canFix);
+      m_nbmClockHideBtn->setVisible (true);
+      css = QStringLiteral ("QFrame#nbmClockWarn {background: #c0392b; border-radius: 4px;}"
+                            "QFrame#nbmClockWarn QLabel {color: white; font-weight: 700;}"
+                            "QFrame#nbmClockWarn QToolButton {color: #1d1d1d; background: #ffd76a; border: none; border-radius: 3px; padding: 0 6px; font-weight: 700;}"
+                            "QFrame#nbmClockWarn QToolButton#nbmClockHide {background: transparent; color: white;}");
+    }
+  else if (m.correction != 0.)
+    {
+      m_nbmClockText->setText (tr ("⏱ corrected %1 s").arg (sec (m.correction)));
+      m_nbmClockFixBtn->setVisible (false);
+      m_nbmClockHideBtn->setVisible (false);
+      css = QStringLiteral ("QFrame#nbmClockWarn {background: transparent; border: 1px solid #6b8a6b; border-radius: 4px;}"
+                            "QFrame#nbmClockWarn QToolButton {background: transparent; border: 1px solid #6b8a6b; border-radius: 3px; padding: 0 6px;}");
+    }
+  else
+    {
+      if (m_nbmClockBox->isVisible ()) m_nbmClockBox->hide ();
+      return;
+    }
+  m_nbmClockUndoBtn->setVisible (m.correction != 0.);
+  if (m_nbmClockBox->styleSheet () != css) m_nbmClockBox->setStyleSheet (css);
+  m_nbmClockBox->setToolTip (tip);
+  m_nbmClockText->setToolTip (tip);
+  if (!m_nbmClockBox->isVisible ()) m_nbmClockBox->show ();
+}
+
+void MainWindow::nbmClockFixApply (double seconds, QString const& why)
+{
+  namespace cf = nbm::clockfix;
+  double const before = cf::correctionSeconds ();
+  cf::setCorrectionSeconds (seconds);
+  double const after = cf::correctionSeconds ();
+  if (after != before)
+    {
+      // le decodifiche gia' viste erano misurate con l'ora di prima: DT da rifare, DT center spostato della differenza
+      m_nbmDtTrack.clear ();
+      m_nbmDtCenter -= after - before;
+      LOG_INFO ("OROLOGIO: correzione " << before << " -> " << after << " s (" << why.toStdString () << ")"
+                << (m_nbmNtp && m_nbmNtp->valid () ? QStringLiteral (", NTP %1 s").arg (m_nbmNtp->offsetSeconds (), 0, 'f', 3).toStdString () : std::string {}));
+      statusBar ()->showMessage (after != 0. ? tr ("Clock correction %1 s: NBMODES now uses PC time %2 s").arg (after, 0, 'f', 2).arg (-after, 0, 'f', 2)
+                                             : tr ("Clock correction removed: NBMODES uses the PC time as it is"), 5000);
+    }
+  m_nbmClockHidden = 1e9;
+  nbmClockFixRefresh ();
 }
 
 // ---- #1 FT8 Activity: tabellone QSO x moltiplicatori (1 punto a QSO, punteggio = QSO x mult) ----

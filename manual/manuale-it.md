@@ -115,6 +115,7 @@ La scheda **Stato** riassume a griglia: radio e CAT, TX, potenza e ROS, attivit�
 ## Orologio e periodo
 
 - L'**orologio UTC** grande mostra anche lo scarto dal server NTP (di serie `pool.ntp.org`, si cambia col tasto destro). Oltre ±0,5 s diventa rosso.
+- **Avviso dell'orologio** (testata di Attività di banda, accanto a «DT medio»; nessuna finestra che blocca): compare quando lo scarto NTP o il DT medio delle decodifiche FT8/FT4 (mediana degli ultimi 8 periodi con almeno 3 decodifiche, servono 3 periodi) supera ±0,5 s, oppure quando NTP supera ±1 s anche se il DT sembra buono. Dice «Orologio avanti/indietro … s (NTP o DT medio)» con il pulsante **Correggi**: NBMODES sposta i propri periodi (ricezione, trasmissione, ora UTC delle decodifiche, orologio grande) della correzione proposta, fino a ±3 s; l'orologio di Windows non si tocca. Si propone la misura NTP quando l'orologio è davvero fuori, altrimenti quella dal DT (per esempio ritardo della scheda audio). Con la correzione in uso resta «⏱ corretto … s» con **Togli**; la ✕ nasconde l'avviso finché la misura non cambia; col tasto destro «Correggi da solo». La correzione non si salva: all'avvio si riparte dall'orologio del PC. Meglio ancora tenere Windows sincronizzato (Meinberg NTP o simili).
 - La **barra del periodo** è verde nel tuo periodo, grigia in ascolto e rossa mentre trasmetti.
 - Il riquadro **TX 15/45** (o 00/30) dice in quale metà del minuto trasmetti.
 

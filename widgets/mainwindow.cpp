@@ -198,6 +198,7 @@
 #include "widgets/QSYMessageParser.h"
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
+#include "widgets/NbmClockFix.hpp"
 
 #define FCL fortran_charlen_t
 
@@ -3605,7 +3606,7 @@ void MainWindow::fastSink(qint64 frames)
   }
   m_k0 = k;
 
-  QDateTime tnow=QDateTime::currentDateTimeUtc();
+  QDateTime tnow=nbm::clockfix::nowUtc ();
   int ihr=tnow.toString("hh").toInt();
   int imin=tnow.toString("mm").toInt();
   int isec=tnow.toString("ss").toInt();
@@ -6572,7 +6573,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     if(m_mode=="Q65" and m_specOp==SpecOp::Q65_PILEUP) {
       m_q65PileupCopiedLastRxCall.clear();  // starting a decode pass over fresh audio
     }
-    m_dateTimeSeqStart = qt_truncate_date_time_to (QDateTime::currentDateTimeUtc (), m_TRperiod * 1.e3);
+    m_dateTimeSeqStart = qt_truncate_date_time_to (nbm::clockfix::nowUtc (), m_TRperiod * 1.e3);   // voce 2: ora corretta
     auto t = m_dateTimeSeqStart.time ();
     dec_data.params.nutc = t.hour () * 100 + t.minute ();
     if (m_TRperiod < 60. || m_mode == "Q65" || m_mode == "FST4" || m_mode == "FST4W")
@@ -6582,7 +6583,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   }
 
   if(m_nPick==1 and !m_diskData) {
-    QDateTime t=QDateTime::currentDateTimeUtc();
+    QDateTime t=nbm::clockfix::nowUtc ();
     int ihr=t.toString("hh").toInt();
     int imin=t.toString("mm").toInt();
     int isec=t.toString("ss").toInt();
@@ -9080,7 +9081,8 @@ void MainWindow::guiUpdate()
     tx2 += m_TRperiod;
   }
 
-  auto const nowUtc = QDateTime::currentDateTimeUtc();
+  // IC8TEM-Claude (9/12, voce 2): la TX segue l'ora corretta (orologio del PC - correzione)
+  auto const nowUtc = nbm::clockfix::nowUtc ();
   qint64 ms = nowUtc.toMSecsSinceEpoch() % 86400000;
   int nsec=ms/1000;
   double tsec=0.001*ms;
