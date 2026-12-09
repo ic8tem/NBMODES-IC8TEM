@@ -9599,6 +9599,13 @@ void MainWindow::nbmFirstRun ()
   auto * settingsText = new QLabel {tr ("Then complete the general settings: callsign, locator, radio (CAT) and audio."), &dlg};
   settingsText->setWordWrap (true);
   l->addWidget (settingsText);
+  // IC8TEM-Claude (9/12, voce 94): promemoria delle istanze multiple (una per radio o per impianto)
+  auto * instancesText = new QLabel {tr ("More radios or more kinds of station? You can run several instances of NBMODES at the same time, "
+                                         "one for each radio or setup (for example HF, VHF/UHF, QO-100 with the SDR): each one has its own "
+                                         "settings, log and colour. Start each one with --rig-name=NAME, for example from a second desktop shortcut."), &dlg};
+  instancesText->setWordWrap (true);
+  instancesText->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  l->addWidget (instancesText);
   auto * buttons = new QDialogButtonBox {&dlg};
   bSettings = buttons->addButton (tr ("Open settings"), QDialogButtonBox::AcceptRole);
   buttons->addButton (tr ("Later"), QDialogButtonBox::RejectRole);
