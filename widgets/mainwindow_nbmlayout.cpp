@@ -7725,7 +7725,9 @@ void MainWindow::nbmFitMainArrangement ()
       // IC8TEM-Claude (5/12, scelta disposizione): alla larghezza della colonna, non a quella del riquadro
       // (resta quella di quando era nascosto, anche ~470 px all'avvio: 2 righe di troppo, ~44 px rubati)
       int const ew = std::abs (err->width () - W) <= 40 ? err->width () : W;
-      int const hb = err->isHidden () ? 0 : err->heightForWidth (ew);
+      // 9/12 (voce 89): altezza vera anche se il riquadro era piu' alto (heightForWidth non scende sotto il minimo)
+      auto const * banner = dynamic_cast<nbm::BannerLabel const *> (err);
+      int const hb = err->isHidden () ? 0 : (banner ? banner->naturalHeightFor (ew) : err->heightForWidth (ew));
       if (hb > 0 && (err->minimumHeight () != hb || err->maximumHeight () != hb)) err->setFixedHeight (hb);   // 9/12: anche il massimo (NbmBannerLabel)
     }
   // altezza: quanto resta nella colonna sinistra tolte le altre righe (riquadro degli errori, opzioni)

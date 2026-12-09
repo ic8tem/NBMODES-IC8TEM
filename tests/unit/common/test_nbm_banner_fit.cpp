@@ -4,7 +4,9 @@
 //  - la classe della 1.6.0 (copiata qui com'era) si ridisegna senza fine a riposo: heightForWidth su testo
 //    ricco chiede un nuovo disegno a ogni disegno (il consumo di CPU misurato nella 1.6.0);
 //  - la classe nuova si ferma dopo pochi disegni;
-//  - per ogni larghezza e testo l'altezza finale e' identica a quella della 1.6.0.
+//  - per ogni larghezza e testo l'altezza finale e' identica a quella della 1.6.0 al primo adattamento;
+//  - (voce 60) l'altezza scende anche quando il riquadro si allarga o il testo si accorcia: la 1.6.0 restava
+//    alta, perche' QLabel::heightForWidth non scende sotto il minimo messo da setFixedHeight.
 #include <QtTest>
 #include <QApplication>
 #include <QElapsedTimer>
@@ -61,7 +63,7 @@ namespace
     QWidget col;
     Counting<OldBannerLabel> * oldB;
     Counting<nbm::BannerLabel> * newB;
-    explicit Pair (int width)
+    explicit Pair (int width, QString const& text = kText1)
     {
       auto * lay = new QVBoxLayout {&col};
       oldB = new Counting<OldBannerLabel> {&col};
@@ -72,7 +74,7 @@ namespace
           b->setStyleSheet ("QLabel#nbmErrorBanner { border: 1px solid #E05050; padding: 6px 10px; font-weight: 600; }");
           b->setWordWrap (true);
           b->setTextFormat (Qt::RichText);
-          b->setText (kText1);
+          b->setText (text);
           lay->addWidget (b);
         }
       lay->addStretch (1);
@@ -113,15 +115,20 @@ private slots:
   {
     QFETCH (int, width);
     QFETCH (QString, text);
+    // riferimento: la 1.6.0 creata gia' con questo testo (primo adattamento, senza minimo: altezza giusta)
+    Pair ref {width, text};
+    spin (250);
+    // qui il testo cambia dopo l'adattamento al testo lungo (riquadro gia' visibile con un altro errore)
     Pair p {width};
     spin (150);
     p.oldB->setText (text);
     p.newB->setText (text);
     spin (250);
-    QCOMPARE (p.newB->width (), p.oldB->width ());
-    QCOMPARE (p.newB->height (), p.oldB->height ());
-    QCOMPARE (p.newB->minimumHeight (), p.oldB->minimumHeight ());
-    QCOMPARE (p.newB->maximumHeight (), p.oldB->maximumHeight ());
+    QCOMPARE (p.newB->width (), ref.oldB->width ());
+    QCOMPARE (p.newB->height (), ref.oldB->height ());
+    QCOMPARE (p.newB->minimumHeight (), ref.oldB->minimumHeight ());
+    QCOMPARE (p.newB->maximumHeight (), ref.oldB->maximumHeight ());
+    if (text == kText2) QVERIFY2 (p.oldB->height () > ref.oldB->height (), "1.6.0: dal testo lungo al corto restava alta");
   }
 
   void followsWidthAndStyleChanges ()
@@ -137,6 +144,42 @@ private slots:
     spin (250);
     QCOMPARE (p.newB->height (), p.oldB->height ());
     QVERIFY (p.newB->height () == p.newB->heightForWidth (p.newB->width ()));
+  }
+
+  // segnalazione della voce 60: compatta allargata (950 -> 1500 px) e ristretta di nuovo. L'altezza giusta
+  // e' quella di un riquadro creato gia' a quella larghezza. La 1.6.0 restava alta come da stretto, perche'
+  // QLabel::heightForWidth non scende sotto il minimo messo da setFixedHeight; la classe nuova segue la larghezza.
+  void followsWideAndNarrow ()
+  {
+    int narrowH = 0, wideH = 0;
+    {
+      Pair n {470};
+      spin (250);
+      narrowH = n.newB->height ();
+      QCOMPARE (n.oldB->height (), narrowH);
+    }
+    {
+      Pair w {1480};
+      spin (250);
+      wideH = w.newB->height ();
+      QCOMPARE (w.oldB->height (), wideH);
+    }
+    QVERIFY2 (wideH < narrowH, "largo doveva avere meno righe di stretto");
+    Pair p {470};
+    spin (250);
+    QCOMPARE (p.newB->height (), narrowH);
+    for (int round = 0; round < 2; ++round)
+      {
+        p.col.setFixedWidth (1480);
+        spin (250);
+        QCOMPARE (p.newB->height (), wideH);                       // largo: altezza giusta
+        QCOMPARE (p.newB->naturalHeightFor (p.newB->width ()), wideH);
+        if (round == 0) QCOMPARE (p.oldB->height (), narrowH);     // 1.6.0: restava alta (il difetto)
+        p.col.setFixedWidth (470);
+        spin (250);
+        QCOMPARE (p.newB->height (), narrowH);                     // stretto di nuovo: altezza giusta
+      }
+    qInfo ("altezza a 470 px: %d, a 1480 px: %d (1.6.0 dopo l'allargamento: %d)", narrowH, wideH, p.oldB->height ());
   }
 };
 

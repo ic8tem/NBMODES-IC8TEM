@@ -27,14 +27,29 @@ namespace nbm
     using QLabel::QLabel;
     bool hasHeightForWidth () const override {return false;}
 
-    // heightForWidth (w) di QLabel, ricalcolata solo se larghezza, testo, carattere o stile sono cambiati
+    // IC8TEM-Claude (9/12, voce 89, segnalazione della voce 60): altezza vera del testo alla larghezza w.
+    // QLabel::heightForWidth non scende mai sotto minimumHeight (Qt 5: sizeForWidth ... expandedTo (minimumSize)),
+    // e dopo il primo setFixedHeight il riquadro poteva solo crescere: compatta allargata da 950 a 1500 px, il
+    // riquadro restava alto come da stretto (~100 px). C'era gia' nella 1.6.0. Qui si misura senza il minimo.
+    int naturalHeightFor (int w) const
+    {
+      int const minH = minimumHeight ();
+      if (minH <= 0) return heightForWidth (w);
+      auto * self = const_cast<BannerLabel *> (this);
+      self->setMinimumHeight (0);
+      int const h = heightForWidth (w);
+      self->setMinimumHeight (minH);
+      return h;
+    }
+
+    // naturalHeightFor (w), ricalcolata solo se larghezza, testo, carattere o stile sono cambiati
     int textHeightFor (int w) const
     {
       if (w != cacheW_ || text () != cacheText_)
         {
           cacheW_ = w;
           cacheText_ = text ();
-          cacheH_ = heightForWidth (w);
+          cacheH_ = naturalHeightFor (w);
         }
       return cacheH_;
     }
