@@ -83,7 +83,7 @@ file md di commento»). Per ogni voce: che cosa è successo, la causa, come si �
 ## 5. Linux (Arch, Manjaro, EndeavourOS, Arch Linux ARM)
 
 - **Arch non ha più nessun pacchetto Qt5** (qt5-base, qt5-serialport, qt5-multimedia, qt5-websockets, qt5-tools).
-  NBMODES è Qt5, quindi il pacchetto porta la sua Qt 5.15 (rami KDE kde/5.15, `packaging/archlinuxarm/qt5-build.sh`)
+  NBMODES è Qt5, quindi il pacchetto porta la sua Qt 5.15 (rami KDE kde/5.15, `packaging/archlinux/qt5-build.sh`)
   in `/opt/nbmodes-ic8tem/qt5`. La CI la tiene in cache per architettura finché lo script non cambia.
 - **OpenSSL 4 di Arch** (ASN1_TIME opaco): la parte TLS di Qt 5.15 non compila. Si compila OpenSSL 3.5 accanto a Qt,
   con i certificati da /etc/ssl.
