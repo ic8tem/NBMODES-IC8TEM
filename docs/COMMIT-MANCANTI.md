@@ -246,7 +246,7 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
-| 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
+| 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa in FT8/FT4/MSK144, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | ~~Difetto MA: RR73 a log oltre gli slot trasmessi~~ FATTA 8/12 (cloud-claude): composeTx registra solo gli RR73 che vanno in aria (prima i gia' decisi nel periodo, poi i QSO nuovi, per ultimi gli RR73 ripetuti); la prova non e' piu' XFAIL — **in compilazione** | breve | `widgets/NbmMaLogic.hpp` `composeTx`, `widgets/mainwindow_multianswer.cpp` |
 | 63 | ~~X8 collaboratori l-papadopol e IZ0JNY~~ CHIUSA 7/12 da IC8TEM: «non risponderanno»; niente da fare | — | — |
 
@@ -1234,9 +1234,15 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   genera WAV simulati (`ft8sim`, `ft4sim`, `msk144sim`, `nbm_ms_gen` FSK441 di MSHV) a livelli scelti, li decodifica
   (`nbmodes-decoder`, `nbm_msk144_bench`, `nbm_ms_ndecode`) e scrive per modo vere, false e tempo. Nessuna
   registrazione dell'operatore: i WAV stanno fuori dal repository e si rigenerano. Risultati e istruzioni in
-  `docs/BENCHMARK-FINE-PROGETTO.md`: 460 WAV, 0 false; FT8 pieno fino a -19 dB (13/20 a -21), FT4 fino a -15 (17/20 a
-  -17), MSK144 WSJT-X e pulizia NBMODES pieni da -4 dB, MSHV da -2 dB (circa 2 dB in meno), FSK441 pieno da ampiezza
-  1000 su rumore 300. Resta da fare la stessa misura sui WAV veri dell'operatore (fuori dal repository).
+  `docs/BENCHMARK-FINE-PROGETTO.md`: 460 WAV, nessuna falsa in FT8, FT4, MSK144 e sul solo rumore (FSK441: 2 frammenti
+  corrotti su 100 WAV); FT8 pieno fino a -19 dB (12/20 a -21), FT4 fino a -15 (14/20 a -17), MSK144 WSJT-X e pulizia
+  NBMODES pieni da -4 dB, MSHV da -2 dB (circa 2 dB in meno), FSK441 19/20 ad ampiezza 1000 su rumore 300. Messaggi di
+  prova solo con nominativi e locatori inventati.
+- **9/12 mattina, WAV veri** (operatore: «rifai il banco sui miei WAV veri, fuori dal repository», «includi anche gli zip
+  e i WAV di JTDX»): `tools/mshv_ms/banco_wav_veri.js` confronta la decodifica di oggi con l'ALL.TXT dell'aria; WAV,
+  ALL.TXT e dettaglio con i nominativi restano fuori dal repository. Save (300 FT8, 148 FT4, 50 MSK144), 832 WAV degli
+  zip e 21 di JTDX: 96-99% uguale all'aria, righe dall'aspetto falso solo nel banco circa 1 su 3.000; in aria NBMODES
+  prende di più del decodificatore da riga di comando (multithread, AP, hash). Numeri in `docs/BENCHMARK-FINE-PROGETTO.md`.
 
 ### 49. Difetto Multi Answer: RR73 a log oltre gli slot trasmessi
 - **Fonte**: nota delle prove simulate del 5/12 (395d281b5), prova `rr73BeyondSlotsLoggedWithoutTx` segnata
