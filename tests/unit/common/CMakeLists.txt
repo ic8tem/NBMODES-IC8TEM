@@ -831,6 +831,14 @@ target_link_libraries (test_nbm_mshv_ms_card Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_mshv_ms_card COMMAND test_nbm_mshv_ms_card)
 set_tests_properties (test_nbm_mshv_ms_card PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# IC8TEM-Claude (9/12, voce 93): F Tol MSK144 riparte sempre da 500
+add_executable (test_nbm_ftol_start test_nbm_ftol_start.cpp)
+target_include_directories (test_nbm_ftol_start PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_ftol_start PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_ftol_start Qt5::Test)
+add_test (NAME test_nbm_ftol_start COMMAND test_nbm_ftol_start)
+set_tests_properties (test_nbm_ftol_start PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (7/12, voce 16): modi per regolamento ed estratto ADIF della serata FT8 Activity
 add_executable (test_nbm_band_rules test_nbm_band_rules.cpp)
 target_include_directories (test_nbm_band_rules PRIVATE ${CMAKE_SOURCE_DIR})

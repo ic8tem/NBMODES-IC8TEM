@@ -12,6 +12,8 @@
 !   shmsg|swl|train 0|1
 !   pcoeffs <c1> <c2> <c3> <c4> <c5>
 !   period <nutc> <first> <count>   samples [first, first+count) as one period
+!   clean <zap> <nb>        MainWindow::fastSink's MS cleaning (ZAP carriers, NB2) before hspec
+!   gain <factor>           scale the samples as the RX volume does (Audio/RxGain.hpp)
 ! Output: "decode <period> <block> |<line>", "trained <period> <block> [|<file>]"
 ! when the block's call completed a training (with the coefficient file it
 ! wrote), "end <period>"; block n ends at sample 3584*n of its period.
@@ -31,6 +33,9 @@ program msk144_gui_model
   integer :: unit, ios, blank, value, ntr, ndepth, nrxfreq, ntol, ingain, jh
   integer :: nutc, first, ncount, iperiod, n, k, ntrpdepth, nul, nsamples
   integer :: before(8), after(8), nwritten
+  integer :: nzap, nnb, nres
+  real :: rxgain
+  integer*2, allocatable :: cleaned(:)
   character(len=1024) :: written(16)
 
   if (command_argument_count() .ne. 1) stop 2
@@ -59,6 +64,9 @@ program msk144_gui_model
   iperiod = 0
   nsamples = 0
   nwritten = 0
+  nzap = 0
+  nnb = 0
+  rxgain = 1.0
 
   do
      read(unit, '(a)', iostat=ios) buffer
@@ -96,6 +104,10 @@ program msk144_gui_model
         btrain = value .ne. 0
      case ('pcoeffs')
         read(rest, *) pcoeffs
+     case ('clean')
+        read(rest, *) nzap, nnb
+     case ('gain')
+        read(rest, *) rxgain
      case ('period')
         read(rest, *) nutc, first, ncount
         call run_period()
@@ -126,10 +138,18 @@ contains
     if (first .lt. 0 .or. ncount .lt. 0 .or. first + ncount .gt. nsamples) stop 6
     iperiod = iperiod + 1
     id2 = 0
+    if (nzap .ne. 0 .or. nnb .ne. 0) call nbm_mscleaner_reset()
+    if (.not. allocated(cleaned)) allocate(cleaned(BLOCK_SAMPLES))
     ntrpdepth = ntr + 1000 * iand(ndepth, 3)
     do n = 1, ncount / BLOCK_SAMPLES
        k = BLOCK_SAMPLES * n
        id2(k-BLOCK_SAMPLES:k-1) = audio(first+k-BLOCK_SAMPLES+1:first+k)
+       if (rxgain .ne. 1.0) id2(k-BLOCK_SAMPLES:k-1) = int(max(-32768., min(32767., &
+            rxgain * real(id2(k-BLOCK_SAMPLES:k-1)))), 2)
+       if (nzap .ne. 0 .or. nnb .ne. 0) then
+          call nbm_mscleaner_process(id2(k-BLOCK_SAMPLES), cleaned, BLOCK_SAMPLES, nzap, nnb, nres)
+          id2(k-BLOCK_SAMPLES:k-1) = cleaned
+       end if
        line = ' '
        line(1:1) = char(0)
        armed = btrain

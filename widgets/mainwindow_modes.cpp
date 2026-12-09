@@ -12,6 +12,7 @@
 #include <QSignalBlocker>
 #include <QTimer>
 #include <utility>
+#include "widgets/NbmFtolStart.hpp"
 
 extern bool blocked;
 extern bool HoldTxFreqStatus;
@@ -893,8 +894,9 @@ bool MainWindow::setupMSK144()
   setTxFirstModeEnabled (true);
   scheduleModeRefresh (50, QStringLiteral ("MSK144"), [=] {on_sbTR_valueChanged (ui->sbTR->value());});
   // IC8TEM-Claude (5/12 notte, IC8TEM: «F Tol: il massimo possibile dal modo»): di serie il massimo della casella
-  // in MSK144 (500 Hz, come la lista dei valori di MSK144); il valore scelto dall'operatore resta suo
-  ui->sbFtol->setValue (m_settings->value ("Ftol_MSK144", 500).toInt());   // restore last used parameter
+  // in MSK144 (500 Hz, come la lista dei valori di MSK144)
+  // IC8TEM-Claude (9/12, voce 93, IC8TEM: «fai partire F Tol MSK144 sempre da 500»): niente piu' valore salvato all'ingresso
+  ui->sbFtol->setValue (nbm::startFtol (m_mode, m_settings->value ("Ftol_MSK144", nbm::kMsk144FtolMax).toInt ()));
   m_bShMsgs=m_settings->value("ShMsgs_MSK144",false).toBool();
   ui->cbShMsgs->setChecked(m_bShMsgs);
   m_wideGraph->hide();

@@ -14,11 +14,13 @@
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
 - `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
 
+- `v93-msk144-rt` a920aff94 (voce 93, IC8FAX senza decodifiche MSK144): nessun difetto del decodificatore, la causa era F Tol 50 salvato. MSK144 ora riparte sempre da F Tol 500 (avvio e ingresso nel modo), QtTest `test_nbm_ftol_start` 9/9. Unito nella 1.7.1 il 10/12.
+
 **Unione verso la 1.7.1 (9/12 sera)**: in lavoro-locale v89-voci, v89-risorse, v91, v92, v93-qo100-banda (QO-100), v94, v80, v45, v66, v39 (fino a 9282f886e). Compila; ctest 937/946, rosse solo le gia note (displaytext, frequency_editors, operating_band, compact_controls e _scaled); prove grafiche best_sp, wait_features, operating_band_echo verdi con WSJT_ENABLE_TESTS=ON. Pronte da unire: v95, v96, v97, v98, v99 (80ba826e0), v100; in corso: v93-msk144-rt.
 - `v97-rx-un-periodo` (voce 97, IC8TEM 9/12 sera, urgente): in MSK144 e FSK441 «RX: entrambi i periodi / solo 1° (dispari) / solo 2° (pari)», salvato per modo, di serie entrambi. Nel periodo escluso niente mskrtd, ping automatici, fine periodo MSHV né righe in Attività di banda; il display MS lo vela «RX escluso», il clic decodifica lo stesso; con Abilita TX acceso decide la sequenza. QtTest test_nbm_rx_period 22/22, prova in --test-mode con i WAV (120500 saltato con «solo 2°», decodificato con «solo 1°»; 120530 decodificato con «solo 2°»). Da provare in aria; manuale HTML/PDF da rigenerare (pandoc).
 - **Voce 98** `v98-jtdx-900` (IZ7NLJ 1.6.0, vista JTDX a 1440x900). Tx1-Tx6 non più schiacciati: la scheda aveva il massimo di 3 righe della compatta o della classica. Le scritte dei filtri restano intere: Attività di banda scende sotto i 49 caratteri se la colonna destra non ci sta. Righe alte quanto un campo di testo; sotto 800 px i filtri vanno su una riga sola (1366x768 ora entra). In Attività di banda e Frequenza RX solo righe intere. Prova `test_nbm_jtdx_tx_rows` 49/49; foto `NBMODES-build/v98-shots` (prima/dopo); `memoria/voce-98-jtdx-900.md`. La prima riga tagliata non è verificata a vista con decodifiche vere.
 
-**In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 93 MSK144 di IC8FAX senza decodifiche (`v93-msk144-rt`, cartelle src-v93ms / wsjtx-build-v93ms); voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
+**In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
 
 **Già nella 1.7.0, solo da provare in aria**: voci 73, 74, 78 (FSK441 blocco 1-4), 81.
 

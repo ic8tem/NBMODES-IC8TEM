@@ -2,13 +2,14 @@
 ! Uso: nbm_msk144_bench file.wav zap(0/1) nb(0/1) [t0 t1]  ->  righe decodificate e conteggio
 ! (t0 t1 in secondi: decodifica solo quella zona, come il clic sul ping o la scelta della rete N1)
 ! NBM_MSK_SINGLE=1 nell'ambiente: solo trame singole (voce 9e)
+! NBM_BENCH_NTOL=<Hz> nell'ambiente: F Tol (di serie 200), NBM_BENCH_RX=<Hz>: frequenza Rx (di serie 1500) (voce 93)
 program nbm_msk144_bench
   integer*2, allocatable :: id2(:),cl(:)
   character*256 fname
   character*8 arg
   character*80 lines(20)
   real*8 pcoeffs(5)
-  integer nzap,nnb,npts,nlines,ires,i,nhdr
+  integer nzap,nnb,npts,nlines,ires,i,nhdr,ntol,nrx
   real tz0,tz1
   call getarg(1,fname)
   call getarg(2,arg); read(arg,*) nzap
@@ -33,13 +34,21 @@ program nbm_msk144_bench
      n=min(3584,npts-i+1)
      call nbm_mscleaner_process(id2(i),cl(i),n,nzap,nnb,ires)
   enddo
+  ntol=200
+  nrx=1500
+  arg=' '
+  call get_environment_variable('NBM_BENCH_NTOL',arg)
+  if(len_trim(arg).gt.0) read(arg,*) ntol
+  arg=' '
+  call get_environment_variable('NBM_BENCH_RX',arg)
+  if(len_trim(arg).gt.0) read(arg,*) nrx
   tz0=0.0
   tz1=real(npts)/12000.0
   if(iargc().ge.5) then
      call getarg(4,arg); read(arg,*) tz0
      call getarg(5,arg); read(arg,*) tz1
   endif
-  call nbm_msk144_pick(cl,npts,tz0,tz1,0,200,1500,3,pcoeffs,      &
+  call nbm_msk144_pick(cl,npts,tz0,tz1,0,ntol,nrx,3,pcoeffs,      &
        'IC8TEM      ','OK1XYZ      ','.',lines,nlines)
   do i=1,nlines
      write(*,'(a)') trim(lines(i))
