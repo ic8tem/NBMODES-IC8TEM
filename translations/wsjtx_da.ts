@@ -2396,6 +2396,26 @@ Gendannet Hamlib vil blive brugt efter genstart</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>Tilfældig QSO i meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): med Auto slået til går den tilbage til CQ efter så mange minutter uden ping fra stationen, du kalder (0 = aldrig).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Gentagelser uden svar:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>derefter CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Markeret: efter gentagelserne uden svar sletter NBMODES DX og kalder CQ. Ikke markeret (standard): sendingen stopper (Aktiver Tx slået fra), DX-kaldesignalet bliver.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 auto-sekvens: efter dette antal udsendelser af samme besked uden svar stoppes sendingen, eller der gås tilbage til CQ hvis »derefter CQ« er markeret (0 = aldrig; watchdog gælder stadig). Kun med Auto Seq slået til; ikke med Multi Answer og de særlige aktiviteter (Fox/Hound, contester).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17731,6 +17751,71 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>Monitor off</source>
         <translation>Monitor fra</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Klik: slå filtrene til eller fra · Højreklik: kun LoTW, skjul kørte før, båndgrupper, kun nye og filtervinduet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Filtervindue…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Kørt:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Kun nye DXCC eller locatorer på båndet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Med filtrene slået til vises kun stationer, der er et nyt DXCC eller en ny locator på dette bånd: med mange kørte lande kan det skjule næsten alt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Vinduet Locatorer og DXCC: kørte og bekræftede locatorer og lande på kortet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV parallelt (sammenligning)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Åbner en kopi af et MSHV installeret på denne PC uden CAT og PTT, sammenligner dets dekodninger med NBMODES i den detaljerede log og sletter kopien ved lukning</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV parallelt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Hvilket MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Hvor er MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV kunne ikke startes: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27133,6 +27218,29 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Meteorspor</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>kan ikke oprette %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>kan ikke skrive %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>kan ikke kopiere %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV ikke fundet</translation>
     </message>
 </context>
 </TS>

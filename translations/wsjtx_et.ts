@@ -2362,6 +2362,26 @@ Kas rakendada?</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>Juhuslik QSO meteoorhajumisel (MSK144, FSK441, JTMS, ISCAT, JT6M): kui Auto on sees, naastakse pärast nii mitut minutit ilma kutsutava jaama pingita CQ juurde (0 = mitte kunagi).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Kordused ilma vastuseta:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>siis CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Märgitud: pärast vastuseta kordusi kustutab NBMODES DX-i ja kutsub CQ. Märkimata (vaikimisi): saatmine lõpeb (Luba Tx väljas), DX-i kutsung jääb alles.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 automaatjada: pärast nii mitut sama sõnumi vastuseta saatmist lõpetab saatmise või läheb tagasi CQ-le, kui „siis CQ“ on märgitud (0 = mitte kunagi; watchdog kehtib ikkagi). Ainult sisselülitatud Auto Seq-iga; mitte Multi Answeri ja eritegevustega (Fox/Hound, võistlused).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -16563,6 +16583,71 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>Monitor off</source>
         <translation>Monitor väljas</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Klõps: lülitab filtrid sisse või välja · Paremklõps: ainult LoTW, peida varem töötatud, sagedusalade rühmad, ainult uued ja filtrite aken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Filtrite aken…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Töötatud:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Ainult uued DXCC-d või ruudud sagedusalal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Sisselülitatud filtritega näidatakse ainult jaamu, mis on sellel sagedusalal uus DXCC või uus ruut: paljude töötatud riikidega võib see peita peaaegu kõik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Lokaatorite ja DXCC aken: töötatud ja kinnitatud ruudud ja riigid kaardil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV paralleelselt (võrdlus)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Avab selles arvutis paigaldatud MSHV koopia ilma CAT-i ja PTT-ta, võrdleb selle dekodeeringuid NBMODES-iga üksikasjalikus logis ja kustutab koopia sulgemisel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV paralleelselt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Milline MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Kus on MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV-d ei õnnestunud käivitada: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25858,6 +25943,29 @@ autor Costantino IC8TEM</translation>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Meteoorijälg</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>ei saa luua: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>ei saa kirjutada: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>ei saa kopeerida: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV-d ei leitud</translation>
     </message>
 </context>
 </TS>

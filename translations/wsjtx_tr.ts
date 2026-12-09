@@ -2360,6 +2360,26 @@ Uygulansın mı?</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>Meteor scatter rastgele QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): Auto açıkken, çağrılan istasyondan bu kadar dakika ping gelmezse CQ&apos;ya dönülür (0 = asla).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Yanıtsız tekrarlar:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>sonra CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>İşaretli: yanıtsız tekrarlardan sonra NBMODES DX&apos;i siler ve CQ çağırır. İşaretsiz (varsayılan): yayını durdurur (Tx&apos;i etkinleştir kapalı), DX çağrı işareti kalır.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 otomatik sıra: aynı mesajın bu kadar yanıtsız yayınından sonra yayını durdurur ya da «sonra CQ» işaretliyse CQ&apos;ya döner (0 = asla; watchdog yine geçerlidir). Yalnızca Auto Seq açıkken; Multi Answer ve özel etkinliklerde (Fox/Hound, yarışmalar) kullanılmaz.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -16558,6 +16578,71 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>Monitor off</source>
         <translation>Monitör kapalı</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Tıklama: filtreleri açar veya kapatır · Sağ tıklama: yalnızca LoTW, daha önce çalışılanları gizle, bant grupları, yalnızca yeniler ve Filtreler penceresi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Filtreler penceresi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Çalışılan:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Bantta yalnızca yeni DXCC veya kareler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Filtreler açıkken yalnızca bu bantta yeni bir DXCC veya yeni bir kare olan istasyonlar gösterilir: çok sayıda ülke çalışılmışsa neredeyse her şeyi gizleyebilir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Lokatörler ve DXCC penceresi: haritada çalışılan ve onaylanan kareler ve ülkeler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV paralel (karşılaştırma)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Bu bilgisayarda kurulu bir MSHV&apos;nin kopyasını CAT ve PTT olmadan açar, kod çözümlerini ayrıntılı günlükte NBMODES ile karşılaştırır ve kapanışta kopyayı siler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV paralel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Hangi MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>MSHV nerede?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV başlatılamadı: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25828,6 +25913,29 @@ Costantino IC8TEM tarafından</translation>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Meteor izi</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>%1 oluşturulamıyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>%1 yazılamıyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>%1 kopyalanamıyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV bulunamadı</translation>
     </message>
 </context>
 </TS>

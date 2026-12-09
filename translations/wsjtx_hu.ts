@@ -2338,6 +2338,26 @@ A visszaállított Hamlib újraindítás után lesz használatban</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>Véletlen QSO meteor scatterben (MSK144, FSK441, JTMS, ISCAT, JT6M): bekapcsolt Auto mellett ennyi perc után, ha nincs ping a hívott állomástól, visszatér a CQ-ra (0 = soha).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Ismétlések válasz nélkül:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>utána CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Bejelölve: a válasz nélküli ismétlések után az NBMODES törli a DX-et és CQ-t hív. Nincs bejelölve (alapértelmezés): leállítja az adást (TX engedélyezése kikapcsolva), a DX hívójel megmarad.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 automatikus sorrend: ugyanannak az üzenetnek ennyi válasz nélküli adása után leállítja az adást, vagy visszatér a CQ-hoz, ha az „utána CQ” be van jelölve (0 = soha; a watchdog ettől függetlenül érvényes). Csak bekapcsolt Auto Seq mellett; Multi Answer és a különleges tevékenységek (Fox/Hound, versenyek) esetén nem.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -16758,6 +16778,71 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <source>Monitor off</source>
         <translation>Monitor ki</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Kattintás: be- vagy kikapcsolja a szűrőket · Jobb kattintás: csak LoTW, korábban forgalmazottak elrejtése, sávcsoportok, csak újak és a Szűrők ablak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Szűrők ablak…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Forgalmazott:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Csak új DXCC vagy lokátor a sávon</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Bekapcsolt szűrőkkel csak azok az állomások látszanak, amelyek ezen a sávon új DXCC-t vagy új lokátort jelentenek: sok forgalmazott országgal szinte mindent elrejthet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Lokátorok és DXCC ablak: forgalmazott és visszaigazolt lokátorok és országok a térképen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV párhuzamosan (összehasonlítás)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Elindítja a gépen telepített MSHV egy másolatát CAT és PTT nélkül, a részletes naplóban összeveti dekódolásait az NBMODES-éval, és bezáráskor törli a másolatot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV párhuzamosan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Melyik MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Hol van az MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>Az MSHV nem indítható: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25999,6 +26084,29 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Meteornyom</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>nem hozható létre: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>nem írható: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>nem másolható: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>Az MSHV nem található</translation>
     </message>
 </context>
 </TS>
