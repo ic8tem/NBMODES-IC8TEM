@@ -247,6 +247,8 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa in FT8/FT4/MSK144, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
+| 45 | L2a resto + L2b lingue extra (fino a 37): **in parte 9/12** (ramo locale `v45-lingue`): qtbase fatto, 8 lingue nuove (30 su 37); restano 7 lingue (is, af, ar, he, ur, hi, bn, id, tl, th: da scegliere) e la disposizione da destra a sinistra | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
+| 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | ~~Difetto MA: RR73 a log oltre gli slot trasmessi~~ FATTA 8/12 (cloud-claude): composeTx registra solo gli RR73 che vanno in aria (prima i gia' decisi nel periodo, poi i QSO nuovi, per ultimi gli RR73 ripetuti); la prova non e' piu' XFAIL — **in compilazione** | breve | `widgets/NbmMaLogic.hpp` `composeTx`, `widgets/mainwindow_multianswer.cpp` |
 | 63 | ~~X8 collaboratori l-papadopol e IZ0JNY~~ CHIUSA 7/12 da IC8TEM: «non risponderanno»; niente da fare | — | — |
 
@@ -1313,6 +1315,10 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   set YA-NEC/YAEC (fino a 37 totali … con scrittura da destra a sinistra per arabo/ebraico/urdu)».
 - **Dove intervenire**: `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader`; per arabo, ebraico e urdu
   controllare la disposizione da destra a sinistra della finestra principale.
+- **Fatto il 9/12** (ramo locale `v45-lingue`, da unire):
+  - **L2a qtbase**: i `qtbase_*.qm` di Qt 5.15.13 (22 lingue, da un'installazione di QGIS 3.44, LGPL come Qt) sono in `translations/qtbase/` con un LEGGIMI; `CMakeLists.txt` li usa quando in `QT_TRANSLATIONS_DIR` manca il file (pacchetto MSYS2 `qt5-translations` assente). Il portoghese europeo usa `qtbase_pt_BR`. Senza qtbase in Qt 5.15: et, sv, nb, ro, el, lt.
+  - **L2b, primo gruppo**: cs, el, ko, lt, nb, nl, ro, sk (set YA-NEC, nessuna da destra a sinistra) in LANGUAGES; `wsjtx_<lingua>.ts` creati con `lupdate-qt5` (stessi sorgenti di `tools/update-translations.py`, euristiche spente), 4720 voci. Tradotte 333 voci (7,1%) per lingua: menu principali di `mainwindow.ui`, voci di menu aggiunte nel codice (`mainwindow*.cpp`) e testi della vista compatta (`nbmBuildCompact`, `nbmApplyCompact*`, `nbmRefreshCompact*`, `nbmFillCompactCombos`, `nbmTxSecsText`); il resto è «unfinished» e si vede in inglese. `lrelease-qt5`: nessun errore. Il menu Impostazioni › Generale › Lingua dell'interfaccia le elenca da solo (L10nLoader::available_languages). Manuale: queste lingue usano quello inglese; nota in manuale-it/en.
+  - **Restano**: 7 lingue fino a 37 fra is, af, ar, he, ur, hi, bn, id, tl, th (ar/he/ur con la prova da destra a sinistra), il resto delle stringhe delle 8 nuove, la prova a vista dei pulsanti di Qt.
 - **Dimensione**: lunga.
 
 ### 46. L4 manuale in tutte le lingue
@@ -1517,7 +1523,7 @@ Non sono commit: restano da provare in aria, con hardware o a vista. Elencate pe
 | S4 rtl_tcp | prova con una chiavetta vera |
 | S7 SDRangel, S8 IC-7610 D3XX | SDRangel vero, IC-7610 |
 | F1 rotella | prova con rotella e touchpad |
-| L2a qtbase | IC8TEM installa il pacchetto MSYS2 delle traduzioni di Qt, poi una build e la prova a vista |
+| L2a qtbase | prova a vista di OK/Annulla/Sì/No in it, de, zh, pt (i qtbase_*.qm ora sono in `translations/qtbase`, il pacchetto MSYS2 non serve più) |
 | X8 collaboratori | conferma GitHub di IC8TEM |
 | Schermi piccoli | prova a vista a 1366x768, 1280x720, 1600x900 sul PC dell'operatore |
 
