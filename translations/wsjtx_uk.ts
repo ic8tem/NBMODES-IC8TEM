@@ -2336,6 +2336,26 @@ Reverted Hamlib will be used after restart</source>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>Випадковий зв&apos;язок через метеори (MSK144, FSK441, JTMS, ISCAT, JT6M): з увімкненим Auto після стількох хвилин без пінгу станції, яку кличете, повернення до CQ (0 = ніколи).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Повтори без відповіді:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>потім CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Позначено: після повторів без відповіді NBMODES очищає DX і кличе CQ. Не позначено (типово): передача припиняється (Дозволити передачу вимкнено), позивний DX лишається.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>Автопослідовність FT8/FT4/FT2: після стількох передач того самого повідомлення без відповіді припинити передачу або повернутися до CQ, якщо позначено «потім CQ» (0 = ніколи; watchdog діє однаково). Лише з увімкненим Auto Seq; не з Multi Answer та особливими активностями (Fox/Hound, контести).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -16404,6 +16424,71 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Відповідати й станціям, уже проведеним на цьому діапазоні (вимк. = Ігнорувати станції, проведені раніше на діапазоні)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Клік: увімкнути або вимкнути фільтри · Правий клік: лише LoTW, приховати вже зв&apos;язаних, групи діапазонів, лише нові та вікно фільтрів</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Вікно фільтрів…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Зв&apos;язані:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Лише нові DXCC або квадрати на діапазоні</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>З увімкненими фільтрами показуються лише станції, що є новим DXCC або новим квадратом на цьому діапазоні: за багатьох зв&apos;язаних країн це може приховати майже все</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Вікно «Локатори і DXCC»: зв&apos;язані та підтверджені квадрати й країни на мапі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV паралельно (порівняння)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Відкриває копію встановленого на цьому ПК MSHV без CAT і PTT, порівнює його декодування з NBMODES у докладному журналі та видаляє копію при закритті</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV паралельно</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Який MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Де MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>Не вдалося запустити MSHV: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25620,6 +25705,29 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Метеорний слід</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>не вдається створити %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>не вдається записати %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>не вдається скопіювати %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV не знайдено</translation>
     </message>
 </context>
 </TS>

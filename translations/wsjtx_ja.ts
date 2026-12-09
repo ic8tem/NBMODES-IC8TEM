@@ -2399,6 +2399,26 @@ Reverted Hamlib will be used after restart</source>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>流星散乱のランダム QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): Auto がオンのとき、呼んでいる局のピングがこの分数ない場合は CQ に戻ります (0 = しない)。</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>応答なしの繰り返し:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>その後CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>チェックあり: 応答なしの繰り返しが終わると NBMODES は DX を消去して CQ を出します。チェックなし(既定): 送信を停止し(送信許可オフ)、DX のコールサインは残ります。</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 自動シーケンス: 同じメッセージを応答なしでこの回数送信したら送信を停止するか、「その後CQ」がチェックされていれば CQ に戻ります(0 = しない。ウォッチドッグは常に有効)。Auto Seq がオンのときのみ。Multi Answer と特別な運用(Fox/Hound、コンテスト)では使われません。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17490,6 +17510,71 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>このバンドで交信済みの局にも応答する (オフ = バンドで交信済みの局を無視)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>クリック: フィルターのオン/オフ · 右クリック: LoTWのみ、交信済みを隠す、バンドグループ、新規のみ、フィルターウィンドウ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>フィルターウィンドウ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>交信済み:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>このバンドで新しいDXCCまたはグリッドのみ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>フィルターがオンのとき、このバンドで新しいDXCCまたは新しいグリッドとなる局だけを表示します: 交信済みの国が多いとほぼすべてが隠れることがあります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>ロケーターとDXCCウィンドウ: 交信済み・確認済みのグリッドと国を地図に表示</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV 並行実行(比較)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>この PC にインストールされた MSHV のコピーを CAT と PTT なしで起動し、詳細ログでそのデコードを NBMODES と比較し、終了時にコピーを削除します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV 並行実行</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>どの MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>MSHV はどこ?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV を起動できませんでした: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26888,6 +26973,29 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>流星の軌跡</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>%1 を作成できません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>%1 に書き込めません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>%1 をコピーできません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV が見つかりません</translation>
     </message>
 </context>
 </TS>

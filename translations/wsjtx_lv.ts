@@ -2370,6 +2370,26 @@ Piemērot tos?</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>Nejaušs QSO meteoru izkliedē (MSK144, FSK441, JTMS, ISCAT, JT6M): ar ieslēgtu Auto pēc tik minūtēm bez sauktās stacijas pinga atgriežas pie CQ (0 = nekad).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Atkārtojumi bez atbildes:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>pēc tam CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Atzīmēts: pēc atkārtojumiem bez atbildes NBMODES notīra DX un sauc CQ. Nav atzīmēts (noklusējums): pārtrauc raidīšanu (Iespējot Tx izslēgts), DX izsaukuma signāls paliek.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 automātiskā secība: pēc tik daudziem viena un tā paša ziņojuma raidījumiem bez atbildes pārtrauc raidīšanu vai atgriežas pie CQ, ja atzīmēts “pēc tam CQ” (0 = nekad; watchdog joprojām darbojas). Tikai ar ieslēgtu Auto Seq; ne ar Multi Answer un īpašajām aktivitātēm (Fox/Hound, sacensības).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -16331,6 +16351,71 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Atbildēt arī stacijām, ar kurām šajā joslā jau strādāts (izslēgts = Ignorēt joslā iepriekš strādātās stacijas)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Klikšķis: ieslēdz vai izslēdz filtrus · Labais klikšķis: tikai LoTW, slēpt jau strādātos, joslu grupas, tikai jaunie un filtru logs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Filtru logs…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Strādāti:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Tikai jauni DXCC vai lokatori joslā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Ar ieslēgtiem filtriem redzamas tikai stacijas, kas šajā joslā ir jauns DXCC vai jauns lokators: ja strādāts ar daudzām valstīm, tas var paslēpt gandrīz visu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Logs Lokatori un DXCC: strādātie un apstiprinātie lokatori un valstis kartē</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV paralēli (salīdzinājums)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Atver šajā datorā instalētā MSHV kopiju bez CAT un PTT, salīdzina tā dekodējumus ar NBMODES detalizētajā žurnālā un aizverot izdzēš kopiju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV paralēli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Kurš MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Kur ir MSHV?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>MSHV neizdevās palaist: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25439,6 +25524,29 @@ no Costantino IC8TEM</translation>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Meteora sliede</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>nevar izveidot %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>nevar ierakstīt %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>nevar nokopēt %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV nav atrasts</translation>
     </message>
 </context>
 </TS>

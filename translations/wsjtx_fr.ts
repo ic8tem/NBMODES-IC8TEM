@@ -2364,6 +2364,26 @@ Les appliquer ?</translation>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>QSO aléatoire en meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M) : avec Auto activé, après ce nombre de minutes sans ping de la station appelée, retour au CQ (0 = jamais).</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Repeats without answer:</source>
+        <translation>Répétitions sans réponse :</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>then CQ</source>
+        <translation>puis CQ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
+        <translation>Cochée : après les répétitions sans réponse NBMODES efface le DX et appelle CQ. Non cochée (par défaut) : la transmission s&apos;arrête (Activer Tx désactivé), l&apos;indicatif DX reste.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>Séquence auto FT8/FT4/FT2 : après ce nombre de transmissions du même message sans réponse, arrêter la transmission, ou revenir au CQ si « puis CQ » est cochée (0 = jamais ; le watchdog s&apos;applique toujours). Seulement avec Auto Seq activé ; pas avec Multi Answer ni les activités spéciales (Fox/Hound, concours).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -16450,6 +16470,71 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Répondre aussi aux stations déjà contactées sur cette bande (désactivé = Ignorer les stations contactées auparavant sur la bande)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
+        <translation>Clic : active ou désactive les filtres · Clic droit : LoTW seulement, masquer déjà contactés, groupes de bandes, nouveaux seulement et la fenêtre Filtres</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Filters window…</source>
+        <translation>Fenêtre Filtres…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Worked:</source>
+        <translation>Contactés :</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Only new DXCC or grids on the band</source>
+        <translation>Seulement nouveaux DXCC ou locators sur la bande</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
+        <translation>Filtres activés, seules les stations qui sont un nouveau DXCC ou un nouveau locator sur cette bande sont affichées : avec beaucoup de pays contactés cela peut presque tout masquer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
+        <translation>Fenêtre Locators et DXCC : locators et pays contactés et confirmés sur la carte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV en parallèle (comparaison)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
+        <translation>Ouvre une copie d&apos;un MSHV installé sur ce PC sans CAT ni PTT, compare ses décodages avec NBMODES dans le journal détaillé et supprime la copie à la fermeture</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV in parallel</source>
+        <translation>MSHV en parallèle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Which MSHV?</source>
+        <translation>Quel MSHV ?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Where is MSHV?</source>
+        <translation>Où est MSHV ?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV (MSHV*.exe)</source>
+        <translation>MSHV (MSHV*.exe)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV could not be started: %1</source>
+        <translation>Impossible de démarrer MSHV : %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25738,6 +25823,29 @@ par Costantino IC8TEM</translation>
         <location filename="../widgets/NbmTheme.cpp" line="0"/>
         <source>Meteor trail</source>
         <translation>Traînée météorique</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MshvCompanion</name>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot create %1</source>
+        <translation>impossible de créer %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot write %1</source>
+        <translation>impossible d&apos;écrire %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>cannot copy %1</source>
+        <translation>impossible de copier %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>MSHV not found</source>
+        <translation>MSHV introuvable</translation>
     </message>
 </context>
 </TS>
