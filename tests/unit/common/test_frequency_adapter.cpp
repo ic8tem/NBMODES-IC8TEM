@@ -121,6 +121,41 @@ private:
     QCOMPARE (observation->value, Radio::Frequency {144174100});
   }
 
+  // Voce 92 (QO-100): transverter 13 cm con FI a 432 MHz, offset = dial della radio - frequenza
+  // mostrata = -1968 MHz. 2400,040 mostrati vanno alla radio come 432,040 e la rilettura torna indietro.
+  Q_SLOT void qo100TransverterOffsetRoundTrips ()
+  {
+    FrequencyAdapter adapter;
+    FrequencyAdapter::Projection const projection {-1968000000, 0., 0., true};
+    auto const command = submit (adapter, 1, Path::Rx, 2400040000, projection);
+    QCOMPARE (command.target, Radio::Frequency {432040000});
+    QVERIFY (adapter.complete ({command, Outcome::Established, Basis::Readback, command.target}));
+    QCOMPARE (adapter.decode (Path::Rx, 432041000), Radio::Frequency {2400041000});
+    auto const observation = adapter.observe ({0, 1, Path::Rx, 432041000, Basis::Readback, {}});
+    QVERIFY (observation);
+    QCOMPARE (observation->value, Radio::Frequency {2400041000});
+  }
+
+  // Voce 92: con un offset che porta sotto zero (qui +1967 MHz, segno sbagliato, e la radio
+  // rilegge 432,041) la frequenza decodificata non deve avvolgersi a 18446744072174 MHz:
+  // vale 0, cioe' «frequenza non nota», che chi la riceve gia' scarta.
+  Q_SLOT void negativeDecodedFrequencyIsUnknownNotWrapped ()
+  {
+    FrequencyAdapter::Projection const projection {1967000000, 0., 0., true};
+    QCOMPARE (projection.decode (432041000), Radio::Frequency {0});
+    QCOMPARE (projection.encode (2400040000), Radio::Frequency {4367040000});
+    FrequencyAdapter adapter;
+    auto const command = submit (adapter, 1, Path::Rx, 2400040000, projection);
+    QVERIFY (adapter.complete ({command, Outcome::Established, Basis::Readback, command.target}));
+    QCOMPARE (adapter.decode (Path::Rx, 432041000), Radio::Frequency {0});
+    auto const observation = adapter.observe ({0, 1, Path::Rx, 432041000, Basis::Readback, {}});
+    QVERIFY (observation);
+    QCOMPARE (observation->value, Radio::Frequency {0});
+    adapter.default_projection (projection);
+    adapter.new_connection ();
+    QCOMPARE (adapter.decode (Path::Rx, 432041000), Radio::Frequency {0});
+  }
+
   Q_SLOT void projectionChangesWaitForEvidence ()
   {
     FrequencyAdapter adapter;

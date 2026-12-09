@@ -27,7 +27,10 @@ public:
     {
       if (!value) return 0;
       auto const intermediate = calibrated ? (value - intercept) / (1. + slope_ppm / 1.e6) : value;
-      return std::llround (intermediate - offset);
+      // NBMODES (voce 92): un offset che porta sotto zero (es. segno sbagliato del transverter)
+      // darebbe, da intero senza segno, 18446744072174 MHz sul display; 0 = frequenza non nota
+      auto const decoded = std::llround (intermediate - offset);
+      return decoded > 0 ? static_cast<Radio::Frequency> (decoded) : 0;
     }
   };
 

@@ -478,6 +478,41 @@ private slots:
     QVERIFY (!app.wrongThread.load ());
   }
 
+  // Voce 92 (QO-100): transverter 13 cm con FI 432 MHz, offset -1968 MHz, split emulato e radio
+  // che rilegge 432,041. 2400,040 mostrati devono arrivare alla radio come 432,040 (mai 4367,040)
+  // e la rilettura della radio deve tornare 2400,040.
+  void qo100TransverterOffsetWithEmulatedSplit ()
+  {
+    dialog ().stations_.station_list ({{"13cm", -1968000000, {}}});
+    QCOMPARE (dialog ().stations_.offset (2400040000), Radio::FrequencyDelta {-1968000000});
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    s.appliedRx = s.appliedTx = 432041000;
+    QVERIFY (s.server.listen ());
+    ui ().rig_combo_box->setCurrentText ("TCI-client1");
+    ui ().CAT_port_combo_box->setEditText (QString {"127.0.0.1:%1"}.arg (s.server.port ()));
+    ui ().PTT_CAT_radio_button->setChecked (true);
+    ui ().split_emulate_radio_button->setChecked (true);
+    ui ().tci_audio_check_box->setChecked (false);
+    ui ().CAT_poll_interval_spin_box->setValue (0);
+    dialog ().rig_params_ = dialog ().gather_rig_data ();
+    QCOMPARE (dialog ().rig_params_.split_mode, TransceiverFactory::split_mode_emulate);
+    dialog ().rig_is_dummy_ = false;
+    QVERIFY (dialog ().open_rig ());
+    s.frequency.setConnectionGeneration (configuration_->frequency_generation ());
+    QVERIFY (s.server.wait_for ([&] { return s.previous.online || !s.failures.isEmpty (); }, 7000));
+    QVERIFY (s.failures.isEmpty ());
+    QVERIFY (s.frequency.requestNominal (2400040000, s.dispatch));
+    QVERIFY (s.server.wait_for ([&] { return !s.frequency.snapshot ().pendingRx; }, 3000));
+    QCOMPARE (s.appliedRx, Radio::Frequency {432040000});
+    QVERIFY (s.results.size () > 0);
+    QCOMPARE (s.results.last ().request.target, Radio::Frequency {2400040000});
+    QCOMPARE (s.results.last ().outcome, RigFrequency::Outcome::Established);
+    QCOMPARE (s.frequency.rx (), Radio::Frequency {2400040000});
+    QCOMPARE (dialog ().cached_rig_state_.frequency (), Radio::Frequency {432040000});
+    QVERIFY (s.failures.isEmpty ());
+  }
+
   void reconnectDiscardsPendingFrequencyApplication_data ()
   {
     QTest::addColumn<bool> ("tx");
