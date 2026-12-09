@@ -18519,6 +18519,25 @@ void MainWindow::check_button_color()
         ui->pb5G->setVisible(false);
         ui->pb10G->setVisible(false);
         ui->pb24G->setVisible(false);
+        // IC8TEM-Claude (9/12, QO-100): con i pulsanti HF le bande solo VHF/UHF (1,25 m, 33 cm, 23 cm, 13 cm ... 1,25 cm)
+        // restavano sempre nascoste, anche se accese in Vista › Pulsanti dei modi e delle bande. Ora compaiono
+        // quando la scelta delle bande e' stata fatta (NBM/HiddenBands salvata) e le include; di serie come prima
+        {
+          auto const chosen = m_settings->value ("NBM/HiddenBands");
+          if (chosen.isValid ())
+            {
+              auto const hidden = chosen.toStringList ();
+              struct V {QPushButton * b; char const * band;};
+              for (auto const& v : {V {ui->pb220, "1.25m"}, V {ui->pb902, "33cm"}, V {ui->pb23, "23cm"}, V {ui->pb13, "13cm"},
+                                    V {ui->pb9, "9cm"}, V {ui->pb5G, "6cm"}, V {ui->pb10G, "3cm"}, V {ui->pb24G, "1.25cm"}})
+                {
+                  if (hidden.contains (v.b->objectName ())) continue;
+                  v.b->setVisible (true);
+                  set_style_sheet_if_changed (v.b, band == QLatin1String {v.band} ? g_nbmSel
+                                              : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
+                }
+            }
+        }
         if (band=="160m") {
             set_style_sheet_if_changed(ui->pb160, g_nbmSel);
         } else {
