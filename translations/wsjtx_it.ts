@@ -20648,6 +20648,11 @@ Errore(%2): %3</translation>
         <translation>TCI non è riuscito a impostare la freq RX</translation>
     </message>
     <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
+        <source>TCI connection lost during transmission: transmission stopped</source>
+        <translation>Collegamento TCI perso durante la trasmissione: trasmissione fermata</translation>
+    </message>
+    <message>
         <source>TCI failed set mode</source>
         <translation type="vanished">TCI non è riuscito a impostare la modalità</translation>
     </message>

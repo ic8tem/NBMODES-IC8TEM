@@ -13,6 +13,7 @@
 #include "Audio/RxGain.hpp"
 #include "commons.h"
 #include "Audio/TxAudioQueue.hpp"
+#include "NbmTciLink.hpp"
 
 #include <QtWebSockets/QWebSocket>
 #include <QTimer>
@@ -116,6 +117,8 @@ public slots:
 private slots:
   void onBinaryReceived(const QByteArray &data);
   void onMessageReceived(const QString &str);
+  void flushPendingMessage ();   // IC8TEM-Claude (voce 36): pezzo di comando rimasto senza «;»
+  void link_tick ();             // IC8TEM-Claude (voce 36): riconnessione, ogni secondo mentre si riprova
   void onError(QAbstractSocket::SocketError err);
   void onConnected();
   void onDisconnected();
@@ -245,6 +248,16 @@ private:
   QEventLoop * tci_loop8_;
   bool inConnected;
   bool tci_Ready;
+  // IC8TEM-Claude (9/12, voce 36 «V12 TCI robusto come JTDX-VU»): comandi spezzati e riconnessione ogni 5 s
+  void processMessage (const QString &str);
+  void tci_link_poll ();          // server caduto: tentativi ogni 5 s, ripresa senza guasto
+  bool tci_resume ();             // collegamento riaperto: stesso avvio di do_start, senza finestre
+  nbm::TciMessageBuffer msgBuffer_;
+  nbm::TciReconnect reconnect_;
+  QTimer * msgFlushTimer_ {nullptr};
+  QTimer * linkTimer_ {nullptr};
+  bool ready_seen_ {false};
+  bool link_polling_ {false};   // tci_link_poll gia' in corso (link_tick o do_poll): niente secondo ripristino
   bool ESDR3;
   bool HPSDR;
   bool stream_channels_supported_ = false;

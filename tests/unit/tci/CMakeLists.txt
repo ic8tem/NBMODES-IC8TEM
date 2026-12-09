@@ -53,3 +53,9 @@ if (WSJT_ENABLE_TSAN)
   set_tests_properties (test_tci_receive_ownership PROPERTIES
     ENVIRONMENT "TSAN_OPTIONS=halt_on_error=1:exitcode=66")
 endif ()
+
+# IC8TEM-Claude (9/12, voce 36): logica pura del collegamento TCI (messaggi spezzati, riconnessione ogni 5 s)
+add_executable (test_nbm_tci_link test_nbm_tci_link.cpp)
+target_include_directories (test_nbm_tci_link PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tci_link PRIVATE Qt5::Test)
+add_test (NAME test_nbm_tci_link COMMAND test_nbm_tci_link)
