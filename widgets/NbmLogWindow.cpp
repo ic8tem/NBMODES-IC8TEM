@@ -136,6 +136,7 @@ namespace nbm
     // IC8TEM-Claude (7/12, IC8TEM: «deve valere anche per il gia' lavorato? si soprattutto»)
     fictOn_->setToolTip (tr ("Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed"));
     fictWhen_ = new QLineEdit {this};
+    fictWhen_->setObjectName (QStringLiteral ("nbmFictWhen"));   // per NBM_LOGWIN_TIP (prova a vista)
     fictWhen_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHmmSS"));
     fictWhen_->setMaximumWidth (130);
     // IC8TEM-Claude (9/12, voce 56): come si scrive la data; in rosso se non e' valida (allora non filtra niente)
