@@ -11,6 +11,7 @@
 #include <QProcessEnvironment>
 #include <QSettings>
 #include <QTextStream>
+#include <QThread>
 #include <QTimer>
 
 #include "Logger.hpp"
@@ -157,6 +158,28 @@ namespace nbm
       }
     QFileInfo const fi {exe};
     if (!prepareCopy (fi.absolutePath (), error)) return false;
+    {
+      // IC8TEM-Claude (9/12, voce 84): prima di avviare, si rilegge la configurazione della copia: porte COM, radio e
+      // uscita audio devono essere None, altrimenti MSHV non parte (e la copia si cancella)
+      QStringList lines;
+      QFile in {copyDir () + QStringLiteral ("/settings/ms_settings")};
+      if (in.open (QIODevice::ReadOnly | QIODevice::Text))
+        {
+          QTextStream ts {&in};
+          while (!ts.atEnd ()) lines << ts.readLine ();
+        }
+      in.close ();
+      QString why;
+      if (!mshvSettingsAreSafe (lines, &why))
+        {
+          LOG_WARN ("MSHV parallelo: configurazione della copia non sicura (" << why.toStdString () << "), MSHV non avviato");
+          QDir dir {copyDir ()};
+          if (dir.dirName ().endsWith (kInstance)) dir.removeRecursively ();
+          if (error) *error = tr ("the copy could still reach the radio (%1)").arg (why);
+          return false;
+        }
+      LOG_INFO ("MSHV parallelo: controllo della copia superato (porte COM, radio e uscita audio a None, niente server di rete)");
+    }
     settings_->setValue (QStringLiteral ("NBM/MshvPath"), fi.absoluteFilePath ());
     auto const copyExe = copyDir () + '/' + fi.fileName ();
     proc_ = new QProcess {this};
@@ -197,6 +220,7 @@ namespace nbm
     LOG_INFO ("MSHV parallelo: avviato " << copyExe.toStdString () << " (copia di " << exe.toStdString () << ", pid " << proc_->processId () << ")");
     allFile_.clear ();
     allPos_ = -1;
+    quietPolls_ = 0;
     if (!timer_)
       {
         timer_ = new QTimer {this};
@@ -221,8 +245,11 @@ namespace nbm
         p->disconnect (this);
         if (p->state () != QProcess::NotRunning)
           {
-            p->terminate ();                   // WM_CLOSE: MSHV si chiude da solo
-            if (!p->waitForFinished (8000))
+            // IC8TEM-Claude (9/12, voce 84, prova con MSHV-IC8TEM 2.76.7): al WM_CLOSE MSHV non si chiude (resta
+            // acceso, ridotto a icona). Prima si aspettavano 8 s a programma fermo; la copia si butta comunque, quindi
+            // dopo 2 s si chiude d'autorita'
+            p->terminate ();
+            if (!p->waitForFinished (2000))
               {
                 p->kill ();
                 p->waitForFinished (3000);
@@ -234,8 +261,17 @@ namespace nbm
     QDir dir {copyDir ()};
     if (dir.exists () && dir.dirName ().endsWith (kInstance))
       {
-        dir.removeRecursively ();
-        LOG_INFO ("MSHV parallelo: chiuso, copia cancellata (" << dir.absolutePath ().toStdString () << ")");
+        // appena chiuso MSHV, Windows puo' tenere ancora aperto qualche file (DLL, scheda audio): si riprova
+        bool gone = false;
+        for (int i = 0; i < 10 && !gone; ++i)
+          {
+            dir.removeRecursively ();
+            gone = !dir.exists ();
+            if (!gone) QThread::msleep (200);
+          }
+        if (gone) LOG_INFO ("MSHV parallelo: chiuso, copia cancellata (" << dir.absolutePath ().toStdString () << ")");
+        else LOG_WARN ("MSHV parallelo: chiuso, ma la copia non si cancella del tutto (" << dir.absolutePath ().toStdString ()
+                       << "): si cancella al prossimo avvio del confronto");
       }
     nbm_.clear ();
     mshv_.clear ();
@@ -252,6 +288,11 @@ namespace nbm
     if (!running ()) return;
     QDir const dir {copyDir () + QStringLiteral ("/AllTxtMonthly")};
     auto const files = dir.entryInfoList ({QStringLiteral ("ALL*.TXT"), QStringLiteral ("all*.txt")}, QDir::Files, QDir::Time);
+    // IC8TEM-Claude (9/12, voce 84): senza audio (o in un altro modo) MSHV non scrive nulla: lo si dice nel registro
+    // una volta al minuto di silenzio, invece di confrontare in silenzio con «MSHV 0»
+    if (++quietPolls_ % 30 == 0)
+      LOG_INFO ("MSHV parallelo: nessuna decodifica nuova di MSHV da " << quietPolls_ * 2
+                << " s (scheda audio d'ingresso di MSHV, modo o banda diversi da NBMODES?)");
     if (files.isEmpty ()) return;
     auto const newest = files.first ().absoluteFilePath ();
     if (newest != allFile_)
@@ -275,6 +316,7 @@ namespace nbm
         QString period, message;
         if (!mshvParseAllLine (l.trimmed (), &period, &message)) continue;
         LOG_INFO ("MSHV RX: " << l.trimmed ().toStdString ());
+        quietPolls_ = 0;
         mshv_[period].insert (message);
       }
   }

@@ -4015,7 +4015,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (m_nbmMshvAct, &QAction::triggered, this, [this] (bool on) {nbmMshvParallel (on, true);});
     if (m_settings->value ("NBM/MshvParallel", false).toBool ()
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
-      QTimer::singleShot (7000, this, [this] {nbmMshvParallel (true, false);});
+      {
+        QTimer::singleShot (7000, this, [this] {nbmMshvParallel (true, false);});
+        // IC8TEM-Claude (9/12, voce 84): prova senza clic: NBM_MSHVPAR_STOP_S=N spegne il confronto dopo N secondi,
+        // come il menu (chiude MSHV e cancella la copia)
+        auto const stopS = qEnvironmentVariableIntValue ("NBM_MSHVPAR_STOP_S");
+        if (stopS > 0 && qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+          QTimer::singleShot (7000 + stopS * 1000, this, [this] {
+              LOG_INFO ("MSHV parallelo: prova NBM_MSHVPAR_STOP_S, spengo come dal menu");
+              nbmMshvParallel (false, true);
+            });
+      }
   }
 
   // barra di stato di WSJT-X tolta definitivamente: stato RX/TX, ultimo TX, avanzamento del
