@@ -45,3 +45,14 @@ add_executable (test_msk144_frame_sum test_msk144_frame_sum.f90)
 wsjt_link_common_fortran (test_msk144_frame_sum)
 add_test (NAME test_msk144_frame_sum COMMAND test_msk144_frame_sum)
 set_tests_properties (test_msk144_frame_sum PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (9/12, voce 96): mskrtd chiamato insieme da hspec (tempo reale) e dal clic del display MS
+add_executable (test_mskrtd_threads test_mskrtd_threads.cpp)
+target_link_libraries (test_mskrtd_threads PRIVATE Qt5::Test)
+wsjt_link_common_fortran (test_mskrtd_threads)
+if (EXISTS "${CMAKE_SOURCE_DIR}/samples/MSK144/181211_120500.wav")
+  target_compile_definitions (test_mskrtd_threads PRIVATE MSK144_SAMPLES="${CMAKE_SOURCE_DIR}/samples/MSK144")
+endif ()
+add_test (NAME test_mskrtd_threads COMMAND test_mskrtd_threads)
+set_tests_properties (test_mskrtd_threads PROPERTIES TIMEOUT 900 LABELS "msk144"
+  ENVIRONMENT "QTEST_FUNCTION_TIMEOUT=840000")

@@ -6,7 +6,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 ! Called from hspec() at half-block increments, about 0.3 s
 
   use packjt77
-  use nbm_mskavg, only: nbm_msk_single   ! NBMODES voce 9e
+  use nbm_mskavg, only: nbm_msk_single, nbm_msk_pick_call   ! NBMODES voce 9e, voce 96
 
   parameter (NZ=7168)                !Block size
   parameter (NSPM=864)               !Number of samples per message frame
@@ -45,6 +45,11 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   logical*1 seenb4
   logical*1 bflag
   logical*1 bvar
+! NBMODES voce 96: copia dello stato del tempo reale durante una chiamata del clic del display MS
+  character*37 k_msglast,k_msglastswl
+  integer k_nutc00,k_nsnrlast,k_nsnrlastswl
+  real k_tsec0,k_pnoise
+  logical k_pick
  
   data first/.true./
   data iavpatterns/ &
@@ -78,6 +83,20 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
      mycall13(1:12)=mycall(1:12)
      dxcall13(1:12)=hiscall(1:12)
      first=.false.
+  endif
+
+! IC8TEM-Claude (9/12, voce 96): il clic del display MS (nbm_msk144_pick) decodifica un altro periodo fra due
+! chiamate del tempo reale (hspec). Lavora su una copia dello stato: a fine chiamata si rimettono dupe-check,
+! periodo, tsec0 e rumore del tempo reale, cosi' il clic non tocca le righe e i dB del periodo in corso.
+  k_pick=nbm_msk_pick_call.ne.0
+  if(k_pick) then
+     k_tsec0=tsec0
+     k_nutc00=nutc00
+     k_pnoise=pnoise
+     k_msglast=msglast
+     k_msglastswl=msglastswl
+     k_nsnrlast=nsnrlast
+     k_nsnrlastswl=nsnrlastswl
   endif
 
   fc=nrxfreq
@@ -244,6 +263,15 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
     endif
   endif
 999 tsec0=tsec
+  if(k_pick) then
+     tsec0=k_tsec0
+     nutc00=k_nutc00
+     pnoise=k_pnoise
+     msglast=k_msglast
+     msglastswl=k_msglastswl
+     nsnrlast=k_nsnrlast
+     nsnrlastswl=k_nsnrlastswl
+  endif
 
   return
 end subroutine mskrtd
