@@ -746,9 +746,9 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
     sconsigliato**, e anche la creazione pigra (meno di 1 MB).
   - Costo vero: `aircraft::windows()` sul thread della GUI, ~1,2 ms per aereo e per percorso; `nbmKstRows` lo ripete
     per ogni utente KST (ogni 120 s e a ogni utente che entra): 150 aerei x 100 utenti = ~19 s di finestra bloccata.
-  - Prototipo: prefiltro prudente `aircraft::mayGiveWindow` (stesse finestre, 27-63x piu' svelto), **spento di
-    serie** (`NBM_AS_PREFILTER=1`); QtTest `test_nbm_aircraft_prefilter` (16 percorsi, 0 differenze).
-  - Resta: accenderlo/voce di menu in `nbmSetupAircraft` dopo l'unione; cache griglia → aereo per `nbmKstRows`
+  - Prototipo: prefiltro prudente `aircraft::mayGiveWindow` (stesse finestre, 27-63x piu' svelto), **acceso** in
+    `nbmSetupAircraft` (9/12, richiesta IC8TEM; `NBM/AS/Prefilter=false` lo spegne); QtTest `test_nbm_aircraft_prefilter` (16 percorsi, 0 differenze).
+  - Resta: cache griglia → aereo per `nbmKstRows`
     (o calcolo in un thread).
 
 ### 20. Margini vuoti ai lati di Attività di banda

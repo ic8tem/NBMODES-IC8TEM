@@ -13,7 +13,7 @@ Prima misurare, poi decidere (COMMIT-MANCANTI, voce 19).
   Airscatter acceso e la finestra KST aperta, la finestra principale resta bloccata per secondi o decine di secondi.
 - **Rimedio piccolo, prototipo in questo ramo:** un prefiltro prudente salta subito gli aerei che in 15 minuti non
   possono arrivare né sul percorso né sopra l'orizzonte delle due stazioni. Le finestre restano identiche
-  (verificato), il calcolo va da 27 a 63 volte più svelto. Il prefiltro è **spento di serie**.
+  (verificato), il calcolo va da 27 a 63 volte più svelto. Il prefiltro è **acceso** (9/12, su richiesta di IC8TEM) in `nbmSetupAircraft`; `NBM/AS/Prefilter=false` lo spegne.
 
 ## Cosa c'è oggi nel processo
 
@@ -85,13 +85,14 @@ Doppler, azimut ed elevazione: 20 su 20 passati, 0 differenze.
 
 ## Proposta
 
-1. **Fatto in questo ramo (prototipo, spento di serie):** `aircraft::mayGiveWindow` + `setPrefilter`/`prefilter`
-   in `widgets/NbmAircraft.{hpp,cpp}`, si accende con `NBM_AS_PREFILTER=1`. Nessuna modifica a `mainwindow*.cpp`,
-   nessuna stringa nuova. A spento il comportamento è identico a prima (un `if` in più per aereo).
-2. **Dopo l'unione di stanotte (breve):** accenderlo di serie, oppure aggiungere una voce in Accessori › Aircraft
-   scatter con la chiave `NBM/AS/Prefilter`. È una riga in `nbmSetupAircraft`:
-   `nbm::aircraft::setPrefilter (m_settings->value ("NBM/AS/Prefilter", false).toBool ())`, più la voce di menu
-   e la traduzione. Prova: laytest con `NBM_AS_DEMO`, poi in aria a 144 MHz con la KST aperta.
+1. **Fatto in questo ramo:** `aircraft::mayGiveWindow` + `setPrefilter`/`prefilter` in
+   `widgets/NbmAircraft.{hpp,cpp}` (nella libreria spento finché non si chiama `setPrefilter`, o con
+   `NBM_AS_PREFILTER=1`).
+2. **Acceso nel programma (9/12, richiesta di IC8TEM):** una riga in `nbmSetupAircraft`,
+   `nbm::aircraft::setPrefilter (m_settings->value ("NBM/AS/Prefilter", true).toBool ())`. Nessuna voce di menu
+   e nessuna stringa nuova; `NBM/AS/Prefilter=false` nel file ini lo spegne. Le finestre sono le stesse, quindi
+   avvisi, messaggio KST e pallini della tabella KST non cambiano. Da provare: laytest con `NBM_AS_DEMO`, poi in
+   aria a 144 MHz con la KST aperta.
 3. **Secondo passo (medio, se serve ancora):** in `nbmKstRows` togliere il ricalcolo per ogni utente. Le finestre
    per locatore si calcolano una volta per giro di Airscatter (ogni 30 s) in una cache `griglia → KstAir`, e la
    tabella KST la legge. Il calcolo pesante può andare in un thread (`QtConcurrent::run` sulla funzione pura

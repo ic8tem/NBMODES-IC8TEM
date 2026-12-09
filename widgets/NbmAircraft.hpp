@@ -76,8 +76,8 @@ namespace nbm
     // massimo di R = velocita' x horizonS lungo il grande cerchio; distanza dalle stazioni e distanza dal cammino
     // cambiano al massimo di R (sono 1-lipschitziane), quindi se gia' alla partenza mancano di piu' di R (+1 km di
     // margine) l'aereo non puo' dare finestre e si salta senza i 901 passi. Stesso risultato, molto meno calcolo.
-    // Spento di serie: si accende con NBM_AS_PREFILTER=1 nell'ambiente (o setPrefilter); misure e passi
-    // successivi in docs/V19-PROCESSO-ESTERNO.md.
+    // Nella libreria e' spento finche' non si chiama setPrefilter (o NBM_AS_PREFILTER=1); il programma lo accende
+    // in nbmSetupAircraft (NBM/AS/Prefilter, vero di serie). Misure in docs/V19-PROCESSO-ESTERNO.md.
     bool mayGiveWindow (GeoPoint const& me, GeoPoint const& dx, Aircraft const& a, int horizonS, double corridorKm,
                         double horizonKm);
     void setPrefilter (bool on);
