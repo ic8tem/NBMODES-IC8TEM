@@ -1049,6 +1049,13 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   - Messaggi spezzati: `nbm::TciMessageBuffer` riunisce i pezzi; un pezzo senza «;» passa al comando dopo o entro 50 ms.
   - Prove: `test_nbm_tci_link` (logica pura) e `server_drop_in_receive_reconnects_without_failure` nel banco
     `test_tci_transceiver_characterization` (simulatore che chiude e riapre).
+  - Esito del banco (9/12, PC molto carico): `test_nbm_tci_link` 10/10, `test_tci_sim_smoke` 13/13, caratterizzazione
+    44/45. Il caso `split_and_tx_vfo_settle_before_ptt` e' instabile (passa a PC scarico, fallisce sotto carico) e
+    fallisce allo stesso modo con i file della base `lavoro-locale`: non e' della voce 36 (`mysleep5` esce subito se
+    un'altra attesa e' gia' in corso). Il nuovo caso di caduta fallisce sulla base e passa sul ramo.
+  - Prova a vista (`--test-mode --rig-name=laytest-v36`, finto server `127.0.0.1:40991`): server caduto, tentativi
+    ogni 5 s senza finestre, ripristino da solo al ritorno del server. Corretto un doppio ripristino (`tci_link_poll`
+    chiamato sia da `link_tick` sia da `do_poll` durante le attese di `tci_resume`): ora una guardia unica.
   - Mancano: eco TX con Fake It (gia' coperta in `EmulateSplitTransceiver::handle_update`, da verificare con TCI vero),
     potenza dell'SDR (`drive_`) sul cursore TX, `do_txvolume`, prova su SunSDR/ExpertSDR veri.
 

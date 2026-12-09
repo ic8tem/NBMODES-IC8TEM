@@ -2253,26 +2253,26 @@ void TCITransceiver::link_tick ()
 {
   // mai dentro un comando in corso (le attese dei comandi girano su loop annidati)
   if (busy_rx_frequency_ || busy_other_frequency_ || busy_split_ || busy_mode_ || busy_PTT_ || busy_rx2_) return;
-  static thread_local bool inside {false};
-  if (inside) return;
-  inside = true;
+  if (link_polling_) return;
   try
     {
       tci_link_poll ();
     }
   catch (std::exception const& e)
     {
-      inside = false;
       if (linkTimer_) linkTimer_->stop ();
       offline (QString::fromUtf8 (e.what ()));
       return;
     }
-  inside = false;
   if (!reconnect_.retrying () && linkTimer_) linkTimer_->stop ();
 }
 
 void TCITransceiver::tci_link_poll ()
 {
+  // una sola esecuzione per volta: tci_resume attende su loop annidati e nel frattempo
+  // possono scattare sia link_tick sia do_poll
+  if (link_polling_) return;
+  struct Guard {bool& f; explicit Guard (bool& b) : f (b) {f = true;} ~Guard () {f = false;}} guard {link_polling_};
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   if (reconnect_.takeTxStopped ())
     throw error {tr ("TCI connection lost during transmission: transmission stopped")};

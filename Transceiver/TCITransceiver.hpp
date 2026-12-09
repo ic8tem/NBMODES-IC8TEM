@@ -257,6 +257,7 @@ private:
   QTimer * msgFlushTimer_ {nullptr};
   QTimer * linkTimer_ {nullptr};
   bool ready_seen_ {false};
+  bool link_polling_ {false};   // tci_link_poll gia' in corso (link_tick o do_poll): niente secondo ripristino
   bool ESDR3;
   bool HPSDR;
   bool stream_channels_supported_ = false;
