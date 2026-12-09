@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Användarhandbok"
-subtitle: "Version 1.4.0 · december 2026"
+subtitle: "Version 1.5.0 · december 2026"
 lang: sv
 toc-title: "Innehåll"
 ---
@@ -25,6 +25,34 @@ Kort sagt får du jämfört med WSJT-X:
 Handboken öppnas även inne i programmet: **Hjälp › NBMODES-handbok…** visar ett fönster med klickbar innehållsförteckning, sökning (Ctrl+F) och knappen **Öppna PDF** för utskrift.
 
 > **Om namnen.** I handboken skrivs kommandona som de visas på svenska: *Meny › Undermeny › Post*. På ett annat språk ändras namnen, men placeringen är densamma.
+
+# Nytt i 1.5.0
+
+- **MSHV-vy** (*Visa › Huvudfönstrets layout › MSHV-vy*): ett enda fönster som i MSHV, med MS-displayen inuti (aktuell och föregående period, Tone/Contrast, 2D/1D, D1/D2, Speed, Start och Band, Save 1/Save 2, ZAP, NB2) och Bandaktivitet och Rx-frekvens sida vid sida. Med samma meny går du tillbaka till normal eller kompakt vy.
+- **Icom LAN**: ny radio «Icom LAN» i *Inställningar › Radio*: CAT, PTT och 48 kHz-ljud via nätverkskabeln, utan ljudkort eller USB-kabel; användare och lösenord i systemets nyckelring, modellen identifieras automatiskt. *Ännu inte testad med en riktig radio.*
+- **Ett enda Filter-fönster**: WSJT-X:s flik Filter ingår nu i NBMODES Filter-fönster; nyckelord och signaler att dölja står i ett och samma fält.
+- **Meteorscatter**: «Snabbgraf» heter nu *Visa › Meteorscatterdisplay*; displayen förstorar inte längre den valda pingen, har ett reglage «Nivå för vit linje» (±20 dB) och ingen panel «Ping-avkodningar». I MSK144/FSK441 står det «TX 1st/odd» / «TX 2nd/even» på TX-knappen. Avkodningen av ett klick på displayen körs separat och fryser inte längre fönstret.
+- **MSK144**: varje ping går genast till både WSJT-X:s och MSHV:s avkodare och syns genast i Bandaktivitet; i meteorscattersätten tar inget filter bort rader; «Automatiskt» använder alltid båda avkodarna.
+- **Ny KST-chatt**: rum i en rullgardinslista, filter efter avstånd, «Till mig», «Bara QRV i trafiksättet», «Dölj körda»; meddelanden i en kompakt tabell och knappar för DX-signal, Sked?, QRV här, rotor, aircraft scatter.
+- **Avkodningar som i JTDX 2.2.160**: standardfärger hämtade från JTDX; på CQ/73-rader slutar bakgrunden vid punkten; på färgade rader är texten svart på ljusa bakgrunder och vit på mörka, även efter byte av tema. När en period inte visar någon rad blir dess grå linje inte kvar: nästa periods linje ersätter den.
+- **Menyer**: «FT8 Activity» utan veckodagen; «FT8 AGC-kompensation» direkt under «Minska falska avkodningar»; båda benchmarkerna i *Verktyg › Tester och jämförelser*; översatta temanamn.
+- **Detaljerad logg**: filen behåller bara den senaste dagen, resten går till arkivet (*Fil › Detaljerad logg*).
+- **EME och testbänk**: Dopplern jämförd med MSHV-IC8TEM och med en oberoende beräkning (NBMODES har rätt upp till 10 GHz); Q65-60D och Echo testade med simulerade signaler; jämförelse mellan LDPC(128,90) och LDPC(174,91) i `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: bara x86_64-paketet finns kvar.
+
+# Nytt i 1.4.1 och 1.4.2
+
+- **Avkodningar i JTDX-stil**: positivt och negativt DT står i samma kolumn; tecknet med LoTW-punkten kommer direkt efter periodens grå linje; därefter landet och a priori-märket (a1…a9, (L)). Något nytt (DXCC, ruta, prefix, signal) färgar bakgrunden på hela raden, i fetstil.
+- **Kompakt vy**: frekvens, klocka och «TX 00/30» bara i den övre remsan; de sex stora knapparna i ett 2×3-rutnät; smala Tx1–Tx6 med Vol RX, AGC, Vol TX och nivå i en kolumn till höger om dem; en knapp **Filter** bredvid «TX 00/30» (klick = filter på/av, grön = på; högerklick = filterfönstret).
+- **Normal vy**: när det inte finns plats bredvid de stora knapparna hamnar volymerna i en kolumn till höger om Tx1–Tx6. Mindre stora knappar (10 pt) och smalare sidomarginaler.
+- **Temat «Malva»** (malvafärgat) i *Visa › Tema*.
+- **FT8 som i JTDX 2.2.160**: AGC-kompensation (*Avkoda › FT8 AGC-kompensation*, av som standard: slå på den bara när radions AGC är på) och automatisk centrering av DT.
+- **Multi Answer**: med fler RR73 än slots loggas bara de QSO vars RR73 verkligen går ut i luften.
+- **CALL3.TXT**: en enda fil med 1 324 009 signaler (nedladdade källor, fasta lokatorer från IC8TEM:s loggar, vhf.csv, JTDX:s call3) och **DM4X**-klustret, som rättar de lokatorer som stationerna själva uppger.
+- **FT8 Activity**: dag och tid i UTC, ADIF-utdrag att skicka in i slutet av kvällen eller vid stängning, lokator utifrån en jämförelse av flera källor (se kapitlet FT8 Activity).
+- **Bredbandsavlyssning**: fältet Frekvenser accepterar också «7.074.000», «14074 kHz», «28.074FT4» och säger vad det inte förstod.
+- **EME**: Tx Shift upp till ±999,999 MHz i steg om 1 kHz, med den verkliga TX-frekvensen.
+- **Linux**: paket för Arch Linux ARM (aarch64) och Arch/Manjaro/EndeavourOS (x86_64), installationsprogram (`sudo pacman -U …`) eller arkiv att använda utan installation (`./nbmodes.sh`).
 
 # Installation och första start
 
@@ -123,7 +151,7 @@ Som i WSJT-X. Dessutom har statuskortet en indikator för ingångsnivån och var
 ## Allmänt: automatisk sekvens
 
 - **TX-vakt**: minuter av sändning utan ingrepp efter vilka sändningen stoppas. Samma värde finns också i huvudfönstret.
-- **Upprepningar, sedan CQ**: efter hur många sändningar av samma meddelande utan svar programmet går tillbaka till CQ (4 som standard, 0 = aldrig). Gäller med *Auto Seq* på, inte med Multi Answer, Fox/Hound och tester.
+- **Upprepningar utan svar** och **sedan CQ**: efter hur många sändningar av samma meddelande utan svar den automatiska sekvensen ger upp (4 som standard, 0 = aldrig). Med *sedan CQ* av (standard) stoppas sändningen (Aktivera Tx av, DX-signalen blir kvar); med *sedan CQ* på rensas DX-stationen och programmet går tillbaka till CQ. Gäller med *Auto Seq* på, inte med Multi Answer, Fox/Hound och tester.
 - **MS: ge upp efter**: i slumpmässiga QSO via meteorscatter (MSK144, FSK441, JTMS, ISCAT, JT6M), med Auto på, efter hur många minuter utan en ping från stationen du anropar programmet går tillbaka till CQ (10 som standard, 0 = aldrig).
 - **Filtrering av loggen** (under stationsuppgifterna): «Använd aktuell signal» och «Filtrera loggen från datum/tid». De ser till att bara rätt QSO räknas som «körda tidigare».
 
@@ -285,8 +313,9 @@ För kvällen på **ft8activity.it**: **Tillbehör › FT8/FT4 › Wednesday FT8
 - När du slår på den, välj **kvällens starttid**: tidigare QSO räknas inte som körda. Loggen ändras inte.
 - En enda slot, ingen SMSG. Resultattavlan räknar QSO, multiplikatorer (4-teckens rutor) och poäng.
 - När den slås på kontrollerar NBMODES **CALL3.TXT** och startar alla uppdateringar (LoTW, CALL3, saknade lokatorer från G7VRD) med en sammanfattning.
-- Det är en onsdagsträff: är den på vid start men det inte är onsdag, förblir den avstängd den dagen och kommer tillbaka av sig själv nästa onsdag.
-- I **Alternativ för FT8 Activity…** kan du begränsa den till ett tidsfönster: när fönstret tar slut stannar den av sig själv (för den dagen) och visar sessionens sammanfattning.
+- **Dag och tid** (*Alternativ för FT8 Activity…*): rekommenderat är alltid **onsdag 17:00–21:00 UTC**, vilket också är standard; andra dagar och tider kan väljas, alltid i UTC. Är den på vid start men det i dag inte är den valda dagen, förblir den avstängd den dagen och kommer tillbaka av sig själv nästa gång.
+- **ADIF-utdrag att skicka in**: vid sluttiden visas kvällens sammanfattning med frågan «Vill du ha ADIF-utdraget av loggen att skicka in?»; samma fråga är en kryssruta i programmets stängningsruta. Svarar du ja väljer du var det ska sparas (`FT8Activity_<date>_<call>.adi`) och filen öppnas. Med «Stoppa FT8 Activity av sig själv vid sluttiden» stannar även resultattavlan.
+- **QSO:ts lokator**: med aktiviteten på kommer den loggade lokatorn från en jämförelse av källorna, i denna ordning: avkodningar, ON4KST-chatten (om du är ansluten), PSK Reporter, DM4X-klustret. En lägre källa kan bara förfina lokatorn med 6 tecken inom samma ruta. Jämförelsen står i den detaljerade loggen (rader «FT8 Activity, locatore»).
 
 # Meteorscatter
 
@@ -337,6 +366,8 @@ På MS-sättens rader visas **vinklarna för de heta punkterna** A och B (direkt
 ## DX cluster
 
 **Tillbehör › Chat & Cluster › DX cluster…**: fönster med band- och trafiksättsfilter; klick = QSY och DX-signal, dubbelklick = anrop. Från högerklicket på en avkodning kan du skicka en spot till klustret eller till DXSummit (alltid med bekräftelse).
+
+**DM4X-klustret** (dm4x.ddns.net:8500, spots från PSK Reporter): det ansluter av sig självt när PSK Reporter-understrykningen är på, med din signal och «-7». Den som spottar dig stryks genast under med gult, i 30 minuter; lokatorn med 6 tecken som spottaren uppger rättar CALL3.TXT. Anslutningen inväntas i upp till 60 s, nya försök från 60 s och uppåt.
 
 ## Vem hör mig och tropo/Es-larm
 
@@ -401,7 +432,7 @@ Från samma I/Q-ström kan NBMODES lyssna på **två frekvenser samtidigt** (til
 - **QRZ Logbook och Club Log**: *Fil › Logg › Logguppladdning (QRZ, Club Log)*. När QSO:t är klart laddas det upp; inloggningsuppgifterna stannar i nyckelringen; misslyckas en uppladdning stannar den i en kö.
 - **Alternativ från JTDX** (av som standard): avstånd i QSO-kommentaren, dubbelklick som kopierar signalen, DX Call och Grid tömda vid avslut.
 - **Bandschema för FT8**: en tabell över 24 timmar UTC med band för varje timme; bytet sker aldrig under sändning eller QSO.
-- **CALL3.TXT och LoTW**: *Fil › Listor och databaser* uppdaterar CALL3.TXT och LoTW-listan, även dagligen, och fyller i saknade lokatorer från G7VRD.
+- **CALL3.TXT och LoTW**: *Fil › Listor och databaser* uppdaterar CALL3.TXT och LoTW-listan, även dagligen, och fyller i saknade lokatorer från G7VRD. Den CALL3.TXT som installeras med programmet innehåller redan de fasta lokatorerna från IC8TEM:s loggar (blocket `// [NBMODES-FISSI]`), vhf.csv och JTDX:s call3; vid första starten av en ny version skrivs din CALL3.TXT om en gång (den föregående finns kvar i CALL3.bak). Dina manuella poster har fortfarande företräde framför allt annat.
 - **Ändrade lokatorer**: när en station sänder en annan lokator än CALL3 under minst 3 perioder i 2 olika minuter, uppdaterar NBMODES den. Ett litet nätverk lär sig av verkliga utfall och kan bara bli strängare.
 
 # Kontrollverktyg

@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Instrukcja obsługi"
-subtitle: "Wersja 1.4.0 · grudzień 2026"
+subtitle: "Wersja 1.5.0 · grudzień 2026"
 lang: pl
 toc-title: "Spis treści"
 ---
@@ -25,6 +25,34 @@ W skrócie, w porównaniu z WSJT-X dostajesz:
 Ta instrukcja otwiera się także w programie: **Pomoc › Podręcznik NBMODES…** pokazuje okno z klikalnym spisem treści, wyszukiwaniem (Ctrl+F) i przyciskiem **Otwórz PDF** do wydruku.
 
 > **O nazwach.** W tej instrukcji polecenia są zapisane tak, jak wyglądają po polsku: *Menu › Podmenu › Pozycja*. W innym języku nazwy się zmieniają, ale położenie zostaje to samo.
+
+# Co nowego w 1.5.0
+
+- **Widok MSHV** (*Widok › Układ okna głównego › Widok MSHV*): jedno okno jak w MSHV, z wyświetlaczem MS w środku (bieżący i poprzedni okres, Tone/Contrast, 2D/1D, D1/D2, Speed, Start i Band, Save 1/Save 2, ZAP, NB2) oraz Aktywnością pasma i Częstotliwością RX obok siebie. To samo menu przywraca widok normalny lub kompaktowy.
+- **Icom LAN**: nowe radio «Icom LAN» w *Ustawienia › Radio*: CAT, PTT i audio 48 kHz przez kabel sieciowy, bez karty dźwiękowej i kabla USB; użytkownik i hasło w systemowym magazynie kluczy, model wykrywany automatycznie. *Jeszcze nie testowane z prawdziwym radiem.*
+- **Jedno okno Filtry**: zakładka Filtry z WSJT-X jest teraz częścią okna Filtry NBMODES; słowa kluczowe i znaki do ukrycia są w jednym polu.
+- **Meteor scatter**: Fast Graph to teraz *Widok › Widok meteor scatter*; wyświetlacz nie powiększa już wybranego pingu, ma suwak «Poziom białej linii» (±20 dB) i nie ma panelu «Dekody pingów». W MSK144/FSK441 przycisk TX ma napis «TX 1st/odd» / «TX 2nd/even». Dekodowanie po kliknięciu na wyświetlaczu działa osobno i nie zawiesza już okna.
+- **MSK144**: każdy ping trafia od razu do obu dekoderów, WSJT-X i MSHV, i od razu pojawia się w Aktywności pasma; w emisjach meteor scatter żaden filtr nie usuwa linii; «Automatycznie» zawsze używa obu dekoderów.
+- **Nowy czat KST**: lista rozwijana pokoi, filtry według odległości, «Do mnie», «Tylko QRV w tym trybie», «Ukryj zrobione»; wiadomości w zwartej tabeli i przyciski do znaku DX, Sked?, QRV tutaj, rotora i aircraft scatter.
+- **Dekodowania jak w JTDX 2.2.160**: domyślne kolory wzięte z JTDX; w liniach CQ/73 tło kończy się na kropce; w kolorowych liniach tekst jest czarny na jasnym tle i biały na ciemnym, także po zmianie motywu. Gdy w okresie nie pojawia się żadna linia, jego szara linia nie zostaje: zastępuje ją linia następnego okresu.
+- **Menu**: «FT8 Activity» bez dnia tygodnia; «Kompensacja AGC FT8» zaraz pod «Ogranicz fałszywe dekodowania»; oba testy porównawcze w *Narzędzia › Testy i porównania*; przetłumaczone nazwy motywów.
+- **Szczegółowy log**: plik zachowuje tylko ostatni dzień, reszta trafia do archiwum (*Plik › Szczegółowy dziennik*).
+- **EME i stanowisko testowe**: Doppler porównany z MSHV-IC8TEM i z niezależnym obliczeniem (NBMODES liczy poprawnie aż do 10 GHz); Q65-60D i Echo sprawdzone na symulowanych sygnałach; porównanie LDPC(128,90) z LDPC(174,91) w `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: zostaje tylko pakiet x86_64.
+
+# Co nowego w 1.4.1 i 1.4.2
+
+- **Dekodowania w stylu JTDX**: dodatnie i ujemne DT są w tej samej kolumnie; znak z kropką LoTW jest zaraz po szarej linii okresu; potem kraj i znacznik a priori (a1…a9, (L)). Coś nowego (DXCC, lokator, prefiks, znak) koloruje tło całej linii, pogrubionej.
+- **Widok kompaktowy**: częstotliwość, zegar i «TX 00/30» tylko w górnym pasku; sześć dużych przycisków w siatce 2×3; wąskie Tx1–Tx6 z Vol RX, AGC, Vol TX i poziomem w kolumnie po ich prawej stronie; przycisk **Filtry** obok «TX 00/30» (klik = filtry wł./wył., zielony = włączone; prawy przycisk = okno filtrów).
+- **Widok normalny**: gdy obok dużych przycisków brakuje miejsca, głośności przechodzą do kolumny po prawej stronie Tx1–Tx6. Mniejsze duże przyciski (10 pt) i węższe marginesy boczne.
+- **Motyw «Lila»** (mauve) w *Widok › Motyw*.
+- **FT8 jak w JTDX 2.2.160**: kompensacja AGC (*Dekoduj › Kompensacja AGC FT8*, domyślnie wyłączona: włączaj ją tylko przy włączonym AGC radia) i automatyczne centrowanie DT.
+- **Multi Answer**: gdy RR73 jest więcej niż slotów, logowane są tylko QSO, których RR73 naprawdę idzie w eter.
+- **CALL3.TXT**: jeden plik z 1 324 009 znakami (pobrane źródła, stałe lokatory z logów IC8TEM, vhf.csv, call3 z JTDX) i cluster **DM4X**, który poprawia lokatory deklarowane przez stacje.
+- **FT8 Activity**: dzień i godzina w UTC, wyciąg ADIF do wysłania na koniec wieczoru lub przy zamykaniu programu, lokator z porównania kilku źródeł (zob. rozdział o FT8 Activity).
+- **Szerokopasmowy nasłuch**: pole częstotliwości przyjmuje też «7.074.000», «14074 kHz», «28.074FT4» i mówi, czego nie zrozumiało.
+- **EME**: Tx Shift do ±999,999 MHz w krokach co 1 kHz, z rzeczywistą częstotliwością TX.
+- **Linux**: pakiety dla Arch Linux ARM (aarch64) i Arch/Manjaro/EndeavourOS (x86_64), instalator (`sudo pacman -U …`) albo archiwum do używania bez instalacji (`./nbmodes.sh`).
 
 # Instalacja i pierwsze uruchomienie
 
@@ -123,7 +151,7 @@ Jak w WSJT-X. Dodatkowo karta Stan ma wskaźnik poziomu wejścia i zgłasza brak
 ## Ogólne: auto sekwencja
 
 - **Watchdog TX**: minuty nadawania bez ingerencji, po których TX się zatrzymuje. Ta sama wartość jest też w oknie głównym.
-- **Powtórzenia, potem CQ**: po ilu nadaniach tej samej wiadomości bez odpowiedzi program wraca do CQ (domyślnie 4, 0 = nigdy). Działa przy włączonym *Auto sekwencja*, nie z Multi Answer, Fox/Hound i w zawodach.
+- **Powtórzenia bez odpowiedzi** i **potem CQ**: po ilu nadaniach tej samej wiadomości bez odpowiedzi auto sekwencja się poddaje (domyślnie 4, 0 = nigdy). Przy wyłączonym *potem CQ* (domyślnie) nadawanie się zatrzymuje (Włącz TX wyłączone, znak DX zostaje); przy włączonym *potem CQ* znak DX jest kasowany, a program wraca do CQ. Działa przy włączonym *Auto sekwencja*, nie z Multi Answer, Fox/Hound i w zawodach.
 - **MS: zrezygnuj po**: w losowych QSO meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), przy włączonym Auto, po ilu minutach bez pingu wołanej stacji program wraca do CQ (domyślnie 10, 0 = nigdy).
 - **Filtrowanie logu** (pod danymi stacji): «Użyj bieżącego znaku» i «Filtruj log od daty/godziny». Dzięki nim tylko właściwe QSO liczą się jako «wcześniej zrobione».
 
@@ -285,8 +313,9 @@ Na wieczór **ft8activity.it**: **Akcesoria › FT8/FT4 › Środowe FT8 Activit
 - Przy włączaniu wybierz **godzinę rozpoczęcia wieczoru**: wcześniejsze QSO nie liczą się jako wcześniej zrobione. Log się nie zmienia.
 - Tylko jeden slot, bez SMSG. Tablica wyników liczy QSO, mnożniki (lokatory 4-znakowe) i punkty.
 - Przy włączaniu NBMODES sprawdza **CALL3.TXT** i uruchamia wszystkie aktualizacje (LoTW, CALL3, brakujące lokatory z G7VRD) z podsumowaniem.
-- To impreza środowa: jeśli jest włączona przy starcie, a nie jest środa, tego dnia zostaje wyłączona i wraca sama w następną środę.
-- W **Opcje FT8 Activity…** można ją ograniczyć do okna czasowego: na końcu okna zatrzymuje się sama (na ten dzień) i pokazuje podsumowanie sesji.
+- **Dzień i godzina** (*Opcje FT8 Activity…*): zawsze zalecane jest **środa 17:00–21:00 UTC**, co jest też ustawieniem domyślnym; można wybrać inne dni i godziny, zawsze w UTC. Jeśli jest włączona przy starcie, a dziś nie jest wybrany dzień, tego dnia zostaje wyłączona i wraca sama następnym razem.
+- **Wyciąg ADIF do wysłania**: o godzinie końca pojawia się podsumowanie wieczoru z pytaniem «Czy chcesz wyciąg ADIF z dziennika do wysłania?»; to samo pytanie jest polem wyboru w okienku zamykania programu. Gdy odpowiesz tak, wybierasz, gdzie go zapisać (`FT8Activity_<date>_<call>.adi`), a plik się otwiera. Przy «Zatrzymaj FT8 Activity samoczynnie o godzinie końca» zatrzymuje się też tablica wyników.
+- **Lokator QSO**: przy włączonej aktywności logowany lokator pochodzi z porównania źródeł, w tej kolejności: dekodowania, czat ON4KST (jeśli jesteś połączony), PSK Reporter, cluster DM4X. Źródło niższe może tylko doprecyzować lokator 6-znakowy w obrębie tego samego kwadratu. Porównanie jest w szczegółowym logu (linie «FT8 Activity, locatore»).
 
 # Meteor scatter
 
@@ -337,6 +366,8 @@ Na liniach emisji MS pojawiają się **kąty gorących punktów** A i B (azymut 
 ## DX cluster
 
 **Akcesoria › Chat & Cluster › DX cluster…**: okno z filtrami pasm i emisji; klik = QSY i znak DX, dwuklik = wołaj. Prawym przyciskiem na dekodowaniu możesz wysłać spot do clustra lub do DXSummit (zawsze z potwierdzeniem).
+
+**Cluster DM4X** (dm4x.ddns.net:8500, spoty PSK Reporter): łączy się sam, gdy podkreślenie PSK Reporter jest włączone, z Twoim znakiem i «-7». Kto Cię spotuje, jest od razu podkreślony na żółto przez 30 minut; 6-znakowy lokator zadeklarowany przez spotującego poprawia CALL3.TXT. Na połączenie program czeka do 60 s, nowe próby co 60 s lub rzadziej.
 
 ## Kto mnie słyszy i alarm tropo/Es
 
@@ -401,7 +432,7 @@ Z tego samego strumienia I/Q NBMODES może słuchać **dwóch częstotliwości n
 - **QRZ Logbook i Club Log**: *Plik › Log › Wysyłanie logu (QRZ, Club Log)*. Na koniec QSO jest wysyłane; dane logowania zostają w magazynie kluczy; jeśli wysyłka się nie uda, zostaje w kolejce.
 - **Opcje z JTDX** (domyślnie wyłączone): odległość w komentarzu QSO, dwuklik kopiujący znak, puste DX Call i Grid przy wyjściu.
 - **Plan pasm FT8**: 24-godzinna tabela UTC z pasmem na każdą godzinę; zmiana nigdy nie następuje podczas TX ani QSO.
-- **CALL3.TXT i LoTW**: *Plik › Listy i bazy danych* aktualizuje CALL3.TXT i listę LoTW, także codziennie, i uzupełnia brakujące lokatory z G7VRD.
+- **CALL3.TXT i LoTW**: *Plik › Listy i bazy danych* aktualizuje CALL3.TXT i listę LoTW, także codziennie, i uzupełnia brakujące lokatory z G7VRD. CALL3.TXT instalowany z programem zawiera już stałe lokatory z logów IC8TEM (blok `// [NBMODES-FISSI]`), vhf.csv i call3 z JTDX; przy pierwszym uruchomieniu nowej wersji Twój CALL3.TXT jest jeden raz nadpisywany (poprzedni zostaje w CALL3.bak). Twoje ręczne wpisy mają pierwszeństwo przed wszystkim.
 - **Zmienione lokatory**: gdy stacja nadaje lokator inny niż w CALL3 przez co najmniej 3 okresy w 2 różnych minutach, NBMODES go aktualizuje. Mała sieć uczy się na prawdziwych wynikach i może stać się tylko bardziej surowa.
 
 # Narzędzia kontrolne

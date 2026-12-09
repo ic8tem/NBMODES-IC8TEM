@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kullanım kılavuzu"
-subtitle: "Sürüm 1.4.0 · Aralık 2026"
+subtitle: "Sürüm 1.5.0 · Aralık 2026"
 lang: tr
 toc-title: "İçindekiler"
 ---
@@ -25,6 +25,34 @@ Kısaca, WSJT-X ile karşılaştırıldığında şunları elde edersiniz:
 Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** tıklanabilir bir içindekiler, arama (Ctrl+F) ve yazdırmak için **PDF'yi aç** düğmesi olan bir pencere gösterir.
 
 > **Adlar hakkında.** Bu kılavuzda komutlar Türkçe göründükleri gibi yazılmıştır: *Menü › Alt menü › Öğe*. Başka bir dil kullanırsanız adlar değişir ama yerleri aynı kalır.
+
+# 1.5.0 sürümündeki yenilikler
+
+- **MSHV görünümü** (*Görünüm › Ana pencere düzeni › MSHV görünümü*): MSHV'deki gibi tek bir pencere; MS ekranı pencerenin içinde (geçerli ve önceki periyot, Ton/Kontrast, 2D/1D, D1/D2, Hız, Başlangıç ve Bant, Kaydet 1/Kaydet 2, ZAP, NB2), Bant Aktivitesi ve RX Frekansı yan yana. Normal veya kompakt görünüme aynı menüden dönülür.
+- **Icom LAN**: *Ayarlar › Telsiz* içinde yeni «Icom LAN» telsizi: ağ kablosu üzerinden CAT, PTT ve 48 kHz ses, ses kartı veya USB kablosu olmadan; kullanıcı adı ve parola sistem anahtar zincirinde, model kendiliğinden tanınır. *Henüz gerçek bir telsizle test edilmedi.*
+- **Tek Filtreler penceresi**: WSJT-X'in Filtreler sekmesi artık NBMODES Filtreler penceresinin bir parçası; gizlenecek anahtar kelimeler ve çağrı işaretleri tek bir alanda.
+- **Meteor scatter**: «Hızlı Grafik» artık *Görünüm › Meteor scatter ekranı* adını taşıyor; ekran seçilen ping'i artık büyütmüyor, bir «Beyaz çizgi seviyesi» kaydırıcısı (±20 dB) var ve «Ping kod çözmeleri» paneli artık yok. MSK144/FSK441'de TX düğmesinde «TX 1st/odd» / «TX 2nd/even» yazar. Ekrana tıklamanın kod çözmesi ayrı çalışır ve artık pencereyi dondurmaz.
+- **MSK144**: her ping hemen hem WSJT-X hem MSHV çözücüsüne gider ve hemen Bant Aktivitesi'nde görünür; meteor scatter modlarında hiçbir filtre satır kaldırmaz; «Otomatik» her zaman iki çözücüyü de kullanır.
+- **Yeni KST sohbeti**: açılır listede oda, mesafeye göre filtreler, «Bana», «Yalnızca bu modda QRV», «Çalışılanları gizle»; mesajlar sıkışık bir tabloda ve DX çağrısı, Sked?, Burada QRV, rotor, aircraft scatter için düğmeler.
+- **JTDX 2.2.160 gibi çözümler**: varsayılan renkler JTDX'ten alındı; CQ/73 satırlarında arka plan noktada biter; renkli satırlarda metin açık arka planlarda siyah, koyu arka planlarda beyazdır, tema değiştirildikten sonra da. Bir periyot hiç satır göstermezse gri çizgisi kalmaz: yerini sonraki periyodun çizgisi alır.
+- **Menüler**: gün olmadan «FT8 Activity»; «FT8 AGC dengeleme» hemen «Yanlış kod çözmeleri azalt»ın altında; iki karşılaştırma testi (benchmark) *Araçlar › Testler ve karşılaştırmalar* içinde; tema adları çevrildi.
+- **Ayrıntılı log**: dosya yalnızca son günü tutar, gerisi arşive gider (*Dosya › Ayrıntılı günlük*).
+- **EME ve test tezgâhı**: Doppler, MSHV-IC8TEM ile ve bağımsız bir hesaplamayla karşılaştırıldı (NBMODES 10 GHz'e kadar doğru); Q65-60D ve Echo benzetilmiş sinyallerle test edildi; LDPC(128,90) ile LDPC(174,91) karşılaştırması `docs/LDPC-128-90-vs-174-91.md` içinde.
+- **Linux**: yalnızca x86_64 paketi kaldı.
+
+# 1.4.1 ve 1.4.2 sürümlerindeki yenilikler
+
+- **JTDX tarzı çözümler**: pozitif ve negatif DT aynı sütunda; LoTW noktalı karakter periyodun gri çizgisinden hemen sonra gelir; ardından ülke ve a priori etiketi (a1…a9, (L)). Bir yenilik (DXCC, kare, önek, çağrı işareti) tüm satırın arka planını renklendirir, kalın olarak.
+- **Kompakt görünüm**: frekans, saat ve «TX 00/30» yalnızca üst şeritte; altı büyük düğme 2×3 ızgarada; dar Tx1–Tx6 ve sağlarında bir sütunda Vol RX, AGC, Vol TX ve seviye; «TX 00/30»ın yanında bir **Filtreler** düğmesi (tıklama = filtreler açık/kapalı, yeşil = açık; sağ tıklama = filtreler penceresi).
+- **Normal görünüm**: büyük düğmelerin yanında yer olmadığında ses seviyeleri Tx1–Tx6'nın sağında bir sütuna gider. Daha küçük büyük düğmeler (10 pt) ve daha dar yan kenar boşlukları.
+- **«Leylak» (Malva) teması**, *Görünüm › Tema* içinde.
+- **JTDX 2.2.160'taki gibi FT8**: AGC dengeleme (*Kod Çöz › FT8 AGC dengeleme*, varsayılan olarak kapalı: yalnızca telsizin AGC'si açıkken açın) ve otomatik DT merkezi.
+- **Multi Answer**: slottan daha fazla RR73 olduğunda yalnızca RR73'ü gerçekten yayına çıkan QSO'lar loglanır.
+- **CALL3.TXT**: 1.324.009 çağrı işaretli tek bir dosya (indirilen kaynaklar, IC8TEM'in loglarından sabit lokatörler, vhf.csv, JTDX call3) ve istasyonların bildirdiği lokatörleri düzelten **DM4X** cluster'ı.
+- **FT8 Activity**: UTC olarak gün ve saat, akşamın sonunda veya kapanışta gönderilecek ADIF özeti, birkaç kaynağın karşılaştırılmasından gelen lokatör (FT8 Activity bölümüne bakın).
+- **Geniş bant dinleme**: Frekanslar alanı «7.074.000», «14074 kHz», «28.074FT4» biçimlerini de kabul eder ve neyi anlamadığını söyler.
+- **EME**: gerçek TX frekansıyla, 1 kHz adımlarla ±999,999 MHz'e kadar Tx Shift.
+- **Linux**: Arch Linux ARM (aarch64) ve Arch/Manjaro/EndeavourOS (x86_64) için paketler, kurulum programı (`sudo pacman -U …`) veya kurmadan kullanılacak arşiv (`./nbmodes.sh`).
 
 # Kurulum ve ilk başlatma
 
@@ -123,7 +151,7 @@ WSJT-X'teki gibi. Ayrıca Durum kartında bir giriş seviyesi göstergesi vardı
 ## Genel: oto sıra
 
 - **TX watchdog**: müdahale olmadan geçen yayın dakikaları; sonunda TX durur. Aynı değer ana pencerede de vardır.
-- **Tekrar, sonra CQ**: aynı mesaj yanıtsız kaç kez gönderildikten sonra programın CQ'ya döneceği (varsayılan 4, 0 = asla). *Oto Sıra* açıkken geçerlidir; Multi Answer, Fox/Hound ve yarışmalarda geçerli değildir.
+- **Yanıtsız tekrar** ve **sonra CQ**: aynı mesaj yanıtsız kaç kez gönderildikten sonra oto sıranın vazgeçeceği (varsayılan 4, 0 = asla). *sonra CQ* kapalıyken (varsayılan) yayın durur (TX Etkinleştir kapanır, DX çağrısı kalır); *sonra CQ* açıkken DX silinir ve program CQ'ya döner. *Oto Sıra* açıkken geçerlidir; Multi Answer, Fox/Hound ve yarışmalarda geçerli değildir.
 - **MS: şu süreden sonra vazgeç**: meteor scatter rastgele QSO'larında (MSK144, FSK441, JTMS, ISCAT, JT6M), Auto açıkken, çağırdığınız istasyondan kaç dakika ping gelmezse programın CQ'ya döneceği (varsayılan 10, 0 = asla).
 - **Log filtreleme** (istasyon verilerinin altında): «Mevcut çağrı işaretini kullan» ve «Logu tarih/saatten itibaren filtrele». Yalnızca doğru QSO'ların «daha önce çalışılan» sayılmasını sağlar.
 
@@ -285,8 +313,9 @@ Av ve Multi Answer **birlikte çalışmaz**: birini açmak diğerini kapatır. F
 - Açarken **akşamın başlangıç saatini** seçin: daha önceki QSO'lar daha önce çalışılmış sayılmaz. Log değiştirilmez.
 - Yalnızca bir slot, SMSG yok. Skor tablosu QSO'ları, çarpanları (4 karakterli gridler) ve puanı sayar.
 - Açıldığında NBMODES **CALL3.TXT**'yi kontrol eder ve tüm güncellemeleri (LoTW, CALL3, G7VRD'den eksik lokatörler) bir özetle başlatır.
-- Bu bir çarşamba etkinliğidir: başlangıçta açıksa ama çarşamba değilse o gün kapalı kalır ve sonraki çarşamba kendiliğinden geri gelir.
-- **FT8 Activity seçenekleri…** içinde onu bir zaman penceresiyle sınırlayabilirsiniz: pencerenin sonunda (o gün için) kendiliğinden durur ve oturum özetini gösterir.
+- **Gün ve saat** (*FT8 Activity seçenekleri…*): her zaman önerilen **çarşamba 17:00–21:00 UTC**'dir ve bu aynı zamanda varsayılan ayardır; başka günler ve saatler de seçilebilir, her zaman UTC olarak. Başlangıçta açıksa ama seçilen gün değilse o gün kapalı kalır ve bir sonraki sefer kendiliğinden geri gelir.
+- **Gönderilecek ADIF özeti**: bitiş saatinde «Gönderilecek günlüğün ADIF özetini istiyor musun?» sorusuyla akşamın özeti görünür; aynı soru programın kapanış penceresinde bir onay kutusudur. Evet derseniz nereye kaydedileceğini seçersiniz (`FT8Activity_<date>_<call>.adi`) ve dosya açılır. «FT8 Activity bitiş saatinde kendiliğinden dursun» ile skor tablosu da durur.
+- **QSO lokatörü**: etkinlik açıkken loglanan lokatör kaynakların bu sırayla karşılaştırılmasından gelir: çözümler, ON4KST sohbeti (bağlıysanız), PSK Reporter, DM4X cluster. Daha alt sıradaki bir kaynak 6 karakterli lokatörü yalnızca aynı kare içinde inceltebilir. Karşılaştırma ayrıntılı logdadır («FT8 Activity, locatore» satırları).
 
 # Meteor scatter
 
@@ -337,6 +366,8 @@ MS modu satırlarında MSHV'deki gibi **sıcak nokta açıları** A ve B (doğru
 ## DX cluster
 
 **Aksesuarlar › Chat & Cluster › DX cluster…**: bant ve mod filtreli pencere; tıklama = QSY ve DX çağrısı, çift tıklama = çağır. Bir çözüme sağ tıklayarak cluster'a veya DXSummit'e spot gönderebilirsiniz (her zaman onayla).
+
+**DM4X cluster** (dm4x.ddns.net:8500, PSK Reporter spotları): PSK Reporter alt çizgisi açıkken çağrı işaretiniz ve «-7» ile kendiliğinden bağlanır. Sizi spotlayan istasyon hemen, 30 dakika boyunca sarı alt çizgiyle gösterilir; spotlayanın bildirdiği 6 karakterli lokatör CALL3.TXT'yi düzeltir. Bağlantı için 60 s'ye kadar beklenir, yeni denemeler 60 s'den itibaren.
 
 ## Beni kim duyuyor ve tropo/Es uyarısı
 
@@ -401,7 +432,7 @@ Aynı I/Q akışından NBMODES **iki frekansı birlikte** dinleyebilir (örneği
 - **QRZ Logbook ve Club Log**: *Dosya › Log › Log yükleme (QRZ, Club Log)*. QSO bitince yüklenir; kimlik bilgileri anahtar zincirinde kalır; bir yükleme başarısız olursa kuyrukta kalır.
 - **JTDX'ten seçenekler** (varsayılan olarak kapalı): QSO yorumunda mesafe, çağrı işaretini kopyalayan çift tıklama, çıkışta boş DX Call ve Grid.
 - **FT8 bant programı**: her saat için bantlı 24 saatlik bir UTC tablosu; değişiklik asla TX veya QSO sırasında olmaz.
-- **CALL3.TXT ve LoTW**: *Dosya › Listeler ve veritabanları* CALL3.TXT'yi ve LoTW listesini günlük olarak da günceller ve eksik lokatörleri G7VRD'den doldurur.
+- **CALL3.TXT ve LoTW**: *Dosya › Listeler ve veritabanları* CALL3.TXT'yi ve LoTW listesini günlük olarak da günceller ve eksik lokatörleri G7VRD'den doldurur. Programla birlikte kurulan CALL3.TXT, IC8TEM'in loglarından sabit lokatörleri (`// [NBMODES-FISSI]` bloğu), vhf.csv'yi ve JTDX call3'ü zaten içerir; yeni bir sürümün ilk başlatılışında CALL3.TXT dosyanız bir kez yeniden yazılır (öncekisi CALL3.bak içinde kalır). Elle girdiğiniz kayıtlar her şeyin üstünde kalır.
 - **Değişen lokatörler**: bir istasyon en az 3 periyot boyunca 2 farklı dakikada CALL3'ten farklı bir lokatör gönderirse NBMODES onu günceller. Küçük bir ağ gerçek sonuçlardan öğrenir ve yalnızca daha katı olabilir.
 
 # Kontrol araçları

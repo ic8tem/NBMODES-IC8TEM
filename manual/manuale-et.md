@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kasutusjuhend"
-subtitle: "Versioon 1.4.0 · detsember 2026"
+subtitle: "Versioon 1.5.0 · detsember 2026"
 lang: et
 toc-title: "Sisukord"
 ---
@@ -25,6 +25,34 @@ Lühidalt saad WSJT-X-iga võrreldes:
 See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent klõpsatava sisukorra, otsingu (Ctrl+F) ja printimiseks mõeldud nupuga **Ava PDF**.
 
 > **Nimedest.** Selles juhendis on käsud kirjutatud nii, nagu need eesti keeles paistavad: *Menüü › Alammenüü › Kirje*. Teises keeles nimed muutuvad, aga asukoht jääb samaks.
+
+# Mis on uut versioonis 1.5.0
+
+- **MSHV vaade** (*Vaade › Põhiakna paigutus › MSHV vaade*): üks aken nagu MSHV-s, mille sees on MS-ekraan (praegune ja eelmine periood, Tone/Contrast, 2D/1D, D1/D2, Speed, Start ja Band, Save 1/Save 2, ZAP, NB2) ning Sagedusala tegevus ja Rx sagedus kõrvuti. Sama menüüga naased tavalisse või kompaktsesse vaatesse.
+- **Icom LAN**: uus raadio «Icom LAN» menüüs *Seaded › Raadio*: CAT, PTT ja 48 kHz heli üle võrgukaabli, ilma helikaardi ja USB-kaablita; kasutaja ja parool süsteemi võtmehoidjas, mudel tuvastatakse automaatselt. *Päris raadioga veel testimata.*
+- **Üks Filtrite aken**: WSJT-X-i vahekaart Filtrid on nüüd osa NBMODES-i Filtrite aknast; peidetavad märksõnad ja kutsungid on ühel väljal.
+- **Meteoorhajumine**: «Fast Graph» on nüüd *Vaade › Meteoorhajumise ekraan*; ekraan ei suurenda enam valitud pingi, sellel on liugur «Valge joone tase» (±20 dB) ja pole enam paneeli «Pingide dekodeeringud». MSK144/FSK441 puhul on TX-nupul kiri «TX 1st/odd» / «TX 2nd/even». Ekraanil klõpsu dekodeerimine töötab eraldi ega külmuta enam akent.
+- **MSK144**: iga ping läheb kohe nii WSJT-X-i kui ka MSHV dekoodrisse ja ilmub kohe Sagedusala tegevusse; meteoorhajumise režiimides ei eemalda ükski filter ridu; «Automaatne» kasutab alati mõlemat dekoodrit.
+- **Uus KST vestlus**: tuba ripploendist, filtrid kauguse järgi, «Mulle», «Ainult režiimis QRV», «Peida töötatud»; sõnumid kompaktses tabelis ja nupud DX kutsungi, Sked?, QRV siin, pöördseadme ja aircraft scatteri jaoks.
+- **Dekodeeringud nagu JTDX 2.2.160-s**: vaikevärvid võetud JTDX-ist; CQ/73 ridadel lõpeb taust punkti juures; värvilistel ridadel on tekst heledal taustal must ja tumedal valge, ka pärast teema vahetamist. Kui periood ei näita ühtegi rida, ei jää selle hall joon alles: järgmise perioodi joon asendab selle.
+- **Menüüd**: «FT8 Activity» ilma nädalapäevata; «FT8 AGC kompenseerimine» kohe «Vähenda valedekodeeringuid» all; mõlemad võrdlustestid menüüs *Tööriistad › Testid ja võrdlused*; tõlgitud teemade nimed.
+- **Üksikasjalik logi**: fail hoiab ainult viimast päeva, ülejäänu läheb arhiivi (*Fail › Üksikasjalik logi*).
+- **EME ja katsestend**: Doppler võrreldud MSHV-IC8TEM-i ja sõltumatu arvutusega (NBMODES on õige kuni 10 GHz-ni); Q65-60D ja Echo testitud simuleeritud signaalidega; LDPC(128,90) ja LDPC(174,91) võrdlus failis `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: alles jääb ainult x86_64 pakett.
+
+# Mis on uut versioonides 1.4.1 ja 1.4.2
+
+- **JTDX-stiilis dekodeeringud**: positiivne ja negatiivne DT on samas veerus; LoTW punktiga märk tuleb kohe perioodi halli joone järel; seejärel riik ja a priori märgis (a1…a9, (L)). Midagi uut (DXCC, ruut, prefiks, kutsung) värvib kogu rea tausta, paksus kirjas.
+- **Kompaktne vaade**: sagedus, kell ja «TX 00/30» ainult ülemisel ribal; kuus suurt nuppu 2×3 ruudustikus; kitsad Tx1–Tx6, mille paremal on veerus Vol RX, AGC, Vol TX ja tase; nupp **Filtrid** «TX 00/30» kõrval (klõps = filtrid sisse/välja, roheline = sees; paremklõps = filtrite aken).
+- **Tavaline vaade**: kui suurte nuppude kõrval pole ruumi, lähevad helitugevused veergu Tx1–Tx6 paremale. Väiksemad suured nupud (10 pt) ja kitsamad külgveerised.
+- **Teema «Malva»** (kahvatulilla) menüüs *Vaade › Teema*.
+- **FT8 nagu JTDX 2.2.160-s**: AGC kompenseerimine (*Dekodeeri › FT8 AGC kompenseerimine*, vaikimisi väljas: lülita see sisse ainult siis, kui raadio AGC on sees) ja automaatne DT tsentreerimine.
+- **Multi Answer**: kui RR73-sid on rohkem kui pesi, logitakse ainult need QSO-d, mille RR73 tõesti eetrisse läheb.
+- **CALL3.TXT**: üks fail 1 324 009 kutsungiga (allalaaditud allikad, IC8TEM-i logidest pärit püsivad lokaatorid, vhf.csv, JTDX-i call3) ja **DM4X** klaster, mis parandab jaamade enda deklareeritud lokaatoreid.
+- **FT8 Activity**: päev ja kellaaeg UTC-s, saatmiseks mõeldud ADIF-väljavõte õhtu lõpus või sulgemisel, lokaator mitme allika võrdlusest (vt peatükki FT8 Activity).
+- **Lairiba kuulamine**: väli Sagedused aktsepteerib ka «7.074.000», «14074 kHz», «28.074FT4» ja ütleb, millest see aru ei saanud.
+- **EME**: Tx Shift kuni ±999,999 MHz 1 kHz sammuga, tegeliku TX-sagedusega.
+- **Linux**: paketid Arch Linux ARM-ile (aarch64) ja Arch/Manjaro/EndeavourOS-ile (x86_64), paigaldaja (`sudo pacman -U …`) või arhiiv kasutamiseks ilma paigaldamata (`./nbmodes.sh`).
 
 # Paigaldamine ja esimene käivitamine
 
@@ -123,7 +151,7 @@ Nagu WSJT-X-is. Lisaks on kaardil Olek sisendtaseme näidik ja see annab teada h
 ## Üldine: automaatjärjestus
 
 - **TX valvekoer**: sekkumiseta saatmise minutid, mille järel TX peatub. Sama väärtus on ka põhiaknas.
-- **Kordusi, siis CQ**: mitme vastuseta sama sõnumi saatmise järel naaseb programm CQ juurde (vaikimisi 4, 0 = mitte kunagi). Kehtib, kui *Auto Seq* on sees, mitte Multi Answeri, Fox/Houndi ja võistluste puhul.
+- **Kordusi vastuseta** ja **siis CQ**: mitme vastuseta sama sõnumi saatmise järel automaatjärjestus loobub (vaikimisi 4, 0 = mitte kunagi). Kui *siis CQ* on väljas (vaikimisi), saatmine peatub (Luba Tx lülitub välja, DX kutsung jääb alles); kui *siis CQ* on sees, DX tühjendatakse ja programm naaseb CQ juurde. Kehtib, kui *Auto Seq* on sees, mitte Multi Answeri, Fox/Houndi ja võistluste puhul.
 - **MS: loobu pärast**: meteoorhajumise juhuslikes QSO-des (MSK144, FSK441, JTMS, ISCAT, JT6M), kui Auto on sees, mitme minuti järel ilma kutsutava jaama pingita naaseb programm CQ juurde (vaikimisi 10, 0 = mitte kunagi).
 - **Logi filtreerimine** (jaama andmete all): «Kasuta praegust kutsungit» ja «Filtreeri logi alates kuupäevast/kellaajast». Need tagavad, et «varem töötatuks» loetakse ainult õiged QSO-d.
 
@@ -285,8 +313,9 @@ Jaht ja Multi Answer **ei tööta koos**: ühe sisselülitamine lülitab teise v
 - Sisselülitamisel vali **õhtu algusaeg**: varasemaid QSO-sid ei loeta varem töötatuks. Logi ei muudeta.
 - Ainult üks pesa, ilma SMSG-ta. Tulemustabel loeb QSO-sid, kordajaid (4-märgilised ruudud) ja punkte.
 - Sisselülitamisel kontrollib NBMODES faili **CALL3.TXT** ja käivitab kõik uuendused (LoTW, CALL3, puuduvad lokaatorid G7VRD-st) koos kokkuvõttega.
-- See on kolmapäevane üritus: kui see on käivitamisel sees, aga pole kolmapäev, jääb see sel päeval välja ja tuleb järgmisel kolmapäeval ise tagasi.
-- Menüüs **FT8 Activity suvandid…** saab selle piirata ajaaknaga: akna lõpus peatub see ise (selleks päevaks) ja näitab seansi kokkuvõtet.
+- **Päev ja kellaaeg** (*FT8 Activity suvandid…*): alati soovitatav on **kolmapäev 17:00–21:00 UTC**, mis on ka vaikeväärtus; valida saab ka teisi päevi ja kellaaegu, alati UTC-s. Kui see on käivitamisel sees, aga täna pole valitud päev, jääb see sel päeval välja ja tuleb järgmisel korral ise tagasi.
+- **Saatmiseks mõeldud ADIF-väljavõte**: lõpuajal ilmub õhtu kokkuvõte küsimusega «Kas soovid saatmiseks logi ADIF-väljavõtet?»; sama küsimus on märkeruut programmi sulgemise hüpikaknas. Jaatavalt vastates valid, kuhu see salvestada (`FT8Activity_<date>_<call>.adi`), ja fail avaneb. Valikuga «Peata FT8 Activity lõpuajal ise» peatub ka tulemustabel.
+- **QSO lokaator**: kui tegevus on sees, tuleb logitav lokaator allikate võrdlusest, selles järjekorras: dekodeeringud, ON4KST vestlus (kui oled ühendatud), PSK Reporter, DM4X klaster. Madalam allikas saab ainult täpsustada 6-märgilist lokaatorit sama ruudu piires. Võrdlus on üksikasjalikus logis (read «FT8 Activity, locatore»).
 
 # Meteoorhajumine
 
@@ -337,6 +366,8 @@ MS-režiimi ridadel ilmuvad **kuumade punktide nurgad** A ja B (otsene asimuut �
 ## DX-klaster
 
 **Lisad › Chat & Cluster › DX-klaster…**: aken sagedusala- ja režiimifiltritega; klõps = QSY ja DX kutsung, topeltklõps = kutsu. Paremklõpsuga dekodeeringul saad saata spoti klastrisse või DXSummitisse (alati kinnitusega).
+
+**DM4X klaster** (dm4x.ddns.net:8500, PSK Reporteri spotid): see ühendub ise, kui PSK Reporteri allajoonimine on sees, sinu kutsungi ja «-7»-ga. Kes sind spotib, joonitakse kohe kollasega alla, 30 minutiks; spottija deklareeritud 6-märgiline lokaator parandab CALL3.TXT-d. Ühendust oodatakse kuni 60 s, uued katsed alates 60 s-st.
 
 ## Kes mind kuuleb ja tropo/Es hoiatus
 
@@ -401,7 +432,7 @@ Samast I/Q voost saab NBMODES kuulata **kahte sagedust korraga** (näiteks MSK14
 - **QRZ Logbook ja Club Log**: *Fail › Logi › Logi üleslaadimine (QRZ, Club Log)*. QSO lõpus laaditakse see üles; mandaadid jäävad võtmehoidjasse; kui üleslaadimine ebaõnnestub, jääb see järjekorda.
 - **Suvandid JTDX-ist** (vaikimisi väljas): kaugus QSO kommentaaris, kutsungit kopeeriv topeltklõps, tühjad DX Call ja Grid väljumisel.
 - **FT8 sagedusalade ajakava**: 24-tunnine UTC tabel iga tunni sagedusalaga; vahetus ei toimu kunagi TX-i ega QSO ajal.
-- **CALL3.TXT ja LoTW**: *Fail › Loendid ja andmebaasid* uuendab CALL3.TXT-d ja LoTW loendit, ka iga päev, ning täidab puuduvad lokaatorid G7VRD-st.
+- **CALL3.TXT ja LoTW**: *Fail › Loendid ja andmebaasid* uuendab CALL3.TXT-d ja LoTW loendit, ka iga päev, ning täidab puuduvad lokaatorid G7VRD-st. Programmiga paigaldatud CALL3.TXT sisaldab juba IC8TEM-i logidest pärit püsivaid lokaatoreid (plokk `// [NBMODES-FISSI]`), vhf.csv-d ja JTDX-i call3-e; uue versiooni esimesel käivitamisel kirjutatakse sinu CALL3.TXT üks kord üle (eelmine jääb faili CALL3.bak). Sinu käsitsi tehtud kirjetel on endiselt eelis kõige muu ees.
 - **Muutunud lokaatorid**: kui jaam saadab vähemalt 3 perioodi jooksul 2 erineval minutil CALL3-st erinevat lokaatorit, uuendab NBMODES selle. Väike võrk õpib tegelikest tulemustest ja saab muutuda ainult rangemaks.
 
 # Kontrollitööriistad

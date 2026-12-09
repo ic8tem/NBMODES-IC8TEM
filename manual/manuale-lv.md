@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Lietotāja rokasgrāmata"
-subtitle: "Versija 1.4.0 · 2026. gada decembris"
+subtitle: "Versija 1.5.0 · 2026. gada decembris"
 lang: lv
 toc-title: "Saturs"
 ---
@@ -25,6 +25,34 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 Šī rokasgrāmata atveras arī programmā: **Palīdzība › NBMODES rokasgrāmata…** parāda logu ar noklikšķināmu saturu, meklēšanu (Ctrl+F) un pogu **Atvērt PDF** drukāšanai.
 
 > **Par nosaukumiem.** Šajā rokasgrāmatā komandas ir rakstītas tā, kā tās izskatās latviski: *Izvēlne › Apakšizvēlne › Vienums*. Citā valodā nosaukumi mainās, bet atrašanās vieta paliek tā pati.
+
+# Kas jauns versijā 1.5.0
+
+- **MSHV skats** (*Skats › Galvenā loga izkārtojums › MSHV skats*): viens logs kā MSHV, ar MS displeju iekšā (pašreizējais un iepriekšējais periods, Tone/Contrast, 2D/1D, D1/D2, Speed, Start un Band, Save 1/Save 2, ZAP, NB2), Joslas aktivitāte un Rx frekvence blakus. Ar to pašu izvēlni atgriežas pie parastā vai kompaktā skata.
+- **Icom LAN**: jauna iekārta «Icom LAN» izvēlnē *Iestatījumi › Iekārta*: CAT, PTT un 48 kHz audio pa tīkla kabeli, bez skaņas kartes un USB kabeļa; lietotājvārds un parole sistēmas atslēgu glabātuvē, modelis tiek noteikts automātiski. *Vēl nav pārbaudīts ar īstu iekārtu.*
+- **Viens Filtru logs**: WSJT-X cilne Filtri tagad ir daļa no NBMODES Filtru loga; slēpjamie atslēgvārdi un izsaukuma signāli ir vienā laukā.
+- **Meteoru izkliede**: «Fast Graph» tagad ir *Skats › Meteoru izkliedes displejs*; displejs vairs nepalielina izvēlēto pingu, tam ir slīdnis «Baltās līnijas līmenis» (±20 dB) un nav rūts «Pingu dekodēšanas». MSK144/FSK441 režīmā TX poga rāda «TX 1./nepāra» / «TX 2./pāra». Klikšķa dekodēšana uz displeja darbojas atsevišķi un vairs nesasaldē logu.
+- **MSK144**: katrs pings uzreiz nonāk abos dekoderos, WSJT-X un MSHV, un uzreiz parādās Joslas aktivitātē; meteoru izkliedes režīmos neviens filtrs neizņem rindas; «Automātiski» vienmēr izmanto abus dekoderus.
+- **Jauns KST čats**: istabu nolaižamais saraksts, filtri pēc attāluma, «Man», «Tikai QRV režīmā», «Slēpt nostrādātos»; ziņojumi kompaktā tabulā un pogas DX izsaukumam, Sked?, QRV šeit, rotatoram, aircraft scatter.
+- **Dekodēšanas kā JTDX 2.2.160**: noklusējuma krāsas ņemtas no JTDX; CQ/73 rindās fons apstājas pie punkta; krāsainās rindās teksts ir melns uz gaišiem foniem un balts uz tumšiem, arī pēc tēmas maiņas. Kad periodā nav nevienas rindas, tā pelēkā līnija nepaliek: to aizstāj nākamā perioda līnija.
+- **Izvēlnes**: «FT8 Activity» bez dienas; «FT8 AGC kompensācija» tieši zem «Samazināt viltus dekodēšanas»; abi salīdzinājumi izvēlnē *Rīki › Testi un salīdzinājumi*; tulkoti tēmu nosaukumi.
+- **Detalizētais žurnāls**: fails glabā tikai pēdējo dienu, pārējais nonāk arhīvā (*Fails › Detalizētais žurnāls*).
+- **EME un testu stends**: Doplera nobīde salīdzināta ar MSHV-IC8TEM un ar neatkarīgu aprēķinu (NBMODES ir precīzs līdz 10 GHz); Q65-60D un Echo pārbaudīti ar simulētiem signāliem; LDPC(128,90) un LDPC(174,91) salīdzinājums failā `docs/LDPC-128-90-vs-174-91.md`.
+- **Linux**: paliek tikai x86_64 pakotne.
+
+# Kas jauns versijās 1.4.1 un 1.4.2
+
+- **JTDX stila dekodēšanas**: pozitīvais un negatīvais DT ir vienā kolonnā; rakstzīme ar LoTW punktu nāk tūlīt pēc perioda pelēkās līnijas; tad valsts un a priori zīme (a1…a9, (L)). Kaut kas jauns (DXCC, kvadrāts, prefikss, izsaukuma signāls) iekrāso visas rindas fonu, treknrakstā.
+- **Kompaktais skats**: frekvence, pulkstenis un «TX 00/30» tikai augšējā joslā; sešas lielās pogas 2×3 režģī; šauri Tx1–Tx6 ar RX skaļumu, AGC, TX skaļumu un līmeni kolonnā pa labi no tiem; poga **Filtri** blakus «TX 00/30» (klikšķis = filtri ieslēgti/izslēgti, zaļš = ieslēgti; labais klikšķis = filtru logs).
+- **Parastais skats**: ja blakus lielajām pogām nav vietas, skaļumi nonāk kolonnā pa labi no Tx1–Tx6. Mazākas lielās pogas (10 pt) un šaurākas sānu malas.
+- **Tēma «Malva»** (gaiši violeta) izvēlnē *Skats › Tēma*.
+- **FT8 kā JTDX 2.2.160**: AGC kompensācija (*Dekodēšana › FT8 AGC kompensācija*, pēc noklusējuma izslēgta: ieslēdz to tikai ar ieslēgtu iekārtas AGC) un automātiska DT centrēšana.
+- **Multi Answer**: ja RR73 ir vairāk nekā laika logu, žurnālā ieraksta tikai tos QSO, kuru RR73 tiešām tiek raidīts ēterā.
+- **CALL3.TXT**: viens fails ar 1 324 009 izsaukuma signāliem (lejupielādēti avoti, fiksēti lokatori no IC8TEM žurnāliem, vhf.csv, JTDX call3) un **DM4X** cluster, kas labo staciju norādītos lokatorus.
+- **FT8 Activity**: diena un laiks UTC, nosūtāms ADIF izraksts vakara beigās vai aizverot, lokators no vairāku avotu salīdzinājuma (skat. nodaļu FT8 Activity).
+- **Platjoslas klausīšanās**: lauks Frekvences pieņem arī «7.074.000», «14074 kHz», «28.074FT4» un pasaka, ko nesaprata.
+- **EME**: Tx Shift līdz ±999,999 MHz ar 1 kHz soli, ar reālo raidīšanas frekvenci.
+- **Linux**: pakotnes Arch Linux ARM (aarch64) un Arch/Manjaro/EndeavourOS (x86_64), instalētājs (`sudo pacman -U …`) vai arhīvs lietošanai bez instalēšanas (`./nbmodes.sh`).
 
 # Instalēšana un pirmā palaišana
 
@@ -123,7 +151,7 @@ Kā WSJT-X. Turklāt kartītē Statuss ir ieejas līmeņa indikators, un tā zi�
 ## Vispārīgi: automātiskā secība
 
 - **TX sargs**: raidīšanas minūtes bez iejaukšanās, pēc kurām TX apstājas. Tā pati vērtība ir arī galvenajā logā.
-- **Atkārtojumi, tad CQ**: pēc cik vienā un tā paša ziņojuma raidījumiem bez atbildes programma atgriežas pie CQ (pēc noklusējuma 4, 0 = nekad). Darbojas ar ieslēgtu *Auto Seq*, ne ar Multi Answer, Fox/Hound un sacensībās.
+- **Atkārtojumi bez atbildes** un **tad CQ**: pēc cik viena un tā paša ziņojuma raidījumiem bez atbildes automātiskā secība padodas (pēc noklusējuma 4, 0 = nekad). Ar izslēgtu *tad CQ* (pēc noklusējuma) raidīšana apstājas (Iespējot Tx izslēgts, DX izsaukums paliek); ar ieslēgtu *tad CQ* DX tiek notīrīts un programma atgriežas pie CQ. Darbojas ar ieslēgtu *Auto Seq*, ne ar Multi Answer, Fox/Hound un sacensībās.
 - **MS: atteikties pēc**: meteoru izkliedes nejaušajos QSO (MSK144, FSK441, JTMS, ISCAT, JT6M), ar ieslēgtu Auto, pēc cik minūtēm bez sauktās stacijas pinga programma atgriežas pie CQ (pēc noklusējuma 10, 0 = nekad).
 - **Žurnāla filtrēšana** (zem stacijas datiem): «Izmantot pašreizējo izsaukuma signālu» un «Filtrēt žurnālu no datuma/laika». Tās nodrošina, ka par «jau nostrādātiem» uzskata tikai pareizos QSO.
 
@@ -285,8 +313,9 @@ Vakaram **ft8activity.it**: **Piederumi › FT8/FT4 › Wednesday FT8 Activity**
 - Ieslēdzot izvēlies **vakara sākuma laiku**: agrākie QSO neskaitās jau nostrādāti. Žurnāls netiek mainīts.
 - Tikai viens laika logs, bez SMSG. Rezultātu tabula skaita QSO, reizinātājus (4 rakstzīmju kvadrāti) un punktus.
 - Ieslēdzot NBMODES pārbauda **CALL3.TXT** un sāk visus atjauninājumus (LoTW, CALL3, trūkstošie lokatori no G7VRD) ar kopsavilkumu.
-- Tas ir trešdienas pasākums: ja startējot tas ir ieslēgts, bet nav trešdiena, tajā dienā tas paliek izslēgts un nākamajā trešdienā atgriežas pats.
-- Izvēlnē **FT8 Activity opcijas…** to var ierobežot ar laika logu: loga beigās tas pats apstājas (uz šo dienu) un parāda sesijas kopsavilkumu.
+- **Diena un laiks** (*FT8 Activity opcijas…*): vienmēr ieteicams **trešdiena 17:00–21:00 UTC**, kas ir arī noklusējums; var izvēlēties arī citas dienas un laikus, vienmēr UTC. Ja startējot tas ir ieslēgts, bet šodien nav izvēlētā diena, tajā dienā tas paliek izslēgts un nākamreiz atgriežas pats.
+- **Nosūtāmais ADIF izraksts**: beigu laikā parādās vakara kopsavilkums ar jautājumu «Vai vēlies žurnāla ADIF izrakstu nosūtīšanai?»; tas pats jautājums ir izvēles rūtiņa programmas aizvēršanas logā. Atbildot jā, izvēlies, kur to saglabāt (`FT8Activity_<date>_<call>.adi`), un fails atveras. Ar «Apturēt FT8 Activity pašu beigu laikā» apstājas arī rezultātu tabula.
+- **QSO lokators**: ar ieslēgtu aktivitāti žurnālā ierakstītais lokators nāk no avotu salīdzinājuma šādā secībā: dekodēšanas, ON4KST čats (ja esi pieslēdzies), PSK Reporter, DM4X cluster. Zemāks avots var tikai precizēt 6 rakstzīmju lokatoru tā paša kvadrāta robežās. Salīdzinājums ir detalizētajā žurnālā (rindas «FT8 Activity, locatore»).
 
 # Meteoru izkliede
 
@@ -337,6 +366,8 @@ MS režīmu rindās parādās **karsto punktu leņķi** A un B (tiešais azimuts
 ## DX cluster
 
 **Piederumi › Chat & Cluster › DX cluster…**: logs ar joslu un režīmu filtriem; klikšķis = QSY un DX izsaukums, dubultklikšķis = izsaukt. Ar labo klikšķi uz dekodēšanas vari nosūtīt spotu uz cluster vai DXSummit (vienmēr ar apstiprinājumu).
+
+**DM4X cluster** (dm4x.ddns.net:8500, PSK Reporter spoti): tas pieslēdzas pats, kad ir ieslēgta PSK Reporter pasvītrošana, ar tavu izsaukuma signālu un «-7». Kas tevi spoto, tas uzreiz tiek pasvītrots dzeltenā krāsā uz 30 minūtēm; spototāja norādītais 6 rakstzīmju lokators labo CALL3.TXT. Savienojumu gaida līdz 60 s, jauni mēģinājumi no 60 s uz augšu.
 
 ## Kas mani dzird un tropo/Es brīdinājums
 
@@ -401,7 +432,7 @@ No tās pašas I/Q plūsmas NBMODES var klausīties **divas frekvences kopā** (
 - **QRZ Logbook un Club Log**: *Fails › Žurnāls › Žurnāla augšupielāde (QRZ, Club Log)*. QSO beigās tas tiek augšupielādēts; akreditācijas dati paliek atslēgu glabātuvē; ja augšupielāde neizdodas, tā paliek rindā.
 - **Opcijas no JTDX** (pēc noklusējuma izslēgtas): attālums QSO komentārā, dubultklikšķis, kas kopē izsaukuma signālu, tukši DX Call un Grid izejot.
 - **FT8 joslu grafiks**: 24 stundu UTC tabula ar joslu katrai stundai; maiņa nekad nenotiek TX vai QSO laikā.
-- **CALL3.TXT un LoTW**: *Fails › Saraksti un datubāzes* atjaunina CALL3.TXT un LoTW sarakstu, arī katru dienu, un aizpilda trūkstošos lokatorus no G7VRD.
+- **CALL3.TXT un LoTW**: *Fails › Saraksti un datubāzes* atjaunina CALL3.TXT un LoTW sarakstu, arī katru dienu, un aizpilda trūkstošos lokatorus no G7VRD. Ar programmu instalētais CALL3.TXT jau satur fiksētos lokatorus no IC8TEM žurnāliem (bloks `// [NBMODES-FISSI]`), vhf.csv un JTDX call3; pirmajā jaunas versijas palaišanā tavs CALL3.TXT tiek vienreiz pārrakstīts (iepriekšējais paliek CALL3.bak). Tavi manuālie ieraksti paliek pāri visam.
 - **Mainīti lokatori**: kad stacija vismaz 3 periodos 2 dažādās minūtēs raida lokatoru, kas atšķiras no CALL3, NBMODES to atjaunina. Mazs tīkls mācās no reāliem rezultātiem un var kļūt tikai stingrāks.
 
 # Pārbaudes rīki
