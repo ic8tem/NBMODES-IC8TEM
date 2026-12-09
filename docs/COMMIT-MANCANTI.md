@@ -740,6 +740,16 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   poi decidere. Una prima mossa più semplice: creazione pigra degli oggetti.
 - **Prova**: righe RISORSE con airscatter acceso/spento in laytest.
 - **Dimensione**: media (breve se basta la creazione pigra).
+- **VALUTATA 9/12** (ramo locale `v19-esterno`, niente push): documento `docs/V19-PROCESSO-ESTERNO.md`.
+  - A riposo Airscatter/KST non costano niente di misurabile (laytest: 606,7 MB impegnati / 101 MB in uso da spento,
+    606,1 / 98,5 da acceso); un processo Qt minimo in piu' costa 35 MB impegnati / 13 MB in uso: **processo esterno
+    sconsigliato**, e anche la creazione pigra (meno di 1 MB).
+  - Costo vero: `aircraft::windows()` sul thread della GUI, ~1,2 ms per aereo e per percorso; `nbmKstRows` lo ripete
+    per ogni utente KST (ogni 120 s e a ogni utente che entra): 150 aerei x 100 utenti = ~19 s di finestra bloccata.
+  - Prototipo: prefiltro prudente `aircraft::mayGiveWindow` (stesse finestre, 27-63x piu' svelto), **spento di
+    serie** (`NBM_AS_PREFILTER=1`); QtTest `test_nbm_aircraft_prefilter` (16 percorsi, 0 differenze).
+  - Resta: accenderlo/voce di menu in `nbmSetupAircraft` dopo l'unione; cache griglia → aereo per `nbmKstRows`
+    (o calcolo in un thread).
 
 ### 20. Margini vuoti ai lati di Attività di banda
 - **Fonte**: «commit di grafica non impattante (in fondo alla coda)».

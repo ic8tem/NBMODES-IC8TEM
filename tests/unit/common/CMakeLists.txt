@@ -553,6 +553,14 @@ target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 target_link_libraries (test_nbm_colors wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Boost::log_setup)
 add_test (NAME test_nbm_colors COMMAND test_nbm_colors)
 
+# IC8TEM-Claude (9/12, voce 19): prefiltro di aircraft::windows(), stesse finestre del calcolo completo (dati finti)
+add_executable (test_nbm_aircraft_prefilter
+  test_nbm_aircraft_prefilter.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
+)
+target_link_libraries (test_nbm_aircraft_prefilter Qt5::Test)
+add_test (NAME test_nbm_aircraft_prefilter COMMAND test_nbm_aircraft_prefilter)
+
 # IC8TEM-Claude (4/12, prove simulate): banco di prove simulate (niente radio, rete o porte seriali)
 # Wanted / DXpedition: evidenziazione e rimozione dopo un QSO registrato (cty.dat e log finti)
 add_executable (test_nbm_wanted_sim test_nbm_wanted_sim.cpp)
