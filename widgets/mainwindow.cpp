@@ -3925,14 +3925,17 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     }
   }
 
-  if (processWaitReplyCall(
+  // IC8TEM-Claude (8/12, voce 10): in FSK441 i messaggi sono testo libero (non 77 bit): attesa e risposta, risposta
+  // automatica al CQ e auto-sequenza di WSJT-X li leggerebbero male. Li guida nbmFsk441Decode piu' sotto
+  bool const fsk441 = nbmFsk441Active ();
+  if (!fsk441 && processWaitReplyCall(
         decodedtext, DecodedMessageReaction::WaitDecodeSource::Msk144FastDecoder)
       == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
   // IC8TEM-Claude (6/12, revisione): con «(L)» nella colonna delle annotazioni la riga tardiva e' un messaggio standard
   // e arriverebbe alla risposta automatica al CQ (prima la «L» attaccata la rendeva non standard): a TX gia' in aria
   // cambierebbe DX call e messaggio a meta' periodo. La riga tardiva guida solo il QSO in corso (auto_sequence piu' sotto)
-  if (!m_nbmLateLine)
+  if (!m_nbmLateLine && !fsk441)
     updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
   // IC8TEM-Claude (4/12, PE1GIX): per la riga della fase tardiva i filtri di Attivita' di banda li ha gia'
   // applicati nbmLateIngest (gli stessi delle righe normali); quelli qui sopra sono le regole MSK144.
@@ -4218,7 +4221,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
         }
     }
-  if (!m_nbmSecondChannelLine || lateForMyQso)
+  if (fsk441)
+    {
+      // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
+      if (!m_nbmSecondChannelLine) nbmFsk441Decode (message);
+    }
+  else if (!m_nbmSecondChannelLine || lateForMyQso)
     auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
@@ -11465,6 +11473,8 @@ void MainWindow::processMessage(DecodedText const& message, Qt::KeyboardModifier
           nbmShowError (tr ("CQ %1").arg (w), tr ("%1 is calling CQ %2: the call is not for your continent").arg (call, w));
       }
   }
+  // IC8TEM-Claude (8/12, voce 10): doppio clic su una riga FSK441 (testo libero): chi chiamare e con quale messaggio
+  if (nbmFsk441Active () && nbmFsk441Pick (message.string ())) return;
   auto const snapshot = qsoReactionSnapshot(modifiers, selection_origin);
   applyQsoReactionPlan(DecodedMessageReaction::planProcessMessage(message, snapshot), message);
 }
@@ -11493,6 +11503,10 @@ void MainWindow::setTxMsg(int n)
 
 void MainWindow::genCQMsg ()
 {
+  if (nbmFsk441Active ()) {   // IC8TEM-Claude (8/12, voce 10): «CQ IC8TEM» di FSK441
+    nbmFsk441GenMsgs ();
+    return;
+  }
   auto const& my_callsign = m_config.my_callsign ();
   auto is_compound = my_callsign != m_baseCall;
   auto is_type_two = !is77BitMode () && is_compound && stdCall (m_baseCall) && !shortList (my_callsign);
@@ -11614,6 +11628,12 @@ void MainWindow::genStdMsgsForSelection(QString const& rpt, bool unconditional)
 
 void MainWindow::genStdMsgs(QString rpt, bool unconditional)
 {
+  // IC8TEM-Claude (8/12, voce 10, proposta FSK441 2): in FSK441 Tx1..Tx6 sono i messaggi IARU in testo libero
+  // («K1ABC IC8TEM 26», «R26», «RRR», «73», «CQ IC8TEM») col rapporto automatico dai ping
+  if (nbmFsk441Active ()) {
+    nbmFsk441GenMsgs ();
+    return;
+  }
   genCQMsg ();
   auto const& hisCall=ui->dxCallEntry->text();
   if(!hisCall.size ()) {

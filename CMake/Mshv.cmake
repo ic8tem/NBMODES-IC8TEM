@@ -52,4 +52,12 @@ if (WSJT_ENABLE_TESTS)
   target_link_libraries (nbm_msk144_dbcal PUBLIC mshvms Qt5::Core)
   wsjt_link_common_fortran (nbm_msk144_dbcal)
   set_target_properties (nbm_msk144_dbcal PROPERTIES CXX_EXTENSIONS ON)
+  # IC8TEM-Claude (8/12, voce 10): QSO FSK441 simulato fra due stazioni finte (generatore e decoder FSK441 di MSHV,
+  # auto-sequenza IARU di NBMODES), niente radio
+  add_executable (nbm_fsk441_qso_sim ${CMAKE_SOURCE_DIR}/tools/mshv_ms/fsk441_qso_sim.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441Seq.cpp)
+  target_include_directories (nbm_fsk441_qso_sim PRIVATE ${CMAKE_SOURCE_DIR}/mshv ${CMAKE_SOURCE_DIR})
+  target_link_libraries (nbm_fsk441_qso_sim mshvms Qt5::Core)
+  set_target_properties (nbm_fsk441_qso_sim PROPERTIES CXX_EXTENSIONS ON)
+  add_test (NAME nbm_fsk441_qso_sim COMMAND nbm_fsk441_qso_sim)
+  set_tests_properties (nbm_fsk441_qso_sim PROPERTIES TIMEOUT 600)
 endif ()

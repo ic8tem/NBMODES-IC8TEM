@@ -1,0 +1,259 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4): vedi NbmFsk441Seq.hpp
+#include "NbmFsk441Seq.hpp"
+
+#include <QHash>
+#include <QRegularExpression>
+
+namespace nbm
+{
+  namespace fsk441
+  {
+    namespace
+    {
+      QRegularExpression const kReport {QStringLiteral ("^(R?)([2-5][6-9])$")};
+      QRegularExpression const kRrr {QStringLiteral ("^RRRR?$")};
+
+      QStringList words (QString const& text)
+      {
+        return clean (text).split (QLatin1Char {' '}, Qt::SkipEmptyParts);
+      }
+
+      bool sameCall (QString const& a, QString const& b)
+      {
+        return !a.isEmpty () && !b.isEmpty () && baseCall (a) == baseCall (b);
+      }
+    }
+
+    Messages messages (QString const& myCall, QString const& hisCall, QString const& reportSent)
+    {
+      Messages m;
+      QString const my = clean (myCall).trimmed ();
+      QString const his = clean (hisCall).trimmed ();
+      QString const rpt = kReport.match (reportSent.trimmed ()).hasMatch () ? reportSent.trimmed () : QStringLiteral ("26");
+      if (!his.isEmpty () && !my.isEmpty ())
+        {
+          m.tx[1] = his + ' ' + my;
+          m.tx[2] = his + ' ' + my + ' ' + rpt;
+          m.tx[3] = his + ' ' + my + " R" + rpt;
+        }
+      m.tx[4] = QStringLiteral ("RRR");
+      m.tx[5] = QStringLiteral ("73");
+      m.tx[6] = my.isEmpty () ? QString {} : QStringLiteral ("CQ ") + my;
+      return m;
+    }
+
+    QString clean (QString const& text)
+    {
+      QString out;
+      out.reserve (text.size ());
+      for (QChar c : text.toUpper ())
+        {
+          ushort const u = c.unicode ();
+          bool const ok = (u >= '0' && u <= '9') || (u >= 'A' && u <= 'Z') || u == ' ' || u == '.' || u == ','
+            || u == '?' || u == '/' || u == '#' || u == '$';
+          out += ok ? c : QChar {' '};
+        }
+      return out.simplified ();
+    }
+
+    int durationDigit (int pingMs)
+    {
+      if (pingMs <= 5000) return 2;
+      if (pingMs <= 20000) return 3;
+      if (pingMs <= 120000) return 4;
+      return 5;
+    }
+
+    int strengthDigit (int pingDb)
+    {
+      // S3 / S5 / S7 come 8 / 16 / 24 dB sul rumore del decoder (un'unita' S = circa 6 dB, il rumore sta verso S1);
+      // da confrontare con MSHV sugli stessi WAV (proposta 12)
+      if (pingDb <= 7) return 6;
+      if (pingDb <= 15) return 7;
+      if (pingDb <= 23) return 8;
+      return 9;
+    }
+
+    QString report (int maxPingMs, int maxPingDb)
+    {
+      if (maxPingMs <= 0) return QStringLiteral ("26");
+      return QString::number (durationDigit (maxPingMs)) + QString::number (strengthDigit (maxPingDb));
+    }
+
+    QString baseCall (QString const& call)
+    {
+      QString best;
+      for (auto const& p : call.trimmed ().toUpper ().split (QLatin1Char {'/'}, Qt::SkipEmptyParts))
+        if (p.size () > best.size ()) best = p;
+      return best;
+    }
+
+    bool looksLikeCall (QString const& token)
+    {
+      static QRegularExpression const call {QStringLiteral ("^[A-Z0-9/]{3,12}$")};
+      static QRegularExpression const grid {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
+      if (!call.match (token).hasMatch () || grid.match (token).hasMatch ()) return false;
+      if (kReport.match (token).hasMatch () || kRrr.match (token).hasMatch ()) return false;
+      auto const b = baseCall (token);
+      bool digit = false, letter = false;
+      for (QChar c : b)
+        {
+          digit = digit || c.isDigit ();
+          letter = letter || c.isLetter ();
+        }
+      return digit && letter && b.size () >= 3;
+    }
+
+    Received parse (QString const& text, QString const& myCall, QString const& hisCall)
+    {
+      Received r;
+      auto const w = words (text);
+      for (int i = 0; i < w.size (); ++i)
+        {
+          auto const& t = w[i];
+          if (sameCall (t, myCall))
+            {
+              r.hasMy = true;
+              if (r.other.isEmpty () && i + 1 < w.size () && looksLikeCall (w[i + 1]) && !sameCall (w[i + 1], myCall))
+                r.other = w[i + 1];
+              continue;
+            }
+          if (sameCall (t, hisCall))
+            {
+              r.hasHis = true;
+              continue;
+            }
+          auto const m = kReport.match (t);
+          if (m.hasMatch ())
+            {
+              // a parita' vince la R (chi la manda ha gia' ricevuto il mio rapporto)
+              if (r.report.isEmpty () || (!r.rReport && !m.captured (1).isEmpty ()))
+                {
+                  r.report = m.captured (2);
+                  r.rReport = !m.captured (1).isEmpty ();
+                }
+              continue;
+            }
+          if (kRrr.match (t).hasMatch ()) r.rrr = true;
+          else if (t == QLatin1String ("73")) r.s73 = true;
+        }
+      if (!r.other.isEmpty () && sameCall (r.other, hisCall)) r.hasHis = true;
+      return r;
+    }
+
+    Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall)
+    {
+      Step s;
+      auto const r = parse (text, myCall, hisCall);
+      s.reportRcvd = r.report;
+      bool const inQso = !hisCall.trimmed ().isEmpty () && curNtx >= 1 && curNtx <= 5;
+      // per me ma da un altro: durante un QSO non si cambia corrispondente da soli
+      if (inQso && r.hasMy && !r.other.isEmpty () && !r.hasHis)
+        {
+          s.reportRcvd.clear ();
+          s.why = QStringLiteral ("per me da %1, ma il QSO e' con %2").arg (r.other, hisCall.trimmed ());
+          return s;
+        }
+      auto const go = [&s] (int ntx, QString const& why) {
+          s.ntx = ntx;
+          s.why = why;
+        };
+      switch (curNtx)
+        {
+        case 1:
+          if (!r.hasHis) break;
+          if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
+          else if (!r.report.isEmpty ()) go (3, QStringLiteral ("rapporto ricevuto: R+rapporto"));
+          else if (r.hasMy) go (2, QStringLiteral ("risponde con i nominativi: rapporto"));
+          break;
+        case 2:
+          if (r.rrr) {go (5, QStringLiteral ("RRR ricevuto: 73 e log")); s.log = true;}
+          else if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
+          else if (!r.report.isEmpty () && r.hasHis) go (3, QStringLiteral ("rapporto ricevuto: R+rapporto"));
+          break;
+        case 3:
+          if (r.rrr || (r.s73 && r.hasHis)) {go (5, QStringLiteral ("%1 ricevuto: 73 e log").arg (r.rrr ? "RRR" : "73")); s.log = true;}
+          else if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
+          break;
+        case 4:
+          if (r.s73) {s.log = true; s.stopTx = true; s.why = QStringLiteral ("73 ricevuto: QSO completo, log e fine delle TX");}
+          else if (r.rrr) {go (5, QStringLiteral ("RRR ricevuto: 73 e log")); s.log = true;}
+          break;
+        case 5:
+          break;
+        default:   // Tx6 (CQ) o nessun messaggio: risposta al CQ
+          if (r.hasMy && !r.other.isEmpty ())
+            {
+              s.hisCall = r.other;
+              if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("risposta con R+rapporto: RRR"));
+              else if (!r.report.isEmpty ()) go (3, QStringLiteral ("risposta con rapporto: R+rapporto"));
+              else go (2, QStringLiteral ("risposta al CQ: rapporto"));
+            }
+          break;
+        }
+      if (!s.ntx && !s.log) s.reportRcvd.clear ();
+      return s;
+    }
+
+    Step pick (QString const& text, QString const& myCall)
+    {
+      auto s = next (6, text, myCall, {});
+      if (s.ntx) return s;
+      auto const w = words (text);
+      // Il testo FSK441 arriva ripetuto e spesso con pezzi rovinati dal rumore
+      // («! Q1IC8TEM CQ IC8TEM CQ IC8TEM»): vince il nominativo che ricorre di piu',
+      // non quello in una posizione fissa.  A parita', il primo incontrato.
+      auto best = [] (QStringList const& order, QHash<QString, int> const& n) {
+        QString b;
+        for (auto const& c : order)
+          if (b.isEmpty () || n.value (c) > n.value (b)) b = c;
+        return b;
+      };
+      QStringList order;
+      QHash<QString, int> n;
+      // 1) «CQ K1ABC», «CQ 370 K1ABC», «CQ DX K1ABC», ovunque nella riga
+      for (int i = 0; i < w.size (); ++i)
+        if (w[i] == QLatin1String ("CQ") || w[i] == QLatin1String ("QRZ"))
+          for (int j = i + 1; j < w.size () && j <= i + 2; ++j)
+            if (looksLikeCall (w[j]))
+              {
+                if (!sameCall (w[j], myCall))
+                  {
+                    if (!n.contains (w[j])) order << w[j];
+                    ++n[w[j]];
+                  }
+                break;
+              }
+      s.hisCall = best (order, n);
+      if (s.hisCall.isEmpty ())
+        {
+          // 2) «K1ABC G4XYZ 27»: trasmette il secondo della coppia di nominativi
+          for (int i = 1; i < w.size (); ++i)
+            if (looksLikeCall (w[i - 1]) && looksLikeCall (w[i]) && !sameCall (w[i], myCall))
+              {
+                if (!n.contains (w[i])) order << w[i];
+                ++n[w[i]];
+              }
+          s.hisCall = best (order, n);
+        }
+      if (s.hisCall.isEmpty ())
+        {
+          // 3) altrimenti il nominativo piu' frequente della riga
+          for (auto const& t : w)
+            if (looksLikeCall (t) && !sameCall (t, myCall))
+              {
+                if (!n.contains (t)) order << t;
+                ++n[t];
+              }
+          s.hisCall = best (order, n);
+        }
+      if (!s.hisCall.isEmpty ())
+        {
+          s.ntx = 1;
+          s.why = QStringLiteral ("doppio clic: chiamo %1").arg (s.hisCall);
+        }
+      return s;
+    }
+  }
+}

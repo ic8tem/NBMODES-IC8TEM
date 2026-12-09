@@ -1773,6 +1773,18 @@ private:
   int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
   int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
   void nbmGenMsTxWave (char const * message, char * msgsent);
+  // IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4): auto-sequenza IARU, messaggi, rapporto dai ping e log
+  bool nbmFsk441Active () const;                    // display MS in FSK441 (radio in MSK144)
+  void nbmFsk441GenMsgs ();                         // Tx1..Tx6 FSK441 (nbm::fsk441::messages)
+  bool nbmFsk441Decode (QString const& message);    // riga FSK441 del canale della radio: guida la sequenza
+  bool nbmFsk441Pick (QString const& message);      // doppio clic su una riga FSK441
+  void nbmFsk441Apply (int ntx, QString const& hisCall, QString const& rptRcvd, bool log, bool stopTx,
+                       QString const& why, QString const& line);
+  QString m_nbmFskRptSent;                          // rapporto inviato, fisso dopo la prima TX con rapporto
+  QString m_nbmFskRptCall;                          // corrispondente a cui si riferiscono rapporto e ping
+  int m_nbmFskPingMs {0}, m_nbmFskPingDb {-99};     // ping piu' lungo e piu' forte del corrispondente
+  int m_nbmFskLastMs {0}, m_nbmFskLastDb {-99};     // ping della riga in arrivo (dal motore MSHV)
+  QString m_nbmFskLogged;                           // corrispondente gia' registrato in questo QSO
   void nbmPingPick (double t0, double t1, bool wide);
   void nbmLoadFilter ();
   void nbmFilterDialog ();

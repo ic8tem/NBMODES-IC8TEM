@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4): auto-sequenza IARU di FSK441 come MSHV, messaggi FSK441 propri,
+// rapporto automatico dai ping e momento della registrazione. Solo logica, niente finestre: la usa MainWindow e la
+// prova tests/unit/common/test_nbm_fsk441_seq.cpp con righe finte.
+//
+// In aria resta il testo libero di FSK441 (generatore di MSHV), compatibile con MSHV e WSJT 7:
+//   Tx1 "K1ABC IC8TEM"        chiamata
+//   Tx2 "K1ABC IC8TEM 26"     rapporto
+//   Tx3 "K1ABC IC8TEM R26"    R + rapporto
+//   Tx4 "RRR"
+//   Tx5 "73"
+//   Tx6 "CQ IC8TEM"
+// Rapporto IARU per il meteor scatter: prima cifra = durata (2 fino a 5 s, 3 fino a 20 s, 4 fino a 2 minuti, 5 oltre),
+// seconda = forza (6 fino a S3, 7 S4-S5, 8 S6-S7, 9 da S8). La forza si stima dal dB del ping (scala del decoder di MSHV).
+#ifndef NBM_FSK441_SEQ_HPP
+#define NBM_FSK441_SEQ_HPP
+
+#include <QString>
+#include <QStringList>
+
+namespace nbm
+{
+  namespace fsk441
+  {
+    struct Messages
+    {
+      QString tx[7];   // tx[1]..tx[6], tx[0] non usato
+    };
+
+    // messaggi Tx1..Tx6; senza nominativo del corrispondente restano vuoti Tx1..Tx3 (Tx4, Tx5, Tx6 sempre pieni)
+    Messages messages (QString const& myCall, QString const& hisCall, QString const& reportSent);
+
+    // solo i caratteri che il generatore FSK441 di MSHV trasmette (spazio, 0-9, A-Z, . , ? / # $), maiuscolo
+    QString clean (QString const& text);
+
+    int durationDigit (int pingMs);   // 2..5
+    int strengthDigit (int pingDb);   // 6..9
+    QString report (int maxPingMs, int maxPingDb);   // es. "26"; senza ping misurati (ms <= 0) "26"
+
+    QString baseCall (QString const& call);   // nominativo senza prefisso o suffisso «/»
+    bool looksLikeCall (QString const& token);
+
+    // quello che una riga ricevuta contiene, a parole intere (una riga FSK441 puo' ripetere il messaggio o tagliarlo)
+    struct Received
+    {
+      bool hasMy {false};      // il mio nominativo
+      bool hasHis {false};     // il nominativo del corrispondente
+      QString other;           // il nominativo che segue il mio («IC8TEM K1ABC ...»)
+      QString report;          // "26" (anche da "R26", senza la R)
+      bool rReport {false};    // era "R26"
+      bool rrr {false};        // RRR o RRRR
+      bool s73 {false};        // 73
+    };
+    Received parse (QString const& text, QString const& myCall, QString const& hisCall);
+
+    struct Step
+    {
+      int ntx {0};             // 1..6 = messaggio da trasmettere ora; 0 = nessun cambio
+      QString hisCall;         // nuovo corrispondente (vuoto = invariato)
+      QString reportRcvd;      // rapporto ricevuto, se la riga ne porta uno
+      bool log {false};        // registra il QSO adesso
+      bool stopTx {false};     // QSO finito: niente altre TX automatiche
+      QString why;             // per il verboso
+    };
+
+    // Avanzamento come MSHV: dal messaggio in trasmissione (curNtx) e dalla riga decodificata.
+    //  Tx6 (CQ) / nessuno: «IC8TEM K1ABC [26|R26]» -> K1ABC diventa il corrispondente, Tx2 (o Tx3 / Tx4)
+    //  Tx1 (chiamata):     «IC8TEM K1ABC 26» -> Tx3; «... R26» -> Tx4; solo i nominativi -> Tx2
+    //  Tx2 (rapporto):     «R26» -> Tx4; «RRR» -> Tx5 e log; «IC8TEM K1ABC 26» -> Tx3
+    //  Tx3 (R+rapporto):   «RRR» (o «73» col suo nominativo) -> Tx5 e log; «R26» -> Tx4
+    //  Tx4 (RRR):          «73» -> log e fine delle TX; «RRR» -> Tx5 e log
+    //  Tx5 (73):           nessun cambio
+    // Una riga per me da un altro nominativo durante un QSO non cambia niente (why lo dice).
+    Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall);
+
+    // doppio clic su una riga: chi chiamare e con quale messaggio
+    //  «IC8TEM K1ABC [26|R26]» -> come la risposta a un CQ; «CQ K1ABC», «CQ 370 K1ABC», «K1ABC G4XYZ 27» -> G4XYZ (chi trasmette), Tx1
+    Step pick (QString const& text, QString const& myCall);
+  }
+}
+
+#endif

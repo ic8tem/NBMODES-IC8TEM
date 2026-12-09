@@ -207,7 +207,7 @@ QsoLogData MainWindow::captureLogQso ()
   QsoLogData data;
   data.call = m_hisCall;
   data.grid = grid;
-  data.mode = m_mode;
+  data.mode = nbmFsk441Active () ? QStringLiteral ("FSK441") : m_mode;   // IC8TEM-Claude (8/12, voce 10): ADIF MODE FSK441
   data.rptSent = m_rptSent;
   data.rptRcvd = m_rptRcvd;
   data.dateTimeOn = m_dateTimeQSOOn;
