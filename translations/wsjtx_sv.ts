@@ -24725,6 +24725,26 @@ En kopia av loggen behålls.</translation>
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
         <translation>Visa DX-landets namn/prefix i meddelandet med färgen för «Min signal i meddelandet»</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>Skrivbordsavisering: nytt DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation>En station från ett DXCC som aldrig körts i loggen visas i Bandaktivitet: Windows-avisering och meddelande i statusfältet, utan ljud. Raden behåller färgen &quot;Nytt DXCC&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>Skrivbordsavisering: DXCC nytt på bandet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
+        <translation>Ett DXCC som redan körts, men aldrig på bandet som används: samma avisering, med körda band och om det är bekräftat på LoTW</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>
@@ -25921,6 +25941,49 @@ av Costantino IC8TEM</translation>
         <location filename="../widgets/NbmMshv.cpp" line="1"/>
         <source>MSHV not found</source>
         <translation>MSHV hittades inte</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>Okänt DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1: aldrig kört (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: nytt på %2 (kört på %3, bekräftat på LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: nytt på %2 (kört på %3, ej bekräftat)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: bekräftat på LoTW på %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: kört på %2, ej bekräftat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC körda %1, bekräftade på LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: nytt DXCC</translation>
     </message>
 </context>
 </TS>

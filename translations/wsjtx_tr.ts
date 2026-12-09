@@ -24745,6 +24745,26 @@ Logun bir kopyası saklanır.</translation>
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
         <translation>DX&apos;in ülke adını/önekini mesajda «Mesajdaki çağrı işaretim» rengiyle gösterir</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>Masaüstü bildirimi: yeni DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation>Bant Etkinliği&apos;nde kayıtta hiç çalışılmamış bir DXCC&apos;den istasyon görünüyor: Windows bildirimi ve durum çubuğunda mesaj, sessiz. Satır &quot;Yeni DXCC&quot; rengini korur.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>Masaüstü bildirimi: bantta yeni DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
+        <translation>Daha önce çalışılmış ama kullanılan bantta hiç çalışılmamış DXCC: aynı bildirim, çalışılan bantlar ve LoTW&apos;de onaylı olup olmadığı ile</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>
@@ -25941,6 +25961,49 @@ Costantino IC8TEM tarafından</translation>
         <location filename="../widgets/NbmMshv.cpp" line="1"/>
         <source>MSHV not found</source>
         <translation>MSHV bulunamadı</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>Bilinmeyen DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1: hiç çalışılmadı (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: %2 bandında yeni (%3 bantlarında çalışıldı, LoTW&apos;de onaylı)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: %2 bandında yeni (%3 bantlarında çalışıldı, onaysız)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: %2 bandında LoTW&apos;de onaylı</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: %2 bandında çalışıldı, onaysız</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — çalışılan DXCC %1, LoTW&apos;de onaylı %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: yeni DXCC</translation>
     </message>
 </context>
 </TS>

@@ -2261,14 +2261,19 @@ MainWindow::MainWindow(QDir const& temp_directory,
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DXCC_DEMO"))
       QTimer::singleShot (4000, this, [this] {
           nbm::notifyRules ().desktopAtno = nbm::notifyRules ().desktopNewBand = true;
+          // senza audio non parte nessun periodo: banda presa dalla frequenza in uso
+          auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
           ui->decodedTextBrowser->new_period ();
           for (auto const * m : {"CQ 3Y0J JD15", "CQ T33T RI49", "CQ DL1ABC JO62"})
             {
               DecodedText const d {QStringLiteral ("120000 -12  0.2 1200 ~  ") + QString::fromLatin1 (m)};
               ui->decodedTextBrowser->displayDecodedText (d, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook,
-                                                          m_currentBandPeriod, m_config.ppfx ());
-              nbm::dxccDesktopAlert (classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook), m_currentBandPeriod,
-                                     m_logBook, this);
+                                                          band, m_config.ppfx ());
+              auto const c = classifyDecode (d, m_mode, band, m_logBook);
+              LOG_INFO ("Demo DXCC: banda " << band.toStdString () << ", " << c.sender.toStdString () << ", paese "
+                        << (c.entity ? c.entity->identity (AD1CCty::EntityView::DXCC).name.toStdString () : std::string {"?"})
+                        << ", segni " << c.highlights.size ());
+              nbm::dxccDesktopAlert (c, band, m_logBook, this);
             }
         });
 
