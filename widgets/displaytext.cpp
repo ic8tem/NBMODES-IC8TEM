@@ -81,6 +81,25 @@ namespace
       if (b.text ().trimmed () == text) return b;
     return {};
   }
+  // IC8TEM-Claude (9/12, voce 8): testo di una riga della striscia nella larghezza data. Se la riga intera non
+  // ci sta (Attivita' di banda stretta) restano segnale e messaggio, senza ora, DT e frequenza e con gli spazi
+  // ridotti; se ancora non basta si taglia con «…»
+  QString nbmCallsMeStripLine (QString const& arrow, QString const& line, QFontMetrics const& fm, int width)
+  {
+    QString shown {arrow + ' ' + line};
+    if (fm.horizontalAdvance (shown) <= width) return shown;
+    static QRegularExpression const separator {R"(\s[~+&#@$`:*]\s)"};
+    auto const m = separator.match (line, 6);
+    if (m.hasMatch ())
+      {
+        auto const head = line.left (m.capturedStart ()).simplified ().split (' ');
+        shown = arrow + ' ' + (head.size () > 1 ? head.at (1) + ' ' : QString {})
+          + line.mid (m.capturedEnd ()).simplified ();
+      }
+    else
+      shown = arrow + ' ' + line.simplified ();
+    return fm.elidedText (shown, Qt::ElideRight, width);
+  }
 }
 
 using SpecOp = Configuration::SpecialOperatingActivity;
@@ -238,6 +257,9 @@ void DisplayText::nbmUpdateCallsMeStrip ()
     }
   // schermi piccoli: la striscia non copre piu' di un terzo di Attivita' di banda (almeno una riga, la piu' recente)
   int const maxShown = qMax (1, viewport ()->height () / (3 * qMax (1, lineH)));
+  // larghezza utile: tolti margini, bordo e spazio interno della striscia
+  int const textWidth = qMax (0, viewport ()->width () - 2 * margin - 2 * (1 + 2) - 2);
+  QFontMetrics const fm {f};
   QString html;
   for (auto const& e : all)
     {
@@ -250,8 +272,8 @@ void DisplayText::nbmUpdateCallsMeStrip ()
         arrow = lastVisibleBlock >= 0 && b.blockNumber () > lastVisibleBlock ? QStringLiteral ("↓") : QStringLiteral ("↑");
       QColor const c = e.partner ? QColor {0x20, 0x60, 0xe0} : QColor {0xe0, 0x20, 0x20};
       if (!html.isEmpty ()) html += QStringLiteral ("<br>");
-      html += QStringLiteral ("<span style=\"color:%1; white-space:pre\">%2 %3</span>")
-        .arg (c.name (), arrow, e.text.toHtmlEscaped ());
+      html += QStringLiteral ("<span style=\"color:%1; white-space:pre\">%2</span>")
+        .arg (c.name (), nbmCallsMeStripLine (arrow, e.text, fm, textWidth).toHtmlEscaped ());
       m_nbmCallsMeShown << e;
     }
   if (m_nbmCallsMeShown.isEmpty ())
