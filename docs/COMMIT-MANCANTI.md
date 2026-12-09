@@ -285,7 +285,7 @@ e, dove serve, sul PC vecchio).
 | 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
 | 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
-| 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
+| 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila»). 9/12: FATTA, banco e confronto (ramo `v53-ft4`): attuale 971/1440 vere, 1 falsa, 47 s; JTDX 931, 1 falsa, 129 s: **JTDX non entra** (port nella storia, `f7aa58533`) | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
 | 61 | Portare NBMODES a Qt6 (Arch e altre distribuzioni non hanno piu' Qt5; oggi Linux porta la sua Qt 5.15) — stima: settimane; Windows 7 non funzionerebbe piu' | lunga | tutto il programma: `CMakeLists.txt`, `widgets/`, `Audio/`, `Network/` (QAudio, QRegExp, QTextCodec...) |
 | 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX» (REQUISITI T3 0%, T2 manca la segnalazione) — stima: settimane | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
 
@@ -1268,6 +1268,50 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Nota**: la Multi Answer è in lavorazione adesso nell'altra sessione. Questa voce va **solo segnalata** a quella
   sessione, non fatta in parallelo.
 - **Dimensione**: breve.
+
+### 53. Decoder FT4 di JTDX (OSD4, AGC, scarto delle false) con banco contro il FT4 attuale
+- **Fonte**: riga 53 del Capitolo 3 (7/12: «ok compila»).
+- **Banco (9/12, ramo locale `v53-ft4`)**: `tools/ft4_bench/ft4_bench.mjs` (node). Nove stazioni FT4 (CQ, rapporto,
+  R+rapporto, RR73, 73, /P, CQ DX) da 400 a 2400 Hz, DT a caso fra -0,2 e +0,2 s, tutte allo stesso livello SNR_2500;
+  segnali puliti da `ft4sim` (SNR 99), rumore e scala identici a `lib/ft4/ft4sim.f90`, seme fisso: i WAV si generano
+  una volta e tutti i decodificatori vedono gli stessi file. 20 file per livello, livelli -12, -14, -15, -16, -17, -18,
+  -19, -20 dB (1440 decodifiche attese). Vera = testo uguale a quello trasmesso; falsa = qualsiasi altro testo.
+  Uso: `node tools/ft4_bench/ft4_bench.mjs --ft4sim <ft4sim.exe> --decoder <nbmodes-decoder.exe> --out <cartella>
+  [--files 20] [--levels ...] [--args "-5 -d 3"] [--label nome]` (nel PATH le DLL di fftw-prefix e ucrt64).
+- **FT4 attuale (nbmodes-decoder 1.5.x, `-5 -d 3`, PC carico)**:
+
+  | livello dB | -12 | -14 | -15 | -16 | -17 | -18 | -19 | -20 | totale |
+  |---|---|---|---|---|---|---|---|---|---|
+  | vere (su 180) | 180 | 180 | 180 | 177 | 158 | 79 | 15 | 2 | **971/1440** |
+  | di cui con AP (CQ) | 0 | 0 | 0 | 0 | 12 | 21 | 8 | 2 | 43 |
+  | false | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | **1** («K1ABC <...> R QC32») |
+  | tempo s (20 file) | 4,9 | 5,1 | 5,1 | 5,3 | 6,1 | 4,9 | 3,4 | 2,9 | 37,7 |
+
+  Con `-d 2` (senza OSD): 843 vere, 0 false, 36,3 s.
+- **Decoder JTDX (9/12, via di IC8TEM: «sì, scarica il sorgente FT4 di JTDX per la voce 53»)**: file FT4 scaricati da
+  https://github.com/jtdx-project/jtdx (commit `2a0e2bea8`, licenza GNU GPL v3 come WSJT-X/NBMODES) in una cartella a
+  parte fuori dal repository, letti, mai eseguiti. Portati nel commit `f7aa58533` in `lib/ft4_jtdx/` (nomi `jx4_`,
+  provenienza e licenza in testa a ogni file): dati a 73728 campioni, AGCc (`agccft4`), spettri FFT 2560, DT in tre
+  segmenti, scarto dei candidati con meno di 20/32 bit di sincronismo, BP + OSD4, sottrazione. Non portati: i controlli
+  delle false con l'archivio nominativi di JTDX (`chkfalse8`, `chkflscall`, ALLCALL7: troppi file) e il DT medio.
+  Acceso solo con la variabile `NBM_FT4_DECODER=jtdx|jtdx-agcc`. Stesso banco, stesso decoder compilato (1.6.0-v53):
+
+  | decoder (`-5 -d 3`) | vere su 1440 | di cui AP | senza AP | false | tempo s |
+  |---|---|---|---|---|---|
+  | FT4 attuale | **971** | 43 | 928 | 1 | 47,0 |
+  | JTDX | 931 | 2 | 929 | 1 | 128,7 |
+  | JTDX + AGCc | 915 | 2 | 913 | 1 | 144,3 |
+
+  Per livello (attuale / JTDX): -16 dB 177/178, -17 158/142, -18 79/64, -19 15/7, -20 2/0; da -12 a -15 tutti e due
+  180/180. In QSO (mio IC8TEM, DX W9XYZ, -17..-20 dB, 720 attese): attuale 249 vere (40 AP), JTDX 214 (2 AP), 0 false
+  tutti e due; tempo 23,2 s contro 61,0 s. Le false (a -15 dB) sono diverse: attuale «K1ABC <...> R QC32» (file 5), JTDX (file 8)
+  un testo libero «068DF36489C1938E5D».
+  Senza AP il JTDX decodifica come l'attuale (929 contro 928), ma l'AP di NBMODES (CQ anche fuori QSO, contest) gli
+  da' +40 sotto -16 dB; JTDX e' 2,7 volte piu' lento e l'AGCc qui peggiora (i WAV del banco non hanno salti di
+  livello). **Esito: il decoder JTDX NON entra** (perde vere): tolto di nuovo dal ramo nel commit successivo, nessuna
+  opzione nell'interfaccia, nessuna stringa nuova, manuali invariati. Il port resta nella storia (`f7aa58533`) se si
+  volesse riprovare con registrazioni vere (AGCc su segnali con salti di livello) o portare `chkfalse8`.
+- **Dimensione**: lunga.
 
 ---
 
