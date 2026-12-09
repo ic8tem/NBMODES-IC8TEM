@@ -152,6 +152,7 @@ contains
     integer itone(NN)
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
+    real, allocatable :: dd_p2(:)          ! IC8TEM-Claude (9/12, voce 1): residuo all'inizio della passata 2
     call this%initialize()
     associate(dd=>this%dd,dd1=>this%dd1,nutc0=>this%nutc0, &
          ndec_early=>this%ndec_early,itone_save=>this%itone_save, &
@@ -268,6 +269,9 @@ contains
 ! ndepth=1: 1 pass, bp  
 ! ndepth=2: subtraction, 3 passes, bp+osd (no subtract refinement) 
 ! ndepth=3: subtraction, 3 passes, bp+osd
+! IC8TEM-Claude (9/12, voce 1 «FT8 piu' leggero»): la passata 3 usa la stessa metrica (imetric=2) e la
+! stessa soglia della passata 2. Se la passata 2 non ha sottratto nulla il residuo dd e' identico e la
+! passata 3 darebbe le stesse righe: si salta. Banco in docs/COMMIT-MANCANTI.md, voce 1.
     npass=3
     imetric=1
     if(ndepth.eq.1) npass=2
@@ -290,6 +294,10 @@ contains
         if(ndecodes.eq.0) cycle
         lsubtract=.true. 
       endif 
+      if(ipass.eq.3 .and. allocated(dd_p2)) then
+         if(all(dd.eq.dd_p2)) exit             ! voce 1: la passata 2 non ha sottratto nulla
+      endif
+      if(ipass.eq.2 .and. npass.ge.3) dd_p2=dd
       call timer('sync8   ',0)
       maxc=MAXCAND
       call sync8(dd,NPTS,ifa,ifb,syncmin,nfqso,maxc,candidate,ncand,sbase)
