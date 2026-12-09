@@ -101,6 +101,23 @@ private Q_SLOTS:
     u.call = "XX9ZZZ";                             // non in cty.dat
     QVERIFY (html (u).contains ("not found in cty.dat"));
   }
+  void newOnBand ()
+  {
+    // nel log su 20m, ma in uso il 2m: «nuovo su 2m», non «mai collegato»
+    Facts f;
+    f.call = "KJ4KFJ";
+    f.entity = "United States";
+    f.band = "2m";
+    f.newCall = true;
+    f.newDxcc = true;
+    f.hist = history ("KJ4KFJ", nbm::logbook::parse (fakeLog).records);
+    auto const s = html (f);
+    QVERIFY (s.contains ("<b>new on 2m</b>"));
+    QVERIFY (!s.contains ("never worked"));
+    QVERIFY (s.contains ("<b>United States (new on 2m)</b>"));
+    f.hist = {};
+    QVERIFY (html (f).contains ("never worked"));
+  }
   void qrzFakeXml ()
   {
     QByteArray const login {

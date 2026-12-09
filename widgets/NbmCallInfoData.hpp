@@ -112,6 +112,7 @@ namespace nbm
     {
       QString call;
       QString grid;
+      QString band;             // banda in uso: «nuovo» vale su questa banda (vuota = su tutte)
       QString entity;           // vuoto = nominativo non trovato in cty.dat
       QString prefix;
       QString continent;
@@ -147,10 +148,10 @@ namespace nbm
     inline QString esc (QString const& s) {return s.toHtmlEscaped ();}
 
     // una riga «nome: valore», in grassetto se nuovo
-    inline QString row (QString const& name, QString const& value, bool isNew)
+    inline QString row (QString const& name, QString const& value, bool isNew, QString const& band = QString {})
     {
       auto v = esc (value);
-      if (isNew) v = QStringLiteral ("<b>%1 (%2)</b>").arg (v, esc (tr ("new")));
+      if (isNew) v = QStringLiteral ("<b>%1 (%2)</b>").arg (v, esc (band.isEmpty () ? tr ("new") : tr ("new on %1").arg (band)));
       return QStringLiteral ("<tr><td style=\"color:#5B6475;padding-right:10px\">%1</td><td>%2</td></tr>")
         .arg (esc (name), v);
     }
@@ -161,17 +162,17 @@ namespace nbm
       QString s = QStringLiteral ("<p style=\"font-size:15pt\">%1</p><table>").arg (f.newCall ? "<b>" + esc (f.call) + "</b>" : esc (f.call));
       if (f.newCall)
         s += QStringLiteral ("<tr><td style=\"color:#5B6475;padding-right:10px\">%1</td><td><b>%2</b></td></tr>")
-          .arg (esc (tr ("Callsign")), esc (tr ("never worked")));
+          .arg (esc (tr ("Callsign")), esc (f.hist.qsos > 0 && !f.band.isEmpty () ? tr ("new on %1").arg (f.band) : tr ("never worked")));
       if (f.entity.isEmpty ())
         s += row (tr ("DXCC"), tr ("not found in cty.dat"), false);
       else
         {
-          s += row (tr ("DXCC"), f.prefix.isEmpty () ? f.entity : f.entity + " (" + f.prefix + ")", f.newDxcc);
-          s += row (tr ("Continent"), f.continent, f.newContinent);
-          s += row (tr ("CQ zone"), QString::number (f.cqZone), f.newCq);
-          s += row (tr ("ITU zone"), QString::number (f.ituZone), f.newItu);
+          s += row (tr ("DXCC"), f.prefix.isEmpty () ? f.entity : f.entity + " (" + f.prefix + ")", f.newDxcc, f.band);
+          s += row (tr ("Continent"), f.continent, f.newContinent, f.band);
+          s += row (tr ("CQ zone"), QString::number (f.cqZone), f.newCq, f.band);
+          s += row (tr ("ITU zone"), QString::number (f.ituZone), f.newItu, f.band);
         }
-      if (!f.grid.isEmpty ()) s += row (tr ("Locator"), f.grid, f.newGrid);
+      if (!f.grid.isEmpty ()) s += row (tr ("Locator"), f.grid, f.newGrid, f.band);
       if (f.haveDistance)
         {
           auto d = QStringLiteral ("%1 km, %2°").arg (qRound (f.km)).arg (qRound (f.azimuth) % 360);

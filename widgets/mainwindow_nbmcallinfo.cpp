@@ -38,6 +38,17 @@ void MainWindow::nbmCallInfoSetup ()
         ui->dxCallEntry->setText ("KJ4KFJ");
         ui->dxGridEntry->setText ("EN74");
         nbmCallInfoWindow ();
+        // prova a vista: immagine della finestra in NBM_CALLINFO_GRAB e posto della voce nel menu Vista
+        QStringList view;
+        for (auto * a : ui->menuView->actions ()) view << (a->isSeparator () ? QStringLiteral ("—") : a->text ());
+        LOG_INFO ("Prova Info nominativo: menu Vista = " << view.join (" | ").toStdString ());
+        if (qEnvironmentVariableIsSet ("NBM_CALLINFO_GRAB"))
+          QTimer::singleShot (3000, this, [this] {
+              if (!m_nbmCallInfo) return;
+              auto const file = qEnvironmentVariable ("NBM_CALLINFO_GRAB");
+              auto const ok = m_nbmCallInfo->grab ().save (file);
+              LOG_INFO ("Prova Info nominativo: finestra salvata in " << file.toStdString () << (ok ? "" : " (errore)"));
+            });
       });
 }
 

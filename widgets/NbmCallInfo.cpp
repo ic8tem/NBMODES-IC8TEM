@@ -57,11 +57,11 @@ namespace nbm
     v->setSpacing (6);
     v->addWidget (heading (tr ("From cty.dat and the log (new in bold)"), this));
     local_ = box (this);
-    v->addWidget (local_, 3);
+    v->addWidget (local_, 4);
     v->addWidget (heading (QStringLiteral ("QRZ.com"), this));
     qrz_ = box (this);
-    v->addWidget (qrz_, 2);
-    resize (340, 420);
+    v->addWidget (qrz_, 1);
+    resize (360, 520);
     refresh ();
   }
 
@@ -104,6 +104,7 @@ namespace nbm
     callinfo::Facts f;
     f.call = call_;
     f.grid = grid_;
+    f.band = band_;
     bool haveCty = false;
     AD1CCty::Record rec;
     if (!call_.isEmpty () && log_.countries ())
