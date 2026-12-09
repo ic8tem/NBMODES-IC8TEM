@@ -425,6 +425,9 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   `effectivePolicy` la tratta come First (tutto come prima). «First» resta com'era: la nuova scelta va presa a mano.
   Prova: `tests/unit/common/test_auto_respond_priority.cpp` (periodo finto con vecchio vicino, DXCC nuovo,
   lontano, DXCC nuovo in banda, già lavorato, parità, MA accesa).
+  Esito 9/12: compilato in `wsjtx-build-v4`; test_auto_respond_priority, _period, _scoring passati; nbmodes.exe
+  parte con `avvia-prova.sh` (--test-mode, laytest-v4). Prova a vista del menu NON fatta (schermo in uso da
+  un'altra sessione): da guardare la voce «CQ: DXCC+Dist» e il suo suggerimento.
 
 ### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
 - **Decisione di IC8TEM**: «Registrazione del QSO quando parte il mio RR73 (come il Fox)».
