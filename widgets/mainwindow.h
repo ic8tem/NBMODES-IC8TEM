@@ -1706,6 +1706,7 @@ private:
   // IC8TEM-Claude (9/12, voce 6): chiamata automatica dei Ricercati (widgets/mainwindow_nbmwanted.cpp)
   void nbmWantedCollect (DecodedText const&);
   void nbmWantedComplete ();
+  void nbmWantedGuiTest ();   // prova a vista (NBM_WANTED_TEST, solo --test-mode)
   nbm::WantedCallState m_nbmWanted;
   std::vector<DecodedText> m_nbmWantedCands;
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9

@@ -3905,6 +3905,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // IC8TEM-Claude (9/12, voce 6): chiamata automatica come l'autocall di JTDX (widgets/mainwindow_nbmwanted.cpp)
         auto * autoCall = new QCheckBox {tr ("Call a Wanted station automatically when it calls CQ "
                                              "(only with Enable Tx already on and no QSO in progress)"), &dlg};
+        autoCall->setObjectName (QStringLiteral ("nbmWantedAutoCall"));   // per NBM_WANTED_TEST (prova a vista)
         autoCall->setChecked (m_settings->value ("NBM/WantedAutoCall", false).toBool ());
         v->addWidget (autoCall);
         auto * bb = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
@@ -4318,6 +4319,7 @@ void MainWindow::nbmApplyTooltips ()
                       << (ok ? "" : " (errore)"));
           });
       });
+  nbmWantedGuiTest ();   // voce 6: prova a vista (NBM_WANTED_TEST, solo --test-mode)
   // registro dettagliato: una riga all'avvio
     {
       QStringList missing;

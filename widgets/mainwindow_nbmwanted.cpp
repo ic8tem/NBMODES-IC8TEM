@@ -14,10 +14,15 @@
 #include "logbook/NbmLists.hpp"
 #include "widgets/NbmWantedCall.hpp"
 
+#include <QApplication>
+#include <QCheckBox>
 #include <QDateTime>
+#include <QDialog>
 #include <QHash>
 #include <QScopedValueRollback>
 #include <QSettings>
+#include <QStandardPaths>
+#include <QTimer>
 
 void MainWindow::nbmWantedCollect (DecodedText const& d)
 {
@@ -158,4 +163,56 @@ void MainWindow::nbmWantedComplete ()
       return;
     }
   statusBar ()->showMessage (tr ("Wanted auto-call: calling %1").arg (st.target), 5000);
+}
+
+// IC8TEM-Claude (9/12, voce 6): prova a vista senza schermo, sul modello di NBM_LOGWIN_TIP (voce 56).
+// Solo con --test-mode e NBM_TEST_GUI=1; NBM_WANTED_TEST=<prefisso> (NBM_WANTED_CALL=<nominativo>, predefinito
+// K1ABC). Mette il nominativo nei Ricercati solo in memoria, apre la finestra Ricercati con la casella accesa
+// (foto <prefisso>-finestra.png, poi Annulla: niente salvato), finge un CQ del Ricercato con Abilita TX acceso e
+// fotografa la finestra principale con la chiamata (<prefisso>-chiamata.png); poi Abilita TX si spegne e
+// NBM/WantedAutoCall torna com'era.
+void MainWindow::nbmWantedGuiTest ()
+{
+  if (!QStandardPaths::isTestModeEnabled () || !qEnvironmentVariableIsSet ("NBM_TEST_GUI")
+      || !qEnvironmentVariableIsSet ("NBM_WANTED_TEST")) return;
+  auto const prefix = qEnvironmentVariable ("NBM_WANTED_TEST");
+  auto const call = qEnvironmentVariable ("NBM_WANTED_CALL", QStringLiteral ("K1ABC")).toUpper ();
+  QTimer::singleShot (4000, this, [this, prefix, call] {
+      if (!nbm::wantedList ().entries.contains (call)) nbm::wantedList ().entries << call;   // solo in memoria
+      bool const wasOn = m_settings->value ("NBM/WantedAutoCall", false).toBool ();
+      QAction * open = nullptr;
+      for (auto * a : findChildren<QAction *> ())
+        if (a->text () == tr ("Wanted (W&P) and DXpedition lists…")) open = a;
+      LOG_INFO ("Prova RICERCATI: finestra " << (open ? "trovata" : "NON trovata") << ", nominativo " << call.toStdString ());
+      // la finestra e' modale (exec): la foto la scatta un timer che parte prima
+      QTimer::singleShot (1500, this, [prefix] {
+          auto * dlg = QApplication::activeModalWidget ();
+          if (!dlg) {LOG_INFO ("Prova RICERCATI: finestra Ricercati non aperta"); return;}
+          if (auto * cb = dlg->findChild<QCheckBox *> (QStringLiteral ("nbmWantedAutoCall"))) cb->setChecked (true);
+          bool const ok = dlg->grab ().save (prefix + QStringLiteral ("-finestra.png"));
+          LOG_INFO ("Prova RICERCATI: foto finestra " << (ok ? "salvata" : "NON salvata"));
+          if (auto * d = qobject_cast<QDialog *> (dlg)) d->reject ();   // Annulla: niente salvato
+        });
+      if (open) open->trigger ();
+      // la casella accesa per la prova (rimessa com'era alla fine)
+      m_settings->setValue ("NBM/WantedAutoCall", true);
+      QTimer::singleShot (1000, this, [this, prefix, call, wasOn] {
+          if (m_mode != "FT8") ui->actionFT8->trigger ();
+          ui->dxCallEntry->clear ();
+          ui->dxGridEntry->clear ();
+          genStdMsgs (m_rpt);
+          selectTx6Message ();
+          if (!m_auto) auto_tx_mode (true);   // --test-mode: nessuna radio ne' scheda audio
+          DecodedText const cq {QStringLiteral ("120000 -08  0.2 1500 ~  CQ ") + call + QStringLiteral (" FN42")};
+          nbmWantedCollect (cq);
+          nbmWantedComplete ();
+          LOG_INFO ("Prova RICERCATI: dopo il CQ finto, DX " << m_hisCall.toStdString () << ", Tx" << m_ntx);
+          QTimer::singleShot (1200, this, [this, prefix, wasOn] {
+              bool const ok = grab ().save (prefix + QStringLiteral ("-chiamata.png"));
+              LOG_INFO ("Prova RICERCATI: foto chiamata " << (ok ? "salvata" : "NON salvata"));
+              if (m_auto) auto_tx_mode (false);
+              m_settings->setValue ("NBM/WantedAutoCall", wasOn);
+            });
+        });
+    });
 }
