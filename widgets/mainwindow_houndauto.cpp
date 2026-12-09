@@ -149,7 +149,16 @@ void MainWindow::nbmHoundAutoFeed (QString const& message, int frequency, qint64
 {
   auto const action = m_nbmHoundAuto.observe ({message, frequency, period}, nbmHoundAutoContext ());
   nbmHoundAutoApply (action, period);
-  nbmHoundAutoShowQueue (period);
+  // IC8TEM-Claude (9/12, voce 89): la coda si mostra una volta dopo la raffica di righe (placeQueueLabel scorre
+  // tutta la finestra e setText ridispone il riquadro); il testo finale e' lo stesso
+  m_nbmHoundAutoQueuePeriod = period;
+  if (!m_nbmHoundAutoQueuePending)
+    {
+      m_nbmHoundAutoQueuePending = true;
+      QTimer::singleShot (0, this, [this] {
+          if (m_nbmHoundAutoQueuePending) nbmHoundAutoShowQueue (m_nbmHoundAutoQueuePeriod);
+        });
+    }
 }
 
 void MainWindow::nbmHoundAutoTick ()
@@ -216,10 +225,12 @@ void MainWindow::nbmHoundAutoApply (HoundAuto::Action action, qint64 period)
 
 void MainWindow::nbmHoundAutoShowQueue (qint64 period)
 {
+  m_nbmHoundAutoQueuePending = false;   // una chiamata diretta e' piu' recente di quella in attesa
   if (!m_nbmHoundAutoLabel) return;
-  auto const q = m_nbmHoundAuto.queue (period);
-  bool const show = q.valid && m_mode == "FT8" && m_nbmHoundAutoAct && m_nbmHoundAutoAct->isChecked ()
+  bool const wanted = m_mode == "FT8" && m_nbmHoundAutoAct && m_nbmHoundAutoAct->isChecked ()
     && m_specOp == SpecOp::HOUND;   // tornati all'FT8 normale la coda non serve piu'
+  auto const q = wanted ? m_nbmHoundAuto.queue (period) : HoundAuto::QueueEstimate {};
+  bool const show = wanted && q.valid;
   if (!show)
     {
       if (m_nbmHoundAutoLabel->isVisibleTo (this))
@@ -301,6 +312,7 @@ void MainWindow::nbmHoundAutoDemo ()
           nbmHoundAutoFeed (s.message, s.frequency, m_nbmHoundAutoDemoPeriod);
           if (!wasHound && m_specOp == SpecOp::HOUND) LOG_INFO ("Hound automatico (prova): ESITO passato in Hound");
         }
+      if (m_nbmHoundAutoQueuePending) nbmHoundAutoShowQueue (m_nbmHoundAutoQueuePeriod);   // prima della schermata
       bool const wasHound = m_specOp == SpecOp::HOUND;
       if (period == 2) grab (QStringLiteral ("hound-1-passaggio.png"));
       if (period == 5) grab (QStringLiteral ("hound-2-coda.png"));

@@ -81,7 +81,12 @@ void MainWindow::nbmWantedComplete ()
       if (tryPeriod != st.tryPeriod) {st.tryPeriod = tryPeriod; ++st.tries;}
     }
 
+  // IC8TEM-Claude (9/12, voce 89): i CQ del periodo si classificano (cty, log, WPX, LotW) solo se servono al passo 3:
+  // prima si classificavano tutti a ogni passata del decoder anche con un bersaglio in corso, TX spenta o QSO
+  nbm::WantedDecision dec;
   QVector<nbm::WantedCq> cqs;
+  bool const decided = nbm::decideWantedWithoutCqs (ctx, st, nbm::wantedList (), dec);
+  if (!decided)
   for (auto const& d : m_nbmWantedCands)
     {
       auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
@@ -100,11 +105,12 @@ void MainWindow::nbmWantedComplete ()
       cqs << c;
     }
 
-  auto const dec = nbm::decideWantedCall (ctx, st, cqs, nbm::wantedList ());
+  if (!decided) dec = nbm::decideWantedCall (ctx, st, cqs, nbm::wantedList ());
   switch (dec.action)
     {
     case nbm::WantedAction::None:
-      if (!dec.reason.isEmpty () && !cqs.isEmpty () && logDue (QStringLiteral ("none|") + dec.reason))
+      // m_nbmWantedCands ha la stessa dimensione che avrebbe avuto cqs (un CQ classificato per candidato)
+      if (!dec.reason.isEmpty () && !m_nbmWantedCands.empty () && logDue (QStringLiteral ("none|") + dec.reason))
         LOG_INFO ("RICERCATI auto: non chiamo (" << dec.reason.toStdString () << ")");
       return;
     case nbm::WantedAction::Keep:

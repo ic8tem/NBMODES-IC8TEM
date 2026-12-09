@@ -186,65 +186,81 @@ void HvThr::DestroyPlans(fftw_plan *pc,int &cpc,fftw_plan *pd,int &cpd,bool imid
 //// END class HvThr ///
 
 //// class F2A ///
+// IC8TEM-Claude (9/12, voce 89): i 18 buffer di lavoro qui sotto (330 MB in tutto) erano array statici: con
+// -fdata-sections GCC per Windows li metteva in .data, dentro nbmodes.exe (420 MB su disco) e nella memoria
+// privata di ogni avvio, anche senza modi MS. Ora ognuno si alloca al primo uso del suo thread e non si libera
+// mai (i piani FFTW tengono l'indirizzo); calloc da' gli stessi zeri, l'allineamento a 64 byte non e' minore di
+// quello degli array statici (stessi percorsi SIMD di FFTW)
+template <typename T> static T * hvWorkBuf (T *& p)
+{
+    if (!p)
+    {
+        enum {ALIGN = 64};
+        char * raw = static_cast<char *> (calloc ((NPAMAX+NPAMA_) * sizeof (T) + ALIGN, 1));
+        if (!raw) return nullptr;
+        p = reinterpret_cast<T *> (raw + (ALIGN - reinterpret_cast<uintptr_t> (raw) % ALIGN));
+    }
+    return p;
+}
 static int nplan_c2c0 = 0;
 static fftw_plan plan_c2c0[NPMAX+NAMA_];
-static double complex ca_c2c0[NPAMAX+NPAMA_];
+static double complex * ca_c2c0 = nullptr;
 static int nplan_c2c1 = 0;
 static fftw_plan plan_c2c1[NPMAX+NAMA_];
-static double complex ca_c2c1[NPAMAX+NPAMA_];
+static double complex * ca_c2c1 = nullptr;
 static int nplan_c2c2 = 0;
 static fftw_plan plan_c2c2[NPMAX+NAMA_];
-static double complex ca_c2c2[NPAMAX+NPAMA_];
+static double complex * ca_c2c2 = nullptr;
 static int nplan_c2c3 = 0;
 static fftw_plan plan_c2c3[NPMAX+NAMA_];
-static double complex ca_c2c3[NPAMAX+NPAMA_];
+static double complex * ca_c2c3 = nullptr;
 static int nplan_c2c4 = 0;
 static fftw_plan plan_c2c4[NPMAX+NAMA_];
-static double complex ca_c2c4[NPAMAX+NPAMA_];
+static double complex * ca_c2c4 = nullptr;
 static int nplan_c2c5 = 0;
 static fftw_plan plan_c2c5[NPMAX+NAMA_];
-static double complex ca_c2c5[NPAMAX+NPAMA_];
+static double complex * ca_c2c5 = nullptr;
 void F2a::four2a_c2c(double complex *a,int nfft,int isign,int iform,int thr)
 {
-    if 		(thr==0) HvThr0.four2a_c2c(a,ca_c2c0,plan_c2c0,nplan_c2c0,nfft,isign,iform);
-    else if (thr==1) HvThr1.four2a_c2c(a,ca_c2c1,plan_c2c1,nplan_c2c1,nfft,isign,iform);
-    else if (thr==2) HvThr2.four2a_c2c(a,ca_c2c2,plan_c2c2,nplan_c2c2,nfft,isign,iform);
-    else if (thr==3) HvThr3.four2a_c2c(a,ca_c2c3,plan_c2c3,nplan_c2c3,nfft,isign,iform);
-    else if (thr==4) HvThr4.four2a_c2c(a,ca_c2c4,plan_c2c4,nplan_c2c4,nfft,isign,iform);
-    else if (thr==5) HvThr5.four2a_c2c(a,ca_c2c5,plan_c2c5,nplan_c2c5,nfft,isign,iform);
+    if 		(thr==0) HvThr0.four2a_c2c(a,hvWorkBuf (ca_c2c0),plan_c2c0,nplan_c2c0,nfft,isign,iform);
+    else if (thr==1) HvThr1.four2a_c2c(a,hvWorkBuf (ca_c2c1),plan_c2c1,nplan_c2c1,nfft,isign,iform);
+    else if (thr==2) HvThr2.four2a_c2c(a,hvWorkBuf (ca_c2c2),plan_c2c2,nplan_c2c2,nfft,isign,iform);
+    else if (thr==3) HvThr3.four2a_c2c(a,hvWorkBuf (ca_c2c3),plan_c2c3,nplan_c2c3,nfft,isign,iform);
+    else if (thr==4) HvThr4.four2a_c2c(a,hvWorkBuf (ca_c2c4),plan_c2c4,nplan_c2c4,nfft,isign,iform);
+    else if (thr==5) HvThr5.four2a_c2c(a,hvWorkBuf (ca_c2c5),plan_c2c5,nplan_c2c5,nfft,isign,iform);
 }
 static int nplan_d2c0 = 0;
 static fftw_plan plan_d2c0[NPMAX+NAMA_];
-static double da_d2c0[NPAMAX+NPAMA_];
-static double complex ca_d2c0[NPAMAX+NPAMA_];
+static double * da_d2c0 = nullptr;
+static double complex * ca_d2c0 = nullptr;
 static int nplan_d2c1 = 0;
 static fftw_plan plan_d2c1[NPMAX+NAMA_];
-static double da_d2c1[NPAMAX+NPAMA_];
-static double complex ca_d2c1[NPAMAX+NPAMA_];
+static double * da_d2c1 = nullptr;
+static double complex * ca_d2c1 = nullptr;
 static int nplan_d2c2 = 0;
 static fftw_plan plan_d2c2[NPMAX+NAMA_];
-static double da_d2c2[NPAMAX+NPAMA_];
-static double complex ca_d2c2[NPAMAX+NPAMA_];
+static double * da_d2c2 = nullptr;
+static double complex * ca_d2c2 = nullptr;
 static int nplan_d2c3 = 0;
 static fftw_plan plan_d2c3[NPMAX+NAMA_];
-static double da_d2c3[NPAMAX+NPAMA_];
-static double complex ca_d2c3[NPAMAX+NPAMA_];
+static double * da_d2c3 = nullptr;
+static double complex * ca_d2c3 = nullptr;
 static int nplan_d2c4 = 0;
 static fftw_plan plan_d2c4[NPMAX+NAMA_];
-static double da_d2c4[NPAMAX+NPAMA_];
-static double complex ca_d2c4[NPAMAX+NPAMA_];
+static double * da_d2c4 = nullptr;
+static double complex * ca_d2c4 = nullptr;
 static int nplan_d2c5 = 0;
 static fftw_plan plan_d2c5[NPMAX+NAMA_];
-static double da_d2c5[NPAMAX+NPAMA_];
-static double complex ca_d2c5[NPAMAX+NPAMA_];
+static double * da_d2c5 = nullptr;
+static double complex * ca_d2c5 = nullptr;
 void F2a::four2a_d2c(double complex *a,double *d,int nfft,int isign,int iform,int thr)
 {
-    if 		(thr==0) HvThr0.four2a_d2c(a,ca_d2c0,d,da_d2c0,plan_d2c0,nplan_d2c0,nfft,isign,iform);
-    else if (thr==1) HvThr1.four2a_d2c(a,ca_d2c1,d,da_d2c1,plan_d2c1,nplan_d2c1,nfft,isign,iform);
-    else if (thr==2) HvThr2.four2a_d2c(a,ca_d2c2,d,da_d2c2,plan_d2c2,nplan_d2c2,nfft,isign,iform);
-    else if (thr==3) HvThr3.four2a_d2c(a,ca_d2c3,d,da_d2c3,plan_d2c3,nplan_d2c3,nfft,isign,iform);
-    else if (thr==4) HvThr4.four2a_d2c(a,ca_d2c4,d,da_d2c4,plan_d2c4,nplan_d2c4,nfft,isign,iform);
-    else if (thr==5) HvThr5.four2a_d2c(a,ca_d2c5,d,da_d2c5,plan_d2c5,nplan_d2c5,nfft,isign,iform);
+    if 		(thr==0) HvThr0.four2a_d2c(a,hvWorkBuf (ca_d2c0),d,hvWorkBuf (da_d2c0),plan_d2c0,nplan_d2c0,nfft,isign,iform);
+    else if (thr==1) HvThr1.four2a_d2c(a,hvWorkBuf (ca_d2c1),d,hvWorkBuf (da_d2c1),plan_d2c1,nplan_d2c1,nfft,isign,iform);
+    else if (thr==2) HvThr2.four2a_d2c(a,hvWorkBuf (ca_d2c2),d,hvWorkBuf (da_d2c2),plan_d2c2,nplan_d2c2,nfft,isign,iform);
+    else if (thr==3) HvThr3.four2a_d2c(a,hvWorkBuf (ca_d2c3),d,hvWorkBuf (da_d2c3),plan_d2c3,nplan_d2c3,nfft,isign,iform);
+    else if (thr==4) HvThr4.four2a_d2c(a,hvWorkBuf (ca_d2c4),d,hvWorkBuf (da_d2c4),plan_d2c4,nplan_d2c4,nfft,isign,iform);
+    else if (thr==5) HvThr5.four2a_d2c(a,hvWorkBuf (ca_d2c5),d,hvWorkBuf (da_d2c5),plan_d2c5,nplan_d2c5,nfft,isign,iform);
 }
 void F2a::DestroyPlansAll(bool imid)
 {

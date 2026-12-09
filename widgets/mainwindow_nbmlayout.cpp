@@ -24,6 +24,7 @@
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
+#include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
@@ -1908,7 +1909,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
       auto * callsTick = new QTimer {calls};
       callsTick->setInterval (250);
-      connect (callsTick, &QTimer::timeout, this, [this, calls, act, shown] {
+      // IC8TEM-Claude (9/12, voce 89): il timer gira solo con la voce accesa (di serie e' spenta: prima girava
+      // 4 volte al secondo per niente); spegnendola si aggiorna un'ultima volta, che svuota e nasconde come prima
+      auto const callsUpdate = [this, calls, act, shown] {
           QList<nbm::CallsMeEntry> now;
           if (act->isChecked ())
             now = nbm::callsMeLastPeriod (ui->decodedTextBrowser->nbmCallsMe ().entries (),
@@ -1937,8 +1940,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           *shown = now;
           if (calls->text () != html) calls->setText (html);
           if (calls->isHidden ()) calls->show ();
-        });
-      callsTick->start ();
+        };
+      nbm::runWhileChecked (act, callsTick, callsUpdate);
     }
     info->addWidget (per);
     auto * tick = new QTimer {this};
@@ -12309,10 +12312,10 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
   QByteArray const text = QByteArray (message, 37).trimmed ().toUpper ();
   std::vector<float> w;
   int const n = nbm_ms_txgen_48k (text.constData (), id, w);
-  size_t const cap = sizeof foxcom_.wave / sizeof foxcom_.wave[0];
+  size_t const cap = NBM_FOXWAVE_N;
   size_t const m = std::min (size_t (n), cap);
-  for (size_t i = 0; i < m; ++i) foxcom_.wave[i] = 0.95f * w[i];
-  std::fill (foxcom_.wave + m, foxcom_.wave + std::min (cap, m + 48000), 0.f);
+  for (size_t i = 0; i < m; ++i) nbm_foxwave ()[i] = 0.95f * w[i];
+  std::fill (nbm_foxwave () + m, nbm_foxwave () + std::min (cap, m + 48000), 0.f);
   std::fill_n (msgsent, 37, ' ');
   std::copy (text.cbegin (), text.cbegin () + std::min (37, int (text.size ())), msgsent);
   LOG_INFO ("TX MS " << m_nbmPing->msMode () << ": \"" << text.constData () << "\" " << n << " campioni a 48 kHz");

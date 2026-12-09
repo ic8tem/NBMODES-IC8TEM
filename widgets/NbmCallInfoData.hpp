@@ -9,6 +9,9 @@
 #include <cmath>
 
 #include <QByteArray>
+#include <QDateTime>
+#include <QFile>
+#include <QFileInfo>
 #include <QCoreApplication>
 #include <QRegularExpression>
 #include <QString>
@@ -258,6 +261,41 @@ namespace nbm
       if (!q.email.isEmpty ()) s += row (tr ("E-mail"), q.email, false);
       return s + "</table>";
     }
+
+    // IC8TEM-Claude (9/12, voce 89): log ADIF letto dal file solo se e' cambiato (solo lettura). release ()
+    // libera la copia (tutto il log in UTF-16) quando la finestra si chiude; alla riapertura si rilegge
+    class LogCache
+    {
+    public:
+      QStringList const& records (QString const& path)
+      {
+        QFileInfo const fi {path};
+        if (path != path_ || !fi.exists () || fi.lastModified () != stamp_ || fi.size () != size_)
+          {
+            path_ = path;
+            stamp_ = fi.lastModified ();
+            size_ = fi.size ();
+            records_.clear ();
+            QFile f {path};
+            if (!path.isEmpty () && f.open (QIODevice::ReadOnly | QIODevice::Text))
+              records_ = nbm::logbook::parse (QString::fromUtf8 (f.readAll ())).records;
+          }
+        return records_;
+      }
+      void release ()
+      {
+        QStringList {}.swap (records_);
+        path_.clear ();
+        stamp_ = {};
+        size_ = -1;
+      }
+      int cached () const {return records_.size ();}
+    private:
+      QString path_;
+      QDateTime stamp_;
+      qint64 size_ {-1};
+      QStringList records_;
+    };
   }
 }
 

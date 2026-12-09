@@ -12,6 +12,7 @@
 //   InQso ──TX spenta senza log──▶ Waiting         qualsiasi ──QSO loggato / tasto destro / Halt TX──▶ Off
 #pragma once
 
+#include <QCoreApplication>
 #include <QString>
 
 namespace nbm
@@ -89,5 +90,51 @@ namespace nbm
     int m_fires {0};
     qint64 m_firedPeriod {-1};
     qint64 m_lastCountedPeriod {-1};
+  };
+  // IC8TEM-Claude (9/12, voce 89): scritta dell'aggancio e coda del fumetto di Abilita TX. nbmCallArmDecorate gira
+  // a ogni guiUpdate (100 ms) e li rifaceva ogni volta: ora si rifanno solo quando cambia uno dei dati da cui
+  // dipendono. Stessi testi e stesso contesto di traduzione («MainWindow», come i tr () di prima).
+  class CallArmTexts
+  {
+  public:
+    static void compute (bool armed, CallArmState state, QString const& call, int cycles, int maxCycles,
+                         QString & text, QString & tipSuffix)
+    {
+          if (armed)
+        {
+          text = state == CallArmState::Waiting
+            ? QCoreApplication::translate ("MainWindow", "Waiting for %1").arg (call)
+            : state == CallArmState::Calling
+            ? QCoreApplication::translate ("MainWindow", "Calling %1 (%2/%3)").arg (call).arg (cycles).arg (maxCycles)
+            : QCoreApplication::translate ("MainWindow", "QSO with %1").arg (call);
+          tipSuffix = QStringLiteral ("\n\n▶ ")
+            + QCoreApplication::translate ("MainWindow", "Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is "
+                  "prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer "
+                  "Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.")
+              .arg (text, call);
+        }
+      else
+        {
+          text.clear ();
+          tipSuffix = QStringLiteral ("\n\n▶ ")
+            + QCoreApplication::translate ("MainWindow", "Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.");
+        }
+    }
+    // true se i testi sono cambiati
+    bool update (bool armed, CallArmState state, QString const& call, int cycles, int maxCycles)
+    {
+      auto const key = armed ? QStringLiteral ("%1|%2|%3|%4").arg (int (state)).arg (call).arg (cycles).arg (maxCycles)
+                             : QStringLiteral ("-");
+      if (key == key_) return false;
+      key_ = key;
+      compute (armed, state, call, cycles, maxCycles, text_, tipSuffix_);
+      return true;
+    }
+    QString const& text () const {return text_;}
+    QString const& tipSuffix () const {return tipSuffix_;}
+  private:
+    QString key_;
+    QString text_;
+    QString tipSuffix_;
   };
 }

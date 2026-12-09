@@ -2736,13 +2736,28 @@ void DecoderMs::sh65(double complex *cx,int n5,int mode65,int ntol,double &xdf,i
     delete [] ss_sh65_;
     //delete c;
 }
-double complex ca_65[336010]; //[672000/2+10]=336000+10
-double rfilt_65[672010];
+// IC8TEM-Claude (9/12, voce 89): erano array globali (10 MB): con -fdata-sections GCC per Windows li metteva in
+// .data, dentro nbmodes.exe e nella memoria privata di ogni avvio. Ora si allocano al primo filbig e non si
+// liberano (il piano FFTW plan1_fb tiene l'indirizzo); calloc da' gli stessi zeri, allineati a 64 byte
+template <typename T> static T * jt65WorkBuf (T *& p, size_t n)
+{
+    if (!p)
+    {
+        enum {ALIGN = 64};
+        char * raw = static_cast<char *> (calloc (n * sizeof (T) + ALIGN, 1));
+        if (!raw) return nullptr;
+        p = reinterpret_cast<T *> (raw + (ALIGN - reinterpret_cast<uintptr_t> (raw) % ALIGN));
+    }
+    return p;
+}
+static double complex * ca_65 = nullptr; //[672000/2+10]=336000+10
+static double * rfilt_65 = nullptr;      //[672010]
 bool first_filbig_ = true;
 void DecoderMs::filbig(double *dd,int npts,double f0,bool &newdat,double complex *c4a,int &n4,double &sq0)
 {
     //! Filter and downsample the real data in array dd(npts), sampled at 12000 Hz.
     //! Output is complex, sampled at 1378.125 Hz.
+    if (!jt65WorkBuf (ca_65, 336010) || !jt65WorkBuf (rfilt_65, 672010)) {n4 = 0; return;}   // voce 89
     int NFFT1=672000;
     int NFFT2=77175;
     const int NSZ=3413;

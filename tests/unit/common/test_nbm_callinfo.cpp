@@ -1,6 +1,7 @@
 // IC8TEM-Claude (9/12, voce 66): parte pura della finestra «Info nominativo», su un log FINTO e una
 // risposta XML di QRZ.com FINTA (nessuna rete, nessuna credenziale)
 #include <QtTest>
+#include <QTemporaryDir>
 #include "widgets/NbmCallInfoData.hpp"
 
 using namespace nbm::callinfo;
@@ -70,6 +71,40 @@ private Q_SLOTS:
     QCOMPARE (h.name, QStringLiteral ("Bob"));
     QCOMPARE (history ("IK0XYZ", recs).qsos, 0);
     QCOMPARE (history ("", recs).qsos, 0);
+  }
+  // voce 89: la copia del log si libera a finestra chiusa e si rilegge identica; un log cambiato si rilegge
+  void logCacheReleaseAndReload ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const path = dir.filePath ("log.adi");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write (fakeLog.toUtf8 ());
+    }
+    LogCache cache;
+    auto const first = cache.records (path);
+    QCOMPARE (first, nbm::logbook::parse (fakeLog).records);
+    QCOMPARE (cache.cached (), 4);
+    auto const h1 = history ("kj4kfj", cache.records (path));
+    cache.release ();
+    QCOMPARE (cache.cached (), 0);
+    QCOMPARE (cache.records (path), first);   // riaperta: stessi record
+    auto const h2 = history ("kj4kfj", cache.records (path));
+    QCOMPARE (h2.qsos, h1.qsos);
+    QCOMPARE (h2.lastDate, h1.lastDate);
+    QCOMPARE (h2.bands, h1.bands);
+    QCOMPARE (h2.name, h1.name);
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::Append));
+      f.write ("<CALL:6>KJ4KFJ<BAND:3>17m<MODE:3>FT8<QSO_DATE:8>20261206<TIME_ON:6>101500<EOR>\n");
+    }
+    QCOMPARE (cache.cached (), 4);
+    QCOMPARE (cache.records (path).size (), 5);   // cambiato (dimensione): riletto
+    QCOMPARE (history ("kj4kfj", cache.records (path)).qsos, h1.qsos + 1);
+    QVERIFY (cache.records (QString {}).isEmpty ());
   }
   void htmlBoldsWhatIsNew ()
   {
