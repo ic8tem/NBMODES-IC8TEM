@@ -4,6 +4,7 @@
 #include "NbmLogBook.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmImport.hpp"
+#include "logbook/WorkedBefore.hpp"
 
 #include <QCheckBox>
 #include <QDateTime>
@@ -137,6 +138,8 @@ namespace nbm
     fictWhen_ = new QLineEdit {this};
     fictWhen_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHmmSS"));
     fictWhen_->setMaximumWidth (130);
+    // IC8TEM-Claude (9/12, voce 56): come si scrive la data; in rosso se non e' valida (allora non filtra niente)
+    fictWhen_->setToolTip (tr ("UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered"));
     fictOn_->setChecked (settings_->value ("NBM/Log/FictOn", false).toBool ());
     fictWhen_->setText (settings_->value ("NBM/Log/FictWhen").toString ());
     head->addWidget (fictOn_);
@@ -207,7 +210,13 @@ namespace nbm
   {
     auto const my = hooks_.myGrid ? nbm::GeoPoint::fromLocator (hooks_.myGrid ()) : nbm::GeoPoint {};
     auto const needle = find_->text ().trimmed ();
-    QString const from = fictOn_->isChecked () ? fictWhen_->text ().trimmed () : QString {};
+    // IC8TEM-Claude (9/12, voce 56): stessa data del «gia' lavorato» (nbm::parseLogResetUtc): prima si confrontava
+    // il testo, cosi' «2026-12-01» o una data impossibile filtravano la vista ma non il «gia' lavorato»
+    auto const fictText = fictWhen_->text ().trimmed ();
+    QDateTime const fromUtc = fictOn_->isChecked () ? nbm::parseLogResetUtc (fictText) : QDateTime {};
+    QString const from = fromUtc.isValid () ? fromUtc.toString (QStringLiteral ("yyyyMMddHHmmss")) : QString {};
+    fictWhen_->setStyleSheet (fictOn_->isChecked () && !fictText.isEmpty () && !fromUtc.isValid ()
+                              ? QStringLiteral ("QLineEdit {color: #c0392b;}") : QString {});
     table_->setSortingEnabled (false);
     table_->setRowCount (0);
     int shown = 0;
@@ -218,7 +227,7 @@ namespace nbm
         if (!from.isEmpty ())
           {
             auto const when = field (r, QStringLiteral ("QSO_DATE")) + field (r, QStringLiteral ("TIME_ON")).leftJustified (6, '0');
-            if (when < from.leftJustified (14, '0').left (14)) continue;
+            if (when < from) continue;
           }
         int const row = table_->rowCount ();
         table_->insertRow (row);

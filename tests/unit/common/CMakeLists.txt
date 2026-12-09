@@ -572,6 +572,15 @@ set_tests_properties (test_nbm_worked_group_sim PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (9/12, voce 56): azzeramento fittizio del log anche per colori e «gia' lavorato» (log finto)
+add_executable (test_nbm_log_reset_sim test_nbm_log_reset_sim.cpp)
+target_link_libraries (test_nbm_log_reset_sim wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_log_reset_sim COMMAND test_nbm_log_reset_sim)
+set_tests_properties (test_nbm_log_reset_sim PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (5/12, C16): lo stesso C16 col log VERO, solo se NBM_C16_REAL_ADIF punta a una copia del log
 # (il log non sta nel repository); senza la variabile la prova si salta
 add_executable (test_nbm_worked_group_reallog test_nbm_worked_group_reallog.cpp)

@@ -27,6 +27,13 @@ namespace nbm
   bool setWorkedFilter (QString const& call, QDateTime const& from);
   QString workedFilterCall ();
   QDateTime workedFilterFrom ();
+  // IC8TEM-Claude (9/12, voce 56): data/ora UTC scritta come AAAAMMGG[hh[mm[ss]]]; separatori ammessi (si tengono
+  // solo le cifre), meno di 8 cifre o data impossibile = non valida (nessun filtro, ne' nella vista ne' nel
+  // «gia' lavorato»: prima la vista confrontava il testo e il «gia' lavorato» lo scartava)
+  QDateTime parseLogResetUtc (QString const& text);
+  // data da cui contano i QSO: la piu' recente fra il filtro di Impostazioni › Generale e l'azzeramento
+  // fittizio della finestra Log, se acceso
+  QDateTime logResetFrom (QString const& filterFrom, bool fictOn, QString const& fictWhen);
 }
 
 class WorkedBefore final
