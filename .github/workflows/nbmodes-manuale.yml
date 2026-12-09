@@ -1,0 +1,92 @@
+# NBMODES-IC8TEM - manuale in tutte le lingue (IC8TEM, 9/12: «questo lo farò generare sul github»).
+# Sulla macchina di IC8TEM manca pandoc, quindi HTML e PDF del manuale si generano qui.
+# Il workflow lancia manual/build-manual.sh, che parte da manual/manuale-<lingua>.md e crea:
+#   - manual/manual_<lingua>.html            dentro l'eseguibile (finestra Aiuto › Manuale NBMODES…)
+#   - manual/NBMODES-manuale-<lingua>.pdf    dentro l'eseguibile, aperto col lettore PDF
+#   - manual/nbm_manual.qrc                  elenco delle risorse
+# Quello che serve: pandoc (≥ 2.19, per --embed-resources), node (per qt-anchors.js), Google Chrome (per la stampa
+# in PDF, già presente sulle macchine ubuntu di GitHub) e i font Noto CJK (per ja, zh, zh_TW).
+# Risultato: sempre nell'artefatto «nbmodes-manuale»; con «commit» attivo anche in un commit sul ramo lanciato.
+name: NBMODES-IC8TEM Manuale
+
+on:
+  # prova da sola quando cambia un manuale o lo strumento che lo compila
+  push:
+    branches: [cloud-claude]
+    paths: ['manual/manuale-*.md', 'manual/build-manual.sh', 'manual/qt-anchors.js', 'manual/print.css',
+            'manual/template-qt.html', '.github/workflows/nbmodes-manuale.yml']
+  workflow_dispatch:
+    inputs:
+      lingue:
+        description: "lingue da generare, separate da spazi (vuoto = tutte, es. «it en fr»)"
+        default: ""
+      commit:
+        description: "rimettere HTML e PDF nel ramo con un commit"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nbmodes-manuale-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  manuale:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Strumenti (pandoc, font CJK)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc fonts-noto-cjk fonts-noto-core
+          pandoc --version | head -1
+          node --version
+          google-chrome --version
+
+      - name: HTML e PDF del manuale
+        env:
+          CHROME: google-chrome
+          LINGUE: ${{ inputs.lingue }}
+        run: |
+          # le lingue arrivano dall'input come parole separate: niente virgolette apposta
+          sh manual/build-manual.sh $LINGUE
+          ls -l manual/manual_*.html manual/NBMODES-manuale-*.pdf
+
+      - name: Controllo (ogni lingua con HTML, ancore e PDF)
+        run: |
+          errori=0
+          for md in manual/manuale-*.md; do
+            L=${md#manual/manuale-}; L=${L%.md}
+            if [ -n "${{ inputs.lingue }}" ] && ! echo " ${{ inputs.lingue }} " | grep -q " $L "; then continue; fi
+            h=manual/manual_$L.html; p=manual/NBMODES-manuale-$L.pdf
+            [ -s "$h" ] || { echo "::error::manca $h"; errori=1; continue; }
+            [ -s "$p" ] || { echo "::error::manca $p"; errori=1; continue; }
+            n=$(grep -c '<a name=' "$h" || true)
+            [ "$n" -gt 0 ] || { echo "::error::$h senza ancore <a name>"; errori=1; }
+            head -c 5 "$p" | grep -q '%PDF-' || { echo "::error::$p non è un PDF"; errori=1; }
+            echo "$L: $n ancore, $(stat -c %s "$p") byte di PDF"
+          done
+          exit $errori
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nbmodes-manuale
+          path: |
+            manual/manual_*.html
+            manual/NBMODES-manuale-*.pdf
+            manual/nbm_manual.qrc
+          retention-days: 30
+
+      - name: Commit di HTML e PDF nel ramo
+        if: ${{ inputs.commit }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manual/manual_*.html manual/NBMODES-manuale-*.pdf manual/nbm_manual.qrc
+          if git diff --cached --quiet; then echo "Niente di cambiato"; exit 0; fi
+          git commit -m "Manuale: HTML e PDF rigenerati da manual/manuale-*.md (workflow NBMODES-IC8TEM Manuale)"
+          git push
