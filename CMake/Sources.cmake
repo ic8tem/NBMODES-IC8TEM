@@ -548,6 +548,7 @@ set (wsjt_FSRCS
   lib/four2a.f90
   lib/fspread_lorentz.f90
   lib/ft8/foxfilt.f90
+  lib/nbm_foxwave.f90
   lib/ft8/foxgen.f90
 #  lib/ft8/foxgen_wrap.f90
   lib/freqcal.f90

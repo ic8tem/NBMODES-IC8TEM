@@ -292,7 +292,7 @@ qint64 Modulator::readDataAt (char * data, qint64 maxSize, qint64 utcMs)
   qint64 framesGenerated (0);
 
 //  if(m_ic==0) qDebug() << "aa" << 0.001*(QDateTime::currentMSecsSinceEpoch() % qint64(1000*m_TRperiod))
-//                       << m_state << m_TRperiod << m_silentFrames << m_ic << foxcom_.wave[m_ic];
+//                       << m_state << m_TRperiod << m_silentFrames << m_ic << nbm_foxwave ()[m_ic];
 
   switch (m_state)
     {
@@ -455,7 +455,7 @@ qint64 Modulator::readDataAt (char * data, qint64 maxSize, qint64 utcMs)
 //Here's where we transmit from a precomputed wave[] array:
           if(!m_tuning and (m_toneSpacing < 0) and (itone[0]<100)) {
             m_amp=32767.0;
-            sample=qRound(m_amp*foxcom_.wave[m_ic]);
+            sample=qRound(m_amp*nbm_foxwave ()[m_ic]);
             m_icmin=qMin(m_ic,m_icmin);
             m_icmax=qMax(m_ic,m_icmax);
           } else {

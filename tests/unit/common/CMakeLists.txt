@@ -939,6 +939,13 @@ target_include_directories (test_nbm_wanted_call PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wanted_call Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_wanted_call COMMAND test_nbm_wanted_call)
 
+# IC8TEM-Claude (9/12, voce 89): timer di «chi mi chiama» solo con la voce accesa (widgets/NbmTimerGate.hpp)
+add_executable (test_nbm_timer_gate test_nbm_timer_gate.cpp)
+target_include_directories (test_nbm_timer_gate PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_timer_gate Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_timer_gate COMMAND test_nbm_timer_gate)
+set_tests_properties (test_nbm_timer_gate PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
 # IC8TEM-Claude (9/12, voce 50): NB-smart sull'I/Q dell'SDR: I/Q sintetici (portante debole + rumore + impulsi),
 # SNR prima e dopo, nessun cambio senza impulsi; con jt9 anche un periodo FT8 vero con impulsi, prima e dopo
 add_executable (test_nbm_smart_blanker test_nbm_smart_blanker.cpp

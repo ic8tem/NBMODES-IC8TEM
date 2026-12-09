@@ -220,7 +220,7 @@ Transmission gui (Row const& row, bool audio = true)
   if (m_mode == "FT4") waveSamples = 105 * 4 * 576 + 1;
   if (m_mode == "FST4" || m_mode == "FST4W") waveSamples = 162 * 4 * fst4Nsps (m_TRperiod) + 1;
   if (m_mode == "Echo") waveSamples = 6 * 4 * 4096 + 1;
-  std::fill_n (foxcom_.wave, waveSamples, 0.f);
+  std::fill_n (nbm_foxwave (), waveSamples, 0.f);
 
   // The codec takes the text less its outer blanks, which the GUI's Tx box
   // keeps (its FST4 and MSK144 encoders then drop characters after leading
@@ -282,8 +282,8 @@ Transmission gui (Row const& row, bool audio = true)
         float f0=TxFreqSpinBox - m_XIT;
         int icmplx=0;
         int nwave=nsym*nsps;
-        gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,foxcom_.wave,
-                     foxcom_.wave,&icmplx,&nwave);
+        gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,nbm_foxwave (),
+                     nbm_foxwave (),&icmplx,&nwave);
       }
     }
     if(m_mode=="FT4") {
@@ -298,8 +298,8 @@ Transmission gui (Row const& row, bool audio = true)
         float f0=TxFreqSpinBox - m_XIT;
         int nwave=(nsym+2)*nsps;
         int icmplx=0;
-        gen_ft4wave_(const_cast<int *>(itone),&nsym,&nsps,&fsample,&f0,foxcom_.wave,
-                     foxcom_.wave,&icmplx,&nwave);
+        gen_ft4wave_(const_cast<int *>(itone),&nsym,&nsps,&fsample,&f0,nbm_foxwave (),
+                     nbm_foxwave (),&icmplx,&nwave);
       }
     }
     if(m_mode=="FST4" or m_mode=="FST4W") {
@@ -327,7 +327,7 @@ Transmission gui (Row const& row, bool audio = true)
         int nwave=(nsym+2)*nsps;
         int icmplx=0;
         gen_fst4wave_(const_cast<int *>(itone),&nsym,&nsps,&nwave,
-                      &fsample,&hmod,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
+                      &fsample,&hmod,&f0,&icmplx,nbm_foxwave (),nbm_foxwave ());
       }
     }
     if(m_mode=="Q65") {
@@ -349,7 +349,7 @@ Transmission gui (Row const& row, bool audio = true)
         float f0=TxFreqSpinBox-m_XIT;
         double toneSpacing=fsample/nsps4;
         genwave_(const_cast<int *>(itone),&nsym,&nsps4,&nwave,
-                 &fsample,&toneSpacing,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
+                 &fsample,&toneSpacing,&f0,&icmplx,nbm_foxwave (),nbm_foxwave ());
       }
     }
   }
@@ -517,7 +517,7 @@ Transmission gui (Row const& row, bool audio = true)
         freq=1500.0;
         int ifreq=freq;
         auto const message = leEchoMessage.toLatin1();
-        gen_cw_wave_(message.constData(), &ifreq, foxcom_.wave, (FCL)message.size());
+        gen_cw_wave_(message.constData(), &ifreq, nbm_foxwave (), (FCL)message.size());
       } else {
         toneSpacing=row.spacing;
         int nsps4=4*framesPerSymbol;                           //48000 Hz sampling
@@ -527,9 +527,9 @@ Transmission gui (Row const& row, bool audio = true)
         int icmplx=0;
         float f0=freq;
         genwave_(const_cast<int *>(itone),&nsym,&nsps4,&nwave,
-             &fsample,&toneSpacing,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
+             &fsample,&toneSpacing,&f0,&icmplx,nbm_foxwave (),nbm_foxwave ());
       }
-      toneSpacing=-5.0;  //Flag Modulator to use precomputed foxcom_.wave[].
+      toneSpacing=-5.0;  //Flag Modulator to use precomputed nbm_foxwave ()[].
     }
 
     request.symbols_length = numEchoSymbols;
@@ -583,7 +583,7 @@ Transmission fox (Row const& row, bool audio)
   int const TxFreqSpinBox = row.txFreq;
   int const m_XIT = 0;
   Transmission result;
-  std::fill_n (foxcom_.wave, superFox ? 153 * 4 * 1024 + 1 : 79 * 4 * 1920 + 1, 0.f);
+  std::fill_n (nbm_foxwave (), superFox ? 153 * 4 * 1024 + 1 : 79 * 4 * 1920 + 1, 0.f);
   int islot = 0;
   for (auto const& text : row.foxSlots)
     {

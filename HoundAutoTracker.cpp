@@ -3,6 +3,7 @@
 #include <QRegularExpression>
 #include <QStringList>
 #include <cmath>
+#include <iterator>
 
 // IC8TEM-Claude (9/12, voce 7): vedi HoundAutoTracker.hpp
 
@@ -131,6 +132,11 @@ namespace HoundAuto
 
   Action Tracker::tick (qint64 period, Context const& ctx)
   {
+    // IC8TEM-Claude (9/12, voce 89): chi non chiama da callerWindow periodi si toglie. Per queue () non contava
+    // gia' piu', e se torna noteCaller lo rimetteva a {period, period} come uno nuovo: stesso esito, senza che
+    // l'elenco cresca per ore (DXpedition) e senza scorrerlo tutto a ogni riga
+    for (auto it = m_callers.begin (); it != m_callers.end ();)
+      it = period - it->last >= callerWindow ? m_callers.erase (it) : std::next (it);
     if (ctx.houndActive && ctx.txEnabled)
       {
         if (m_myFirstCall < 0) m_myFirstCall = period;

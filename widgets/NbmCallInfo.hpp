@@ -35,6 +35,8 @@ namespace nbm
     void editQrzAccess ();
     // facts calcolati dall'ultima refresh (per le prove)
     callinfo::Facts const& facts () const {return facts_;}
+  protected:
+    void hideEvent (QHideEvent *) override;   // voce 89: libera la copia del log
   private:
     QStringList const& logRecords ();
     void lookupQrz ();
@@ -45,11 +47,8 @@ namespace nbm
     callinfo::Facts facts_;
     QTextBrowser * local_;
     QTextBrowser * qrz_;
-    // log letto dal file solo se e' cambiato
-    QString logPath_;
-    QDateTime logStamp_;
-    qint64 logSize_ {-1};
-    QStringList records_;
+    // log letto dal file solo se e' cambiato, liberato a finestra chiusa (voce 89)
+    callinfo::LogCache logCache_;
     // QRZ
     QNetworkAccessManager * net_ {nullptr};
     QString qrzKey_;

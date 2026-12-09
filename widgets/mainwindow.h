@@ -882,8 +882,10 @@ private:
                                                  bool play_Wanted, bool play_DXcall, bool hasDXCall);
   void playDecodeAlertSound(bool play_Wanted, bool play_DXcall);
   void playDecodeAlertSound(DecodeAlertSound sound);
+  // known: classificazione gia' calcolata della stessa riga, modo e banda (voce 89), o nullptr
   void updateRespondTarget(const DecodedText& dt, const QString& text, bool pounce,
-                           QDateTime const& decodePeriodStart, bool diskData);
+                           QDateTime const& decodePeriodStart, bool diskData,
+                           DecodeClassification const * known = nullptr);
   QString selectedTxMessage() const;
   AutoRespondPolicy autoRespondPolicy() const;
   bool pendingCqAutoRespondIntent() const;
@@ -1408,6 +1410,8 @@ private:
   QTimer * m_nbmHoundAutoTimer {nullptr};
   qint64 m_nbmHoundAutoLastTick {-1};
   qint64 m_nbmHoundAutoDemoPeriod {-1};   // prova a vista: periodo finto al posto dell'orologio
+  qint64 m_nbmHoundAutoQueuePeriod {0};    // voce 89: coda da mostrare dopo la raffica di righe
+  bool m_nbmHoundAutoQueuePending {false};
   bool m_nbmHoundAutoBusy {false};        // true mentre e' il Hound automatico a cambiare modo
   struct {int txFreq {0}; int rxFreq {0}; bool hold {false}; bool saved {false};} m_nbmHoundAutoSaved;
   void nbmMaSetup ();
@@ -1559,6 +1563,7 @@ private:
   std::vector<DecodedText> m_nbmCallArmLines;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
+  nbm::CallArmTexts m_nbmCallArmTexts;   // voce 89: scritta e fumetto dell aggancio, rifatti solo se cambia lo stato
   nbm::HuntSettings m_nbmHunt;
   bool m_nbmHuntOn {false};
   QPushButton * m_nbmHuntBtn {nullptr};

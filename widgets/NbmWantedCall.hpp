@@ -118,12 +118,13 @@ namespace nbm
     return strip (w[1]) == target && strip (w[0]) != myCall;
   }
 
-  inline WantedDecision decideWantedCall (WantedCallContext const& ctx, WantedCallState const& st
-                                          , QVector<WantedCq> const& cqs, CallList const& list)
+  // IC8TEM-Claude (9/12, voce 89): passi 1 e 2 (bersaglio in corso, guardie), che non guardano i CQ. true = deciso
+  // in d: chi chiama puo' evitare di classificare i CQ del periodo (nbmWantedComplete, a ogni passata del decoder)
+  inline bool decideWantedWithoutCqs (WantedCallContext const& ctx, WantedCallState const& st, CallList const& list
+                                      , WantedDecision & d)
   {
-    WantedDecision d;
     auto const why = [&d] (WantedAction a, QString const& r, bool drop = false) {
-      d.action = a; d.reason = r; d.drop = drop; return d;
+      d.action = a; d.reason = r; d.drop = drop; return true;
     };
     // 1. un bersaglio gia' in corso
     if (!st.target.isEmpty ())
@@ -149,6 +150,15 @@ namespace nbm
     if (ctx.sendingFinal) return why (WantedAction::None, QStringLiteral ("RR73/73 in aria"));
     if (!ctx.callingCq && !ctx.hisCall.isEmpty ())
       return why (WantedAction::None, QStringLiteral ("l'operatore chiama %1").arg (ctx.hisCall));
+    return false;
+  }
+
+  inline WantedDecision decideWantedCall (WantedCallContext const& ctx, WantedCallState const& st
+                                          , QVector<WantedCq> const& cqs, CallList const& list)
+  {
+    WantedDecision d;
+    if (decideWantedWithoutCqs (ctx, st, list, d)) return d;
+    auto const why = [&d] (WantedAction a, QString const& r) {d.action = a; d.reason = r; d.drop = false; return d;};
     // 3. il Ricercato piu' forte fra i CQ del periodo
     QStringList skipped;
     for (int i = 0; i < cqs.size (); ++i)

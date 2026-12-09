@@ -99,19 +99,15 @@ namespace nbm
   QStringList const& CallInfo::logRecords ()
   {
     // il log ADIF si rilegge solo se il file e' cambiato (solo lettura)
-    auto const path = log_.path ();
-    QFileInfo const fi {path};
-    if (path != logPath_ || !fi.exists () || fi.lastModified () != logStamp_ || fi.size () != logSize_)
-      {
-        logPath_ = path;
-        logStamp_ = fi.lastModified ();
-        logSize_ = fi.size ();
-        records_.clear ();
-        QFile f {path};
-        if (!path.isEmpty () && f.open (QIODevice::ReadOnly | QIODevice::Text))
-          records_ = nbm::logbook::parse (QString::fromUtf8 (f.readAll ())).records;
-      }
-    return records_;
+    return logCache_.records (log_.path ());
+  }
+
+  // IC8TEM-Claude (9/12, voce 89): il dialogo si nasconde e non si chiude: senza questo la copia del log restava
+  // in memoria per tutta la sessione. Alla riapertura refresh () la rilegge (dati identici)
+  void CallInfo::hideEvent (QHideEvent * e)
+  {
+    logCache_.release ();
+    QDialog::hideEvent (e);
   }
 
   void CallInfo::refresh ()
