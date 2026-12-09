@@ -1437,32 +1437,67 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio dentro la testata (non una finestra che blocca):
           // «⚠ Orologio avanti 0,72 s (NTP)  [Correggi +0,72 s] [✕]»; con la correzione in uso «⏱ corretto ... [Togli]»
           // riga sua sotto la testata (nella testata stretta il testo si tagliava)
-          auto * box = new QFrame {head->parentWidget ()};
+          // nel pannello stretto (finestra piccola) testo sopra e pulsanti sotto, invece di tagliare testo e pulsanti
+          struct ClockBox : QFrame
+          {
+            using QFrame::QFrame;
+            QBoxLayout * outer {nullptr};
+            QLabel * text {nullptr};
+            QWidget * row {nullptr};
+            void relayout ()
+            {
+              if (!outer || !text || !row) return;
+              auto const m = outer->contentsMargins ();
+              int const need = m.left () + m.right () + outer->spacing () + 8
+                + text->fontMetrics ().horizontalAdvance (text->text ()) + row->sizeHint ().width ();
+              bool const narrow = width () < need;
+              auto const dir = narrow ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
+              if (outer->direction () != dir) outer->setDirection (dir);
+              if (text->wordWrap () != narrow) text->setWordWrap (narrow);
+            }
+            void resizeEvent (QResizeEvent * e) override {QFrame::resizeEvent (e); relayout ();}
+            bool event (QEvent * e) override
+            {
+              if (e->type () == QEvent::LayoutRequest) relayout ();   // testo o pulsanti cambiati
+              return QFrame::event (e);
+            }
+          };
+          auto * box = new ClockBox {head->parentWidget ()};
           box->setObjectName ("nbmClockWarn");
           box->setContextMenuPolicy (Qt::CustomContextMenu);
-          auto * bl = new QHBoxLayout {box};
+          box->setSizePolicy (QSizePolicy::Ignored, QSizePolicy::Preferred);   // larga quanto il pannello, mai di piu'
+          auto * bl = new QBoxLayout {QBoxLayout::LeftToRight, box};
           bl->setContentsMargins (10, 3, 6, 3);
           bl->setSpacing (4);
           m_nbmClockBox = box;
           m_nbmClockText = new QLabel {box};
           m_nbmClockText->setObjectName ("nbmClockWarnText");
           bl->addWidget (m_nbmClockText);
-          auto button = [box, bl] (QString const& name) {
-            auto * b = new QToolButton {box};
+          auto * row = new QWidget {box};
+          auto * rl = new QHBoxLayout {row};
+          rl->setContentsMargins (0, 0, 0, 0);
+          rl->setSpacing (4);
+          bl->addWidget (row, 1);
+          box->outer = bl;
+          box->text = m_nbmClockText;
+          box->row = row;
+          auto button = [row, rl] (QString const& name) {
+            auto * b = new QToolButton {row};
             b->setObjectName (name);
             b->setAutoRaise (false);
             b->setCursor (Qt::PointingHandCursor);
-            bl->addWidget (b);
+            rl->addWidget (b);
             return b;
           };
           m_nbmClockFixBtn = button (QStringLiteral ("nbmClockFix"));
           m_nbmClockUndoBtn = button (QStringLiteral ("nbmClockUndo"));
           m_nbmClockUndoBtn->setText (tr ("Remove"));
           m_nbmClockUndoBtn->setToolTip (tr ("Go back to the PC clock as it is (correction 0 s)"));
+          rl->addSpacing (8);   // la ✕ un po' staccata da Correggi: meno clic sbagliati
           m_nbmClockHideBtn = button (QStringLiteral ("nbmClockHide"));
           m_nbmClockHideBtn->setText (QStringLiteral ("✕"));
           m_nbmClockHideBtn->setToolTip (tr ("Hide this warning until the measure changes"));
-          bl->addStretch (1);
+          rl->addStretch (1);
           connect (m_nbmClockFixBtn, &QToolButton::clicked, this, [this] {nbmClockFixApply (m_nbmClockSuggest, QStringLiteral ("a mano"));});
           connect (m_nbmClockUndoBtn, &QToolButton::clicked, this, [this] {nbmClockFixApply (0., QStringLiteral ("tolta a mano"));});
           connect (m_nbmClockHideBtn, &QToolButton::clicked, this, [this] {
