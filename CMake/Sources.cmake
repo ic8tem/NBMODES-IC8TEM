@@ -383,6 +383,17 @@ set (wsjt_FSRCS
   lib/jt65_mod6.f90 #ft8md
   lib/nbm_srcstat.f90
   lib/ft8_decode.f90
+  # NBMODES-IC8TEM voce 53: decoder FT4 di JTDX (GPL, github.com/jtdx-project/jtdx)
+  lib/ft4_jtdx/jx4_mod.f90
+  lib/ft4_jtdx/jx4_agcc.f90
+  lib/ft4_jtdx/jx4_baseline.f90
+  lib/ft4_jtdx/jx4_downsample.f90
+  lib/ft4_jtdx/jx4_bitmetrics.f90
+  lib/ft4_jtdx/jx4_getcandidates4.f90
+  lib/ft4_jtdx/jx4_osd174_91.f90
+  lib/ft4_jtdx/jx4_subtract.f90
+  lib/ft4_jtdx/jx4_sync4d.f90
+  lib/ft4_jtdx/ft4_jtdx_decode.f90
   lib/ft4_decode.f90
   lib/fst4/fst4_osd_workspace.f90
   lib/fst4_decode.f90

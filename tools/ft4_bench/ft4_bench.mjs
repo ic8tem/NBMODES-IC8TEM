@@ -123,6 +123,11 @@ for (const lev of levels) {
     const t0 = process.hrtime.bigint();
     const p = spawnSync(opt.decoder, [...opt.args.split(' ').filter(Boolean), '-a', run, '-t', run, wf], { cwd: run, encoding: 'latin1', env });
     tempo += Number(process.hrtime.bigint() - t0) / 1e9;
+    if (p.error || p.status === 127 || p.status === 3221225781) {
+      // DLL mancanti: fermarsi subito (nel PATH servono hamlib-prefix/bin, fftw-prefix/bin, /c/msys64/ucrt64/bin)
+      console.error(`decodificatore non avviato (stato ${p.status}): controllare il PATH delle DLL`);
+      process.exit(3);
+    }
     const got = new Set();
     const ap = new Set();
     for (const line of (p.stdout || '').split(/\r?\n/)) {

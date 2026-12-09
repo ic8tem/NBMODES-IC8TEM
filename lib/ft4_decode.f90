@@ -45,11 +45,14 @@ contains
    subroutine decode(this,callback,iwave,nQSOProgress,nfqso,    &
       nfa,nfb,ndepth,lapcqonly,ncontest,mycall,hiscall,knowledge)
       use timer_module, only: timer
+      use ft4_jtdx_decode, only: ft4_jtdx_mode,ft4_jtdx_result,ft4_jtdx_run
       include 'ft4/ft4_params.f90'
       parameter (MAXCAND=200)
       class(ft4_decoder), intent(inout) :: this
       type(pack77_state), target, intent(inout) :: knowledge
       type(ft4_signal_evidence) :: evidence
+      type(ft4_jtdx_result) :: jres(100)
+      integer :: njtdx,njres
       procedure(ft4_decode_callback) :: callback
       parameter (NSS=NSPS/NDOWN,NDMAX=NMAX/NDOWN)
       character message*37,msgsent*37
@@ -194,6 +197,24 @@ contains
          mycall0=mycall
          hiscall0=hiscall
          this%ap_ready=.true.
+      endif
+! NBMODES-IC8TEM voce 53: decoder FT4 di JTDX a scelta (NBM_FT4_DECODER=jtdx|jtdx-agcc), di serie spento
+      njtdx=ft4_jtdx_mode()
+      if(njtdx.gt.0) then
+         call ft4_jtdx_run(iwave,nQSOProgress,nfqso,nfa,nfb,ndepth,apbits,njtdx.eq.2,knowledge,jres,njres)
+         do i=1,njres
+            evidence=ft4_signal_evidence()
+            evidence%payload77=jres(i)%message77
+            evidence%payload_origin=engine_payload_decoded
+            call ft4_tones_from_77bits(jres(i)%message77,i4tone)
+            evidence%tones=int(i4tone,kind(evidence%tones))
+            evidence%has_tones=1
+            evidence%waveform_start_seconds=real(jres(i)%ibest)/666.67-real(NSPS)/12000.0
+            evidence%has_waveform_start=1
+            call this%callback(jres(i)%smax,jres(i)%nsnr,jres(i)%xdt,jres(i)%f1,jres(i)%message, &
+                 jres(i)%iaptype,jres(i)%qual,evidence)
+         enddo
+         go to 900
       endif
       ndecodes=0
       decodes=' '
@@ -484,6 +505,7 @@ contains
             enddo                         !3 DT segments
          enddo                            !Candidate list
       enddo                               !Subtraction loop
+900   continue
       end associate
       return
    end subroutine decode
