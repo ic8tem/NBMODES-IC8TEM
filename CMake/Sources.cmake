@@ -263,6 +263,8 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmnew.cpp
   widgets/NbmNtp.cpp
   widgets/NbmGridWindow.cpp
+  widgets/NbmCallInfo.cpp
+  widgets/mainwindow_nbmcallinfo.cpp
   widgets/NbmSysStats.cpp
   widgets/NbmJtdx.cpp
   widgets/NbmMshv.cpp

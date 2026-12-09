@@ -46,6 +46,7 @@ Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…
 - **Vista compatta**: frequenza, orologio e «TX 00/30» solo nella fascia in alto; i sei pulsanti grandi in una griglia 2×3; Tx1–Tx6 stretti con Vol RX, AGC, Vol TX e livello in colonna alla loro destra; pulsante **Filtri** accanto a «TX 00/30» (clic = filtri accesi/spenti, verde = accesi; tasto destro = finestra dei filtri).
 - **Vista normale**: quando non c'è posto accanto ai pulsanti grandi, i volumi vanno in colonna a destra di Tx1–Tx6. Pulsanti grandi più piccoli (10 pt) e margini laterali più stretti.
 - **Tema «Malva»** in *Vista › Tema*.
+- **Info nominativo** (*Vista › Info nominativo…*, come «Call Info» di WSJT-Z): finestra a parte che segue il Nominativo DX con DXCC, continente, zone CQ/ITU, distanza e azimut (dal locatore, altrimenti dal centro dell’entità di cty.dat) e i QSO già fatti col nominativo letti dal log; ciò che è nuovo è in grassetto. Il riquadro QRZ.com (nome, indirizzo, locatore, e-mail) usa solo un accesso QRZ XML già inserito nel programma: senza, dice «non configurato».
 - **FT8 come JTDX 2.2.160**: compensazione AGC (*Decodifica › Compensazione AGC FT8*, spenta di serie: accenderla solo con l'AGC della radio acceso) e DT center automatico.
 - **Multi Answer**: con più RR73 che slot si registrano solo i QSO il cui RR73 va davvero in aria.
 - **CALL3.TXT**: un solo file con 1.324.009 nominativi (fonti scaricate, locatori fissi dai log di IC8TEM, vhf.csv, call3 di JTDX) e il cluster **DM4X** che corregge i locatori dichiarati dalle stazioni.

@@ -54,7 +54,7 @@ class QMenu;
 class QToolButton;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
+namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1341,6 +1341,11 @@ private:
   QPointer<QSpinBox> m_nbmWatchdogSpin;
   QPointer<nbm::GridWindow> m_nbmGridWin;
   void nbmGridWindow ();
+  // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo (widgets/mainwindow_nbmcallinfo.cpp)
+  QPointer<nbm::CallInfo> m_nbmCallInfo;
+  void nbmCallInfoSetup ();
+  void nbmCallInfoWindow ();
+  void nbmCallInfoSync ();
   QString m_nbmStatKey;          // hhmmss del periodo che sto contando
   int m_nbmStatN {0};
   int m_nbmStatShown {0};

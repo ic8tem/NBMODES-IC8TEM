@@ -1,0 +1,262 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (9/12, voce 66): parte pura della finestra «Info nominativo» (come «Call Info» di WSJT-Z):
+// distanza e azimut dai locatori, QSO gia' fatti col nominativo letti dal log ADIF, testo della scheda con
+// in grassetto cio' che e' nuovo, lettura della risposta XML di QRZ.com. Niente rete e niente file qui:
+// si prova con una QtTest su un log finto e una risposta XML finta.
+#ifndef NBM_CALL_INFO_DATA_HPP
+#define NBM_CALL_INFO_DATA_HPP
+
+#include <cmath>
+
+#include <QByteArray>
+#include <QCoreApplication>
+#include <QRegularExpression>
+#include <QString>
+#include <QStringList>
+#include <QXmlStreamReader>
+#include <QtMath>
+
+#include "widgets/NbmLogBook.hpp"
+
+namespace nbm
+{
+  namespace callinfo
+  {
+    inline QString tr (char const * s) {return QCoreApplication::translate ("nbm::CallInfo", s);}
+
+    // centro del quadrato (4 caratteri) o del sottoquadrato (6); longitudine positiva a Est
+    inline bool gridToLatLon (QString const& grid, double& lat, double& lon)
+    {
+      auto const g = grid.trimmed ().toUpper ();
+      if (g.size () < 4) return false;
+      auto const a = [&] (int i) {return g.at (i).unicode ();};
+      if (a (0) < 'A' || a (0) > 'R' || a (1) < 'A' || a (1) > 'R'
+          || a (2) < '0' || a (2) > '9' || a (3) < '0' || a (3) > '9') return false;
+      lon = (a (0) - 'A') * 20. + (a (2) - '0') * 2. - 180.;
+      lat = (a (1) - 'A') * 10. + (a (3) - '0') * 1. - 90.;
+      if (g.size () >= 6 && a (4) >= 'A' && a (4) <= 'X' && a (5) >= 'A' && a (5) <= 'X')
+        {
+          lon += (a (4) - 'A') * (2. / 24.) + 1. / 24.;
+          lat += (a (5) - 'A') * (1. / 24.) + 0.5 / 24.;
+        }
+      else
+        {
+          lon += 1.;
+          lat += 0.5;
+        }
+      return true;
+    }
+
+    // ortodromia: distanza in km e azimut iniziale in gradi (0 = Nord, in senso orario)
+    inline void distanceAzimuth (double lat1, double lon1, double lat2, double lon2, double& km, double& az)
+    {
+      auto const p1 = qDegreesToRadians (lat1), p2 = qDegreesToRadians (lat2);
+      auto const dl = qDegreesToRadians (lon2 - lon1);
+      auto const c = qBound (-1., std::sin (p1) * std::sin (p2) + std::cos (p1) * std::cos (p2) * std::cos (dl), 1.);
+      km = std::acos (c) * 6371.;
+      auto a = qRadiansToDegrees (std::atan2 (std::sin (dl) * std::cos (p2),
+                                              std::cos (p1) * std::sin (p2) - std::sin (p1) * std::cos (p2) * std::cos (dl)));
+      if (a < 0.) a += 360.;
+      az = a;
+    }
+
+    // QSO gia' fatti con il nominativo (stesso nominativo, maiuscole o minuscole non contano)
+    struct History
+    {
+      int qsos {0};
+      QStringList bands;        // come nel log, senza doppioni, in ordine di comparsa
+      QStringList modes;
+      QString lastDate;         // AAAA-MM-GG
+      QString lastBand;
+      QString lastMode;
+      QString name;             // NAME dell'ultimo QSO che lo ha
+    };
+
+    inline QString adifMode (QString const& rec)
+    {
+      auto const sub = nbm::logbook::field (rec, "SUBMODE");
+      return sub.isEmpty () ? nbm::logbook::field (rec, "MODE").toUpper () : sub.toUpper ();
+    }
+
+    inline History history (QString const& call, QStringList const& records)
+    {
+      History h;
+      auto const c = call.trimmed ().toUpper ();
+      if (c.isEmpty ()) return h;
+      QString last;
+      for (auto const& r : records)
+        {
+          if (nbm::logbook::field (r, "CALL").trimmed ().toUpper () != c) continue;
+          ++h.qsos;
+          auto const band = nbm::logbook::field (r, "BAND").toLower ();
+          auto const mode = adifMode (r);
+          if (!band.isEmpty () && !h.bands.contains (band)) h.bands << band;
+          if (!mode.isEmpty () && !h.modes.contains (mode)) h.modes << mode;
+          auto const when = nbm::logbook::field (r, "QSO_DATE") + nbm::logbook::field (r, "TIME_ON");
+          if (when >= last)
+            {
+              last = when;
+              h.lastBand = band;
+              h.lastMode = mode;
+              auto const d = nbm::logbook::field (r, "QSO_DATE");
+              h.lastDate = d.size () == 8 ? d.left (4) + '-' + d.mid (4, 2) + '-' + d.right (2) : d;
+            }
+          auto const n = nbm::logbook::field (r, "NAME").trimmed ();
+          if (!n.isEmpty ()) h.name = n;
+        }
+      return h;
+    }
+
+    // dati della scheda (da cty.dat e dal log); i flag "nuovo" dicono cosa non e' ancora nel log
+    struct Facts
+    {
+      QString call;
+      QString grid;
+      QString entity;           // vuoto = nominativo non trovato in cty.dat
+      QString prefix;
+      QString continent;
+      int cqZone {0};
+      int ituZone {0};
+      bool haveDistance {false};
+      double km {0.};
+      double azimuth {0.};
+      bool distanceFromGrid {false};   // falso = dal centro dell'entita' (cty.dat)
+      bool newCall {false};
+      bool newDxcc {false};
+      bool newGrid {false};
+      bool newContinent {false};
+      bool newCq {false};
+      bool newItu {false};
+      History hist;
+    };
+
+    // distanza e azimut dal mio locatore: dal suo locatore se c'e', altrimenti dal centro dell'entita'
+    // di cty.dat (che ha la longitudine positiva a OVEST)
+    inline void setDistance (Facts& f, QString const& myGrid, bool haveCty, double ctyLat, double ctyLonWest)
+    {
+      f.haveDistance = false;
+      double la1, lo1, la2, lo2;
+      if (!gridToLatLon (myGrid, la1, lo1)) return;
+      if (gridToLatLon (f.grid, la2, lo2)) f.distanceFromGrid = true;
+      else if (haveCty) {la2 = ctyLat; lo2 = -ctyLonWest; f.distanceFromGrid = false;}
+      else return;
+      distanceAzimuth (la1, lo1, la2, lo2, f.km, f.azimuth);
+      f.haveDistance = true;
+    }
+
+    inline QString esc (QString const& s) {return s.toHtmlEscaped ();}
+
+    // una riga «nome: valore», in grassetto se nuovo
+    inline QString row (QString const& name, QString const& value, bool isNew)
+    {
+      auto v = esc (value);
+      if (isNew) v = QStringLiteral ("<b>%1 (%2)</b>").arg (v, esc (tr ("new")));
+      return QStringLiteral ("<tr><td style=\"color:#5B6475;padding-right:10px\">%1</td><td>%2</td></tr>")
+        .arg (esc (name), v);
+    }
+
+    inline QString html (Facts const& f)
+    {
+      if (f.call.isEmpty ()) return QStringLiteral ("<p style=\"color:#5B6475\">%1</p>").arg (esc (tr ("No DX call")));
+      QString s = QStringLiteral ("<p style=\"font-size:15pt\">%1</p><table>").arg (f.newCall ? "<b>" + esc (f.call) + "</b>" : esc (f.call));
+      if (f.newCall)
+        s += QStringLiteral ("<tr><td style=\"color:#5B6475;padding-right:10px\">%1</td><td><b>%2</b></td></tr>")
+          .arg (esc (tr ("Callsign")), esc (tr ("never worked")));
+      if (f.entity.isEmpty ())
+        s += row (tr ("DXCC"), tr ("not found in cty.dat"), false);
+      else
+        {
+          s += row (tr ("DXCC"), f.prefix.isEmpty () ? f.entity : f.entity + " (" + f.prefix + ")", f.newDxcc);
+          s += row (tr ("Continent"), f.continent, f.newContinent);
+          s += row (tr ("CQ zone"), QString::number (f.cqZone), f.newCq);
+          s += row (tr ("ITU zone"), QString::number (f.ituZone), f.newItu);
+        }
+      if (!f.grid.isEmpty ()) s += row (tr ("Locator"), f.grid, f.newGrid);
+      if (f.haveDistance)
+        {
+          auto d = QStringLiteral ("%1 km, %2°").arg (qRound (f.km)).arg (qRound (f.azimuth) % 360);
+          if (!f.distanceFromGrid) d += " " + tr ("(from the DXCC centre)");
+          s += row (tr ("Distance, azimuth"), d, false);
+        }
+      if (f.hist.qsos > 0)
+        {
+          s += row (tr ("QSOs in the log"), QString::number (f.hist.qsos), false);
+          s += row (tr ("Last QSO"), QStringList {f.hist.lastDate, f.hist.lastBand, f.hist.lastMode}.join (' ').simplified (), false);
+          if (!f.hist.bands.isEmpty ()) s += row (tr ("Bands"), f.hist.bands.join (", "), false);
+          if (!f.hist.modes.isEmpty ()) s += row (tr ("Modes"), f.hist.modes.join (", "), false);
+          if (!f.hist.name.isEmpty ()) s += row (tr ("Name (log)"), f.hist.name, false);
+        }
+      s += "</table>";
+      return s;
+    }
+
+    // risposta di https://xmldata.qrz.com/xml/current/ (prima l'accesso con la chiave di sessione, poi il nominativo)
+    struct Qrz
+    {
+      QString sessionKey;
+      QString error;
+      QString call;
+      QString name;             // nome e cognome
+      QString addr1;
+      QString addr2;
+      QString country;
+      QString grid;
+      QString email;
+      bool found () const {return !call.isEmpty ();}
+    };
+
+    inline Qrz parseQrz (QByteArray const& xml)
+    {
+      Qrz q;
+      QString fname, lname;
+      QXmlStreamReader r {xml};
+      bool inCallsign = false;
+      while (!r.atEnd ())
+        {
+          auto const t = r.readNext ();
+          if (t == QXmlStreamReader::StartElement)
+            {
+              auto const n = r.name ().toString ().toLower ();
+              if (n == "callsign") {inCallsign = true; continue;}
+              if (n == "key") q.sessionKey = r.readElementText ().trimmed ();
+              else if (n == "error") q.error = r.readElementText ().trimmed ();
+              else if (inCallsign)
+                {
+                  auto const v = r.readElementText ().trimmed ();
+                  if (n == "call") q.call = v.toUpper ();
+                  else if (n == "fname") fname = v;
+                  else if (n == "name") lname = v;
+                  else if (n == "addr1") q.addr1 = v;
+                  else if (n == "addr2") q.addr2 = v;
+                  else if (n == "country") q.country = v;
+                  else if (n == "grid") q.grid = v.toUpper ();
+                  else if (n == "email") q.email = v;
+                }
+            }
+          else if (t == QXmlStreamReader::EndElement && r.name ().toString ().toLower () == "callsign")
+            inCallsign = false;
+        }
+      q.name = (fname + ' ' + lname).simplified ();
+      return q;
+    }
+
+    // riquadro QRZ: status = «non configurato», «ricerca…», errore; altrimenti i dati trovati
+    inline QString qrzHtml (Qrz const& q, QString const& status = QString {})
+    {
+      if (!status.isEmpty ()) return QStringLiteral ("<p style=\"color:#5B6475\">%1</p>").arg (esc (status));
+      if (!q.found ())
+        return QStringLiteral ("<p style=\"color:#5B6475\">%1</p>")
+          .arg (esc (q.error.isEmpty () ? tr ("Not found on QRZ.com") : q.error));
+      QString s = "<table>";
+      if (!q.name.isEmpty ()) s += row (tr ("Name"), q.name, false);
+      auto const addr = QStringList {q.addr1, q.addr2, q.country}.join (", ").replace (QRegularExpression {"(, )+"}, ", ");
+      auto const a = addr.trimmed ().remove (QRegularExpression {"^, |, $"});
+      if (!a.isEmpty ()) s += row (tr ("Address"), a, false);
+      if (!q.grid.isEmpty ()) s += row (tr ("Locator"), q.grid, false);
+      if (!q.email.isEmpty ()) s += row (tr ("E-mail"), q.email, false);
+      return s + "</table>";
+    }
+  }
+}
+
+#endif

@@ -795,6 +795,13 @@ target_link_libraries (test_nbm_logbook Qt5::Test)
 add_test (NAME test_nbm_logbook COMMAND test_nbm_logbook)
 set_tests_properties (test_nbm_logbook PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (9/12, voce 66): Info nominativo, parte pura su log e XML QRZ finti
+add_executable (test_nbm_callinfo test_nbm_callinfo.cpp)
+target_include_directories (test_nbm_callinfo PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_callinfo Qt5::Test)
+add_test (NAME test_nbm_callinfo COMMAND test_nbm_callinfo)
+set_tests_properties (test_nbm_callinfo PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (8/12): confronto dei locatori per l'Attivita' del mercoledi'
 add_executable (test_nbm_locator_vote test_nbm_locator_vote.cpp)
 target_include_directories (test_nbm_locator_vote PRIVATE ${CMAKE_SOURCE_DIR})
