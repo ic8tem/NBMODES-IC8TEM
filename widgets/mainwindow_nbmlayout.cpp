@@ -9357,8 +9357,9 @@ void MainWindow::nbmRunSelfTest (bool interactive)
 
   // audio
   {
-    auto check = [&] (QAudio::Mode mode, QAudioDeviceInfo const& dev, char const * what) {
-        QString const name = QString::fromLatin1 (what);
+    // IC8TEM-Claude (9/12, voce 87): il nome del dispositivo passa da tr() come il resto della riga (prima
+    // «ingresso audio»/«uscita audio» restavano in italiano negli avvisi in tedesco)
+    auto check = [&] (QAudio::Mode mode, QAudioDeviceInfo const& dev, QString const& name) {
         if (m_config.is_tci () && ((mode == QAudio::AudioInput && m_config.tci_audio ())
                                    || (mode == QAudio::AudioOutput && m_config.tci_tx_audio ())))
           {
@@ -9376,8 +9377,8 @@ void MainWindow::nbmRunSelfTest (bool interactive)
         else if (!dev.isFormatSupported (f)) warn (tr ("%1: «%2» does not accept 48 kHz 16 bit").arg (name, dev.deviceName ()));
         else ok (tr ("%1: «%2» 48 kHz 16 bit").arg (name, dev.deviceName ()));
       };
-    check (QAudio::AudioInput, m_config.audio_input_device (), "ingresso audio");
-    check (QAudio::AudioOutput, m_config.audio_output_device (), "uscita audio");
+    check (QAudio::AudioInput, m_config.audio_input_device (), tr ("audio input"));
+    check (QAudio::AudioOutput, m_config.audio_output_device (), tr ("audio output"));
     LOG_INFO ("COLLAUDO dispositivi di ingresso: " << QAudioDeviceInfo::availableDevices (QAudio::AudioInput).size ()
               << ", di uscita: " << QAudioDeviceInfo::availableDevices (QAudio::AudioOutput).size ());
   }

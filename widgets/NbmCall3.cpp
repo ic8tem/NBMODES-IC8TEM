@@ -1,6 +1,7 @@
 #include "NbmCall3.hpp"
 
 #include <QDataStream>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
@@ -106,6 +107,8 @@ namespace nbm
     };
   }
 
+  // IC8TEM-Claude (9/12, voce 87): il riepilogo (parts/summary) va nella barra di stato e nella finestra di fine
+  // aggiornamento: testi in inglese con QCoreApplication::translate, prima restavano in italiano in ogni lingua
   Call3MergeResult Call3Updater::merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
                                         QByteArray const& previous, QByteArray const& learned, QByteArray const& fixed,
                                         QByteArray const& installed)
@@ -153,13 +156,13 @@ namespace nbm
       {
         auto const& s = srcs[i];
         auto const bytes = i < data.size () ? data[i] : QByteArray {};
-        if (bytes.isEmpty ()) {parts << s.name + ": non riuscito"; continue;}
+        if (bytes.isEmpty ()) {parts << QCoreApplication::translate ("nbm::Call3Updater", "%1: download failed").arg (s.name); continue;}
         auto const list = s.binary ? parse_grid_data (bytes) : parse_call3 (bytes);
-        if (list.size () < 300) {parts << s.name + ": file non valido"; continue;}
+        if (list.size () < 300) {parts << QCoreApplication::translate ("nbm::Call3Updater", "%1: invalid file").arg (s.name); continue;}
         int added = 0;
         for (auto const& e : list)
           if (!merged.contains (e.first)) {merged.insert (e.first, e.second); ++added;}
-        parts << QString {"%1: %2 (%3 nuovi)"}.arg (s.name, num (list.size ()), num (added));
+        parts << QCoreApplication::translate ("nbm::Call3Updater", "%1: %2 (%3 new)").arg (s.name, num (list.size ()), num (added));
       }
     // IC8TEM-Claude (8/12, IC8TEM: «tutti i dati che ti sto mettendo adesso li traduci ed aggiorni il call3 che ti porti
     // nelle installazioni. non voglio altri files testuali. solo call3.txt»): il CALL3.TXT installato col programma (dentro
@@ -170,11 +173,11 @@ namespace nbm
         auto const list = parse_call3 (installed);
         for (auto const& e : list)
           if (!merged.contains (e.first)) {merged.insert (e.first, e.second); ++added;}
-        parts << QString {"CALL3.TXT di NBMODES: %1 (%2 nuovi)"}.arg (num (list.size ()), num (added));
+        parts << QCoreApplication::translate ("nbm::Call3Updater", "NBMODES CALL3.TXT: %1 (%2 new)").arg (num (list.size ()), num (added));
       }
     if (merged.size () < 50000)
       {
-        res.summary = "fonti non raggiungibili o troppo piccole: " + parts.join ("; ");
+        res.summary = QCoreApplication::translate ("nbm::Call3Updater", "sources unreachable or too small: ") + parts.join ("; ");
         return res;
       }
     int kept = 0, six = 0;
@@ -185,7 +188,7 @@ namespace nbm
         else if (m.value ().size () == 4 && it.value ().size () == 6 && it.value ().startsWith (m.value ()))
           {m.value () = it.value (); ++six;}
       }
-    parts << QString {"dal CALL3.TXT precedente: %1 (+%2 a 6 caratteri)"}.arg (num (kept), num (six));
+    parts << QCoreApplication::translate ("nbm::Call3Updater", "from the previous CALL3.TXT: %1 (+%2 with 6 characters)").arg (num (kept), num (six));
 
     // C15: locatori cambiati confermati in aria (CALL3-imparati.txt), sopra le fonti, per due anni
     {
@@ -204,7 +207,7 @@ namespace nbm
           merged.insert (c, g);
           ++applied;
         }
-      if (applied) parts << QString {"locatori imparati in aria: %1"}.arg (num (applied));
+      if (applied) parts << QCoreApplication::translate ("nbm::Call3Updater", "locators learned on the air: %1").arg (num (applied));
     }
     for (auto const& c : pinned) merged.remove (c);
 
@@ -218,7 +221,7 @@ namespace nbm
     line ("// CALL3.TXT di NBMODES-IC8TEM, riscritto il " + now.toString ("yyyy-MM-dd HH:mm") + " UTC (stesso formato e stesse regole di LIVETROPOVHF)");
     line ("// Version: NBMODES " + now.toString ("yyyy-MM-dd"));
     line ("// Fonti, in ordine di precedenza: voci a mano, locatori fissi di NBMODES (log di IC8TEM), correzioni dal cluster, WSJT-X Improved (DG2YCB), CALL3.TXT EME di W7GJ, grid_data.bin di JTDX; poi le voci del CALL3.TXT precedente e i locatori imparati");
-    if (!fixedMap.isEmpty ()) parts << QString {"locatori fissi: %1"}.arg (num (fixedMap.size ()));
+    if (!fixedMap.isEmpty ()) parts << QCoreApplication::translate ("nbm::Call3Updater", "fixed locators: %1").arg (num (fixedMap.size ()));
     line ("// " + parts.join (" - "));
     line (QString {"// Contains %1 unique callsigns."}.arg (total));
     line ("//");
@@ -325,8 +328,8 @@ namespace nbm
         QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
         QSaveFile out {path};
         if (!out.open (QIODevice::WriteOnly) || out.write (r.text) != r.text.size () || !out.commit ())
-          return {false, QStringLiteral ("scrittura di CALL3.TXT non riuscita")};
-        return {true, QString {"%1 nominativi — %2. Il precedente è in CALL3.bak."}.arg (num (r.count), r.summary)};
+          return {false, QCoreApplication::translate ("nbm::Call3Updater", "writing CALL3.TXT failed")};
+        return {true, QCoreApplication::translate ("nbm::Call3Updater", "%1 callsigns — %2. The previous one is in CALL3.bak.").arg (num (r.count), r.summary)};
       }));
   }
 }
