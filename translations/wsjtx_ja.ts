@@ -25252,6 +25252,11 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC日付 YYYYMMDD、必要なら続けて hhmmss。区切り文字は無視されます。有効な日付でない場合は赤色で表示され、何もフィルターされません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Send selected QSOs to</source>
         <translation>選択した QSO の送信先</translation>
     </message>

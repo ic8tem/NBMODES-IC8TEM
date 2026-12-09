@@ -24105,6 +24105,11 @@ Kopija dnevnika se čuva.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC datum GGGGMMDD, po želji s hhmmss; razdjelnici se zanemaruju. Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Send selected QSOs to</source>
         <translation>Pošalji odabrane QSO-e na</translation>
     </message>

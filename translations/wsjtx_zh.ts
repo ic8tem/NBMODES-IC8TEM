@@ -25111,6 +25111,11 @@ A copy of the log is kept.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC 日期 YYYYMMDD，可在后面加 hhmmss；分隔符会被忽略。不是有效日期时显示为红色：此时不进行任何过滤</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Send selected QSOs to</source>
         <translation>将所选 QSO 发送到</translation>
     </message>
