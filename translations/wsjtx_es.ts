@@ -25638,6 +25638,11 @@ Se conserva una copia del log.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>Fecha UTC AAAAMMDD, opcionalmente seguida de hhmmss; los separadores se ignoran. En rojo si no es una fecha válida: entonces no se filtra nada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Send selected QSOs to</source>
         <translation>Enviar los QSO seleccionados a</translation>
     </message>

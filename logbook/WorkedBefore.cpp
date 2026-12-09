@@ -314,6 +314,27 @@ namespace nbm
   }
   QString workedFilterCall () {QMutexLocker l {&cutoffMutex ()}; return filterCall ();}
   QDateTime workedFilterFrom () {QMutexLocker l {&cutoffMutex ()}; return filterFrom ();}
+  QDateTime parseLogResetUtc (QString const& text)
+  {
+    QString digits;
+    for (auto const c : text) if (c.isDigit ()) digits += c;
+    if (digits.size () < 8) return {};
+    digits = digits.left (14).leftJustified (14, QLatin1Char ('0'));
+    auto t = QDateTime::fromString (digits, QStringLiteral ("yyyyMMddHHmmss"));
+    if (!t.isValid ()) return {};
+    t.setTimeSpec (Qt::UTC);
+    return t;
+  }
+  QDateTime logResetFrom (QString const& filterFrom, bool fictOn, QString const& fictWhen)
+  {
+    auto from = parseLogResetUtc (filterFrom);
+    if (fictOn)
+      {
+        auto const fict = parseLogResetUtc (fictWhen);
+        if (fict.isValid () && (!from.isValid () || fict > from)) from = fict;
+      }
+    return from;
+  }
 }
 
 namespace
@@ -1476,6 +1497,7 @@ void WorkedBefore::handle_loader_finished ()
   for (auto const& entry : m_->added_during_load_) insert_worked (result.worked, entry);
   m_->watched_ = result.signatures;
   m_->worked_.swap (result.worked);
+  m_->state_cache_size_ = std::size_t (-1);   // IC8TEM-Claude (9/12, voce 56): log riletto (filtro cambiato), stati da rifare
   // IC8TEM-Claude T1 (4/12): dopo lo swap result.worked contiene il database precedente;
   // l'oggetto e' condiviso con l'archivio del futuro, che vive fino al prossimo
   // caricamento, quindi lo si libera subito qui (prima era liberato a fine funzione)

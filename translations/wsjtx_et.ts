@@ -24306,6 +24306,11 @@ Logist jääb koopia alles.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC kuupäev AAAAKKPP, soovi korral järgneb hhmmss; eraldajaid ei arvestata. Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Send selected QSOs to</source>
         <translation>Saada valitud QSO-d</translation>
     </message>

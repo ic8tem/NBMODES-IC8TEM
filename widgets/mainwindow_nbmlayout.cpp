@@ -4154,6 +4154,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
       ui->menuFile->insertAction (ui->menuFile->actions ().value (1), logAct);
       addAction (logAct);
+      // IC8TEM-Claude (9/12, voce 56): prova a vista senza mani, come NBM_FILTER_GRAB: con NBM_TEST_GUI,
+      // NBM_LOGWIN_GRAB=<file.png> apre la finestra Log dopo 6 s, la salva 1,5 s dopo e la chiude
+      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_LOGWIN_GRAB"))
+        QTimer::singleShot (6000, this, [this, logAct] {
+            logAct->trigger ();
+            QTimer::singleShot (1500, this, [this] {
+                if (!m_nbmLogWindow) return;
+                auto const file = qEnvironmentVariable ("NBM_LOGWIN_GRAB");
+                bool const ok = m_nbmLogWindow->grab ().save (file);
+                LOG_INFO ("Finestra Log: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << file.toStdString ());
+                m_nbmLogWindow->close ();
+              });
+          });
     }
     // #18: riconfigurazione guidata a step (non azzera niente)
     auto * wiz = new QAction {tr ("Guided reconfiguration…"), this};
@@ -4379,28 +4392,12 @@ void MainWindow::nbmWheelApply ()
 void MainWindow::nbmApplyLogFilter ()
 {
   QString const call = m_settings->value ("NBM/LogUseCurrentCall", false).toBool () ? m_config.my_callsign () : QString {};
-  QDateTime from;
-  auto const txt = m_settings->value ("NBM/LogFilterFrom").toString ().trimmed ();
-  if (txt.size () >= 8)
-    {
-      auto t = txt.left (14);
-      while (t.size () < 14) t += '0';
-      from = QDateTime::fromString (t, "yyyyMMddHHmmss");
-      from.setTimeSpec (Qt::UTC);
-    }
   // IC8TEM-Claude (7/12, IC8TEM: azzeramento fittizio della finestra Log «si soprattutto» anche per il gia' lavorato):
-  // vale la data piu' recente fra il filtro di Impostazioni › Generale e l'azzeramento fittizio acceso nella finestra Log
-  if (m_settings->value ("NBM/Log/FictOn", false).toBool ())
-    {
-      auto t = m_settings->value ("NBM/Log/FictWhen").toString ().trimmed ().left (14);
-      if (t.size () >= 8)
-        {
-          while (t.size () < 14) t += '0';
-          auto fict = QDateTime::fromString (t, "yyyyMMddHHmmss");
-          fict.setTimeSpec (Qt::UTC);
-          if (fict.isValid () && (!from.isValid () || fict > from)) from = fict;
-        }
-    }
+  // vale la data piu' recente fra il filtro di Impostazioni › Generale e l'azzeramento fittizio acceso nella finestra Log.
+  // 9/12 (voce 56): stessa lettura della data della finestra Log (nbm::parseLogResetUtc)
+  auto const from = nbm::logResetFrom (m_settings->value ("NBM/LogFilterFrom").toString (),
+                                       m_settings->value ("NBM/Log/FictOn", false).toBool (),
+                                       m_settings->value ("NBM/Log/FictWhen").toString ());
   if (nbm::setWorkedFilter (call, from))
     {
       LOG_INFO ("Filtro del log: nominativo " << (call.isEmpty () ? std::string {"tutti"} : call.toStdString ())

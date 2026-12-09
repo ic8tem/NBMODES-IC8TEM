@@ -24276,6 +24276,11 @@ Logun bir kopyası saklanır.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
+        <translation>UTC tarihi YYYYAAGG, isteğe bağlı olarak ardından ssddss; ayırıcılar yok sayılır. Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filtrelenmez</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>Send selected QSOs to</source>
         <translation>Seçili QSO&apos;ları gönder:</translation>
     </message>
