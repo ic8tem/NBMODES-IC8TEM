@@ -339,13 +339,13 @@ private slots:
         QCOMPARE (snapshot.sample_rate_hz, 48000);
       }
   }
-  // D5: i modi MS di MSHV trasmettono un'onda precalcolata in foxcom_.wave (tone_spacing -5)
+  // D5: i modi MS di MSHV trasmettono un'onda precalcolata in nbm_foxwave () (tone_spacing -5)
   // con fast_mode MSK144: il Modulator deve riprodurla campione per campione da m_ic 0
   void msPrecomputedWavePassesThrough ()
   {
     int const n = 48000;
     for (int i = 0; i < n + 1000; ++i)
-      foxcom_.wave[i] = float (0.9 * std::sin (2 * M_PI * 1764.0 * i / 48000.0));
+      nbm_foxwave ()[i] = float (0.9 * std::sin (2 * M_PI * 1764.0 * i / 48000.0));
     itone[0] = 0;
     TxEvidence::TxRequest request;
     request.session_id = TxEvidence::TxSessionId {1};
@@ -365,7 +365,7 @@ private slots:
     QCOMPARE (pcm.size (), int (n * sizeof (qint16)));
     auto const * s = reinterpret_cast<qint16 const *> (pcm.constData ());
     for (int i = 0; i < n; ++i)
-      QCOMPARE (int (s[i]), int (qRound (32767.0 * foxcom_.wave[i])));
+      QCOMPARE (int (s[i]), int (qRound (32767.0 * nbm_foxwave ()[i])));
   }
 };
 

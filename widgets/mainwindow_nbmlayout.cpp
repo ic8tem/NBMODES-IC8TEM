@@ -12312,10 +12312,10 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
   QByteArray const text = QByteArray (message, 37).trimmed ().toUpper ();
   std::vector<float> w;
   int const n = nbm_ms_txgen_48k (text.constData (), id, w);
-  size_t const cap = sizeof foxcom_.wave / sizeof foxcom_.wave[0];
+  size_t const cap = NBM_FOXWAVE_N;
   size_t const m = std::min (size_t (n), cap);
-  for (size_t i = 0; i < m; ++i) foxcom_.wave[i] = 0.95f * w[i];
-  std::fill (foxcom_.wave + m, foxcom_.wave + std::min (cap, m + 48000), 0.f);
+  for (size_t i = 0; i < m; ++i) nbm_foxwave ()[i] = 0.95f * w[i];
+  std::fill (nbm_foxwave () + m, nbm_foxwave () + std::min (cap, m + 48000), 0.f);
   std::fill_n (msgsent, 37, ' ');
   std::copy (text.cbegin (), text.cbegin () + std::min (37, int (text.size ())), msgsent);
   LOG_INFO ("TX MS " << m_nbmPing->msMode () << ": \"" << text.constData () << "\" " << n << " campioni a 48 kHz");
