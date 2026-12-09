@@ -697,20 +697,41 @@ set (LANGUAGES
   pt_BR				# Portuguese (Brazil)
   sv				# Swedish
   tr				# Turkish
+  # NBMODES-IC8TEM (L2b, voce 45, 9/12): primo gruppo di lingue nuove (set YA-NEC), cataloghi
+  # creati con lupdate-qt5; tradotti i menu principali e la vista compatta, il resto in inglese
+  cs				# Czech
+  el				# Greek
+  ko				# Korean
+  lt				# Lithuanian
+  nb				# Norwegian Bokmål
+  nl				# Dutch
+  ro				# Romanian
+  sk				# Slovak
   )
 foreach (lang_ ${LANGUAGES})
   file (TO_NATIVE_PATH ${CMAKE_SOURCE_DIR}/translations/wsjtx_${lang_}.ts ts_)
   list (APPEND TS_FILES ${ts_})
   # IC8TEM-Claude (4/12, L2a): Qt non ha qtbase_zh.qm ma qtbase_zh_CN.qm (cinese semplificato):
   # si legge quello e si produce comunque qt_zh.qm, il nome che L10nLoader cerca per «zh».
-  # zh_TW resta qtbase_zh_TW (mai il semplificato); pt, sv, et non hanno qtbase e restano in inglese.
+  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt non hanno qtbase e restano
+  # in inglese (Qt 5.15 non li traduce).
   # I qtbase_*.qm arrivano dal pacchetto MSYS2 mingw-w64-ucrt-x86_64-qt5-translations: se manca,
   # questo ciclo non aggiunge nulla (dialoghi e pulsanti standard di Qt in inglese).
   set (qt_lang_ ${lang_})
   if ("${lang_}" STREQUAL "zh")
     set (qt_lang_ zh_CN)
   endif ()
+  # IC8TEM-Claude (9/12, voce 45, L2a): Qt non ha qtbase_pt.qm; per il portoghese europeo si usa il
+  # brasiliano (OK, Annulla, Si'/No coincidono quasi sempre) invece di lasciare i pulsanti in inglese.
+  if ("${lang_}" STREQUAL "pt")
+    set (qt_lang_ pt_BR)
+  endif ()
   set (qt_translations_ "${QT_TRANSLATIONS_DIR}/qtbase_${qt_lang_}.qm")
+  # IC8TEM-Claude (9/12, voce 45, L2a): se il pacchetto MSYS2 delle traduzioni di Qt non c'e', si
+  # prendono i qtbase_*.qm di Qt 5.15 copiati in translations/qtbase (vedi il LEGGIMI li' dentro).
+  if (NOT EXISTS "${qt_translations_}")
+    set (qt_translations_ "${CMAKE_SOURCE_DIR}/translations/qtbase/qtbase_${qt_lang_}.qm")
+  endif ()
   if (EXISTS "${qt_translations_}")
     add_custom_command (
       OUTPUT "${CMAKE_BINARY_DIR}/qt_${lang_}.qm"

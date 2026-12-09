@@ -24,7 +24,7 @@ In breve, rispetto a WSJT-X trovi:
 
 Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…** mostra una finestra con l'indice cliccabile, la ricerca (Ctrl+F) e il pulsante **Apri il PDF** per stamparlo.
 
-> **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa.
+> **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa. La lingua si sceglie in *Impostazioni › Generale › Lingua dell'interfaccia* (o con `--language <codice>`): 30 lingue, con pulsanti e finestre standard di Qt (OK, Annulla, Sì/No) tradotti dove Qt li ha. In ceco, coreano, greco, lituano, norvegese, olandese, rumeno e slovacco per ora sono tradotti i menu principali e la vista compatta; il resto e il manuale restano in inglese.
 
 # Novità della 1.6.0
 
