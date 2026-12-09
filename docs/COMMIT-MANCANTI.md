@@ -17,7 +17,7 @@
 
 **Già nella 1.7.0, solo da provare in aria**: voci 73, 74, 78 (FSK441 blocco 1-4), 81.
 
-**Da fare**: vista compatta (prima riga di Frequenza RX tagliata a metà, Tx1-Tx6 troppo strette, fascia a 960 px); aiuto sul segno dell offset transverter; correggere le 5 prove che dipendono dalla virgola italiana / dai font.
+**Da fare**: voce 95 (IC8TEM 9/12 sera): vista stile MSHV in MSK144, finestra da ridimensionare, «troppo spazio perso»; vista compatta (prima riga di Frequenza RX tagliata a metà, Tx1-Tx6 troppo strette, fascia a 960 px); aiuto sul segno dell offset transverter; correggere le 5 prove che dipendono dalla virgola italiana / dai font.
 
 ## 1.7.0 (9/12, ore 13, IC8TEM: «per le 14 vorrei una nuova versione; se hai modifiche impattanti facciamo 1.7»)
 
