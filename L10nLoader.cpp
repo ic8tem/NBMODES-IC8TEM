@@ -83,6 +83,26 @@ L10nLoader::L10nLoader (QApplication * app, QLocale const& locale, QString const
   QString const translations_dir {":/Translations"};
 
   LOG_INFO (QString {"Selected interface language: %1"}.arg (selected_locale.name ()));
+  // IC8TEM-Claude (9/12, voce 45, L2b): arabo, ebraico e urdu si scrivono da destra a sinistra. Qt lo
+  // decide da QT_LAYOUT_DIRECTION dei qtbase_*.qm, ma per l'urdu Qt 5.15 non ha qtbase: la direzione
+  // si prende dalla lingua scelta e si fissa qui, prima che Qt la ricalcoli al cambio di traduzione.
+  // A ogni cambio di traduzione Qt 5.15 rilegge QGuiApplication::tr ("QT_LAYOUT_DIRECTION") e senza
+  // «RTL» rimette la finestra da sinistra a destra: un traduttore minimo risponde «RTL» a quella voce.
+  if (primary_locale.textDirection () == Qt::RightToLeft)
+    {
+      struct RtlTranslator final : QTranslator
+      {
+        QString translate (char const * context, char const * source, char const *, int) const override
+        {
+          return !qstrcmp (context, "QGuiApplication") && !qstrcmp (source, "QT_LAYOUT_DIRECTION")
+            ? QStringLiteral ("RTL") : QString {};
+        }
+        bool isEmpty () const override {return false;}
+      };
+      m_->install (std::unique_ptr<QTranslator> {new RtlTranslator});
+      app->setLayoutDirection (Qt::RightToLeft);
+      LOG_INFO ("Interface laid out right to left");
+    }
   if (m_->load_translator (selected_locale, "qt", "_", translations_dir))
     {
       LOG_INFO ("Loaded Qt translations for selected language from resources");
