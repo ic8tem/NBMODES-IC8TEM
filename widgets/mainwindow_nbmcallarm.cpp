@@ -19,6 +19,9 @@
 #include <QDateTime>
 #include <QEvent>
 #include <QFrame>
+#include <QLabel>
+#include <QMainWindow>
+#include <QPointer>
 #include <QPushButton>
 #include <QScopedValueRollback>
 #include <QStatusBar>
@@ -48,7 +51,57 @@ namespace
       return false;
     }
   };
+
+  // scritta «In attesa di <CALL>» attaccata sotto (o sopra) Abilita TX: nel layout NBM la barra di stato e' nascosta,
+  // quindi l'etichetta della barra da sola non si vedrebbe; questa segue il pulsante in tutte le viste
+  class ArmBadge final : public QLabel
+  {
+  public:
+    ArmBadge (QWidget * window, QWidget * button) : QLabel {window}, m_button {button}
+    {
+      setObjectName (QStringLiteral ("nbmCallArmBadge"));
+      setAttribute (Qt::WA_TransparentForMouseEvents);
+      setStyleSheet (QStringLiteral ("QLabel#nbmCallArmBadge {color: #000000; background-color: #ffa040;"
+                                     " border: 1px solid #ff8c00; border-radius: 3px; padding: 0px 4px;}"));
+      button->installEventFilter (this);
+      window->installEventFilter (this);
+      hide ();
+    }
+    void place ()
+    {
+      auto * w = parentWidget ();
+      if (!m_button || !w || text ().isEmpty () || !m_button->isVisible ()) {hide (); return;}
+      // con la barra di stato visibile (vista JTDX) la scritta e' gia' li', niente doppione sopra i pulsanti
+      if (auto * mw = qobject_cast<QMainWindow *> (w)) if (mw->statusBar ()->isVisible ()) {hide (); return;}
+      adjustSize ();
+      QPoint p = m_button->mapTo (w, QPoint {0, m_button->height () + 1});
+      if (p.y () + height () > w->height ()) p = m_button->mapTo (w, QPoint {0, -height () - 1});
+      p.setX (qBound (0, p.x (), qMax (0, w->width () - width ())));
+      move (p);
+      show ();
+      raise ();
+    }
+  protected:
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      switch (e->type ())
+        {
+        case QEvent::Move: case QEvent::Resize: case QEvent::Show: case QEvent::Hide: case QEvent::ParentChange:
+          if (!text ().isEmpty ()) QTimer::singleShot (0, this, [this] {place ();});
+          break;
+        default: break;
+        }
+      return false;
+    }
+  private:
+    QPointer<QWidget> m_button;
+  };
 }
+
+static QPointer<ArmBadge> s_nbmCallArmBadge;
+
+// solo per la prova NBM_CALLARM_DEMO: sposta in avanti l'orologio dell'aggancio per simulare lo scadere del watchdog
+static qint64 s_nbmCallArmDemoShiftMs = 0;
 
 void MainWindow::nbmCallArmSetup ()
 {
@@ -60,6 +113,7 @@ void MainWindow::nbmCallArmSetup ()
   m_nbmCallArmLabel.setStyleSheet (QStringLiteral ("QLabel{color: #000000; background-color: #ffa040}"));
   m_nbmCallArmLabel.setVisible (false);
   statusBar ()->addPermanentWidget (&m_nbmCallArmLabel);
+  s_nbmCallArmBadge = new ArmBadge {this, ui->autoButton};
 
   // solo per le prove (NBM_TEST_GUI + NBM_CALLARM_DEMO=<CALL>): a 10 s scrive il nominativo nel campo DX e arma con il
   // tasto destro; NBM_CALLARM_DEMO_PNG=<prefisso> fotografa la finestra armata, il fumetto e, a 16 s, dopo una sua
@@ -102,6 +156,32 @@ void MainWindow::nbmCallArmSetup ()
               LOG_INFO ("Prova aggancio: TX spenta, stato " << int (m_nbmCallArm.state ())
                         << " armato " << (m_nbmCallArm.armed () ? "si" : "no"));
               if (!png.isEmpty ()) QTimer::singleShot (1000, this, [this, png] {grab ().save (png + QStringLiteral ("-attesa.png"));});
+            });
+        });
+      // a 22 s: nuova decodifica, chiamata, poi tanti periodi senza risposta (orologio dell'aggancio spostato in avanti di
+      // un ciclo TX+RX alla volta, nessuna TX vera in mezzo): allo scadere del watchdog TX spenta e di nuovo in attesa
+      QTimer::singleShot (22000, this, [this, call, png] {
+          auto const now = QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hhmmss"));
+          nbmCallArmCollect (DecodedText {QStringLiteral ("%1 -15  0.1 1500 ~  CQ DX %2 JN70").arg (now, call)});
+          nbmCallArmComplete ();
+          LOG_INFO ("Prova aggancio: seconda chiamata, stato " << int (m_nbmCallArm.state ()) << ", Abilita TX " << (m_auto ? "si" : "no"));
+          qint64 const cycle = qint64 (2000.0 * (m_TRperiod > 0 ? m_TRperiod : 15.0));
+          int n = 0;
+          while (m_nbmCallArm.state () == nbm::CallArmState::Calling && m_auto && n < 500)
+            {
+              s_nbmCallArmDemoShiftMs += cycle;
+              ++n;
+              nbmCallArmComplete ();
+            }
+          s_nbmCallArmDemoShiftMs = 0;
+          LOG_INFO ("Prova aggancio: watchdog dopo " << n << " cicli simulati (massimo "
+                    << nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod) << "), stato " << int (m_nbmCallArm.state ())
+                    << " armato " << (m_nbmCallArm.armed () ? "si" : "no") << ", Abilita TX " << (m_auto ? "si" : "no"));
+          QTimer::singleShot (1200, this, [this, png] {
+              if (!png.isEmpty ()) grab ().save (png + QStringLiteral ("-watchdog.png"));
+              emit ui->autoButton->customContextMenuRequested (ui->autoButton->rect ().center ());   // secondo tasto destro
+              LOG_INFO ("Prova aggancio: secondo tasto destro, armato " << (m_nbmCallArm.armed () ? "si" : "no"));
+              if (!png.isEmpty ()) QTimer::singleShot (1000, this, [this, png] {grab ().save (png + QStringLiteral ("-disarmato.png"));});
             });
         });
     }
@@ -150,7 +230,7 @@ void MainWindow::nbmCallArmComplete ()
   bool const withTarget = nbm::CallArm::sameCall (m_hisCall, target);
   bool const pastCall = m_QSOProgress != CALLING && m_QSOProgress != REPLYING;
   nbm::CallArmContext c;
-  c.nowMs = QDateTime::currentMSecsSinceEpoch ();
+  c.nowMs = QDateTime::currentMSecsSinceEpoch () + s_nbmCallArmDemoShiftMs;
   c.trPeriod = m_TRperiod > 0 ? m_TRperiod : 15.0;
   c.watchdogMinutes = m_config.watchdog ();
   c.txEnabled = m_auto;
@@ -248,6 +328,7 @@ void MainWindow::nbmCallArmDecorate ()
         : tr ("QSO with %1").arg (call);
       m_nbmCallArmLabel.setText (QLatin1Char (' ') + text + QLatin1Char (' '));
       m_nbmCallArmLabel.setVisible (true);
+      if (s_nbmCallArmBadge) {s_nbmCallArmBadge->setText (text); s_nbmCallArmBadge->place ();}
       tip += QStringLiteral ("\n\n▶ ")
         + tr ("Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is "
               "prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer "
@@ -257,6 +338,7 @@ void MainWindow::nbmCallArmDecorate ()
   else
     {
       m_nbmCallArmLabel.setVisible (false);
+      if (s_nbmCallArmBadge) {s_nbmCallArmBadge->clear (); s_nbmCallArmBadge->hide ();}
       if (m_nbmCallArmFrame) m_nbmCallArmFrame->hide ();
       tip += QStringLiteral ("\n\n▶ ")
         + tr ("Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.");
