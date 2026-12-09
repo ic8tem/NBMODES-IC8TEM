@@ -172,6 +172,8 @@ NBMODES offers a **rigctld server** (127.0.0.1:4532) and a **TCI server** (ws://
 
 As in WSJT-X. In addition, the Status card has an input level indicator and reports missing audio. The **Vol RX** and **Vol TX** volumes are in the row of big buttons; the dB value can be typed by hand.
 
+Next to Vol TX the **Power** slider (0–100 %) appears only if the radio, connected via CAT through Hamlib, lets NBMODES read and change the RF power. When the radio is opened NBMODES reads the power and shows it; it changes it only when you move the slider (one command when the slider stops) and then reads back the value the radio actually took. With radios that do not offer it (or with CAT «None», OmniRig, TCI) the slider stays hidden.
+
 ## General: auto-sequence
 
 - **TX watchdog**: minutes of transmission without intervention after which TX stops. The same value is also in the main window.

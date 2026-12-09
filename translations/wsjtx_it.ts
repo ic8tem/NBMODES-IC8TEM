@@ -24936,6 +24936,24 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
 </context>
 <context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>Potenza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>Potenza RF della radio via CAT. NBMODES la cambia solo quando muovi questo cursore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>Potenza RF della radio</translation>
+    </message>
+</context>
+<context>
     <name>nbm::DecoderBench</name>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>

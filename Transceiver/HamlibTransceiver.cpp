@@ -667,6 +667,11 @@ int HamlibTransceiver::do_start ()
   m_->set_vfo_works_ = true;
   do_pwr_ &= (!m_->is_dummy_ && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_LEVEL) && (rig_get_caps_int (m_->model_, RIG_CAPS_HAS_GET_LEVEL) & RIG_LEVEL_RFPOWER_METER_WATTS) == RIG_LEVEL_RFPOWER_METER_WATTS);
   do_swr_ &= (!m_->is_dummy_ && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_LEVEL) && (rig_get_caps_int (m_->model_, RIG_CAPS_HAS_GET_LEVEL) & RIG_LEVEL_SWR) == RIG_LEVEL_SWR);
+  // NBMODES (voce 47): il cursore Potenza c'e' solo se la radio legge e scrive RIG_LEVEL_RFPOWER.
+  // Qui non si legge ne' si scrive nulla: la lettura arriva con query_rf_power.
+  rf_power_ok_ = !m_->is_dummy_ && !m_->ptt_only_
+    && rig_has_get_level (m_->rig_.data (), RIG_LEVEL_RFPOWER)
+    && rig_has_set_level (m_->rig_.data (), RIG_LEVEL_RFPOWER);
 
   // the Net rigctl back end promises all functions work but we must
   // test get_vfo as it determines our strategy for Icom rigs
@@ -891,6 +896,7 @@ int HamlibTransceiver::do_start ()
 
 void HamlibTransceiver::do_stop ()
 {
+  rf_power_ok_ = false;
   if (m_->is_dummy_ && !m_->ptt_only_)
     {
       rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_frequency_);
@@ -1196,6 +1202,49 @@ void HamlibTransceiver::set_agc_off ()
     CAT_INFO ("AGC spento via CAT (RIG_LEVEL_AGC = OFF)");
   else
     CAT_WARNING ("AGC spento via CAT non riuscito: " << rigerror (rc));
+}
+
+// NBMODES (voce 47): potenza RF in percento (RIG_LEVEL_RFPOWER di Hamlib, 0.0-1.0). Si legge su
+// richiesta (all'apertura della radio) e si scrive solo quando l'operatore muove il cursore.
+void HamlibTransceiver::query_rf_power ()
+{
+  if (!rf_power_ok_ || !m_->rig_)
+    {
+      Q_EMIT rf_power_level (false, 0);
+      return;
+    }
+  value_t v;
+  v.f = 0.f;
+  auto const rc = rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_RFPOWER, &v);
+  if (RIG_OK != rc)
+    {
+      CAT_WARNING ("Potenza RF: lettura non riuscita, cursore nascosto: " << rigerror (rc));
+      rf_power_ok_ = false;
+      Q_EMIT rf_power_level (false, 0);
+      return;
+    }
+  auto const percent = std::max (0, std::min (100, static_cast<int> (std::lround (v.f * 100.f))));
+  CAT_TRACE ("rig_get_level RFPOWER=" << v.f << " (" << percent << "%)");
+  Q_EMIT rf_power_level (true, percent);
+}
+
+void HamlibTransceiver::set_rf_power (int percent)
+{
+  if (!rf_power_ok_ || !m_->rig_)
+    {
+      CAT_WARNING ("Potenza RF: la radio non accetta il comando via CAT");
+      Q_EMIT rf_power_level (false, 0);
+      return;
+    }
+  percent = std::max (0, std::min (100, percent));
+  value_t v;
+  v.f = percent / 100.f;
+  auto const rc = rig_set_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_RFPOWER, v);
+  if (RIG_OK == rc)
+    CAT_INFO ("Potenza RF impostata via CAT dall'operatore: " << percent << "%");
+  else
+    CAT_WARNING ("Potenza RF via CAT non riuscita: " << rigerror (rc));
+  query_rf_power ();   // il cursore mostra quello che la radio ha davvero preso
 }
 
 void HamlibTransceiver::do_poll ()

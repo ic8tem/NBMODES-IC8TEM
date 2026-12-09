@@ -173,6 +173,8 @@ NBMODES offre un **server rigctld** (127.0.0.1:4532) e un **server TCI** (ws://1
 
 Come in WSJT-X. In più, nella scheda Stato una spia indica il livello di ingresso e la mancanza di audio. I volumi **Vol RX** e **Vol TX** sono nella fila dei pulsanti grandi; il valore in dB si può scrivere a mano.
 
+Accanto a Vol TX compare il cursore **Potenza** (0–100 %) solo se la radio, collegata via CAT con Hamlib, permette di leggere e cambiare la potenza RF. All’apertura della radio NBMODES legge la potenza e la mostra; la cambia soltanto quando muovi il cursore (un solo comando quando il cursore si ferma) e poi rilegge il valore preso davvero dalla radio. Con le radio che non la offrono (o con CAT «None», OmniRig, TCI) il cursore resta nascosto.
+
 ## Generale: auto-sequenza
 
 - **Watchdog TX**: minuti di trasmissione senza intervento dopo i quali la TX si ferma. Lo stesso valore è anche nella finestra principale.

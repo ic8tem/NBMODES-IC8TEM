@@ -131,6 +131,7 @@
 #include "Radio.hpp"
 #include "Network/DecodedTime.hpp"
 #include "Logger.hpp"
+#include "NbmRfPowerControl.hpp"   // voce 47: cursore Potenza via CAT
 #include "NbmPskHeard.hpp"
 #include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
@@ -2354,6 +2355,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     txGrp->addWidget (ui->label);
     txGrp->addWidget (ui->outAttenuation);
     txGrp->addWidget (txSpin);
+    // NBMODES-IC8TEM (voce 47): cursore Potenza (potenza RF via CAT), visibile solo se la radio la offre
+    txGrp->addSpacing (6);
+    nbm::addRfPowerControl (txGrp, qso, &m_config);
     volRow->addLayout (txGrp);
     mk.volTxGrp = txGrp;
     // in colonna i cursori partono tutti dalla stessa linea: etichette larghe quanto la piu' lunga

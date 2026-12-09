@@ -282,7 +282,7 @@ e, dove serve, sul PC vecchio).
 | 42 | R8 QMAP/MAP65 con I/Q TCI — stima del tracker: settimane | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
-| 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
+| 47 | ~~Slider di potenza via CAT~~ FATTA 9/12 (ramo locale `v47-potenza`): cursore «Potenza» accanto a Vol TX, solo se la radio offre RIG_LEVEL_RFPOWER; da collaudare con IC-7300/7610/9700 | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
 | 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
@@ -1223,6 +1223,19 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Rischi**: comando che cambia la potenza della radio: provarlo su IC-7300/7610/9700 prima di spedire.
 - **Prova**: `tests/unit/common/test_hamlib_transceiver.cpp` con una radio finta (rig 1 di Hamlib), senza PTT.
 - **Dimensione**: media.
+- **FATTA 9/12 (ramo locale `v47-potenza`)**: slot `query_rf_power` / `set_rf_power` e segnale
+  `rf_power_level (disponibile, percento)` in `Transceiver.hpp`, inoltrati da `EmulateSplitTransceiver` e
+  `TxInhibitTransceiver`; `HamlibTransceiver` li offre solo se la radio legge e scrive `RIG_LEVEL_RFPOWER`
+  (mai con CAT «None», OmniRig, DX Lab, HRD, TCI: restano «non disponibile»). `Configuration` chiede una sola
+  lettura appena la radio va in linea (nessuna scrittura) e nasconde il cursore alla chiusura;
+  `Configuration::transceiver_rf_power` parte solo dal cursore. Cursore «Potenza» 0-100 % in
+  `widgets/NbmRfPowerControl.*` accanto a Vol TX (una riga in `mainwindow_nbmlayout.cpp`): un comando quando il
+  cursore si ferma (300 ms), poi rilettura del valore preso dalla radio. QtTest
+  `rfPowerIsReadAndWrittenOnlyOnRequest` con la radio finta (nessuna scrittura all'apertura ne' nel polling, 40 % →
+  0,40, fuori scala → 100 %, senza RFPOWER in scrittura → nascosto, nessun PTT). Cattura a vista:
+  `NBM_RFPOWER_DEMO=60 NBM_GRAB=<file.png> nbmodes --test-mode --rig-name=laytest-v47`. Manuali it/en e
+  `wsjtx_it.ts` aggiornati (le altre 19 lingue restano da tradurre: 3 stringhe in `nbm::RfPowerControl`).
+  **Da collaudare con la radio vera** (IC-7300/7610/9700) prima di spedire.
 
 ### 48. Benchmark WAV di fine progetto
 - **Fonte**: «verificare che le decodifiche riportate siano corrette e quante ne prendono in più altri decoder … Da fare

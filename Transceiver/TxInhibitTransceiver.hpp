@@ -32,6 +32,8 @@ public:
   void receive_stop_reason (JttyReceiveReason reason) override
   { wrapped_->receive_stop_reason (reason); }
   void set_agc_off () override { wrapped_->set_agc_off (); }
+  void query_rf_power () override { wrapped_->query_rf_power (); }
+  void set_rf_power (int percent) override { wrapped_->set_rf_power (percent); }
   void requestContinuousReceiveDrain (quint64 requestId) override
   { wrapped_->requestContinuousReceiveDrain (requestId); }
 

@@ -286,6 +286,12 @@ public:
   Q_SLOT virtual void receive_stop_reason (JttyReceiveReason) {}
   // NBMODES (G11): spegne l'AGC della radio (modi meteor scatter); predefinito: non supportato
   Q_SLOT virtual void set_agc_off () {}
+  // NBMODES (voce 47): potenza RF 0-100 % via CAT. query_rf_power legge e risponde con
+  // rf_power_level; set_rf_power la cambia (solo su richiesta dell'operatore) e rilegge.
+  // Di serie la radio non la offre: available = false.
+  Q_SLOT virtual void query_rf_power () { Q_EMIT rf_power_level (false, 0); }
+  Q_SLOT virtual void set_rf_power (int /* percent */) { Q_EMIT rf_power_level (false, 0); }
+  Q_SIGNAL void rf_power_level (bool available, int percent) const;
 
   // rig audio data transfer  w3sz tci
   Q_SIGNAL void tci_mod_active (bool);
