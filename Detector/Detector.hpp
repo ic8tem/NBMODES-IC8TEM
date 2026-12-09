@@ -58,7 +58,7 @@ protected:
 
 private:
   void clear ();		// discard buffer contents
-  void resetPeriodBuffer ();
+  void resetPeriodBuffer (bool periodAligned = false);
 
   unsigned m_frameRate;
   double   m_period;

@@ -25,6 +25,10 @@ struct ReceiveAudioBlock
   int periodFrames;
   std::vector<short> samples;
   std::shared_ptr<ReceiveAudioSourceState const> source;
+  // IC8TEM-Claude (9/12, voce 55): il periodo e' cominciato al cambio di periodo dell'orologio
+  // (non a meta' periodo dopo Monitor, cambio di modo o di scheda): solo cosi' i suoi campioni
+  // sono al loro posto e, se ne mancano pochi in coda, si puo' decodificarlo lo stesso.
+  bool periodAligned = false;
   int end () const { return start + int (samples.size ()); }
   int sourceFrames () const { return source ? source->frames : 0; }
 };
@@ -59,8 +63,9 @@ public:
     if (frames > dirtyEnd_) dirtyEnd_ = frames;
   }
 
-  void reset (double period)
+  void reset (double period, bool periodAligned = false)
   {
+    periodAligned_ = periodAligned;
     source_->epoch = receiveAudioEpochCounter ().fetch_add (1) + 1;
     capturedEnd_ = 0;
     auto const capacity = sizeof data_->d2 / sizeof data_->d2[0];
@@ -86,6 +91,7 @@ public:
                                     int (period * RX_SAMPLE_RATE));
     block->samples.assign (data_->d2 + capturedEnd_, data_->d2 + end);
     block->source = source_;
+    block->periodAligned = periodAligned_;
     capturedEnd_ = end;
     return block;
   }
@@ -95,6 +101,7 @@ private:
   std::shared_ptr<ReceiveAudioSourceState> source_;
   int capturedEnd_ = 0;
   int dirtyEnd_ = 0;     // fin dove d2 puo' contenere audio vecchio
+  bool periodAligned_ = false;   // voce 55: periodo nato al cambio di periodo dell'orologio
 };
 
 // GUI-owned assembly. Reject obsolete periods (their timestamps and settings

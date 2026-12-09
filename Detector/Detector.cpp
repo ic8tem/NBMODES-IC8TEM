@@ -220,9 +220,9 @@ void Detector::clear ()
   resetPeriodBuffer ();
 }
 
-void Detector::resetPeriodBuffer ()
+void Detector::resetPeriodBuffer (bool periodAligned)
 {
-  m_receiveAudioProducer.reset (m_period);
+  m_receiveAudioProducer.reset (m_period, periodAligned);
   m_bufferPos = 0;
 }
 
@@ -258,7 +258,7 @@ qint64 Detector::writeData (char const * data, qint64 maxSize)
         return maxSize;
       }
     if(!continuous && m_last_period_offset_ms >= 0 && mstr < m_last_period_offset_ms) {
-      resetPeriodBuffer ();
+      resetPeriodBuffer (true);   // voce 55: periodo nuovo allineato all'orologio
     }
     m_last_period_offset_ms = mstr;
     if (continuous) continuousNotify = m_jttyPublisher.begin (now_ms);

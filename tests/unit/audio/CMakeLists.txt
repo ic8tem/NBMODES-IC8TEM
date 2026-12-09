@@ -39,6 +39,11 @@ add_executable (test_rx_audio_buffer_policy test_rx_audio_buffer_policy.cpp)
 target_link_libraries (test_rx_audio_buffer_policy Qt5::Test)
 add_test (NAME test_rx_audio_buffer_policy COMMAND test_rx_audio_buffer_policy)
 
+# IC8TEM-Claude (9/12, voce 55): decodifica lo stesso con pochi blocchi audio mancanti
+add_executable (test_short_period_decode_policy test_short_period_decode_policy.cpp)
+target_link_libraries (test_short_period_decode_policy Qt5::Test)
+add_test (NAME test_short_period_decode_policy COMMAND test_short_period_decode_policy)
+
 add_executable (test_tx_request test_tx_request.cpp)
 target_link_libraries (test_tx_request Qt5::Test)
 add_test (NAME test_tx_request COMMAND test_tx_request)
@@ -128,6 +133,7 @@ set (receive_handoff_scenarios
     queued_prefix_without_reuse
     handoff_rejects_gaps_and_disk_stale_work
     queued_period_must_retain_identity
+    period_boundary_marks_blocks_aligned
     reference_input_packetization
     echo_metadata_vs_append
     echo_metadata_vs_reset

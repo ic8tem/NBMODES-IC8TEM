@@ -1895,6 +1895,17 @@ private:
   void nbmReconnectTick ();                   // chiamata dal controllo del riquadro Stato (ogni 500 ms)
   void nbmCatReconnectStart (QString const& reason);
   void nbmCatReconnectDone ();
+  // IC8TEM-Claude (9/12, voce 55, come JTDX): decodifica lo stesso il periodo FT8/FT4 a cui mancano
+  // pochi blocchi audio (fino a 6 su 52), riempiendoli di silenzio. Dati del periodo in ricezione:
+  bool m_nbmEpochAligned {false};             // cominciato al cambio di periodo dell'orologio
+  QString m_nbmEpochMode;                     // modo e periodo T/R con cui e' cominciato
+  double m_nbmEpochTRperiod {0.0};
+  qint64 m_nbmEpochPeriodIndex {-1};          // numero del periodo (ms dal 1970 / durata del periodo)
+  quint64 m_nbmShortDecodedEpoch {0};         // periodo gia' decodificato con blocchi mancanti
+  bool m_nbmShortPeriodDecoding {false};      // in corso: niente decodifiche anticipate ne' fase tardiva
+  qint64 m_nbmDecodeClockShiftMs {0};         // orologio della decodifica riportato al periodo finito
+  bool nbmTryShortPeriodDecode ();
+  qint64 nbmDecodeClockMs () const;
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
