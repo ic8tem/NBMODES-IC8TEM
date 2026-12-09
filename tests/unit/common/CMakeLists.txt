@@ -108,7 +108,6 @@ add_executable (test_displaytext
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskValidate.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
-  ${CMAKE_SOURCE_DIR}/widgets/NbmTheme.cpp   # nbm::isSmallScreen, usato da Configuration (dalla 1.3.25)
   ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp   # nbm::msPrioriMark (voce 23), usato da displaytext.cpp
 )
 target_link_libraries (test_displaytext wsjt_qt wsjt_fort_common Qt5::Test)
