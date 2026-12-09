@@ -1559,6 +1559,7 @@ private:
   std::vector<DecodedText> m_nbmCallArmLines;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
+  nbm::CallArmTexts m_nbmCallArmTexts;   // voce 89: scritta e fumetto dell aggancio, rifatti solo se cambia lo stato
   nbm::HuntSettings m_nbmHunt;
   bool m_nbmHuntOn {false};
   QPushButton * m_nbmHuntBtn {nullptr};

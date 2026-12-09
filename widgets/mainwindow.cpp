@@ -18161,9 +18161,12 @@ void MainWindow::check_button_color()
         && AutoRespondPolicy::None != autoRespondPolicy()) {
         autoButtonToolTip += "\nA direct caller may replace a pending CQ or QRZ.";
     }
-    ui->autoButton->setToolTip(autoButtonToolTip);
+    // IC8TEM-Claude (9/12, voce 89): il fumetto ha gia' in coda quello dell'aggancio (voce 90): un solo setToolTip,
+    // e solo se cambia (prima due per giro di guiUpdate, ogni 100 ms); la descrizione accessibile resta quella base
+    if (ui->autoButton->toolTip() != autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ())
+      ui->autoButton->setToolTip(autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ());
     ui->DX_Call_Button->setAccessibleDescription(ui->DX_Call_Button->toolTip());
-    ui->autoButton->setAccessibleDescription(ui->autoButton->toolTip());
+    ui->autoButton->setAccessibleDescription(autoButtonToolTip);
     if (m_config.alternate_erase_button()) {
         ui->EraseButton->setToolTip("Left-click to erase left window.\n"
                                     "Right-click to erase right window.");

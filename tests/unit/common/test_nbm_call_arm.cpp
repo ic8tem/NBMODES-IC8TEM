@@ -8,6 +8,7 @@ using nbm::CallArm;
 using nbm::CallArmAction;
 using nbm::CallArmContext;
 using nbm::CallArmState;
+using nbm::CallArmTexts;
 
 namespace
 {
@@ -30,6 +31,32 @@ class TestNbmCallArm : public QObject
   Q_OBJECT
 
 private slots:
+  // voce 89: scritta e fumetto rifatti solo al cambio di stato sono uguali a quelli rifatti a ogni giro (prima)
+  void textsOnlyOnChange ()
+  {
+    struct Step {bool armed; CallArmState state; QString call; int cycles; int max;};
+    QList<Step> const steps {
+      {false, CallArmState::Off, {}, 0, 0}, {false, CallArmState::Off, {}, 0, 0},
+      {true, CallArmState::Waiting, "K1ABC", 0, 4}, {true, CallArmState::Waiting, "K1ABC", 0, 4},
+      {true, CallArmState::Calling, "K1ABC", 1, 4}, {true, CallArmState::Calling, "K1ABC", 1, 4},
+      {true, CallArmState::Calling, "K1ABC", 2, 4}, {true, CallArmState::Calling, "K1ABC", 2, 6},
+      {true, CallArmState::InQso, "K1ABC", 2, 6}, {true, CallArmState::Waiting, "JA1ZZZ", 0, 6},
+      {false, CallArmState::Off, {}, 0, 0}, {true, CallArmState::Waiting, "JA1ZZZ", 0, 6}};
+    CallArmTexts cached;
+    int changes = 0;
+    for (auto const& s : steps)
+      {
+        changes += cached.update (s.armed, s.state, s.call, s.cycles, s.max);
+        QString text, tip;
+        CallArmTexts::compute (s.armed, s.state, s.call, s.cycles, s.max, text, tip);   // come a ogni giro, prima
+        QCOMPARE (cached.text (), text);
+        QCOMPARE (cached.tipSuffix (), tip);
+        QVERIFY (tip.startsWith (QStringLiteral ("\n\n▶ ")));
+      }
+    QCOMPARE (changes, 9);   // 12 giri, 3 senza cambi
+    QCOMPARE (cached.text (), QStringLiteral ("Waiting for JA1ZZZ"));
+  }
+
   void armAndDisarm ()
   {
     CallArm a;
