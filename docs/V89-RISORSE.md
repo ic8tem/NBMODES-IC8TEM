@@ -277,11 +277,25 @@ primo uso (calloc, allineati a 64 byte, mai liberati perché i piani FFTW tengon
   decodificati da `nbm_ms_ndecode` compilato prima e dopo: 167 righe (103 decodifiche), file uguali byte per
   byte. Usando un modo MS i buffer tornano solo per i thread che lavorano.
 
-### Altri blocchi grossi rimasti (proposte, non fatte)
+### Onda TX e JT65 di MSHV (commit b31ff9f83 e 119f9bca7 sul ramo v89-voci)
 
-- `foxcom_` (common Fortran di `lib/ft8/foxgen.f90`, onda TX del Fox): 55 MB in `.bss`, impegnati a ogni
-  avvio anche senza Fox. Andrebbe allocata al primo uso; tocca Fortran e il C++ che la legge: da fare con cura.
-- `ca_65` e `rfilt_65` (`mshv/HvDecoderMs/decoderjt65.cpp`): 10 MB, stesso difetto di `.data`; stessa correzione.
+- `foxcom_`: l'onda TX precalcolata (55 MB in `.bss`, usata da Fox, SuperFox, Multi Answer, FT4, CW e modi
+  MS) ora si alloca alla prima trasmissione (`lib/nbm_foxwave.f90`, calloc, mai liberata). Prova: libreria
+  Fortran vecchia e nuova, foxgen con 1-5 slot e 3 onde SuperFox: 4.964.352 campioni uguali byte per byte.
+- `ca_65`/`rfilt_65` di MSHV (10 MB, stesso difetto di `.data`): allocati al primo uso; servono solo a JT65 di
+  MSHV, che NBMODES non usa. Prova: 80 WAV dei modi MSHV 0-9, uscita uguale byte per byte.
+
+| exe | nbmodes.exe su disco | `.data` | `.bss` | privata a riposo (FT8 / Q65) |
+|---|---|---|---|---|
+| 1.7.0 | 420 MB | 359 MB | 78 MB | 615 / 611 MB |
+| + e1cf38392 (MSHV FFT) | 73 MB | 12,6 MB | 78 MB | 282 / 279 MB |
+| + 119f9bca7 e b31ff9f83 | **62 MB** | **1,8 MB** | **20,7 MB** | **215 / 214 MB** |
+
+CPU a riposo 0,2 %, finestra p99 0,9-1,2 ms (40 s per prova). Alla prima trasmissione l'onda torna (55 MB
+impegnati, toccati solo i campioni scritti).
+
+### Ancora da valutare
+
 - Riserva di heap di 512 MB nel collegamento (`-Wl,--heap,0x20000000`, CMakeLists.txt:1417): solo spazio di
   indirizzi riservato, non impegnato: non pesa, si può lasciare.
 - Il resto dell'exe (`.text` 19 MB, risorse Qt 25 MB in sola lettura) è condiviso e non conta come privato.
