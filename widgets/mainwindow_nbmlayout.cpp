@@ -24,6 +24,7 @@
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
+#include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
@@ -1908,7 +1909,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
       auto * callsTick = new QTimer {calls};
       callsTick->setInterval (250);
-      connect (callsTick, &QTimer::timeout, this, [this, calls, act, shown] {
+      // IC8TEM-Claude (9/12, voce 89): il timer gira solo con la voce accesa (di serie e' spenta: prima girava
+      // 4 volte al secondo per niente); spegnendola si aggiorna un'ultima volta, che svuota e nasconde come prima
+      auto const callsUpdate = [this, calls, act, shown] {
           QList<nbm::CallsMeEntry> now;
           if (act->isChecked ())
             now = nbm::callsMeLastPeriod (ui->decodedTextBrowser->nbmCallsMe ().entries (),
@@ -1937,8 +1940,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           *shown = now;
           if (calls->text () != html) calls->setText (html);
           if (calls->isHidden ()) calls->show ();
-        });
-      callsTick->start ();
+        };
+      nbm::runWhileChecked (act, callsTick, callsUpdate);
     }
     info->addWidget (per);
     auto * tick = new QTimer {this};
