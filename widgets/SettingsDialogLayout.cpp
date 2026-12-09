@@ -1,5 +1,7 @@
 #include "SettingsDialogLayout.hpp"
 
+#include <algorithm>
+
 #include <QAbstractSpinBox>
 #include <QApplication>
 #include <QComboBox>
@@ -10,7 +12,12 @@
 #include <QDialog>
 #include <QEvent>
 #include <QFrame>
+#include <QFormLayout>
+#include <QHash>
+#include <QSet>
 #include <QHeaderView>
+#include <QLabel>
+#include <QResizeEvent>
 #include <QLayout>
 #include <QList>
 #include <QObject>
@@ -137,6 +144,198 @@ namespace
 
     return nullptr;
   }
+
+  // IC8TEM-Claude (9/12, voce 39 G5): ridisposizione automatica alla larghezza. Quando la pagina e' piu'
+  // stretta del suo contenuto (schermo 1366x768: Generale › Comportamento vuole ~1370 px) i riquadri a griglia
+  // passano a meno colonne e la pagina scorre solo in verticale. Ogni riga della griglia originale resta una
+  // riga (o va a capo su piu' righe), le caselle tengono l'ordine di lettura riga per riga; un'etichetta resta
+  // accanto al suo campo. In «Dettagli Stazione» Nominativo, Locatore e Regione IARU vanno uno per riga. Con spazio a sufficienza
+  // tutto torna esattamente come nel .ui. Nessuna impostazione cambia, cambia solo il posto sullo schermo.
+  class GridReflow final : public QObject
+  {
+  public:
+    GridReflow (QScrollArea * area, Ui::configuration_dialog const& ui)
+      : QObject {area}
+      , area_ {area}
+      , station_ {ui.station_group_box}
+      , station_row_ {ui.horizontalLayout_14}
+    {
+      area->viewport ()->installEventFilter (this);
+    }
+
+    // torna alla disposizione del .ui (per misurare la misura preferita della finestra), poi si rifa' da sola
+    void restoreAndSchedule ()
+    {
+      for (auto it = grids_.begin (); it != grids_.end (); ++it)
+        if (it.key () && unchanged (it.key (), it.value ())) arrange (it.key (), it.value (), it.value ().cols);
+      placeRegion (false);
+      schedule ();
+    }
+
+    void schedule ()
+    {
+      if (pending_) return;
+      pending_ = true;
+      QTimer::singleShot (0, this, [this] {pending_ = false; update ();});
+    }
+
+  protected:
+    bool eventFilter (QObject * watched, QEvent * event) override
+    {
+      if (event->type () == QEvent::Resize && area_ && watched == area_->viewport ()) schedule ();
+      return QObject::eventFilter (watched, event);
+    }
+
+  private:
+    struct Cell
+    {
+      QLayoutItem * item;
+      int row, column, row_span, column_span;
+    };
+    struct Grid
+    {
+      QList<Cell> cells;
+      QVector<int> stretch;
+      int cols {0};
+      int current {0};
+    };
+
+    // altro codice delle Impostazioni toglie o aggiunge caselle alle griglie anche dopo l'avvio (removeWidget
+    // cancella l'elemento): se la griglia non ha piu' esattamente gli elementi ricordati si rilegge com'e' ora.
+    // Si confrontano solo gli indirizzi, senza mai usare un elemento che potrebbe non esistere piu'.
+    bool unchanged (QGridLayout * grid, Grid const& g) const
+    {
+      if (grid->count () != g.cells.size ()) return false;
+      QSet<QLayoutItem *> now;
+      for (int i = 0; i < grid->count (); ++i) now.insert (grid->itemAt (i));
+      for (auto const& cell : g.cells) if (!now.contains (cell.item)) return false;
+      return true;
+    }
+
+    void record (QGridLayout * grid)
+    {
+      auto const known = grids_.constFind (grid);
+      if (known != grids_.constEnd () && unchanged (grid, known.value ())) return;
+      grids_.remove (grid);
+      Grid g;
+      for (int i = 0; i < grid->count (); ++i)
+        {
+          int r, col, rs, cs;
+          grid->getItemPosition (i, &r, &col, &rs, &cs);
+          g.cells << Cell {grid->itemAt (i), r, col, rs, cs};
+          g.cols = qMax (g.cols, col + cs);
+        }
+      std::stable_sort (g.cells.begin (), g.cells.end (), [] (Cell const& a, Cell const& b) {
+          return a.row != b.row ? a.row < b.row : a.column < b.column;
+        });
+      for (int i = 0; i < grid->columnCount (); ++i) g.stretch << grid->columnStretch (i);
+      g.current = g.cols;
+      grids_.insert (grid, g);
+    }
+
+    // takeAt toglie il genitore ai layout annidati: si rimettono con addLayout, che glielo ridà
+    static void put (QGridLayout * grid, QLayoutItem * item, int row, int column, int row_span, int column_span)
+    {
+      if (auto * layout = item->layout ()) grid->addLayout (layout, row, column, row_span, column_span);
+      else grid->addItem (item, row, column, row_span, column_span);
+    }
+
+    static bool isLabel (QLayoutItem * item)
+    {
+      return item && item->widget () && qobject_cast<QLabel *> (item->widget ());
+    }
+
+    void arrange (QGridLayout * grid, Grid& g, int cols)
+    {
+      if (g.current == cols) return;
+      while (grid->count ()) grid->takeAt (0);
+      if (cols >= g.cols)
+        {
+          for (auto const& cell : g.cells) put (grid, cell.item, cell.row, cell.column, cell.row_span, cell.column_span);
+          for (int i = 0; i < g.stretch.size (); ++i) grid->setColumnStretch (i, g.stretch[i]);
+        }
+      else
+        {
+          int out_row = 0;
+          int col = 0;
+          int source_row = g.cells.isEmpty () ? 0 : g.cells.first ().row;
+          QLayoutItem * previous = nullptr;
+          for (auto const& cell : g.cells)
+            {
+              if (cell.row != source_row)   // nuova riga del .ui: nuova riga anche qui
+                {
+                  if (col > 0) ++out_row;
+                  col = 0;
+                  previous = nullptr;
+                  source_row = cell.row;
+                }
+              if (cell.item->isEmpty ())   // nascosto: non occupa posto
+                {
+                  put (grid, cell.item, out_row, 0, 1, 1);
+                  continue;
+                }
+              int span = qMin (cell.column_span, cols);
+              if (col + span > cols)
+                {
+                  if (col > 0 && col < cols && isLabel (previous)) span = cols - col;   // il campo resta accanto all'etichetta
+                  else {++out_row; col = 0;}
+                }
+              put (grid, cell.item, out_row, col, 1, span);
+              col += span;
+              previous = cell.item;
+            }
+          for (int i = 0; i < qMax (grid->columnCount (), g.stretch.size ()); ++i) grid->setColumnStretch (i, i < cols ? 1 : 0);
+        }
+      g.current = cols;
+      grid->invalidate ();
+    }
+
+    // senza spostare layout (cambiare genitore a un QFormLayout non e' sicuro): la riga Nominativo / Locatore /
+    // Regione IARU passa da orizzontale a verticale, cosi' la Regione IARU va a capo su una riga sua
+    void placeRegion (bool own_row)
+    {
+      if (!station_row_ || own_row == region_own_row_) return;
+      station_row_->setDirection (own_row ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
+      region_own_row_ = own_row;
+    }
+
+    void update ()
+    {
+      if (!area_ || !area_->widget () || !area_->isVisible ()) return;   // nascosta: la larghezza non e' quella vera
+      auto * content = area_->widget ();
+      auto * layout = content->layout ();
+      if (!layout) return;
+      auto const margins = layout->contentsMargins ();
+      int const available = area_->viewport ()->width () - margins.left () - margins.right ();
+      if (available <= 0) return;
+      for (auto * group : content->findChildren<QGroupBox *> ())
+        {
+          auto * grid = qobject_cast<QGridLayout *> (group->layout ());
+          if (!grid || group->parentWidget () != content) continue;
+          record (grid);
+          auto& g = grids_[grid];
+          for (int cols = g.cols; cols >= 1; --cols)
+            {
+              arrange (grid, g, cols);
+              if (group->minimumSizeHint ().width () <= available) break;
+            }
+        }
+      if (station_)
+        {
+          placeRegion (false);
+          station_->layout ()->invalidate ();
+          if (station_->minimumSizeHint ().width () > available) placeRegion (true);
+        }
+      layout->invalidate ();
+    }
+
+    QPointer<QScrollArea> area_;
+    QPointer<QGroupBox> station_;
+    QPointer<QHBoxLayout> station_row_;
+    bool region_own_row_ {false};
+    bool pending_ {false};
+    QHash<QGridLayout *, Grid> grids_;
+  };
 
   QScrollArea * createScrollArea (QWidget * page, QWidget * content)
   {
@@ -287,6 +486,14 @@ void SettingsDialogLayout::install (Ui::configuration_dialog const& ui)
     }
   if (auto * ok = ui.configuration_dialog_button_box->button (QDialogButtonBox::Ok)) ok->setProperty ("nbmAccent", true);
 
+  // IC8TEM-Claude (9/12, voce 39 G5): pagina Generale (la sola piu' larga di 1366 px) a colonne secondo la larghezza
+  if (auto * general = findPageScrollArea (ui.general_tab))
+    {
+      bool present = false;
+      for (auto * object : general->children ()) present = present || dynamic_cast<GridReflow *> (object);
+      if (!present) new GridReflow {general, ui};
+    }
+
   keepOneTableRowVisible (ui.frequencies_table_view);
   keepOneTableRowVisible (ui.stations_table_view);
   forwardWheelEvents (ui.highlighting_list_view->viewport (),
@@ -357,6 +564,10 @@ QSize SettingsDialogLayout::preferredWindowSize (QDialog& dialog,
                                                  Ui::configuration_dialog const& ui)
 {
   dialog.ensurePolished ();
+  // IC8TEM-Claude (9/12, voce 39 G5): si misura sulla disposizione del .ui; le griglie si rifanno dopo, alla misura vera
+  // GridReflow non ha Q_OBJECT: findChildren<GridReflow *> darebbe tutti gli oggetti, si sceglie con dynamic_cast
+  for (auto * object : dialog.findChildren<QObject *> ())
+    if (auto * reflow = dynamic_cast<GridReflow *> (object)) reflow->restoreAndSchedule ();
   dialog.layout ()->activate ();
   auto required_size = dialog.sizeHint ();
   auto * selected_page = ui.configuration_tabs->currentWidget ();

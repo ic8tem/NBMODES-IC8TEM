@@ -1163,8 +1163,10 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   col segno del Display MS, OK col colore d'accento; margini di pagina 9/10 px e 9 px ai lati dentro i riquadri. Nessuna
   impostazione tolta o spostata, chiavi salvate invariate. Foto (1350x720 = spazio utile di 1366x768, temi Chiaro e
   Notte): `NBM_TEST_GUI` + `NBM_SETTINGS_DEMO=<linguetta>` + `NBM_SETTINGS_GRAB=<file.png>` + `NBM_SETTINGS_W/H`, script
-  `NBMODES-build/run-v39-test.sh`. **Resta**: a 1366 la Generale scorre di lato perche' il riquadro Comportamento
-  (4 colonne di caselle) vuole 1368 px, gia' cosi' prima; stringerlo vuol dire spostare caselle: da decidere con IC8TEM.
+  `NBMODES-build/run-v39-test.sh`. Ridisposizione automatica alla larghezza (`GridReflow`, pagina Generale):
+  se la pagina e' piu' stretta del contenuto i riquadri a griglia passano a meno colonne (ogni riga del .ui resta
+  una riga o va a capo, ordine di lettura invariato, etichetta accanto al campo) e Nominativo/Locatore/Regione IARU
+  vanno uno per riga; con spazio sufficiente torna esattamente il .ui. A 1350x720 niente barra orizzontale.
 - **Dove intervenire**: `Configuration.ui`, `Configuration.cpp`.
 - **Rischi**: dialogo grande, legato a #14 (adattamento al contenuto) e agli schermi piccoli.
 - **Dimensione**: lunga.
