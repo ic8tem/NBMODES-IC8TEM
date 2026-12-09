@@ -203,6 +203,44 @@
 
 namespace
 {
+  // IC8TEM-Claude (9/12, voce 14: in tedesco «Locatoren und DXCC…» tagliato a mezzo schermo): la fascia in alto
+  // della vista compatta si adatta alla larghezza. Se non ci sta: prima spazi stretti fra i comandi, poi la
+  // scritta corta del pulsante Locatori e DXCC (la scritta intera resta nel suggerimento)
+  class NbmCompactBarFit final : public QObject
+  {
+  public:
+    NbmCompactBarFit (QWidget * bar, QHBoxLayout * layout, QPushButton * grid, QString full, QString shortText)
+      : QObject {bar}, bar_ {bar}, layout_ {layout}, grid_ {grid}, full_ {std::move (full)}, short_ {std::move (shortText)}
+    {
+      bar->installEventFilter (this);
+    }
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::Resize || e->type () == QEvent::Show || e->type () == QEvent::LayoutRequest) fit ();
+      return false;
+    }
+  private:
+    void fit ()
+    {
+      if (busy_ || !grid_) return;
+      busy_ = true;
+      int const w = bar_->width ();
+      layout_->setSpacing (10);
+      grid_->setText (full_);
+      if (layout_->sizeHint ().width () > w) layout_->setSpacing (4);
+      if (layout_->sizeHint ().width () > w) grid_->setText (short_);
+      busy_ = false;
+    }
+    QWidget * bar_;
+    QHBoxLayout * layout_;
+    QPointer<QPushButton> grid_;
+    QString full_, short_;
+    bool busy_ {false};
+  };
+}
+
+namespace
+{
   // IC8TEM-Claude (4/12, risorse): stato della misura di un chiamante (verboso, finestra, allarme). Chiave
   // (pid, creazione): un pid riusato da un processo nuovo non eredita la lettura del vecchio. Tempi su orologio
   // monotono (nbm::monoMs), non sull'ora del PC che la sincronizzazione può spostare
@@ -5487,6 +5525,7 @@ void MainWindow::nbmBuildCompact ()
       gw->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactGrid {padding: 4px 8px;}"));
       connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
       l->addWidget (gw);
+      new NbmCompactBarFit {bar, l, gw, gw->text (), tr ("DXCC…")};   // scritta corta se la fascia e' stretta
     }
   }
   l->addStretch (1);
