@@ -9579,6 +9579,16 @@ finns redan i CALL3.TXT, vill du ersätta det?</translation>
         <translation>CQ: Min dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Flera svar på mitt CQ: först ett nytt DXCC, sedan ett nytt DXCC på detta band, sedan en signal som ännu inte körts på detta band; vid lika den mest avlägsna stationen. Med Multi Answer påslaget fungerar det som «CQ: Första».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>

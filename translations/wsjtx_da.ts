@@ -15031,6 +15031,16 @@ oven i WSPR-delbåndene.</translation>
         <translation>CQ: Min. dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Flere svar på mit CQ: først et nyt DXCC, derefter et nyt DXCC på dette bånd, derefter et kaldesignal, der endnu ikke er kørt på dette bånd; ved lighed den fjerneste station. Med Multi Answer slået til virker det som «CQ: Første».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>

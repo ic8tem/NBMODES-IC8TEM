@@ -1789,6 +1789,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->respondComboBox->setItemData (ui->respondComboBox->count () - 1,
       tr ("Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First."),
       Qt::ToolTipRole);
+  ui->respondComboBox->setMaxVisibleItems (ui->respondComboBox->count ());   // voce 4: tutte le voci insieme, senza scorrere
   // solo per le prove (NBM_TEST_GUI + NBM_CQ_MENU_DEMO=<png>): a 15 s sceglie «CQ: DXCC+Dist», apre il menu e lo
   // fotografa in <png>, poi mostra il fumetto della voce e lo fotografa in <png senza .png>-fumetto.png
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CQ_MENU_DEMO"))

@@ -428,7 +428,8 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   Esito 9/12: compilato in `wsjtx-build-v4`; test_auto_respond_priority, _period, _scoring passati; nbmodes.exe
   parte con `avvia-prova.sh` (--test-mode, laytest-v4). Prova a vista con la foto interna (NBM_TEST_GUI +
   NBM_CQ_MENU_DEMO=<png>: sceglie la voce, fotografa il menu aperto e il fumetto), in italiano e in tedesco: voce
-  e fumetto tradotti. Foto nella cartella delle note della sessione (v4-risposte/).
+  e fumetto tradotti. Foto nella cartella delle note della sessione (v4-risposte/). Il menu mostra tutte le voci
+  senza scorrere (setMaxVisibleItems). Voce e fumetto tradotti in tutte le 22 lingue (lrelease-qt5 senza errori).
 
 ### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
 - **Decisione di IC8TEM**: «Registrazione del QSO quando parte il mio RR73 (come il Fox)».

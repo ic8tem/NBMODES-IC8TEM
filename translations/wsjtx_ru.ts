@@ -9353,6 +9353,16 @@ WSJT-X не работает в режиме Fox
         <translation>CQ: мин. dB</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+Dist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation>Несколько ответов на мой CQ: сначала новый DXCC, затем новый на этом диапазоне DXCC, затем позывной, ещё не сработанный на этом диапазоне; при равенстве самая дальняя станция. При включённом Multi Answer работает как «CQ: первый».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
