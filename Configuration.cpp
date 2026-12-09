@@ -990,6 +990,8 @@ private:
   Q_SIGNAL void receive_discontinuity (JttyReceiveReason) const;
   Q_SIGNAL void receive_stop_reason (JttyReceiveReason) const;
   Q_SIGNAL void agc_off () const;
+  Q_SIGNAL void rf_power_query () const;          // NBMODES (voce 47)
+  Q_SIGNAL void rf_power_set (int percent) const; // NBMODES (voce 47)
   Q_SIGNAL void receive_drain (quint64 requestId) const;
 
   PerformanceTrace::Phase construction_trace_;
@@ -1146,6 +1148,7 @@ private:
   QString tci_ports_[2];   // NBMODES-IC8TEM: indirizzo di TCI-client1 e TCI-client2
   int tci_client_index (QString const& rig) const {return rig.endsWith ('2') ? 1 : 0;}
   bool rig_active_;
+  bool rf_power_asked_ {false};   // NBMODES (voce 47): potenza RF gia' letta dopo l'apertura della radio
   bool tx_inhibit_active_ {false};
   bool tx_inhibit_status_forwarded_ {false};
   quint64 tx_inhibit_generation_ {0};
@@ -1861,6 +1864,12 @@ void Configuration::transceiver_receive_context (quint64 context)
 void Configuration::transceiver_agc_off ()
 {
   Q_EMIT m_->agc_off ();
+}
+
+// NBMODES (voce 47): potenza RF via CAT, chiamata solo dal cursore Potenza mosso dall'operatore
+void Configuration::transceiver_rf_power (int percent)
+{
+  if (m_->rig_active_) Q_EMIT m_->rf_power_set (percent);
 }
 
 void Configuration::transceiver_receive_stop_reason (JttyReceiveReason reason)
@@ -8573,6 +8582,13 @@ bool Configuration::impl::open_rig (bool force)
                                        rig.get (), &Transceiver::receive_stop_reason);
           rig_connections_ << connect (this, &Configuration::impl::agc_off,
                                        rig.get (), &Transceiver::set_agc_off);
+          rig_connections_ << connect (this, &Configuration::impl::rf_power_query,
+                                       rig.get (), &Transceiver::query_rf_power);
+          rig_connections_ << connect (this, &Configuration::impl::rf_power_set,
+                                       rig.get (), &Transceiver::set_rf_power);
+          rig_connections_ << connect (rig.get (), &Transceiver::rf_power_level,
+                                       self_, &Configuration::transceiver_rf_power_level);
+          rf_power_asked_ = false;
           rig_connections_ << connect (this, &Configuration::impl::receive_drain,
                                        rig.get (), &Transceiver::requestContinuousReceiveDrain);
 
@@ -8606,6 +8622,12 @@ bool Configuration::impl::open_rig (bool force)
           rig_connections_ << connect (rig.get (), &Transceiver::update, this,
             [this, frequency_generation] (TransceiverState const& state, unsigned sequence) {
               if (frequency_generation == frequency_adapter_.generation ()) handle_transceiver_update (state, sequence);
+              // NBMODES (voce 47): appena la radio e' in linea si legge una volta la potenza RF (nessuna scrittura)
+              if (state.online () && !rf_power_asked_)
+                {
+                  rf_power_asked_ = true;
+                  Q_EMIT rf_power_query ();
+                }
             });
           rig_connections_ << connect (rig.get (), &Transceiver::frequency_result, this,
             [this, frequency_generation] (RigFrequency::Result const& result) {
@@ -9215,6 +9237,7 @@ void Configuration::impl::close_rig (bool failed)
           disconnect (connection);
         }
       rig_connections_.clear ();
+      Q_EMIT self_->transceiver_rf_power_level (false, 0);   // NBMODES (voce 47): cursore Potenza nascosto
     }
   mark_rig_offline ();
   // Frequency owners must record an interrupted request before mode yield cancels it.

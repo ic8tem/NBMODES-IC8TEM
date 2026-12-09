@@ -177,6 +177,8 @@ namespace
     std::vector<vfo_t> frequency_targets;
     std::vector<setting_t> level_queries;
     int wattmeter_result = RIG_OK;
+    float rf_power = 0.75f;               // voce 47: RIG_LEVEL_RFPOWER della radio finta
+    std::vector<float> rf_power_writes;   // voce 47: ogni rig_set_level RFPOWER ricevuto
     int vfo_queries = 0;
     int ptt_on_count = 0;
     int mode_at_ptt_result = -RIG_EIO;
@@ -278,6 +280,81 @@ private:
       QVERIFY (QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection));
     QCOMPARE (fixture.state.power (), 0u);
     QCOMPARE (fixture.state.swr (), 0u);
+  }
+
+  // NBMODES (voce 47): potenza RF via CAT con la radio finta di Hamlib (nessuna radio vera, nessun PTT).
+  // Si legge solo su richiesta, si scrive solo con set_rf_power; senza RIG_LEVEL_RFPOWER il cursore sparisce.
+  Q_SLOT void rfPowerIsReadAndWrittenOnlyOnRequest_data ()
+  {
+    QTest::addColumn<bool> ("settable");
+    QTest::newRow ("rfpower") << true;
+    QTest::newRow ("no-rfpower-set") << false;
+  }
+
+  Q_SLOT void rfPowerIsReadAndWrittenOnlyOnRequest ()
+  {
+    QFETCH (bool, settable);
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.has_get_level = RIG_LEVEL_RFPOWER;
+    fixture.caps.has_set_level = settable ? RIG_LEVEL_RFPOWER : RIG_LEVEL_NONE;
+    fixture.caps.get_level = [] (RIG * rig, vfo_t vfo, setting_t level, value_t * value) -> int
+      {
+        auto& self = *RigFixture::active;
+        self.level_queries.push_back (level);
+        if (level == RIG_LEVEL_RFPOWER)
+          {
+            value->f = self.rf_power;
+            return RIG_OK;
+          }
+        return self.original.get_level (rig, vfo, level, value);
+      };
+    fixture.caps.set_level = [] (RIG * rig, vfo_t vfo, setting_t level, value_t value) -> int
+      {
+        auto& self = *RigFixture::active;
+        if (level == RIG_LEVEL_RFPOWER)
+          {
+            self.rf_power_writes.push_back (value.f);
+            self.rf_power = value.f;
+            return RIG_OK;
+          }
+        return self.original.set_level (rig, vfo, level, value);
+      };
+    QVector<QPair<bool, int>> levels;
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QObject::connect (fixture.transceiver.get (), &Transceiver::rf_power_level,
+                      [&] (bool available, int percent) { levels.append ({available, percent}); });
+    fixture.establish_split ();
+    for (int poll = 0; poll != 3; ++poll)
+      QVERIFY (QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection));
+    // aprire la radio e interrogarla non tocca mai la potenza
+    QVERIFY (fixture.rf_power_writes.empty ());
+    QVERIFY (std::find (fixture.level_queries.begin (), fixture.level_queries.end (), RIG_LEVEL_RFPOWER)
+             == fixture.level_queries.end ());
+    QVERIFY (levels.isEmpty ());
+
+    static_cast<Transceiver *> (fixture.transceiver.get ())->query_rf_power ();
+    QCOMPARE (levels.size (), 1);
+    QCOMPARE (levels.last ().first, settable);
+    QCOMPARE (levels.last ().second, settable ? 75 : 0);
+    QVERIFY (fixture.rf_power_writes.empty ());
+
+    static_cast<Transceiver *> (fixture.transceiver.get ())->set_rf_power (40);
+    QCOMPARE (levels.last ().first, settable);
+    if (settable)
+      {
+        QCOMPARE (fixture.rf_power_writes.size (), std::size_t {1});
+        QCOMPARE (fixture.rf_power_writes.front (), 0.40f);
+        QCOMPARE (levels.last ().second, 40);
+        static_cast<Transceiver *> (fixture.transceiver.get ())->set_rf_power (250);   // fuori scala: si ferma a 100 %
+        QCOMPARE (fixture.rf_power_writes.back (), 1.0f);
+        QCOMPARE (levels.last ().second, 100);
+      }
+    else
+      QVERIFY (fixture.rf_power_writes.empty ());
+    QCOMPARE (fixture.ptt_on_count, 0);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
   }
 
   Q_SLOT void quantizedReadbackUsesNegotiatedResolution_data ()

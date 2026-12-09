@@ -35,12 +35,15 @@ private:
 
   void do_poll () override;
   void set_agc_off () override;
+  void query_rf_power () override;
+  void set_rf_power (int percent) override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   bool mode_readback_expected () const override;
 
   bool ptt_on_ = false;
   bool do_pwr_ = false;
   bool do_swr_ = false;
+  bool rf_power_ok_ = false;   // NBMODES (voce 47): radio aperta che legge e scrive RIG_LEVEL_RFPOWER
 
   class impl;
   pimpl<impl> m_;

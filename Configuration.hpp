@@ -510,6 +510,7 @@ public:
   Q_SLOT void transceiver_receive_context (quint64);
   Q_SLOT void transceiver_receive_stop_reason (JttyReceiveReason);
   Q_SLOT void transceiver_agc_off ();   // NBMODES (G11)
+  Q_SLOT void transceiver_rf_power (int percent);   // NBMODES (voce 47): potenza RF 0-100 % via CAT
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);
 
@@ -582,6 +583,8 @@ public:
 
   // signals a change in one of the TransceiverState members
   Q_SIGNAL void transceiver_update (Transceiver::TransceiverState const&) const;
+  // NBMODES (voce 47): potenza RF letta dalla radio; available = false se la radio non la offre via CAT
+  Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;
