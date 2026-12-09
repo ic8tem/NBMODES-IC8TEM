@@ -193,6 +193,15 @@ namespace nbm
       };
     bool const changed = key (config) != key (config_);
     config_ = config;
+    // IC8TEM-Claude (9/12, QO-100): all'accensione si riparte dall'ultima correzione salvata
+    qoOn_ = config_.value ("qo100").toBool ();
+    if (qoOn_ && !qoWasOn_)
+      {
+        qoDrift_ = config_.value ("qo100DriftHz", 0.0).toDouble ();
+        qoFilter_.reset (qoDrift_);
+      }
+    if (!qoOn_) qoDrift_ = 0;
+    qoWasOn_ = qoOn_;
     applyNoiseBlanker ();
     // la sorgente audio e' gia' partita (scheda o SDR): se cambia il motore la si riavvia
     if (changed && lastSink_)
@@ -216,7 +225,7 @@ namespace nbm
   void SdrAudioInput::applyDial ()
   {
     if (!backend_) return;
-    double const ifHz = dialRf_ - config_.value ("loOffsetHz").toDouble ();
+    double const ifHz = dialRf_ - lo ();
     QMutexLocker lock {&mutex_};
     if (backend_->name () == "ic7610" && dialRf_ > 0)
       {
@@ -226,14 +235,28 @@ namespace nbm
       }
     if (channel_) channel_->setDial (ifHz);
     bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
-    double const if2pre = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
+    double const if2pre = config_.value ("ch2DialHz").toDouble () - lo ();
     // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali
     if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
       channel_->setCenter (backend_->centerHz ());
+    // IC8TEM-Claude (9/12, QO-100): se il campionamento basta, il centro va tra il dial e il beacon PSK, cosi' lo
+    // spettro li vede tutti e due e la correzione dell'LNB si misura mentre si ascolta il segmento digitale
+    if (qoOn_ && channel_ && dialRf_ > 0)
+      {
+        double const fs = backend_->sampleRate ();
+        double const ifBeacon = config_.value ("qo100BeaconHz", double (nbm::qo100::kBeaconPsk)).toDouble () - lo ();
+        double const c = backend_->centerHz ();
+        bool const both = std::abs (ifHz - c) < 0.45 * fs && std::abs (ifBeacon - c) < 0.45 * fs;
+        if (!both && std::abs (ifHz - ifBeacon) + 40000.0 < 0.85 * fs && backend_->setCenterHz ((ifHz + ifBeacon) / 2.0))
+          {
+            channel_->setCenter (backend_->centerHz ());
+            LOG_INFO ("QO-100: centro dell'SDR " << qint64 (backend_->centerHz ()) << " Hz (dial e beacon insieme)");
+          }
+      }
     if (channel_) channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
     // popup 7: il secondo canale segue la frequenza della radio (stessa frequenza da due fonti)
     bool const follow = config_.value ("ch2FollowDial").toBool ();
-    double const if2 = (follow ? dialRf_ : config_.value ("ch2DialHz").toDouble ()) - config_.value ("loOffsetHz").toDouble ();
+    double const if2 = (follow ? dialRf_ : config_.value ("ch2DialHz").toDouble ()) - lo ();
     if (config_.value ("ch2Enabled").toBool () && (follow ? dialRf_ > 0 : config_.value ("ch2DialHz").toDouble () > 0))
       {
         if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2});
@@ -259,7 +282,7 @@ namespace nbm
         pendingWide_.assign (wd.size (), {});
         for (auto const& v : wd)
           wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
-                                             v.toDouble () - config_.value ("loOffsetHz").toDouble ()});
+                                             v.toDouble () - lo ()});
         int out = 0;
         for (auto const& w : wide_) if (!w->inBand ()) ++out;
         if (!wd.isEmpty ()) LOG_INFO ("SDR: " << wd.size () << " canali a banda larga, fuori banda " << out);
@@ -318,6 +341,16 @@ namespace nbm
         QElapsedTimer pt;
         pt.start ();
         QMutexLocker lock {&mutex_};
+        if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
+          {
+            if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
+            for (int i = 0; i < n; ++i)
+              {
+                qoRing_[qoPos_] = x[i];
+                qoPos_ = (qoPos_ + 1) & (qoRing_.size () - 1);
+              }
+            qoFill_ = std::min (qoRing_.size (), qoFill_ + size_t (n));
+          }
         if (suspended_ || (!channel_ && !channel2_ && wide_.empty ())) return;
         if (nb_)                                   // voce 50: impulsi tolti prima di ogni canale
           {
@@ -368,7 +401,7 @@ namespace nbm
       QMutexLocker lock {&mutex_};
       if (main)
         channel_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
-                                       dialRf_ - config_.value ("loOffsetHz").toDouble ()});
+                                       dialRf_ - lo ()});
       pending_.clear ();
       suspended_ = false;
     }
@@ -419,8 +452,77 @@ namespace nbm
     wideDials_.clear ();
   }
 
+  double SdrAudioInput::lo () const
+  {
+    return config_.value ("loOffsetHz").toDouble () + (qoOn_ ? qoDrift_ : 0.0);
+  }
+
+  void SdrAudioInput::resetQo100Drift ()
+  {
+    qoDrift_ = 0;
+    qoFilter_.reset (0);
+    LOG_INFO ("QO-100: correzione del beacon azzerata");
+    applyDial ();
+  }
+
+  // IC8TEM-Claude (9/12, QO-100): spettro dell'I/Q e misura del beacon PSK (deriva dell'LNB)
+  void SdrAudioInput::qo100Measure ()
+  {
+    if (!qoOn_ || !backend_) return;
+    qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+    if (now - qoLastMs_ < 250) return;
+    qoLastMs_ = now;
+    double const fs = backend_->sampleRate ();
+    if (fs <= 0) return;
+    size_t N = 4096;
+    while (N < (size_t (1) << 16) && fs / double (N) > 20.0) N <<= 1;   // bin di ~15-20 Hz
+    std::vector<std::complex<float>> x;
+    {
+      QMutexLocker lock {&mutex_};
+      size_t const want = std::min (qoFill_, N * 4);
+      if (want < N) return;
+      x.resize (want);
+      size_t const mask = qoRing_.size () - 1;
+      size_t start = (qoPos_ + qoRing_.size () - want) & mask;
+      for (size_t i = 0; i < want; ++i) x[i] = qoRing_[(start + i) & mask];
+    }
+    auto const p = nbm::qo100::powerSpectrum (x.data (), x.size (), N, 4);
+    if (p.empty ()) return;
+    double const binHz = fs / double (N);
+    double const loRaw = config_.value ("loOffsetHz").toDouble ();
+    double const freq0Rf = backend_->centerHz () - fs / 2.0 + loRaw;   // RF senza correzione
+    double const beacon = config_.value ("qo100BeaconHz", double (nbm::qo100::kBeaconPsk)).toDouble ();
+    double const search = config_.value ("qo100SearchHz", 25000.0).toDouble ();
+    auto const fix = nbm::qo100::findBeacon (p, freq0Rf, binHz, beacon, search);
+    bool const track = config_.value ("qo100Track", true).toBool ();
+    if (qoFilter_.add (fix) && track)
+      {
+        double const before = qoDrift_;
+        qoDrift_ = qoFilter_.value ();
+        if (std::abs (qoDrift_ - before) >= 1.0)
+          {
+            static qint64 lastLog = 0;
+            if (now - lastLog > 60000 || std::abs (qoDrift_ - before) > 500)
+              {
+                lastLog = now;
+                LOG_INFO ("QO-100: beacon a " << qint64 (fix.rfHz) << " Hz, deriva LNB " << qint64 (qoDrift_) << " Hz, S/N "
+                          << qRound (fix.snrDb) << " dB");
+              }
+            applyDial ();
+          }
+      }
+    QVector<float> db;
+    if (config_.value ("qo100Spectrum").toBool ())
+      {
+        db.resize (int (p.size ()));
+        for (size_t i = 0; i < p.size (); ++i) db[int (i)] = float (10.0 * std::log10 (std::max (1e-20, p[i])));
+      }
+    Q_EMIT qo100Update (db, freq0Rf, binHz, fix.found, fix.offsetHz, fix.snrDb, qoFilter_.locked (), fix.inBand, qoDrift_);
+  }
+
   void SdrAudioInput::pump ()
   {
+    qo100Measure ();
     std::vector<short> out, out2;
     {
       QMutexLocker lock {&mutex_};

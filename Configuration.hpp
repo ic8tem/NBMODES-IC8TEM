@@ -576,6 +576,12 @@ public:
   Q_SIGNAL void worked_before_status_changed () const;
   // IC8TEM-Claude (9/12, voce 18): bande mostrate cambiate in Impostazioni › Frequenze (NBM/HiddenBands)
   Q_SIGNAL void hidden_bands_changed () const;
+  // IC8TEM-Claude (9/12, QO-100): linguetta QO-100 salvata (NBM/Qo100/*, NBM/Sdr/*), pulsanti della linguetta
+  Q_SIGNAL void qo100_changed () const;
+  Q_SIGNAL void qo100_wide_view_requested () const;
+  Q_SIGNAL void qo100_reset_drift_requested () const;
+  // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)
+  void nbm_qo100_status (QVariantMap const&);
 
   //
   // These signals are emitted and reflect transceiver state changes

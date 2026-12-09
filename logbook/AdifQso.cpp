@@ -3,6 +3,15 @@
 #include <QDateTime>
 #include <QStringList>
 
+namespace
+{
+  // IC8TEM-Claude (9/12, QO-100): la banda «QO-100» della lista bande non e' ADIF (come Bands::adif)
+  QString adif_band (QString const& band)
+  {
+    return band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm") : band;
+  }
+}
+
 QString AdifQso::base_mode (QString const& mode)
 {
   return mode == "FT4" || mode == "FST4" || mode == "Q65" || mode == "JTTY"
@@ -61,7 +70,7 @@ QByteArray AdifQso::to_adif (QString const& hisCall, QString const& hisGrid, QSt
   append_field ("time_on", dateTimeOn.time ().toString ("hhmmss"));
   append_field ("qso_date_off", dateTimeOff.date ().toString ("yyyyMMdd"));
   append_field ("time_off", dateTimeOff.time ().toString ("hhmmss"));
-  append_field ("band", band);
+  append_field ("band", adif_band (band));   // IC8TEM-Claude (9/12): QO-100 non e' ADIF, va 3cm
   append_field ("freq", strDialFreq);
   append_field ("station_callsign", myCall);
   append_optional ("my_gridsquare", myGrid);
@@ -73,7 +82,7 @@ QByteArray AdifQso::to_adif (QString const& hisCall, QString const& hisGrid, QSt
   append_optional ("sat_name", satellite);
   append_optional ("sat_mode", satmode);
   append_optional ("freq_rx", freqRx);
-  append_optional ("band_rx", bandRx);   // IC8TEM-Claude (5/12, V9): LoTW, es. 3cm per QO-100
+  append_optional ("band_rx", adif_band (bandRx));   // IC8TEM-Claude (5/12, V9): LoTW, es. 3cm per QO-100
   if (xSent.size ())
     {
       auto words = xSent.split (' '

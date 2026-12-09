@@ -1168,6 +1168,12 @@ void MainWindow::on_pb13_clicked()
   requestBandButtonFrequency (2304065000, 2304065000, m_msk144_tr);
 }
 
+// IC8TEM-Claude (9/12, QO-100): trasponder a banda stretta, discesa 10489,540 (FT8 e FT4)
+void MainWindow::on_pbQO100_clicked()
+{
+  requestBandButtonFrequency (10489540000, 10489540000, m_msk144_tr);
+}
+
 void MainWindow::on_pb9_clicked()
 {
   requestBandButtonFrequency (3400065000, 3400065000, m_msk144_tr);

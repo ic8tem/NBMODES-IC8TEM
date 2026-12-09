@@ -28711,4 +28711,447 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>%1 nominativi — %2. Il precedente è in CALL3.bak.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::Qo100Page</name>
+    <message>
+        <source>Frequencies in use (updated while you change the dial or the LO)</source>
+        <translation>Frequenze in uso (si aggiornano mentre cambi il dial o il LO)</translation>
+    </message>
+    <message>
+        <source>Reception (downlink, dial)</source>
+        <translation>Ricezione (discesa, dial)</translation>
+    </message>
+    <message>
+        <source>At the SDR (feed)</source>
+        <translation>All&apos;SDR (illuminatore)</translation>
+    </message>
+    <message>
+        <source>PSK beacon</source>
+        <translation>Beacon PSK</translation>
+    </message>
+    <message>
+        <source>Transmission (uplink)</source>
+        <translation>Trasmissione (salita)</translation>
+    </message>
+    <message>
+        <source>To the radio via CAT</source>
+        <translation>Alla radio via CAT</translation>
+    </message>
+    <message>
+        <source>TX audio</source>
+        <translation>Audio TX</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Satellite</translation>
+    </message>
+    <message>
+        <source>Use QO-100 (narrowband transponder)</source>
+        <translation>Usa QO-100 (trasponder a banda stretta)</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 · %1</source>
+        <translation>FT8 e FT4 · %1</translation>
+    </message>
+    <message>
+        <source>FT8 only · %1</source>
+        <translation>solo FT8 · %1</translation>
+    </message>
+    <message>
+        <source>FT4 only · %1</source>
+        <translation>solo FT4 · %1</translation>
+    </message>
+    <message>
+        <source>Starting dial:</source>
+        <translation>Dial di partenza:</translation>
+    </message>
+    <message>
+        <source>downlink − 8089,500 MHz (fixed)</source>
+        <translation>discesa − 8089,500 MHz (fissa)</translation>
+    </message>
+    <message>
+        <source>TX conversion:</source>
+        <translation>Conversione TX:</translation>
+    </message>
+    <message>
+        <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
+        <translation>Oscillatore locale dell&apos;LNB sull&apos;illuminatore (di solito 9750 MHz). È lo stesso valore dell&apos;offset del transverter di Sorgente SDR in ricezione.</translation>
+    </message>
+    <message>
+        <source>LNB LO:</source>
+        <translation>LO dell&apos;LNB:</translation>
+    </message>
+    <message>
+        <source>external radio, via CAT (split)</source>
+        <translation>radio esterna, via CAT (split)</translation>
+    </message>
+    <message>
+        <source>Transmission:</source>
+        <translation>Trasmissione:</translation>
+    </message>
+    <message>
+        <source>The 2.4 GHz transverter is set as today in Frequencies › Station (13cm band).</source>
+        <translation>Il transverter dei 2,4 GHz si imposta come oggi in Frequenze › Stazione (banda 13cm).</translation>
+    </message>
+    <message>
+        <source>Beacon alignment</source>
+        <translation>Allineamento col beacon</translation>
+    </message>
+    <message>
+        <source>Continuous automatic lock to the PSK beacon %1</source>
+        <translation>Aggancio automatico continuo al beacon PSK %1</translation>
+    </message>
+    <message>
+        <source>Search within:</source>
+        <translation>Ricerca entro:</translation>
+    </message>
+    <message>
+        <source>Current correction:</source>
+        <translation>Correzione attuale:</translation>
+    </message>
+    <message>
+        <source>keep the last correction</source>
+        <translation>tieni l&apos;ultima correzione</translation>
+    </message>
+    <message>
+        <source>go back to zero</source>
+        <translation>torna a zero</translation>
+    </message>
+    <message>
+        <source>Without beacon:</source>
+        <translation>Senza beacon:</translation>
+    </message>
+    <message>
+        <source>Open the wide view…</source>
+        <translation>Apri la vista larga…</translation>
+    </message>
+    <message>
+        <source>Reset the correction</source>
+        <translation>Azzera la correzione</translation>
+    </message>
+    <message>
+        <source>Reception with the SDR (the same options as «SDR receive source…»)</source>
+        <translation>Ricezione con l&apos;SDR (le stesse opzioni di «Sorgente SDR in ricezione…»)</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>acceso</translation>
+    </message>
+    <message>
+        <source>Receive from the SDR:</source>
+        <translation>Ricevi dall&apos;SDR:</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR in rete (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>TCI I/Q</source>
+        <translation>I/Q via TCI</translation>
+    </message>
+    <message>
+        <source>I/Q sound card</source>
+        <translation>Scheda audio I/Q</translation>
+    </message>
+    <message>
+        <source>IC-7610 I/Q</source>
+        <translation>I/Q dell&apos;IC-7610</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>File WAV I/Q</translation>
+    </message>
+    <message>
+        <source>Engine:</source>
+        <translation>Motore:</translation>
+    </message>
+    <message>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <source>Device / file:</source>
+        <translation>Dispositivo / file:</translation>
+    </message>
+    <message>
+        <source>SDR source</source>
+        <translation>Sorgente SDR</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll)</source>
+        <translation>DLL (*.dll)</translation>
+    </message>
+    <message>
+        <source>Sample rate:</source>
+        <translation>Campionamento:</translation>
+    </message>
+    <message>
+        <source>Audio gain:</source>
+        <translation>Guadagno audio:</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>SDRplay LNA / GR:</source>
+        <translation>SDRplay LNA / GR:</translation>
+    </message>
+    <message>
+        <source>NB-smart (short pulses on the I/Q)</source>
+        <translation>NB-smart (impulsi brevi sull&apos;I/Q)</translation>
+    </message>
+    <message>
+        <source>Noise blanker:</source>
+        <translation>Noise blanker:</translation>
+    </message>
+    <message>
+        <source>SDR center:</source>
+        <translation>Centro dell&apos;SDR:</translation>
+    </message>
+    <message>
+        <source>QO-100 band · %1 list</source>
+        <translation>banda QO-100 · lista %1</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> e </translation>
+    </message>
+    <message>
+        <source>− LNB LO
+%1
+− drift %2
+→</source>
+        <translation>− LO dell&apos;LNB
+%1
+− deriva %2
+→</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>spento</translation>
+    </message>
+    <message>
+        <source>waiting for the SDR</source>
+        <translation>in attesa dell&apos;SDR</translation>
+    </message>
+    <message>
+        <source>outside the SDR band</source>
+        <translation>fuori dalla banda dell&apos;SDR</translation>
+    </message>
+    <message>
+        <source>locked</source>
+        <translation>agganciato</translation>
+    </message>
+    <message>
+        <source>searching</source>
+        <translation>cerco</translation>
+    </message>
+    <message>
+        <source>%1 · offset %2 · S/N %3 dB</source>
+        <translation>%1 · scarto %2 · S/N %3 dB</translation>
+    </message>
+    <message>
+        <source>= reception − 8089,500 MHz</source>
+        <translation>= ricezione − 8089,500 MHz</translation>
+    </message>
+    <message>
+        <source>13cm offset
+(Frequencies › Station)
+%1
+→</source>
+        <translation>offset 13cm
+(Frequenze › Stazione)
+%1
+→</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nessuno</translation>
+    </message>
+    <message>
+        <source>real TX %1</source>
+        <translation>TX reale %1</translation>
+    </message>
+    <message>
+        <source>%1 (on the SDR)</source>
+        <translation>%1 (sull&apos;SDR)</translation>
+    </message>
+    <message>
+        <source>follows the dial (%1 MHz)</source>
+        <translation>segue il dial (%1 MHz)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100View</name>
+    <message>
+        <source>QO-100 wide view (from the SDR)</source>
+        <translation>Vista larga QO-100 (dall&apos;SDR)</translation>
+    </message>
+    <message>
+        <source>Whole transponder</source>
+        <translation>Tutto il trasponder</translation>
+    </message>
+    <message>
+        <source>Digital segment</source>
+        <translation>Segmento digitale</translation>
+    </message>
+    <message>
+        <source>Around the beacon</source>
+        <translation>Attorno al beacon</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Azzera</translation>
+    </message>
+    <message>
+        <source>Reset the LNB correction</source>
+        <translation>Azzera la correzione dell&apos;LNB</translation>
+    </message>
+    <message>
+        <source>Click in the spectrum = move the RX dial there (only in the digital segment) · wheel = zoom · drag = scroll</source>
+        <translation>Clic nello spettro = sposta il dial RX lì (solo nel segmento digitale) · rotella = zoom · trascina = scorri</translation>
+    </message>
+    <message>
+        <source>Automatic lock to the beacon</source>
+        <translation>Aggancio automatico al beacon</translation>
+    </message>
+    <message>
+        <source>Beacon locked</source>
+        <translation>Beacon agganciato</translation>
+    </message>
+    <message>
+        <source>Waiting for the SDR</source>
+        <translation>In attesa dell&apos;SDR</translation>
+    </message>
+    <message>
+        <source>Beacon outside the SDR band</source>
+        <translation>Beacon fuori dalla banda dell&apos;SDR</translation>
+    </message>
+    <message>
+        <source>Searching for the beacon</source>
+        <translation>Cerco il beacon</translation>
+    </message>
+    <message>
+        <source>LNB offset %1</source>
+        <translation>Scarto LNB %1</translation>
+    </message>
+    <message>
+        <source>S/N %1 dB</source>
+        <translation>S/N %1 dB</translation>
+    </message>
+    <message>
+        <source>S/N —</source>
+        <translation>S/N —</translation>
+    </message>
+    <message>
+        <source>updated %1</source>
+        <translation>aggiornato %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Plot</name>
+    <message>
+        <source>digital segment</source>
+        <translation>segmento digitale</translation>
+    </message>
+    <message>
+        <source>CW beacon %1</source>
+        <translation>beacon CW %1</translation>
+    </message>
+    <message>
+        <source>beacon %1</source>
+        <translation>beacon %1</translation>
+    </message>
+    <message>
+        <source>PSK beacon %1</source>
+        <translation>beacon PSK %1</translation>
+    </message>
+    <message>
+        <source>measured %1 → %2</source>
+        <translation>misurato %1 → %2</translation>
+    </message>
+    <message>
+        <source>RX dial %1</source>
+        <translation>dial RX %1</translation>
+    </message>
+    <message>
+        <source>waterfall · last 60 s</source>
+        <translation>cascata · ultimi 60 s</translation>
+    </message>
+</context>
+<context>
+    <name>Configuration::impl</name>
+    <message>
+        <source>QO-100</source>
+        <translation>QO-100</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>QO-100 wide view</source>
+        <translation>Vista larga QO-100</translation>
+    </message>
+    <message>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>La vista larga ha bisogno della ricezione dall&apos;SDR: spunta «Usa QO-100» e «Ricevi dall&apos;SDR» in Impostazioni › QO-100.</translation>
+    </message>
+    <message>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <source>split off</source>
+        <translation>split spento</translation>
+    </message>
+    <message>
+        <source>Decoding:</source>
+        <translation>Decodifica:</translation>
+    </message>
+    <message>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <source>FT8 only</source>
+        <translation>solo FT8</translation>
+    </message>
+    <message>
+        <source>FT4 only</source>
+        <translation>solo FT4</translation>
+    </message>
+    <message>
+        <source>TX engine:</source>
+        <translation>Motore TX:</translation>
+    </message>
+    <message>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <source>TX here</source>
+        <translation>TX qui</translation>
+    </message>
+    <message>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>solo ascolto · doppio clic per trasmettere in %1</translation>
+    </message>
+    <message>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · radio %2</translation>
+    </message>
+    <message>
+        <source> · beacon %1</source>
+        <translation> · beacon %1</translation>
+    </message>
+</context>
 </TS>

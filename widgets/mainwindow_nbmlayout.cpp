@@ -1521,7 +1521,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   bars->adoptBandButtons ({
       {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12, ui->pb10},
       {ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70, ui->pb432, ui->pb902,
-       ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pb10G, ui->pb24G}
+       ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pbQO100, ui->pb10G, ui->pb24G}
     });
 
   // bande con l'unita', come nel bozzetto (160 m ... 70 cm, 23 cm, 3 cm)
@@ -1531,7 +1531,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {ui->pb20, "20 m"}, {ui->pb17, "17 m"}, {ui->pb15, "15 m"}, {ui->pb12, "12 m"}, {ui->pb10, "10 m"},
       {ui->pb8, "8 m"}, {ui->pb6, "6 m"}, {ui->pb50, "6 m"}, {ui->pb4, "4 m"}, {ui->pb2, "2 m"}, {ui->pb144, "2 m"},
       {ui->pb220, "1,25 m"}, {ui->pb70, "70 cm"}, {ui->pb432, "70 cm"}, {ui->pb902, "33 cm"}, {ui->pb23, "23 cm"},
-      {ui->pb13, "13 cm"}, {ui->pb9, "9 cm"}, {ui->pb5G, "6 cm"}, {ui->pb10G, "3 cm"}, {ui->pb24G, "1,25 cm"}};
+      {ui->pb13, "13 cm"}, {ui->pb9, "9 cm"}, {ui->pb5G, "6 cm"}, {ui->pbQO100, "QO-100"}, {ui->pb10G, "3 cm"}, {ui->pb24G, "1,25 cm"}};
     for (auto const& n : names)
       if (n.first)
         {
@@ -3631,7 +3631,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setToolTip (tr ("Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair."));
     connect (act, &QAction::triggered, this, &MainWindow::nbmCrossbandOpenDialog);
     ui->menuTools->addAction (act);
-    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false);});
+    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false); nbmQo100Setup ();});
   }
 
   // G2: finestra Spettro come nel bozzetto; i comandi di WSJT-X si riaprono da Vista
@@ -4053,7 +4053,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // pillole delle bande: il foglio di stile cambia col selezionato (grassetto), si rimisura
         for (auto * b : {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12,
                          ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
-                         ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pb10G, ui->pb24G})
+                         ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pbQO100, ui->pb10G, ui->pb24G})
           if (b && b->isVisible ()) nbmFitBandPill (b);
         // IC8TEM-Claude (4/12): in colonna le pillole delle bande tornano larghe come quelle dei modi
         if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->refreshSideWidths ();
@@ -4070,6 +4070,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 if (auto * v = dynamic_cast<NbmSliderValue *> (m_nbmRxAttenValue.data ())) v->refresh ();
               }
           }
+        nbmQo100Tick ();   // IC8TEM-Claude (9/12, QO-100)
         double const rf = double (m_operatingFrequency.rx ());
         if (rf > 0 && rf != m_nbmSdrDial)
           {
@@ -4722,7 +4723,7 @@ void MainWindow::nbmApplyTooltips ()
                         B {ui->pb8, "8 m (40 MHz)"}, B {ui->pb2, "2 m"}, B {ui->pb70, "70 cm"}, B {ui->pb23, "23 cm"},
                         B {ui->pb13, "13 cm"}, B {ui->pb9, "9 cm"}, B {ui->pb144, "2 m"}, B {ui->pb432, "70 cm"},
                         B {ui->pb50, "6 m"}, B {ui->pb220, "1.25 m"}, B {ui->pb902, "33 cm"}, B {ui->pb5G, "6 cm"},
-                        B {ui->pb10G, "3 cm"}, B {ui->pb24G, "1.2 cm"}})
+                        B {ui->pb10G, "3 cm"}, B {ui->pb24G, "1.2 cm"}, B {ui->pbQO100, "QO-100"}})
     tip (x.b, tr ("Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)").arg (QString::fromLatin1 (x.band)));
   tip (ui->tx1, tr ("Message 1: his call, my call and my locator"));
   tip (ui->tx2, tr ("Message 2: report"));
@@ -12471,6 +12472,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
       c["wideDials"] = wd;
     }
   if (c["ch2FollowDial"].toBool ()) {c["enabled"] = false; c["ch2Enabled"] = true;}   // popup 7: radio + SDR
+  nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "

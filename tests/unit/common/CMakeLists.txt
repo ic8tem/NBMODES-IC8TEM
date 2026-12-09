@@ -954,3 +954,10 @@ add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
 set_tests_properties (test_nbm_dxcc_alert PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+
+# IC8TEM-Claude (9/12, QO-100): catena, inseguitore del beacon, banda QO-100 nell'ADIF
+add_executable (test_nbm_qo100 test_nbm_qo100.cpp ${CMAKE_SOURCE_DIR}/logbook/AdifQso.cpp)
+target_include_directories (test_nbm_qo100 PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qo100 Qt5::Test)
+add_test (NAME test_nbm_qo100 COMMAND test_nbm_qo100)
+set_tests_properties (test_nbm_qo100 PROPERTIES TIMEOUT 30)

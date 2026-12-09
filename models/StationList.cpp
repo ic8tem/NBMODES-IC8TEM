@@ -241,8 +241,14 @@ auto StationList::impl::tx_offset (Frequency f) const -> FrequencyDelta
 {
   auto const& band = bands_->find (f);
   if (!band.isEmpty ())
-    for (auto const& s : stations_)
-      if (s.band_name_ == band) return s.effective_tx_offset ();
+    {
+      for (auto const& s : stations_)
+        if (s.band_name_ == band) return s.effective_tx_offset ();
+      // IC8TEM-Claude (9/12, QO-100): la banda QO-100 sta dentro i 3 cm: senza una riga sua vale quella dei 3cm
+      if (band == QLatin1String {"QO-100"})
+        for (auto const& s : stations_)
+          if (s.band_name_ == QLatin1String {"3cm"}) return s.effective_tx_offset ();
+    }
   return 0;
 }
 
@@ -260,6 +266,10 @@ auto StationList::impl::offset (Frequency f) const -> FrequencyDelta
               return stations_[i].offset_;
             }
         }
+      // IC8TEM-Claude (9/12, QO-100): senza una riga QO-100 vale l'offset dell'LNB scritto per i 3cm
+      if (band == QLatin1String {"QO-100"})
+        for (auto const& s : stations_)
+          if (s.band_name_ == QLatin1String {"3cm"}) return s.offset_;
     }
   return 0;                     // no offset
 }
