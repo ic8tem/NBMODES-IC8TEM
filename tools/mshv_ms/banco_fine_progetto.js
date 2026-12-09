@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// IC8TEM-Claude (9/12, voce 48): banco WAV di fine progetto. Genera WAV SIMULATI (mai registrazioni
+// IC8TEM-Claude (9/12, voce 48): banco WAV di fine progetto. Messaggi di prova solo con nominativi e locatori
+// inventati, sul modello degli esempi di WSJT-X (K1ABC, W9XYZ, EN37). Genera WAV SIMULATI (mai registrazioni
 // dell'operatore) a livelli scelti, li fa decodificare ai decodificatori di NBMODES e scrive per ogni modo
 // decodifiche vere, false e tempo. I WAV restano nella cartella di lavoro, FUORI dal repository.
 //
@@ -146,7 +147,7 @@ function msk144(livelli) {
 // ---- FSK441: nbm_ms_gen (generatore TX di MSHV, 1-3 meteore) -> nbm_ms_ndecode 2 ----
 function fsk441(ampiezze) {
   const base = path.join(WORK, 'fsk441');
-  const MSG = ['IC8TEM DL5WP 26', 'CQ IT9BDM JM78', 'DM5KM IC8TEM R27', 'OK1XYZ SP9ABC 37'];
+  const MSG = ['K1ABC W9XYZ 26', 'CQ K2DEF FN42', 'W9XYZ K1ABC R27', 'KA1ABC WA9XYZ 37'];
   for (const a of ampiezze) {
     const d = path.join(base, 'amp' + a);
     cleanDir(d);
@@ -182,9 +183,9 @@ function fsk441(ampiezze) {
 fs.mkdirSync(WORK, { recursive: true });
 const t0 = Date.now();
 if (MODI.includes('ft8')) ftx('ft8', 'ft8sim', '-8', '15', [-12, -16, -19, -21, -23, -60],
-  ['K1ABC W9XYZ EN37', 'CQ IT9BDM JM78', 'IC8TEM DL5WP -15', 'DM5KM IC8TEM R-21', 'OK1XYZ SP9ABC RR73']);
+  ['K1ABC W9XYZ EN37', 'CQ K2DEF FN42', 'K1ABC W9XYZ -15', 'W9XYZ K1ABC R-21', 'KA1ABC WA9XYZ RR73']);
 if (MODI.includes('ft4')) ftx('ft4', 'ft4sim', '-5', '7.5', [-10, -13, -15, -17, -19, -60],
-  ['CQ W9XYZ EN37', 'IC8TEM DL5WP -12', 'DM5KM IC8TEM R-15', 'OK1XYZ SP9ABC RR73', 'CQ IT9BDM JM78']);
+  ['CQ W9XYZ EN37', 'K1ABC W9XYZ -12', 'W9XYZ K1ABC R-15', 'KA1ABC WA9XYZ RR73', 'CQ K2DEF FN42']);
 if (MODI.includes('msk144')) msk144([-6, -4, -2, 0, 2, -60]);
 if (MODI.includes('fsk441')) fsk441([300, 600, 1000, 3000, 0]);
 
