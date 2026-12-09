@@ -82,9 +82,37 @@ private Q_SLOTS:
     for (auto const& gone : {"com_port_name=COM1", "default_rig_name=Icom IC-7300 (Hamlib)", "com_port_name2=COM3",
                              "net_rig_srv_port=127.0.0.1;4532", "default_out_dev=USB Audio CODEC"})
       QVERIFY2 (!out.contains (QString::fromLatin1 (gone)), gone);
-    for (auto const& safe : {"com_port_name=None", "com_port_name2=None", "default_rig_name=None"})
+    for (auto const& safe : {"com_port_name=None", "com_port_name2=None", "default_rig_name=None", "default_out_dev=None"})
       QVERIFY2 (out.count (QString::fromLatin1 (safe)) == 1, safe);
     QVERIFY (nbm::mshvSafeSettings ({}).contains ("com_port_name=None"));
+    QVERIFY (nbm::mshvSettingsAreSafe (out));
+    QVERIFY (nbm::mshvSettingsAreSafe (nbm::mshvSafeSettings ({})));
+    QVERIFY (nbm::mshvSettingsAreSafe (nbm::mshvSafeSettings ({"default_w=1209"})));   // file senza intestazione
+  }
+
+  // IC8TEM-Claude (9/12, voce 84): il controllo fatto sulla copia prima di avviarla
+  void mshv_copy_check_refuses_radio ()
+  {
+    QStringList const safe {"[ms_settings]", "com_port_name=None", "com_port_name2=None", "default_rig_name=None",
+                            "default_out_dev=None", "default_device_alsa=Microfono (USB Audio CODEC )"};
+    QVERIFY (nbm::mshvSettingsAreSafe (safe));
+    QString why;
+    for (auto const& bad : {"com_port_name=COM1", "com_port_name2=COM3", "default_rig_name=Icom LAN",
+                            "default_out_dev=Altoparlanti (USB Audio CODEC )", "net_rig_srv_port=127.0.0.1;4532"})
+      {
+        auto l = safe;
+        auto const key = QString::fromLatin1 (bad).section ('=', 0, 0);
+        for (auto & x : l) if (x.startsWith (key + '=')) x = QString::fromLatin1 (bad);
+        if (!l.contains (QString::fromLatin1 (bad))) l << QString::fromLatin1 (bad);
+        QVERIFY2 (!nbm::mshvSettingsAreSafe (l, &why), bad);
+      }
+    auto missing = safe;
+    missing.removeAll ("default_out_dev=None");               // senza la riga MSHV sceglierebbe da se' l'uscita
+    QVERIFY (!nbm::mshvSettingsAreSafe (missing, &why));
+    QCOMPARE (why, QString {"default_out_dev="});
+    auto twice = safe;
+    twice << "com_port_name=COM1";
+    QVERIFY (!nbm::mshvSettingsAreSafe (twice, &why));
     QVERIFY (nbm::mshvSkippedSettingsFiles ().contains ("ms_stinfonet"));
     QVERIFY (nbm::mshvSkippedSettingsFiles ().contains ("ms_pwrswr"));
   }

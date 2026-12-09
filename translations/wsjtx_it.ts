@@ -25630,6 +25630,11 @@ Il PTT passa dal CAT.</translation>
         <source>MSHV not found</source>
         <translation>MSHV non trovato</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmMshv.cpp" line="1"/>
+        <source>the copy could still reach the radio (%1)</source>
+        <translation>la copia potrebbe ancora arrivare alla radio (%1)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::JtdxCompanion</name>

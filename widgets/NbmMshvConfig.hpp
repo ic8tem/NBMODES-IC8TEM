@@ -2,8 +2,8 @@
 // IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «se riesci pure ad intercettare un mshv installato sul pc, puoi
 // studiare il modo per farlo partire sotto la voce "Prove e confronti" -> mshv in parallelo»). Parte pura di
 // nbm::MshvCompanion, provata da test_nbm_settings_keep_keys:
-//  - mshvSafeSettings: settings/ms_settings della copia, con porte CAT/PTT a None, radio None e senza le righe del
-//    server di rete della radio (net_rig_srv_port) e dell'uscita audio; ogni altra riga passa tale e quale;
+//  - mshvSafeSettings: settings/ms_settings della copia, con porte CAT/PTT a None, radio None, uscita audio None e senza la riga
+//    del server di rete della radio (net_rig_srv_port); ogni altra riga passa tale e quale;
 //  - mshvSkippedSettingsFiles: i file di settings/ che non si copiano (rete: spot, UDP/TCP, PSKReporter; misuratore
 //    di potenza/ROS collegato alla radio; LoTW): senza di loro MSHV parte con i suoi valori iniziali, tutti spenti;
 //  - mshvParseAllLine: una riga di AllTxtMonthly/ALL_AAAA_MM.TXT di MSHV
@@ -11,6 +11,7 @@
 #ifndef NBM_MSHV_CONFIG_HPP
 #define NBM_MSHV_CONFIG_HPP
 
+#include <QHash>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
@@ -25,7 +26,7 @@ namespace nbm
     bool written = false;
     auto writeOverrides = [&] {
       out << QStringLiteral ("com_port_name=None") << QStringLiteral ("com_port_name2=None")
-          << QStringLiteral ("default_rig_name=None");
+          << QStringLiteral ("default_rig_name=None") << QStringLiteral ("default_out_dev=None");
       written = true;
     };
     for (auto const& l : lines)
@@ -37,12 +38,36 @@ namespace nbm
       }
     if (!written)
       {
+        out.prepend (QStringLiteral ("default_out_dev=None"));
         out.prepend (QStringLiteral ("default_rig_name=None"));
         out.prepend (QStringLiteral ("com_port_name2=None"));
         out.prepend (QStringLiteral ("com_port_name=None"));
         out.prepend (QStringLiteral ("[ms_settings]"));
       }
     return out;
+  }
+
+  // IC8TEM-Claude (9/12, voce 84): controllo fatto sulla copia appena scritta, prima di avviarla. Se una riga potrebbe
+  // ancora portare MSHV alla radio (porta COM, radio, server di rete) o all'uscita audio, la copia non si avvia.
+  inline bool mshvSettingsAreSafe (QStringList const& lines, QString * why = nullptr)
+  {
+    QHash<QString, QString> v;
+    int count = 0;
+    for (auto const& l : lines)
+      {
+        if (l.startsWith ('[') || !l.contains ('=')) continue;
+        auto const key = l.section ('=', 0, 0).trimmed ();
+        if (v.contains (key) && (key.startsWith (QStringLiteral ("com_port_name")) || key.startsWith (QStringLiteral ("default_"))))
+          ++count;                                // una chiave doppia: MSHV potrebbe leggere l'altra
+        v.insert (key, l.section ('=', 1).trimmed ());
+      }
+    auto fail = [why] (QString const& w) {if (why) *why = w; return false;};
+    if (count) return fail (QStringLiteral ("duplicate keys"));
+    for (auto const& key : {QStringLiteral ("com_port_name"), QStringLiteral ("com_port_name2"), QStringLiteral ("default_rig_name"),
+                            QStringLiteral ("default_out_dev")})
+      if (v.value (key) != QStringLiteral ("None")) return fail (key + QStringLiteral ("=") + v.value (key));
+    if (v.contains (QStringLiteral ("net_rig_srv_port"))) return fail (QStringLiteral ("net_rig_srv_port"));
+    return true;
   }
 
   inline QStringList mshvSkippedSettingsFiles ()

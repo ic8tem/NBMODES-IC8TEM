@@ -48,6 +48,7 @@ namespace nbm
     QTimer * timer_ {nullptr};
     QString allFile_;
     qint64 allPos_ {-1};
+    int quietPolls_ {0};                     // voce 84: giri senza righe nuove di MSHV
     QHash<QString, QSet<QString>> nbm_;
     QHash<QString, QSet<QString>> mshv_;
   };
