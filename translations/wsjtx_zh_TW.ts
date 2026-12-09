@@ -17277,6 +17277,75 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>MSHV could not be started: %1</source>
         <translation>無法啟動 MSHV: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>恢復使用電腦時鐘原樣（校正 0 秒）</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>隱藏此警告，直到測量值變化</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>自動校正</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>時鐘偏差超過 0.5 秒時立即套用建議的校正</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>平均 DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>電腦時鐘與 NTP 伺服器的偏差：%1 · 最近 %2 個 FT8/FT4 週期的平均 DT：%3 · 目前校正：%4 秒</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>未測量</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>解碼數不足</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>校正僅移動 NBMODES 的週期（接收、發射、解碼的 UTC 時間）；不會變更 Windows 時鐘。更好的做法：保持 Windows 時間同步（例如 Meinberg NTP）。右鍵：自動校正。</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ 時鐘快 %1 秒 (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ 時鐘慢 %1 秒 (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>校正 %1 秒</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES 從現在起使用電腦時間 %1 秒</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ 已校正 %1 秒</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>時鐘校正 %1 秒：NBMODES 現在使用電腦時間 %2 秒</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>已移除時鐘校正：NBMODES 按原樣使用電腦時間</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

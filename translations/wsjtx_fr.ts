@@ -16641,6 +16641,75 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>MSHV could not be started: %1</source>
         <translation>Impossible de démarrer MSHV : %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Revenir à l&apos;horloge du PC telle quelle (correction 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Masquer cet avertissement jusqu&apos;à ce que la mesure change</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Corriger automatiquement</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Appliquer la correction proposée dès que l&apos;horloge s&apos;écarte de plus de 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>DT moyen</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Écart de l&apos;horloge du PC par rapport au serveur NTP : %1 · DT moyen des %2 dernières périodes FT8/FT4 : %3 · correction en cours : %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>non mesuré</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>pas assez de décodages</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>La correction ne décale que les périodes de NBMODES (réception, émission, heure UTC des décodages) ; l&apos;horloge de Windows n&apos;est pas modifiée. Mieux encore : garder Windows synchronisé (par ex. Meinberg NTP). Clic droit : corriger automatiquement.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Horloge en avance de %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Horloge en retard de %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Corriger %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES utilise désormais l&apos;heure du PC %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ corrigé %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Correction de l&apos;horloge %1 s : NBMODES utilise maintenant l&apos;heure du PC %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Correction de l&apos;horloge retirée : NBMODES utilise l&apos;heure du PC telle quelle</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

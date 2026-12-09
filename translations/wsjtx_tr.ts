@@ -16643,6 +16643,75 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>MSHV could not be started: %1</source>
         <translation>MSHV başlatılamadı: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>PC saatine olduğu gibi dön (düzeltme 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Ölçüm değişene kadar bu uyarıyı gizle</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Otomatik düzelt</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Saat 0,5 s&apos;den fazla saptığında önerilen düzeltmeyi hemen uygula</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>ort. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>PC saatinin NTP sunucusundan sapması: %1 · son %2 FT8/FT4 periyodunun ortalama DT&apos;si: %3 · kullanılan düzeltme: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>ölçülmedi</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>yetersiz çözümleme</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Düzeltme yalnızca NBMODES periyotlarını kaydırır (alım, gönderim, çözümlemelerin UTC saati); Windows saati değiştirilmez. Daha iyisi: Windows&apos;u senkronize tutun (ör. Meinberg NTP). Sağ tık: otomatik düzelt.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Saat %1 s ileri (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Saat %1 s geri (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Düzelt %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES artık PC saatini %1 s ile kullanıyor</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ düzeltildi %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Saat düzeltmesi %1 s: NBMODES artık PC saatini %2 s ile kullanıyor</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Saat düzeltmesi kaldırıldı: NBMODES PC saatini olduğu gibi kullanıyor</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

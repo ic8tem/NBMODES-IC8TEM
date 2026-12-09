@@ -16634,6 +16634,75 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <source>MSHV could not be started: %1</source>
         <translation>MSHV kunde inte startas: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Gå tillbaka till datorns klocka som den är (korrigering 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Dölj varningen tills mätningen ändras</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Korrigera automatiskt</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Tillämpa den föreslagna korrigeringen så snart klockan avviker mer än 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>medel-DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Datorklockans avvikelse från NTP-servern: %1 · medel-DT för de senaste %2 FT8/FT4-perioderna: %3 · korrigering i bruk: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>ej mätt</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>för få avkodningar</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Korrigeringen flyttar bara NBMODES perioder (mottagning, sändning, UTC-tid för avkodningarna); Windows-klockan ändras inte. Ännu bättre: håll Windows synkroniserat (t.ex. Meinberg NTP). Högerklick: korrigera automatiskt.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Klockan går %1 s före (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Klockan går %1 s efter (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Korrigera %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES använder från och med nu datorns tid %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ korrigerad %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Klockkorrigering %1 s: NBMODES använder nu datorns tid %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Klockkorrigering borttagen: NBMODES använder datorns tid som den är</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

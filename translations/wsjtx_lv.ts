@@ -16522,6 +16522,75 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>MSHV could not be started: %1</source>
         <translation>MSHV neizdevās palaist: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Atgriezties pie datora pulksteņa, kāds tas ir (korekcija 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Paslēpt šo brīdinājumu, līdz mērījums mainās</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Labot automātiski</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Lietot ieteikto korekciju, tiklīdz pulkstenis atšķiras vairāk nekā par 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>vid. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Datora pulksteņa nobīde no NTP servera: %1 · pēdējo %2 FT8/FT4 periodu vidējais DT: %3 · lietotā korekcija: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>nav izmērīts</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>par maz dekodējumu</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Korekcija pārvieto tikai NBMODES periodus (uztveršana, raidīšana, dekodējumu UTC laiks); Windows pulkstenis netiek mainīts. Vēl labāk: uzturiet Windows sinhronizētu (piem., Meinberg NTP). Labais klikšķis: labot automātiski.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Pulkstenis steidzas par %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Pulkstenis atpaliek par %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Labot %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES turpmāk izmanto datora laiku %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ labots %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Pulksteņa korekcija %1 s: NBMODES tagad izmanto datora laiku %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Pulksteņa korekcija noņemta: NBMODES izmanto datora laiku, kāds tas ir</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

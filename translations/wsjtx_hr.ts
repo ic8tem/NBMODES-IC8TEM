@@ -16650,6 +16650,75 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>MSHV could not be started: %1</source>
         <translation>MSHV se nije mogao pokrenuti: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Ukloni</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Vrati se na sat računala kakav jest (korekcija 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Sakrij ovo upozorenje dok se mjerenje ne promijeni</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Ispravi automatski</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Primijeni predloženu korekciju čim sat odstupi više od 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>prosj. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Odstupanje sata računala od NTP poslužitelja: %1 · prosječni DT zadnjih %2 FT8/FT4 perioda: %3 · korekcija u upotrebi: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>nije izmjereno</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>premalo dekodiranja</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Korekcija pomiče samo periode NBMODES-a (prijam, odašiljanje, UTC vrijeme dekodiranja); sat sustava Windows se ne mijenja. Još bolje: držite Windows sinkroniziranim (npr. Meinberg NTP). Desni klik: ispravi automatski.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Sat žuri %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Sat kasni %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Ispravi %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES od sada koristi vrijeme računala %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ ispravljeno %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Korekcija sata %1 s: NBMODES sada koristi vrijeme računala %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Korekcija sata uklonjena: NBMODES koristi vrijeme računala kakvo jest</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
