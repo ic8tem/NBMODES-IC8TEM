@@ -6,6 +6,8 @@
 #include <QTimer>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
+#include "NbmApPskQuery.hpp"
+#include "NbmPskConfirm.hpp"
 // per ultimo: l'intestazione di MSHV porta la macro I dei complessi C99
 #include "HvDecoderMs/decoderms.h"
 #undef I
@@ -50,13 +52,19 @@ namespace nbm
             if (!ap.isEmpty () && apGated_ && apFilterActiveAt (apDialHz_))
               {
                 int const periodS = mode_ == "FT8" ? 15 : mode_ == "FT4" ? 8 : 4;
-                if (!apGate_.pass (apScope_ + '|' + mode_, at (4), ap, at (0), periodS, QDateTime::currentMSecsSinceEpoch ()))
+                // IC8TEM-Claude (9/12, voce 12): se manca la ripetizione basta il mittente nell'elenco PSKReporter
+                // fresco della banda del canale (archivio comune, nessuna richiesta di rete in piu')
+                QString why;
+                if (!apWidePass (apGate_, pskConfirmCache (), apScope_ + '|' + mode_, at (4), ap, at (0), periodS,
+                                 ApPskQuery::bandKey (apDialHz_, mode_), QDateTime::currentMSecsSinceEpoch (), &why))
                   {
                     LOG_INFO ("AP-filtro: MSHV " << mode_ << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
-                              << ", " << ap << " non mostrata (non ripetuta da un periodo precedente"
-                              << (ap.startsWith (QLatin1String ("a7")) ? ", le a7 mai" : "") << "): " << at (0) << ' ' << at (4));
+                              << ", " << ap << " non mostrata (" << why << "): " << at (0) << ' ' << at (4));
                     return;
                   }
+                if (why.contains (QLatin1String ("PSKReporter")))
+                  LOG_INFO ("AP-filtro: MSHV " << mode_ << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
+                            << ", " << ap << " confermata (" << why << "): " << at (0) << ' ' << at (4));
               }
             else if (ap.isEmpty () && apGated_)
               apGate_.pass (apScope_ + '|' + mode_, at (4), {}, at (0), 15, QDateTime::currentMSecsSinceEpoch ());

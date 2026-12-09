@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (5/12, filtro a priori): finestra «Benchmark a priori» e servizio del filtro (vedi NbmApBenchmark.hpp)
 #include "NbmApBenchmark.hpp"
+#include "NbmPskConfirm.hpp"
 
 #include <QCheckBox>
 #include <QColor>
@@ -295,12 +296,15 @@ namespace nbm
     connect (tick_, &QTimer::timeout, this, &ApFilterService::tick);
     connect (query_, &ApPskQuery::answered, this, [this] (QSet<QString> senders, QString band, qint64 queryMs, bool complete, int coverS) {
         auto const now = QDateTime::currentMSecsSinceEpoch ();
+        // IC8TEM-Claude (9/12, voce 12): la stessa risposta conferma anche banda larga e fase tardiva
+        pskConfirmCache ().noteAnswer (band, senders, queryMs, complete);
         emitReleased (core_.onPskAnswer (senders, band, queryMs, now, complete, coverS), QStringLiteral ("[PSK]"),
                       QStringLiteral ("confermata da PSKReporter"));
         tick ();
       });
     connect (query_, &ApPskQuery::failed, this, [this] (QString, qint64 queryMs) {
         core_.onPskFailed (queryMs);
+        pskConfirmCache ().noteFailed (band_, queryMs);   // IC8TEM-Claude (9/12, voce 12)
         tick ();
       });
     LOG_INFO ("AP-filtro: filtro delle decodifiche a priori " << (enabled_ ? "acceso" : "spento")

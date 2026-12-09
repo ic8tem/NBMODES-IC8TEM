@@ -235,6 +235,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPskHeard.cpp
   widgets/NbmPskValidate.cpp
   widgets/NbmApFilter.cpp
+  widgets/NbmPskConfirm.cpp
   widgets/NbmMsPriori.cpp
   widgets/NbmApPskQuery.cpp
   widgets/NbmApBenchmark.cpp
