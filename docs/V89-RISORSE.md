@@ -150,3 +150,71 @@ Per ogni modo i tre exe sono misurati uno dopo l'altro: **v89** = `wsjtx-build-v
   prima), compilate a parte con le stesse sorgenti.
 
 Dati grezzi: `v89-misure/dopo/*.csv` e `*.txt` (fuori dal repository).
+
+## 1.7.0 (lavoro-locale d00f2355c): valutazione delle voci unite
+
+Lettura dei diff di ogni unione (`<merge>^1..<merge>`, senza traduzioni), in cerca di lavoro per ogni riga
+decodificata o per ogni giro di `guiUpdate` (100 ms), cicli di ridisegno, timer, crescite senza limite e blocchi
+del thread della GUI. Nessun ciclo di ridisegno senza fine trovato. Le correzioni sono **proposte** alle voci: i
+loro rami non sono stati toccati. Le misure dell'exe unito arriveranno quando la 1.7.0 sarà compilata.
+
+### Da correggere (in ordine)
+
+1. **v66-info, CERTO, blocco della GUI.** `NbmCallInfoData.hpp` `history()` chiama `nbm::logbook::field()` per ogni
+   record del log, e `field()` (`NbmLogBook.hpp`) compila una `QRegularExpression` nuova a ogni chiamata. Gira a ogni
+   `refresh()` della finestra info (cambio di nominativo, locatore, banda o modo; mentre si digita, una volta ogni
+   500 ms). Misura con un log ADIF sintetico (nominativi inventati), `-O2`:
+
+   | QSO nel log | adesso | proposta | risultato |
+   |---|---|---|---|
+   | 5.000 | 240–340 ms | 3–8 ms | identico (4 casi) |
+   | 30.000 | 1,6–1,8 s | 25–37 ms | identico (4 casi) |
+
+   Proposta: (a) regex di `field()`/`setField()` in una cache `static QHash<QString, QRegularExpression>` per nome
+   del campo (giova a tutti gli usi di NbmLogBook); (b) in `history()` saltare i record che non contengono il
+   nominativo (`!r.contains (c, Qt::CaseInsensitive)`): un record con CALL uguale a `c` lo contiene sempre, quindi
+   nessun record valido si perde. RAM: `records_` tiene tutto il log in UTF-16 per tutta la sessione (il dialogo si
+   nasconde, non si chiude); si può tenere un indice per nominativo o svuotarlo in `hideEvent`.
+2. **v6-wanted, CERTO.** `mainwindow_nbmwanted.cpp` `nbmWantedComplete` rifà `classifyDecode` completo (cty, 2–4
+   ricerche nel log, WPX, LotW) su ogni CQ del periodo a ogni passata del decoder (2–3 in FT8): 100–150
+   classificazioni a periodo, anche quando `decideWantedCall` poi le scarta (bersaglio già scelto, QSO in corso,
+   TX spenta, Caccia/MA). Proposta: non costruire `cqs` se c'è già un bersaglio; valutare prima le guardie del passo 2
+   e classificare solo se passano (nel ramo None usare `!m_nbmWantedCands.empty ()`, stessa dimensione). Inoltre la
+   lettura di `NBM/WantedAutoCall` da QSettings a ogni riga va tenuta in un membro.
+3. **v34-atno, CERTO (solo con le notifiche accese).** `NbmDxccAlert.cpp` `dxccAlertFor`: per ogni riga con segno
+   DXCC/DXCCBand `dxccStatus` scorre due volte tutto `worked_` (`WorkedBefore::counts`, con un `toUpper ()` per voce),
+   e il freno contro le ripetizioni si controlla *dopo*. Proposta: `throttle ().blocked (country, band, now)` (solo
+   lettura) prima di `dxccStatus`; in `counts` confronto `QString::compare (..., Qt::CaseInsensitive)` al posto di
+   `toUpper ()`.
+4. **v7-hound, PROBABILE (solo in Hound col Fox riconosciuto).** `mainwindow_houndauto.cpp` `placeQueueLabel` fa
+   `findChildren<QLabel *>` su tutta la finestra e `setText` per ogni riga decodificata: raggruppare con un
+   `singleShot (0)` (testo finale identico, appena dopo la raffica). `HoundAutoTracker::m_callers` non perde le voci
+   vecchie: potarle in `tick` (`period - last >= callerWindow`), comportamento identico.
+5. **v4-risposte, PROBABILE (solo con «CQ: DXCC+Dist»).** `updateRespondTarget` rifà `classifyDecode` per ogni CQ già
+   classificato poco prima in `readFromStdout`: passare la classificazione e riusarla se modo, banda e testo
+   coincidono.
+6. **v40-michiama, piccolo.** Il `QTimer` da 250 ms gira sempre, anche con la voce spenta (valore di serie):
+   avviarlo solo con la voce accesa.
+7. **v90-aggancio, piccolo e continuo.** `nbmCallArmDecorate` ogni 100 ms ricostruisce il tooltip e chiama due volte
+   `setToolTip` (il secondo scatta sempre perché `check_button_color` rimette il testo base); da armato anche
+   `adjustSize`/`raise` del badge. Proposta: ricalcolare solo quando cambia lo stato (chiave stato+nominativo+cicli) e
+   aggiungere il suffisso in `check_button_color` con un solo `setToolTip` sotto confronto.
+
+### Trascurabili (ritocchi facoltativi)
+
+- v88-fumetti: il filtro su qApp esce subito; a ogni Resize `inherits ("QTipLabel")` (si può controllare prima
+  `isWindow ()`).
+- v60c-1366: `textW` crea QFont/QFontMetrics ~32 volte ogni 2 s: calcolare una volta il vettore delle larghezze.
+- v39-impostazioni: `GridReflow::update` rifà le griglie a ogni Resize anche a larghezza uguale (solo a finestra
+  aperta).
+- v12-pskr: `bands_` tiene gli elenchi dei mittenti delle bande scadute.
+- v36-tci: `feed()` fa split/join in più per ogni messaggio (1–3 µs).
+- v50-nbsmart: due copie del blocco I/Q (< 0,5 % di un core a 192 kS/s, blanker spento di serie).
+- v1-ft8: copia di 720 KB per decodifica, contro la passata 3 risparmiata (bilancio positivo).
+- v8 (codice della 1.6.0): `nbmFindLine` risale fino a 600 blocchi con `trimmed ()` per voce a ogni riga o
+  scorrimento, solo se qualcuno ci ha chiamato di recente.
+
+### Pulite
+
+v19-esterno (già un'ottimizzazione, cache limitata), v60-istanze, v58-arch, v47-potenza, v56-azzera, v10-fsk441,
+v48-banco-2, v53-ft4, v8-evidenze (codice nuovo).
