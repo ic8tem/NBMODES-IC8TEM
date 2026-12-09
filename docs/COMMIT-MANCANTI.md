@@ -252,7 +252,7 @@ e, dove serve, sul PC vecchio).
 | 1 | FT8: più decodifiche deboli e più leggero sui PC vecchi | lunga | `widgets/mainwindow.cpp` `decode`, `NbmDecodeLoad.hpp`, `widgets/mainwindow_late.cpp`, `lib/ft8_decode.f90`, `lib/ft8var/` |
 | 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
 | 3 | ~~Frequenza TX automatica (cerca un buco a ogni CQ)~~ CHIUSA 8/12 da IC8TEM: «No, la scelgo io» | — | — |
-| 4 | Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
+| 4 | ~~Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano~~ FATTO 9/12 (ramo v4-risposte, «CQ: DXCC+Dist») | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
 | 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
 | 6 | Wanted: chiamata automatica quando fanno CQ | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
 | 7 | Hound automatico con coda del Fox e ritorno all'FT8 normale | lunga | `widgets/mainwindow_slots.cpp` `configureHound`, `widgets/mainwindow.cpp` `readFromStdout`, `HoundTransmissionPolicy.*` |
@@ -416,6 +416,15 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Prova senza trasmettere**: banco QtTest (`tests/unit/common/test_auto_respond_scoring.cpp`,
   `test_auto_respond_selection_latch.cpp`) con un periodo finto di 3 risposte (vecchio vicino, DXCC nuovo, lontano).
 - **Dimensione**: media.
+- **Fatto (9/12, ramo `v4-risposte`)**: nuova scelta **CQ: DXCC+Dist** nel menu delle risposte al CQ (valore 5 in
+  `RespondCQ`). Ordine: DXCC nuovo, DXCC nuovo in banda, nominativo non lavorato in banda, poi distanza (locatore
+  della riga o noto, `nbm::gridDistanceKm`); a parità resta il primo arrivato. Logica in `AutoRespondPriority.hpp`
+  (nuovo), classifica in `AutoRespondScoring.hpp` (si azzera dove si azzerano Max Dist/dB), aggancio in
+  `updateRespondTarget` come Max Dist: la scelta migliora riga per riga nel periodo, la TX non parte più tardi.
+  Le novità vengono dai colori delle notifiche (`classifyDecode`, «per modo» compreso). Con la MA accesa
+  `effectivePolicy` la tratta come First (tutto come prima). «First» resta com'era: la nuova scelta va presa a mano.
+  Prova: `tests/unit/common/test_auto_respond_priority.cpp` (periodo finto con vecchio vicino, DXCC nuovo,
+  lontano, DXCC nuovo in banda, già lavorato, parità, MA accesa).
 
 ### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
 - **Decisione di IC8TEM**: «Registrazione del QSO quando parte il mio RR73 (come il Fox)».

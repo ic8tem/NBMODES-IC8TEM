@@ -258,6 +258,7 @@ Con nominativi composti o non standard il Tx1 è obbligatorio. In Fox/Hound deci
 
 - Funziona come in WSJT-X, più la regola di JTDX: se chi chiami non risponde e risponde una stazione chiamata negli ultimi 2 minuti, l'auto-sequenza **la segue** (righe `W2` nel registro). Non vale sotto il Multi Answer a slot.
 - La TX non parte se è troppo tardi: in FT8 entro 4,5 s dall'inizio del periodo, in FT4 entro 1,8 s. Oltre, il messaggio tagliato non si decodificherebbe più.
+- **CQ: DXCC+Dist** (menu delle risposte al CQ): se più stazioni rispondono al tuo CQ nello stesso periodo, l'auto-sequenza sceglie prima un DXCC nuovo, poi un DXCC nuovo sulla banda, poi un nominativo non ancora lavorato sulla banda; a parità il più lontano. Con il Multi Answer acceso vale come *CQ: First* (decide il Multi Answer).
 - Il QSO si registra nel log come in WSJT-X. Con il Multi Answer lo stesso nominativo non si registra due volte in 10 minuti.
 
 ## Ricercati e DXpedition

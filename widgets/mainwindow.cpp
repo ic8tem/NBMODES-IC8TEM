@@ -1785,6 +1785,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->respondComboBox->addItem(tr ("CQ: Max Dist"), static_cast<int> (AutoRespondPolicy::MaxDistance));
   ui->respondComboBox->addItem(tr ("CQ: Max dB"), static_cast<int> (AutoRespondPolicy::MaxSignal));
   ui->respondComboBox->addItem(tr ("CQ: Min dB"), static_cast<int> (AutoRespondPolicy::MinSignal));
+  ui->respondComboBox->addItem(tr ("CQ: DXCC+Dist"), static_cast<int> (AutoRespondPolicy::NewDxccThenDistance));   // voce 4
+  ui->respondComboBox->setItemData (ui->respondComboBox->count () - 1,
+      tr ("Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First."),
+      Qt::ToolTipRole);
 
   RoundRobinSelection::initialize (*ui->RoundRobin, tr ("Random"));
 
@@ -5956,6 +5960,7 @@ AutoRespondPolicy MainWindow::autoRespondPolicy() const
     case AutoRespondPolicy::MaxDistance:
     case AutoRespondPolicy::MaxSignal:
     case AutoRespondPolicy::MinSignal:
+    case AutoRespondPolicy::NewDxccThenDistance:
       return static_cast<AutoRespondPolicy> (value);
     }
   return AutoRespondPolicy::None;
@@ -19171,8 +19176,9 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !fullDuplexBlocked
     && m_autoRespondPeriodState.accepts(decodePeriodStart)
     && isDirectAutoRespondCandidate(decodedtext, m_config.my_callsign());
-  auto const periodPolicy = m_autoRespondPeriodState.policy();
-  auto const pouncePolicy = autoRespondPolicy ();
+  // voce 4: con la Multi Answer accesa «DXCC+Dist» vale come «First» (tutto come prima)
+  auto const periodPolicy = nbm::respond::effectivePolicy (m_autoRespondPeriodState.policy(), m_nbmMaOn);
+  auto const pouncePolicy = nbm::respond::effectivePolicy (autoRespondPolicy (), m_nbmMaOn);
   bool const pounceCq = pounce
     && text.contains(" CQ ")
     && m_config.Wait_features_enabled();
@@ -19223,6 +19229,47 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     if(m_autoRespondScores.wouldImproveDistance(distancePoints)) {
       if (!tryAutomaticSelection(decodedtext)) return;
       m_autoRespondScores.considerDistance(distancePoints);
+      m_deCall=deCall;
+      if (pounce) {
+        startWaitRetry(false, int(6200.0*m_TRperiod), decodePeriodStart, true, WaitCallTimeoutOwner::Pounce);
+      }
+      ui->dxCallEntry->setText(deCall);
+      genStdMsgs(QString::number(decodedtext.snr()));
+      ui->RxFreqSpinBox->setValue(decodedtext.frequencyOffset());
+      setTxMsg(m_ntx);
+      m_currentMessageType=m_ntx;
+      auto now = QDateTime::currentDateTimeUtc();
+      m_dateTimeQSOOn = now.addSecs (-(m_ntx - 1) * int(m_TRperiod) - int(fmod(double(now.time().second()),m_TRperiod)));
+    }
+  }
+
+  // IC8TEM-Claude (9/12, voce 4): «CQ: DXCC+Dist», prima DXCC nuovo / nuovo in banda / nominativo nuovo in
+  // banda, poi il piu' lontano. Come Max Dist la scelta migliora riga per riga nello stesso periodo.
+  bool const selectPouncePriority = pounceCq
+    && !filtered
+    && !ignored
+    && !fullDuplexBlocked
+    && !txLog.contains(deCall)
+    && nbm::shown (ui->respondComboBox)
+    && pouncePolicy == AutoRespondPolicy::NewDxccThenDistance;
+  bool const selectCurrentPriority = currentPeriodCaller
+    && AutoRespondPolicy::NewDxccThenDistance == periodPolicy;
+  if (selectPouncePriority || selectCurrentPriority) {
+    auto const facts = classifyDecode (decodedtext, m_mode, nominalRxBand (), m_logBook);
+    auto const has = [&facts] (DecodeHighlightingModel::Highlight h) {
+      return std::find (facts.highlights.begin (), facts.highlights.end (), h) != facts.highlights.end ();
+    };
+    nbm::respond::Facts candidate;
+    candidate.newDxcc = has (DecodeHighlightingModel::Highlight::DXCC);
+    candidate.newDxccOnBand = has (DecodeHighlightingModel::Highlight::DXCCBand);
+    candidate.newCallOnBand = has (DecodeHighlightingModel::Highlight::CallBand);
+    candidate.distanceKm = facts.grid.isEmpty () ? 0 : nbm::gridDistanceKm (m_config.my_grid (), facts.grid);
+    auto const rank = nbm::respond::rankOf (candidate);
+    if (m_autoRespondScores.wouldImprovePriority(rank)) {
+      if (!tryAutomaticSelection(decodedtext)) return;
+      m_autoRespondScores.considerPriority(rank);
+      LOG_INFO ("CQ DXCC+Dist: scelto " << deCall.toStdString () << " (novita' " << rank.novelty << ", "
+                << rank.distanceKm << " km)");
       m_deCall=deCall;
       if (pounce) {
         startWaitRetry(false, int(6200.0*m_TRperiod), decodePeriodStart, true, WaitCallTimeoutOwner::Pounce);
