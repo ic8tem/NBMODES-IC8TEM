@@ -284,7 +284,9 @@ namespace nbm
     QMargins const m = label->contentsMargins ();
     int const frame = m.left () + m.right () + 2 * label->margin () + 2 * std::max (0, label->indent ());
     QSize size = label->sizeHint ();
-    if (size.width () > maxWidth + frame)
+    // testo semplice: la riga era piu' larga di maxWidth, quindi si usa tutta la larghezza
+    // (Qt da solo lo stringerebbe a circa 250 px, troppe righe corte)
+    if (decision == ToolTipWrap::WrapPlain || size.width () > maxWidth + frame)
       {
         int const w = maxWidth + frame;
         size = QSize {w, label->heightForWidth (w)};

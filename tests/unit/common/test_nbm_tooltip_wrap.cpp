@@ -108,7 +108,7 @@ private Q_SLOTS:
     int const before = label.width ();
     QVERIFY (before > 480);
     QVERIFY (nbm::applyToolTipWrap (&label));
-    QVERIFY2 (label.width () <= 480 + 10, qPrintable (QStringLiteral ("larghezza %1").arg (label.width ())));
+    QVERIFY2 (label.width () > 400 && label.width () <= 480 + 10, qPrintable (QStringLiteral ("larghezza %1").arg (label.width ())));
     QVERIFY (label.height () >= 2 * QFontMetrics {label.font ()}.lineSpacing ());   // almeno due righe
     QVERIFY (label.wordWrap ());
     // gia' fatto: non si ripete
