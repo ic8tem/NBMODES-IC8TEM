@@ -222,7 +222,18 @@ void MainWindow::nbmHoundAutoShowQueue (qint64 period)
     && m_specOp == SpecOp::HOUND;   // tornati all'FT8 normale la coda non serve piu'
   if (!show)
     {
-      m_nbmHoundAutoLabel->hide ();
+      if (m_nbmHoundAutoLabel->isVisibleTo (this))
+        {
+          // il riquadro che la ospita si richiude subito (senza aspettare il prossimo giro del layout)
+          m_nbmHoundAutoLabel->hide ();
+          if (auto * host = m_nbmHoundAutoLabel->parentWidget ())
+            {
+              if (auto * l = host->layout ()) l->activate ();
+              host->updateGeometry ();
+            }
+          nbmFitMainArrangementSoon ();
+        }
+      else m_nbmHoundAutoLabel->hide ();
       return;
     }
   // stesso testo (e stessa traduzione) della nota di «Code e liste» in mainwindow_nbmlayout.cpp
@@ -235,7 +246,11 @@ void MainWindow::nbmHoundAutoShowQueue (qint64 period)
   if (q.waitMinutes >= 0) text += tr (", wait ~%1 min").arg (q.waitMinutes);
   m_nbmHoundAutoLabel->setText (text);
   m_nbmHoundAutoLabel->setAccessibleDescription (text);
-  m_nbmHoundAutoLabel->show ();
+  if (!m_nbmHoundAutoLabel->isVisibleTo (this))
+    {
+      m_nbmHoundAutoLabel->show ();
+      nbmFitMainArrangementSoon ();   // la riga in piu' deve entrare (vista compatta)
+    }
 }
 
 // Prova a vista (solo --test-mode con NBM_HOUND_DEMO): decodifiche finte di un Fox con un periodo finto ogni
@@ -296,6 +311,8 @@ void MainWindow::nbmHoundAutoDemo ()
         {
           LOG_INFO ("Hound automatico (prova): ESITO tornato all'FT8 normale, modo " << m_mode.toStdString ());
           grab (QStringLiteral ("hound-3-ritorno.png"));
+          // un secondo dopo: il riquadro della coda deve essersi richiuso
+          QTimer::singleShot (1000, this, [grab] {grab (QStringLiteral ("hound-4-dopo.png"));});
         }
       if (period > 10)
         {
