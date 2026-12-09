@@ -217,6 +217,72 @@ private Q_SLOTS:
     QVERIFY (t.allow ("Test Japan", "20m", 1000));
   }
 
+  // voce 89: blocked () dice quello che direbbe allow (), senza registrare nulla
+  void throttleBlockedReadOnly ()
+  {
+    nbm::DxccAlertThrottle t {1000};
+    QVERIFY (!t.blocked ("Test Japan", "20m", 0));
+    QVERIFY (!t.blocked ("Test Japan", "20m", 0));   // ancora libero: blocked () non ha registrato
+    QVERIFY (t.allow ("Test Japan", "20m", 0));
+    for (qint64 ms : {1, 500, 999})
+      {
+        QVERIFY (t.blocked ("TEST JAPAN ", "20M", ms));
+        QVERIFY (!nbm::DxccAlertThrottle {t}.allow ("TEST JAPAN ", "20M", ms));   // stesso esito di allow ()
+      }
+    QVERIFY (!t.blocked ("Test Japan", "20m", 1000));
+    QVERIFY (!t.blocked ("Test Japan", "17m", 1));
+    QVERIFY (t.allow ("Test Japan", "17m", 1));
+  }
+
+  // voce 89: con il freno controllato prima, la sequenza degli avvisi resta quella di throttle ()
+  void sameAlertsWithEarlyThrottle ()
+  {
+    rules (true, true);
+    QList<QPair<QString, qint64>> const steps {{"20m", 0}, {"20m", 15000}, {"40m", 20000}, {"20m", 9 * kMinute},
+                                                {"17m", 9 * kMinute}, {"20m", 10 * kMinute}, {"40m", 10 * kMinute}};
+    QList<bool> const expected {true, false, true, false, true, true, false};
+    for (int i = 0; i < steps.size (); ++i)
+      {
+        auto const got = alert ("CQ JA1ABC PM95", steps[i].first, steps[i].second);
+        QCOMPARE (!got.isEmpty (), expected[i]);
+        if (!got.isEmpty ()) QVERIFY (got.startsWith (QStringLiteral ("ATNO JA1ABC — Test Japan")));
+      }
+  }
+
+  // voce 89: WorkedBefore::counts confronta i paesi senza distinzione di maiuscole come prima (toUpper ==), per
+  // tutti i nomi di cty.dat (tutti ASCII) a confronto fra loro e con varianti di maiuscole
+  void countryCompareAsBefore ()
+  {
+    auto const path = QFINDTESTDATA ("../../../cty.dat");
+    QVERIFY (!path.isEmpty ());
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    QStringList names;
+    while (!f.atEnd ())
+      {
+        auto const line = QString::fromLatin1 (f.readLine ());
+        if (!line.isEmpty () && !line.at (0).isSpace () && line.contains (':')) names << line.section (':', 0, 0);
+      }
+    QVERIFY (names.size () > 300);
+    QStringList probes;
+    for (auto const& n : names)
+      {
+        for (QChar c : n) QVERIFY2 (c.unicode () < 128, qPrintable (n));
+        probes << n << n.toLower () << n.toUpper ();
+      }
+    int same = 0;
+    for (auto const& e : names)
+      for (auto const& p : probes)
+        {
+          auto const wanted = p.trimmed ().toUpper ();
+          bool const before = !wanted.isEmpty () && e.toUpper () == wanted;
+          bool const after = !wanted.isEmpty () && QString::compare (e, wanted, Qt::CaseInsensitive) == 0;
+          QVERIFY2 (before == after, qPrintable (e + " / " + p));
+          same += before;
+        }
+    QVERIFY (same >= names.size () * 3);
+  }
+
   // dopo il QSO il paese non e' piu' nuovo sulla banda: niente avviso
   void afterQso ()
   {

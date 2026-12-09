@@ -2065,7 +2065,9 @@ QMap<QString, QVector<int>> WorkedBefore::counts (CountKind kind, QString const&
       switch (kind)
         {
         case CountKind::Grid: match = !wanted.isEmpty () && e.grid_ == wanted.left (4); break;
-        case CountKind::Dxcc: match = !wanted.isEmpty () && e.dxcc_country_.toUpper () == wanted; break;
+        // IC8TEM-Claude (9/12, voce 89): senza una copia in maiuscolo per ogni voce del log (stesso esito per i nomi
+        // di cty.dat, tutti ASCII: prova test_nbm_dxcc_alert::countryCompareAsBefore)
+        case CountKind::Dxcc: match = !wanted.isEmpty () && QString::compare (e.dxcc_country_, wanted, Qt::CaseInsensitive) == 0; break;
         case CountKind::Call: match = !wanted.isEmpty () && e.call_ == wanted; break;
         case CountKind::CQZone: match = number > 0 && e.CQ_zone_ == number; break;
         case CountKind::ITUZone: match = number > 0 && e.ITU_zone_ == number; break;
