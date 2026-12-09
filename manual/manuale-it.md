@@ -155,6 +155,8 @@ Sulla frequenza (QRG) puoi:
 
 Si aprono con **File › Impostazioni...** o con **F2**. Se le apri durante la ricezione, l'apertura aspetta la fine del periodo: non perdi decodifiche. Sugli schermi piccoli la finestra resta dentro lo schermo e ogni pagina scorre.
 
+Con un tema NBMODES (*Vista › Tema*) la finestra prende lo stile del resto del programma: linguette a pillola, riquadri come schede con gli angoli tondi e **OK** col colore del tema. Le impostazioni sono le stesse, negli stessi posti. Col tema «WSJT-X classico» la finestra resta com'era.
+
 > **La rotella sui campi.** Una casella numerica o una tendina cambia valore con la rotella **solo dopo un clic sul campo**. Senza clic, la rotella fa scorrere la pagina: così non si cambia nulla per sbaglio.
 
 ## Radio (CAT)

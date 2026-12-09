@@ -5,6 +5,7 @@
 #include <QPoint>
 #include <QRect>
 #include <QSize>
+#include <QString>
 
 class QScrollArea;
 class QDialog;
@@ -23,6 +24,11 @@ namespace SettingsDialogLayout
   QSize boundedWindowSize (QSize requested, QSize available, QMargins frame_margins);
   // IC8TEM-Claude (4/12, #14): angolo della cornice che tiene la finestra dentro l'area utile
   QPoint boundedWindowPosition (QRect frame, QRect available);
+  // IC8TEM-Claude (9/12, voce 39 G5): stile dei bozzetti (docs/bozzetti/Impostazioni-proposta.html) per il tema
+  // NBMODES scelto: linguette a pillola, riquadri come schede, OK col colore d'accento. Vuoto per «WSJT-X classico»
+  QString styleSheet (QString const& theme_name);
+  // applica styleSheet() alla finestra; true se il foglio di stile e' cambiato (le misure vanno rifatte)
+  bool applyStyle (QDialog& dialog, Ui::configuration_dialog const& ui, QString const& theme_name);
 }
 
 #endif

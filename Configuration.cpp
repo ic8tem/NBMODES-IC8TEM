@@ -2538,6 +2538,12 @@ void Configuration::impl::register_settings_focus_page (QWidget * page, QList<QW
 
 void Configuration::impl::showEvent (QShowEvent * event)
 {
+  // IC8TEM-Claude (9/12, voce 39 G5): stile dei bozzetti col tema scelto (Vista › Tema), rifatto a ogni
+  // apertura perche' il tema si cambia anche a finestra chiusa. Stessa regola della finestra principale:
+  // nelle prove (--test-mode) senza NBM_TEST_GUI resta l'aspetto «WSJT-X classico».
+  auto const nbm_theme = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+    ? QStringLiteral ("WSJT-X classico") : settings_->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+  SettingsDialogLayout::applyStyle (*this, *ui_, nbm_theme);
   QDialog::showEvent (event);
 
   auto * window = windowHandle ();
@@ -2556,8 +2562,8 @@ void Configuration::impl::showEvent (QShowEvent * event)
   // dell'interfaccia (secondi al primo giro su un PC lento); si rifa' solo se cambia cio' da cui dipende
   QElapsedTimer layout_timer;
   layout_timer.start ();
-  auto const size_key = QString {"%1|%2|%3"}.arg (font ().toString ())
-    .arg (screen->logicalDotsPerInch ()).arg (ui_->configuration_tabs->count ());
+  auto const size_key = QString {"%1|%2|%3|%4"}.arg (font ().toString ())
+    .arg (screen->logicalDotsPerInch ()).arg (ui_->configuration_tabs->count ()).arg (nbm_theme);
   if (!preferred_size_cache_.isValid () || size_key != preferred_size_key_)
     {
       preferred_size_cache_ = SettingsDialogLayout::preferredWindowSize (*this, *ui_);

@@ -244,6 +244,8 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram — **parte senza rete scritta 9/12** (ramo locale `v34-atno`: stato DXCC dal log locale e notifica del desktop); restano Club Log online e Telegram | lunga | `logbook/NbmDxccStatus.hpp`, `widgets/NbmDxccAlert.*`, `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
+| 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
+| 39 | G5 Impostazioni nello stile dei bozzetti — **scritta 9/12, bozzetto da approvare** (ramo locale `v39-impostazioni`, `docs/bozzetti/Impostazioni-proposta.*`) | lunga | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa in FT8/FT4/MSK144, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
@@ -1266,6 +1268,16 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 ### 39. G5 Impostazioni nello stile dei bozzetti
 - **Fonte**: «NON ANCORA (bozzetto mancante)».
 - **Blocco**: in `docs/bozzetti/` non c'è un bozzetto delle Impostazioni: prima va disegnato e approvato da IC8TEM.
+  — 9/12 (ramo locale `v39-impostazioni`): bozzetto `docs/bozzetti/Impostazioni-proposta.html/.png` **da approvare**, e
+  stile già scritto: `SettingsDialogLayout::styleSheet/applyStyle` (foglio di stile della sola finestra, colori del tema
+  scelto, rifatto a ogni apertura; vuoto col tema «WSJT-X classico»): linguette a pillola, riquadri come schede, caselle
+  col segno del Display MS, OK col colore d'accento; margini di pagina 9/10 px e 9 px ai lati dentro i riquadri. Nessuna
+  impostazione tolta o spostata, chiavi salvate invariate. Foto (1350x720 = spazio utile di 1366x768, temi Chiaro e
+  Notte): `NBM_TEST_GUI` + `NBM_SETTINGS_DEMO=<linguetta>` + `NBM_SETTINGS_GRAB=<file.png>` + `NBM_SETTINGS_W/H`, script
+  `NBMODES-build/run-v39-test.sh`. Ridisposizione automatica alla larghezza (`GridReflow`, pagina Generale):
+  se la pagina e' piu' stretta del contenuto i riquadri a griglia passano a meno colonne (ogni riga del .ui resta
+  una riga o va a capo, ordine di lettura invariato, etichetta accanto al campo) e Nominativo/Locatore/Regione IARU
+  vanno uno per riga; con spazio sufficiente torna esattamente il .ui. A 1350x720 niente barra orizzontale.
 - **Dove intervenire**: `Configuration.ui`, `Configuration.cpp`.
 - **Rischi**: dialogo grande, legato a #14 (adattamento al contenuto) e agli schermi piccoli.
 - **Dimensione**: lunga.
