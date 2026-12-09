@@ -16457,6 +16457,75 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Vasta ka jaamadele, kellega sel sagedusalal juba side oli (väljas = Ignoreeri sagedusalal varem töötatud jaamu)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Eemalda</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Tagasi arvuti kella juurde, nagu see on (parandus 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Peida see hoiatus, kuni mõõtmine muutub</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Paranda automaatselt</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Rakenda pakutud parandus kohe, kui kell erineb rohkem kui 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>keskm. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Arvuti kella nihe NTP-serverist: %1 · viimase %2 FT8/FT4 perioodi keskmine DT: %3 · kasutusel parandus: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>mõõtmata</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>liiga vähe dekodeeringuid</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Parandus nihutab ainult NBMODES-i perioode (vastuvõtt, saatmine, dekodeeringute UTC-aeg); Windowsi kella ei muudeta. Veel parem: hoia Windows sünkroonis (nt Meinberg NTP). Paremklõps: paranda automaatselt.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Kell käib %1 s ees (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Kell jääb %1 s maha (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Paranda %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES kasutab nüüdsest arvuti aega %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ parandatud %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Kella parandus %1 s: NBMODES kasutab nüüd arvuti aega %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Kella parandus eemaldatud: NBMODES kasutab arvuti aega, nagu see on</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

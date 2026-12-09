@@ -17396,6 +17396,75 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>也应答本波段已通联过的电台 (关闭 = 忽略本波段之前通联过的电台)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>恢复使用电脑时钟原样（校正 0 秒）</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>隐藏此警告，直到测量值变化</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>自动校正</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>时钟偏差超过 0.5 秒时立即应用建议的校正</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>平均 DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>电脑时钟与 NTP 服务器的偏差：%1 · 最近 %2 个 FT8/FT4 周期的平均 DT：%3 · 当前校正：%4 秒</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>未测量</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>解码数不足</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>校正仅移动 NBMODES 的周期（接收、发射、解码的 UTC 时间）；不会更改 Windows 时钟。更好的做法：保持 Windows 时间同步（例如 Meinberg NTP）。右键：自动校正。</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ 时钟快 %1 秒 (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ 时钟慢 %1 秒 (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>校正 %1 秒</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES 从现在起使用电脑时间 %1 秒</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ 已校正 %1 秒</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>时钟校正 %1 秒：NBMODES 现在使用电脑时间 %2 秒</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>已移除时钟校正：NBMODES 按原样使用电脑时间</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

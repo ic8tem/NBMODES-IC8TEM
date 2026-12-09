@@ -16404,6 +16404,75 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Відповідати й станціям, уже проведеним на цьому діапазоні (вимк. = Ігнорувати станції, проведені раніше на діапазоні)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Прибрати</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Повернутися до годинника ПК як є (корекція 0 с)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Сховати це попередження, доки вимірювання не зміниться</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Виправляти автоматично</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Застосовувати запропоновану корекцію, щойно годинник відхиляється більш ніж на 0,5 с</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>серед. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Відхилення годинника ПК від сервера NTP: %1 · середній DT за останні %2 періодів FT8/FT4: %3 · поточна корекція: %4 с</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>не виміряно</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>замало декодувань</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Корекція зсуває лише періоди NBMODES (приймання, передавання, час UTC декодувань); годинник Windows не змінюється. Ще краще: тримайте Windows синхронізованою (наприклад, Meinberg NTP). Правий клік: виправляти автоматично.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Годинник поспішає на %1 с (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Годинник відстає на %1 с (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Виправити %1 с</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>Відтепер NBMODES використовує час ПК %1 с</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ виправлено %1 с</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Корекція годинника %1 с: NBMODES тепер використовує час ПК %2 с</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Корекцію годинника знято: NBMODES використовує час ПК як є</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

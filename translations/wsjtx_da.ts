@@ -17625,6 +17625,75 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Svar også stationer der allerede er kørt på dette bånd (fra = Ignorer stationer kørt før på båndet)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Gå tilbage til pc&apos;ens ur, som det er (korrektion 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Skjul denne advarsel, indtil målingen ændrer sig</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Korriger automatisk</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Anvend den foreslåede korrektion, så snart uret afviger mere end 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>gns. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Pc-urets afvigelse fra NTP-serveren: %1 · gennemsnitlig DT for de sidste %2 FT8/FT4-perioder: %3 · korrektion i brug: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>ikke målt</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>for få dekodninger</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Korrektionen flytter kun NBMODES&apos; perioder (modtagelse, sending, UTC-tid for dekodningerne); Windows-uret ændres ikke. Endnu bedre: hold Windows synkroniseret (f.eks. Meinberg NTP). Højreklik: korriger automatisk.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Uret er %1 s foran (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Uret er %1 s bagud (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Korriger %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>NBMODES bruger fra nu af pc-tiden %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ korrigeret %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Urkorrektion %1 s: NBMODES bruger nu pc-tiden %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Urkorrektion fjernet: NBMODES bruger pc-tiden, som den er</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

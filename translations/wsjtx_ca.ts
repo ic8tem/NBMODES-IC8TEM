@@ -16839,6 +16839,75 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Respon també a les estacions ja treballades en aquesta banda (apagat = Ignora les estacions treballades abans a la banda)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Treu</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Torna al rellotge del PC tal com és (correcció 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Amaga aquest avís fins que canviï la mesura</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Corregeix automàticament</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Aplica la correcció proposada tan bon punt el rellotge es desviï més de 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>DT mitjà</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Desviació del rellotge del PC respecte al servidor NTP: %1 · DT mitjà dels darrers %2 períodes FT8/FT4: %3 · correcció en ús: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>no mesurat</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>descodificacions insuficients</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>La correcció només desplaça els períodes de NBMODES (recepció, transmissió, hora UTC de les descodificacions); el rellotge de Windows no es modifica. Encara millor: mantenir Windows sincronitzat (p. ex. Meinberg NTP). Clic dret: corregeix automàticament.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Rellotge avançat %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Rellotge endarrerit %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Corregeix %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>A partir d&apos;ara NBMODES fa servir l&apos;hora del PC %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ corregit %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Correcció del rellotge %1 s: NBMODES ara fa servir l&apos;hora del PC %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Correcció del rellotge treta: NBMODES fa servir l&apos;hora del PC tal com és</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

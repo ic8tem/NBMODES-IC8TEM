@@ -16992,6 +16992,75 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>Odpowiadaj także stacjom już zrobionym na tym paśmie (wył. = Ignoruj stacje zrobione wcześniej na paśmie)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>Wróć do zegara komputera bez zmian (korekta 0 s)</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>Ukryj to ostrzeżenie, dopóki pomiar się nie zmieni</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>Koryguj automatycznie</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>Zastosuj proponowaną korektę, gdy tylko zegar odbiega o więcej niż 0,5 s</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>śr. DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>Odchyłka zegara komputera od serwera NTP: %1 · średni DT z ostatnich %2 okresów FT8/FT4: %3 · stosowana korekta: %4 s</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>nie zmierzono</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>za mało dekodów</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>Korekta przesuwa tylko okresy NBMODES (odbiór, nadawanie, czas UTC dekodów); zegar Windows nie jest zmieniany. Jeszcze lepiej: utrzymuj synchronizację Windows (np. Meinberg NTP). Prawy klik: koryguj automatycznie.</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ Zegar spieszy się o %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ Zegar spóźnia się o %1 s (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>Koryguj %1 s</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>Od teraz NBMODES używa czasu komputera %1 s</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ skorygowano %1 s</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>Korekta zegara %1 s: NBMODES używa teraz czasu komputera %2 s</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>Korekta zegara usunięta: NBMODES używa czasu komputera bez zmian</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

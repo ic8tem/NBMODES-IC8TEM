@@ -17490,6 +17490,75 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation>このバンドで交信済みの局にも応答する (オフ = バンドで交信済みの局を無視)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Remove</source>
+        <translation>解除</translation>
+    </message>
+    <message>
+        <source>Go back to the PC clock as it is (correction 0 s)</source>
+        <translation>PCの時計をそのまま使う（補正 0 秒）</translation>
+    </message>
+    <message>
+        <source>Hide this warning until the measure changes</source>
+        <translation>測定値が変わるまでこの警告を隠す</translation>
+    </message>
+    <message>
+        <source>Correct automatically</source>
+        <translation>自動で補正</translation>
+    </message>
+    <message>
+        <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
+        <translation>時計のずれが0.5秒を超えたらすぐに提案された補正を適用</translation>
+    </message>
+    <message>
+        <source>avg DT</source>
+        <translation>平均DT</translation>
+    </message>
+    <message>
+        <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
+        <translation>NTPサーバーに対するPC時計のずれ: %1 · 直近%2回のFT8/FT4周期の平均DT: %3 · 使用中の補正: %4 秒</translation>
+    </message>
+    <message>
+        <source>not measured</source>
+        <translation>未測定</translation>
+    </message>
+    <message>
+        <source>not enough decodes</source>
+        <translation>デコード数不足</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
+        <translation>補正はNBMODESの周期（受信、送信、デコードのUTC時刻）だけをずらします。Windowsの時計は変更しません。さらに良い方法: Windowsを同期させておく（例: Meinberg NTP）。右クリック: 自動で補正。</translation>
+    </message>
+    <message>
+        <source>⚠ Clock ahead %1 s (%2)</source>
+        <translation>⚠ 時計が %1 秒進んでいます (%2)</translation>
+    </message>
+    <message>
+        <source>⚠ Clock behind %1 s (%2)</source>
+        <translation>⚠ 時計が %1 秒遅れています (%2)</translation>
+    </message>
+    <message>
+        <source>Correct %1 s</source>
+        <translation>補正 %1 秒</translation>
+    </message>
+    <message>
+        <source>NBMODES uses PC time %1 s from now on</source>
+        <translation>今後NBMODESはPC時刻 %1 秒を使用します</translation>
+    </message>
+    <message>
+        <source>⏱ corrected %1 s</source>
+        <translation>⏱ 補正中 %1 秒</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
+        <translation>時計補正 %1 秒: NBMODESはPC時刻 %2 秒を使用中</translation>
+    </message>
+    <message>
+        <source>Clock correction removed: NBMODES uses the PC time as it is</source>
+        <translation>時計補正を解除: NBMODESはPC時刻をそのまま使用します</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
