@@ -150,3 +150,152 @@ Per ogni modo i tre exe sono misurati uno dopo l'altro: **v89** = `wsjtx-build-v
   prima), compilate a parte con le stesse sorgenti.
 
 Dati grezzi: `v89-misure/dopo/*.csv` e `*.txt` (fuori dal repository).
+
+## 1.7.0 (lavoro-locale d00f2355c): valutazione delle voci unite
+
+Lettura dei diff di ogni unione (`<merge>^1..<merge>`, senza traduzioni), in cerca di lavoro per ogni riga
+decodificata o per ogni giro di `guiUpdate` (100 ms), cicli di ridisegno, timer, crescite senza limite e blocchi
+del thread della GUI. Nessun ciclo di ridisegno senza fine trovato. Le correzioni sono **proposte** alle voci: i
+loro rami non sono stati toccati. Le misure dell'exe unito arriveranno quando la 1.7.0 sarà compilata.
+
+### Da correggere (in ordine)
+
+1. **v66-info, CERTO, blocco della GUI.** `NbmCallInfoData.hpp` `history()` chiama `nbm::logbook::field()` per ogni
+   record del log, e `field()` (`NbmLogBook.hpp`) compila una `QRegularExpression` nuova a ogni chiamata. Gira a ogni
+   `refresh()` della finestra info (cambio di nominativo, locatore, banda o modo; mentre si digita, una volta ogni
+   500 ms). Misura con un log ADIF sintetico (nominativi inventati), `-O2`:
+
+   | QSO nel log | adesso | proposta | risultato |
+   |---|---|---|---|
+   | 5.000 | 240–340 ms | 3–8 ms | identico (4 casi) |
+   | 30.000 | 1,6–1,8 s | 25–37 ms | identico (4 casi) |
+
+   Proposta: (a) regex di `field()`/`setField()` in una cache `static QHash<QString, QRegularExpression>` per nome
+   del campo (giova a tutti gli usi di NbmLogBook); (b) in `history()` saltare i record che non contengono il
+   nominativo (`!r.contains (c, Qt::CaseInsensitive)`): un record con CALL uguale a `c` lo contiene sempre, quindi
+   nessun record valido si perde. RAM: `records_` tiene tutto il log in UTF-16 per tutta la sessione (il dialogo si
+   nasconde, non si chiude); si può tenere un indice per nominativo o svuotarlo in `hideEvent`.
+2. **v6-wanted, CERTO.** `mainwindow_nbmwanted.cpp` `nbmWantedComplete` rifà `classifyDecode` completo (cty, 2–4
+   ricerche nel log, WPX, LotW) su ogni CQ del periodo a ogni passata del decoder (2–3 in FT8): 100–150
+   classificazioni a periodo, anche quando `decideWantedCall` poi le scarta (bersaglio già scelto, QSO in corso,
+   TX spenta, Caccia/MA). Proposta: non costruire `cqs` se c'è già un bersaglio; valutare prima le guardie del passo 2
+   e classificare solo se passano (nel ramo None usare `!m_nbmWantedCands.empty ()`, stessa dimensione). Inoltre la
+   lettura di `NBM/WantedAutoCall` da QSettings a ogni riga va tenuta in un membro.
+3. **v34-atno, CERTO (solo con le notifiche accese).** `NbmDxccAlert.cpp` `dxccAlertFor`: per ogni riga con segno
+   DXCC/DXCCBand `dxccStatus` scorre due volte tutto `worked_` (`WorkedBefore::counts`, con un `toUpper ()` per voce),
+   e il freno contro le ripetizioni si controlla *dopo*. Proposta: `throttle ().blocked (country, band, now)` (solo
+   lettura) prima di `dxccStatus`; in `counts` confronto `QString::compare (..., Qt::CaseInsensitive)` al posto di
+   `toUpper ()`.
+4. **v7-hound, PROBABILE (solo in Hound col Fox riconosciuto).** `mainwindow_houndauto.cpp` `placeQueueLabel` fa
+   `findChildren<QLabel *>` su tutta la finestra e `setText` per ogni riga decodificata: raggruppare con un
+   `singleShot (0)` (testo finale identico, appena dopo la raffica). `HoundAutoTracker::m_callers` non perde le voci
+   vecchie: potarle in `tick` (`period - last >= callerWindow`), comportamento identico.
+5. **v4-risposte, PROBABILE (solo con «CQ: DXCC+Dist»).** `updateRespondTarget` rifà `classifyDecode` per ogni CQ già
+   classificato poco prima in `readFromStdout`: passare la classificazione e riusarla se modo, banda e testo
+   coincidono.
+6. **v40-michiama, piccolo.** Il `QTimer` da 250 ms gira sempre, anche con la voce spenta (valore di serie):
+   avviarlo solo con la voce accesa.
+7. **v90-aggancio, piccolo e continuo.** `nbmCallArmDecorate` ogni 100 ms ricostruisce il tooltip e chiama due volte
+   `setToolTip` (il secondo scatta sempre perché `check_button_color` rimette il testo base); da armato anche
+   `adjustSize`/`raise` del badge. Proposta: ricalcolare solo quando cambia lo stato (chiave stato+nominativo+cicli) e
+   aggiungere il suffisso in `check_button_color` con un solo `setToolTip` sotto confronto.
+
+### Trascurabili (ritocchi facoltativi)
+
+- v88-fumetti: il filtro su qApp esce subito; a ogni Resize `inherits ("QTipLabel")` (si può controllare prima
+  `isWindow ()`).
+- v60c-1366: `textW` crea QFont/QFontMetrics ~32 volte ogni 2 s: calcolare una volta il vettore delle larghezze.
+- v39-impostazioni: `GridReflow::update` rifà le griglie a ogni Resize anche a larghezza uguale (solo a finestra
+  aperta).
+- v12-pskr: `bands_` tiene gli elenchi dei mittenti delle bande scadute.
+- v36-tci: `feed()` fa split/join in più per ogni messaggio (1–3 µs).
+- v50-nbsmart: due copie del blocco I/Q (< 0,5 % di un core a 192 kS/s, blanker spento di serie).
+- v1-ft8: copia di 720 KB per decodifica, contro la passata 3 risparmiata (bilancio positivo).
+- v8 (codice della 1.6.0): `nbmFindLine` risale fino a 600 blocchi con `trimmed ()` per voce a ogni riga o
+  scorrimento, solo se qualcuno ci ha chiamato di recente.
+
+### Pulite
+
+v19-esterno (già un'ottimizzazione, cache limitata), v60-istanze, v58-arch, v47-potenza, v56-azzera, v10-fsk441,
+v48-banco-2, v53-ft4, v8-evidenze (codice nuovo).
+
+## 1.7.0 misurata (lavoro-locale e134a447c), 9/12
+
+Stesse condizioni di prima (`v89-misure/unita/giro2.sh`, `--test-mode`, rig di prova, `NBM_TEST_GUI=1`, 20 s di
+avvio scartati). Exe: **1.7.0** = wsjtx-tests-fix; **1.6.0** = pacchetto; **v89** = wsjtx-build-v89 (9646de232);
+**v89v** = 1.7.0 + ramo v89-voci + MSHV (e1cf38392, sotto).
+
+### A riposo (40 s per prova; CPU in % di un core, memoria in MB)
+
+| Modo | exe | CPU media | CPU picco | WS medio | privata max | finestra: mediana / p99 / max |
+|---|---|---|---|---|---|---|
+| FT8 | 1.7.0 | 0,3 % | 2,5 % | 107 | 615 | 0,1 / 1,6 / 10,6 ms |
+| FT8 | 1.6.0 | 82,3 % | 91,6 % | 117 | 626 | 0,8 / 3,9 / 13,5 ms |
+| FT8 | v89 | 0,6 % | 3,8 % | 105 | 612 | 0,1 / 1,9 / 13,5 ms |
+| FT8 | **v89v** | 0,5 % | 2,5 % | 105 | **282** | 0,1 / 2,7 / 6,8 ms |
+| FT4 | 1.7.0 | 0,5 % | 2,4 % | 106 | 613 | 0,1 / 2,1 / 20,2 ms |
+| FT4 | 1.6.0 | 81,3 % | 87,7 % | 117 | 625 | 0,6 / 17,0 / 23,7 ms |
+| FT4 | v89 | 0,5 % | 2,4 % | 105 | 613 | 0,1 / 1,8 / 14,1 ms |
+| FT4 | **v89v** | 0,7 % | 3,6 % | 105 | **282** | 0,1 / 1,7 / 6,8 ms |
+| MSK144 | 1.7.0 | 0,5 % | 3,7 % | 106 | 614 | 0,1 / 1,5 / 1,6 ms |
+| MSK144 | 1.6.0 | 80,7 % | 89,8 % | 119 | 628 | 0,6 / 8,1 / 13,6 ms |
+| MSK144 | v89 | 0,5 % | 2,4 % | 107 | 614 | 0,1 / 2,0 / 14,3 ms |
+| MSK144 | **v89v** | 0,6 % | 4,9 % | 108 | **285** | 0,1 / 3,0 / 40,5 ms |
+| Q65 | 1.7.0 | 0,5 % | 4,8 % | 103 | 611 | 0,1 / 1,6 / 1,9 ms |
+| Q65 | 1.6.0 | 80,7 % | 90,2 % | 117 | 626 | 0,6 / 3,2 / 17,0 ms |
+| Q65 | v89 | 0,3 % | 2,4 % | 102 | 610 | 0,1 / 1,8 / 2,8 ms |
+| Q65 | **v89v** | 0,4 % | 2,4 % | 102 | **279** | 0,1 / 1,6 / 9,5 ms |
+
+Decoder a riposo: 0 %, 13 MB in tutti. Nessuna crescita di memoria. Nessun blocco della finestra oltre 100 ms.
+
+### Con decodifica: registrazioni FT8 (90 s, file dopo file, 2 giri)
+
+Si parte da un file della cartella delle registrazioni seguito da 40 periodi interi (sola lettura, sul posto;
+la prova precedente partiva da uno spezzone corto e non aveva decodificato nulla: rifatta).
+
+| Giro | exe | nbmodes CPU media / picco | WS | privata max | decoder CPU media / picco | decoder WS / privata | righe decodificate | finestra p99 / max |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1.7.0 | 14,6 / 23,4 % | 126 | 621 | 304 / 381 % | 80 / 160 | 1951 | 28,4 / 57,1 ms |
+| 1 | v89v | 14,5 / 24,6 % | 126 | **290** | 304 / 387 % | 79 / 160 | 1982 | 28,0 / 92,3 ms |
+| 2 | 1.7.0 | 14,2 / 21,7 % | 127 | 624 | 302 / 378 % | 79 / 158 | 1951 | 25,9 / 35,8 ms |
+| 2 | v89v | 14,9 / 31,2 % | 126 | **290** | 297 / 383 % | 80 / 160 | 1951 | 28,3 / 70,2 ms |
+
+I file si decodificano uno dopo l'altro alla massima velocità (non ogni 15 s): il decoder usa ~3 core e
+nbmodes ~15 % di un core per tutta la prova; in ricezione vera la media si divide per ~5. Le 1982 righe del
+giro 1 sono un file in più finito nei 90 s, non righe diverse (giro 2: 1951 e 1951).
+
+### MSHV: 330 MB di zeri dentro nbmodes.exe (commit e1cf38392 sul ramo v89-voci)
+
+`nm` sull'exe 1.7.0: `.data` = 359 MB, di cui 330 MB sono 18 array statici di `mshv/HvDecoderMs/decoderpom.cpp`
+(buffer FFT per 6 thread). Sono zeri, ma con `-fdata-sections` GCC per Windows li mette in `.data` invece che in
+`.bss`: finivano dentro il file (nbmodes.exe 420 MB) e nella memoria privata di ogni avvio. Ora si allocano al
+primo uso (calloc, allineati a 64 byte, mai liberati perché i piani FFTW tengono l'indirizzo).
+
+- nbmodes.exe: **420 → 73 MB** su disco (`.data` 359 → 12,6 MB); privata a riposo **~613 → ~282 MB**; con
+  decodifica FT8 **~622 → 290 MB**. CPU e tempi della finestra uguali.
+- Prova di risultato identico: 64 WAV generati con `nbm_ms_gen` (modi MSHV 0-7, 4 ampiezze, con e senza QRM)
+  decodificati da `nbm_ms_ndecode` compilato prima e dopo: 167 righe (103 decodifiche), file uguali byte per
+  byte. Usando un modo MS i buffer tornano solo per i thread che lavorano.
+
+### Onda TX e JT65 di MSHV (commit b31ff9f83 e 119f9bca7 sul ramo v89-voci)
+
+- `foxcom_`: l'onda TX precalcolata (55 MB in `.bss`, usata da Fox, SuperFox, Multi Answer, FT4, CW e modi
+  MS) ora si alloca alla prima trasmissione (`lib/nbm_foxwave.f90`, calloc, mai liberata). Prova: libreria
+  Fortran vecchia e nuova, foxgen con 1-5 slot e 3 onde SuperFox: 4.964.352 campioni uguali byte per byte.
+- `ca_65`/`rfilt_65` di MSHV (10 MB, stesso difetto di `.data`): allocati al primo uso; servono solo a JT65 di
+  MSHV, che NBMODES non usa. Prova: 80 WAV dei modi MSHV 0-9, uscita uguale byte per byte.
+
+| exe | nbmodes.exe su disco | `.data` | `.bss` | privata a riposo (FT8 / Q65) |
+|---|---|---|---|---|
+| 1.7.0 | 420 MB | 359 MB | 78 MB | 615 / 611 MB |
+| + e1cf38392 (MSHV FFT) | 73 MB | 12,6 MB | 78 MB | 282 / 279 MB |
+| + 119f9bca7 e b31ff9f83 | **62 MB** | **1,8 MB** | **20,7 MB** | **215 / 214 MB** |
+
+CPU a riposo 0,2 %, finestra p99 0,9-1,2 ms (40 s per prova). Alla prima trasmissione l'onda torna (55 MB
+impegnati, toccati solo i campioni scritti).
+
+### Ancora da valutare
+
+- Riserva di heap di 512 MB nel collegamento (`-Wl,--heap,0x20000000`, CMakeLists.txt:1417): solo spazio di
+  indirizzi riservato, non impegnato: non pesa, si può lasciare.
+- Il resto dell'exe (`.text` 19 MB, risorse Qt 25 MB in sola lettura) è condiviso e non conta come privato.
