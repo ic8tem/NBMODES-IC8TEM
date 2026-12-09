@@ -8,6 +8,7 @@
 #include "Configuration.hpp"
 
 #include <QAction>
+#include <QBoxLayout>
 #include <QDateTime>
 #include <QDir>
 #include <QLabel>
@@ -17,6 +18,62 @@
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTimer>
+
+namespace
+{
+  // la prova a vista vale solo con --test-mode e NBM_TEST_GUI (mai nell'uso normale)
+  bool houndDemoAllowed ()
+  {
+    return QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GUI")
+      && qEnvironmentVariableIsSet ("NBM_HOUND_DEMO");
+  }
+
+  QString const demoCall {QStringLiteral ("I0TST")};   // nominativo finto della prova a vista
+
+  // dove va l'etichetta della coda, in ordine: nel riquadro «Code e liste» sopra la sua nota (listsNote = il testo
+  // della nota), se il riquadro si vede; altrimenti nel riquadro TX in una riga sua sotto l'orologio e «TX 15/45»
+  // (vista compatta, dove «Code e liste» resta nascosto in FT8); altrimenti (vista JTDX) nella barra di stato
+  void placeQueueLabel (QWidget * window, QLabel * label, QStatusBar * bar, QString const& listsNote)
+  {
+    QBoxLayout * column {nullptr};
+    int at {-1};
+    QWidget * host {nullptr};
+    for (auto * note : window->findChildren<QLabel *> ())
+      if (note != label && note->text () == listsNote && note->parentWidget () && note->isVisibleTo (window))
+        if (auto * l = qobject_cast<QBoxLayout *> (note->parentWidget ()->layout ()))
+          if (l->indexOf (note) >= 0) {column = l; at = l->indexOf (note); host = note->parentWidget (); break;}
+    auto * txBox = window->findChild<QWidget *> (QStringLiteral ("nbmTxBox"));
+    if (!column && txBox && txBox->parentWidget ())
+      {
+        auto const layouts = txBox->parentWidget ()->findChildren<QBoxLayout *> ();
+        QBoxLayout * row {nullptr};
+        for (auto * l : layouts)
+          if (l->indexOf (txBox) >= 0) {row = l; break;}
+        for (auto * l : layouts)
+          for (int i = 0; row && !column && i < l->count (); ++i)
+            if (l->itemAt (i)->layout () == row) {column = l; at = i + 1; host = txBox->parentWidget ();}
+      }
+    if (column && column->indexOf (label) >= 0) return;
+    if (column)
+      {
+        bar->removeWidget (label);
+        if (auto * old = label->parentWidget ())
+          if (auto * ol = old->layout ()) ol->removeWidget (label);
+        if (auto * old = label->parentWidget ())   // la riga nel riquadro TX sta in un layout annidato
+          for (auto * ol : old->findChildren<QBoxLayout *> ()) ol->removeWidget (label);
+        label->setParent (host);
+        label->setWordWrap (true);
+        label->setStyleSheet (QStringLiteral ("QLabel#nbmHoundQueueLabel {background: #fff6c8; color: #3a3000;"
+                                              " border: 1px solid #c8a800; border-radius: 4px; padding: 2px 6px;}"));
+        column->insertWidget (at, label);
+      }
+    else if (label->parentWidget () != bar)
+      {
+        label->setStyleSheet ({});
+        bar->addPermanentWidget (label);
+      }
+  }
+}
 
 void MainWindow::nbmHoundAutoSetup ()
 {
@@ -52,7 +109,7 @@ void MainWindow::nbmHoundAutoSetup ()
   connect (m_nbmHoundAutoTimer, &QTimer::timeout, this, [this] {nbmHoundAutoTick ();});
   m_nbmHoundAutoTimer->start ();
 
-  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_HOUND_DEMO"))
+  if (houndDemoAllowed ())
     QTimer::singleShot (4000, this, [this] {nbmHoundAutoDemo ();});
 }
 
@@ -68,7 +125,10 @@ HoundAuto::Context MainWindow::nbmHoundAutoContext () const
   HoundAuto::Context c;
   c.enabled = m_nbmHoundAutoAct && m_nbmHoundAutoAct->isChecked ();
   c.myCall = m_config.my_callsign ();
-  if (c.myCall.isEmpty () && m_nbmHoundAutoDemoPeriod > 0) c.myCall = QStringLiteral ("IC8TEM");   // solo la prova a vista
+  // prova a vista con il profilo senza nominativo: nominativo finto, mai quello di qualcuno
+  if (c.myCall.isEmpty () && m_nbmHoundAutoDemoPeriod >= 0) c.myCall = demoCall;
+  // senza nominativo l'Hound automatico non parte, come le altre chiamate
+  if (c.myCall.isEmpty ()) c.enabled = false;
   c.normalFt8 = m_mode == "FT8" && m_specOp == SpecOp::NONE;
   c.houndActive = m_mode == "FT8" && m_specOp == SpecOp::HOUND;
   c.txEnabled = m_auto;
@@ -159,12 +219,15 @@ void MainWindow::nbmHoundAutoShowQueue (qint64 period)
   if (!m_nbmHoundAutoLabel) return;
   auto const q = m_nbmHoundAuto.queue (period);
   bool const show = q.valid && m_mode == "FT8" && m_nbmHoundAutoAct && m_nbmHoundAutoAct->isChecked ()
-    && (m_specOp == SpecOp::HOUND || m_specOp == SpecOp::NONE);
+    && m_specOp == SpecOp::HOUND;   // tornati all'FT8 normale la coda non serve piu'
   if (!show)
     {
       m_nbmHoundAutoLabel->hide ();
       return;
     }
+  // stesso testo (e stessa traduzione) della nota di «Code e liste» in mainwindow_nbmlayout.cpp
+  placeQueueLabel (this, m_nbmHoundAutoLabel, statusBar (),
+                   tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox"));
   auto text = tr ("Fox %1: %2 calling").arg (q.foxCall).arg (q.callers);
   if (q.myPosition > 0) text += tr (", me ~#%1").arg (q.myPosition);
   else text += tr (", me ~#%1 if I call now").arg (q.callers + 1);
@@ -180,7 +243,7 @@ void MainWindow::nbmHoundAutoShowQueue (qint64 period)
 void MainWindow::nbmHoundAutoDemo ()
 {
   struct Step {int period; QString message; int frequency;};
-  auto const me = m_config.my_callsign ().isEmpty () ? QStringLiteral ("IC8TEM") : m_config.my_callsign ();
+  auto const me = m_config.my_callsign ().isEmpty () ? demoCall : m_config.my_callsign ();
   static QList<Step> steps;
   steps = {
     {0, "CQ IK8XYZ JN70", 1500},
