@@ -176,6 +176,21 @@ namespace nbm
       h2->addStretch (1);
       g->addLayout (h2, r, 0, 1, 5);
     }
+    // IC8TEM-Claude (9/12, voce 34 / V8): notifica del desktop (senza suono) per DXCC dal log locale; spenta di serie
+    {
+      ++r;
+      desktopAtno_ = new QCheckBox {tr ("Desktop notification: new DXCC (ATNO)"), box};
+      desktopAtno_->setToolTip (tr ("A station of a DXCC never worked in the log appears in Band Activity: Windows notification "
+                                    "and message in the status bar, without sound. The line keeps the New DXCC colour."));
+      desktopNewBand_ = new QCheckBox {tr ("Desktop notification: DXCC new on the band"), box};
+      desktopNewBand_->setToolTip (tr ("A DXCC already worked, but never on the band in use: same notification, with the "
+                                       "bands worked and whether it is confirmed on LoTW"));
+      auto * h3 = new QHBoxLayout;
+      h3->addWidget (desktopAtno_);
+      h3->addWidget (desktopNewBand_);
+      h3->addStretch (1);
+      g->addLayout (h3, r, 0, 1, 5);
+    }
     connect (markRed_, &QCheckBox::toggled, markBlue_, &QWidget::setEnabled);
     connect (potential_, &QCheckBox::toggled, this, [this] (bool on) {markOther_->setEnabled (on); refreshPreview ();});
     connect (inverse_, &QCheckBox::toggled, this, [this] {refreshPreview ();});
@@ -497,6 +512,8 @@ namespace nbm
     beepMyCall_->setChecked (settings_->value (kGroup + "BeepMyCall", false).toBool ());
     beepFirst_->setChecked (settings_->value (kGroup + "BeepFirst", false).toBool ());
     showDx_->setChecked (settings_->value (kGroup + "ShowDx", false).toBool ());
+    desktopAtno_->setChecked (settings_->value (kGroup + "DesktopAtno", false).toBool ());
+    desktopNewBand_->setChecked (settings_->value (kGroup + "DesktopNewBand", false).toBool ());
     // IC8TEM-Claude (7/12): tema in uso e serie dell'altro tema (salvata, o i colori di serie di NBMODES)
     {
       liveDark_ = dark_;
@@ -600,6 +617,8 @@ namespace nbm
     set (kGroup + "BeepMyCall", beepMyCall_->isChecked ());
     set (kGroup + "BeepFirst", beepFirst_->isChecked ());
     set (kGroup + "ShowDx", showDx_->isChecked ());
+    set (kGroup + "DesktopAtno", desktopAtno_->isChecked ());
+    set (kGroup + "DesktopNewBand", desktopNewBand_->isChecked ());
     // IC8TEM-Claude (4/12, C13): voci JTDX
     set ("NBM/ColorEveryLine", potential_->isChecked ());
     set (kGroup + "Inverse", inverse_->isChecked ());
@@ -624,6 +643,8 @@ namespace nbm
       }
     rules.beepMyCall = settings->value (kGroup + "BeepMyCall", false).toBool ();
     rules.beepFirstDecode = settings->value (kGroup + "BeepFirst", false).toBool ();
+    rules.desktopAtno = settings->value (kGroup + "DesktopAtno", false).toBool ();
+    rules.desktopNewBand = settings->value (kGroup + "DesktopNewBand", false).toBool ();
   }
 
   DecodeHighlightingModel::HighlightItems NotifyPage::jtdxOrder (DecodeHighlightingModel::HighlightItems items, bool defaults)

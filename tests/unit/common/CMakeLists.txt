@@ -881,3 +881,12 @@ target_include_directories (test_nbm_reconnect PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_reconnect Qt5::Test)
 add_test (NAME test_nbm_reconnect COMMAND test_nbm_reconnect)
 set_tests_properties (test_nbm_reconnect PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (9/12, voce 34 / V8): stato DXCC dal log locale e notifica del desktop ATNO / nuovo sulla banda
+# (log ADIF e cty.dat finti, righe decodificate finte; niente rete)
+add_executable (test_nbm_dxcc_alert test_nbm_dxcc_alert.cpp)
+target_link_libraries (test_nbm_dxcc_alert wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
+set_tests_properties (test_nbm_dxcc_alert PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
