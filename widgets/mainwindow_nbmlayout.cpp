@@ -3658,6 +3658,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     if (qEnvironmentVariableIsSet ("NBM_AUTOTEST"))
       QTimer::singleShot (20000, this, [this] {nbmAutoTestStart (true);});
   }
+  // IC8TEM-Claude (9/12, voce 89): misura delle risorse con il decoder al lavoro. Solo --test-mode con
+  // NBM_TEST_WAVSTART=<wav>: dal file dopo quello indicato decodifica la cartella (File › Decode remaining files in
+  // directory, i WAV si leggono soltanto), appena l'azione e' abilitata (decoder pronto). Niente radio, niente TX.
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_WAVSTART"))
+    {
+      auto * poll = new QTimer {this};
+      connect (poll, &QTimer::timeout, this, [this, poll] {
+          if (!ui->actionDecode_remaining_files_in_directory->isEnabled ()) return;
+          poll->deleteLater ();
+          m_path = qEnvironmentVariable ("NBM_TEST_WAVSTART");
+          LOG_INFO ("voce 89: prova con decodifica da " << m_path);
+          on_actionDecode_remaining_files_in_directory_triggered ();
+        });
+      QTimer::singleShot (qEnvironmentVariableIntValue ("NBM_TEST_WAVDELAY_S") > 0
+                          ? 1000 * qEnvironmentVariableIntValue ("NBM_TEST_WAVDELAY_S") : 15000,
+                          poll, [poll] {poll->start (1000);});
+    }
   // G4 popup 9: SDRangel non avviato (i passi arrivano dal thread dell'audio)
   connect (&nbm::SdrAngelStatus::instance (), &nbm::SdrAngelStatus::failed, this,
            [this] (QStringList lines, QString logPath) {nbmSdrAngelFailed (lines, logPath);}, Qt::QueuedConnection);

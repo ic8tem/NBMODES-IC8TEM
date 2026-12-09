@@ -8,11 +8,14 @@ param (
   [int] $Seconds = 120,
   [int] $Warmup = 20,
   [string] $Out = 'misura.csv',
-  [switch] $Gui    # NBM_TEST_GUI=1 (barre e viste come le vede l'utente)
+  [switch] $Gui,   # NBM_TEST_GUI=1 (barre e viste come le vede l'utente)
+  [string] $WavStart = ''   # prova con decodifica: WAV di partenza (sola lettura); si decodificano i file dopo, nella stessa cartella
 )
 $ErrorActionPreference = 'Stop'
 $B = 'C:\Users\IC8TEM\Documents\NBMODES-build'
 $env:PATH = "$B\hamlib-prefix\bin;$B\fftw-prefix\bin;C:\msys64\ucrt64\bin;" + $env:PATH
+# prova con decodifica: aggancio di prova in nbmodes (solo --test-mode), parte dopo 15 s quando il decoder e' pronto
+if ($WavStart) { $env:NBM_TEST_WAVSTART = $WavStart } else { Remove-Item Env:NBM_TEST_WAVSTART -ErrorAction SilentlyContinue }
 if ($Gui) { $env:NBM_TEST_GUI = '1' } else { Remove-Item Env:NBM_TEST_GUI -ErrorAction SilentlyContinue }
 
 # modo di partenza nel profilo di prova ([Common] Mode=)
@@ -27,6 +30,8 @@ if (Test-Path $ini) {
   else { $lines.Add('[Common]'); $lines.Add("Mode=$Mode") }
   Set-Content $ini $lines -Encoding utf8
 }
+$allTxt = Join-Path $profDir '-ALL.TXT'   # in --test-mode il nome ha davanti il prefisso vuoto
+$all0 = if (Test-Path $allTxt) { @(Get-Content $allTxt).Count } else { 0 }
 
 Add-Type -Namespace V89 -Name W -MemberDefinition @'
 [DllImport("user32.dll", SetLastError=true)]
@@ -93,3 +98,7 @@ $finestra = if ($n) { [pscustomobject]@{ ping_n = $n; mediana_ms = [math]::Round
 "== $Mode  ($Seconds s dopo $Warmup s di avvio, $ncpu thread logici; cpu in % di un core)"
 $sum | Format-Table -AutoSize | Out-String -Width 200
 "finestra (WM_NULL):"; $finestra | Format-Table -AutoSize | Out-String -Width 200
+if ($WavStart) {
+  $all1 = if (Test-Path $allTxt) { @(Get-Content $allTxt).Count } else { 0 }
+  "decodifica: righe nuove in ALL.TXT del profilo di prova: $($all1 - $all0)"
+}
