@@ -604,6 +604,14 @@ set_tests_properties (test_nbm_jtdx_tx_rows PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
 
+# IC8TEM-Claude (10/12, voce 104): fascia in alto della vista compatta G19 a 750/960/1366 px, italiano e tedesco
+add_executable (test_nbm_compact_bar_fit test_nbm_compact_bar_fit.cpp)
+target_link_libraries (test_nbm_compact_bar_fit Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_compact_bar_fit COMMAND test_nbm_compact_bar_fit)
+set_tests_properties (test_nbm_compact_bar_fit PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (4/12, prove simulate): banco di prove simulate (niente radio, rete o porte seriali)
 # Wanted / DXpedition: evidenziazione e rimozione dopo un QSO registrato (cty.dat e log finti)
 add_executable (test_nbm_wanted_sim test_nbm_wanted_sim.cpp)

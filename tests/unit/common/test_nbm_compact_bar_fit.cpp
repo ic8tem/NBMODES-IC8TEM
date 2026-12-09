@@ -1,0 +1,316 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (10/12, voce 104): fascia in alto della vista compatta G19 a 750, 960 e 1366 px, in italiano e in
+// tedesco (widgets/NbmCompactBarFit.hpp). Ricostruisce la riga com'e' nella vista compatta (☰, banda, modo,
+// frequenza e orologio in Courier 18 grassetto, «TX 15/45», Filtri, livello, W&P, Locatori e DXCC, «nessuna radio»)
+// e prova che:
+//  - con i soli due scalini di prima (spazi, scritta corta) in tedesco a 960 px la riga non ci sta e Qt schiaccia
+//    le etichette: e' il difetto della frequenza tagliata;
+//  - con il Fitter nessun pezzo visibile e' piu' stretto del suo minimo, a 750, 960 e 1366 px, in tutte e due le
+//    lingue; cedono prima «nessuna radio», poi il livello; a 1366 px non cede niente;
+//  - allargando la finestra i pezzi tornano; con allow falso (disposizione MSHV) non cede niente oltre a spazi e scritta;
+//  - il calcolo non dipende dallo stato di prima (due giri danno la stessa scelta).
+#include <QtTest>
+#include <QApplication>
+#include <QComboBox>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QProgressBar>
+#include <QPushButton>
+#include <QToolButton>
+#include <QWidget>
+#include "widgets/NbmCompactBarFit.hpp"
+
+namespace
+{
+  struct Lang
+  {
+    char const * name;
+    char const * filters;
+    char const * grid;
+    char const * gridShort;
+    char const * noRadio;
+  };
+  Lang const italian {"it", "Filtri", "Locatori e DXCC…", "DXCC…", "nessuna radio"};
+  Lang const german {"de", "Filter", "Locatoren und DXCC…", "DXCC…", "kein Funkgerät"};
+
+  struct Bar
+  {
+    QWidget w;
+    QHBoxLayout * l {nullptr};
+    QLabel * freq {nullptr};
+    QLabel * clock {nullptr};
+    QLabel * cat {nullptr};
+    QProgressBar * level {nullptr};
+    QLabel * db {nullptr};
+    QPushButton * grid {nullptr};
+    QToolButton * wp {nullptr};
+    QString const freqCss {QStringLiteral ("QLabel {font-family: \"Courier New\"; font-size: %1; font-weight: 700;"
+                                           " border: 1px solid #5a6478; border-radius: 5px; padding: 0px 10px;}")};
+    QString const clockCss {QStringLiteral ("QLabel {font-family: \"Courier New\"; font-size: %1; font-weight: 700;"
+                                            " border: 2px solid #6f6f1f; border-radius: 5px; padding: 0px 8px;}")};
+    nbm::compactbar::Fitter * fit {nullptr};
+    bool allow {true};
+
+    // withFitter falso: solo spazi e scritta corta, come prima della voce 104
+    Bar (Lang const& lang, bool withFitter)
+    {
+      w.setObjectName ("nbmCompactBar");
+      // come nella finestra vera: il minimo lo decide la finestra, non la riga (che puo' restare piu' larga)
+      w.setMinimumSize (1, 1);
+      l = new QHBoxLayout {&w};
+      l->setContentsMargins (6, 4, 6, 4);
+      l->setSpacing (6);
+      auto * menu = new QToolButton {&w};
+      menu->setText (QStringLiteral ("☰"));
+      menu->setPopupMode (QToolButton::InstantPopup);
+      l->addWidget (menu);
+      auto combo = [this] (QString const& t) {
+          auto * c = new QComboBox {&w};
+          c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+          c->addItem (t);
+          l->addWidget (c);
+        };
+      combo (QStringLiteral ("2 m"));
+      combo (QStringLiteral ("FT8"));
+      auto label = [this] (QString const& t, QString const& css) {
+          auto * lab = new QLabel {t, &w};
+          lab->setStyleSheet (css);
+          l->addWidget (lab);
+          return lab;
+        };
+      freq = label (QStringLiteral ("144,174 000"), freqCss.arg (QStringLiteral ("18pt")));
+      freq->setObjectName ("freq");
+      clock = label (QStringLiteral ("23:59:59"), clockCss.arg (QStringLiteral ("18pt")));
+      clock->setObjectName ("clock");
+      label (QStringLiteral ("TX 15/45"), QStringLiteral ("QLabel {font-size: 13pt; font-weight: 700; padding: 3px 10px;}"))->setObjectName ("period");
+      auto * fb = new QPushButton {QString::fromUtf8 (lang.filters), &w};
+      fb->setStyleSheet (QStringLiteral ("QPushButton {font-weight: 700; padding: 4px 10px;}"));
+      l->addWidget (fb);
+      level = new QProgressBar {&w};
+      level->setFixedSize (64, 10);
+      level->setTextVisible (false);
+      l->addWidget (level, 0, Qt::AlignVCenter);
+      db = new QLabel {QStringLiteral ("45 dB"), &w};
+      l->addWidget (db);
+      auto * wp = new QToolButton {&w};
+      wp->setText (QStringLiteral ("W&&P"));
+      wp->setStyleSheet (QStringLiteral ("QToolButton {padding: 3px 8px; font-weight: 600;}"));
+      l->addWidget (wp);
+      grid = new QPushButton {QString::fromUtf8 (lang.grid), &w};
+      grid->setStyleSheet (QStringLiteral ("QPushButton {padding: 4px 8px;}"));
+      l->addWidget (grid);
+      l->addStretch (1);
+      auto * audio = new QLabel {&w};   // «● NN dB» della disposizione MSHV: nascosto nella compatta
+      audio->hide ();
+      l->addWidget (audio);
+      cat = new QLabel {QString::fromUtf8 (lang.noRadio), &w};
+      cat->setObjectName ("cat");
+      l->addWidget (cat);
+      this->wp = wp;
+      if (withFitter)
+        {
+          nbm::compactbar::Parts parts;
+          parts.grid = grid;
+          parts.gridFull = grid->text ();
+          parts.gridShort = QString::fromUtf8 (lang.gridShort);
+          parts.cat = cat;
+          parts.level = {level, db};
+          parts.digits = {freq, clock};
+          parts.setSmall = [this] (bool small) {
+              QString const pt = small ? QStringLiteral ("14pt") : QStringLiteral ("18pt");
+              freq->setStyleSheet (freqCss.arg (pt));
+              clock->setStyleSheet (clockCss.arg (pt));
+            };
+          parts.wp = wp;
+          parts.allow = [this] {return allow;};
+          fit = new nbm::compactbar::Fitter {&w, l, parts};
+        }
+      else
+        oldFit (lang);
+    }
+
+    // i due scalini della 1.7.0 (NbmCompactBarFit di prima), per rifare il difetto
+    void oldFit (Lang const& lang)
+    {
+      int const width = w.width ();
+      int const cur = l->sizeHint ().width ();
+      int const gaps = std::max (0, l->count () - 1);
+      QFontMetrics const fm {grid->font ()};
+      QString const full = QString::fromUtf8 (lang.grid), shortText = QString::fromUtf8 (lang.gridShort);
+      int const nowText = fm.horizontalAdvance (grid->text ());
+      auto hint = [&] (int sp, QString const& t) {return cur + gaps * (sp - l->spacing ()) + fm.horizontalAdvance (t) - nowText;};
+      int const sp = hint (10, full) > width ? 4 : 10;
+      l->setSpacing (sp);
+      grid->setText (hint (sp, full) > width ? shortText : full);
+    }
+
+    void showAt (int width)
+    {
+      w.resize (width, 48);
+      w.show ();
+      QApplication::processEvents ();
+      QApplication::processEvents ();
+      if (w.layout ()) w.layout ()->activate ();
+      QApplication::processEvents ();
+    }
+
+    // pezzi visibili piu' stretti del loro minimo (quelli che Qt ha schiacciato)
+    QStringList cut () const
+    {
+      QStringList r;
+      for (int i = 0; i < l->count (); ++i)
+        if (auto * x = l->itemAt (i)->widget ())
+          if (!x->isHidden () && x->width () < l->itemAt (i)->minimumSize ().width ())
+            r << QStringLiteral ("%1 %2<%3").arg (x->objectName ().isEmpty () ? QString::fromLatin1 (x->metaObject ()->className ()) : x->objectName ())
+                     .arg (x->width ()).arg (l->itemAt (i)->minimumSize ().width ());
+      return r;
+    }
+  };
+
+  Lang const& langOf (QString const& n) {return n == QLatin1String ("de") ? german : italian;}
+}
+
+class TestNbmCompactBarFit : public QObject
+{
+  Q_OBJECT
+
+private Q_SLOTS:
+  // carattere di Windows (in offscreen Qt ne sceglie uno piu' largo e le misure sarebbero false)
+  void initTestCase () {QApplication::setFont (QFont {QStringLiteral ("Segoe UI"), 9});}
+
+  void planOrder ()
+  {
+    // riga di 900 px con 12 spazi: ogni scalino toglie la sua parte, nell'ordine
+    nbm::compactbar::Widths w;
+    w.full = 900;
+    w.gaps = 12;
+    w.textSave = 80;
+    w.cat = 90;
+    w.level = {64, 40};
+    auto p = nbm::compactbar::plan (900, w);
+    QCOMPARE (p.step, 0);
+    QCOMPARE (p.spacing, 10);
+    p = nbm::compactbar::plan (850, w);
+    QCOMPARE (p.step, 1);          // 900 - 12*6 = 828
+    QCOMPARE (p.need, 828);
+    p = nbm::compactbar::plan (800, w);
+    QCOMPARE (p.step, 2);          // 828 - 80 = 748
+    QVERIFY (p.shortText && !p.hideCat && !p.hideLevel);
+    p = nbm::compactbar::plan (700, w);
+    QCOMPARE (p.step, 3);          // 748 - 94 = 654
+    QVERIFY (p.hideCat && !p.hideLevel);
+    p = nbm::compactbar::plan (600, w);
+    QCOMPARE (p.step, 4);          // 654 - 68 - 44 = 542
+    QVERIFY (p.hideCat && p.hideLevel);
+    QCOMPARE (p.need, 542);
+    w.grid = 60;
+    w.digitsSave = 90;
+    w.wp = 50;
+    p = nbm::compactbar::plan (480, w);
+    QCOMPARE (p.step, 5);          // 542 - 64 = 478
+    QVERIFY (p.hideGrid && !p.smallDigits);
+    p = nbm::compactbar::plan (400, w);
+    QCOMPARE (p.step, 6);          // 478 - 90 = 388
+    QVERIFY (p.smallDigits && !p.hideWp);
+    p = nbm::compactbar::plan (300, w);
+    QCOMPARE (p.step, 7);          // 388 - 54 = 334, e piu' di cosi' non si toglie
+    QVERIFY (p.hideWp);
+    QCOMPARE (p.need, 334);
+    // tornare indietro chiede 12 px di margine; andare avanti no
+    QCOMPARE (nbm::compactbar::planFrom (7, 395, w).step, 7);   // 388 ci starebbe, ma senza margine resta 7
+    QCOMPARE (nbm::compactbar::planFrom (7, 400, w).step, 6);
+    QCOMPARE (nbm::compactbar::planFrom (0, 395, w).step, 6);
+    QCOMPARE (nbm::compactbar::planFrom (7, 2000, w).step, 0);
+    w.grid = w.digitsSave = w.wp = 0;
+    // senza «nessuna radio» ne' livello (MSHV) gli ultimi scalini non tolgono niente
+    w.cat = 0;
+    w.level.clear ();
+    p = nbm::compactbar::plan (600, w);
+    QVERIFY (!p.hideCat && !p.hideLevel);
+    QCOMPARE (p.need, 748);
+  }
+
+  void oldTwoSteps_data () {table ();}
+  void oldTwoSteps ()
+  {
+    QFETCH (QString, lang);
+    QFETCH (int, width);
+    Bar b {langOf (lang), false};
+    b.showAt (width);
+    b.oldFit (langOf (lang));
+    b.showAt (width);
+    // il difetto della 1.7.0: a 750 px (e in tedesco a 960) qualche etichetta e' schiacciata sotto il minimo
+    if (width <= 750 || (lang == QLatin1String ("de") && width == 960))
+      QVERIFY2 (!b.cut ().isEmpty (), qPrintable (QStringLiteral ("atteso il difetto, riga voluta %1 px").arg (b.l->sizeHint ().width ())));
+  }
+
+  void fits_data () {table ();}
+  void fits ()
+  {
+    QFETCH (QString, lang);
+    QFETCH (int, width);
+    Bar b {langOf (lang), true};
+    b.showAt (width);
+    auto const p = b.fit->last ();
+    QVERIFY2 (b.cut ().isEmpty (), qPrintable (QStringLiteral ("scalino %1, voluta %2 px su %3: %4").arg (p.step).arg (p.need).arg (b.w.width ())
+                                               .arg (b.cut ().join (QStringLiteral (", ")))));
+    QVERIFY (b.freq->width () >= b.freq->sizeHint ().width ());
+    QVERIFY (b.l->sizeHint ().width () <= b.w.width ());
+    if (width >= 1366)
+      {
+        QCOMPARE (p.step, 0);
+        QVERIFY (!b.cat->isHidden () && !b.level->isHidden ());
+      }
+    if (width <= 750)
+      QVERIFY (b.cat->isHidden ());   // «nessuna radio» cede per primo
+    QVERIFY (!b.wp->isHidden () || b.fit->small ());   // W&P per ultimo
+    // l'ordine: il livello non cede mai prima di «nessuna radio»
+    QVERIFY (!b.level->isHidden () || b.cat->isHidden ());
+    QCOMPARE (b.level->isHidden (), b.db->isHidden ());
+    QCOMPARE (nbm::compactbar::Fitter::yielded (b.cat), b.cat->isHidden ());
+    // un secondo giro (stato diverso: pezzi gia' nascosti) da' la stessa scelta
+    auto const w1 = b.fit->widths ();
+    b.fit->fit ();
+    auto const w2 = b.fit->widths ();
+    if (b.fit->last ().step != p.step) qWarning ("giro 1: full %d gaps %d digits %d cat %d grid %d wp %d; giro 2: full %d digits %d grid %d need %d", w1.full, w1.gaps, w1.digitsSave, w1.cat, w1.grid, w1.wp, w2.full, w2.digitsSave, w2.grid, b.fit->last ().need);
+    QCOMPARE (b.fit->last ().step, p.step);
+  }
+
+  void widenAgain ()
+  {
+    Bar b {german, true};
+    b.showAt (750);
+    QVERIFY (b.cat->isHidden ());
+    b.showAt (1366);
+    QCOMPARE (b.fit->last ().step, 0);
+    QVERIFY (!b.cat->isHidden ());
+    QVERIFY (!nbm::compactbar::Fitter::yielded (b.level));
+    QCOMPARE (b.grid->text (), QString::fromUtf8 (german.grid));
+    QVERIFY (!b.fit->small ());
+    QVERIFY (!b.grid->isHidden () && !b.wp->isHidden ());
+  }
+
+  void mshvKeepsEverything ()
+  {
+    Bar b {german, true};
+    b.allow = false;
+    b.showAt (750);
+    QVERIFY (!b.cat->isHidden ());
+    QVERIFY (!nbm::compactbar::Fitter::yielded (b.level));
+    QVERIFY (b.fit->last ().shortText);
+    QVERIFY (!b.fit->small () && !b.grid->isHidden () && !b.wp->isHidden ());
+  }
+
+private:
+  void table ()
+  {
+    QTest::addColumn<QString> ("lang");
+    QTest::addColumn<int> ("width");
+    for (auto const* lang : {"it", "de"})
+      for (int width : {750, 960, 1366})
+        QTest::newRow (qPrintable (QStringLiteral ("%1-%2").arg (QLatin1String (lang)).arg (width))) << QString::fromLatin1 (lang) << width;
+  }
+};
+
+QTEST_MAIN (TestNbmCompactBarFit)
+#include "test_nbm_compact_bar_fit.moc"
