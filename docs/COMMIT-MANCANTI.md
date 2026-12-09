@@ -350,29 +350,29 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   tempo prima/dopo con il processo legato a 1 core (come per D11) e con 2 core. Righe `NBM decode load level` nel
   verboso. Banco `tests/unit/common/test_nbm_decode_load.cpp` per il regolatore.
 - **Dimensione**: lunga.
-- **Stato (9/12, ramo `v1-ft8`)**: SCRITTA, VERSIONE DEFINITIVA NON ANCORA COMPILATA (disco C: pieno alle 4.45).
-  Modifica solo in `lib/ft8_decode.f90` (decoder beta8 a un thread: FT8 senza multithread e fase tardiva, che lancia
-  `-8 -d 3`). Con profondità Deep: 4 passate invece di 3, la 3ª e la 4ª con soglia di sincronismo 1,1 invece di 1,3.
-  Per pagarle: se la passata prima non ha sottratto nulla il residuo è identico, quindi i candidati sopra la sua soglia
-  (che `sync8` restituisce uguali con qualsiasi soglia più bassa) si saltano, e con la stessa soglia si salta l'intera
-  passata (vale anche per Medium). Il multithread (`ft8var`), il regolatore e la fase tardiva lato C++ non sono toccati.
+- **Stato (9/12, ramo `v1-ft8`)**: FATTA LA PARTE «PIÙ LEGGERO», compilata e misurata. Le decodifiche deboli in più
+  restano da fare con un'altra strada (vedi sotto).
+  - **Cosa fa**: solo `lib/ft8_decode.f90` (decoder beta8 a un thread: FT8 senza multithread e fase tardiva, che lancia
+    `-8 -d 3`). La 3ª passata usa la stessa metrica e la stessa soglia della 2ª: se la 2ª non ha sottratto nessun
+    segnale il residuo è identico e la 3ª darebbe le stesse righe, quindi si salta. Multithread (`ft8var`), regolatore
+    e fase tardiva lato C++ non sono toccati.
   - **Banco** (fuori dal repository, `NBMODES-build/bench-v1`): A e B = 30+30 WAV ft8sim (`gen.js`, semi 7 e 11),
     14-19 stazioni per WAV (4 forti da -4 a -13 dB, le altre da -18 a -24 dB), rumore gaussiano, verità nota;
-    «vero» = 30 registrazioni FT8 di IC8TEM (sola lettura, non copiate). `nbmodes-decoder -8 -d 3`, processo legato a
-    **1 core**; tempo = CPU del processo per tutti i 30 WAV (PC molto carico: la stessa misura ripetuta varia fino al 25%).
-  - **Prima** (decoder attuale): A 303/482 vere, 0 false, 55,9 s (ripetuto 42,7 s) | B 294/485 vere, 1 falsa
-    (`K1ABC FB9JIS DN24`, AP col nominativo di prova K1ABC, c'è già) 56,0 s (41,3 s) | vero 657 righe, 87,7 s.
-    Per SNR (A): -18 44/45, -19 41/43, -20 58/62, -21 30/51, -22 10/54, -23 0/55, -24 0/52.
-  - **Varianti provate** (con interruttori temporanei, poi tolti):
-    - solo salto della 3ª passata quando la 2ª non sottrae nulla: righe identiche su A, B e vero; CPU A 48,1 s (-14%),
-      B 47,6 s (-15%), vero 87,0 s (-1%: sull'audio vero la 2ª passata trova quasi sempre qualcosa).
-    - + 4ª passata: vero 658 righe (+1, `KN4VTX KB8NEV -17`), A e B invariate.
-    - 3ª passata a soglia 1,2 senza altro: +1 su B, CPU +17%: scartata.
-    - 4 passate, 3ª e 4ª a 1,1 (= definitiva ma senza il salto dei candidati già provati): A 305 (+2), B 297 (+3),
-      vero 660 (+3: `AK8A R7LK LN07`, `CQ PA0GSP JO21`, `KN4VTX KB8NEV -17`); nessuna riga persa, nessuna falsa nuova.
-      CPU A 63,3 s (+13%), B 56,4 s (+1%), vero 77,2 s (rumore del PC).
-  - **Da fare**: compilare la definitiva (aggiunge il salto dei candidati già provati, che deve dare le stesse righe
-    della variante 1,1 con meno CPU), banco «dopo» intercalato con `dec-base.exe`, righe nei manuali it/en.
+    «real» e «real2» = 2×30 registrazioni FT8 di IC8TEM (sola lettura, non copiate). `nbmodes-decoder -8 -d 3`,
+    processo legato a **1 core**; tempo = CPU del processo per tutti i 30 WAV, media di 2 giri intercalati
+    prima/dopo (PC molto carico).
+  - **Prima → dopo**: righe **identiche** in tutti e 4 gli insiemi, in entrambi i giri (A 303/482 vere, 0 false; B
+    294/485 vere, 1 falsa già presente `K1ABC FB9JIS DN24`, AP col nominativo di prova; real 657; real2 687).
+    CPU: A 57,3 → 51,1 s (**-11%**), B 57,9 → 51,3 s (**-11%**), real 90,1 → 86,5 s (**-4%**), real2 95,0 → 82,8 s
+    (**-13%**).
+  - **Provata e scartata: 4 passate con la 3ª e la 4ª a soglia 1,1** (compilata e misurata, commit 7e2df328b): A 305
+    (+2), B 297 (+3), real 660 (+3: `AK8A R7LK LN07`, `CQ PA0GSP JO21`, `KN4VTX KB8NEV -17`), real2 687; nessuna
+    riga persa, nessuna falsa nuova. Ma CPU A +31%, B +31%, real +11%, real2 +8%, anche saltando i candidati già
+    provati (dopo la 3ª passata il residuo è quasi sempre cambiato). Circa lo 0,5% di righe per fino al 31% di CPU:
+    sui PC vecchi farebbe spegnere più spesso la fase tardiva. Scelta di IC8TEM: tenere solo il salto.
+    Scartata anche la 3ª passata a soglia 1,2 (+1 riga su B, CPU +17%).
+  - **Da fare** per le decodifiche deboli: cercarle dove costano poco (passate pesanti solo vicino ai segnali, meno
+    candidati inutili in `sync8`), sempre col banco qui sopra.
 
 ### 2. Orologio/DT: popup di avviso e correzione
 - **Decisione di IC8TEM**: «se le mie DT sono elevate e non ho NTP allora popup di avviso e correzione. se le DT del dx

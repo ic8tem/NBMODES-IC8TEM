@@ -171,6 +171,8 @@ NBMODES decodifica ogni periodo FT8 in tre momenti:
 
 La fase tardiva è **automatica**: si spegne da sola se la decodifica finale arriva tardi o il PC è al limite, e si riaccende quando torna in tempo. Le righe `FASE TARDIVA` nel registro dicono cosa ha fatto. Sulle prove ha dato circa il 4% di righe in più in FT8.
 
+Il decoder FT8 a un thread (quello senza multithread e quello della fase tardiva) salta la terza passata quando la seconda non ha trovato niente di nuovo: le righe sono le stesse, il PC lavora dal 4 al 13% in meno.
+
 Le righe tardive si possono cliccare come le altre. Se una tardiva è una risposta per te e arriva **entro 3 secondi** dall'inizio del periodo (1,8 s in FT4), il Multi Answer risponde subito in questo periodo.
 
 > Su Windows 7 Decodium non parte (richiede Qt6): la fase tardiva continua con beta8 e MSHV.

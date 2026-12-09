@@ -171,6 +171,8 @@ NBMODES decodes each FT8 period at three moments:
 
 The late phase is **automatic**: it switches itself off if the final decode arrives late or the PC is at its limit, and switches on again when it is back in time. The `FASE TARDIVA` lines in the log tell what it did. In tests it gave about 4% more lines in FT8.
 
+The single-thread FT8 decoder (the one used without multithreading and by the late phase) skips the third pass when the second one found nothing new: the lines are the same, and the PC works 4 to 13% less.
+
 Late lines can be clicked like the others. If a late line is an answer to you and arrives **within 3 seconds** of the start of the period (1.8 s in FT4), Multi Answer answers at once in this period.
 
 > On Windows 7 Decodium does not start (it needs Qt6): the late phase continues with beta8 and MSHV.
