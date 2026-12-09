@@ -4,6 +4,7 @@
 ! coprono [t0, t1], profondita' piena. Restituisce fino a 20 righe nel formato di mskrtd.
 subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,      &
      mycall,hiscall,datadir,lines,nlines)
+  use nbm_mskavg, only: nbm_msk_pick_call
   integer*2 id2(npts)
   integer npts,nutc0,ntol,nrxfreq,ndepth,nlines
   real t0,t1
@@ -28,8 +29,16 @@ subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,    
      if(sum(abs(int(id2(k-7167:k)))).eq.0) cycle
      tsec=(k-7168)/12000.0
      line0(1:1)=char(0)
+! IC8TEM-Claude (9/12, voce 96): il clic gira in un thread a parte mentre hspec chiama mskrtd sul periodo in
+! corso. Senza lock le due chiamate si mescolavano (cdat e' 'save'): uscivano righe del periodo nuovo con l'ora
+! di quello cliccato (log di IC8FAX del 9/12, «161630 CQ IK8IUQ» che stava nel periodo 161700). Lock per finestra,
+! non per tutto il clic: il tempo reale aspetta al piu' una chiamata. nbm_msk_pick_call = stato in copia.
+     call nbm_mskrtd_lock()
+     nbm_msk_pick_call=1
      call mskrtd(id2(k-7167:k),nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,   &
           bshmsg,btrain,pcoeffs,bswl,datadir,line0)
+     nbm_msk_pick_call=0
+     call nbm_mskrtd_unlock()
      if(line0(1:1).eq.char(0)) cycle
      dupe=.false.
      do i=1,nlines

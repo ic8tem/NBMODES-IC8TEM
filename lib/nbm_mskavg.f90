@@ -5,6 +5,9 @@
 ! Solo ricezione: il protocollo in aria non cambia.
 module nbm_mskavg
   integer :: nbm_msk_single=0
+  ! voce 96 (9/12): 1 mentre nbm_msk144_pick chiama mskrtd (clic del display MS): mskrtd lavora su una copia
+  ! dello stato del tempo reale. Si legge e si scrive solo con il lock di nbm_mskrtd_lock.c tenuto.
+  integer :: nbm_msk_pick_call=0
 end module nbm_mskavg
 
 subroutine nbm_msk_set_single(n)

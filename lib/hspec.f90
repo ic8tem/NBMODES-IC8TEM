@@ -97,8 +97,12 @@ subroutine hspec(id2,k,nutc0,ntrpdepth,nrxfreq,ntol,bmsk144,             &
         tt2=sum(float(abs(id2(k0:k0+3583))))
         if(tt1.ne.0.0 .and. tt2.ne.0) then
 ! k is the end-exclusive count supplied by the audio producer.
+! IC8TEM-Claude (9/12, voce 96): mskrtd ha stato 'save' (cdat, rumore, dupe-check) e non e' rientrante; il clic del
+! display MS lo chiama da un altro thread. Una chiamata alla volta: si aspetta al piu' una finestra del clic.
+           call nbm_mskrtd_lock_live()
            call mskrtd(id2(k-7168:k-1),nutc0,tsec,ntol,nrxfreq,ndepth,   &
                 mycall,hiscall,bshmsg,btrain,pcoeffs,bswl,datadir,line0)
+           call nbm_mskrtd_unlock()
            if(line0(1:1).eq.char(0)) then 
               line1(1:1)=char(0)
            else

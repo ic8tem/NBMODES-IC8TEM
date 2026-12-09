@@ -813,6 +813,7 @@ set (qra_CSRCS
 set (wsjt_CSRCS
   ${ka9q_CSRCS}
   lib/lookup3.c
+  lib/nbm_mskrtd_lock.c
   lib/ft8var/ft8_tsan.c
   lib/ftrsd/ftrsdap.c
   lib/sgran.c
