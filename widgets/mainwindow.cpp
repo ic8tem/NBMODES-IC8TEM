@@ -7509,7 +7509,7 @@ qint64 MainWindow::currentFt8DecodePeriod () const
 // a 50 ms prima della fine di quel periodo, cosi' le decodifiche ne portano l'ora giusta.
 qint64 MainWindow::nbmDecodeClockMs () const
 {
-  return QDateTime::currentMSecsSinceEpoch () - m_nbmDecodeClockShiftMs;
+  return nbm::clockfix::nowMs () - m_nbmDecodeClockShiftMs;   // voce 2: orologio corretto
 }
 
 // IC8TEM-Claude (9/12, voce 55, come JTDX «decodifica comunque con 46 blocchi su 52»): chiamata quando
@@ -7525,7 +7525,7 @@ bool MainWindow::nbmTryShortPeriodDecode ()
   if (!epoch || epoch == m_nbmShortDecodedEpoch || !m_nbmEpochAligned) return false;
   if (m_nbmEpochMode != m_mode || m_nbmEpochTRperiod != m_TRperiod) return false;
   auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
-  auto const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  auto const nowMs = nbm::clockfix::nowMs ();   // voce 2: orologio corretto
   if (nowMs / periodMs != m_nbmEpochPeriodIndex + 1) return false;   // solo il periodo appena finito
   int const step = int (m_FFTSize);
   int const blocks = ShortPeriodDecodePolicy::periodBlocks (int (periodMs), step);
