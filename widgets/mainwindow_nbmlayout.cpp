@@ -10177,6 +10177,7 @@ void MainWindow::nbmSetupAircraft ()
   // IC8TEM-Claude (9/12, voce 19): prefiltro di windows() acceso (stesse finestre, molto meno calcolo nel thread
   // della GUI e nelle righe KST); NBM/AS/Prefilter=false lo spegne. docs/V19-PROCESSO-ESTERNO.md
   nbm::aircraft::setPrefilter (m_settings->value ("NBM/AS/Prefilter", true).toBool ());
+  LOG_INFO ("Aircraft scatter: prefiltro delle finestre " << (nbm::aircraft::prefilter () ? "acceso" : "spento"));
   st->net = new QNetworkAccessManager {st};
   st->timer = new QTimer {st};
   st->timer->setInterval (30000);

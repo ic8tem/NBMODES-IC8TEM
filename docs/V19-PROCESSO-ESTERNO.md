@@ -91,8 +91,9 @@ Doppler, azimut ed elevazione: 20 su 20 passati, 0 differenze.
 2. **Acceso nel programma (9/12, richiesta di IC8TEM):** una riga in `nbmSetupAircraft`,
    `nbm::aircraft::setPrefilter (m_settings->value ("NBM/AS/Prefilter", true).toBool ())`. Nessuna voce di menu
    e nessuna stringa nuova; `NBM/AS/Prefilter=false` nel file ini lo spegne. Le finestre sono le stesse, quindi
-   avvisi, messaggio KST e pallini della tabella KST non cambiano. Da provare: laytest con `NBM_AS_DEMO`, poi in
-   aria a 144 MHz con la KST aperta.
+   avvisi, messaggio KST e pallini della tabella KST non cambiano. Laytest 9/12 (collegamento completo, 144,174 MHz
+   FT8, `--test-mode --rig-name=laytest-v19`, `NBM_AS_DEMO=1`, senza radio, 75 s): nel log «prefiltro delle finestre
+   acceso» e l avviso demo AZA784 (tra 25 s, 216 s, Doppler 21,6 Hz), nessun crash. Da provare in aria con la KST aperta.
 3. **Cache per locatore (9/12, richiesta di IC8TEM):** `aircraft::GridWindowsCache` in `NbmAircraft.{hpp,cpp}`,
    tenuta in `AsState` (`kstCache`, `planesGen` cresce a ogni giro riuscito di Airscatter). `nbmKstRows` chiede
    le finestre alla cache: un calcolo per locatore e per giro (ogni 30 s), non più per ogni elenco utenti (ogni
