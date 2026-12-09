@@ -26,6 +26,24 @@ Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…
 
 > **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa. La lingua si sceglie in *Impostazioni › Generale › Lingua dell'interfaccia* (o con `--language <codice>`): 30 lingue, con pulsanti e finestre standard di Qt (OK, Annulla, Sì/No) tradotti dove Qt li ha. In ceco, coreano, greco, lituano, norvegese, olandese, rumeno e slovacco per ora sono tradotti i menu principali e la vista compatta; il resto e il manuale restano in inglese.
 
+# Novità della 1.7.0
+
+- **Meno CPU a riposo**: il riquadro rosso degli avvisi non si ridisegna più di continuo; a riposo nbmodes scende da circa 57-81% di un core a meno dell'1% (FT8, FT4, MSK144, Q65). L'avvio del decoder aspetta fino a 30 s se il PC è carico.
+- **Hound automatico**: con un Fox in banda NBMODES passa in Hound e torna all'FT8 normale dopo l'RR73; la coda del Fox si vede in «Code e liste».
+- **Wanted**: chiamata automatica al CQ dei nominativi della lista Ricercati.
+- **Più risposte al CQ** senza Multi Answer: nuova scelta «CQ: DXCC+Dist».
+- **Cursore Potenza via CAT** accanto a Vol TX, solo se la radio lo permette (scrive solo quando lo muovi).
+- **Noise blanker «smart»** sul percorso SDR (File › Sorgente SDR), spento di serie.
+- **TCI più robusto**: se il server cade, si riprova ogni 5 s e ci si ricollega da soli.
+- **Nuovo DXCC / ATNO** dal log locale, con notifica di Windows senza suono (Impostazioni › Notifiche, spenta di serie).
+- **Info nominativo** (Vista): paese, zone, distanza, QSO già fatti, «nuovo sulla banda».
+- **«Mi chiama» nel riquadro TX** (Vista, spento di serie) e striscia «chi mi chiama» senza tagli.
+- **Fumetti lunghi** che vanno a capo, in tutte le finestre.
+- **Impostazioni** nello stile dei bozzetti, senza scorrimento orizzontale a 1366×768.
+- **Lingue**: 8 lingue nuove (ceco, greco, coreano, lituano, norvegese, olandese, rumeno, slovacco; tradotti menu e vista compatta), pulsanti standard di Qt tradotti, stringhe rimaste in italiano portate in tutte le lingue.
+- **Vista compatta**: due istanze a 1366×768 (altezza minima 622 px), fascia in alto che si adatta alla larghezza, Vol RX da −60 dB senza caselle numeriche.
+- **FT8 a un thread** più leggero (salta la 3ª passata inutile, stesse decodifiche, 4-13% di CPU in meno); Airscatter con cache per locatore; FSK441 da file; avviso dell'orologio su due righe.
+
 # Novità della 1.6.0
 
 - **TX corretta già in aria** (voce 0): se la fase tardiva trova la risposta del DX mentre trasmetti, il messaggio cambia subito finché si è in tempo, altrimenti al periodo dopo.

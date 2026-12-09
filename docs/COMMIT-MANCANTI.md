@@ -1,5 +1,15 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## 1.7.0 (9/12, ore 13, IC8TEM: «per le 14 vorrei una nuova versione; se hai modifiche impattanti facciamo 1.7»)
+
+**Unite** in lavoro-locale (compilate, prove passate, prova a vista in --test-mode): voci 89 (CPU/RAM: riquadro rosso, attesa del decoder, aggancio NBM_TEST_WAVSTART), 88 (fumetti a capo), 1 (FT8 3ª passata), 53 (solo banco: il decoder FT4 di JTDX NON entra, perde decodifiche), 48 (banco ripulito, v48-banco-2), 8 (striscia «chi mi chiama»), 10 (FSK441 da file), 60 O4 (Vol RX −60 dB), 60c (compatta 1366×768), 19 (Airscatter: prefiltro e cache), 2 (orologio: traduzioni, due righe), 56 (fumetto data), 12 (PSK Reporter), 6 (Wanted), 4 (risposte al CQ), 7 (Hound automatico), 66 (info nominativo), 40 («Mi chiama» nel riquadro TX, variante A), 36 (TCI, in parte), 47 (Potenza via CAT), 50 (NB smart), 34 (DXCC/ATNO dal log locale), 45 (lingue: qtbase e 8 lingue nuove, in parte), 87 (stringhe senza tr()), 39 (Impostazioni), 58 (PKGBUILD Arch: NON provati, serve un push e il workflow su GitHub, decide IC8TEM); fascia compatta adattiva (NbmCompactBarFit).
+
+**Fuori dalla 1.7.0**: voce 90 (tasto destro su Abilita TX, aggancio del nominativo, ramo v90-aggancio): trasmette da sola, entra solo dopo la prova a vista in --test-mode.
+
+**Da provare in aria / con hardware vero (IC8TEM)**: Wanted, Hound, Potenza via CAT (IC-7300/7610/9700), NB smart (RSP1), TCI (SunSDR), KST con Airscatter, notifica DXCC di Windows.
+
+**Restano aperti**: compatta larga almeno 750 px (fascia in alto: far cedere «nessuna radio» e il livello, frequenza tagliata a 960 px in tedesco); scala dello Spettro 500-3000 Hz (decisione di IC8TEM); lingue nuove tradotte al 7%; QRZ/HamQTH per l'info nominativo; SuperFox in FT8 normale.
+
 ## 1.6.0 (9/12, ore 6.30, IC8TEM: «compila la 1.6.0 con tutte le novità»)
 
 **Unite** in lavoro-locale (commit completi e validi entro le 6.30): voci 0, 2, 5, 8, 9, 10, 18, 31, 60 (notte); 14, 19, 29, 46, 48, 55, 56, 84; c9f8ad812 «Vista JTDX: CL, AutoTX e Tx/Rx Split» (ramo jtdx-fase1). Conflitti risolti: voce 0 + voce 23 + voce 10 nella riga di auto_sequence; voce 55 sull'orologio corretto della voce 2; bordo della compatta a 3 px solo per le istanze con nome (O3 + voce 60).

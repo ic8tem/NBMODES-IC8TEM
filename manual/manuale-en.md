@@ -26,6 +26,22 @@ This manual also opens inside the program: **Help › NBMODES manual…** shows 
 
 > **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same. The language is chosen in *Settings › General › Interface language* (or with `--language <code>`): 30 languages, with Qt's standard buttons and dialogs (OK, Cancel, Yes/No) translated where Qt has them. In Czech, Korean, Greek, Lithuanian, Norwegian, Dutch, Romanian and Slovak only the main menus and the compact view are translated for now; the rest and the manual stay in English.
 
+# What is new in 1.7.0
+
+- **Much lower idle CPU**: the red notice no longer repaints continuously; idle nbmodes drops from about 57-81% of a core to under 1% (FT8, FT4, MSK144, Q65). Decoder start waits up to 30 s on a busy PC.
+- **Automatic Hound** with the Fox queue shown in «Queues and lists».
+- **Wanted**: automatic call on CQ from callsigns in the Wanted list.
+- **More answers to my CQ** without Multi Answer: new «CQ: DXCC+Dist» choice.
+- **RF Power slider via CAT** next to TX Vol, only if the rig supports it.
+- **Smart noise blanker** on the SDR path (File › SDR source), off by default.
+- **More robust TCI**: automatic reconnection every 5 s.
+- **New DXCC / ATNO** from the local log, with a silent Windows notification (Settings › Notifications, off by default).
+- **Callsign info** (View), **«Calling me» under the TX box** (View, off by default).
+- **Long tooltips wrap** in every window; **Settings** restyled, no horizontal scroll at 1366×768.
+- **Languages**: 8 new languages (partial), Qt standard buttons translated.
+- **Compact view** for two instances at 1366×768; RX Vol from −60 dB.
+- **Lighter single-thread FT8** (same decodes, 4-13% less CPU); Airscatter cache; FSK441 from file.
+
 # What is new in 1.6.0
 
 - **TX corrected while on air** (item 0): when the late pass finds the DX reply during your TX, the message changes at once while there is time, otherwise in the next period.
