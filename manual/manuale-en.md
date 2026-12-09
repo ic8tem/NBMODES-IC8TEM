@@ -26,6 +26,30 @@ This manual also opens inside the program: **Help › NBMODES manual…** shows 
 
 > **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same.
 
+# What is new in 1.6.0
+
+- **TX corrected while on air** (item 0): when the late pass finds the DX reply during your TX, the message changes at once while there is time, otherwise in the next period.
+- **Clock** (item 2): warning in Band Activity when the PC clock is off, and DT correction.
+- **Log on my RR73** (item 5): the QSO is logged when my RR73 starts, with no duplicates.
+- **"Who is calling me"** (item 8) always visible in Band Activity, also with Filters on.
+- **MSK144** (item 9): "sum frames inside the ping" switch in the Decode menu.
+- **FSK441** (item 10): IARU auto-sequence like MSHV, report from pings, logging at RRR + 73.
+- **Bands** (item 18): *Settings › Frequencies* shows or hides bands, as in MSHV.
+- **Automatic reconnection** (item 31): CAT and sound card reconnect by themselves every 5 s, with no dialogs.
+- **A few missing audio blocks** (item 55): the FT8/FT4 period is decoded anyway, as in JTDX.
+- **Dummy log reset** (item 56): check, single date and tooltip in all languages.
+- **Two instances side by side** (item 60): lower compact view (about 750 px) for two windows side by side at 1920×1080, with Multi Answer.
+- **MSHV in parallel** (item 84, O9): audio output set to None and copy check before start; waterfall at 40% and zero margins in the MSHV layout.
+- **JTDX view**: CL, AutoTX and Tx/Rx Split; phases 2 and 3 with the missing controls.
+- **Filters** (item 86): right click on the compact Filters button for the general options (LoTW only, hide worked, band group, only new); **Locators and DXCC** button next to Filters; the current DX always stays visible (O5).
+- **Repeats without reply** (O10): "then CQ" box; off by default, TX stops.
+- **Auto-sequence** (O1/O2): to "MYCALL DX R locator" Tx4 always answers RR73.
+- **Compact view** (O3): no coloured line on top for the unnamed instance; the freeze when changing view is halved.
+- **Meteor scatter**: a-priori MS recogniser (item 23); suspicious lines grey with ⚠ (item 24).
+- **Updates** (item 29): "development" channel for development builds.
+- **Translations and manual** (items 14 and 46): new strings and manual in 19 languages.
+- **End-of-project bench** (item 48) and Airscatter/KST prefilter (item 19, off by default), in `docs/`.
+
 # What is new in 1.5.0
 
 - **MSHV view** (*View › Main window arrangement › MSHV view*): a single window like MSHV, with the MS display inside it (current and previous period, Tone/Contrast, 2D/1D, D1/D2, Speed, Start and Band, Save 1/Save 2, ZAP, NB2), Band Activity and Rx Frequency side by side. The same menu goes back to the normal or compact view.

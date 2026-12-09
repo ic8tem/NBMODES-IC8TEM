@@ -26,6 +26,30 @@ Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…
 
 > **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa.
 
+# Novità della 1.6.0
+
+- **TX corretta già in aria** (voce 0): se la fase tardiva trova la risposta del DX mentre trasmetti, il messaggio cambia subito finché si è in tempo, altrimenti al periodo dopo.
+- **Orologio** (voce 2): avviso in Attività di banda quando l'orologio del PC è fuori e correzione del DT.
+- **Log al mio RR73** (voce 5): il QSO va nel log quando parte il mio RR73, senza doppioni.
+- **«Chi mi chiama»** (voce 8) sempre visibile in Attività di banda, anche con i Filtri.
+- **MSK144** (voce 9): interruttore «somma delle trame dentro il ping» nel menu Decodifica.
+- **FSK441** (voce 10): auto-sequenza IARU come MSHV, rapporto dai ping, log a RRR + 73.
+- **Bande** (voce 18): in *Impostazioni › Frequenze* si mostrano o nascondono le bande, come in MSHV.
+- **Riconnessione automatica** (voce 31): CAT e scheda audio si ricollegano da soli ogni 5 s, senza finestre.
+- **Pochi blocchi audio mancanti** (voce 55): il periodo FT8/FT4 si decodifica lo stesso, come in JTDX.
+- **Azzeramento fittizio del log** (voce 56): verifica, data unica e fumetto in tutte le lingue.
+- **Due istanze affiancate** (voce 60): vista compatta più bassa (circa 750 px) per due finestre una accanto all'altra a 1920×1080, con Multi Answer.
+- **MSHV in parallelo** (voce 84, O9): uscita audio a None e controllo della copia prima dell'avvio; waterfall al 40% e margini a zero nella disposizione MSHV.
+- **Vista JTDX**: CL, AutoTX e Tx/Rx Split; fasi 2 e 3 con i comandi che mancavano.
+- **Filtri** (voce 86): tasto destro sul pulsante Filtri della compatta con le opzioni generali (solo LoTW, nascondi lavorati, gruppo di bande, solo nuovi); pulsante **Locatori e DXCC** accanto a Filtri; il DX in corso resta sempre visibile (O5).
+- **Ripetizioni senza risposta** (O10): casella «poi CQ»; spenta di serie la TX si ferma.
+- **Auto-sequenza** (O1/O2): a «MIOCALL DX R locatore» Tx4 risponde sempre RR73.
+- **Vista compatta** (O3): niente riga colorata in cima per l'istanza senza nome; blocco al cambio di vista dimezzato.
+- **Meteor scatter**: riconoscitore MS a priori (voce 23); righe sospette in grigio con ⚠ (voce 24).
+- **Aggiornamenti** (voce 29): canale «sviluppo» per le build di sviluppo.
+- **Traduzioni e manuale** (voci 14 e 46): stringhe nuove e manuale in 19 lingue.
+- **Banco di fine progetto** (voce 48) e prefiltro Airscatter/KST (voce 19, spento di serie), in `docs/`.
+
 # Novità della 1.5.0
 
 - **Vista MSHV** (*Vista › Disposizione finestra › Vista MSHV*): finestra singola come MSHV, con il display MS dentro la finestra (periodo corrente e precedente, Tono/Contrasto, 2D/1D, D1/D2, Velocità, Inizio e Banda, Salva 1/Salva 2, ZAP, NB2), Attività di banda e Frequenza Rx affiancate. Si torna alla vista normale o compatta dalla stessa voce.
