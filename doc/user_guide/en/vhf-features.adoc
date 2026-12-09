@@ -99,7 +99,8 @@ and he/she will not be using any Doppler control.
 
 - Select *Own Echo* to enable EME Doppler tracking of your receive
 frequency to your own echo frequency. Your Tx frequency will remain fixed
-and is set to the Sked frequency.  This mode can be used when announcing 
+and is set to the Sked frequency, plus the *Tx shift* when it is enabled
+(as in MSHV).  This mode can be used when announcing 
 your CQ call on a specific frequency and listening on your own echo
 frequency.  It can also be used for echo testing with Echo mode.
 

@@ -4798,7 +4798,19 @@ void MainWindow::nbmApplyTooltips ()
                       // O9: anche il modo, per vedere lo spettro o il display MS nella disposizione MSHV
                       : id == QLatin1String ("ft8") ? ui->actionFT8
                       : id == QLatin1String ("ft4") ? ui->actionFT4
-                      : id == QLatin1String ("msk144") ? ui->actionMSK144 : nullptr;
+                      : id == QLatin1String ("msk144") ? ui->actionMSK144
+                      // voce 80: modo Echo per la foto della correzione Own Echo col Tx Shift
+                      : id == QLatin1String ("echo") ? ui->actionEcho : nullptr;
+                  if (id == QLatin1String ("astro")) {ui->actionAstronomical_data->setChecked (true); return;}   // voce 80: finestra Astro
+                  // voce 80: nella finestra Astro Doppler tracking, Own Echo e Tx Shift accesi, come farebbe l'operatore
+                  if (id == QLatin1String ("ownecho") && m_astroWidget)
+                    {
+                      if (auto * c = m_astroWidget->findChild<QCheckBox *> (QStringLiteral ("cbDopplerTracking"))) c->setChecked (true);
+                      m_astroWidget->selectOwnEcho ();
+                      if (auto * c = m_astroWidget->findChild<QCheckBox *> (QStringLiteral ("cbEnableShift"))) c->setChecked (true);
+                      LOG_INFO ("Prova NBM_GRAB: Astro con Own Echo e Tx Shift");
+                      return;
+                    }
                   if (id == QLatin1String ("ma") && m_nbmMaAct) {m_nbmMaAct->setChecked (true); return;}   // voce 60: Multi Answer acceso
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
@@ -4823,6 +4835,9 @@ void MainWindow::nbmApplyTooltips ()
             // IC8TEM-Claude (8/12, voce 60): NBM_GRAB_SPECTRUM=<file.png> salva anche la finestra Spettro
             if (m_wideGraph && qEnvironmentVariableIsSet ("NBM_GRAB_SPECTRUM") && m_wideGraph->isVisible ())
               m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_GRAB_SPECTRUM"));
+            // voce 80: NBM_GRAB_ASTRO=<file.png> salva anche la finestra Astro (Doppler, Own Echo, Tx Shift)
+            if (m_astroWidget && qEnvironmentVariableIsSet ("NBM_GRAB_ASTRO") && m_astroWidget->isVisible ())
+              m_astroWidget->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASTRO"));
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
                       << (ok ? "" : " (errore)"));
           });

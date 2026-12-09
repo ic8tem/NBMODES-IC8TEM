@@ -96,7 +96,7 @@ Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…
 - **CALL3.TXT**: un solo file con 1.324.009 nominativi (fonti scaricate, locatori fissi dai log di IC8TEM, vhf.csv, call3 di JTDX) e il cluster **DM4X** che corregge i locatori dichiarati dalle stazioni.
 - **FT8 Activity**: giorno e orario in UTC, estratto ADIF da inviare a fine serata o alla chiusura, locatore dal confronto di più fonti (vedi il capitolo FT8 Activity).
 - **Ascolto a banda larga**: il campo Frequenze accetta anche «7.074.000», «14074 kHz», «28.074FT4» e dice cosa non ha capito.
-- **EME**: Tx Shift fino a ±999,999 MHz a passi di 1 kHz, con la frequenza di TX vera.
+- **EME**: Tx Shift fino a ±999,999 MHz a passi di 1 kHz, con la frequenza di TX vera. Come in MSHV, con *Own Echo* il Tx Shift si aggiunge anche alla TX (RX = Sked + eco propria, TX = Sked + Tx Shift): in modo Echo l'eco cade comunque sul tono.
 - **Linux**: pacchetti per Arch Linux ARM (aarch64) e Arch/Manjaro/EndeavourOS (x86_64), installatore (`sudo pacman -U …`) o archivio da usare senza installare (`./nbmodes.sh`).
 
 # Installazione e primo avvio

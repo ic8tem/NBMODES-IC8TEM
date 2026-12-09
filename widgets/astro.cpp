@@ -17,6 +17,7 @@
 #include "SettingsGroup.hpp"
 #include "qt_helpers.hpp"
 #include "mycustomspinbox.h"
+#include "nbm_echo_txshift.hpp"
 
 #include "ui_astro.h"
 #include "moc_astro.cpp"
@@ -82,6 +83,9 @@ Astro::Astro(QSettings * settings, Configuration const * configuration, QWidget 
   setBackgroundRole (QPalette::Base);
   setAutoFillBackground (true);
   connect (ui_->cbDopplerTracking, &QAbstractButton::toggled, ui_->doppler_widget, &QWidget::setVisible);
+  // voce 80: la riga Tx dello sked segue subito il Tx Shift (prima solo al cambio di frequenza)
+  connect (ui_->cbEnableShift, &QAbstractButton::toggled, this, [this] {show_sked_tx ();});
+  connect (ui_->sbibShift, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] {show_sked_tx ();});
   read_settings ();
   ui_->text_label->clear ();
 }
@@ -299,20 +303,17 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
 
   Correction correction;
   correction.dop00=m_dop00;
-  correction.shift=ibShift;
   correction.dop=m_dop00;
   correction.width=width1;
   if(hisgrid!="" and !bAuto) {
     correction.dop=m_dop;
     correction.width=width2;
   }
-  //ibShift=2000000;
-  
-  if (ui_->cbEnableShift->isChecked()) {
-  ibShift=qRound(ui_->sbibShift->value()*1000000.0);   // voce 26: Hz, fino a 999.999.000 (sta in un int)
-  }else{
-	ibShift=0;  
-  }
+  // voce 26: Hz, fino a 999.999.000 (sta in un int). Voce 80: lo shift si legge PRIMA di copiarlo in
+  // correction.shift (prima si copiava il valore dell'aggiornamento precedente, o non inizializzato al primo:
+  // lo scarto dell'eco in audio usciva di milioni di Hz appena si accendeva o cambiava il Tx Shift)
+  ibShift = int (nbm::echo::txShiftHz (ui_->cbEnableShift->isChecked (), ui_->sbibShift->value ()));
+  correction.shift=ibShift;
 	  
   if (ui_->cbDopplerTracking->isChecked()) {
     ui_->sbRIT->setEnabled(bEchoMode and m_DopplerMethod==0);
@@ -475,15 +476,24 @@ void Astro::nominal_frequency (Frequency rx, Frequency tx)
 {
   if (!ui_->cbLockSkedFreq->isChecked() or astroStart or QGuiApplication::keyboardModifiers().testFlag(Qt::ControlModifier)) {
     ui_->sked_frequency_label->setText (Radio::pretty_frequency_MHz_string (rx));
-    ui_->sked_tx_frequency_label->setText (Radio::pretty_frequency_MHz_string (tx));
-    // IC8TEM-Claude (8/12, voce 26 F3: «va mostrata la frequenza di trasmissione vera»): con Tx Shift acceso la
-    // frequenza di TX e' quella di sked RX piu' lo spostamento (prima «N/A Tx Shift!»)
-    if (ui_->cbEnableShift->isChecked()) {
-      qint64 const shifted = qint64 (rx) + qRound64 (ui_->sbibShift->value () * 1000000.0);
-      ui_->sked_tx_frequency_label->setText (shifted > 0 ? Radio::pretty_frequency_MHz_string (Frequency (shifted))
-                                                         : QStringLiteral ("N/A Tx Shift!"));
-    }
+    m_skedRx = rx;
+    m_skedTx = tx;
+    show_sked_tx ();
     if (rx > 450000) astroStart = false;
+  }
+}
+
+void Astro::show_sked_tx ()
+{
+  if (!m_skedRx && !m_skedTx) return;   // sked non ancora mostrato
+  // IC8TEM-Claude (8/12, voce 26 F3: «va mostrata la frequenza di trasmissione vera»): con Tx Shift acceso la
+  // frequenza di TX e' quella di sked RX piu' lo spostamento (prima «N/A Tx Shift!»)
+  if (ui_->cbEnableShift->isChecked()) {
+    qint64 const shifted = qint64 (m_skedRx) + nbm::echo::txShiftHz (true, ui_->sbibShift->value ());
+    ui_->sked_tx_frequency_label->setText (shifted > 0 ? Radio::pretty_frequency_MHz_string (Frequency (shifted))
+                                                       : QStringLiteral ("N/A Tx Shift!"));
+  } else {
+    ui_->sked_tx_frequency_label->setText (Radio::pretty_frequency_MHz_string (m_skedTx));
   }
 }
 
@@ -556,7 +566,7 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
       //case 5: // All Doppler correction done here; DX station stays at nominal dial frequency.
     case 3: // Both stations do full correction on Rx and none on Tx
       //rx = echoMode ? dop00 : dop;
-      rx =  dop00; // Now always sets RX to *own* echo freq
+      rx = nbm::echo::ownEchoCorrection (dop00, shift).rx; // Now always sets RX to *own* echo freq
       break;
     case 2:
       // Doppler correction to constant frequency on Moon
@@ -574,7 +584,7 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
     //case 2: tx = -rx;
 	  case 2: tx = -rx + shift;
       break;
-    case 3: tx = shift;   // IC8TEM 8/12: Tx Shift anche in Own Echo, come MSHV-IC8TEM
+    case 3: tx = nbm::echo::ownEchoCorrection (dop00, shift).tx;   // voce 80: Tx Shift anche in Own Echo, come MSHV-IC8TEM
       break;
     case 4: // tx = dop - dop00;
       tx = shift+(2 * (dop - (dop00/2))) - dop;
@@ -608,5 +618,5 @@ int Astro::echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx,
 {
   // l'eco torna alla frequenza TX + dop00; la radio ascolta a RX. Il Tx Shift
   // compensa il transverter: in aria la TX e' sullo sked, l'eco non si sposta
-  return qRound (dop00 + (tx - shift) - rx);
+  return int (nbm::echo::echoAudioOffset (dop00, rx, tx, shift));
 }

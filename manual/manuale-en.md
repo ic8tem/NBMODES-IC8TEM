@@ -94,7 +94,7 @@ This manual also opens inside the program: **Help › NBMODES manual…** shows 
 - **CALL3.TXT**: a single file with 1,324,009 callsigns (downloaded sources, fixed locators from IC8TEM's logs, vhf.csv, JTDX call3) and the **DM4X** cluster, which corrects the locators declared by the stations.
 - **FT8 Activity**: day and time in UTC, ADIF extract to send at the end of the evening or when closing, locator from the comparison of several sources (see the FT8 Activity chapter).
 - **Wideband listening**: the Frequencies field also accepts «7.074.000», «14074 kHz», «28.074FT4» and says what it did not understand.
-- **EME**: Tx Shift up to ±999.999 MHz in 1 kHz steps, with the real TX frequency.
+- **EME**: Tx Shift up to ±999.999 MHz in 1 kHz steps, with the real TX frequency. As in MSHV, with *Own Echo* the Tx Shift is added to the TX too (RX = Sked + own echo, TX = Sked + Tx Shift): your echo still falls on the tone in Echo mode.
 - **Linux**: packages for Arch Linux ARM (aarch64) and Arch/Manjaro/EndeavourOS (x86_64), installer (`sudo pacman -U …`) or archive to use without installing (`./nbmodes.sh`).
 
 # Installation and first start
