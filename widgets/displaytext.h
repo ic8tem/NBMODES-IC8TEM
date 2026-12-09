@@ -101,6 +101,8 @@ public:
   void set_configuration (Configuration const * configuration, bool high_volume = false);
   void setContentFont (QFont const&);
   QFont contentFont () const {return char_font_;}
+  // IC8TEM-Claude (9/12, voce 98): solo righe intere nella zona visibile (vista JTDX); l'avanzo va in fondo, sotto l'ultima
+  void setNbmWholeLines (bool on) {m_nbmWholeLines = on; nbmFitWholeLines ();}
   void insertLineSpacer(QString const&);
   // NBMODES: barrato / grassetto per la prossima riga scritta con insertText (spot WSPR)
   void nbmNextLineStyle (bool strike, bool bold) {m_nbmStrike = strike; m_nbmBold = bold;}
@@ -138,6 +140,8 @@ private:
   void mousePressEvent (QMouseEvent *) override;
   void mouseDoubleClickEvent (QMouseEvent *) override;
   void resizeEvent (QResizeEvent *) override;
+  void nbmFitWholeLines ();
+  bool m_nbmWholeLines {false};
   void paintEvent (QPaintEvent *) override;   // NBMODES: linea spessa, rombo, tratteggio delle doppie righe
 
   bool decodesFromTop () const;

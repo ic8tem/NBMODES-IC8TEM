@@ -591,6 +591,19 @@ set_tests_properties (test_nbm_banner_fit PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (9/12, voce 98): Tx1-Tx6 leggibili nella disposizione JTDX a 900 px (anche dopo la vista compatta)
+add_executable (test_nbm_jtdx_tx_rows test_nbm_jtdx_tx_rows.cpp)
+target_link_libraries (test_nbm_jtdx_tx_rows Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_jtdx_tx_rows COMMAND test_nbm_jtdx_tx_rows)
+# in offscreen Qt non trova caratteri senza la cartella di Windows: le altezze sarebbero false
+set (_nbm_jtdx_env "QT_QPA_PLATFORM=offscreen")
+if (WIN32)
+  list (APPEND _nbm_jtdx_env "QT_QPA_FONTDIR=C:/Windows/Fonts")
+endif ()
+set_tests_properties (test_nbm_jtdx_tx_rows PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (4/12, prove simulate): banco di prove simulate (niente radio, rete o porte seriali)
 # Wanted / DXpedition: evidenziazione e rimozione dopo un QSO registrato (cty.dat e log finti)
 add_executable (test_nbm_wanted_sim test_nbm_wanted_sim.cpp)

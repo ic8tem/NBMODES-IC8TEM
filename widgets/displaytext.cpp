@@ -30,6 +30,7 @@
 #include <QFontMetrics>
 #include <QtMath>
 #include <QResizeEvent>
+#include <QTextLayout>
 
 #include "Configuration.hpp"
 #include "Radio.hpp"
@@ -496,7 +497,39 @@ void DisplayText::updateReturnToLiveButton ()
 void DisplayText::resizeEvent (QResizeEvent * e)
 {
   QTextEdit::resizeEvent (e);
+  nbmFitWholeLines ();
   updateReturnToLiveButton ();
+}
+
+// IC8TEM-Claude (9/12, voce 98, IZ7NLJ): la zona visibile e' alta un numero intero di righe (piu' i margini del
+// documento); l'avanzo diventa un margine sotto. Con lo scorrimento in fondo (le decodifiche nuove) la prima riga in
+// alto non e' piu' tagliata a meta'. Non con «decodifiche dall'alto», dove il margine in alto lo mette
+// extend_vertical_scrollbar.
+void DisplayText::nbmFitWholeLines ()
+{
+  if (high_volume_ && m_config && m_config->decodes_from_top ()) return;
+  int bottom = 0;
+  if (m_nbmWholeLines)
+    {
+      // altezza vera di una riga: da un paragrafo di una riga sola fra gli ultimi (se no quella del carattere)
+      int lh = QFontMetrics {char_font_}.lineSpacing ();
+      if (auto * dl = document ()->documentLayout ())
+        {
+          int n = 0;
+          for (auto b = document ()->lastBlock (); b.isValid () && n < 8; b = b.previous (), ++n)
+            if (b.layout () && b.layout ()->lineCount () == 1)
+              {
+                int const bh = qRound (dl->blockBoundingRect (b).height ());
+                if (bh > lh / 2 && bh < 2 * lh) lh = bh;
+                break;
+              }
+        }
+      int const margin = 2 * int (document ()->documentMargin ());
+      int const h = viewport ()->height () + viewportMargins ().bottom ();   // altezza utile senza l'avanzo di prima
+      if (lh > 0 && h > margin + lh) bottom = (h - margin) % lh;
+    }
+  auto const vm = viewportMargins ();
+  if (vm.bottom () != bottom) setViewportMargins (vm.left (), vm.top (), vm.right (), bottom);
 }
 
 void DisplayText::setContentFont(QFont const& font)
