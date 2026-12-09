@@ -83,6 +83,11 @@ namespace nbm
     PingPeriod const& shown () const;
     PingPeriod const& pickSource () const {return autoPeriod_ ? *autoPeriod_ : shown ();}
     bool livePicking () const {return livePicking_;}   // IC8TEM-Claude (7/12): decodifica automatica del ping appena finito
+    // IC8TEM-Claude (9/12, voce 97): pick emesso da un clic dell'operatore (spettrogramma, periodo precedente, elenco),
+    // non dalla decodifica automatica: decodifica anche un periodo escluso dalla ricezione
+    bool manualPicking () const {return manualPick_;}
+    // voce 97: periodo (hhmmss) escluso dalla ricezione: il display lo vela di grigio con «RX escluso»
+    std::function<bool (QString const& utc)> rxExcluded;
     static constexpr int kHop = 120;      // 10 ms
     static constexpr int kFft = 512;
     static constexpr int kBins = 128;     // 0-3000 Hz
@@ -148,6 +153,7 @@ namespace nbm
     QList<LiveTry> liveTried_;
     int liveCols_ {0};
     bool livePicking_ {false};
+    bool manualPick_ {false};
     void runLive ();
     PingPeriod const * autoPeriod_ {nullptr};
     // ---- voce 67 (disposizione MSHV)

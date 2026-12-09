@@ -12,6 +12,7 @@
 - `v45-lingue` 155a35db6: 37 lingue, destra-sinistra, «160 m» in arabo.
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
+- `v97-rx-un-periodo` (voce 97, IC8TEM 9/12 sera, urgente): in MSK144 e FSK441 «RX: entrambi i periodi / solo 1° (dispari) / solo 2° (pari)», salvato per modo, di serie entrambi. Nel periodo escluso niente mskrtd, ping automatici, fine periodo MSHV né righe in Attività di banda; il display MS lo vela «RX escluso», il clic decodifica lo stesso; con Abilita TX acceso decide la sequenza. QtTest test_nbm_rx_period 22/22, prova in --test-mode con i WAV (120500 saltato con «solo 2°», decodificato con «solo 1°»; 120530 decodificato con «solo 2°»). Da provare in aria; manuale HTML/PDF da rigenerare (pandoc).
 
 **In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 93 MSK144 di IC8FAX senza decodifiche (`v93-msk144-rt`, cartelle src-v93ms / wsjtx-build-v93ms); voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
 

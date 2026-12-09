@@ -52,6 +52,7 @@ class QHBoxLayout;
 class QSlider;
 class QMenu;
 class QToolButton;
+class QComboBox;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
 namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
@@ -1790,6 +1791,17 @@ private:
   bool m_nbmMskSlow {false};         // PC lento (resta tale per la sessione: niente avanti e indietro)
   double m_nbmMskLoad {0.0};         // frazione del tempo usata da mskrtd (media mobile)
   void nbmApplyMskDecoders (char const * why);
+  // IC8TEM-Claude (9/12, voce 97): in MSK144 e FSK441, senza TX, ricezione in un solo periodo a scelta (NBM/RxPeriod/<modo>:
+  // 0 entrambi, 1 solo 1o, 2 solo 2o). La decisione e' nbm::rxperiod::shouldDecode (widgets/NbmRxPeriod.hpp)
+  QString nbmRxPeriodMode () const;                       // MSK144, FSK441 o vuoto (la scelta non vale)
+  int nbmRxPeriodChoice () const;                         // scelta del modo corrente
+  bool nbmRxPeriodDecodes (int hhmmss, bool manual) const;   // senza registro: per il display MS
+  bool nbmRxPeriodOk (int hhmmss, bool manual, char const * where, bool sink = false);   // con la riga nel registro
+  QComboBox * nbmMakeRxPeriodCombo (QWidget * parent);    // il controllo (vista normale e barra compatta/MSHV)
+  void nbmSyncRxPeriodCombos ();
+  QList<QPointer<QComboBox>> m_nbmRxPeriodCombos;
+  QSet<QString> m_nbmRxPeriodLogged;                      // periodo+punto gia' scritti nel registro
+  QSet<int> m_nbmRxManualUtc;                             // periodi esclusi aperti da un clic dell'operatore
   // IC8TEM-Claude (7/12, voce 17): pillola EME (solo Q65 e JT65, aircraft scatter spento)
   QPointer<QAction> m_nbmEmeAct;
   bool m_nbmEmeStarting {false};

@@ -18842,6 +18842,26 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
         <translation>Tasto destro: attende il nominativo del campo Nominativo DX e lo chiama appena viene decodificato.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: both periods</source>
+        <translation>RX: entrambi i periodi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 1st (odd) only</source>
+        <translation>RX: solo 1° (dispari)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 2nd (even) only</source>
+        <translation>RX: solo 2° (pari)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
+        <translation>MSK144 e FSK441: ricevi in un solo periodo quando non trasmetti (zone affollate, stazioni forti non desiderate). Nel periodo escluso non si decodifica niente e il display MS lo mostra in grigio; un clic sul display MS lo decodifica lo stesso. Con Abilita TX acceso decide la sequenza e il periodo del corrispondente si riceve sempre. Salvato per ogni modo.</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>
@@ -19542,6 +19562,16 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
         <source>no previous period yet</source>
         <translation>nessun periodo precedente ancora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>RX escluso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>click to decode anyway</source>
+        <translation>clic per decodificare lo stesso</translation>
     </message>
 </context>
 <context>
@@ -27587,6 +27617,11 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
         <source>Could not save: %1</source>
         <translation>Salvataggio non riuscito: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>RX escluso</translation>
     </message>
 </context>
 <context>

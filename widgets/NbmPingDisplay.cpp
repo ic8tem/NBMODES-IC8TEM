@@ -210,6 +210,19 @@ namespace nbm
           p.setBrush (Qt::NoBrush);
           p.drawRect (r);
         }
+      // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (scelta «RX solo 1o/2o»): si vede, velato di
+      // grigio e con la scritta; il clic decodifica lo stesso (richiesta esplicita dell'operatore)
+      if (per.columns > 0 && owner_->rxExcluded && owner_->rxExcluded (per.utc))
+        {
+          p.fillRect (QRect {left, wfTop, right - left, height () - wfTop - 2}, QColor {0x80, 0x80, 0x80, 150});
+          QFont bf = p.font ();
+          bf.setBold (true);
+          bf.setPointSizeF (bf.pointSizeF () * (zoom_ ? 1.1 : 1.4));
+          p.setFont (bf);
+          p.setPen (QColor {0xff, 0xff, 0xff});
+          p.drawText (QRect {left, wfTop, right - left, height () - wfTop - 2}, Qt::AlignCenter,
+                      QObject::tr ("RX excluded") + (zoom_ ? QString {} : QString {QLatin1Char ('\n')} + QObject::tr ("click to decode anyway")));
+        }
       if (per.columns == 0)
         {
           p.setPen (QColor {0xc8, 0xd0, 0xe0});
@@ -1022,7 +1035,9 @@ namespace nbm
     prevSelWide_ = wide;
     prev_->update ();
     autoPeriod_ = &previous_;
+    manualPick_ = true;   // voce 97: clic dell'operatore
     Q_EMIT pick (t0, t1, wide);
+    manualPick_ = false;
     autoPeriod_ = nullptr;
     prev_->update ();
   }
@@ -1036,7 +1051,9 @@ namespace nbm
     zoom_->update ();
     full_->update ();
     prev_->update ();
+    manualPick_ = true;   // voce 97: clic dell'operatore (spettrogramma o elenco)
     Q_EMIT pick (t0, t1, wide);
+    manualPick_ = false;
   }
 
   void PingDisplay::refreshList ()
@@ -1048,9 +1065,13 @@ namespace nbm
                              tr ("zoom of the area clicked below (%1–%2 s)").arg (selT0_, 0, 'f', 1).arg (selT1_, 0, 'f', 1)));
     else
       zoomTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Selected ping"), tr ("click on a ping below")));
-    prevTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Previous period"), previous_.utc.isEmpty () ? "—" : previous_.utc));
+    // voce 97: «RX escluso» accanto all'ora del periodo che non si decodifica
+    auto const excl = [this] (QString const& utc) {
+        return !utc.isEmpty () && rxExcluded && rxExcluded (utc) ? QString {" · <span style=\"color:#9aa0a6\"><b>%1</b></span>"}.arg (tr ("RX excluded")) : QString {};
+      };
+    prevTitle_->setText (QString {"<b>%1</b> · %2%3"}.arg (tr ("Previous period"), previous_.utc.isEmpty () ? "—" : previous_.utc, excl (previous_.utc)));
     fullTitle_->setText (QString {"<b>%1</b> · %2 · 0–%3 s%4"}.arg (tr ("Whole period"), per.utc.isEmpty () ? "—" : per.utc)
-                         .arg (T, 0, 'f', 0).arg (showPrevious_ ? QString {" · "} + tr ("previous") : QString {}));
+                         .arg (T, 0, 'f', 0).arg ((showPrevious_ ? QString {" · "} + tr ("previous") : QString {}) + excl (per.utc)));
     // IC8TEM-Claude (6/12, voce 9d): righe in ordine di tempo, decodifiche e ping non decodificati insieme
     updateSegs (const_cast<PingPeriod &> (per));
     struct Row {double t; QString text; double t0; double t1; bool decoded;};

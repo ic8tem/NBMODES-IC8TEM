@@ -2658,6 +2658,7 @@ void MainWindow::configureModeControlsLayout()
   checkboxRow->setSpacing (12);
   checkboxRow->addWidget (ui->txFirstCheckBox);
   checkboxRow->addWidget (ui->cbHoldTxFreq);
+  checkboxRow->addWidget (nbmMakeRxPeriodCombo (ui->QSO_controls_widget));   // IC8TEM-Claude (9/12, voce 97)
   checkboxRow->addStretch (1);
 
   auto * formPanel = new QWidget {panel};
@@ -3755,6 +3756,8 @@ void MainWindow::fastSink(qint64 frames)
   // IC8TEM-Claude (6/12, voce 9c): con «solo MSHV» il decoder in tempo reale di WSJT-X (mskrtd dentro hspec) non
   // gira; lo spettro si calcola lo stesso. MSHV decodifica il periodo dal display MS.
   bool bmskRt = bmsk144 && !m_nbmMsk144MshvOnly;
+  // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
+  if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
   hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,
       &m_bTrain,m_phaseEqCoefficients.constData(),&m_inGain,&dec_data.params.mycall[0],
       &dec_data.params.hiscall[0],&bshmsg,&bswl,
@@ -3913,6 +3916,15 @@ void MainWindow::nbmDualFlush ()
 
 void MainWindow::nbmFastDecodeLine (QString message, char source)
 {
+  // IC8TEM-Claude (9/12, voce 97): righe MSK144/FSK441 di un periodo escluso dalla ricezione (RX solo 1o/2o, TX spento):
+  // non arrivano ad Attivita' di banda, auto-sequenza, ALL.TXT, PSK Reporter. Restano quelle aperte dal clic
+  // dell'operatore sul display MS. Il secondo canale SDR (altra radio) non c'entra.
+  if (m_mode == "MSK144" && !m_nbmSecondChannelLine)
+    {
+      bool ok = false;
+      int const hms = message.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
+      if (ok && !nbmRxPeriodOk (hms, false, "righe dei decoder", true)) return;
+    }
   // doppia passata MSK144: invece di mostrare subito, si bufferizza il periodo e si fondono le righe
   // W/M a tolleranza (una riga per ping, marcatore (W)/(M)/(WM)). Il flush rientra qui con
   // m_nbmDualFlushing=true per il display vero.

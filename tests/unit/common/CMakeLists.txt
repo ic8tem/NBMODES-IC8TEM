@@ -954,3 +954,9 @@ add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
 set_tests_properties (test_nbm_dxcc_alert PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+
+# IC8TEM-Claude (9/12, voce 97): ricezione in un solo periodo in MSK144 e FSK441 (decisione pura nbm::rxperiod)
+add_executable (test_nbm_rx_period test_nbm_rx_period.cpp)
+target_include_directories (test_nbm_rx_period PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_rx_period Qt5::Test)
+add_test (NAME test_nbm_rx_period COMMAND test_nbm_rx_period)

@@ -390,6 +390,7 @@ For the **ft8activity.it** evening: **Accessories › FT8/FT4 › Wednesday FT8 
 - **WAV files**: with «Save decoded», one short WAV per decoded ping (0.5 s before and 1.5 s after), not the whole period.
 - **ZAP and NB2**: they remove steady carriers and short impulses without touching pings.
 - In MS modes the **AGC must be off**: NBMODES asks with a popup and switches it off via CAT when it can.
+- **RX in one period only** (MSK144 and FSK441, next to «TX 1st/odd» in every view): **RX: both periods** (the default), **1st (odd) only** or **2nd (even) only**. Useful in crowded areas, against strong unwanted stations. In the excluded period nothing is decoded (real time, automatic pings, MSHV end of period) and nothing reaches Band activity; the MS display shows it greyed out with «RX excluded», and a **click** on the display decodes it anyway. With **Enable Tx** on the choice does not apply: the sequence decides and the other station's period is always received. The choice is saved per mode and, when active, the control is amber. In the log: «RX periodo escluso … saltato».
 
 ## MS display
 
