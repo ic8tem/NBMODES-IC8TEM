@@ -17,6 +17,7 @@
 #include "SettingsGroup.hpp"
 #include "qt_helpers.hpp"
 #include "mycustomspinbox.h"
+#include "nbm_echo_txshift.hpp"
 
 #include "ui_astro.h"
 #include "moc_astro.cpp"
@@ -299,20 +300,17 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
 
   Correction correction;
   correction.dop00=m_dop00;
-  correction.shift=ibShift;
   correction.dop=m_dop00;
   correction.width=width1;
   if(hisgrid!="" and !bAuto) {
     correction.dop=m_dop;
     correction.width=width2;
   }
-  //ibShift=2000000;
-  
-  if (ui_->cbEnableShift->isChecked()) {
-  ibShift=qRound(ui_->sbibShift->value()*1000000.0);   // voce 26: Hz, fino a 999.999.000 (sta in un int)
-  }else{
-	ibShift=0;  
-  }
+  // voce 26: Hz, fino a 999.999.000 (sta in un int). Voce 80: lo shift si legge PRIMA di copiarlo in
+  // correction.shift (prima si copiava il valore dell'aggiornamento precedente, o non inizializzato al primo:
+  // lo scarto dell'eco in audio usciva di milioni di Hz appena si accendeva o cambiava il Tx Shift)
+  ibShift = int (nbm::echo::txShiftHz (ui_->cbEnableShift->isChecked (), ui_->sbibShift->value ()));
+  correction.shift=ibShift;
 	  
   if (ui_->cbDopplerTracking->isChecked()) {
     ui_->sbRIT->setEnabled(bEchoMode and m_DopplerMethod==0);
@@ -556,7 +554,7 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
       //case 5: // All Doppler correction done here; DX station stays at nominal dial frequency.
     case 3: // Both stations do full correction on Rx and none on Tx
       //rx = echoMode ? dop00 : dop;
-      rx =  dop00; // Now always sets RX to *own* echo freq
+      rx = nbm::echo::ownEchoCorrection (dop00, shift).rx; // Now always sets RX to *own* echo freq
       break;
     case 2:
       // Doppler correction to constant frequency on Moon
@@ -574,7 +572,7 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
     //case 2: tx = -rx;
 	  case 2: tx = -rx + shift;
       break;
-    case 3: tx = shift;   // IC8TEM 8/12: Tx Shift anche in Own Echo, come MSHV-IC8TEM
+    case 3: tx = nbm::echo::ownEchoCorrection (dop00, shift).tx;   // voce 80: Tx Shift anche in Own Echo, come MSHV-IC8TEM
       break;
     case 4: // tx = dop - dop00;
       tx = shift+(2 * (dop - (dop00/2))) - dop;
@@ -608,5 +606,5 @@ int Astro::echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx,
 {
   // l'eco torna alla frequenza TX + dop00; la radio ascolta a RX. Il Tx Shift
   // compensa il transverter: in aria la TX e' sullo sked, l'eco non si sposta
-  return qRound (dop00 + (tx - shift) - rx);
+  return int (nbm::echo::echoAudioOffset (dop00, rx, tx, shift));
 }

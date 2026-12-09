@@ -10,6 +10,12 @@ target_link_libraries (test_astro wsjt_qt wsjt_fort_common Qt5::Test Qt5::Widget
 add_test (NAME test_astro COMMAND test_astro)
 set_tests_properties (test_astro PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# voce 80: Own Echo col Tx Shift come MSHV-IC8TEM (funzioni pure di widgets/nbm_echo_txshift.hpp)
+add_executable (test_echo_txshift test_echo_txshift.cpp)
+target_include_directories (test_echo_txshift PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_echo_txshift Qt5::Test)
+add_test (NAME test_echo_txshift COMMAND test_echo_txshift)
+
 add_executable (test_radio_callsign test_radio_callsign.cpp)
 target_link_libraries (test_radio_callsign wsjt_qt Qt5::Test)
 add_test (NAME test_radio_callsign COMMAND test_radio_callsign)

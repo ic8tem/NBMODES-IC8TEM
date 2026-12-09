@@ -129,7 +129,7 @@ private:
   int m_dop;
   int m_dop00;
   int m_ephemeris_result {-1};
-  int ibShift;
+  int ibShift {0};   // voce 80: prima non inizializzato
   //int m_dx_two_way_dop;
   bool astroStart = true;
   double m_dgrd = 0.0; // added for Bob KA1GT 
