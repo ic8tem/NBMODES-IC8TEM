@@ -1536,7 +1536,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     for (auto const& n : names)
       if (n.first)
         {
-          n.first->setText (n.second);
+          // IC8TEM-Claude (9/12, voce 45): segno LRM invisibile da destra a sinistra, se no «m 160» (anche nella
+          // tendina Banda della compatta, che copia questi testi)
+          n.first->setText (QGuiApplication::layoutDirection () == Qt::RightToLeft ? QChar {0x200E} + n.second : n.second);
           // larghezza ricalcolata col nome nuovo (rc4d: "160 m" tagliato perche' misurato su "160m")
           nbmFitBandPill (n.first);
         }

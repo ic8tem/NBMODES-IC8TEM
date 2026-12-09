@@ -24,7 +24,7 @@ In short, compared with WSJT-X you get:
 
 This manual also opens inside the program: **Help › NBMODES manual…** shows a window with a clickable index, search (Ctrl+F) and the **Open PDF** button to print it.
 
-> **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same. The language is chosen in *Settings › General › Interface language* (or with `--language <code>`): 30 languages, with Qt's standard buttons and dialogs (OK, Cancel, Yes/No) translated where Qt has them. In Czech, Korean, Greek, Lithuanian, Norwegian, Dutch, Romanian and Slovak only the main menus and the compact view are translated for now; the rest and the manual stay in English.
+> **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same. The language is chosen in *Settings › General › Interface language* (or with `--language <code>`): 37 languages (Arabic, Hebrew and Urdu right to left), with Qt's standard buttons and dialogs (OK, Cancel, Yes/No) translated where Qt has them. In Arabic, Czech, Korean, Hebrew, Greek, Hindi, Indonesian, Icelandic, Lithuanian, Norwegian, Dutch, Romanian, Slovak, Thai and Urdu only the main menus and the compact view are translated for now; the rest and the manual stay in English.
 
 # What is new in 1.7.0
 

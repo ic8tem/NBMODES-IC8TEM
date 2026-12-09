@@ -10,6 +10,7 @@
 #include <QVBoxLayout>
 #include <QFontMetrics>
 #include <QEvent>
+#include <QGuiApplication>
 
 #include <algorithm>
 
@@ -53,6 +54,9 @@ namespace
     if (!m.hasMatch ()) return t;
     auto num = m.captured (1);
     num.replace ('.', ',');
+    // IC8TEM-Claude (9/12, voce 45): in arabo, ebraico e urdu «160 m» usciva «m 160»; un segno LRM
+    // invisibile davanti al numero lo tiene da sinistra a destra (il testo delle pillole non si rilegge)
+    if (QGuiApplication::layoutDirection () == Qt::RightToLeft) num.prepend (QChar {0x200E});
     return num + ' ' + m.captured (2);
   }
 }
