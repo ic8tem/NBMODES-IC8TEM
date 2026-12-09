@@ -66,6 +66,32 @@ private Q_SLOTS:
     QVERIFY (aircraft::mayGiveWindow (me, dx, a, 900, 25.0, aircraft::radioHorizonKm (a.altFt)));
   }
 
+  // la cache delle righe KST: stesse finestre del calcolo diretto, un calcolo per locatore e per generazione
+  void gridCache ()
+  {
+    auto const me = GeoPoint::fromLocator ("JN70CN");
+    auto const dx = GeoPoint::fromLocator ("JN54");
+    auto const mid = aircraft::destination (me, aircraft::bearingDeg (me, dx), aircraft::distanceKm (me, dx) / 2);
+    auto const planes = fakePlanes (190, 60, mid.lat - 2.0, 4.0, mid.lon - 3.0, 6.0);
+    auto const now = QDateTime {QDate {2026, 12, 9}, QTime {4, 0}, Qt::UTC};
+    aircraft::GridWindowsCache cache;
+    QStringList const grids {"JN54", "JN45", "jn54", "JN61", "JN54", " JN45 "};
+    for (auto const& g : grids)
+      QVERIFY (sameWindows (cache.windows (me, g, planes, 1, now, 25.0),
+                            aircraft::windows (me, GeoPoint::fromLocator (g), planes, now, 900, 25.0)));
+    QCOMPARE (cache.computed (), 3);   // JN54, JN45, JN61
+    QVERIFY (!cache.windows (me, "JN54", planes, 1, now, 25.0).isEmpty ());
+    QCOMPARE (cache.computed (), 3);
+    cache.windows (me, "JN54", planes, 2, now, 25.0);   // aerei nuovi
+    QCOMPARE (cache.computed (), 4);
+    QCOMPARE (cache.size (), 1);
+    cache.windows (me, "JN54", planes, 2, now, 40.0);   // corridoio cambiato
+    QCOMPARE (cache.computed (), 5);
+    cache.windows (GeoPoint::fromLocator ("JN71"), "JN54", planes, 2, now, 40.0);   // mio locatore cambiato
+    QCOMPARE (cache.computed (), 6);
+    QVERIFY (cache.windows (me, "XX", planes, 2, now, 40.0).isEmpty ());   // locatore non valido
+  }
+
   void sameWindowsAsFullCalc_data ()
   {
     QTest::addColumn<QString> ("dxGrid");

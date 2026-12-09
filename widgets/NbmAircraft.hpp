@@ -8,6 +8,7 @@
 
 #include <QByteArray>
 #include <QDateTime>
+#include <QHash>
 #include <QList>
 #include <QString>
 #include <functional>
@@ -76,12 +77,33 @@ namespace nbm
     // massimo di R = velocita' x horizonS lungo il grande cerchio; distanza dalle stazioni e distanza dal cammino
     // cambiano al massimo di R (sono 1-lipschitziane), quindi se gia' alla partenza mancano di piu' di R (+1 km di
     // margine) l'aereo non puo' dare finestre e si salta senza i 901 passi. Stesso risultato, molto meno calcolo.
-    // Spento di serie: si accende con NBM_AS_PREFILTER=1 nell'ambiente (o setPrefilter); misure e passi
-    // successivi in docs/V19-PROCESSO-ESTERNO.md.
+    // Nella libreria e' spento finche' non si chiama setPrefilter (o NBM_AS_PREFILTER=1); il programma lo accende
+    // in nbmSetupAircraft (NBM/AS/Prefilter, vero di serie). Misure in docs/V19-PROCESSO-ESTERNO.md.
     bool mayGiveWindow (GeoPoint const& me, GeoPoint const& dx, Aircraft const& a, int horizonS, double corridorKm,
                         double horizonKm);
     void setPrefilter (bool on);
     bool prefilter ();
+
+    // IC8TEM-Claude (9/12, voce 19): finestre per locatore della tabella KST, calcolate una volta per giro di
+    // Airscatter (generation cambia quando arrivano aerei nuovi, ogni 30 s) invece che a ogni elenco utenti o
+    // utente che entra. Si svuota se cambiano generazione, il mio locatore o il corridoio. Le finestre hanno ore
+    // assolute: chi legge le confronta con l'ora attuale come prima.
+    class GridWindowsCache
+    {
+    public:
+      QList<AsWindow> windows (GeoPoint const& me, QString const& grid, QList<Aircraft> const& planes,
+                               quint64 generation, QDateTime const& now, double corridorKm);
+      void clear ();
+      int computed () const {return computed_;}   // quante volte ha calcolato davvero (per i test)
+      int size () const {return byGrid_.size ();}
+
+    private:
+      quint64 generation_ {~quint64 (0)};
+      GeoPoint me_;
+      double corridorKm_ {-1.0};
+      QHash<QString, QList<AsWindow>> byGrid_;
+      int computed_ {0};
+    };
 
     // vista libera dal terreno tra la stazione (quota del suolo + antenna) e l'aereo
     bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env);
