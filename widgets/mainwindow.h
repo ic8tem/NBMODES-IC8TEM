@@ -958,7 +958,7 @@ private:
   bool rr73_tx4_allowed () const;
   bool send_rr73_for_tx4 () const;
   void set_rr73_tx4 (bool enabled);
-  void scheduleLogQso (bool automatic = true);
+  void scheduleLogQso (bool automatic = true, bool noDialog = false);   // noDialog: voce 5, log all'RR73
   void showNextLogQso ();
   void processLogRequests ();
   void applyLogCompletionEffects (QsoLogRequest const&);
@@ -1487,6 +1487,7 @@ private:
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): ultimo QSO registrato (da qualunque percorso) e quando:
   // uno slot nuovo che parte dall'RR73 non lo registra di nuovo
   QHash<QString, qint64> m_nbmMaLogged;               // nominativo base -> ora della registrazione (doppioni)
+  QHash<QString, qint64> m_nbmLogGuard;               // IC8TEM-Claude (9/12, V11): nominativo+banda+modo -> ora del log
   bool nbmMaRecentlyLogged (QString const& call) const;
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
   QList<QPair<QString, int>> m_nbmMaWaveMsgs;          // 4/12: messaggi dell'onda MA in aria (si rigenera solo se cambiano)

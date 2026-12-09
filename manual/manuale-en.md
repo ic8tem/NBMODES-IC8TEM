@@ -258,7 +258,8 @@ With compound or nonstandard callsigns Tx1 is required. In Fox/Hound the double-
 
 - It works as in WSJT-X, plus the JTDX rule: if the station you call does not answer and a station you called in the last 2 minutes answers, the auto-sequence **follows it** (`W2` lines in the log). It does not apply under slot-based Multi Answer.
 - TX does not start if it is too late: in FT8 within 4.5 s from the start of the period, in FT4 within 1.8 s. Beyond that the truncated message could no longer be decoded.
-- The QSO is logged as in WSJT-X. With Multi Answer the same callsign is not logged twice within 10 minutes.
+- **When your RR73 goes out** the QSO is logged at once, without waiting for the other station's 73 and without the confirmation window (like Fox), even with «Prompt me to log QSO» and «Log automatically» off. With 73 or RRR it works as in WSJT-X. Fox, Hound and NCCC Sprint log as before.
+- **No double logging**: the same callsign on the same band and mode is logged automatically only once within 10 minutes. The **Log QSO** button always logs.
 
 ## Wanted and DXpedition
 

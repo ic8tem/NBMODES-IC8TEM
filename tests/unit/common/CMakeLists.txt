@@ -837,3 +837,11 @@ target_include_directories (test_nbm_clockfix PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_clockfix Qt5::Test)
 add_test (NAME test_nbm_clockfix COMMAND test_nbm_clockfix)
 set_tests_properties (test_nbm_clockfix PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (9/12, voce 5 + V11): log quando parte il mio RR73 e niente doppio log (stesso nominativo, banda e
+# modo entro 10 minuti; il pulsante Log QSO registra sempre); decisioni pure in widgets/NbmLogGuard.hpp
+add_executable (test_nbm_log_guard test_nbm_log_guard.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
+target_include_directories (test_nbm_log_guard PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_compile_definitions (test_nbm_log_guard PRIVATE UDP_STATIC_DEFINE)
+target_link_libraries (test_nbm_log_guard Qt5::Test)
+add_test (NAME test_nbm_log_guard COMMAND test_nbm_log_guard)
+set_tests_properties (test_nbm_log_guard PROPERTIES TIMEOUT 30)

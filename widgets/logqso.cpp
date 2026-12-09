@@ -389,7 +389,8 @@ void LogQSO::initLogQSO(QsoLogData const& data)
     m_comments = "";
   }
 
-  if (SpOp::FOX == special_op
+  // IC8TEM-Claude (9/12, voce 5): QSO registrato quando parte il mio RR73: niente finestra di conferma
+  if (SpOp::FOX == special_op || data.nbmNoDialog
       || (m_config->autoLog () && ((SpOp::NONE < special_op && special_op < SpOp::FOX)
           || SpOp::ARRL_DIGI == special_op || !m_config->contestingOnly ())))
     {
