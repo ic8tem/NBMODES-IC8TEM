@@ -12,6 +12,7 @@
 - `v45-lingue` 155a35db6: 37 lingue, destra-sinistra, «160 m» in arabo.
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
+- **Voce 98** `v98-jtdx-900` (IZ7NLJ 1.6.0, vista JTDX a 1440x900). Tx1-Tx6 non più schiacciati: la scheda aveva il massimo di 3 righe della compatta o della classica. Le scritte dei filtri restano intere: Attività di banda scende sotto i 49 caratteri se la colonna destra non ci sta. Righe alte quanto un campo di testo; sotto 800 px i filtri vanno su una riga sola (1366x768 ora entra). In Attività di banda e Frequenza RX solo righe intere. Prova `test_nbm_jtdx_tx_rows` 49/49; foto `NBMODES-build/v98-shots` (prima/dopo); `memoria/voce-98-jtdx-900.md`. La prima riga tagliata non è verificata a vista con decodifiche vere.
 
 **In corso** (salvataggio «(in corso)» chiesto alle sessioni): voce 93 MSK144 di IC8FAX senza decodifiche (`v93-msk144-rt`, cartelle src-v93ms / wsjtx-build-v93ms); voce 80 Own Echo con Tx Shift (`v80-echo-txshift`); bozzetto QO-100 della sessione 92 (attende l approvazione di IC8TEM).
 

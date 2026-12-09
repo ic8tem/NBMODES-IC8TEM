@@ -24,6 +24,7 @@
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
+#include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
@@ -709,6 +710,7 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> jtdxBottom;            // pulsanti, Tx1-Tx6 e livello sotto Frequenza RX
   QPointer<QWidget> jtdxSide;              // colonna stretta a destra: potenza, Accorda, Monitor, Ferma
   QList<Borrowed> jtdxBorrowed;            // in ordine di prestito: si rendono al contrario
+  int jtdxTabsMin {-1};                    // voce 98: minimo della scheda Tx prima della vista JTDX
   bool qsoWant {true};                     // scheda dei comandi da mostrare uscendo (vista SWL)
   QSize bandMin, bandMax;                  // misure del pannello Attivita' di banda prima della vista
   QList<int> jtdxSplit;
@@ -1250,11 +1252,50 @@ namespace
   }
 
   // altezza massima della pagina dei messaggi: tre righe (griglia 2x3) o sei (colonna)
+  // voce 98: il calcolo e' in NbmTxRowsFit.hpp (stessi numeri), per la prova QtTest
   void nbmCapTxTabs (QTabWidget * tabs, QWidget * tx1, QWidget * txb1, bool column)
   {
-    int const row = std::max (tx1->sizeHint ().height (), txb1->sizeHint ().height ());
-    int const rows = column ? 6 : 3;
-    tabs->setMaximumHeight (tabs->currentIndex () == 0 ? rows * row + (rows - 1) * 6 + 8 : QWIDGETSIZE_MAX);
+    nbm::txrows::capTabs (tabs, tx1, txb1, column);
+  }
+
+  // IC8TEM-Claude (9/12, voce 98, IZ7NLJ a 1440x900 con carattere grande): larghezza di Attivita' di banda nella
+  // vista JTDX. 49 caratteri (il massimo del pannello) se accanto la colonna destra sta ancora intera; se no meno,
+  // fino al minimo del pannello (il resto della riga con la barra orizzontale). Prima il pannello restava di 49
+  // caratteri anche quando non c'era posto: il divisore metteva la colonna destra sotto il pannello e le scritte
+  // a sinistra («nominativi:», «locatori:», «paesi:») perdevano le prime lettere.
+  // IC8TEM-Claude (9/12, voce 98, mezzo schermo 1366x768): le tre righe dei filtri della vista JTDX (nominativi,
+  // locatori, paesi) su una riga sola quando la finestra e bassa: ~60 px per Tx1-Tx6 e Frequenza RX. Ritorna vero
+  // se ha cambiato qualcosa
+  bool nbmJtdxFiltersOneRow (QWidget * filt, bool one)
+  {
+    auto * fg = filt ? qobject_cast<QGridLayout *> (filt->layout ()) : nullptr;
+    if (!fg || filt->property ("nbmOneRow").toBool () == one) return false;
+    filt->setProperty ("nbmOneRow", one);
+    QList<QWidget *> ws;
+    for (auto * w : filt->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))
+      if (w->property ("nbmFiltRC").isValid ()) ws << w;
+    for (auto * w : ws) fg->removeWidget (w);
+    for (int c = 0; c < 12; ++c) fg->setColumnStretch (c, 0);
+    for (auto * w : ws)
+      {
+        int const rc = w->property ("nbmFiltRC").toInt (), r = rc / 10, c = rc % 10;
+        if (one) fg->addWidget (w, 0, r * 4 + c); else fg->addWidget (w, r, c);
+      }
+    if (one) for (int r = 0; r < 3; ++r) fg->setColumnStretch (r * 4 + 1, 1);
+    else fg->setColumnStretch (1, 1);
+    fg->setHorizontalSpacing (one ? 2 : 3);
+    return true;
+  }
+
+  int nbmJtdxBandWidth (QSplitter * s)
+  {
+    auto * band = s->widget (0);
+    if (!band) return 0;
+    int const full = band->maximumWidth (), low = band->minimumWidth ();
+    int rightMin = 0;
+    if (auto * right = s->widget (1)) rightMin = std::max (right->minimumWidth (), right->minimumSizeHint ().width ());
+    int const room = s->width () - s->handleWidth () - rightMin;
+    return std::max (low, std::min (full, room));
   }
 
   QLabel * label (QString const& text, char const * objectName, QWidget * parent)
@@ -4564,6 +4605,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         dump ("window", this);
         LOG_INFO ("LAYOUTDBG finestra minimumSize " << minimumSize ().height () << " layout min " << (layout () ? layout ()->minimumSize ().height () : -1)
                   << " centrale min " << centralWidget ()->minimumSizeHint ().height () << " h " << centralWidget ()->height ());
+        // IC8TEM-Claude (9/12, voce 98): vista JTDX, righe Tx e larghezze del divisore
+        if (m_nbmMock->jtdxView)
+          {
+            auto * s = ui->decodes_splitter;
+            int minTx = 1 << 20;
+            for (QWidget * t : std::initializer_list<QWidget *> {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6}) minTx = std::min (minTx, t->height ());
+            auto * filt = findChild<QWidget *> (QStringLiteral ("nbmJtdxFilters"));
+            LOG_INFO ("LAYOUTDBG JTDX riga Tx piu' bassa " << minTx << " px (minimo " << ui->tx1->minimumSizeHint ().height ()
+                      << "), scheda Tx h=" << ui->tabWidget->height () << " min=" << ui->tabWidget->minimumHeight () << " max="
+                      << ui->tabWidget->maximumHeight () << "; banda " << (s->sizes ().value (0)) << " px (max "
+                      << (s->widget (0) ? s->widget (0)->maximumWidth () : 0) << "), colonna " << s->sizes ().value (1)
+                      << " px (min " << (s->widget (1) ? s->widget (1)->minimumSizeHint ().width () : 0) << "), filtri x="
+                      << (filt ? filt->mapTo (s, QPoint {}).x () : -1) << " w=" << (filt ? filt->width () : -1)
+                      << " min=" << (filt ? filt->minimumSizeHint ().width () : -1) << ", Frequenza RX h=" << ui->decodedTextBrowser2->height ());
+          }
         // IC8TEM-Claude (9/12, voce 60): colonna destra della vista compatta G19, pezzo per pezzo
         for (auto * l : {static_cast<QLayout *> (m_nbmMock->rightLayout), m_nbmMock->g19Side ? m_nbmMock->g19Side->layout () : nullptr})
           if (l)
@@ -5122,6 +5178,9 @@ void MainWindow::nbmRefreshMockup ()
   {
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     if (!m_monitoring || m_diskData || m_transmitting) {mk.monitorSince = 0; return;}
+    // IC8TEM-Claude (9/12, voce 98): solo per le foto di prova (NBM_TEST_GUI), NBM_GRAB_AUDIO_OK=1 niente riquadro
+    // «nessun audio» (l'operatore che ha l'audio non lo vede: senza, la finestra di prova ha 50-130 px in meno)
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_AUDIO_OK")) {mk.monitorSince = 0; return;}
     if (!mk.monitorSince) mk.monitorSince = now;
     qint64 const last = qMax (m_nbmLastRxAudioMs, mk.monitorSince);
     auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
@@ -6361,13 +6420,18 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         auto row = [&] (int r, QString const& label, QString const& tip, std::function<QString ()> get,
                         std::function<void (QString const&)> set, std::function<bool ()> getOn,
                         std::function<void (bool)> setOn) {
-            fg->addWidget (new QLabel {label, filt}, r, 0);
+            // voce 98: riga e colonna nella proprieta nbmFiltRC (r*10+c): nbmJtdxFiltersOneRow li ridispone
+            auto * lab = new QLabel {label, filt};
+            lab->setProperty ("nbmFiltRC", r * 10);
+            fg->addWidget (lab, r, 0);
             auto * e = new QLineEdit {get (), filt};
+            e->setProperty ("nbmFiltRC", r * 10 + 1);
             e->setToolTip (tip);
             fg->addWidget (e, r, 1);
             connect (e, &QLineEdit::editingFinished, this, [e, get, set] {if (e->text () != get ()) set (e->text ());});
             auto * clr = new QPushButton {tr ("Clr"), filt};
             clr->setToolTip (tr ("Empty this list"));
+            clr->setProperty ("nbmFiltRC", r * 10 + 2);
             fg->addWidget (clr, r, 2);
             connect (clr, &QPushButton::clicked, this, [e, set] {e->clear (); set (QString {});});
             mk.jtdxSyncs << [e = QPointer<QLineEdit> {e}, get] {
@@ -6377,6 +6441,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               {
                 auto * on = new QCheckBox {filt};
                 on->setToolTip (tr ("List switched on"));
+                on->setProperty ("nbmFiltRC", r * 10 + 3);
                 fg->addWidget (on, r, 3);
                 mirror (on, getOn, setOn);
               }
@@ -6501,6 +6566,15 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           }
         tg->setColumnStretch (0, 1);
         tg->setVerticalSpacing (3);
+        // IC8TEM-Claude (9/12, voce 98, IZ7NLJ): la scheda Tx aveva ancora il massimo di TRE righe lasciato dalla vista
+        // compatta o dalla disposizione normale in griglia: sei righe alte pochi pixel, e Frequenza RX con tutto lo
+        // spazio vuoto. Qui minimo e massimo per sei righe intere; quando l'altezza manca cede Frequenza RX
+        mk.jtdxTabsMin = ui->tabWidget->minimumHeight ();
+        // righe alte quanto il campo di testo (i pulsanti Tx n non di piu': uscendo tornano senza limite)
+        int const rowH = nbm::txrows::compactRowHeight (ui->tx1);
+        for (int i = 0; i < 6; ++i) tb[i]->setMaximumHeight (rowH);
+        int const txH = nbm::txrows::fitColumn (ui->tabWidget, tg, rowH);
+        LOG_INFO ("Vista JTDX: Tx1-Tx6 in colonna, riga " << rowH << " px, scheda " << txH << " px");
       }
 
       // colonna stretta a destra: Vol TX in verticale (come Pwr di JTDX), Accorda, Monitor, Ferma
@@ -6551,6 +6625,39 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           sl->addWidget (ui->stopButton, 0);
         }
 
+      // IC8TEM-Claude (9/12, voce 98, IZ7NLJ 1440x900; mezzo schermo 1366x768): comandi in alto (tranne la riga della
+      // frequenza), righe dei filtri e «Genera messaggi» alti quanto un campo di testo, 2 px fra le righe. La colonna
+      // chiedeva ~755 px di finestra: a 1366x768 la finestra usciva dallo schermo e Tx5-Tx6 restavano sotto. Quello
+      // che avanza va a Frequenza RX. (Uscendo: i widget prestati tornano con le loro misure; i nuovi si cancellano.)
+      {
+        int const rowH = nbm::txrows::compactRowHeight (ui->tx1);
+        g->setVerticalSpacing (2);
+        for (int i = 0; i < g->count (); ++i)
+          {
+            int r, c, rs, cs;
+            g->getItemPosition (i, &r, &c, &rs, &cs);
+            if (r < 1) continue;   // S, frequenza, ora e TX ss: il loro carattere grande
+            if (auto * w = g->itemAt (i)->widget ())
+              {
+                w->setMaximumHeight (rowH);
+                for (auto * b : w->findChildren<QPushButton *> (QString {}, Qt::FindDirectChildrenOnly)) b->setMaximumHeight (rowH);   // ▲▼
+              }
+          }
+        if (auto * fg = qobject_cast<QGridLayout *> (filt->layout ()))
+          {
+            fg->setVerticalSpacing (2);
+            for (auto * w : filt->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly)) w->setMaximumHeight (rowH);
+          }
+        for (QWidget * w : std::initializer_list<QWidget *> {ui->genStdMsgsPushButton, ui->comboBoxCQ}) w->setMaximumHeight (rowH);
+        // filtri su una riga con la finestra bassa: subito e a ogni riallineamento (dopo la vista compatta
+        // nbmFitMainArrangement puo' uscire prima, finche' la colonna sinistra non e' mostrata)
+        nbmJtdxFiltersOneRow (filt, height () < 800);
+        mk.jtdxSyncs << [this, f = QPointer<QWidget> {filt}] {
+            if (f && nbmJtdxFiltersOneRow (f, height () < 800))
+              LOG_INFO ("Vista JTDX: filtri su " << (height () < 800 ? "una riga" : "tre righe") << " (finestra " << width () << "x" << height () << ")");
+          };
+      }
+
       // al loro posto: sopra e sotto Frequenza RX, colonna a destra del corpo
       int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
       mk.rightLayout->insertWidget (std::max (rh, 0), mk.jtdxTop, 0);
@@ -6593,25 +6700,28 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           int w = fm.horizontalAdvance (QString {49, QLatin1Char ('0')}) + 2 * b->frameWidth ()
               + 2 * int (b->document ()->documentMargin ()) + b->verticalScrollBar ()->sizeHint ().width () + 4;
           if (auto * l = band->layout ()) w += l->contentsMargins ().left () + l->contentsMargins ().right ();
-          band->setMinimumWidth (w);
+          // voce 98: 49 caratteri sono il massimo; il minimo e' quello «stretto» del pannello (fino al «CQ»), cosi'
+          // con un carattere grande la colonna destra non finisce sotto il pannello (vedi nbmJtdxBandWidth)
+          band->setMinimumWidth (std::min (w, nbmBandPaneMinWidth (ui->decodedTextBrowser, band, true)));
           band->setMaximumWidth (w);
           // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
-          for (int ms : {0, 300})
-            QTimer::singleShot (ms, this, [this, w] {
-                if (!m_nbmMock || !m_nbmMock->jtdxView) return;
-                auto * s = ui->decodes_splitter;
-                s->setSizes ({w, std::max (s->width () - s->handleWidth () - w, 100)});
-              });
+          auto fitBand = [this] {
+              if (!m_nbmMock || !m_nbmMock->jtdxView) return;
+              auto * s = ui->decodes_splitter;
+              int const want = nbmJtdxBandWidth (s);
+              auto const sz = s->sizes ();
+              if (want > 0 && sz.size () >= 2 && sz[0] != want && s->width () > want + 100)
+                s->setSizes ({want, s->width () - s->handleWidth () - want});
+            };
+          for (int ms : {0, 300}) QTimer::singleShot (ms, this, fitBand);
           // IC8TEM-Claude (9/12, prova a 1600: striscia vuota quando la finestra si ridimensiona dopo l'avvio): il
           // riallineamento di ogni mezzo secondo rimette anche il divisore alla larghezza del pannello
-          mk.jtdxSyncs << [this, w] {
-              auto * s = ui->decodes_splitter;
-              auto const sz = s->sizes ();
-              if (sz.size () >= 2 && sz[0] != w && s->width () > w + 100)
-                s->setSizes ({w, s->width () - s->handleWidth () - w});
-            };
+          mk.jtdxSyncs << fitBand;
         }
       sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
+      // voce 98: in Attivita' di banda e Frequenza RX solo righe intere (la prima in alto era tagliata a meta')
+      ui->decodedTextBrowser->setNbmWholeLines (true);
+      ui->decodedTextBrowser2->setNbmWholeLines (true);
       mk.fitKey.clear ();
       nbmFitMainArrangementSoon ();
       LOG_INFO ("Disposizione JTDX applicata: Attivita' di banda a sinistra (49 caratteri), comandi"
@@ -6660,6 +6770,12 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         for (auto * child : mk.jtdxBottom->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly)) delete child;
       mk.jtdxView = false;
       for (int i = 0; i < 6; ++i) rb[i]->hide ();   // NBMODES: niente pallini fuori dalla vista JTDX
+      // voce 98: via i minimi delle sei righe; il massimo lo rimette nbmPlaceTxRows (tre o sei righe)
+      if (mk.jtdxTabsMin >= 0) nbm::txrows::unfitColumn (ui->tabWidget, ui->gridLayout_6, mk.jtdxTabsMin);
+      mk.jtdxTabsMin = -1;
+      for (int i = 0; i < 6; ++i) tb[i]->setMaximumHeight (QWIDGETSIZE_MAX);
+      ui->decodedTextBrowser->setNbmWholeLines (false);
+      ui->decodedTextBrowser2->setNbmWholeLines (false);
       nbmPlaceTxRows (mk.txColumn);
       mk.qsoCard->setVisible (mk.qsoWant);
       statusBar ()->hide ();
@@ -7957,12 +8073,17 @@ void MainWindow::nbmFitMainArrangement ()
       if (auto * bs = dynamic_cast<NbmBodySplitter *> (mk.bodySplit.data ())) bs->setLeftNeed (0);   // IC8TEM-Claude (5/12, colonna destra)
       nbmSetMainArrangement (mk.qsoRight, mk.txColumn);
       // IC8TEM-Claude (8/12, vista JTDX): Attivita' di banda resta larga 49 caratteri a ogni ridimensionamento
+      // voce 98: finestra bassa (sotto 800 px, mezzo schermo o 1366x768): i filtri su una riga sola
       if (mk.jtdxView)
-        if (auto * band = sp->widget (0))
+        if (nbmJtdxFiltersOneRow (findChild<QWidget *> (QStringLiteral ("nbmJtdxFilters")), height () < 800))
+          LOG_INFO ("Vista JTDX: filtri su " << (height () < 800 ? "una riga" : "tre righe") << " (finestra " << width () << "x" << height () << ")");
+      // voce 98: 49 caratteri solo se la colonna destra sta intera accanto (nbmJtdxBandWidth)
+      if (mk.jtdxView)
+        if (sp->widget (0))
           {
-            int const w = band->minimumWidth ();
+            int const w = nbmJtdxBandWidth (sp);
             auto const s = sp->sizes ();
-            if (w > 0 && band->maximumWidth () == w && s.size () == 2 && s[0] != w)
+            if (w > 0 && s.size () == 2 && s[0] != w)
               sp->setSizes ({w, std::max (s[0] + s[1] - w, 100)});
           }
       // IC8TEM-Claude (8/12, voce 60, G19): la colonna destra della vista compatta resta di circa 316 px
