@@ -18519,6 +18519,7 @@ void MainWindow::check_button_color()
         ui->pb23->setVisible(false);
         ui->pb13->setVisible(false);
         ui->pbQO100->setVisible(nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
+        set_style_sheet_if_changed(ui->pbQO100, m_config.bands ()->find (m_operatingFrequency.rx ()) == "QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
         ui->pb9->setVisible(false);
         ui->pb5G->setVisible(false);
         ui->pb10G->setVisible(false);
@@ -18694,6 +18695,7 @@ void MainWindow::check_button_color()
       ui->pb23->setVisible(false);
       ui->pb13->setVisible(false);
       ui->pbQO100->setVisible(nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
+      set_style_sheet_if_changed(ui->pbQO100, m_config.bands ()->find (m_operatingFrequency.rx ()) == "QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
       ui->pb9->setVisible(false);
       ui->pb5G->setVisible(false);
       ui->pb10G->setVisible(false);

@@ -186,7 +186,7 @@ namespace nbm
         p.setPen (QColor {40, 48, 64});
         p.drawLine (QPointF {x, s.top ()}, QPointF {x, s.bottom ()});
         p.setPen (QColor {150, 160, 180});
-        p.drawText (QRectF {x - 50, s.bottom () + 3, 100, 16}, Qt::AlignHCenter,
+        p.drawText (QRectF {std::min (std::max (x - 50, 0.0), width () - 100.0), s.bottom () + 3, 100, 16}, Qt::AlignHCenter,
                     mhzN (hz, step < 1000 ? 4 : 3));
       }
     // traccia dello spettro

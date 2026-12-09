@@ -294,7 +294,7 @@ void MainWindow::nbmQo100BuildLists ()
       auto * b = new QPushButton {tr (d.text)};
       b->setCheckable (true);
       b->setStyleSheet (kPillCss);
-      b->setMinimumWidth (b->fontMetrics ().horizontalAdvance (b->text ()) + 22);   // mai tagliate
+      b->setMinimumWidth (b->fontMetrics ().horizontalAdvance (b->text ()) + 34);   // mai tagliate
       b->setProperty ("nbmKey", QString::fromLatin1 (d.key));
       b->setChecked (m_settings->value ("NBM/Qo100/Decode", "FT8+FT4").toString () == QLatin1String {d.key});
       dg->addButton (b);
@@ -307,7 +307,12 @@ void MainWindow::nbmQo100BuildLists ()
           nbmQo100Tick ();
         });
     }
-  bar->addSpacing (18);
+  bar->setSpacing (6);
+  bar->addStretch ();
+  v->addLayout (bar);
+  // motore TX su una riga sua: nella colonna stretta della finestra le pillole non si sovrappongono
+  bar = new QHBoxLayout;
+  bar->setContentsMargins (6, 0, 6, 2);
   bar->addWidget (new QLabel {tr ("TX engine:")});
   auto * tg = new QButtonGroup {m_nbmQo100Box};
   for (auto const* m : {"FT8", "FT4"})
@@ -321,6 +326,7 @@ void MainWindow::nbmQo100BuildLists ()
       QString const mode = QString::fromLatin1 (m);
       connect (b, &QPushButton::clicked, this, [this, mode] {if (m_mode != mode) nbmQo100SwitchMode (mode);});
     }
+  bar->setSpacing (6);
   bar->addStretch ();
   v->addLayout (bar);
   auto * cols = new QHBoxLayout;
@@ -337,6 +343,7 @@ void MainWindow::nbmQo100BuildLists ()
       head->setObjectName ("nbmQo100Head");
       head->setTextFormat (Qt::RichText);
       head->setContentsMargins (8, 4, 8, 4);
+      head->setWordWrap (true);   // colonna stretta: la testata va a capo invece di essere tagliata
       cl->addWidget (head);
       m_nbmQo100Col[i] = col;
       m_nbmQo100Head[i] = head;
