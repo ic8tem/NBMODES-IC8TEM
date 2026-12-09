@@ -365,6 +365,14 @@ add_executable (test_hound_transmission_policy
 target_link_libraries (test_hound_transmission_policy Qt5::Test)
 add_test (NAME test_hound_transmission_policy COMMAND test_hound_transmission_policy)
 
+# IC8TEM-Claude (9/12, voce 7): Hound automatico con decodifiche finte di un Fox
+add_executable (test_hound_auto_tracker
+  test_hound_auto_tracker.cpp
+  ${CMAKE_SOURCE_DIR}/HoundAutoTracker.cpp
+)
+target_link_libraries (test_hound_auto_tracker Qt5::Test)
+add_test (NAME test_hound_auto_tracker COMMAND test_hound_auto_tracker)
+
 add_executable (test_qsy_message_parser
   test_qsy_message_parser.cpp
   ${CMAKE_SOURCE_DIR}/widgets/QSYMessageParser.cpp

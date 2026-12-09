@@ -264,6 +264,8 @@ With compound or nonstandard callsigns Tx1 is required. In Fox/Hound the double-
 
 **Accessories › FT8/FT4 › Wanted (W&P) and DXpedition lists…**: callsigns, prefixes (with `*`), DXCC entities and locators. Matching lines get their color. When you log a QSO with a wanted station, it is removed from the list by itself.
 
+**Automatic Hound** (**Mode** menu, on by default): in normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages in two periods), NBMODES switches to Hound without changing the radio frequency and puts the Rx frequency on the Fox; TX stays off (double-click the Fox to call it). The status bar shows the estimated **Fox queue**: who called it in the last minute, your place, QSOs per minute and the wait. When the QSO is over (RR73 from the Fox) or the Fox is not heard for 5 minutes it goes back to normal FT8 by itself, with the previous Tx/Rx frequencies. It does not switch while you are working another station or have TX enabled; if you leave Hound by hand it does not try again for 30 minutes. SuperFox cannot be decoded in normal FT8: for it, turn Hound on by hand.
+
 # Multi Answer
 
 **Multi Answer** (from LZ2HV's MSHV) answers several stations: one after the other, or together in **simultaneous slots** like the WSJT-X Fox. Switch it on with **Accessories › FT8/FT4 › Multi Answer**; options are in **Multi Answer options…**.

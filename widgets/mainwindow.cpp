@@ -8558,6 +8558,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       applyExperimentalFT8Filter(decodedtext, filtered);
 
       processFoxSignals(decodedtext);
+      nbmHoundAutoObserve (decodedtext0, decodeContext.diskData);   // voce 7: Hound automatico
       if (!decodeContext.diskData && !deferCQSelection
           && !(m_mode == "FT8" && m_specOp == SpecOp::FOX)
           && processWaitReplyCall(decodedtext0, DecodedMessageReaction::WaitDecodeSource::SlowDecoder,
