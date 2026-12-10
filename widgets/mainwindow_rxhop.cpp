@@ -78,6 +78,10 @@ void MainWindow::nbmRxHopSet (bool on)
       if (m_transmitting || g_iptt == 1 || m_tx_when_ready) on_stopTxButton_clicked ();
       ui->pbBandHopping->setChecked (false);   // il band hopping FT8 di WSJT-X non gira insieme
     }
+  // IC8TEM-Claude (10/12, voce 202, revisione): Multi Answer e Caccia non riaccendono la TX da sole, ne' durante
+  // l'ascolto (anche se erano in pausa con Abilita TX gia' spento) ne' quando si spegne: dopo la rotazione la radio
+  // e' su una banda scelta dalla rotazione, la TX riparte solo con Abilita TX premuto dall'operatore
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   m_nbmRxHopOn = on;
   m_nbmRxHopPeriods = 0;
   m_nbmRxHopSkipped.clear ();
@@ -112,12 +116,25 @@ void MainWindow::nbmRxHopApplyLock ()
   bool const lock = nbm::rxhop::txBlocked (m_nbmRxHopOn);
   if (!lock && !m_nbmRxHopLabel) return;   // mai acceso: niente da rimettere
   auto const why = tr ("Band rotation listening (RX only): transmission blocked");
-  for (QWidget * w : {static_cast<QWidget *> (ui->autoButton), static_cast<QWidget *> (ui->tuneButton),
-                      static_cast<QWidget *> (ui->txb6)})
+  QWidget * const buttons[3] {ui->autoButton, ui->tuneButton, ui->txb6};
+  // IC8TEM-Claude (revisione): allo sblocco si rimettono stato e suggerimento di prima (es. CQ spento in Hound)
+  if (lock && m_nbmRxHopSaved.isEmpty ())
+    for (auto * w : buttons) m_nbmRxHopSaved << qMakePair (w->isEnabled (), w->toolTip ());
+  for (int i = 0; i < 3; ++i)
     {
-      w->setEnabled (!lock);
-      w->setToolTip (lock ? why : QString {});
+      auto * w = buttons[i];
+      if (lock)
+        {
+          w->setEnabled (false);
+          w->setToolTip (why);
+        }
+      else if (i < m_nbmRxHopSaved.size ())
+        {
+          w->setEnabled (m_nbmRxHopSaved[i].first);
+          w->setToolTip (m_nbmRxHopSaved[i].second);
+        }
     }
+  if (!lock) m_nbmRxHopSaved.clear ();
   if (lock && !m_nbmRxHopLabel)
     {
       // allocata al primo uso (PC vecchi: niente widget per chi non usa la funzione)

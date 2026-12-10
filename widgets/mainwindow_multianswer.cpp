@@ -464,6 +464,7 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
 bool MainWindow::nbmMaComplete ()
 {
   if (m_mode != "FT8" && m_mode != "FT4") return false;
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;   // voce 202: solo ascolto, niente coda ne' slot
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const period = qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
   for (auto it = m_nbmMaRecent.begin (); it != m_nbmMaRecent.end ();)

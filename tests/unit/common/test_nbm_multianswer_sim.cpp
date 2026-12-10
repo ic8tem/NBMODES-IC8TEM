@@ -205,6 +205,11 @@ private slots:
     r[2].path = 0;
     nbm::ma::promoteToTop (r, 2, kT0 + 9000);
     QCOMPARE (r[nbm::ma::pickBest (r, all)].call, QString {"VK2CCC"});
+    // fra due «rispondi subito» conta l'ordine dell'operatore, non la tratta (revisione)
+    r << entry ("JA1DDD", 26, kT0 + 12000);
+    r[3].path = 99;
+    nbm::ma::promoteToTop (r, 3, kT0 + 12000);
+    QCOMPARE (r[nbm::ma::pickBest (r, all)].call, QString {"VK2CCC"});
     // Caccia: stessa regola su punteggi interi
     QVERIFY (nbm::ma::pathBreaksTie (3000, 70, 3000, 40));
     QVERIFY (!nbm::ma::pathBreaksTie (3000, 70, 3001, 40));

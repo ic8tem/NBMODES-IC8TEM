@@ -53,14 +53,17 @@ private Q_SLOTS:
     conf.newGridBand = true;
     conf.lotwKnown = true;
     QCOMPARE (nbm::huntScore (s, conf, nullptr), -1);
-    // DXCC lavorato ma non confermato, niente di nuovo: si chiama (vale come novita')
+    // solo filtro (revisione): DXCC non confermato ma niente di nuovo non si chiama, nessuna TX in piu'
     auto unconf = cq (QStringLiteral ("JA1ABC"));
     unconf.lotwKnown = true;
     unconf.dxccUnconfirmed = true;
+    QCOMPARE (nbm::huntScore (s, unconf, nullptr), -1);
+    // DXCC non confermato con un quadrato nuovo sulla banda: si chiama
+    unconf.newGridBand = true;
     QString reason;
     int const su = nbm::huntScore (s, unconf, &reason);
     QVERIFY (su > 0);
-    QCOMPARE (reason, QStringLiteral ("DXCC not confirmed on LoTW"));
+    QCOMPARE (reason, QStringLiteral ("new grid on the band"));
     // DXCC mai lavorato: resta il primo
     auto atno = cq (QStringLiteral ("3Y0J"));
     atno.newDxcc = true;
@@ -72,6 +75,7 @@ private Q_SLOTS:
     QVERIFY (nbm::huntScore (s, conf, nullptr) > 0);
     // filtro spento: come prima, il non confermato senza novita' non si chiama
     s.lotwUnconfirmed = false;
+    unconf.newGridBand = false;
     QCOMPARE (nbm::huntScore (s, unconf, nullptr), -1);
     // chi mi chiama dopo il mio CQ non e' filtrato
     s.lotwUnconfirmed = true;

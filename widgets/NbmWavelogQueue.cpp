@@ -17,10 +17,10 @@ namespace nbm
       QStringList out;
       QFile f {file};
       if (f.open (QIODevice::ReadOnly))
-        for (auto const& l : QString::fromUtf8 (f.readAll ()).split (QLatin1Char ('\n'), Qt::SkipEmptyParts))
+        for (auto l : QString::fromUtf8 (f.readAll ()).split (QLatin1Char ('\n'), Qt::SkipEmptyParts))
           {
-            auto const r = l.trimmed ();
-            if (!r.isEmpty ()) out << r;
+            if (l.endsWith (QLatin1Char ('\r'))) l.chop (1);
+            if (!l.trimmed ().isEmpty ()) out << l;   // gli spazi in fondo restano: possono far parte del campo
           }
       return out;
     }
@@ -56,7 +56,7 @@ namespace nbm
     void Queue::submit (QByteArray const& adif)
     {
       auto const r = oneLine (adif);
-      if (r.isEmpty ()) return;
+      if (r.trimmed ().isEmpty ()) return;
       records_ << r;
       saveQueue (file_, records_);
       retries_ = 0;   // un QSO nuovo: si riprova subito anche quelli fermi
@@ -65,7 +65,13 @@ namespace nbm
 
     void Queue::pump ()
     {
-      if (records_.isEmpty () || !enabled_ || !enabled_ ()) return;
+      if (records_.isEmpty ()) return;
+      if (!enabled_ || !enabled_ ())
+        {
+          // invio spento nelle Impostazioni: si guarda di nuovo fra 2 minuti (riacceso, la coda riparte da sola)
+          if (!timer_->isActive ()) timer_->start (retryDelayMs (0));
+          return;
+        }
       auto const now = QDateTime::currentMSecsSinceEpoch ();
       if (busy_ && now - busySinceMs_ < 120000) return;   // uno alla volta
       timer_->stop ();
@@ -82,18 +88,22 @@ namespace nbm
       auto message = result.message;
       if (!result.detail.isEmpty ()) message += QStringLiteral (" — ") + result.detail;
       message = redact (message, key);
-      switch (outcome (result.status, result.httpStatusCode))
+      if (Cloudlog::UploadStatus::UnexpectedResponse == result.status) ++oddTries_;
+      switch (outcome (result.status, result.httpStatusCode, oddTries_))
         {
         case Outcome::Done:
           if (!records_.isEmpty ()) records_.removeFirst ();
           saveQueue (file_, records_);
           retries_ = 0;
+          oddTries_ = 0;
           Q_EMIT status (true, message, records_.size ());
           pump ();
           break;
         case Outcome::Drop:
           if (!records_.isEmpty ()) records_.removeFirst ();
           saveQueue (file_, records_);
+          oddTries_ = 0;
+          message = tr ("QSO discarded: %1").arg (message);
           Q_EMIT status (false, message, records_.size ());
           pump ();
           break;

@@ -1534,6 +1534,7 @@ private:
   int m_nbmRxHopPart {-1};             // parte del giorno vista l'ultima volta (solar::DayPart), -1 = nessuna
   QStringList m_nbmRxHopSkipped;       // bande rifiutate dalla radio o senza frequenza in questa sessione
   QAction * m_nbmRxHopAct {nullptr};
+  QList<QPair<bool, QString>> m_nbmRxHopSaved;   // Abilita TX, Tune, CQ: abilitato e suggerimento prima del blocco
   QLabel * m_nbmRxHopLabel {nullptr};  // scritta «TX bloccata» nella barra di stato, creata al primo uso
   QPointer<QListWidget> m_nbmMaList;
   // slot simultanei (come il Fox): uno stato di QSO per slot, un'onda sola con tutti i messaggi

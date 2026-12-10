@@ -32,15 +32,20 @@ namespace nbm
     //  - Rejected (il server ha letto il QSO e l'ha rifiutato, es. doppione o ADIF non valido): si scarta, riprovare
     //    non cambierebbe nulla e bloccherebbe la coda;
     //  - rete giu', risposta strana, 401/403/404 (chiave o URL da correggere), 408, 429, 5xx: si riprova;
-    //  - altri errori HTTP 4xx: richiesta sbagliata, si scarta.
-    inline Outcome outcome (Cloudlog::UploadStatus status, int http)
+    //  - altri errori HTTP 4xx: richiesta sbagliata, si scarta;
+    //  - risposta 2xx strana (es. Wavelog v2 «parsed 1, imported 0», o un avviso PHP prima del JSON): il server l'ha
+    //    letta; dopo kMaxOddReplies tentativi dello stesso QSO si scarta, altrimenti fermerebbe tutti quelli dopo.
+    //    oddTries = risposte strane gia' avute per questo QSO, compresa questa.
+    constexpr int kMaxOddReplies = 3;
+    inline Outcome outcome (Cloudlog::UploadStatus status, int http, int oddTries = 1)
     {
       switch (status)
         {
         case Cloudlog::UploadStatus::Success: return Outcome::Done;
         case Cloudlog::UploadStatus::Rejected: return Outcome::Drop;
-        case Cloudlog::UploadStatus::NetworkError:
-        case Cloudlog::UploadStatus::UnexpectedResponse: return Outcome::Retry;
+        case Cloudlog::UploadStatus::NetworkError: return Outcome::Retry;
+        case Cloudlog::UploadStatus::UnexpectedResponse:
+          return http >= 200 && http < 300 && oddTries >= kMaxOddReplies ? Outcome::Drop : Outcome::Retry;
         case Cloudlog::UploadStatus::HttpError:
           if (http <= 0 || http == 401 || http == 403 || http == 404 || http == 408 || http == 429 || http >= 500)
             return Outcome::Retry;
@@ -61,11 +66,17 @@ namespace nbm
       return text;
     }
 
-    // Un QSO ADIF su una riga sola (una riga per QSO nel file di coda).
+    // Un QSO ADIF su una riga sola (una riga per QSO nel file di coda). Gli a capo interni diventano spazi (stessa
+    // lunghezza: i campi <nome:N> restano giusti); in fondo si tolgono solo gli a capo, non gli spazi, che possono
+    // far parte dell'ultimo campo (es. STX_STRING «1A EMA »); all'inizio si tolgono gli spazi fuori dai campi.
     inline QString oneLine (QByteArray const& adif)
     {
-      return QString::fromUtf8 (adif).replace (QLatin1Char ('\r'), QLatin1Char (' '))
-        .replace (QLatin1Char ('\n'), QLatin1Char (' ')).trimmed ();
+      auto s = QString::fromUtf8 (adif);
+      while (s.endsWith (QLatin1Char ('\n')) || s.endsWith (QLatin1Char ('\r'))) s.chop (1);
+      s.replace (QLatin1Char ('\r'), QLatin1Char (' ')).replace (QLatin1Char ('\n'), QLatin1Char (' '));
+      int i = 0;
+      while (i < s.size () && s.at (i).isSpace ()) ++i;
+      return s.mid (i);
     }
 
     // Attesa prima del tentativo n (0 = primo nuovo tentativo): 2, 4, 8, 16, 30, 30 ... minuti.
@@ -107,6 +118,7 @@ namespace nbm
       bool busy_ {false};
       qint64 busySinceMs_ {0};   // se la risposta non arriva entro 2 minuti la coda riparte comunque
       int retries_ {0};
+      int oddTries_ {0};   // risposte 2xx strane per il QSO in testa
       QTimer * timer_;
     };
   }

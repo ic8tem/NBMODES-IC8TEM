@@ -14558,6 +14558,7 @@ void MainWindow::nbmHuntQsoLogged ()
 void MainWindow::nbmHuntComplete ()
 {
   if (!m_nbmHuntOn) return;
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return;   // voce 202: solo ascolto, la Caccia non sceglie e non chiama
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   // IC8TEM-Claude (4/12, log IK0NHT): nel log di 3 sessioni la Caccia non ha mai scritto il motivo per cui non agiva.
   // Ogni uscita anticipata ora lascia una riga, al massimo una ogni 5 minuti per motivo (e per nominativo).

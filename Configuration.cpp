@@ -1232,6 +1232,7 @@ private:
   QString cloudLogApiUrl_;
   QString cloudLogApiKey_;
   QString cloudLogApiKeyStored_;   // voce 203: ultima chiave scritta nel portachiavi
+  bool cloudLogApiKeyInKeychain_ {false};   // voce 203: vero solo se la chiave attuale e' davvero nel portachiavi
   QString cloudLogRadioName_;
   QDir voice_directory_;
   bool send_to_eqsl_;
@@ -4843,16 +4844,26 @@ void Configuration::impl::read_settings ()
     auto const iniKey = settings_->value ("CloudLogApiKey", QString {}).toString ();
     if (g_secret_load)
       {
-        cloudLogApiKey_ = g_secret_load (QStringLiteral ("wavelog-api-key"));
+        // una chiave nel .ini e' sempre la piu' recente (con il portachiavi che funziona NBMODES non la scrive
+        // piu' li'): vince lei, cosi' non si perde quella di un'altra Configurazione o messa a mano
         if (!iniKey.isEmpty ())
           {
-            if (cloudLogApiKey_.isEmpty ()) cloudLogApiKey_ = iniKey;
-            if (g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), cloudLogApiKey_))
-              settings_->remove ("CloudLogApiKey");
+            cloudLogApiKey_ = iniKey;
+            cloudLogApiKeyInKeychain_ = g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), iniKey);
+            if (cloudLogApiKeyInKeychain_) settings_->remove ("CloudLogApiKey");
+          }
+        else
+          {
+            cloudLogApiKey_ = g_secret_load (QStringLiteral ("wavelog-api-key"));
+            cloudLogApiKeyInKeychain_ = true;
           }
         cloudLogApiKeyStored_ = cloudLogApiKey_;
       }
-    else cloudLogApiKey_ = iniKey;
+    else
+      {
+        cloudLogApiKey_ = iniKey;
+        cloudLogApiKeyInKeychain_ = false;
+      }
   }
   cloudLogStationID_ = settings_->value("CloudLogStationID",1).toInt ();
   cloudLogRadioEnabled_ = settings_->value ("CloudLogRadioEnabled", false).toBool ();
@@ -5183,16 +5194,21 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("CloudLogApiUrl", cloudLogApiUrl_);
   // IC8TEM-Claude (10/12, voce 203): nel portachiavi (solo se cambiata: su Linux e macOS ogni scrittura apre un
   // processo), mai nel .ini. Portachiavi assente o che rifiuta: nel .ini come prima, per non perdere la chiave
-  if (g_secret_store && cloudLogApiKey_ == cloudLogApiKeyStored_)
+  if (g_secret_store && cloudLogApiKeyInKeychain_ && cloudLogApiKey_ == cloudLogApiKeyStored_)
     {
       // gia' nel portachiavi: nulla da scrivere
     }
   else if (g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), cloudLogApiKey_))
     {
       cloudLogApiKeyStored_ = cloudLogApiKey_;
+      cloudLogApiKeyInKeychain_ = true;
       settings_->remove ("CloudLogApiKey");
     }
-  else settings_->setValue ("CloudLogApiKey", cloudLogApiKey_);
+  else
+    {
+      cloudLogApiKeyInKeychain_ = false;
+      settings_->setValue ("CloudLogApiKey", cloudLogApiKey_);
+    }
   settings_->setValue ("CloudLogStationID", cloudLogStationID_);
   settings_->setValue ("CloudLogRadioEnabled", cloudLogRadioEnabled_);
   settings_->setValue ("CloudLogRadioName", cloudLogRadioName_);

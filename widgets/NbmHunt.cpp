@@ -142,12 +142,6 @@ namespace nbm
         score += c.newGridBand ? 2000 : 1500;
         if (reason) *reason = c.newGridBand ? QObject::tr ("new grid on the band") : QObject::tr ("new on the band");
       }
-    else if (unconfirmedOnly)
-      {
-        // DXCC gia' lavorato ma non confermato: vale come una novita', sotto il quadrato nuovo
-        score += 1800;
-        if (reason) *reason = QObject::tr ("DXCC not confirmed on LoTW");
-      }
     else if (s.farthest && c.km >= 0)
       {
         if (reason) *reason = QObject::tr ("farthest, %1 km").arg (c.km);

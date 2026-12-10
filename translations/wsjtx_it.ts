@@ -30107,4 +30107,11 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Con l&apos;ascolto a rotazione acceso la trasmissione è bloccata: Abilita TX, Tune e CQ sono spenti. La banda cambia solo dopo l&apos;ultima decodifica del periodo, mai durante una trasmissione.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO scartato: %1</translation>
+    </message>
+</context>
 </TS>

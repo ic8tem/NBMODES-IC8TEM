@@ -136,7 +136,8 @@ namespace nbm
       int const ri = queueRank (q[i]), rb = queueRank (q[best]);
       if (ri != rb) return ri > rb;
       if (q[i].score != q[best].score) return q[i].score > q[best].score;
-      if (q[i].path != q[best].path) return pathBreaksTie (q[i].score, q[i].path, q[best].score, q[best].path);
+      // «rispondi subito» (rank 2): conta l'ordine in cui l'operatore li ha promossi, la tratta no (revisione)
+      if (ri < 2 && q[i].path != q[best].path) return pathBreaksTie (q[i].score, q[i].path, q[best].score, q[best].path);
       return q[i].ms < q[best].ms;
     }
 

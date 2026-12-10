@@ -111,6 +111,7 @@
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmWavelogQueue.hpp"   // IC8TEM-Claude (10/12, voce 203)
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
 #include "qt_helpers.hpp"
@@ -10489,6 +10490,13 @@ bool MainWindow::startTx2()
   if (m_nbmAutoTestRunning)
     {
       LOG_WARN ("TX: bloccata durante il collaudo automatico");
+      return false;
+    }
+  // IC8TEM-Claude (10/12, voce 202, revisione): anche l'avvio diretto (JTTY da MMTTY/N1MM, PTT a VOX) non passa
+  // durante l'ascolto a rotazione delle bande
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn))
+    {
+      LOG_WARN ("TX: bloccata, ascolto a rotazione delle bande acceso");
       return false;
     }
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):

@@ -93,6 +93,10 @@ private:
     QCOMPARE (nbm::wavelog::outcome (S::HttpError, 429), Outcome::Retry);
     QCOMPARE (nbm::wavelog::outcome (S::HttpError, 400), Outcome::Drop);
     QCOMPARE (nbm::wavelog::outcome (S::HttpError, 422), Outcome::Drop);
+    // risposta 2xx strana: si riprova, alla terza volta per lo stesso QSO si scarta (non blocca la coda)
+    QCOMPARE (nbm::wavelog::outcome (S::UnexpectedResponse, 201, 1), Outcome::Retry);
+    QCOMPARE (nbm::wavelog::outcome (S::UnexpectedResponse, 201, 3), Outcome::Drop);
+    QCOMPARE (nbm::wavelog::outcome (S::UnexpectedResponse, 0, 9), Outcome::Retry);
   }
 
   Q_SLOT void redactRemovesKey ()
@@ -108,6 +112,8 @@ private:
   Q_SLOT void helpers ()
   {
     QCOMPARE (nbm::wavelog::oneLine ("<call:4>IK1A\r\n<band:3>20m <eor>\n"), QStringLiteral ("<call:4>IK1A  <band:3>20m <eor>"));
+    // spazi in fondo all'ultimo campo conservati (STX_STRING «1A EMA »), a capo tolti
+    QCOMPARE (nbm::wavelog::oneLine ("  <stx_string:7>1A EMA \r\n"), QStringLiteral ("<stx_string:7>1A EMA "));
     QCOMPARE (nbm::wavelog::retryDelayMs (0), 2 * 60000);
     QCOMPARE (nbm::wavelog::retryDelayMs (1), 4 * 60000);
     QCOMPARE (nbm::wavelog::retryDelayMs (3), 16 * 60000);
@@ -147,6 +153,8 @@ private:
     QVERIFY (!spy.last ().at (1).toString ().contains (kFakeKey));
     QCOMPARE (q.pending (), 1);
     QCOMPARE (nbm::wavelog::loadQueue (file), QStringList {QStringLiteral ("<call:4>IK1A <eor>")});
+    QVERIFY (nbm::wavelog::saveQueue (file + "2", {QStringLiteral ("<x:3>ab ")}));
+    QCOMPARE (nbm::wavelog::loadQueue (file + "2"), QStringList {QStringLiteral ("<x:3>ab ")});
 
     // 2) una nuova istanza (riavvio) ritrova la coda
     {
