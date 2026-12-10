@@ -4060,11 +4060,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     QTimer::singleShot (2500, this, [this] {
         if (m_mode != "MSK144") on_actionMSK144_triggered ();
         nbmEnsurePingDisplay ();
-        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_FSK441")) b->click ();
+        // voce 146: NBM_FSK441_DEMO_MODE=JT6M prova gli stessi messaggi in JT6M
+        auto const demoMode = qEnvironmentVariable ("NBM_FSK441_DEMO_MODE", QStringLiteral ("FSK441"));
+        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + demoMode)) b->click ();
         ui->dxCallEntry->setText (qEnvironmentVariable ("NBM_FSK441_DEMO").trimmed ().toUpper ());
         nbmFsk441GenMsgs ();
         LOG_INFO ("Prova FSK441: modo " << m_nbmPing->msMode () << ", DX " << ui->dxCallEntry->text () << ", Tx1 \""
-                  << ui->tx1->text () << "\" Tx6 \"" << ui->tx6->text () << "\"");
+                  << ui->tx1->text () << "\" Tx2 \"" << ui->tx2->text () << "\" Tx3 \"" << ui->tx3->text ()
+                  << "\" Tx6 \"" << ui->tx6->text () << "\"");
         auto const wavs = qEnvironmentVariable ("NBM_FSK441_WAV").split (QLatin1Char (';'), Qt::SkipEmptyParts);
         QString last;
         for (auto const& name : wavs)
@@ -4620,8 +4623,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     wiz->setObjectName (QStringLiteral ("nbmActGuidedReconfig"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (wiz, &QAction::triggered, this, [this] {nbmReinitWizard ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (2), wiz);
-    if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
-        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+    // IC8TEM-Claude (10/12, voce 147, IU5HIU: «un parametro che forza il setup»): --force-setup riapre il primo avvio
+    // una volta sola: tolta dall'ambiente, non si ripresenta al cambio di configurazione (la finestra si ricrea)
+    // ne' nei processi avviati dopo
+    bool const nbmForceSetup = qEnvironmentVariableIsSet ("NBM_FORCE_SETUP");
+    if (nbmForceSetup)
+      {
+        qunsetenv ("NBM_FORCE_SETUP");
+        LOG_INFO ("--force-setup: finestra del primo avvio riaperta");
+      }
+    if (nbmForceSetup || (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))))
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
   }
 
@@ -11177,6 +11189,36 @@ void MainWindow::nbmLoadFilter ()
     f.myContinent = QString {AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent)};
   f.dxccYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccYes").toString ());
   f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
+  // IC8TEM-Claude (10/12, voce 145, IC8TEM: «ad esempio DL, OK, HB9»): i prefissi scritti valgono per il loro paese
+  // (HB9 -> Svizzera anche se cty.dat la chiama «HB»); i nomi trovati si confrontano col paese della riga
+  auto const namesOf = [this] (QStringList const& entries) {
+    QStringList names;
+    auto const * cty = m_logBook.countries ();
+    if (!cty) return names;
+    // revisione: «IT9» (Sicilia, solo WAE) darebbe tutta l'Italia, «VK9» o «KH» il paese padre di tante isole. Una voce
+    // vale solo se ogni nominativo che comincia cosi' e' dello stesso paese (prova con un carattere in piu'); se no si
+    // ignora (vale solo il confronto col prefisso principale, come prima) e lo si scrive nel registro
+    static QString const more {"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"};
+    for (auto const& e : entries)
+      {
+        if (!nbm::DecodeFilter::looksLikePrefix (e)) continue;
+        auto const rec = cty->lookup (e);
+        auto const name = rec.dxcc.name;
+        if (name.isEmpty ()) continue;
+        bool same = !rec.wae.WAE_only;
+        for (int i = 0; same && i < more.size (); ++i) same = cty->lookup (e + more[i]).dxcc.name == name;
+        if (!same)
+          {
+            LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " ambigua (piu' paesi), ignorata");
+            continue;
+          }
+        LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " = " << name.toStdString ());
+        if (!names.contains (name)) names << name;
+      }
+    return names;
+  };
+  f.dxccYesNames = namesOf (f.dxccYes);
+  f.dxccNoNames = namesOf (f.dxccNo);
   f.gridYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridYes").toString ());
   f.gridNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridNo").toString ());
   f.onlyNew = m_settings->value ("NBM/Filter/OnlyNew", false).toBool ();
@@ -11202,15 +11244,19 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   if (call.isEmpty ()) return true;
   auto const looked_up = m_logBook.countries ()->lookup (call);
   bool newOnBand {true};
-  if (m_nbmFilter.onlyNew)
+  // IC8TEM-Claude (10/12, voce 145): nei modi meteor scatter «solo nuovi» non toglie righe, come «nascondi gia'
+  // lavorati» (8/12, DL5WP: un ping gia' lavorato si mostra sempre); DXCC, quadrati e continenti invece valgono
+  if (m_nbmFilter.onlyNew && !nbmIsMsMode ())
     {
       bool callB4, countryB4, gridB4, contB4, cqB4, ituB4;
       m_logBook.match (call, m_mode, grid, looked_up, callB4, countryB4, gridB4, contB4, cqB4, ituB4, nominalRxBand ());
       newOnBand = !countryB4 || (!grid.isEmpty () && !gridB4);
     }
   auto const& id = looked_up.dxcc;
+  // voce 145: nei modi meteor scatter della finestra Filtri valgono solo i paesi (DXCC si'/no); continenti, «nascondi
+  // il mio continente» e quadrati restano spenti come l'8/12 (voce 74, «deve scrivere tutto nella finestra principale»)
   return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                             id.name, id.primary_prefix, newOnBand);
+                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode ());
 }
 
 // IC8TEM-Claude (9/12, IC8TEM): opzioni generali dei filtri come voci spuntabili (menu del pulsante Filtri della vista
@@ -13100,9 +13146,15 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
 
 // IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4, IC8TEM: «auto-sequenza come MSHV», «IARU classica», «rapporto
 // automatico dai ping», «log quando ricevo RRR e mando 73»). La radio resta in MSK144, il display MS e' in FSK441
+// IC8TEM-Claude (10/12, voce 146, IC8TEM: «commit in urgenza, jt6m rapporti come fsk441»; foto: in JT6M Tx2
+// «IV3KKW IC8TEM +02», il rapporto dei modi a 77 bit): JT6M come in MSHV usa gli stessi messaggi IARU in testo libero
+// di FSK441 («IV3KKW IC8TEM 26», «R26», «RRR», «73»), col rapporto automatico dai ping e la stessa auto-sequenza.
+// Il periodo T/R suo (voce 110) resta solo di FSK441; nel registro il modo e' quello del display (JT6M)
 bool MainWindow::nbmFsk441Active () const
 {
-  return m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441";
+  if (m_mode != "MSK144" || !m_nbmPing) return false;
+  auto const ms = m_nbmPing->msMode ();
+  return ms == "FSK441" || ms == "JT6M";
 }
 
 void MainWindow::nbmFsk441GenMsgs ()
@@ -14807,7 +14859,10 @@ void MainWindow::nbmSetupUpdater ()
       m_nbmUpdateIdleTicks = idle ? m_nbmUpdateIdleTicks + 1 : 0;
       if (m_nbmUpdateIdleTicks < 6) return;
       m_nbmUpdateIdleTicks = 0;
-      if (m_nbmUpdater->applyAndRestart (QCoreApplication::arguments ().mid (1)))
+      // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
+      auto restartArgs = QCoreApplication::arguments ().mid (1);
+      restartArgs.removeAll (QStringLiteral ("--force-setup"));
+      if (m_nbmUpdater->applyAndRestart (restartArgs))
         {
           m_nbmExitConfirmed = true;   // niente popup di chiusura
           close ();

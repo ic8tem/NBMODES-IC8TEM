@@ -68,6 +68,64 @@ private Q_SLOTS:
     QVERIFY (c3.isEmpty ());
   }
 
+  // IC8TEM-Claude (10/12, voce 145, IC8TEM: «ad esempio DL, OK, HB9 ... da me le stazioni passano comunque»)
+  void prefixLikeEntries ()
+  {
+    for (auto const& e : {"HB9", "9A", "S5", "OK", "DL", "I", "hb9", "VK9X", "4X"})
+      QVERIFY2 (nbm::DecodeFilter::looksLikePrefix (QString::fromLatin1 (e)), e);
+    // nomi di paese: mai cercati come prefissi («SPAIN» darebbe la Polonia, «USA» la Russia)
+    for (auto const& e : {"SPAIN", "ITALY", "USA", "GERMANY", "HB9/P", "", "D-L"})
+      QVERIFY2 (!nbm::DecodeFilter::looksLikePrefix (QString::fromLatin1 (e)), e);
+  }
+
+  void excludesCountriesByWrittenPrefix ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.dxccNo = nbm::DecodeFilter::parseList ("DL, OK, HB9");
+    // quello che carica il filtro trova in cty.dat il paese di ogni prefisso scritto
+    f.dxccNoNames = QStringList {"Fed. Rep. of Germany", "Czech Republic", "Switzerland"};
+    QVERIFY (!f.accept ("JO62", "EU", "Fed. Rep. of Germany", "DL", true));
+    QVERIFY (!f.accept ("JN79", "EU", "Czech Republic", "OK", true));
+    QVERIFY (!f.accept ("JN47", "EU", "Switzerland", "HB", true));   // «HB9» scritto, cty.dat dice «HB»
+    QVERIFY (!f.accept ({}, "eu", "SWITZERLAND", "HB", true));       // maiuscole/minuscole, riga senza locatore
+    QVERIFY (f.accept ("JN70", "EU", "Italy", "I", true));
+    QVERIFY (f.accept ("JN95", "EU", "Liechtenstein", "HB0", true)); // HB9 non e' HB0
+    QVERIFY (f.accept ({}, {}, {}, {}, true));                       // paese sconosciuto: si mostra
+    f.enabled = false;
+    QVERIFY (f.accept ("JN47", "EU", "Switzerland", "HB", true));    // filtri spenti
+  }
+
+  void onlyCountriesByWrittenPrefix ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.dxccYes = nbm::DecodeFilter::parseList ("HB9");
+    f.dxccYesNames = QStringList {"Switzerland"};
+    QVERIFY (f.accept ("JN47", "EU", "Switzerland", "HB", true));
+    QVERIFY (!f.accept ("JO62", "EU", "Fed. Rep. of Germany", "DL", true));
+    f.dxccYesNames.clear ();                                         // senza cty.dat vale solo il confronto di prima
+    QVERIFY (!f.accept ("JN47", "EU", "Switzerland", "HB", true));
+    f.dxccYes = nbm::DecodeFilter::parseList ("Switzerland");        // il nome del paese funziona come prima
+    QVERIFY (f.accept ("JN47", "EU", "Switzerland", "HB", true));
+  }
+
+  // voce 145 (modi MS): solo i paesi; continenti, mio continente, quadrati e «solo nuovi» non tolgono righe
+  void countriesOnlyInMsModes ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.hideMyContinent = true;
+    f.myContinent = QStringLiteral ("EU");
+    f.continents = {QStringLiteral ("AS")};
+    f.gridNo = QStringList {"JN70"};
+    f.onlyNew = true;
+    f.dxccNo = QStringList {"OK"};
+    QVERIFY (f.accept ("JN70", "EU", "Italy", "I", false, true));                // tutto il resto spento
+    QVERIFY (!f.accept ("JN79", "EU", "Czech Republic", "OK", true, true));      // il paese escluso vale
+    QVERIFY (!f.accept ("JN70", "EU", "Italy", "I", false));                     // FT8: come prima
+  }
+
   void currentDxAlwaysPasses ()
   {
     auto const base = [] (QString const& c) {return c.section ('/', 0, 0);};

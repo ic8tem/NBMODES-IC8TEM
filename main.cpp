@@ -413,6 +413,17 @@ int main(int argc, char *argv[])
       QCommandLineOption nbm_autotest_option (QStringList {} << "collaudo-auto",
         "NBMODES: run the unattended test suite (no radio, never transmits), then exit.");
       parser.addOption (nbm_autotest_option);
+      // IC8TEM-Claude (10/12, voce 147, IU5HIU: «un parametro che forza il setup», «uno che tipo --display che gli fa dire
+      // dove prende i vari cfg di setup», «--force-setup e --view-cfg tipo», «i soliti minimali di tutti i sw»):
+      // --help e --version c'erano gia'
+      QCommandLineOption nbm_force_setup_option (QStringList {} << "force-setup",
+        "Show the first-run setup window again (import of QSOs and of settings from WSJT-X/JTDX/MSHV, then Settings). "
+        "Nothing is deleted.");
+      parser.addOption (nbm_force_setup_option);
+      QCommandLineOption nbm_view_cfg_option (QStringList {} << "view-cfg",
+        "Show where this instance keeps its settings (.ini), log, data and WAV folders, then exit. "
+        "Use it with --rig-name=<name> for another instance.");
+      parser.addOption (nbm_view_cfg_option);
 
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       QCommandLineOption live_audio_test_option (
@@ -710,6 +721,8 @@ int main(int argc, char *argv[])
       smoke_phase ("command line accepted");
       QStandardPaths::setTestModeEnabled (parser.isSet (test_option) || automated_test);
       if (parser.isSet (nbm_autotest_option)) qputenv ("NBM_AUTOTEST", "1");
+      if (parser.isSet (nbm_force_setup_option)) qputenv ("NBM_FORCE_SETUP", "1");   // voce 147: letto da MainWindow
+      bool const nbm_view_cfg = parser.isSet (nbm_view_cfg_option);
 
       // support for multiple instances running from a single installation
       if (parser.isSet (rig_option) || parser.isSet (test_option) || automated_test)
@@ -731,7 +744,8 @@ int main(int argc, char *argv[])
               a.setApplicationName (a.applicationName () + " - test");
             }
         }
-      else
+      // voce 147: --view-cfg legge solo i percorsi, non chiede il nome di una seconda istanza se NBMODES e' gia' aperto
+      else if (!nbm_view_cfg)
         {
           // NBMODES-IC8TEM: configurazione unica per istanza. Se NBMODES-IC8TEM e' gia' aperto senza -r,
           // invece di fermarsi propone una seconda istanza (per un'altra radio) con un nome proprio,
@@ -793,6 +807,53 @@ int main(int argc, char *argv[])
             }
       }
 #endif
+      // IC8TEM-Claude (10/12, voce 147): --view-cfg mostra i percorsi di questa istanza ed esce. Solo lettura: si
+      // ferma prima del registro (che all'avvio riordina NBMODES-verbose.log, magari di un'istanza in aria), prima di
+      // MultiSettings (che con -c <nome> sposta davvero la configurazione attiva nel .ini) e prima del blocco
+      // dell'istanza. Non crea file ne' cartelle: un'istanza mai avviata e' segnalata come tale.
+      if (nbm_view_cfg)
+        {
+          QDir const cfgDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+          auto const ini = cfgDir.absoluteFilePath (a.applicationName () + ".ini");
+          bool const iniExists = QFileInfo::exists (ini);
+          QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+          QString config {QStringLiteral ("Default")}, adif, saveDir {data.absoluteFilePath ("save")};
+          if (iniExists)
+            {
+              QSettings const st {ini, QSettings::IniFormat};   // solo lettura: nessun setValue, niente da scrivere
+              config = st.value ("MultiSettings/CurrentName", config).toString ();
+              adif = st.value ("Configuration/AdifLogFile").toString ().trimmed ();
+              saveDir = st.value ("Configuration/SaveDir", saveDir).toString ();
+            }
+          adif = adif.isEmpty () ? data.absoluteFilePath ("nbmodes_log.adi") : QDir::cleanPath (data.absoluteFilePath (adif));
+          auto const native = [] (QString const& p, bool exists) {
+              return QDir::toNativeSeparators (p) + (exists ? QString {} : QStringLiteral ("  (not created yet)"));
+            };
+          QStringList lines {
+              QStringLiteral (NBM_APP_LABEL " %1").arg (a.applicationVersion ()),
+              QString {},
+              QStringLiteral ("Instance: %1").arg (a.applicationName ()),
+              QStringLiteral ("Configuration in use: %1").arg (config)};
+          if (parser.isSet (cfg_option) && parser.value (cfg_option) != config)
+            lines << QStringLiteral ("Configuration asked with --config: %1 (not applied by --view-cfg)").arg (parser.value (cfg_option));
+          lines << QStringLiteral ("Settings file (.ini): %1").arg (native (ini, iniExists))
+                << QStringLiteral ("Data folder (ALL.TXT, cty.dat, database): %1").arg (native (data.absolutePath (), data.exists ()))
+                << QStringLiteral ("ADIF log: %1").arg (native (adif, QFileInfo::exists (adif)))
+                << QStringLiteral ("Verbose log: %1").arg (native (data.absoluteFilePath ("NBMODES-verbose.log"), QFileInfo::exists (data.absoluteFilePath ("NBMODES-verbose.log"))))
+                << QStringLiteral ("WAV save folder: %1").arg (native (saveDir, QFileInfo::exists (saveDir)))
+                << QStringLiteral ("Temporary folder (while running): %1").arg (QDir::toNativeSeparators (QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}.absoluteFilePath (a.applicationName ())))
+                << QStringLiteral ("Program folder: %1").arg (QDir::toNativeSeparators (QCoreApplication::applicationDirPath ()));
+          if (!iniExists)
+            lines << QString {} << QStringLiteral ("This instance has never been started: nothing has been created.");
+          QString const text = lines.join (QLatin1Char {'\n'});
+#if defined (Q_OS_WIN)
+          MessageBox::information_message (nullptr, "Configuration paths", text);
+#else
+          std::cout << text.toLocal8Bit ().constData () << std::endl;
+#endif
+          process_bootstrap.cancel ();
+          return 0;
+        }
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;
       LOG_INFO (program_title (revision ()) << " - Program startup");

@@ -1155,6 +1155,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_config.set_worked_before_status (m_logBook.load_status (), error);
       showStatusMessage (m_logBook.load_status ());
       showQ65QsoCount ();
+      // IC8TEM-Claude (10/12, voce 145, revisione): cty.dat (ri)caricato: i prefissi scritti nei Filtri («HB9») si
+      // ritraducono nel loro paese, e il mio continente si ricalcola
+      nbmLoadFilter ();
     });
 
   // Network message handlers
@@ -4078,6 +4081,20 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   if (filterResult.resetPoints) m_autoRespondScores.reset();
   if (filterResult.shouldReturn) return;
 
+  // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni
+  // in MSK: da me le stazioni passano comunque»): le righe MSK144 arrivano in Attivita' di banda da qui, non da
+  // displayDecodedTextLine: i paesi della finestra Filtri (DXCC si'/no), che l'operatore accende apposta, valgono anche
+  // qui. Come in FT8 la riga si toglie solo dalla vista: variabile locale, non il «filtered» globale, che nei percorsi
+  // con piu' righe di fila (MSHV, display MS, secondo canale) nessuno azzera e avrebbe nascosto anche la riga dopo, pure
+  // se per me (revisione); ALL.TXT, UDP e risposta automatica restano come prima. Passano sempre: righe per me e del DX
+  // in corso (nbmFilterAccepts), righe dubbie del riconoscitore a priori (voce 74, in grigio), righe tardive e i modi a
+  // caratteri (FSK441/JTMS/ISCAT/JT6M: un pezzo di riga per me puo' non contenere il mio nominativo intero).
+  // Continenti, quadrati e «solo nuovi» nei modi MS restano spenti come l'8/12 («deve scrivere tutto nella finestra
+  // principale»).
+  bool const nbmMsText = nbm::msFamilyOf (m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel) == nbm::MsFamily::Text;
+  bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && m_nbmFilter.enabled
+    && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext);
+
   // hide or ignore callsigns for MSK144
   if (ui->actionHideIgnored->isChecked() or ui->actionHideToday->isChecked() or ui->actionIgnoreIgnored->isChecked() or ui->actionIgnoreToday->isChecked()
       or (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked ())) {
@@ -4148,7 +4165,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       nbmLateRight = nbmLateShowRight (decodedtext);
     }
   // show distance and bearing for MSK144
-  if (!filtered or m_config.filters_for_Wait_and_Pounce_only()) {
+  if ((!filtered or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {   // voce 145: Filtri, solo la vista
       QString distance;
       QString deCall;
       QString deGrid;
@@ -19709,9 +19726,12 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
 {
   if (m_mode == "FT8" || m_mode == "FT4") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
-  // IC8TEM-Claude (8/12): nei modi meteor scatter i filtri DXCC/quadrati/continenti non tolgono righe (IC8TEM: «deve scrivere
-  // tutto nella finestra principale»)
-  if (!nbmIsMsMode () && m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
+  // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni
+  // in MSK: da me le stazioni passano comunque»): l'8/12 («deve scrivere tutto nella finestra principale») qui i modi
+  // meteor scatter saltavano anche la finestra Filtri, che l'operatore accende apposta (di serie e' spenta). Ora vale
+  // anche in MSK144/FSK441/...; le righe per me e quelle del DX in corso passano sempre (nbmFilterAccepts) e «solo
+  // nuovi» resta spento nei modi MS, come «nascondi gia' lavorati».
+  if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {

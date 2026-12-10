@@ -977,3 +977,22 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   mi sta indicando con quale motore lo decodifica» (voce 74).
 - Log verboso (8/12): «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo. nel menù file
   metti una opzione per la formazione del log verboso» (voce 75).
+
+Brevi, FATTE il 10/12 sera (voce 145, ramo `v145-filtri-ms`), segnalazione di IC8TEM («l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni in MSK: da me le stazioni passano comunque»):
+- la finestra Filtri, quando e' accesa, nei modi MS esclude i paesi (DXCC si'/no) anche in MSK144, solo dalla vista (Attivita' di banda), come in FT8;
+- passano sempre le righe per me e del DX in corso, le righe dubbie (voce 74), le righe tardive e i modi a caratteri (FSK441/JTMS/ISCAT/JT6M);
+- continenti, quadrati e «solo nuovi» nei modi MS restano spenti (decisione dell'8/12, voce 74);
+- un prefisso scritto vale per il suo paese anche se non e' il prefisso principale di cty.dat («HB9» -> Svizzera); le voci ambigue (VK9, KH, IT9) si ignorano e lo dice il registro verboso.
+Prova: test_nbm_decode_filter (prefixLikeEntries, excludesCountriesByWrittenPrefix, onlyCountriesByWrittenPrefix, countriesOnlyInMsModes).
+
+Brevi, FATTE il 10/12 sera (voce 146, ramo `v146-jt6m-rapporti`), IC8TEM: «commit in urgenza, jt6m rapporti come fsk441» (foto: in JT6M Tx2 era «IV3KKW IC8TEM +02»):
+- in JT6M Tx1..Tx6 sono i messaggi IARU in testo libero di FSK441 («IV3KKW IC8TEM 26», «R26», «RRR», «73», «CQ IC8TEM»), col rapporto automatico dai ping e la stessa auto-sequenza; nel log il modo e' JT6M;
+- il periodo T/R suo (voce 110) resta solo di FSK441;
+- il rapporto JT6M restava sempre «26» (MSHV non da' la durata del ping): la correzione va nella voce 148 (sessione a parte).
+Prova: a vista con NBM_TEST_GUI=1 NBM_FSK441_DEMO=<call> NBM_FSK441_DEMO_MODE=JT6M.
+
+Brevi, FATTE il 10/12 sera (voce 147, ramo `v147-parametri`), IU5HIU tramite IC8TEM: «un parametro che forza il setup», «uno che tipo --display che gli fa dire dove prende i vari cfg di setup», «--force-setup e --view-cfg tipo», «e anche un --help», «e --version», «i soliti minimali di tutti i sw»:
+- --help e --version c'erano gia';
+- --force-setup riapre la finestra del primo avvio (import di QSO e impostazioni, Impostazioni) una volta sola: non si ripresenta al cambio di configurazione ne' dopo l'aggiornamento automatico; non cancella niente;
+- --view-cfg mostra istanza, configurazione, file .ini, cartella dati, log ADIF (anche se scelto dall'operatore), registro verboso, cartella WAV, cartella temporanea e del programma, poi esce; solo lettura: si ferma prima del registro, di MultiSettings e del blocco dell'istanza, funziona con NBMODES gia' aperto (anche in aria), con --rig-name mostra l'altra istanza, -c <nome> non cambia la configurazione, un'istanza mai avviata e' segnalata e non viene creata.
+Prova: a vista in --test-mode (finestra letta con UI Automation), revisione avversaria (4 difetti confermati e corretti).

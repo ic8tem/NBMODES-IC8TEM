@@ -22,6 +22,12 @@ namespace nbm
     QString myContinent;        // dal mio nominativo (cty.dat), es. "EU"; vuoto = sconosciuto, non nasconde
     QStringList dxccYes;        // nome o prefisso principale; vuoto = tutti
     QStringList dxccNo;
+    // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non
+    // funzioni in MSK: da me le stazioni passano comunque»): un prefisso scritto dall'operatore («HB9», «9A», «OK»)
+    // vale per il suo paese anche se non e' il prefisso principale di cty.dat (la Svizzera e' «HB»). Qui i nomi dei
+    // paesi trovati da cty.dat per le voci che sembrano prefissi (vedi looksLikePrefix); li riempie chi carica il filtro.
+    QStringList dxccYesNames;
+    QStringList dxccNoNames;
     QStringList gridYes;        // 4 o 6 caratteri, * = jolly; vuoto = tutti
     QStringList gridNo;
     bool onlyNew {false};       // solo nuovi DXCC o quadrati sulla banda
@@ -57,19 +63,46 @@ namespace nbm
       return false;
     }
 
+    // voce 145: una voce dell'elenco DXCC si cerca in cty.dat come prefisso solo se ha una cifra («HB9», «9A», «S5»)
+    // o e' di una o due lettere («OK», «DL», «I»). Le parole piu' lunghe senza cifre sono nomi di paese: «SPAIN»
+    // cercato come prefisso darebbe la Polonia («SP»), «USA» la Russia.
+    static bool looksLikePrefix (QString const& entry)
+    {
+      static QRegularExpression const prefixRe {"^[A-Z0-9]{1,5}$"};
+      static QRegularExpression const digit {"[0-9]"};
+      auto const e = entry.toUpper ();
+      if (!e.contains (prefixRe)) return false;
+      return e.contains (digit) || e.size () <= 2;
+    }
+
+    // nome del paese della riga contro i nomi trovati dai prefissi
+    static bool nameIn (QStringList const& names, QString const& name)
+    {
+      if (name.isEmpty ()) return false;
+      for (auto const& n : names)
+        if (n.compare (name, Qt::CaseInsensitive) == 0) return true;
+      return false;
+    }
+
     // true = la riga si mostra. grid puo' essere vuoto (messaggio senza locatore):
     // in quel caso i filtri sui quadrati "si" non la scartano.
+    // countriesOnly (voce 145, modi meteor scatter): valgono solo DXCC si'/no
     bool accept (QString const& grid, QString const& continent, QString const& dxccName,
-                 QString const& dxccPrefix, bool newOnBand) const
+                 QString const& dxccPrefix, bool newOnBand, bool countriesOnly = false) const
     {
       if (!enabled) return true;
-      if (hideMyContinent && !myContinent.isEmpty () && !continent.isEmpty ()
-          && continent.compare (myContinent, Qt::CaseInsensitive) == 0)
+      if (!countriesOnly)
+        {
+          if (hideMyContinent && !myContinent.isEmpty () && !continent.isEmpty ()
+              && continent.compare (myContinent, Qt::CaseInsensitive) == 0)
+            return false;
+          if (!continents.isEmpty () && !continent.isEmpty () && !continents.contains (continent.toUpper ()))
+            return false;
+        }
+      if (!dxccYes.isEmpty () && !dxccMatches (dxccYes, dxccName, dxccPrefix) && !nameIn (dxccYesNames, dxccName))
         return false;
-      if (!continents.isEmpty () && !continent.isEmpty () && !continents.contains (continent.toUpper ()))
-        return false;
-      if (!dxccYes.isEmpty () && !dxccMatches (dxccYes, dxccName, dxccPrefix)) return false;
-      if (dxccMatches (dxccNo, dxccName, dxccPrefix)) return false;
+      if (dxccMatches (dxccNo, dxccName, dxccPrefix) || nameIn (dxccNoNames, dxccName)) return false;
+      if (countriesOnly) return true;
       if (!grid.isEmpty ())
         {
           if (!gridYes.isEmpty ())
