@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <QScopedValueRollback>
 #include "widgets/NbmWaitPounce.hpp"   // IC8TEM-Claude (10/12, voce 101): nbm::wp::selfShown
+#include "widgets/NbmPingDisplay.hpp"   // IC8TEM-Claude (10/12, voce 146): modo del display MS nel log
 
 extern bool pounce;
 extern bool filtered;
@@ -210,7 +211,8 @@ QsoLogData MainWindow::captureLogQso ()
   QsoLogData data;
   data.call = m_hisCall;
   data.grid = grid;
-  data.mode = nbmFsk441Active () ? QStringLiteral ("FSK441") : m_mode;   // IC8TEM-Claude (8/12, voce 10): ADIF MODE FSK441
+  // IC8TEM-Claude (8/12, voce 10): ADIF MODE FSK441; 10/12, voce 146: anche JT6M (il modo del display MS)
+  data.mode = nbmFsk441Active () ? m_nbmPing->msMode () : m_mode;
   data.rptSent = m_rptSent;
   data.rptRcvd = m_rptRcvd;
   data.dateTimeOn = m_dateTimeQSOOn;

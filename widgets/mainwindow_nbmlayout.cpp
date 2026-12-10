@@ -13035,9 +13035,15 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
 
 // IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4, IC8TEM: «auto-sequenza come MSHV», «IARU classica», «rapporto
 // automatico dai ping», «log quando ricevo RRR e mando 73»). La radio resta in MSK144, il display MS e' in FSK441
+// IC8TEM-Claude (10/12, voce 146, IC8TEM: «commit in urgenza, jt6m rapporti come fsk441»; foto: in JT6M Tx2
+// «IV3KKW IC8TEM +02», il rapporto dei modi a 77 bit): JT6M come in MSHV usa gli stessi messaggi IARU in testo libero
+// di FSK441 («IV3KKW IC8TEM 26», «R26», «RRR», «73»), col rapporto automatico dai ping e la stessa auto-sequenza.
+// Il periodo T/R suo (voce 110) resta solo di FSK441; nel registro il modo e' quello del display (JT6M)
 bool MainWindow::nbmFsk441Active () const
 {
-  return m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441";
+  if (m_mode != "MSK144" || !m_nbmPing) return false;
+  auto const ms = m_nbmPing->msMode ();
+  return ms == "FSK441" || ms == "JT6M";
 }
 
 void MainWindow::nbmFsk441GenMsgs ()
