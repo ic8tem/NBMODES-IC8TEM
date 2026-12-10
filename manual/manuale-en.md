@@ -445,6 +445,8 @@ On MS mode lines the **hot spot angles** A and B appear (direct azimuth ± δ, A
 
 **Tools › Rotator (rotctld)…**: with Hamlib's rotctld server, a double-click on a decode turns the antenna towards the DX; a warning tells you when the DX is outside the lobe. For aircraft scatter there is also PstRotator via UDP (port 12040).
 
+**Status file for rotator programs (YA-ROT and similar)**: NBMODES writes `nbmodes_status.txt` and, identical, `wsjtx_status.txt` in the instance's temporary folder: `%TEMP%\NBMODES-IC8TEM` (e.g. `C:\Users\<user>\AppData\Local\Temp\NBMODES-IC8TEM`; with several instances, started with `--rig-name=<name>`, `%TEMP%\NBMODES-IC8TEM - <name>`). It is not the folder of **File › Open log directory**; the folder is deleted when the program closes. One line, fields separated by `;`, like MSHV's `mshv_status.txt`: RX frequency in MHz with a dot; mode; DX call; report; TX mode; DX locator (`n/a` when missing), e.g. `144.174;FT8;IK0ABC;-15;FT8;JN61`. The file is updated as soon as the frequency, mode, report, DX call or DX locator change, and it is replaced in one go: a reader never finds it half written.
+
 # Satellites and crossband
 
 **Tools › Crossband RX/TX (satellites, split)...** is for receiving and transmitting on different bands:
