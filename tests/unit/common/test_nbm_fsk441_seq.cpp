@@ -2,6 +2,7 @@
 // IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4): messaggi IARU, rapporto dai ping e auto-sequenza FSK441 come
 // MSHV, provati con righe finte (nessun decoder, nessuna radio, nessuna trasmissione).
 #include "widgets/NbmFsk441Seq.hpp"
+#include "widgets/NbmJt6mLevel.hpp"
 
 #include <QtTest>
 
@@ -67,6 +68,56 @@ private Q_SLOTS:
     QCOMPARE (durationDigit (5001), 3);
     QCOMPARE (strengthDigit (7), 6);
     QCOMPARE (strengthDigit (8), 7);
+  }
+
+  // IC8TEM-Claude (10/12, voce 148): JT6M. La durata e' la larghezza del ping di MSHV (colonna 2, in secondi; prima
+  // letta come 0 e il rapporto restava «26»); la forza sulla scala dei dB di MSHV, soglie 5/11/15 del suo rapporto FSK441
+  void reportJt6m ()
+  {
+    QCOMPARE (report (14160, 32, true), QStringLiteral ("39"));  // ALL.TXT di MSHV 10/12 20:06:30, 14.16 s 32 dB
+    QCOMPARE (report (3990, 13, true), QStringLiteral ("28"));   // pezzo da 3.99 s a 13 dB
+    QCOMPARE (report (0, 18, true), QStringLiteral ("26"));   // senza durata resta 26 (il difetto della voce 146)
+    QCOMPARE (report (1, 18, true), QStringLiteral ("29"));   // anche un ping brevissimo misurato conta
+    QCOMPARE (report (1, 18), QStringLiteral ("28"));         // la stessa riga sulla scala FSK441
+    QCOMPARE (report (300, 2, true), QStringLiteral ("26"));
+    QCOMPARE (report (300, 5, true), QStringLiteral ("27"));
+    QCOMPARE (report (300, 10, true), QStringLiteral ("27"));
+    QCOMPARE (report (300, 11, true), QStringLiteral ("28"));
+    QCOMPARE (report (300, 14, true), QStringLiteral ("28"));
+    QCOMPARE (report (300, 15, true), QStringLiteral ("29"));
+    QCOMPARE (report (300, 20, true), QStringLiteral ("29"));
+    QCOMPARE (report (300, 20), QStringLiteral ("28"));         // con le soglie FSK441 il 9 non arrivava mai
+    QCOMPARE (report (6000, 12, true), QStringLiteral ("38"));
+    QCOMPARE (report (300, -99, true), QStringLiteral ("26"));  // forza non misurata
+    QCOMPARE (messages (kMy, QStringLiteral ("IV3KKW"), report (400, 16, true)).tx[2], QStringLiteral ("IV3KKW IC8TEM 29"));
+  }
+
+  // IC8TEM-Claude (10/12, voce 148): livello fisso dell'audio JT6M prima di decoder6m (NbmJt6mLevel.hpp). Il rumore si
+  // misura nei blocchi piu' bassi: un ping forte in mezzo non cambia il guadagno
+  void jt6mLevel ()
+  {
+    std::vector<int> x (11025 * 15);
+    unsigned r = 12345;
+    for (auto & v : x)
+      {
+        r = r * 1103515245u + 12345u;
+        v = int ((r >> 16) % 601) - 300;   // rumore uniforme +-300, RMS circa 173
+      }
+    std::vector<int> y = x;
+    for (size_t i = 11025 * 5; i < size_t (11025 * 6); ++i) y[i] += (i % 10 < 5 ? 20000 : -20000);   // ping di 1 s
+    double const n = nbm::jt6m::noiseRms (x);
+    QVERIFY (n > 150 && n < 200);
+    QVERIFY (std::abs (nbm::jt6m::noiseRms (y) - n) < 0.05 * n);
+    nbm::jt6m::normalize (y);
+    double const m = nbm::jt6m::noiseRms (y);
+    QVERIFY (std::abs (m - nbm::jt6m::kNoiseTarget) < 0.01 * nbm::jt6m::kNoiseTarget);
+    std::vector<int> mezzo = x;
+    std::fill (mezzo.begin (), mezzo.begin () + long (mezzo.size () / 2), 0);   // primo mezzo periodo senza audio
+    QVERIFY (std::abs (nbm::jt6m::noiseRms (mezzo) - n) < 0.05 * n);
+    std::vector<int> corto (1000, 50), muto (11025 * 15, 0);
+    QCOMPARE (nbm::jt6m::normalize (corto), 1.0);   // troppo corto: invariato
+    QCOMPARE (nbm::jt6m::normalize (muto), 1.0);    // muto: invariato
+    QCOMPARE (corto[0], 50);
   }
 
   void parseRepeatedAndCut ()

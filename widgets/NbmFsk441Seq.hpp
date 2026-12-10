@@ -35,7 +35,10 @@ namespace nbm
 
     int durationDigit (int pingMs);   // 2..5
     int strengthDigit (int pingDb);   // 6..9
-    QString report (int maxPingMs, int maxPingDb);   // es. "26"; senza ping misurati (ms <= 0) "26"
+    // IC8TEM-Claude (10/12, voce 148): forza in JT6M (6..9), sulla scala del decoder JT6M di MSHV (0..20 dB)
+    int strengthDigitJt6m (int pingDb);
+    // es. "26"; senza ping misurati (ms <= 0) "26"; jt6m: forza con strengthDigitJt6m
+    QString report (int maxPingMs, int maxPingDb, bool jt6m = false);
 
     QString baseCall (QString const& call);   // nominativo senza prefisso o suffisso «/»
     bool looksLikeCall (QString const& token);

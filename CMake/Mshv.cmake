@@ -42,7 +42,7 @@ target_include_directories (nbm_ms_gen PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (nbm_ms_gen mshvms Qt5::Core)
 set_target_properties (nbm_ms_gen PROPERTIES CXX_EXTENSIONS ON)
 add_executable (nbm_ms_ndecode EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_ndecode.cpp)
-target_include_directories (nbm_ms_ndecode PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
+target_include_directories (nbm_ms_ndecode PRIVATE ${CMAKE_SOURCE_DIR}/mshv ${CMAKE_SOURCE_DIR})
 target_link_libraries (nbm_ms_ndecode mshvms Qt5::Core)
 set_target_properties (nbm_ms_ndecode PROPERTIES CXX_EXTENSIONS ON)
 
