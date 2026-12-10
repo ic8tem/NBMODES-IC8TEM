@@ -666,6 +666,11 @@ private slots:
     nbm::workedStyle ().n2Mode = 0;
     DisplayText display;
     display.set_configuration (configuration_.get (), true);
+#ifdef Q_OS_WIN
+    // IC8TEM-Claude (9/12, voce 103): il carattere di serie e' «Courier» (bitmap di Windows); in offscreen Qt non
+    // lo trova e ne mette uno qualsiasi, piu' largo, e il messaggio non sta piu' in 220 px. Qui carattere fisso.
+    display.setContentFont (QFont {"Courier New", 10});
+#endif
     display.resize (220, 160);
     display.show ();
     QVERIFY (QTest::qWaitForWindowExposed (&display));

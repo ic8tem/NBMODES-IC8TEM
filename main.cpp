@@ -754,6 +754,14 @@ int main(int argc, char *argv[])
                               + QUuid::createUuid ().toString (QUuid::WithoutBraces));
       auto scripted_test_environment = best_sp_test || wait_features_test || operating_band_test || qso_completion_test
         ? std::make_unique<BestSPTestEnvironment> () : nullptr;
+      // IC8TEM-Claude (9/12, voce 103): la prova della banda digita «7.074» e cerca messaggi in inglese; con
+      // Windows in italiano il validatore rifiuta il punto e i testi sono tradotti. Solo in questa prova:
+      // lingua C (numeri e traduzioni), come nella CI.
+      if (operating_band_test)
+        {
+          locale = QLocale::c ();
+          QLocale::setDefault (locale);
+        }
 #endif
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;

@@ -5,6 +5,7 @@
 **1.7.0 consegnata** alle 15.49: `installer/NBMODES-IC8TEM-1.7.0-windows-x64-setup.exe`, SHA-256 d7adae29aaa5bb60c3c7774a5b12dc18d54b769feeaebde66150a51572311faa, sorgente lavoro-locale e134a447c (con la correzione 13 cm per IU8RYQ). Prove: 220/225; le 5 rosse (frequency_editors, operating_band, displaytext::callsMeStripFitsNarrowView, compact_controls e _scaled) lo erano già prima (virgola italiana, font in offscreen).
 
 **Rami pronti per la prossima versione** (non uniti, niente push):
+- `v103-prove-rosse` (voce 103): verdi le 5 prove rosse da tempo (frequency_editors, wsjtx_operating_band, displaytext::callsMeStrip, compact_controls e _scaled); sbagliavano le prove, non il programma (virgola italiana, font in offscreen, finestra di errore radio tolta dalla voce 31). ctest 955: unica rossa fissa best_sp (la corregge v101); 4 cadute per carico passano rilanciate.
 - `v89-voci`: ottimizzazioni CPU v34/v7/v66/v6/v40/v4/v90 + MSHV al primo uso (e1cf38392, 119f9bca7) + onda TX al primo uso (b31ff9f83); privata 615 -> 215 MB, exe 420 -> 62 MB; contiene già lavoro-locale e134a447c; prove verdi. Tabelle in `v89-risorse` (c8609f88c).
 - `v91-tci-agc` 575c1c4dd: AGC automatico via TCI (spunta, spento di serie); non provato con SunSDR vera.
 - `v92-qo100-offset` 31a03069f: frequenza decodificata sotto zero = non nota (non si avvolge). Il caso IU8RYQ era l offset +1967 con il segno sbagliato.
@@ -24,7 +25,7 @@
 
 **Pronta sul ramo** `v95-mshv-msk144-compatta` (src-v95 / wsjtx-build-v95, niente push): voce 95, vista MSHV in MSK144 piu' compatta (riga 95 qui sotto).
 
-**Da fare**: vista compatta (prima riga di Frequenza RX tagliata a metà, Tx1-Tx6 troppo strette, fascia a 960 px); aiuto sul segno dell offset transverter; correggere le 5 prove che dipendono dalla virgola italiana / dai font.
+**Da fare**: vista compatta (prima riga di Frequenza RX tagliata a metà, Tx1-Tx6 troppo strette, fascia a 960 px); aiuto sul segno dell offset transverter.
 
 ## 1.7.0 (9/12, ore 13, IC8TEM: «per le 14 vorrei una nuova versione; se hai modifiche impattanti facciamo 1.7»)
 
