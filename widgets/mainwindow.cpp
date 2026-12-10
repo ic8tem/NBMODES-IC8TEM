@@ -6841,8 +6841,9 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(m_mode.startsWith("FST4")) dec_data.params.nexp_decode += 256*(ui->sbNB->value()+3);
   // IC8TEM-Claude (7/12): compensazione AGC del FT8 (bit 24, letto in ft8_engine_kernel)
   if(m_mode=="FT8" && m_nbmAgcc && m_nbmAgcc->isChecked()) dec_data.params.nexp_decode |= (1 << 24);
-  // IC8TEM-Claude (10/12, voce 117): prova SuperFox in FT8 normale (bit 25, lib/nbm_sfprobe.f90)
-  if(nbmSuperFoxProbeWanted ()) dec_data.params.nexp_decode |= (1 << 25);
+  // IC8TEM-Claude (10/12, voce 117): prova SuperFox in FT8 normale (bit 25, lib/nbm_sfprobe.f90), solo nell'ultima
+  // decodifica del periodo: con l'FT8 MTD il periodo finisce a nzhsym 48, 49 o 50 (Inizio decodifica), non sempre a 50
+  if(nbmSuperFoxProbeWanted () && dec_data.params.nzhsym == m_hsymStop) dec_data.params.nexp_decode |= (1 << 25);
   dec_data.params.max_drift=ui->sbMaxDrift->value();
   QString hisGrid;
   hisGrid=ui->dxGridEntry->text ();

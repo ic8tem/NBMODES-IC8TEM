@@ -52,6 +52,10 @@ endforeach ()
 add_executable (test_nbm_sfprobe test_nbm_sfprobe.f90)
 target_include_directories (test_nbm_sfprobe PRIVATE ${CMAKE_BINARY_DIR})
 wsjt_link_common_fortran (test_nbm_sfprobe)
+# sfrx_decode vuole la pila grande come jt9: con i 2 MB di serie di Windows la prova va in SegFault
+if (WIN32)
+  set_property (TARGET test_nbm_sfprobe APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
 add_test (NAME test_nbm_sfprobe COMMAND test_nbm_sfprobe
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 set_tests_properties (test_nbm_sfprobe PROPERTIES

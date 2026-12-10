@@ -562,7 +562,8 @@ contains
      ! IC8TEM-Claude (10/12, voce 117): SuperFox anche in FT8 normale. Solo se la finestra lo chiede (bit 25),
      ! nei periodi pari a periodo intero, mai in Fox/Hound (li' c'e' gia' il decoder ufficiale) ne' nelle
      ! riprove o in EME. Le righe vanno in nbm_superfox.txt (lib/nbm_sfprobe.f90), non in Attivita' di banda.
-     if(iand(params%nexp_decode,nbm_sfprobe_flag).ne.0 .and. params%nmode.eq.8 .and. params%nzhsym.eq.50 &
+     ! Il bit 25 arriva solo nell'ultima decodifica del periodo; con l'FT8 MTD questa e' a nzhsym 48, 49 o 50.
+     if(iand(params%nexp_decode,nbm_sfprobe_flag).ne.0 .and. params%nmode.eq.8 .and. params%nzhsym.ge.48 &
           .and. params%b_even_seq .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7    &
           .and. .not.params%nagain .and. params%emedelay.eq.0.0) then
         call timer('sfprobe ',0)

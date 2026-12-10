@@ -21,7 +21,9 @@ module nbm_sfprobe
   integer, parameter :: nbm_sfprobe_flag = 33554432   ! bit 25 di nexp_decode (bit 24 = AGCc)
   integer, parameter :: probe_fsync = 750
   integer, parameter :: probe_ftol = 200
+  ! newunit da' numeri di unita' negativi (gfortran): file aperto = sink_open, non lu >= 0
   integer, save :: lu = -1
+  logical, save :: sink_open = .false.
 
 contains
 
@@ -34,20 +36,21 @@ contains
 
     open(newunit=lu,file=dir//'/nbm_superfox.txt',status='replace',action='write',iostat=ios)
     if(ios.ne.0) then
-       lu=-1
+       sink_open=.false.
        return
     endif
     nfqso=probe_fsync
     ntol=probe_ftol
+    sink_open=.true.
     call sfrx_decode(knowledge,probe_sink,c_null_ptr,nyymmdd,nutc,nfqso,ntol,iwave)
+    sink_open=.false.
     close(lu)
-    lu=-1
   end subroutine nbm_sfprobe_run
 
   subroutine probe_sink(user_context,record)
     type(c_ptr), intent(in) :: user_context
     type(superfox_observation), intent(in) :: record
-    if(lu.lt.0 .or. record%legacy_line_length.le.0) return
+    if(.not.sink_open .or. record%legacy_line_length.le.0) return
     write(lu,'(a)') record%legacy_line(:record%legacy_line_length)
   end subroutine probe_sink
 
