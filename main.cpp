@@ -69,6 +69,16 @@
 #include "WSJTXLogging.hpp"
 #include "MultiSettings.hpp"
 #include "widgets/NbmImportPending.hpp"
+#include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
 #include "widgets/mainwindow.h"
 #include "Audio/AudioInputSource.hpp"
 #include "Audio/soundout.h"
@@ -763,6 +773,23 @@ int main(int argc, char *argv[])
           locale = QLocale::c ();
           QLocale::setDefault (locale);
         }
+#endif
+#ifdef Q_OS_WIN
+      // IC8TEM-Claude (10/12, voce 118): ogni istanza con nome (-r) ha il suo gruppo nella barra delle applicazioni,
+      // cosi' il suo pulsante mostra l'icona col quadratino del suo colore invece di finire nel gruppo comune.
+      // SetCurrentProcessExplicitAppUserModelID esiste da Windows 7: cercata a mano, se manca non succede nulla.
+      // L'istanza senza nome resta nel gruppo di sempre. Va chiamata prima di aprire qualsiasi finestra.
+      {
+        auto const id = nbm::instance::taskbarId (nbm::instance::nameFromAppName (a.applicationName ()));
+        if (!id.isEmpty ())
+          if (HMODULE shell = LoadLibraryW (L"shell32.dll"))
+            {
+              using SetId = HRESULT (WINAPI *) (PCWSTR);
+              if (auto set = reinterpret_cast<SetId> (reinterpret_cast<void *> (
+                    GetProcAddress (shell, "SetCurrentProcessExplicitAppUserModelID"))))
+                set (reinterpret_cast<PCWSTR> (id.utf16 ()));
+            }
+      }
 #endif
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;
