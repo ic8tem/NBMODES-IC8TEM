@@ -4,6 +4,30 @@ IC8TEM passa a un altro account Claude. Qui c'è tutto quello che serve a una se
 senza la conversazione di prima. Leggere nell'ordine: questo file, `docs/memoria/regole.md`,
 `docs/memoria/compilazione.md`, `docs/COMMIT-MANCANTI.md`.
 
+## 0. Primo avvio con il nuovo account (passo passo)
+
+1. Aprire Claude Code (app desktop, scheda Code) con il nuovo account.
+2. Nuova sessione con cartella `C:\Users\IC8TEM\Documents\NBMODES-build` (scegliere la cartella all'avvio, non
+   «nessuna cartella»).
+3. Incollare questo messaggio come primo messaggio:
+
+   > Leggi `src-fix/RIPRENDERE.md` (ramo `lavoro-locale` del repository `ic8tem/NBMODES-IC8TEM`) e poi, nell'ordine,
+   > `memoria/regole.md`, `memoria/compilazione.md` e `src-fix/docs/COMMIT-MANCANTI.md`. Rispetta tutte le regole del
+   > punto 1 (solo italiano, niente push senza il mio via, mai la radio vera). Salva le regole nella tua memoria.
+   > Poi finisci la 1.7.2 come scritto al punto 4 (prove, pacchetto, SHA256) e dimmi l'esito.
+   > Dopo proponimi l'ordine per riprendere i lavori interrotti del punto 5.
+
+4. Se la cartella `src-fix` mancasse (PC nuovo o cartella cancellata):
+   `git clone https://github.com/ic8tem/NBMODES-IC8TEM.git C:\Users\IC8TEM\Documents\NBMODES-IC8TEM`, poi
+   `git -C C:\Users\IC8TEM\Documents\NBMODES-IC8TEM worktree add ..\NBMODES-build\src-fix lavoro-locale`
+   e copiare `strumenti/build-locale/*` in `NBMODES-build\`. Le librerie `*-prefix` e MSYS2 vanno rifatte
+   (vedi `docs/memoria/compilazione.md`).
+5. Per riprendere una voce interrotta (punto 5): `git -C src-fix worktree add ..\src-vNNN vNNN-<nome>`, leggere il
+   commit «INTERROTTO» (`git -C src-vNNN log -1`) e `memoria/voce-NNN-*.md`, poi `bash build-vNNN.sh`
+   (lo script ricrea `wsjtx-build-vNNN`: la build va rifatta da zero, le vecchie cartelle sono state cancellate il 10/12).
+6. Una sessione per voce, come prima: la sessione principale coordina, unisce in `lavoro-locale` e archivia
+   (vedi punto 7).
+
 ## 1. Regole fisse di IC8TEM (valgono sempre)
 
 - Con IC8TEM si parla e si scrive **solo in italiano**: messaggi, commit, note, messaggi tra sessioni.
@@ -70,10 +94,20 @@ MSYSTEM=UCRT64 CHERE_INVOKING=1 /c/msys64/usr/bin/bash -lc 'export USERPROFILE="
 - **1.7.1** (`rel171`, `v1.7.1`): installatore pronto in `installer\` (SHA256 `5388004269ff…`). Prove: una sola
   instabile, `test_tci_transceiver_characterization` (circa 1 volta su 9), la sta trattando la voce 120.
 - **1.7.2** (`rel172`, `v1.7.2`): voci 101-111, 122, 123, 132, 133, 134, il workflow del manuale e le note in
-  `docs/`. Compilata con le prove in `wsjtx-build-172`; le prove (ctest) erano in corso.
-  **Da fare**: leggere `ctest-172.log` / `ctest-172-rerun.log`, poi fare il pacchetto come in `pacchetto-171.sh`
-  (src-172, wsjtx-build-172, versione 1.7.2, configure + `rm -rf *_autogen` + build + package), copiarlo in
-  `installer\` e aggiungere lo SHA256.
+  `docs/`. Compilata con le prove in `wsjtx-build-172`. Le prove (ctest) sono state fermate a 534 su 968 per il
+  passaggio di account: **non sono finite, vanno rifatte**. Fino a 534 nessuna rossa nuova vista.
+  **Da fare (la finisce il nuovo account)**, dalla cartella `NBMODES-build`, con l'ambiente del punto 3:
+  1. `./prove-172.sh > prove-172.log 2>&1` (30-40 min): prove complete in `wsjtx-build-172`; risultati in
+     `ctest-172.log` e, per le ripetute, `ctest-172-rerun.log`. Rosse già note e accettate:
+     `test_tci_transceiver_characterization` (instabile, corretta nella voce 120 non ancora unita),
+     displaytext callsMeStripFitsNarrowView, frequency_editors, operating_band, compact_controls(_scaled),
+     test_wsjtx_best_sp. Ogni altra rossa va guardata prima del pacchetto.
+  2. `./pacchetto-172.sh > pacchetto-172.log 2>&1` (circa 30 min): riconfigura senza prove, cancella `*_autogen`
+     (trappola del moc), compila con -j 3, crea `NBMODES-IC8TEM-1.7.2-windows-x64-setup.exe`, lo copia in
+     `installer\` (si ferma se esiste già) e aggiunge la riga in `installer\SHA256.txt`.
+  3. Scrivere l'esito (prove, SHA256) in `docs/COMMIT-MANCANTI.md` e in `docs/memoria/compilazione-10dic.md`,
+     commit su `lavoro-locale`; il push solo col via di IC8TEM.
+  Gli script sono già in `NBMODES-build\` e, in copia, in `strumenti/build-locale/`.
 - File per YA-ROT (voce 134): `%TEMP%\NBMODES-IC8TEM\nbmodes_status.txt` (con « - <nome radio>» in fondo alla
   cartella se si usa un'istanza con nome), accanto a `wsjtx_status.txt`, stessa riga.
 - Workflow del manuale (`.github/workflows/nbmodes-manuale.yml`): parte da solo solo con un push su `cloud-claude`;
