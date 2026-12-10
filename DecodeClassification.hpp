@@ -141,9 +141,15 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
   // NBMODES (C7): Ricercato, DXpedition, decodifica incerta
   {
     auto const entityName = result.entity ? result.entity->dxcc.name : QString {};
+    // IC8TEM-Claude (10/12, voce 116): anche l'entita' WAE fra virgolette («"African Italy"» per IH9/IG9, «"Sicily"»)
+    auto const waeName = result.entity && result.entity->wae.name != entityName ? result.entity->wae.name : QString {};
+    auto listed = [&] (nbm::CallList const& list) {
+      return list.matches (result.sender, entityName, result.grid)
+        || (!waeName.isEmpty () && list.matches (result.sender, waeName, result.grid));
+    };
     // IC8TEM-Claude (4/12, JTDX-2): anche le voci locatore (JN70), in entrambi gli elenchi come dice l'aiuto
-    if (nbm::wantedList ().matches (result.sender, entityName, result.grid)) result.highlights.push_back (Highlight::Wanted);
-    if (nbm::dxpeditionList ().matches (result.sender, entityName, result.grid))result.highlights.push_back (Highlight::DXpedition);
+    if (listed (nbm::wantedList ())) result.highlights.push_back (Highlight::Wanted);
+    if (listed (nbm::dxpeditionList ())) result.highlights.push_back (Highlight::DXpedition);
     if (decoded.isLowConfidence ()) result.highlights.push_back (Highlight::Uncertain);
   }
   if (lotw && lotw->user (result.sender)) result.highlights.push_back (Highlight::LotW);

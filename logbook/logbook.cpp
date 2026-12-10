@@ -127,8 +127,7 @@ void LogBook::match_exact (QString const& call, QString const& mode_to_check, QS
     {
       callB4 = worked_before_.call_worked (call, mode_to_check, band);
       gridB4 = worked_before_.grid_worked(grid, mode_to_check, band);
-      auto const view = config_ && config_->include_WAE_entities ()
-        ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+      auto const view = entity_view ();
       auto const& countryName = looked_up.identity (view).name;
       if (countryName.size ())
         {
@@ -273,6 +272,11 @@ FoxLog * LogBook::fox_log ()
   return fox_log_.data ();
 }
 
+AD1CCty::EntityView LogBook::entity_view () const
+{
+  return config_ && config_->include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+}
+
 void LogBook::match_group (QString const& call, QString const& mode, QString const& grid,
                            AD1CCty::Record const& looked_up, bool& callB4, bool& countryB4, bool& gridB4,
                            QStringList const& bands) const
@@ -280,8 +284,7 @@ void LogBook::match_group (QString const& call, QString const& mode, QString con
   callB4 = gridB4 = countryB4 = true;   // gruppo vuoto o sconosciuto: niente da segnalare
   if (call.isEmpty () || bands.isEmpty ()) return;
   auto const& mode_to_check = (config_ && !config_->highlight_by_mode ()) ? QString {} : mode;
-  auto const view = config_ && config_->include_WAE_entities ()
-    ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+  auto const view = entity_view ();
   auto const& countryName = looked_up.identity (view).name;
   callB4 = gridB4 = false;
   countryB4 = countryName.isEmpty ();

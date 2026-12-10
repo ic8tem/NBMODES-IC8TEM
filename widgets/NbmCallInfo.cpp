@@ -121,7 +121,9 @@ namespace nbm
     if (!call_.isEmpty () && log_.countries ())
       {
         rec = log_.countries ()->lookup (call_);
-        auto const& id = rec.identity (AD1CCty::EntityView::DXCC);
+        // IC8TEM-Claude (10/12, voce 116): stessa entita' del «nuovo» (log_.match): con le entita' WAE accese
+        // IH9xxx e' «African Italy», non «Italy» segnato nuovo quando l'Italia e' gia' lavorata
+        auto const& id = rec.identity (log_.entity_view ());
         if (!id.name.isEmpty ())
           {
             haveCty = true;
