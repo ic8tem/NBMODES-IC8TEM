@@ -211,53 +211,10 @@
 #include "widgets/NbmDecoderBench.hpp"
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
+#include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 
-namespace
-{
-  // IC8TEM-Claude (9/12, voce 14: in tedesco «Locatoren und DXCC…» tagliato a mezzo schermo): la fascia in alto
-  // della vista compatta si adatta alla larghezza. Se non ci sta: prima spazi stretti fra i comandi, poi la
-  // scritta corta del pulsante Locatori e DXCC (la scritta intera resta nel suggerimento)
-  class NbmCompactBarFit final : public QObject
-  {
-  public:
-    NbmCompactBarFit (QWidget * bar, QHBoxLayout * layout, QPushButton * grid, QString full, QString shortText)
-      : QObject {bar}, bar_ {bar}, layout_ {layout}, grid_ {grid}, full_ {std::move (full)}, short_ {std::move (shortText)}
-    {
-      bar->installEventFilter (this);
-    }
-    bool eventFilter (QObject *, QEvent * e) override
-    {
-      if (e->type () == QEvent::Resize || e->type () == QEvent::Show || e->type () == QEvent::LayoutRequest) fit ();
-      return false;
-    }
-  private:
-    void fit ()
-    {
-      if (busy_ || !grid_) return;
-      busy_ = true;
-      // stato voluto calcolato senza passaggi intermedi e applicato solo se cambia: ogni setSpacing/setText
-      // rimanda un LayoutRequest, e rimetterli a ogni giro faceva girare il ridisegno senza fine (voce 89)
-      int const w = bar_->width ();
-      int const cur = layout_->sizeHint ().width ();
-      int const gaps = std::max (0, layout_->count () - 1);
-      QFontMetrics const fm {grid_->font ()};
-      int const nowText = fm.horizontalAdvance (grid_->text ());
-      auto hint = [&] (int sp, QString const& t) {
-          return cur + gaps * (sp - layout_->spacing ()) + fm.horizontalAdvance (t) - nowText;
-        };
-      int const sp = hint (10, full_) > w ? 4 : 10;
-      QString const& t = hint (sp, full_) > w ? short_ : full_;
-      if (layout_->spacing () != sp) layout_->setSpacing (sp);
-      if (grid_->text () != t) grid_->setText (t);
-      busy_ = false;
-    }
-    QWidget * bar_;
-    QHBoxLayout * layout_;
-    QPointer<QPushButton> grid_;
-    QString full_, short_;
-    bool busy_ {false};
-  };
-}
+// IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): fascia in alto della vista compatta che si adatta alla larghezza
+// (spazi, scritta corta, poi «nessuna radio» e livello che cedono): widgets/NbmCompactBarFit.hpp
 
 namespace
 {
@@ -765,6 +722,9 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> footAudio;
   QPointer<QProgressBar> compactLevel;     // barretta del livello accanto a Filtri
   QPointer<QLabel> compactLevelDb;
+  QPointer<QPushButton> compactGrid;               // IC8TEM-Claude (10/12, voce 104): Locatori e DXCC nella fascia
+  QPointer<QToolButton> compactWp;                 // W&P nella fascia
+  QPointer<nbm::compactbar::Fitter> compactBarFit; // fascia che si adatta alla larghezza
   // titolo, icona (barra di Windows) e finestra Spettro nel colore dell'istanza
   QString savedTitle;
   QIcon savedIcon;
@@ -4685,6 +4645,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                       << (filt ? filt->mapTo (s, QPoint {}).x () : -1) << " w=" << (filt ? filt->width () : -1)
                       << " min=" << (filt ? filt->minimumSizeHint ().width () : -1) << ", Frequenza RX h=" << ui->decodedTextBrowser2->height ());
           }
+        // IC8TEM-Claude (10/12, voce 104): fascia in alto della vista compatta. «tagliati» elenca i pezzi visibili piu'
+        // stretti del loro minimo (la frequenza in tedesco a 960 px prima della correzione): deve restare vuoto
+        if (m_nbmMock->compactBar && m_nbmMock->compactBar->isVisible ())
+          if (auto * bl = m_nbmMock->compactBar->layout ())
+            {
+              QStringList cut;
+              for (int i = 0; i < bl->count (); ++i)
+                if (auto * it = bl->itemAt (i))
+                  if (auto * w = it->widget ())
+                    if (!w->isHidden () && w->width () < it->minimumSize ().width ())   // minimo del layout: rispetta la misura fissa
+                      cut << QStringLiteral ("%1(%2<%3)").arg (w->objectName ().isEmpty () ? QString::fromLatin1 (w->metaObject ()->className ()) : w->objectName ())
+                                 .arg (w->width ()).arg (it->minimumSize ().width ());
+              auto * fit = m_nbmMock->compactBarFit.data ();
+              LOG_INFO ("LAYOUTDBG fascia larga " << m_nbmMock->compactBar->width () << " px, voluta " << bl->sizeHint ().width ()
+                        << " (con tutto " << (fit ? fit->widths ().full : -1) << "), scalino " << (fit ? fit->last ().step : -1)
+                        << ", nessuna radio " << (m_nbmMock->compactCat && !m_nbmMock->compactCat->isHidden () ? "si'" : "no")
+                        << ", livello " << (m_nbmMock->compactLevel && !m_nbmMock->compactLevel->isHidden () ? "si'" : "no")
+                        << ", frequenza " << (m_nbmMock->compactFreq ? m_nbmMock->compactFreq->width () : -1) << "/"
+                        << (m_nbmMock->compactFreq ? m_nbmMock->compactFreq->sizeHint ().width () : -1)
+                        << ", finestra " << width () << " (minimo " << minimumWidth () << "/" << minimumSizeHint ().width ()
+                        << "), tagliati: " << (cut.isEmpty () ? QStringLiteral ("nessuno") : cut.join (' ')));
+            }
         // IC8TEM-Claude (9/12, voce 60): colonna destra della vista compatta G19, pezzo per pezzo
         for (auto * l : {static_cast<QLayout *> (m_nbmMock->rightLayout), m_nbmMock->g19Side ? m_nbmMock->g19Side->layout () : nullptr})
           if (l)
@@ -5933,12 +5915,15 @@ void MainWindow::nbmBuildCompact ()
   // grandi come nella scheda dei comandi, poi il riquadro «TX 00/30» che si clicca per andare primo o secondo
   mk.compactFreq = info (tr ("Dial frequency of the radio"));
   mk.compactFreq->setTextFormat (Qt::PlainText);
-  mk.compactFreq->setStyleSheet (QStringLiteral ("QLabel {font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700;"
-                                                 " border: 1px solid #5a6478; border-radius: 5px; padding: 0px 10px;}"));
+  // voce 104: grandezza delle cifre in %1 (18 punti, 14 se la fascia e' stretta: NbmCompactBarFit)
+  QString const freqCss = QStringLiteral ("QLabel {font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: %1pt; font-weight: 700;"
+                                          " border: 1px solid #5a6478; border-radius: 5px; padding: 0px 10px;}");
+  mk.compactFreq->setStyleSheet (freqCss.arg (18));
   mk.compactClock = info (tr ("UTC time"));
   mk.compactClock->setTextFormat (Qt::PlainText);
-  mk.compactClock->setStyleSheet (QStringLiteral ("QLabel {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
-                                                  " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 0px 8px;}"));
+  QString const clockCss = QStringLiteral ("QLabel {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
+                                           " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: %1pt; font-weight: 700; padding: 0px 8px;}");
+  mk.compactClock->setStyleSheet (clockCss.arg (18));
   mk.compactPeriod = info (tr ("Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)"));
   mk.compactPeriod->setTextFormat (Qt::PlainText);
   mk.compactPeriod->setProperty ("nbmTxToggle", true);
@@ -5998,7 +5983,8 @@ void MainWindow::nbmBuildCompact ()
     }
     mk.compactFilter = fb;
     // IC8TEM-Claude (9/12, voce 99): Wait and Pounce anche nella fascia (vista compatta G19 e MSHV)
-    l->addWidget (nbmWaitPounceButton (bar, QStringLiteral ("nbmCompactWp")));
+    mk.compactWp = nbmWaitPounceButton (bar, QStringLiteral ("nbmCompactWp"));
+    l->addWidget (mk.compactWp);
     // IC8TEM-Claude (9/12, IC8TEM: «il pulsante locatori e dxcc lo metti nella vista compatta affianco a filtri»)
     {
       auto * gw = new QPushButton {tr ("Locators and DXCC…"), bar};
@@ -6008,12 +5994,37 @@ void MainWindow::nbmBuildCompact ()
       gw->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactGrid {padding: 4px 8px;}"));
       connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
       l->addWidget (gw);
-      new NbmCompactBarFit {bar, l, gw, gw->text (), tr ("DXCC…")};   // scritta corta se la fascia e' stretta
+      mk.compactGrid = gw;
     }
   }
   l->addStretch (1);
   mk.compactAudio = info (tr ("Audio level"));
   mk.compactCat = info (tr ("CAT"));
+  // IC8TEM-Claude (10/12, voce 104: G19 in 750 px, in tedesco la frequenza tagliata a 960 px): se la riga non ci sta
+  // cedono, in quest'ordine, gli spazi, la scritta di Locatori e DXCC, «nessuna radio» e il livello. Gli ultimi due
+  // solo nella vista compatta: la disposizione MSHV usa la stessa fascia ma resta com'era (voce 95)
+  if (mk.compactGrid)
+    {
+      nbm::compactbar::Parts parts;
+      parts.grid = mk.compactGrid;
+      parts.gridFull = mk.compactGrid->text ();
+      parts.gridShort = tr ("DXCC…");
+      parts.cat = mk.compactCat;
+      parts.level = {mk.compactLevel.data (), mk.compactLevelDb.data ()};
+      parts.digits = {mk.compactFreq.data (), mk.compactClock.data ()};
+      parts.bigPt = 18;
+      parts.smallPt = 14;
+      parts.setSmall = [freqCss, clockCss, freq = mk.compactFreq, clock = mk.compactClock] (bool small) {
+          QString const pt = QString::number (small ? 14 : 18);
+          if (freq) freq->setStyleSheet (freqCss.arg (pt));
+          if (clock) clock->setStyleSheet (clockCss.arg (pt));
+        };
+      parts.wp = mk.compactWp;
+      parts.wpHiddenProperty = nbm::wp::viewHiddenProperty;   // voce 99: la sincronizzazione di W&P non lo rimette
+      parts.allow = [this] {return m_nbmMock && m_nbmMock->compactView;};
+      parts.changed = [this] {QTimer::singleShot (0, this, [this] {nbmWaitPounceSync (); nbmRefreshCompactBar ();});};
+      mk.compactBarFit = new nbm::compactbar::Fitter {bar, l, parts};
+    }
   bar->hide ();
   ui->verticalLayout_6->insertWidget (0, bar);
   mk.compactBar = bar;
@@ -8015,6 +8026,9 @@ void MainWindow::nbmRefreshCompactBar ()
   set (mk.compactFreq, ui->labDialFreq->text ());
   set (mk.compactClock, QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")));
   set (mk.compactPeriod, nbmTxSecsText ());
+  // voce 104: il LayoutRequest di un'etichetta che cambia testo va alla finestra, non alla fascia: senza questo
+  // controllo la scelta restava quella fatta con le etichette ancora vuote (riga voluta 1103 px in 718 px a 750)
+  if (mk.compactBarFit) mk.compactBarFit->fit ();
   if (mk.compactFilter && mk.compactFilter->isChecked () != m_nbmFilter.enabled)
     {
       QSignalBlocker b {mk.compactFilter.data ()};
@@ -8059,12 +8073,15 @@ void MainWindow::nbmRefreshCompactBar ()
           if (mk.compactLevel->value () != v) mk.compactLevel->setValue (v);
           QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
           mk.compactLevel->setToolTip (tip);
-          mk.compactLevel->setVisible (true);
+          // voce 104: fascia stretta, il livello ha ceduto il posto (lo rimette il Fitter quando c'e' spazio)
+          bool const lvYield = nbm::compactbar::Fitter::yielded (mk.compactLevel);
+          if (mk.compactLevel->isHidden () != lvYield) mk.compactLevel->setVisible (!lvYield);
           if (mk.compactLevelDb)
             {
               set (mk.compactLevelDb, mk.audioAvg >= 0.f ? QStringLiteral ("%1 dB").arg (v) : QStringLiteral ("—"));
               mk.compactLevelDb->setToolTip (tip);
-              mk.compactLevelDb->setVisible (true);
+              bool const dbYield = nbm::compactbar::Fitter::yielded (mk.compactLevelDb);
+              if (mk.compactLevelDb->isHidden () != dbYield) mk.compactLevelDb->setVisible (!dbYield);
             }
         }
       if (mk.compactCat)

@@ -15,6 +15,7 @@
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
 - `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
+- **Voce 104** `v104-compatta-750`: vista compatta G19 in 750 px. Se la fascia in alto non ci sta cedono, in ordine: spazi, scritta «DXCC…», «nessuna radio», livello, pulsante Locatori e DXCC (resta nel ☰), cifre di frequenza e orologio da 18 a 14 punti, W&P (resta nel ☰). Prima a 750 px la frequenza diventava «14», e in tedesco a 960 px «144,174». La disposizione MSHV, che usa la stessa fascia, non cambia (in tedesco a 960 px la frequenza resta tagliata anche li': voce aperta). Nuovo `widgets/NbmCompactBarFit.hpp`, prova `test_nbm_compact_bar_fit` (17 casi) e riga «LAYOUTDBG fascia». Foto in `v104-shots/prima` e `dopo`.
 
 - `v93-msk144-rt` a920aff94 (voce 93, IC8FAX senza decodifiche MSK144): nessun difetto del decodificatore, la causa era F Tol 50 salvato. MSK144 ora riparte sempre da F Tol 500 (avvio e ingresso nel modo), QtTest `test_nbm_ftol_start` 9/9. Unito nella 1.7.1 il 10/12.
 
