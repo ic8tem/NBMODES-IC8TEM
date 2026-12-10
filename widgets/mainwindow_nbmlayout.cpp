@@ -746,6 +746,10 @@ struct MainWindow::NbmMockup
   QString savedGraphTitle;
   QIcon savedGraphIcon;
   bool titleSaved {false};
+  // voce 118: icone di partenza (prima di ogni quadratino), per non dipingere il quadratino due volte
+  QIcon baseIcon;
+  QIcon baseGraphIcon;
+  bool baseIconSaved {false};
 };
 
 namespace
@@ -4670,6 +4674,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // periodo, watchdog, potenza e ROS sono nel riquadro Stato (aggiornato ogni 500 ms)
   statusBar ()->hide ();
   nbmBuildCompact ();   // IC8TEM-Claude (6/12, vista compatta)
+  nbmApplyInstanceMark ();   // IC8TEM-Claude (10/12, voce 118): colore dell'istanza anche fuori dalla compatta
   {
     auto * t = new QTimer {this};
     connect (t, &QTimer::timeout, this, [this] {
@@ -5068,6 +5073,19 @@ void MainWindow::nbmApplyTooltips ()
             // IC8TEM-Claude (8/12, voce 60): NBM_GRAB_SPECTRUM=<file.png> salva anche la finestra Spettro
             if (m_wideGraph && qEnvironmentVariableIsSet ("NBM_GRAB_SPECTRUM") && m_wideGraph->isVisible ())
               m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_GRAB_SPECTRUM"));
+            // voce 118: NBM_GRAB_ICON=<file.png> salva l'icona della finestra (barra delle applicazioni) a 64, 32 e 16 px
+            if (qEnvironmentVariableIsSet ("NBM_GRAB_ICON"))
+              {
+                QImage sheet {64 + 32 + 16 + 16, 64, QImage::Format_ARGB32};
+                sheet.fill (Qt::transparent);
+                {
+                  QPainter p {&sheet};
+                  p.drawPixmap (0, 0, windowIcon ().pixmap (64, 64));
+                  p.drawPixmap (72, 16, windowIcon ().pixmap (32, 32));
+                  p.drawPixmap (112, 24, windowIcon ().pixmap (16, 16));
+                }
+                sheet.save (qEnvironmentVariable ("NBM_GRAB_ICON"));
+              }
             // voce 80: NBM_GRAB_ASTRO=<file.png> salva anche la finestra Astro (Doppler, Own Echo, Tx Shift)
             if (m_astroWidget && qEnvironmentVariableIsSet ("NBM_GRAB_ASTRO") && m_astroWidget->isVisible ())
               m_astroWidget->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASTRO"));
@@ -6248,6 +6266,7 @@ void MainWindow::nbmBuildCompact ()
       m_settings->setValue ("NBM/Instance/Color", c.name ());
       m_nbmMock->instColor = c;
       paint ();
+      nbmApplyInstanceMark ();   // voce 118: striscia dello Spettro e icona col colore nuovo in ogni vista
       if (m_nbmMock->compactView) nbmApplyInstanceLook (true);   // voce 60: icona e Spettro col colore nuovo
       LOG_INFO ("Colore dell'istanza scelto dall'operatore: " << c.name ().toStdString ());
     });
@@ -7951,13 +7970,60 @@ void MainWindow::nbmRefreshCompactMa ()
   }
 }
 
+// IC8TEM-Claude (10/12, voce 118): con piu' istanze (-r) ognuna si riconosce a colpo d'occhio in ogni vista, non solo
+// nella compatta: striscia di 3 px nel colore dell'istanza in cima allo Spettro e icona con il quadratino colorato
+// (pulsante della barra delle applicazioni, anche sullo Spettro). L'istanza senza nome non cambia aspetto.
+// Si richiama all'avvio, quando l'operatore sceglie un colore e uscendo dalla compatta.
+void MainWindow::nbmApplyInstanceMark ()
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.baseIconSaved)
+    {
+      mk.baseIcon = windowIcon ();
+      if (m_wideGraph) mk.baseGraphIcon = m_wideGraph->windowIcon ();
+      mk.baseIconSaved = true;
+    }
+  QString const inst = nbm::instance::nameFromAppName (QApplication::applicationName ());
+  QColor const c = nbm::instance::markColor (inst, m_settings->value ("NBM/Instance/Color").toString ());
+  if (!c.isValid ()) return;   // istanza senza nome: aspetto di sempre
+  mk.instColor = c;
+  QIcon const base = mk.baseIcon.isNull () ? QApplication::windowIcon () : mk.baseIcon;
+  QIcon const icon {QPixmap::fromImage (nbm::instance::markedIcon (base.pixmap (64, 64).toImage (), c))};
+  setWindowIcon (icon);
+  if (!m_wideGraph) return;
+  m_wideGraph->setWindowIcon (icon);
+  auto * strip = m_wideGraph->findChild<QFrame *> (QStringLiteral ("nbmInstStrip"));
+  if (!strip)
+    if (auto * vl = qobject_cast<QBoxLayout *> (m_wideGraph->layout ()))
+      {
+        strip = new QFrame {m_wideGraph.data ()};
+        strip->setObjectName ("nbmInstStrip");
+        strip->setFixedHeight (3);
+        strip->setToolTip (tr ("Instance started with -r \"%1\"; its color marks this window").arg (inst));
+        vl->insertWidget (0, strip);
+      }
+  if (strip)
+    {
+      strip->setStyleSheet (QStringLiteral ("QFrame#nbmInstStrip {background: %1; border: none;}").arg (c.name ()));
+      strip->show ();
+    }
+  LOG_INFO ("Istanza «" << inst.toStdString () << "»: striscia e icona nel colore " << c.name ().toStdString ());
+}
+
 // colore dell'istanza (G19): titolo «NBMODES · <istanza>  banda · modo · vista compatta», icona con il quadratino
 // colorato (barra delle applicazioni di Windows) e finestra Spettro «Spettro · <istanza>» con la stessa icona.
-// Uscendo tornano titolo e icone di prima.
+// Uscendo tornano titolo e icone di prima; per le istanze con nome restano icona e striscia (voce 118).
 void MainWindow::nbmApplyInstanceLook (bool on)
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
+  if (!mk.baseIconSaved)   // voce 118: icone di partenza prima di ogni quadratino
+    {
+      mk.baseIcon = windowIcon ();
+      if (m_wideGraph) mk.baseGraphIcon = m_wideGraph->windowIcon ();
+      mk.baseIconSaved = true;
+    }
   QString const inst = nbm::instance::nameFromAppName (QApplication::applicationName ());
   if (on)
     {
@@ -7972,23 +8038,18 @@ void MainWindow::nbmApplyInstanceLook (bool on)
             }
           mk.titleSaved = true;
         }
-      // icona di sempre con un quadratino del colore dell'istanza in basso a destra
-      QPixmap pm {64, 64};
-      pm.fill (Qt::transparent);
-      {
-        QPainter p {&pm};
-        p.setRenderHint (QPainter::Antialiasing);
-        QIcon const base = mk.savedIcon.isNull () ? QApplication::windowIcon () : mk.savedIcon;
-        base.paint (&p, QRect {0, 0, 64, 64});
-        p.setPen (QPen {Qt::white, 3});
-        p.setBrush (mk.instColor.isValid () ? mk.instColor : QColor {0x1F, 0x6F, 0xD1});
-        p.drawRoundedRect (QRectF {34.5, 34.5, 27, 27}, 5, 5);
-      }
-      QIcon const icon {pm};
-      setWindowIcon (icon);
+      if (!inst.isEmpty ()) nbmApplyInstanceMark ();   // icona e striscia, come nelle altre viste
+      else
+        {
+          // istanza senza nome: nella compatta solo l'icona con il quadratino blu (com'era), niente striscia
+          QIcon const base = mk.baseIconSaved && !mk.baseIcon.isNull () ? mk.baseIcon
+                           : mk.savedIcon.isNull () ? QApplication::windowIcon () : mk.savedIcon;
+          QIcon const icon {QPixmap::fromImage (nbm::instance::markedIcon (base.pixmap (64, 64).toImage (), mk.instColor))};
+          setWindowIcon (icon);
+          if (m_wideGraph) m_wideGraph->setWindowIcon (icon);
+        }
       if (m_wideGraph)
         {
-          m_wideGraph->setWindowIcon (icon);
           if (!inst.isEmpty ()) m_wideGraph->setWindowTitle (tr ("Spectrum · %1").arg (inst));
           // la testata del bozzetto Spettro (sottotitolo, tavolozza, velocita') non sta in mezzo schermo: via nella compatta
           if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
@@ -7998,23 +8059,6 @@ void MainWindow::nbmApplyInstanceLook (bool on)
                 h->setProperty ("nbmWasVisible", !h->isHidden ());
                 h->hide ();
               }
-          // IC8TEM-Claude (9/12, voce 60c): striscia di 3 px nel colore dell'istanza anche in cima allo Spettro (come la
-          // riga in alto della finestra principale), solo per le istanze con nome (O3: l'istanza senza nome non ha bordo)
-          auto * strip = m_wideGraph->findChild<QFrame *> (QStringLiteral ("nbmInstStrip"));
-          if (!strip && !inst.isEmpty ())
-            if (auto * vl = qobject_cast<QBoxLayout *> (m_wideGraph->layout ()))
-              {
-                strip = new QFrame {m_wideGraph.data ()};
-                strip->setObjectName ("nbmInstStrip");
-                strip->setFixedHeight (3);
-                vl->insertWidget (0, strip);
-              }
-          if (strip)
-            {
-              strip->setStyleSheet (QStringLiteral ("QFrame#nbmInstStrip {background: %1; border: none;}")
-                                    .arg (mk.instColor.isValid () ? mk.instColor.name () : QStringLiteral ("#1F6FD1")));
-              strip->show ();
-            }
         }
     }
   else if (mk.titleSaved)
@@ -8025,7 +8069,6 @@ void MainWindow::nbmApplyInstanceLook (bool on)
         {
           m_wideGraph->setWindowTitle (mk.savedGraphTitle);
           m_wideGraph->setWindowIcon (mk.savedGraphIcon);
-          if (auto * strip = m_wideGraph->findChild<QFrame *> (QStringLiteral ("nbmInstStrip"))) strip->hide ();
           if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
             if (h->property ("nbmCompactHidden").toBool ())
               {
@@ -8034,6 +8077,7 @@ void MainWindow::nbmApplyInstanceLook (bool on)
               }
         }
       mk.titleSaved = false;
+      nbmApplyInstanceMark ();   // voce 118: le istanze con nome tengono icona e striscia anche fuori dalla compatta
     }
 }
 

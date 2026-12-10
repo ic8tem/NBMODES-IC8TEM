@@ -1886,6 +1886,7 @@ private:
   void nbmApplyCompactSide (bool on);
   void nbmRefreshCompactMa ();
   void nbmApplyInstanceLook (bool on);
+  void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter
