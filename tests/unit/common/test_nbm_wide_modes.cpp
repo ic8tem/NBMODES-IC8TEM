@@ -2,6 +2,7 @@
 // (widgets/NbmWideModes.hpp): modi e frequenze dal campo Frequenze, testo di ritorno, periodi per corsia.
 #include <QtTest>
 #include "widgets/NbmWideModes.hpp"
+#include "lib/nbm_iqchan.hpp"
 
 using namespace nbm::wide;
 
@@ -107,6 +108,92 @@ private Q_SLOTS:
     parseDials ("14.074, abc, 14.090", d, m, &ign);                    // quello che non si capisce si dice
     QCOMPARE (d.size (), 2);
     QCOMPARE (ign, QStringList {"abc"});
+  }
+
+  // IC8TEM-Claude (10/12, voce 115): «Applica» 4 su 5. Un numero in kHz senza unita' diventava un canale a 14 GHz,
+  // fuori dalla banda dell'SDR e saltato senza dirlo
+  void kHzWithoutUnit ()
+  {
+    QList<double> d;
+    QList<QStringList> m;
+    QStringList ign;
+    parseDials ("14074, 7074 FT4, 50313, 1840.5, 28074", d, m, &ign);
+    QCOMPARE (d.size (), 5);
+    QCOMPARE (d[0], 14.074e6);
+    QCOMPARE (d[1], 7.074e6);
+    QCOMPARE (m[1], QStringList {"FT4"});
+    QCOMPARE (d[2], 50.313e6);
+    QCOMPARE (d[3], 1.8405e6);
+    QCOMPARE (d[4], 28.074e6);
+    QVERIFY (ign.isEmpty ());
+    // le frequenze in MHz sopra 1 GHz restano MHz (transverter, QO-100)
+    parseDials ("1296.2, 2400, 3400.1, 5760.1, 10368.2, 10489.5", d, m, &ign);
+    QCOMPARE (d.size (), 6);
+    QCOMPARE (d[0], 1296.2e6);
+    QCOMPARE (d[1], 2400e6);
+    QCOMPARE (d[2], 3400.1e6);
+    QCOMPARE (d[3], 5760.1e6);
+    QCOMPARE (d[4], 10368.2e6);
+    QCOMPARE (d[5], 10489.5e6);
+    // fuori dalle bande HF: resta MHz come prima (non si indovina)
+    parseDials ("14500", d, m, &ign);
+    QCOMPARE (d[0], 14500e6);
+  }
+
+  // il caso del log: 5 frequenze scritte, una in kHz; con l'SDR a 192 kS/s centrato in 20 m ora le riceve tutte
+  void fiveOfFiveInBand ()
+  {
+    QList<double> d;
+    QList<QStringList> m;
+    parseDials ("14.074, 14.080 FT4, 14090, 14.095, 14.100", d, m);
+    QCOMPARE (d.size (), 5);
+    QVERIFY (outOfBand (d, 14.05e6, 192000).isEmpty ());
+    // un canale davvero fuori (21.074 con l'SDR in 20 m): e' l'unico nell'elenco
+    d[2] = 21.074e6;
+    QCOMPARE (outOfBand (d, 14.05e6, 192000), QList<int> {2});
+  }
+
+  // il criterio della finestra e' lo stesso del canalizzatore che poi salta i canali
+  void bandCheckSameAsIqChannel ()
+  {
+    for (double fs : {96000.0, 192000.0, 2048000.0})
+      for (double off = -fs; off <= fs; off += fs / 97.0)
+        {
+          double const center = 14.0e6, dial = center + off;
+          nbm::IqChannel ch {fs, center, dial};
+          QCOMPARE (channelInBand (dial, center, fs), ch.inBand ());
+        }
+  }
+
+  void wideCenterFitsAll ()
+  {
+    double c = 0;
+    QList<double> const seg {14.074e6, 14.080e6, 14.090e6, 14.095e6, 14.100e6};
+    QVERIFY (wideCenter (seg, 192000, c));
+    QVERIFY (outOfBand (seg, c, 192000).isEmpty ());
+    for (double f : seg) QVERIFY (!(c > f + 50 && c < f + 4950));   // la riga dello zero non cade nell'audio di un canale
+    // larghi quasi quanto la banda: solo a meta'
+    QList<double> const wide {14.000e6, 14.180e6};
+    QVERIFY (wideCenter (wide, 192000, c));
+    QVERIFY (outOfBand (wide, c, 192000).isEmpty ());
+    // due bande con 192 kS/s: impossibile, il centro non si tocca
+    QVERIFY (!wideCenter ({7.074e6, 14.074e6}, 192000, c));
+    QVERIFY (!wideCenter ({}, 192000, c));
+  }
+
+  void outOfBandWarningText ()
+  {
+    QList<double> const d {14.074e6, 14.080e6, 14.090e6, 14.095e6, 24.915e6};
+    QVERIFY (outOfBandWarning (d, {}, 13.954e6, 14.146e6).isEmpty ());
+    QString const w = outOfBandWarning (d, {4}, 13.954e6, 14.146e6);
+    QVERIFY2 (w.contains ("channel 5 (24.915 MHz)"), qPrintable (w));
+    QVERIFY2 (w.contains ("13.954-14.146 MHz"), qPrintable (w));
+    QVERIFY2 (w.contains ("not decoded"), qPrintable (w));
+    QList<double> many;
+    QList<int> idx;
+    for (int i = 0; i < 9; ++i) {many << (7.0 + i) * 1e6; idx << i;}
+    QString const w2 = outOfBandWarning (many, idx, 13.954e6, 14.146e6);
+    QVERIFY2 (w2.contains ("channel 6 (12.000 MHz)") && !w2.contains ("channel 7") && w2.contains ("and 3 more"), qPrintable (w2));
   }
 
   void textRoundTrip ()

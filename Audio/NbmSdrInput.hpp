@@ -8,6 +8,7 @@
 #define NBM_SDR_INPUT_HPP
 
 #include "Audio/AudioInputSource.hpp"
+#include <QList>
 #include <QMutex>
 #include <QPointer>
 #include <QVariantMap>
@@ -75,6 +76,9 @@ namespace nbm
     Q_SIGNAL void secondChannel (QVector<short> samples12k, qint64 utcMs) const;
     // T2 ascolto a banda larga: altri canali (config wideDials, frequenze RF) a 12 kHz
     Q_SIGNAL void wideChannel (int index, QVector<short> samples12k, qint64 utcMs) const;
+    // IC8TEM-Claude (10/12, voce 115): canali a banda larga che l'SDR non riceve (indici) e banda ricevuta in RF;
+    // si manda quando cambia, cosi' la finestra lo dice invece di saltarli in silenzio
+    Q_SIGNAL void wideBand (QList<int> outOfBand, double loRfHz, double hiRfHz) const;
     // IC8TEM-Claude (9/12, QO-100): config qo100 (bool), qo100Track (aggancio continuo al beacon), qo100BeaconHz,
     // qo100SearchHz, qo100DriftHz (correzione di partenza), qo100Spectrum (vista larga aperta: manda lo spettro).
     // Ogni ~250 ms: spettro dell'I/Q (dB, bin 0 = freq0Rf in RF con il LO senza correzione) e misura del beacon.
@@ -106,6 +110,8 @@ namespace nbm
     std::vector<std::unique_ptr<IqChannel>> wide_;
     std::vector<std::vector<short>> pendingWide_;
     QVariantList wideDials_;
+    QList<int> wideOutSent_ {-1};                      // voce 115: ultimo elenco mandato con wideBand ({-1} = nessuno)
+    double wideBandSent_ {0};
     QTimer * timer_;
     QPointer<AudioDevice> sink_;
     QAudioDeviceInfo lastDevice_;                      // ultimo start, per riavviare al cambio di configurazione

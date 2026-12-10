@@ -5,6 +5,7 @@
 
 #include "Audio/soundin.h"
 #include "lib/nbm_iqchan.hpp"
+#include "widgets/NbmWideModes.hpp"
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 
@@ -279,6 +280,7 @@ namespace nbm
       {
         wideDials_ = wd;
         wide_.clear ();
+        wideOutSent_ = QList<int> {-1};
         pendingWide_.assign (wd.size (), {});
         for (auto const& v : wd)
           wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
@@ -287,7 +289,38 @@ namespace nbm
         for (auto const& w : wide_) if (!w->inBand ()) ++out;
         if (!wd.isEmpty ()) LOG_INFO ("SDR: " << wd.size () << " canali a banda larga, fuori banda " << out);
       }
+    // IC8TEM-Claude (10/12, voce 115): SDR solo per i canali a banda larga (nessun canale principale ne' secondo):
+    // il centro va dove ci stanno tutti, se la loro distesa ci sta (prima restava quello delle impostazioni e i canali
+    // fuori si saltavano senza dirlo). L'IC-7610 no: il suo I/Q e' centrato sul Main della radio.
+    if (!channel_ && !channel2_ && !wide_.empty () && backend_->name () != "ic7610")
+      {
+        QList<double> ifs;
+        for (auto const& v : wideDials_) ifs << v.toDouble () - lo ();
+        double c = 0;
+        if (!nbm::wide::outOfBand (ifs, backend_->centerHz (), backend_->sampleRate ()).isEmpty ()
+            && nbm::wide::wideCenter (ifs, backend_->sampleRate (), c) && backend_->setCenterHz (c))
+          LOG_INFO ("SDR: centro " << qint64 (backend_->centerHz ()) << " Hz per i canali a banda larga");
+      }
     for (auto& w : wide_) w->setCenter (backend_->centerHz ());
+    {
+      QList<int> out;
+      for (size_t i = 0; i < wide_.size (); ++i) if (!wide_[i]->inBand ()) out << int (i);
+      double const half = 0.5 * backend_->sampleRate ();
+      double const c = backend_->centerHz () + lo ();
+      if (!wide_.empty () && (out != wideOutSent_ || (!out.isEmpty () && std::abs (c - wideBandSent_) > 1.0)))
+        {
+          wideOutSent_ = out;
+          wideBandSent_ = c;
+          if (!out.isEmpty ())
+            {
+              QStringList f;
+              for (int i : out) f << QString::number (wideDials_.value (i).toDouble () / 1e6, 'f', 4);
+              LOG_WARN ("SDR: canali a banda larga fuori dalla banda dell'SDR (" << qint64 (c - half) << "-" << qint64 (c + half)
+                        << " Hz), non decodificati: " << f.join (", ").toStdString ());
+            }
+          Q_EMIT wideBand (out, c - half, c + half);
+        }
+    }
     if (channel_)
       LOG_INFO ("SDR: sintonia RF " << qint64 (dialRf_) << " Hz, FI " << qint64 (ifHz) << " Hz, centro "
                 << qint64 (backend_->centerHz ()) << " Hz" << (channel_->inBand () ? "" : " (FUORI BANDA)"));
@@ -448,6 +481,7 @@ namespace nbm
     channel2_.reset ();
     pending2_.clear ();
     wide_.clear ();
+    wideOutSent_ = QList<int> {-1};   // voce 115: al prossimo avvio si dice di nuovo
     pendingWide_.clear ();
     wideDials_.clear ();
   }

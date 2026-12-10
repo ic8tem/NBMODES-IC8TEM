@@ -38,6 +38,10 @@ namespace nbm
     static QList<double> defaultDialsMHz ();             // frequenze FT8 standard e F/H delle spedizioni
     QList<double> dialsHz () const {return dials_;}
     void setDialsHz (QList<double> const&);
+    // IC8TEM-Claude (10/12, voce 115): canali che l'SDR non riceve (SdrAudioInput::wideBand): riquadro rosso con
+    // quali e perche', invece di saltarli in silenzio
+    void setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz);
+    QString bandWarning () const;
     QString mode () const {return mode_;}
     // IC8TEM-Claude (5/12, T3 multimodo): modi di ogni canale (stesso ordine di dialsHz), es. {"FT8","FT4"}
     QList<QStringList> channelModes () const {return chanModes_;}
@@ -105,6 +109,7 @@ namespace nbm
     QLineEdit * edit_;
     QComboBox * modeBox_;
     QLabel * status_;
+    QLabel * bandWarn_;                     // voce 115: canali fuori dalla banda dell'SDR
     int decodes_ {0};
   };
 }

@@ -4141,6 +4141,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::wideChannel, this, [this] (int i, QVector<short> x, qint64 ms) {
             if (m_nbmWide) m_nbmWide->addSamples (i, x, ms);
           }, Qt::QueuedConnection);
+        // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
+        connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
+            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi);
+          }, Qt::QueuedConnection);
       }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)

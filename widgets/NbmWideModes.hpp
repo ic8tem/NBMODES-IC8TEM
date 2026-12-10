@@ -4,11 +4,13 @@
 #ifndef NBM_WIDE_MODES_HPP
 #define NBM_WIDE_MODES_HPP
 
+#include <QCoreApplication>
 #include <QList>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
 #include <QVector>
+#include <algorithm>
 #include <cmath>
 #include <functional>
 
@@ -32,6 +34,19 @@ namespace nbm
     // «fuori banda 0»: una frequenza scritta in un altro modo veniva scartata senza dirlo). Un pezzo di testo diventa
     // MHz anche se scritto «7.074.000» (punti delle migliaia: Hz), «7074000» (da 1 milione in su: Hz), «14074 kHz»,
     // «14.074MHz» o attaccato al modo («14.080FT4»: il resto va nei modi). false = non e' una frequenza.
+    // IC8TEM-Claude (10/12, voce 115): un numero senza unita' tra 1800 e 54000 che, letto in kHz, cade in una banda
+    // radioamatoriale HF/6 m («14074», «7074», «50313») e' in kHz: prima diventava un canale a 14 GHz, fuori dalla
+    // banda dell'SDR, saltato senza dirlo («Applica» 4 su 5). Le frequenze vere in MHz sopra 1 GHz (1296, 2400,
+    // 3400, 5760, 10368, 10489.5 del QO-100) non cadono in nessuna di queste bande e restano MHz.
+    inline bool looksLikeHfKHz (double v)
+    {
+      static double const bands[][2] = {{1800, 2000}, {3500, 4000}, {5250, 5450}, {7000, 7300}, {10100, 10150},
+                                        {14000, 14350}, {18068, 18168}, {21000, 21450}, {24890, 24990},
+                                        {28000, 29700}, {50000, 54000}};
+      for (auto const& b : bands) if (v >= b[0] && v <= b[1]) return true;
+      return false;
+    }
+
     inline bool parseMHz (QString const& token, double& mhz, QString& rest)
     {
       static QRegularExpression const re {R"(^(\d+(?:\.\d+)*)\s*(mhz|khz|hz)?(.*)$)", QRegularExpression::CaseInsensitiveOption};
@@ -54,6 +69,7 @@ namespace nbm
           v = num.toDouble (&ok);
           if (unit == QLatin1String ("khz")) v /= 1e3;
           else if (unit == QLatin1String ("hz") || (unit.isEmpty () && v >= 1e6)) v /= 1e6;
+          else if (unit.isEmpty () && looksLikeHfKHz (v)) v /= 1e3;   // voce 115: «14074» sono kHz, non 14 GHz
         }
       if (!ok) return false;
       mhz = v;
@@ -116,6 +132,57 @@ namespace nbm
           t << (m.isEmpty () ? formatMHz (dialsHz[i]) : formatMHz (dialsHz[i]) + ' ' + m.join ('+'));
         }
       return t.join (", ");
+    }
+
+    // IC8TEM-Claude (10/12, voce 115): lo stesso criterio di IqChannel::inBand (lib/nbm_iqchan.cpp): l'audio
+    // 100-4900 Hz del canale (centro 2500, +-2450) deve stare dentro +-fs/2 dal centro dell'SDR. Frequenze in FI
+    // (RF meno l'LO del transverter), come i canali.
+    inline bool channelInBand (double ifDialHz, double centerHz, double sampleRate)
+    {
+      return std::fabs (ifDialHz + 2500.0 - centerHz) + 2450.0 < 0.5 * sampleRate;
+    }
+
+    // indici dei canali che l'SDR centrato su centerHz non riceve
+    inline QList<int> outOfBand (QList<double> const& ifDialsHz, double centerHz, double sampleRate)
+    {
+      QList<int> out;
+      for (int i = 0; i < ifDialsHz.size (); ++i)
+        if (!channelInBand (ifDialsHz[i], centerHz, sampleRate)) out << i;
+      return out;
+    }
+
+    // centro che fa entrare tutti i canali, se la loro distesa ci sta; prima sotto o sopra tutti (la riga dello zero
+    // dell'SDR fuori dall'audio dei canali), poi a meta'. false = non ci stanno tutti insieme
+    inline bool wideCenter (QList<double> const& ifDialsHz, double sampleRate, double& centerHz)
+    {
+      if (ifDialsHz.isEmpty () || sampleRate <= 0) return false;
+      double lo = ifDialsHz[0], hi = ifDialsHz[0];
+      for (double f : ifDialsHz) {lo = std::min (lo, f); hi = std::max (hi, f);}
+      auto const fits = [&] (double c) {return outOfBand (ifDialsHz, c, sampleRate).isEmpty ();};
+      auto const dcFree = [&] (double c) {
+          for (double f : ifDialsHz) if (c > f + 50.0 && c < f + 4950.0) return false;
+          return true;
+        };
+      double const below = lo - 1000.0, above = hi + 6000.0, mid = (lo + hi) / 2.0 + 2500.0;
+      for (double c : {below, above, mid})
+        if (fits (c) && dcFree (c)) {centerHz = c; return true;}
+      if (fits (mid)) {centerHz = mid; return true;}
+      return false;
+    }
+
+    // IC8TEM-Claude (10/12, voce 115): l'avviso dei canali che l'SDR non riceve, in chiaro: quali (numero e frequenza),
+    // perche' (la banda ricevuta) e cosa fare; vuoto se non ce ne sono. Al massimo 6 nomi, poi «e altri N».
+    inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz)
+    {
+      if (out.isEmpty ()) return {};
+      auto const tr = [] (char const * s) {return QCoreApplication::translate ("nbm::WideWatch", s);};
+      QStringList names;
+      for (int k = 0; k < out.size () && k < 6; ++k)
+        names << tr ("channel %1 (%2 MHz)").arg (out[k] + 1).arg (formatMHz (dialsHz.value (out[k])));
+      if (out.size () > 6) names << tr ("and %1 more").arg (out.size () - 6);
+      return tr ("Outside the SDR band (%1-%2 MHz), not decoded: %3.").arg (loRfHz / 1e6, 0, 'f', 3)
+               .arg (hiRfHz / 1e6, 0, 'f', 3).arg (names.join (QStringLiteral (", ")))
+        + QLatin1Char (' ') + tr ("Move the SDR centre or raise its sample rate, or remove them from the list.");
     }
 
     inline qint64 periodMs (QString const& mode)

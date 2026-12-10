@@ -28531,6 +28531,26 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>nbm::WideWatch</name>
     <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="150"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>canale %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="150"/>
+        <source>and %1 more</source>
+        <translation>e altri %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="150"/>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Fuori dalla banda dell'SDR (%1-%2 MHz), non decodificati: %3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="150"/>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Spostare il centro dell'SDR o alzarne il campionamento, oppure toglierli dall'elenco.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
         <translation>Doppio clic: porta la radio lì e il nominativo nel campo Nominativo DX · tasto destro: spot al DX cluster</translation>

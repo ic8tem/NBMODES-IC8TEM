@@ -797,7 +797,7 @@ set_tests_properties (test_nbm_rtltcp_collaudo PROPERTIES TIMEOUT 600 RUN_SERIAL
 
 # IC8TEM-Claude (5/12, T3 multimodo): ascolto a banda larga con piu' modi insieme (FT8+FT4, FT2): modi e frequenze
 # dal campo Frequenze e periodi per corsia; parti pure in widgets/NbmWideModes.hpp (niente MSHV)
-add_executable (test_nbm_wide_modes test_nbm_wide_modes.cpp)
+add_executable (test_nbm_wide_modes test_nbm_wide_modes.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)   # voce 115: stesso criterio di banda
 target_include_directories (test_nbm_wide_modes PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wide_modes Qt5::Test)
 add_test (NAME test_nbm_wide_modes COMMAND test_nbm_wide_modes)
