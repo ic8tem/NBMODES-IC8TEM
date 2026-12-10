@@ -213,6 +213,7 @@ class Cloudlog;
 #include <deque>
 #include "logbook/NbmFilters.hpp"
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
+#include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
 
@@ -1735,6 +1736,7 @@ private:
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
   void nbmSdrDialog ();          // S1-S7: sorgente SDR
   void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
+  void nbmFsk441TrModeChanged (QString const& msMode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
   void nbmDualSameFreqPopup ();                 // G4 popup 7
   void nbmWideWatch ();                         // T2 ascolto a banda larga
   QPointer<nbm::WideWatch> m_nbmWide;
@@ -1802,6 +1804,7 @@ private:
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
+  nbm::fsk441rx::PeriodPolicy m_nbmFskTr;   // IC8TEM-Claude (10/12, voce 110): periodo T/R FSK441 (15/30 s)
   void nbmFastDecodeLine (QString message, char source = 0);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
   // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura

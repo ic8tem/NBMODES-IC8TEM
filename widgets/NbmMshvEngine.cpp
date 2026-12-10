@@ -8,12 +8,16 @@
 #include "qt_helpers.hpp"
 #include "NbmApPskQuery.hpp"
 #include "NbmPskConfirm.hpp"
+#include "NbmFsk441Rx.hpp"
 // per ultimo: l'intestazione di MSHV porta la macro I dei complessi C99
 #include "HvDecoderMs/decoderms.h"
 #undef I
 
 namespace nbm
 {
+  int MshvEngine::fskThresholdDb_ {1};   // IC8TEM-Claude (10/12, voce 110)
+  bool MshvEngine::fskPartial_ {false};
+
   MshvEngine::MshvEngine (QObject * parent) : QObject {parent} {}
   MshvEngine::~MshvEngine () {release ();}
 
@@ -84,7 +88,10 @@ namespace nbm
             df = d.trimmed ().toInt ();
             if (mode_ != "JT6M" && mode_ != "MSK144") df = at (mi + 1).remove ('*').trimmed ().toInt ();
           }
-        Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_, QString {});
+        // IC8TEM-Claude (10/12, voce 110): colonna 8 di FSK441/FSK315 = "p" per un ping corto accettato come parziale
+        bool const partial = (mode_ == "FSK441" || mode_ == "FSK315") && at (8) == QLatin1String ("p");
+        Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_,
+                        partial ? QStringLiteral ("p") : QString {});
       }, Qt::QueuedConnection);
     // IC8TEM-Claude (5/12, T3 multimodo): le righe FT8/FT4/FT2 fanno due passi in coda (sotto-decoder -> DecoderMs
     // nel thread principale -> qui), la fine del periodo uno solo. Con il thread principale occupato la fine
@@ -112,9 +119,32 @@ namespace nbm
     ensure ();
     dec_->setMode (id);
     mode_ = name.toUpper ();
+    applyFskRx ();
     ++modeSerial_;   // IC8TEM-Claude (5/12, T3 multimodo): una richiesta in attesa del thread non vale piu'
     LOG_INFO ("Modi MS di MSHV: modo " << mode_);
     return true;
+  }
+
+  void MshvEngine::setFskRx (int thresholdDb, bool partial)
+  {
+    fskThresholdDb_ = fsk441rx::clampThreshold (thresholdDb);
+    fskPartial_ = partial;
+    // a thread fermo: le soglie si leggono durante la decodifica; altrimenti valgono dal prossimo cambio di modo/periodo
+    if (dec_ && !dec_->nbmThreadBusy ()) applyFskRx ();
+    LOG_INFO ("Modi MS di MSHV: FSK, soglia dei ping " << fskThresholdDb_ << " dB, testo parziale dei ping corti "
+              << (partial ? "acceso" : "spento"));
+  }
+
+  void MshvEngine::applyFskRx ()
+  {
+    if (!dec_) return;
+    bool const fsk = mode_ == "FSK441" || mode_ == "FSK315";
+    // F Tol sempre al massimo del modo (400 Hz, il valore di MSHV); fuori dai modi FSK i valori di MSHV
+    dec_->SetDfSdb (fsk ? fskThresholdDb_ : fsk441rx::kThresholdMshv, fsk441rx::kDfTolMax);
+    // statici di DecoderMs: valgono anche per il secondo canale SDR in FSK441 (stessa scelta dell'operatore)
+    DecoderMs::nbm_fsk_partial = fsk && fskPartial_;
+    DecoderMs::nbm_fsk_min_width_ms = fsk && fskPartial_ ? fsk441rx::kPartialMinWidthMs : fsk441rx::kMshvMinWidthMs;
+    DecoderMs::nbm_fsk_partial_max_s = fsk441rx::kPartialMaxS;
   }
 
   void MshvEngine::release ()
@@ -213,6 +243,7 @@ namespace nbm
         mode_ = reqMode_;
       }
     runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
+    applyFskRx ();   // IC8TEM-Claude (10/12, voce 110): soglia e parziali scelti anche durante la decodifica precedente
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 

@@ -43,6 +43,10 @@ namespace nbm
     void setApScope (QString const& scope) {apScope_ = scope;}   // canale (banda larga: dial e modo del periodo)
     void setApDialHz (qint64 hz) {apDialHz_ = hz;}   // IC8TEM-Claude (6/12): filtro a priori spento di serie dai 50 MHz
     void release ();                          // libera il decoder (cambio a un modo non MSHV)
+    // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglia dei ping (dB, -2..+6, MSHV +1) e testo parziale dei ping
+    // corti. Vale da subito e a ogni cambio di modo; negli altri modi il decoder torna ai valori di MSHV. Le righe
+    // parziali arrivano in decoded con apTag "p" (nei modi MS la marca a priori non c'e')
+    void setFskRx (int thresholdDb, bool partial);
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
     // IC8TEM-Claude (5/12, MS-dB): dB MSK144 di MSHV -> scala di WSJT-X, per la doppia passata.
@@ -92,6 +96,10 @@ namespace nbm
     QString apScope_;
     qint64 apDialHz_ {0};   // frequenza del canale (0 = non nota: vale l'interruttore)
     ApRepeatGate apGate_;
+    // comuni a tutti i motori (radio e secondo canale SDR): i parziali sono statici di DecoderMs
+    static int fskThresholdDb_;
+    static bool fskPartial_;
+    void applyFskRx ();
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori

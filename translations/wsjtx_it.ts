@@ -27366,6 +27366,22 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 <context>
     <name>nbm::PingDisplay</name>
     <message>
+        <source>Threshold</source>
+        <translation>Soglia</translation>
+    </message>
+    <message>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines</source>
+        <translation>FSK441: forza minima del ping sopra il rumore per decodificarlo («S dB» di MSHV: MSHV usa +1 dB, NBMODES -1 dB). Abbassala (fino a -2 dB) per i ping deboli: si decodificano più ping, e anche più righe false (grigie con ? o ⚠, non comandano l'auto-sequenza). Alzala se il rumore dà troppe righe</translation>
+    </message>
+    <message>
+        <source>Partial</source>
+        <translation>Parziali</translation>
+    </message>
+    <message>
+        <source>FSK441: short pings (up to 120 ms) also show the piece of message they carry, instead of being discarded</source>
+        <translation>FSK441: anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano, invece di essere scartati</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
         <translation>Dec · UTC · t (s) · dB · ms · DF · Messaggio</translation>

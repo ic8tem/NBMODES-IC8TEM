@@ -5443,6 +5443,19 @@ void MainWindow::nbmEnsurePingDisplay ()
       m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
       // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
       m_nbmMshv = new nbm::MshvEngine {this};
+      // IC8TEM-Claude (10/12, voce 110): FSK441, soglia dei ping e testo parziale dei ping corti (comandi nella riga del
+      // modo del display MS, visibili solo in FSK441/FSK315)
+      {
+        int const sdb = nbm::fsk441rx::clampThreshold (m_settings->value ("NBM/Fsk441SogliaDb", nbm::fsk441rx::kThresholdDefault).toInt ());
+        bool const partial = m_settings->value ("NBM/Fsk441Parziali", true).toBool ();
+        m_nbmMshv->setFskRx (sdb, partial);
+        m_nbmPing->setFskRx (sdb, partial);
+        connect (m_nbmPing.data (), &nbm::PingDisplay::fskRxChanged, this, [this] (int db, bool on) {
+            m_settings->setValue ("NBM/Fsk441SogliaDb", db);
+            m_settings->setValue ("NBM/Fsk441Parziali", on);
+            if (m_nbmMshv) m_nbmMshv->setFskRx (db, on);
+          });
+      }
       // IC8TEM-Claude (6/12, voce 9c): MSHV pronto su MSK144 se lavora (WSJT-X + MSHV o solo MSHV)
       QTimer::singleShot (0, this, [this] {nbmApplyMskDecoders ("display MS");});
       connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
@@ -5451,6 +5464,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
+          nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
           // IC8TEM-Claude (8/12, voce 10): Tx1..Tx6 nel formato del modo (FSK441 IARU o MSK144 a 77 bit)
           if (m_mode == "MSK144") genStdMsgs (QString::number (ui->rptSpinBox->value ()));
         });
@@ -5465,7 +5479,7 @@ void MainWindow::nbmEnsurePingDisplay ()
             }
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
-               [this] (QString const& utc, double t, int ms, int dbIn, int df, QString const& msg, bool picked) {
+               [this] (QString const& utc, double t, int ms, int dbIn, int df, QString const& msg, bool picked, QString const& tag) {
           // IC8TEM-Claude (5/12, MS-dB): con la doppia passata MSK144 il dB di MSHV si riporta sulla scala di
           // WSJT-X (misura offline nbm_msk144_dbcal), cosi' Band activity, display MS, PSK Reporter e i rapporti
           // inviati usano una sola scala. Doppia passata spenta o altri modi MSHV: dB invariato.
@@ -5503,7 +5517,8 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFastModeLabel.clear ();
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
-                    << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg);
+                    << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
+                    << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : ""));   // voce 110
         });
       m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
       connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {
