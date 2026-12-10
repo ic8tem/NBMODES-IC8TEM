@@ -1163,16 +1163,23 @@ namespace nbm
     QVector<Row> rows;
     QVector<double> times;
     for (auto const& d : per.decodes) times << d.t;
+    // IC8TEM-Claude (11/12, voce 178, proposta 9, IC8TEM: «durata in ms e tipo di ping»): dopo i ms la lettera del tipo,
+    // C = corto (sotto 1 s, scia sottodensa), L = lungo («burst», da 1 s)
+    auto const msKind = [this] (int ms) {
+        return QStringLiteral ("%1 %2").arg (ms, 5).arg (ms <= 0 ? QStringLiteral (" ")
+                                                         : nbm::fsk441rx::longPing (ms) ? tr ("L", "long ping (burst, 1 s or more)")
+                                                                                         : tr ("S", "short ping (under 1 s)"));
+      };
     for (auto const& d : per.decodes)
       rows << Row {d.t, QString {"%1  %2  %3  %4  %5  %6  %7%8"}.arg (d.number, -2).arg (d.utc).arg (d.t, 5, 'f', 1)
-                         .arg (QString::asprintf ("%+d", d.snr), 4).arg (d.durationMs, 5).arg (d.df, 5).arg (d.message)
+                         .arg (QString::asprintf ("%+d", d.snr), 4).arg (msKind (d.durationMs)).arg (d.df, 5).arg (d.message)
                          .arg (d.picked ? QString {"   ← "} + tr ("click") : QString {}),
                    std::max (0.0, d.t - 0.6), std::min (T, d.t + 1.2), true};
     for (auto const& g : per.segs)
       if (!pingDecoded (g, times))
         rows << Row {g.t0, QString {"%1  %2  %3  %4  %5  %6  %7"}.arg (QStringLiteral ("—"), -2).arg (per.utc)
                              .arg (g.t0, 5, 'f', 1).arg (QString::asprintf ("%+.0f", g.peakDb), 4)
-                             .arg (int ((g.t1 - g.t0) * 1000.0 + 0.5), 5).arg (int (g.freqHz + 0.5), 5)
+                             .arg (msKind (int ((g.t1 - g.t0) * 1000.0 + 0.5))).arg (int (g.freqHz + 0.5), 5)
                              .arg (tr ("(not decoded) · double click to decode")),
                      std::max (0.0, g.t0 - 0.1), std::min (T, g.t1 + 0.1), false};
     std::stable_sort (rows.begin (), rows.end (), [] (Row const& a, Row const& b) {return a.t < b.t;});
@@ -1190,7 +1197,7 @@ namespace nbm
         it->setData (Qt::UserRole + 1, r.decoded);
         if (!r.decoded) it->setForeground (QColor {0x9a, 0xa4, 0xb4});
       }
-    auto * hint = new QListWidgetItem {tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded"), list_};
+    auto * hint = new QListWidgetItem {tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded"), list_};
     hint->setForeground (QColor {0x9a, 0xa4, 0xb4});
     if (list_->verticalScrollBar ()) list_->verticalScrollBar ()->setValue (keep);
     refreshStats ();

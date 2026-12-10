@@ -44,6 +44,12 @@ namespace nbm
     return mark;
   }
 
+  QString& decodePingMark ()
+  {
+    static QString mark;   // IC8TEM-Claude (11/12, voce 178)
+    return mark;
+  }
+
   // IC8TEM-Claude (5/12, filtro a priori): limite condiviso fra le richieste PSKReporter
   namespace {qint64 lastPskRequestMs = 0; qint64 pskBackoffUntil = 0; qint64 pskBackoffStep = 0;}
   qint64 pskLastRequestMs () {return lastPskRequestMs;}

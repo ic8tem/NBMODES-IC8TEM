@@ -1588,6 +1588,10 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     if (char const src = nbm::decodeSourceMark ())
       message = message.trimmed () + (src == 'B' ? QStringLiteral ("  (WM)")
                                                  : QStringLiteral ("  (%1)").arg (QChar {src}));
+    // IC8TEM-Claude (11/12, voce 178, proposta 9, IC8TEM: «durata in ms e tipo di ping»): righe FSK441/JT6M di MSHV
+    // (dopo lo spazio fisso, come i segni del riconoscitore a priori: il doppio clic legge il messaggio fino a li')
+    if (!nbm::decodePingMark ().isEmpty ())
+      message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + nbm::decodePingMark ();
     // IC8TEM-Claude (8/12, voce 23, IC8TEM: «mostrata, segnata, no auto-seq»): riconoscitore MS a priori. I pezzi di
     // testo completati con un nominativo candidato vanno in fondo («?IC8TEM»); la riga dubbia resta, in grigio con «?»
     {

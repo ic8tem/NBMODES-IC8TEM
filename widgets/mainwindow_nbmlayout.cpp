@@ -144,6 +144,7 @@
 #include "Logger.hpp"
 #include "NbmRfPowerControl.hpp"   // voce 47: cursore Potenza via CAT
 #include "NbmPskHeard.hpp"
+#include "NbmMsPriori.hpp"   // IC8TEM-Claude (11/12, voce 178): msFamilyOf per il tipo del ping
 #include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
 #include "NbmKstChat.hpp"
@@ -5685,7 +5686,14 @@ void MainWindow::nbmEnsurePingDisplay ()
                   m_nbmFskLastMs = 0;
                   m_nbmFskLastDb = -99;
                 }
+              // IC8TEM-Claude (11/12, voce 178, proposta 9): durata e tipo del ping in Band activity (righe di un ping vero
+              // dei modi a caratteri, non la riga mediata/sommata)
+              if (ms > 0 && tag.isEmpty () && nbm::msFamilyOf (m_nbmFastModeLabel) == nbm::MsFamily::Text)
+                nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (nbm::fsk441rx::longPing (ms) ? tr ("long") : tr ("short"));
+              else if (ms > 0 && tag == QLatin1String ("p"))
+                nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (tr ("short"));
               nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
+              nbm::decodePingMark ().clear ();
               m_nbmFastModeLabel.clear ();
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
@@ -13241,7 +13249,13 @@ namespace
     int const nb = line.indexOf (QChar::Nbsp);
     if (nb >= 0) line.truncate (nb);
     int const amp = line.indexOf ('&');
-    return (amp >= 0 ? line.mid (amp + 1) : line).trimmed ();
+    // IC8TEM-Claude (11/12, voce 178): dopo «&  » il messaggio occupa 37 colonne; quello che segue sono i segni aggiunti
+    // dalla finestra senza spazio fisso («(M)», «240 ms corto» della proposta 9, « S» del secondo canale): fuori
+    // (revisione) la finestra toglie il riempimento prima dei segni: si taglia anche al primo «(», che FSK441 non trasmette
+    QString t = amp >= 0 ? line.mid (amp + 1).left (39) : line;
+    int const par = amp >= 0 ? t.indexOf ('(') : -1;
+    if (par >= 0) t.truncate (par);
+    return t.trimmed ();
   }
 }
 
