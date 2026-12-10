@@ -34,7 +34,7 @@ class TestNbmJtdxFullImport : public QObject
            "[Common]\n"
            "Mode=T10\nNDepth=2\nFT8Sensitivity=1\nNFT8Passes=3\nSaveWav=1\nLockTxFreq=true\nAutoSequence=true\n"
            "RxFreq=1500\nTxFreq=9999\nNFT8Cycles=5\nSeqAnswerCQCount=false\n"
-           "QuickCall=false\nbh_20m=true\nQRG1=3567\n"
+           "QuickCall=false\nbh_20m=true\nQRG1=3567\nSkipTx1=true\n"
            "RRR\\RR73=true\n"
            "[WSPR%20Band%20Hopping]\nGrayLineDuration=60\n"
            "[MainWindow]\nTxFirst=true\nMRUdir=C:/x\n";
@@ -114,6 +114,8 @@ private Q_SLOTS:
     QCOMPARE (target (res, "Configuration/QuickCall").toString (), QString {"false"});   // 2.2.160: in [Common]
     QCOMPARE (target (res, "Common/bh_20m").toString (), QString {"true"});
     QCOMPARE (target (res, "Common/QRG1").toInt (), 3567);
+    QCOMPARE (target (res, "Common/tx1State").toBool (), false);   // Skip Tx1 acceso = Tx1 spento
+    QVERIFY (!target (res, "Common/SkipTx1").isValid ());
   }
 
   void outOfRangeAndUnknownSkipped ()
