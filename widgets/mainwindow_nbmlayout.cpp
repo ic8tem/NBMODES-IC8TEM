@@ -11056,6 +11056,36 @@ void MainWindow::nbmLoadFilter ()
     f.myContinent = QString {AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent)};
   f.dxccYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccYes").toString ());
   f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
+  // IC8TEM-Claude (10/12, voce 145, IC8TEM: «ad esempio DL, OK, HB9»): i prefissi scritti valgono per il loro paese
+  // (HB9 -> Svizzera anche se cty.dat la chiama «HB»); i nomi trovati si confrontano col paese della riga
+  auto const namesOf = [this] (QStringList const& entries) {
+    QStringList names;
+    auto const * cty = m_logBook.countries ();
+    if (!cty) return names;
+    // revisione: «IT9» (Sicilia, solo WAE) darebbe tutta l'Italia, «VK9» o «KH» il paese padre di tante isole. Una voce
+    // vale solo se ogni nominativo che comincia cosi' e' dello stesso paese (prova con un carattere in piu'); se no si
+    // ignora (vale solo il confronto col prefisso principale, come prima) e lo si scrive nel registro
+    static QString const more {"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"};
+    for (auto const& e : entries)
+      {
+        if (!nbm::DecodeFilter::looksLikePrefix (e)) continue;
+        auto const rec = cty->lookup (e);
+        auto const name = rec.dxcc.name;
+        if (name.isEmpty ()) continue;
+        bool same = !rec.wae.WAE_only;
+        for (int i = 0; same && i < more.size (); ++i) same = cty->lookup (e + more[i]).dxcc.name == name;
+        if (!same)
+          {
+            LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " ambigua (piu' paesi), ignorata");
+            continue;
+          }
+        LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " = " << name.toStdString ());
+        if (!names.contains (name)) names << name;
+      }
+    return names;
+  };
+  f.dxccYesNames = namesOf (f.dxccYes);
+  f.dxccNoNames = namesOf (f.dxccNo);
   f.gridYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridYes").toString ());
   f.gridNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridNo").toString ());
   f.onlyNew = m_settings->value ("NBM/Filter/OnlyNew", false).toBool ();
@@ -11081,15 +11111,19 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   if (call.isEmpty ()) return true;
   auto const looked_up = m_logBook.countries ()->lookup (call);
   bool newOnBand {true};
-  if (m_nbmFilter.onlyNew)
+  // IC8TEM-Claude (10/12, voce 145): nei modi meteor scatter «solo nuovi» non toglie righe, come «nascondi gia'
+  // lavorati» (8/12, DL5WP: un ping gia' lavorato si mostra sempre); DXCC, quadrati e continenti invece valgono
+  if (m_nbmFilter.onlyNew && !nbmIsMsMode ())
     {
       bool callB4, countryB4, gridB4, contB4, cqB4, ituB4;
       m_logBook.match (call, m_mode, grid, looked_up, callB4, countryB4, gridB4, contB4, cqB4, ituB4, nominalRxBand ());
       newOnBand = !countryB4 || (!grid.isEmpty () && !gridB4);
     }
   auto const& id = looked_up.dxcc;
+  // voce 145: nei modi meteor scatter della finestra Filtri valgono solo i paesi (DXCC si'/no); continenti, «nascondi
+  // il mio continente» e quadrati restano spenti come l'8/12 (voce 74, «deve scrivere tutto nella finestra principale»)
   return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                             id.name, id.primary_prefix, newOnBand);
+                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode ());
 }
 
 // IC8TEM-Claude (9/12, IC8TEM): opzioni generali dei filtri come voci spuntabili (menu del pulsante Filtri della vista

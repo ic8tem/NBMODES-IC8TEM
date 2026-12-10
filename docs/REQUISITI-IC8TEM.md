@@ -977,3 +977,10 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   mi sta indicando con quale motore lo decodifica» (voce 74).
 - Log verboso (8/12): «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo. nel menù file
   metti una opzione per la formazione del log verboso» (voce 75).
+
+Brevi, FATTE il 10/12 sera (voce 145, ramo `v145-filtri-ms`), segnalazione di IC8TEM («l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni in MSK: da me le stazioni passano comunque»):
+- la finestra Filtri, quando e' accesa, nei modi MS esclude i paesi (DXCC si'/no) anche in MSK144, solo dalla vista (Attivita' di banda), come in FT8;
+- passano sempre le righe per me e del DX in corso, le righe dubbie (voce 74), le righe tardive e i modi a caratteri (FSK441/JTMS/ISCAT/JT6M);
+- continenti, quadrati e «solo nuovi» nei modi MS restano spenti (decisione dell'8/12, voce 74);
+- un prefisso scritto vale per il suo paese anche se non e' il prefisso principale di cty.dat («HB9» -> Svizzera); le voci ambigue (VK9, KH, IT9) si ignorano e lo dice il registro verboso.
+Prova: test_nbm_decode_filter (prefixLikeEntries, excludesCountriesByWrittenPrefix, onlyCountriesByWrittenPrefix, countriesOnlyInMsModes).
