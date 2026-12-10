@@ -18,6 +18,7 @@
 #include "qt_helpers.hpp"
 #include "mycustomspinbox.h"
 #include "nbm_echo_txshift.hpp"
+#include "nbm_doppler_step.hpp"
 
 #include "ui_astro.h"
 #include "moc_astro.cpp"
@@ -605,12 +606,10 @@ void Astro::dopplerCorrection (qint32 method, int dop, int dop00, int shift, boo
 
 Astro::FrequencyDelta Astro::roundToStep (FrequencyDelta x, int step, bool truncate)
 {
-  if (step <= 0) return x;
-  if (truncate) return x / step * step;            // verso zero, come prima
-  FrequencyDelta const half = step / 2;
   // prima era (x + half) / step * step: sui negativi la divisione intera
-  // tronca verso zero e -130 diventava 0 invece di -100
-  return (x >= 0 ? (x + half) / step : -((-x + half) / step)) * step;
+  // tronca verso zero e -130 diventava 0 invece di -100 (voce 27). Voce 107:
+  // la stessa funzione sta in nbm_doppler_step.hpp (provata in test_doppler_step)
+  return nbm::doppler::roundToStep (x, step, truncate);
 }
 
 int Astro::echoAudioOffset (double dop00, FrequencyDelta rx, FrequencyDelta tx,

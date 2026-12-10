@@ -15694,6 +15694,7 @@ void MainWindow::astroUpdate ()
       // We are not using RF Doppler correction
       if (audioCorrectionAllowed) m_fAudioShift=m_fDop;
       if (audioCorrectionAllowed) m_echoAudioOffset = qRound (correction.dop00);
+      m_nbmDopplerHold.reset ();
       nbmSetDesiredCorrection (0, 0);
       reapplyCurrentRigFrequencyCorrection ();
       return;
@@ -15706,11 +15707,13 @@ void MainWindow::astroUpdate ()
         && m_operatingFrequency.rx () >= 21000000          // No Doppler correction below 15m
         && m_config.split_mode ())            // Doppler correcion needs split mode
       {
-        // adjust for rig resolution (voce 27: negativi arrotondati al piu' vicino, non verso zero)
-        int const res = m_config.transceiver_resolution ();
-        int const step = (res > 2 || res < -2) ? 100 : (res > 1 || res < -1) ? 20 : res ? 10 : 0;
-        correction.rx = Astro::roundToStep (correction.rx, step, res < 0);
-        correction.tx = Astro::roundToStep (correction.tx, step, res < 0);
+        // adjust for rig resolution (voce 27: negativi arrotondati al piu' vicino, non verso zero;
+        // voce 107: niente avanti e indietro di un passo per un tremolio di 1 Hz fra un giro e l'altro)
+        auto const sent = m_nbmDopplerHold.update (correction.rx, correction.tx,
+                                                   m_config.transceiver_resolution (),
+                                                   m_astroWidget->DopplerMethod (), correction.shift);
+        correction.rx = sent.rx;
+        correction.tx = sent.tx;
         auto desired = correction;
         if (m_reverse_Doppler) desired.reverse ();
         nbmSetDesiredCorrection (desired.rx, desired.tx);
@@ -15718,6 +15721,7 @@ void MainWindow::astroUpdate ()
         if (audioCorrectionAllowed)
           m_echoAudioOffset = Astro::echoAudioOffset (correction.dop00, correction.rx, correction.tx, correction.shift);
       } else {
+        m_nbmDopplerHold.reset ();
         nbmSetDesiredCorrection (0, 0);
         if (audioCorrectionAllowed) m_echoAudioOffset = qRound (correction.dop00);
       }
