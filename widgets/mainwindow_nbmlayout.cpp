@@ -704,6 +704,17 @@ struct MainWindow::NbmMockup
   QString msSideBase;                      // chiave delle misure (modo, pagina, carattere...) per cui vale msSideNeed
   QBoxLayout * cmdRow2 {nullptr};          // riga Auto Seq, Genera messaggi standard, Log QSO...
   QBoxLayout * cmdRow3 {nullptr};          // riga CQ/73, BP, Menu', Watchdog
+  // IC8TEM-Claude (10/12, voce 111, IC8TEM: «puoi spostare qualcosa dove ho messo il riquadro rosso?»): nella vista
+  // normale, con i volumi in colonna a destra di Tx1-Tx6, sotto di loro restava vuoto. Ci vanno W&P, Caccia W&P+ e ⚙
+  // (dalla riga 3), Locatori e DXCC (dalla colonna Decodifica, dove finiva tagliato) e Watchdog TX (dalla riga 3).
+  // Gli stessi widget: si spostano soltanto e tornano al loro posto nelle altre viste (nbmPlaceSideExtra).
+  QPointer<QWidget> sideExtra;             // contenitore sotto i volumi (dentro volW, nascosto fuori dalla vista normale)
+  QHBoxLayout * sideRowA {nullptr};        // W&P, Caccia W&P+, ⚙
+  QHBoxLayout * sideRowB {nullptr};        // Locatori e DXCC, Watchdog TX
+  bool sideOn {false};
+  QPointer<QWidget> wdLabel;               // «Watchdog TX» della riga 3
+  QPointer<QWidget> asideGrid;             // «Locatori e DXCC…» della colonna Decodifica
+  QPointer<QBoxLayout> asideGridHome;      // ... il suo layout
   // IC8TEM-Claude (8/12, bozzetto JTDX-approvato, fase 1): disposizione JTDX. I widget di sempre (frequenza, DX, Tx1-Tx6,
   // pulsanti...) vengono prestati a tre contenitori (sopra Frequenza RX, sotto Frequenza RX, colonna stretta a destra)
   // e tornano esattamente al loro posto uscendo: layout, posizione, stretch, misure, genitore
@@ -2296,6 +2307,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.volRow2->addSpacing (14);   // come la prima riga (dopo la barra MS): Vol TX allineato a Vol RX
     mk.volRow2->addStretch (1);
     volV->addLayout (mk.volRow2);
+    {
+      // voce 111: comandi spostati sotto i volumi (vista normale, volumi a destra di Tx1-Tx6)
+      auto * ex = new QWidget {volW};
+      ex->setObjectName (QStringLiteral ("nbmQsoSideExtra"));
+      auto * exV = new QVBoxLayout {ex};
+      exV->setContentsMargins (0, 4, 0, 0);
+      exV->setSpacing (6);
+      mk.sideRowA = new QHBoxLayout;
+      mk.sideRowA->setSpacing (6);
+      mk.sideRowB = new QHBoxLayout;
+      mk.sideRowB->setSpacing (6);
+      exV->addLayout (mk.sideRowA);
+      exV->addLayout (mk.sideRowB);
+      ex->hide ();
+      volV->addWidget (ex);
+      mk.sideExtra = ex;
+    }
     mk.volRow = volRow;
     mk.volW = volW;
     mk.volGap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
@@ -2464,7 +2492,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // watchdog TX sulla finestra principale (richiesta del 30/11): minuti senza attivita' prima di
       // fermare la trasmissione, 0 = spento; e' lo stesso valore di Impostazioni › Generale
       row3->addSpacing (12);
-      row3->addWidget (label (tr ("Watchdog TX"), "nbmMuted", more));
+      auto * wdl = label (tr ("Watchdog TX"), "nbmMuted", more);
+      row3->addWidget (wdl);
+      mk.wdLabel = wdl;   // voce 111
       auto * wd = new QSpinBox {more};
       wd->setObjectName ("nbmWatchdog");
       wd->setRange (0, 99);
@@ -2996,6 +3026,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         gw->setToolTip (tr ("Map of the locators and DXCC entities heard and worked"));
         connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
         l->addWidget (gw, 0, Qt::AlignLeft);
+        m_nbmMock->asideGrid = gw;   // voce 111
+        m_nbmMock->asideGridHome = qobject_cast<QBoxLayout *> (l);
+        m_nbmMock->asideGrid->setProperty ("nbmHomeAt", l->indexOf (gw));
         m_nbmWinMenu->addAction (nbmGridAction ());   // Accessori ▸ Finestre (voce 99: la stessa azione del menu ☰)
       }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
@@ -4156,6 +4189,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
             nbmSyncGridColors ();
           }
+        if (m_nbmMock && m_nbmMock->volW && m_nbmMock->infoRowLayout)   // voce 111
+          nbmPlaceSideExtra (*m_nbmMock, m_nbmMock->infoRowLayout->indexOf (m_nbmMock->volW) >= 0);
         if (m_nbmWatchdogSpin && !m_nbmWatchdogSpin->hasFocus () && m_nbmWatchdogSpin->value () != m_config.watchdog ())
           {
             QSignalBlocker b {m_nbmWatchdogSpin};
@@ -8941,6 +8976,80 @@ void MainWindow::nbmFitMainArrangement ()
     }
 }
 
+// IC8TEM-Claude (10/12, voce 111): W&P, Caccia W&P+, ⚙, Locatori e DXCC e Watchdog TX sotto i volumi, solo nella vista
+// normale con i volumi a destra di Tx1-Tx6 (volsSide); altrimenti tornano dove erano: riga 3 della scheda e colonna
+// Decodifica. Si spostano gli stessi widget (segnali, nomi, azioni e visibilita' restano quelli di prima).
+void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
+{
+  if (!mk.sideExtra || !mk.sideRowA || !mk.sideRowB || !mk.cmdRow3) return;
+  bool const on = volsSide && !mk.compactView && !mk.mshvView && !mk.jtdxView && !mk.wspr && !mk.msCard.side;
+  if (on == mk.sideOn) return;
+  auto * row3 = mk.cmdRow3;
+  QWidget * const wp = findChild<QToolButton *> (QStringLiteral ("nbmNormalWp"));
+  QWidget * const gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"));
+  QWidget * const hunt = m_nbmHuntBtn;
+  QWidget * const grid = mk.asideGrid;
+  QWidget * const wdl = mk.wdLabel;
+  QWidget * const wd = m_nbmWatchdogSpin;
+  // removeWidget non scende nei layout annidati: si cerca dal layout del genitore in giu'
+  std::function<void (QLayout *, QWidget *)> takeOut = [&takeOut] (QLayout * l, QWidget * w) {
+      if (!l || !w) return;
+      l->removeWidget (w);
+      for (int i = 0; i < l->count (); ++i) takeOut (l->itemAt (i)->layout (), w);
+    };
+  // sposta w nel layout l alla posizione at (-1 = in fondo) tenendo il suo stato nascosto/visibile
+  auto move = [&] (QWidget * w, QBoxLayout * l, int at = -1) {
+      if (!w || !l) return;
+      bool const hidden = w->isHidden ();
+      if (auto * p = w->parentWidget ()) takeOut (p->layout (), w);
+      l->insertWidget (at, w);   // insertWidget gli cambia anche il genitore
+      w->setVisible (!hidden);
+    };
+  if (on)
+    {
+      move (wp, mk.sideRowA);
+      move (hunt, mk.sideRowA);
+      move (gear, mk.sideRowA);
+      mk.sideRowA->addStretch (1);
+      move (grid, mk.sideRowB);
+      if (wdl && wd)
+        {
+          mk.sideRowB->addSpacing (12);
+          move (wdl, mk.sideRowB);
+          move (wd, mk.sideRowB);
+        }
+      mk.sideRowB->addStretch (1);
+    }
+  else
+    {
+      // riempitivi delle righe sotto i volumi
+      for (auto * r : {mk.sideRowA, mk.sideRowB})
+        for (int i = r->count () - 1; i >= 0; --i)
+          if (!r->itemAt (i)->widget ()) delete r->takeAt (i);
+      // riga 3: ... Menu', (12 px) Watchdog TX [min], riempitivo, W&P, Caccia W&P+, ⚙
+      if (wdl && wd)
+        {
+          int at = row3->indexOf (ui->cbMenus);
+          at = at < 0 ? 0 : at + 2;   // dopo lo spazio di 12 px
+          move (wdl, static_cast<QBoxLayout *> (row3), at);
+          move (wd, static_cast<QBoxLayout *> (row3), at + 1);
+        }
+      move (wp, static_cast<QBoxLayout *> (row3));
+      move (hunt, static_cast<QBoxLayout *> (row3));
+      move (gear, static_cast<QBoxLayout *> (row3));
+      if (grid && mk.asideGridHome)
+        {
+          int const at = grid->property ("nbmHomeAt").toInt ();
+          move (grid, mk.asideGridHome.data (), std::min (at, mk.asideGridHome->count ()));
+        }
+    }
+  mk.sideExtra->setVisible (on);
+  mk.sideOn = on;
+  if (mk.infoRowLayout) mk.infoRowLayout->invalidate ();
+  row3->invalidate ();
+  // niente riga di registro: nbmFitMainArrangement prova i livelli uno dopo l'altro e qui si passa molte volte
+}
+
 void MainWindow::nbmSetCardCompact (int level)
 {
   // IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi piu' stretta senza togliere nulla
@@ -9036,6 +9145,7 @@ void MainWindow::nbmSetCardCompact (int level)
   bool const rowShown = !mk.wspr;
   if (mk.infoRowW->isHidden () == rowShown) mk.infoRowW->setVisible (rowShown);
   mk.compact = level;
+  nbmPlaceSideExtra (mk, want == 2);   // voce 111
   mk.qsoCard->updateGeometry ();
 }
 
