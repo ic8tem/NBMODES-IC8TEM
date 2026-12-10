@@ -28214,6 +28214,102 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
         <source>Macros, log uploads, passwords</source>
         <translation>Macro, invio dei log, password</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Transmission and station</source>
+        <translation>Trasmissione e stazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Decoder</source>
+        <translation>Decodificatore</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Spectrum and waterfall</source>
+        <translation>Spettro e cascata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Main window and operating</source>
+        <translation>Finestra principale e uso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Filters by continent</source>
+        <translation>Filtri per continente</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Log and network</source>
+        <translation>Log e rete</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Radio: DTR/RTS, audio source, power, calibration</source>
+        <translation>Radio: DTR/RTS, sorgente audio, potenza, calibrazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>DTR/RTS can key the radio: check the PTT before transmitting</source>
+        <translation>DTR/RTS possono mandare in trasmissione la radio: controlla il PTT prima di trasmettere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>used from the next start of NBMODES</source>
+        <translation>vale dal prossimo avvio di NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>JTDX values out of range for NBMODES</source>
+        <translation>Valori JTDX fuori dall&apos;intervallo di NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>not imported, NBMODES keeps its own</source>
+        <translation>non importati, NBMODES tiene i suoi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>JTDX settings not yet in NBMODES</source>
+        <translation>Impostazioni JTDX che NBMODES non ha ancora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>not imported: NBMODES has no such function yet (list in the tooltip)</source>
+        <translation>non importate: NBMODES non ha ancora queste funzioni (elenco nel fumetto)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Window positions, JTDX folders, macros, frequency list, passwords</source>
+        <translation>Posizioni delle finestre, cartelle di JTDX, macro, elenco frequenze, password</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Set aside for the next start of NBMODES (close and reopen NBMODES to use them): %1</source>
+        <translation>Messi da parte per il prossimo avvio di NBMODES (chiudi e riapri NBMODES per usarli): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Could not be saved, nothing changed for: %1</source>
+        <translation>Non salvati, nulla cambiato per: %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>%n setting(s)</source>
+        <translation>
+            <numerusform>%n impostazione</numerusform>
+            <numerusform>%n impostazioni</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>%n different</source>
+        <translation>
+            <numerusform>%n diversa</numerusform>
+            <numerusform>%n diverse</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

@@ -68,6 +68,7 @@
 //#include "TraceFile.hpp"
 #include "WSJTXLogging.hpp"
 #include "MultiSettings.hpp"
+#include "widgets/NbmImportPending.hpp"
 #include "widgets/mainwindow.h"
 #include "Audio/AudioInputSource.hpp"
 #include "Audio/soundout.h"
@@ -895,6 +896,15 @@ int main(int argc, char *argv[])
               throw std::runtime_error {"Failed to access lock file"};
             }
         }
+
+      // IC8TEM-Claude (10/12, voce 122): valori importati da JTDX messi da parte con il programma aperto;
+      // si applicano qui, con il blocco d'istanza preso e prima che Configuration e MainWindow li leggano
+      {
+        auto const pending_file = nbm::importPending::path (QStandardPaths::writableLocation (QStandardPaths::DataLocation));
+        auto const applied = nbm::importPending::apply (multi_settings.settings (), pending_file);
+        if (!applied.isEmpty ())
+          LOG_INFO ("Importazione impostazioni: applicati al riavvio " << applied.size () << " valori in attesa (" << applied.join (", ") << ")");
+      }
 
       // Release the mapping before the instance lock, including on startup failure.
       DecoderIpc::Session decoderSession;

@@ -3,6 +3,8 @@
 // Vedi NbmSettingsImport.hpp per le regole (sola lettura, copie di sicurezza, niente in silenzio).
 #include "NbmSettingsImport.hpp"
 #include "NbmJtdxNotifyImport.hpp"
+#include "NbmJtdxFullImport.hpp"
+#include "NbmImportPending.hpp"
 #include "NbmTheme.hpp"
 
 #include <QAudioDeviceInfo>
@@ -324,6 +326,8 @@ namespace
     QString catPortType;        // solo per "CAT port": tipo di porta del rig della sorgente
     QString nbmKey;          // chiavi NBM/... di NBMODES, scritte direttamente
     QVariant nbmValue;
+    QVariantMap pending;     // IC8TEM-Claude (10/12, voce 122): chiavi NBMODES applicate al prossimo avvio
+    QString detail;          // elenco completo, nel fumetto della riga
     bool importable {true};
     bool safe {false};
     bool same () const {return importable && oldText == newText;}
@@ -693,9 +697,89 @@ namespace
             add (it);
           }
       }
+    // IC8TEM-Claude (10/12, voce 122, IC8TEM: «le impostazioni di jtdx siano importabili totalmente»): tutte le
+    // altre chiavi di JTDX (2.2.160 e contest 3.0) che hanno un equivalente in NBMODES, a gruppi; si applicano al
+    // prossimo avvio (NbmImportPending.hpp), perche' NBMODES le riscrive alla chiusura
+    if (jtdx)
+      {
+        QStringList allKeys;
+        auto const fullPath = L.copy + ".full.ini";
+        QSet<QString> wanted;
+        for (auto const& k : nbm::jtdxFull::sourceKeys ()) wanted.insert (k);
+        if (nbm::importPending::filterRaw (L.copy, wanted, fullPath, &allKeys, &err))
+          {
+            QVariantMap fullVals, current;
+            {
+              QSettings s {fullPath, QSettings::IniFormat};
+              for (auto const& k : s.allKeys ()) fullVals[k] = s.value (k);
+            }
+            current["Common/NDepth"] = settings->value ("Common/NDepth", 3);
+            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current);
+            QString const groupName[] {
+              nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
+              nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),
+              nbm::SettingsImportDialog::tr ("Filters by continent"), nbm::SettingsImportDialog::tr ("Log and network"),
+              nbm::SettingsImportDialog::tr ("Radio: DTR/RTS, audio source, power, calibration")};
+            for (int g = 0; g < nbm::jtdxFull::GroupCount; ++g)
+              {
+                Item it;
+                QStringList lines;
+                int total = 0, different = 0;
+                for (auto const& c : res.changes)
+                  {
+                    if (c.group != g) continue;
+                    ++total;
+                    bool changed = false;
+                    for (auto i = c.nbm.constBegin (); i != c.nbm.constEnd (); ++i)
+                      {
+                        auto const now = settings->value (i.key ());
+                        if (!now.isValid () || now.toString () != i.value ().toString ()) changed = true;
+                        it.pending[i.key ()] = i.value ();
+                      }
+                    if (changed) ++different;
+                    lines << QString {"%1%2 = %3"}.arg (changed ? QString {"• "} : QString {"   "}, c.jtdxKey, c.jtdxText);
+                  }
+                if (!total) continue;
+                it.label = "JTDX: " + groupName[g];
+                it.newText = nbm::SettingsImportDialog::tr ("%n setting(s)", nullptr, total);
+                it.oldText = different ? nbm::SettingsImportDialog::tr ("%n different", nullptr, different) : it.newText;
+                it.detail = lines.join ('\n');
+                it.safe = g != nbm::jtdxFull::Radio;
+                it.note = g == nbm::jtdxFull::Radio
+                  ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
+                  : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+                L.items << it;
+              }
+            if (!res.skipped.isEmpty ())
+              {
+                Item it;
+                it.label = nbm::SettingsImportDialog::tr ("JTDX values out of range for NBMODES");
+                it.newText = QString::number (res.skipped.size ());
+                it.importable = false;
+                it.detail = res.skipped.join ('\n');
+                it.note = nbm::SettingsImportDialog::tr ("not imported, NBMODES keeps its own");
+                L.items << it;
+              }
+            if (!res.unavailable.isEmpty ())
+              {
+                Item it;
+                it.label = nbm::SettingsImportDialog::tr ("JTDX settings not yet in NBMODES");
+                it.newText = QString::number (res.unavailable.size ());
+                it.importable = false;
+                it.detail = res.unavailable.join ('\n');
+                it.note = nbm::SettingsImportDialog::tr ("not imported: NBMODES has no such function yet (list in the tooltip)");
+                L.items << it;
+              }
+            LOG_INFO ("Importazione impostazioni JTDX: " << res.changes.size () << " chiavi con equivalente, "
+                      << res.skipped.size () << " fuori intervallo, " << res.unavailable.size () << " senza equivalente, "
+                      << res.never.size () << " mai importate");
+          }
+        else
+          L.error = err;
+      }
     {
       Item it;
-      it.label = jtdx ? nbm::SettingsImportDialog::tr ("Macros, log uploads, passwords")
+      it.label = jtdx ? nbm::SettingsImportDialog::tr ("Window positions, JTDX folders, macros, frequency list, passwords")
                       : nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
       it.importable = false;
       it.note = nbm::SettingsImportDialog::tr ("never imported");
@@ -1056,6 +1140,7 @@ namespace nbm
             auto * c2 = new QTableWidgetItem {it.newText};
             auto * c3 = new QTableWidgetItem {it.same () ? nbm::SettingsImportDialog::tr ("same value") : it.note};
             for (auto * c : {c1, c2, c3}) c->setFlags (Qt::ItemIsEnabled);
+            if (!it.detail.isEmpty ()) for (auto * c : {c0, c1, c2, c3}) c->setToolTip (it.detail);   // voce 122
             if (it.same ()) for (auto * c : {c0, c1, c2, c3}) c->setForeground (grey);
             else if (!it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
             table->setItem (i, 0, c0);
@@ -1168,7 +1253,8 @@ namespace nbm
     // precedente (primo avvio, pulsante premuto due volte) restano: quelli nuovi si aggiungono sopra
     auto const pending = config.nbm_prefill ();
     QVariantMap prefill;
-    QStringList proposed, savedNow, skipped;
+    QStringList proposed, savedNow, skipped, atRestart, pendingFailed;
+    QVariantMap pendingAll;
     QString catPortType, catLine;
     for (int i : chosen)
       {
@@ -1185,6 +1271,29 @@ namespace nbm
           {
             settings->setValue (it.nbmKey, it.nbmValue);
             savedNow << line;
+          }
+        // IC8TEM-Claude (10/12, voce 122): gruppi di chiavi JTDX, applicati al prossimo avvio
+        if (!it.pending.isEmpty ())
+          {
+            for (auto p = it.pending.constBegin (); p != it.pending.constEnd (); ++p) pendingAll[p.key ()] = p.value ();
+            atRestart << QString {"%1 (%2)"}.arg (it.label, it.newText);
+          }
+      }
+    if (!pendingAll.isEmpty ())
+      {
+        auto const pendingFile = nbm::importPending::path (config.writeable_data_dir ().absolutePath ());
+        if (nbm::importPending::add (pendingFile, pendingAll))
+          {
+            // copia di cio' che verra' applicato, accanto alle altre copie
+            nbm::importPending::add (QDir {backupDir}.absoluteFilePath (nbm::importPending::fileName ()), pendingAll);
+            LOG_INFO ("Importazione impostazioni: " << pendingAll.size () << " valori in attesa del riavvio in " << pendingFile
+                      << ": " << pendingAll.keys ().join (", "));
+          }
+        else
+          {
+            pendingFailed = atRestart;
+            atRestart.clear ();
+            LOG_INFO ("Importazione impostazioni: impossibile scrivere " << pendingFile << ", valori per il riavvio non salvati");
           }
       }
     // la porta CAT va nel campo del tipo di porta della radio che sara' in uso: se la radio non
@@ -1229,6 +1338,13 @@ namespace nbm
     if (!savedNow.isEmpty ())
       msg += (msg.isEmpty () ? QString {} : QString {"\n\n"})
         + tr ("Saved at once, used from the next start of NBMODES: %1").arg (savedNow.join ("; "));
+    // IC8TEM-Claude (10/12, voce 122)
+    if (!atRestart.isEmpty ())
+      msg += (msg.isEmpty () ? QString {} : QString {"\n\n"})
+        + tr ("Set aside for the next start of NBMODES (close and reopen NBMODES to use them): %1").arg (atRestart.join ("; "));
+    if (!pendingFailed.isEmpty ())
+      msg += (msg.isEmpty () ? QString {} : QString {"\n\n"})
+        + tr ("Could not be saved, nothing changed for: %1").arg (pendingFailed.join ("; "));
     if (msg.isEmpty ()) msg = tr ("Nothing has been changed.");
     msg += "\n\n" + tr ("Copies: %1").arg (QDir::toNativeSeparators (backupDir));
     QMessageBox::information (parent, dlg.windowTitle (), msg);
