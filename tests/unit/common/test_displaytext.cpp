@@ -736,6 +736,16 @@ private slots:
     QVERIFY (h->value () > 0);
     QCOMPARE (strip->geometry ().left (), stripLeft);
     QVERIFY (strip->geometry ().left () >= 0);
+
+    // con il taglio «…» della voce 109 (come nel programma) la barra non si sposta proprio
+    display.setNbmElideLines (true);
+    QCOMPARE (h->value (), 0);
+    h->setValue (h->maximum ());
+    QCOMPARE (h->value (), 0);
+    display.insertText (longLine (33));
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+    QCOMPARE (strip->geometry ().left (), stripLeft);
     style = nbm::WorkedStyle {};
   }
 
