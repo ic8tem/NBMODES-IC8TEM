@@ -15006,6 +15006,21 @@ void::MainWindow::VHF_features_enabled(bool b)
 // IC8TEM-Claude (10/12, voce 110 = resto della voce 10): periodo T/R proprio di FSK441 (15 o 30 s, per banda, chiavi
 // TRPeriod_FSK441_2m / _6m / TRPeriod_FSK441), separato da MSK144. La radio resta in MSK144 e la casella T/R e' la stessa:
 // passando a FSK441 si mette il periodo FSK441 della banda, tornando a MSK144 quello MSK144 della banda.
+// IC8TEM-Claude (11/12, voce 178, difetto della voce 110: «Cambio banda coi tasti di banda: se la casella T/R cambia prima
+// della frequenza, resta il periodo FSK441 della banda di prima»). Verificato nel codice: requestBandButtonFrequency mette
+// il periodo MSK144 della banda nuova nella casella PRIMA di cambiare frequenza, on_sbTR_valueChanged lo riporta al
+// periodo FSK441 della banda vecchia, e il ripristino MSK144 dopo 750 ms non corregge se il valore non cambia (es. 2 m
+// FSK441 15 s -> 6 m FSK441 30 s: restava 15). Qui, a banda cambiata davvero, il periodo FSK441 della banda nuova
+void MainWindow::nbmFsk441BandChanged (QString const& band)
+{
+  if (m_mode != "MSK144" || !m_nbmPing || m_nbmPing->msMode () != "FSK441") return;
+  int const s = m_nbmFskTr.onBand (band);
+  if (s <= 0) return;
+  LOG_INFO ("FSK441: banda " << (band.isEmpty () ? QStringLiteral ("ignota") : band) << ", periodo T/R " << s << " s"
+            << (ui->sbTR->value () != s ? QStringLiteral (" (la casella era a %1 s)").arg (ui->sbTR->value ()) : QString {}));
+  if (ui->sbTR->value () != s) ui->sbTR->setValue (s);
+}
+
 void MainWindow::nbmFsk441TrModeChanged (QString const& msMode)
 {
   auto const band = nominalRxBand ();
