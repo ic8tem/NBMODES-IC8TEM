@@ -947,10 +947,13 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
       int const h = m_h;
       bool const tolMode = m_mode == "Q65" || m_mode == "JT65" || m_mode == "MSK144" || m_mode == "FSK441"
         || m_mode == "JTMS" || m_mode == "ISCAT" || m_mode == "JT6M" || m_mode == "MSKMS";
-      if (tolMode && m_tol > 0 && m_tol < 1000)
+      // IC8TEM-Claude (11/12, voce 178, proposta 15): in FSK441 la radio resta in MSK144 (m_mode non e' mai "FSK441"):
+      // la finestra la passa MainWindow (setNbmMsWindow) ed e' quella del decoder, DF massimo attorno ai quattro toni
+      bool const msWin = m_mode == "MSK144" && m_nbmMsHighHz > m_nbmMsLowHz;   // solo con la radio in MSK144
+      if (msWin || (tolMode && m_tol > 0 && m_tol < 1000))
         {
-          int const xa = drawablePixel (XfromFreq (m_rxFreq - m_tol), m_DialOverlayPixmap.width ());
-          int const xb = drawablePixel (XfromFreq (m_rxFreq + bw + m_tol), m_DialOverlayPixmap.width ());
+          int const xa = drawablePixel (XfromFreq (msWin ? m_nbmMsLowHz : m_rxFreq - m_tol), m_DialOverlayPixmap.width ());
+          int const xb = drawablePixel (XfromFreq (msWin ? m_nbmMsHighHz : m_rxFreq + bw + m_tol), m_DialOverlayPixmap.width ());
           overPainter.fillRect (QRect {QPoint {std::min (xa, xb), 0}, QPoint {std::max (xa, xb), h}}, QColor {90, 130, 230, 40});
           overPainter.setPen (QPen {QColor {150, 180, 255}, 1, Qt::DashLine});
           overPainter.drawLine (xa, 0, xa, h);
@@ -958,7 +961,7 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
           QFont f {"Arial"};
           f.setPointSize (9);
           overPainter.setFont (f);
-          auto const cap = tr ("FTOL ±%1 Hz").arg (m_tol);
+          auto const cap = msWin ? m_nbmMsCaption : tr ("FTOL ±%1 Hz").arg (m_tol);
           QRect const r = overPainter.fontMetrics ().boundingRect (cap).adjusted (-5, -2, 5, 2);
           QRect const box {std::min (xa, xb) + 2, std::max (40, (m_h - 30) * 9 / 10) - r.height (), r.width (), r.height ()};
           overPainter.fillRect (box, QColor {10, 16, 42, 200});
@@ -1317,6 +1320,16 @@ void CPlotter::setTol(int n)                                 //setTol()
 {
   m_tol=n;
   DrawOverlay();
+}
+
+void CPlotter::setNbmMsWindow (int lowHz, int highHz, QString const& caption)
+{
+  if (lowHz == m_nbmMsLowHz && highHz == m_nbmMsHighHz && caption == m_nbmMsCaption) return;
+  m_nbmMsLowHz = lowHz;
+  m_nbmMsHighHz = highHz;
+  m_nbmMsCaption = caption;
+  DrawOverlay ();
+  update ();
 }
 
 void CPlotter::setFST4_FreqRange(int fLow,int fHigh)

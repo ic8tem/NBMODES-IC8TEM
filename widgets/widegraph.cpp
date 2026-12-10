@@ -733,6 +733,11 @@ void WideGraph::setSuperHound(bool b)
   ui->widePlot->setSuperHound(b);
 }
 
+void WideGraph::setNbmMsWindow (int lowHz, int highHz, QString const& caption)
+{
+  ui->widePlot->setNbmMsWindow (lowHz, highHz, caption);
+}
+
 void WideGraph::setTol(int n)                                         //setTol
 {
   ui->widePlot->setTol(n);

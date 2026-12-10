@@ -5617,6 +5617,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
+          nbmFsk441MsWindow ();   // IC8TEM-Claude (11/12, voce 178, proposta 15): finestra DF di FSK441 nel waterfall
           // IC8TEM-Claude (10/12, voce 148): i dB dei ping FSK441 e JT6M stanno su scale diverse (picco del ping /
           // sincronismo JT6M tagliato a 20): cambiando modo a meta' QSO, se il rapporto non e' ancora partito, si
           // rimisura coi ping del modo nuovo. Un rapporto gia' inviato resta quello (IARU: non cambia nel QSO)
@@ -13692,6 +13693,18 @@ void MainWindow::nbmSyncMsPills ()
     for (auto * b : m_nbmBars->findChildren<QPushButton *> ())
       if (b->text () == "MSK144" && b->isCheckable ())
         b->setChecked (m_mode == "MSK144" && (ms.isEmpty () || ms == "MSK144"));
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 15, IC8TEM: «tolleranza DF massima di serie»): il decoder FSK441 cerca a DF ±400 Hz attorno ai quattro toni
+// (voce 110, SetDfSdb); il waterfall mostrava la finestra F Tol di MSK144 (la radio resta in MSK144: il controllo su
+// m_mode == "FSK441" del plotter non scattava mai). Ora mostra quella vera del decoder
+void MainWindow::nbmFsk441MsWindow ()
+{
+  if (!m_wideGraph) return;
+  bool const fsk = m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441";
+  auto const w = nbm::fsk441rx::dfWindow (nbm::fsk441rx::kDfTolMax);
+  if (fsk) m_wideGraph->setNbmMsWindow (w.lowHz, w.highHz, tr ("FSK441 DF ±%1 Hz").arg (nbm::fsk441rx::kDfTolMax));
+  else m_wideGraph->setNbmMsWindow (0, 0, {});
 }
 
 // venerdi' 4/12: doppio ascolto. Il secondo canale dell'SDR (es. FSK441 a 144,370 mentre la radio e'
