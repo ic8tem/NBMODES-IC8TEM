@@ -4631,8 +4631,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (wiz, &QAction::triggered, this, [this] {nbmReinitWizard ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (2), wiz);
     // IC8TEM-Claude (10/12, voce 147, IU5HIU: «un parametro che forza il setup»): --force-setup riapre il primo avvio
+    // una volta sola: tolta dall'ambiente, non si ripresenta al cambio di configurazione (la finestra si ricrea)
+    // ne' nei processi avviati dopo
     bool const nbmForceSetup = qEnvironmentVariableIsSet ("NBM_FORCE_SETUP");
-    if (nbmForceSetup) LOG_INFO ("--force-setup: finestra del primo avvio riaperta");
+    if (nbmForceSetup)
+      {
+        qunsetenv ("NBM_FORCE_SETUP");
+        LOG_INFO ("--force-setup: finestra del primo avvio riaperta");
+      }
     if (nbmForceSetup || (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))))
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
@@ -14730,7 +14736,10 @@ void MainWindow::nbmSetupUpdater ()
       m_nbmUpdateIdleTicks = idle ? m_nbmUpdateIdleTicks + 1 : 0;
       if (m_nbmUpdateIdleTicks < 6) return;
       m_nbmUpdateIdleTicks = 0;
-      if (m_nbmUpdater->applyAndRestart (QCoreApplication::arguments ().mid (1)))
+      // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
+      auto restartArgs = QCoreApplication::arguments ().mid (1);
+      restartArgs.removeAll (QStringLiteral ("--force-setup"));
+      if (m_nbmUpdater->applyAndRestart (restartArgs))
         {
           m_nbmExitConfirmed = true;   // niente popup di chiusura
           close ();

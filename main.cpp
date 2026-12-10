@@ -778,6 +778,53 @@ int main(int argc, char *argv[])
           QLocale::setDefault (locale);
         }
 #endif
+      // IC8TEM-Claude (10/12, voce 147): --view-cfg mostra i percorsi di questa istanza ed esce. Solo lettura: si
+      // ferma prima del registro (che all'avvio riordina NBMODES-verbose.log, magari di un'istanza in aria), prima di
+      // MultiSettings (che con -c <nome> sposta davvero la configurazione attiva nel .ini) e prima del blocco
+      // dell'istanza. Non crea file ne' cartelle: un'istanza mai avviata e' segnalata come tale.
+      if (nbm_view_cfg)
+        {
+          QDir const cfgDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+          auto const ini = cfgDir.absoluteFilePath (a.applicationName () + ".ini");
+          bool const iniExists = QFileInfo::exists (ini);
+          QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+          QString config {QStringLiteral ("Default")}, adif, saveDir {data.absoluteFilePath ("save")};
+          if (iniExists)
+            {
+              QSettings const st {ini, QSettings::IniFormat};   // solo lettura: nessun setValue, niente da scrivere
+              config = st.value ("MultiSettings/CurrentName", config).toString ();
+              adif = st.value ("Configuration/AdifLogFile").toString ().trimmed ();
+              saveDir = st.value ("Configuration/SaveDir", saveDir).toString ();
+            }
+          adif = adif.isEmpty () ? data.absoluteFilePath ("nbmodes_log.adi") : QDir::cleanPath (data.absoluteFilePath (adif));
+          auto const native = [] (QString const& p, bool exists) {
+              return QDir::toNativeSeparators (p) + (exists ? QString {} : QStringLiteral ("  (not created yet)"));
+            };
+          QStringList lines {
+              QStringLiteral (NBM_APP_LABEL " %1").arg (a.applicationVersion ()),
+              QString {},
+              QStringLiteral ("Instance: %1").arg (a.applicationName ()),
+              QStringLiteral ("Configuration in use: %1").arg (config)};
+          if (parser.isSet (cfg_option) && parser.value (cfg_option) != config)
+            lines << QStringLiteral ("Configuration asked with --config: %1 (not applied by --view-cfg)").arg (parser.value (cfg_option));
+          lines << QStringLiteral ("Settings file (.ini): %1").arg (native (ini, iniExists))
+                << QStringLiteral ("Data folder (ALL.TXT, cty.dat, database): %1").arg (native (data.absolutePath (), data.exists ()))
+                << QStringLiteral ("ADIF log: %1").arg (native (adif, QFileInfo::exists (adif)))
+                << QStringLiteral ("Verbose log: %1").arg (native (data.absoluteFilePath ("NBMODES-verbose.log"), QFileInfo::exists (data.absoluteFilePath ("NBMODES-verbose.log"))))
+                << QStringLiteral ("WAV save folder: %1").arg (native (saveDir, QFileInfo::exists (saveDir)))
+                << QStringLiteral ("Temporary folder (while running): %1").arg (QDir::toNativeSeparators (QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}.absoluteFilePath (a.applicationName ())))
+                << QStringLiteral ("Program folder: %1").arg (QDir::toNativeSeparators (QCoreApplication::applicationDirPath ()));
+          if (!iniExists)
+            lines << QString {} << QStringLiteral ("This instance has never been started: nothing has been created.");
+          QString const text = lines.join (QLatin1Char {'\n'});
+#if defined (Q_OS_WIN)
+          MessageBox::information_message (nullptr, "Configuration paths", text);
+#else
+          std::cout << text.toLocal8Bit ().constData () << std::endl;
+#endif
+          process_bootstrap.cancel ();
+          return 0;
+        }
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;
       LOG_INFO (program_title (revision ()) << " - Program startup");
@@ -844,34 +891,6 @@ int main(int argc, char *argv[])
           if (!error.isEmpty ()) throw std::runtime_error {error.toStdString ()};
         }
 #endif
-      // IC8TEM-Claude (10/12, voce 147): --view-cfg mostra i percorsi di questa istanza ed esce, prima del blocco
-      // dell'istanza: funziona anche con NBMODES gia' aperto (anche in aria) e non avvia ne' radio ne' audio
-      if (nbm_view_cfg)
-        {
-          auto * st = multi_settings.settings ();
-          QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
-          auto const saveDir = st->value ("Configuration/SaveDir", data.absoluteFilePath ("save")).toString ();
-          auto const config = multi_settings.configuration_name ();
-          QString const text = QStringList {
-              QStringLiteral (NBM_APP_LABEL " %1").arg (a.applicationVersion ()),
-              QString {},
-              QStringLiteral ("Instance: %1").arg (a.applicationName ()),
-              QStringLiteral ("Configuration in use: %1").arg (config.isEmpty () ? QStringLiteral ("Default") : config),
-              QStringLiteral ("Settings file (.ini): %1").arg (QDir::toNativeSeparators (st->fileName ())),
-              QStringLiteral ("Data folder (ADIF log, ALL.TXT, cty.dat): %1").arg (QDir::toNativeSeparators (data.absolutePath ())),
-              QStringLiteral ("Verbose log: %1").arg (QDir::toNativeSeparators (data.absoluteFilePath ("NBMODES-verbose.log"))),
-              QStringLiteral ("WAV save folder: %1").arg (QDir::toNativeSeparators (saveDir)),
-              QStringLiteral ("Temporary folder: %1").arg (QDir::toNativeSeparators (QStandardPaths::writableLocation (QStandardPaths::TempLocation))),
-              QStringLiteral ("Program folder: %1").arg (QDir::toNativeSeparators (QCoreApplication::applicationDirPath ()))
-            }.join (QLatin1Char {'\n'});
-          LOG_INFO ("--view-cfg: " << text);
-#if defined (Q_OS_WIN)
-          MessageBox::information_message (nullptr, "Configuration paths", text);
-#else
-          std::cout << text.toLocal8Bit ().constData () << std::endl;
-#endif
-          return 0;
-        }
       if (nbm_autotest)
         {
           auto * st = multi_settings.settings ();
