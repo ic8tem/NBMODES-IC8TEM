@@ -2253,6 +2253,7 @@ private:
   QString m_baseCall;
   QString m_hisCall;
   QString m_hisGrid;
+  QString m_lastStatusFileText;   // voce 134: ultima riga scritta nei file di stato
   int m_jttyHisCallSnr = -10;  // SNR of the decode selected as DX call, for %R; cleared when the DX call changes
   Jtty::MacroLibrary m_jttyMacros;
   Jtty::EnterStep m_jttyEnterStep {Jtty::EnterStep::Idle};
@@ -2516,6 +2517,7 @@ private:
   void update_generated_message_error ();
   void stub();
   void statusChanged();
+  void writeStatusFiles ();   // voce 134: wsjtx_status.txt e nbmodes_status.txt
   void fixStop();
   void finishReferenceSpectrumMeasurement(bool notify);
   void updateReferenceSpectrumCountdown();
