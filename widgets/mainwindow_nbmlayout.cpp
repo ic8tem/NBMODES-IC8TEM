@@ -4398,6 +4398,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                       .arg (10 + i, 2).arg (300 + 250 * i, 4).arg (QString::fromLatin1 (others[i])));
             }
         });
+    // IC8TEM-Claude (10/12, voce 109, foto IU1TKT/IW1DQS): solo per le prove (NBM_TEST_GUI + NBM_BAND_DEMO): righe lunghe
+    // in Attivita' di banda (nominativi composti, paesi lunghi, una a me) per vedere il taglio a destra e il pallino
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_BAND_DEMO"))
+      QTimer::singleShot (3000, this, [this] {
+          auto const me = m_config.my_callsign ().isEmpty () ? QStringLiteral ("IC8TEM") : m_config.my_callsign ();
+          static char const * const msgs[] {"CQ W1AW FN31", "CQ DX UA0ABC PO02", "CQ NA VE3/DL1ABCD/P", "<PJ4/K1ABC> W9XYZ R-12",
+                                            "CQ ZS6ABC KG33", "LU1ABC PY2XYZ/P GG66", "CQ 3D2AG RH91", "<VP2V/W9ABC> OH2BH RR73",
+                                            "CQ POTA KH6/KL7ABC/P", "JA1AAA VK3UM QF22"};
+          for (int p = 0; p < 2; ++p)
+            {
+              ui->decodedTextBrowser->new_period ();
+              int const n = int (sizeof msgs / sizeof msgs[0]);
+              for (int i = 0; i < n; ++i)
+                ui->decodedTextBrowser->displayDecodedText (
+                    DecodedText {QStringLiteral ("12%1%2 -%3  0.1 %4 ~  %5").arg (p + 1, 2, 10, QLatin1Char {'0'}).arg (15 * (i % 4), 2, 10, QLatin1Char {'0'})
+                                 .arg (8 + i, 2).arg (300 + 230 * i, 4).arg (QString::fromLatin1 (msgs[i]))},
+                    me, m_mode, m_config.DXCC (), m_logBook, m_currentBandPeriod, m_config.ppfx ());
+              ui->decodedTextBrowser->displayDecodedText (DecodedText {QStringLiteral ("12%1%2 -06  0.1  610 ~  ").arg (p + 1, 2, 10, QLatin1Char {'0'}).arg (45)
+                                                                       + me + QStringLiteral (" VE3/DL1ABCD/P -12")},
+                                                          me, m_mode, m_config.DXCC (), m_logBook, m_currentBandPeriod, m_config.ppfx ());
+            }
+        });
     // IC8TEM-Claude (9/12, voce 40): solo per le prove (NBM_TEST_GUI + NBM_TXCALLSME_DEMO): due righe a me nel periodo
     // appena passato -> righe sotto «TX 00/30» (la voce viene accesa nelle impostazioni del rig-name di prova)
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXCALLSME_DEMO"))

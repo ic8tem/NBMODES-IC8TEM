@@ -13,6 +13,7 @@
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
 - `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
+- `v109-righe-banda` (voce 109, foto IU1TKT/IW1DQS): in Attività di banda e Frequenza RX la riga più larga del pannello si taglia con «…» e il pallino della notifica resta sempre in vista (anche i segni di fine riga); niente scorrimento orizzontale; fumetto con la riga intera. QtTest `test_nbm_band_line_fit` 20/20. Foto in `v109-shots/prima` e `dopo`. Tocca displaytext.cpp/.h, mainwindow.cpp (2 righe), mainwindow_nbmlayout.cpp (gancio NBM_BAND_DEMO), CMakeLists delle prove.
 
 - `v93-msk144-rt` a920aff94 (voce 93, IC8FAX senza decodifiche MSK144): nessun difetto del decodificatore, la causa era F Tol 50 salvato. MSK144 ora riparte sempre da F Tol 500 (avvio e ingresso nel modo), QtTest `test_nbm_ftol_start` 9/9. Unito nella 1.7.1 il 10/12.
 

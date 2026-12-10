@@ -1,5 +1,8 @@
 #include "displaytext.h"
 #include "NbmJtdxLine.hpp"
+#include "NbmBandLineFit.hpp"
+#include <QToolTip>
+#include <QHelpEvent>
 #include <QAbstractTextDocumentLayout>
 #include <QPainter>
 
@@ -177,11 +180,19 @@ DisplayText::DisplayText(QWidget *parent)
       updateReturnToLiveButton ();
     });
   connect (verticalScrollBar (), &QScrollBar::rangeChanged, this, &DisplayText::scrollRangeChanged);
+  // voce 109: con le righe tagliate niente scorrimento orizzontale (prima una riga lunga spostava la vista a destra e
+  // l'inizio delle righe, ora e pallino, spariva)
   // IC8TEM-Claude (10/12, voce 132): QTextEdit::scrollContentsBy fa viewport ()->scroll (dx, dy), che sposta anche i
   // figli della vista. Con la barra orizzontale non a zero la striscia «mi chiamano» (cornice rossa) e il pulsante
   // «torna alle decodifiche» restavano spostati a sinistra: due linee fuori posto sopra e sotto una riga. Si rimettono
-  // al loro posto anche quando cambia lo scorrimento orizzontale.
-  connect (horizontalScrollBar (), &QScrollBar::valueChanged, this, [this] (int) {
+  // al loro posto anche quando cambia lo scorrimento orizzontale (senza il taglio della voce 109 la barra si puo'
+  // ancora trascinare).
+  connect (horizontalScrollBar (), &QScrollBar::valueChanged, this, [this] (int v) {
+      if (m_nbmElide && v != 0)
+        {
+          horizontalScrollBar ()->setValue (0);   // richiama questo stesso collegamento con 0
+          return;
+        }
       updateReturnToLiveButton ();
     });
 
@@ -537,6 +548,94 @@ void DisplayText::nbmFitWholeLines ()
     }
   auto const vm = viewportMargins ();
   if (vm.bottom () != bottom) setViewportMargins (vm.left (), vm.top (), vm.right (), bottom);
+}
+
+// IC8TEM-Claude (10/12, voce 109, foto IU1TKT/IW1DQS): righe piu' larghe del pannello. Il pannello puo' essere piu'
+// stretto di 49 caratteri (vista JTDX col carattere grande, mezzo schermo, vista normale col divisore spostato) e il
+// paese puo' essere lungo: la riga usciva a destra, il pallino della colonna 42 restava fuori vista e una riga lunga
+// poteva spostare tutta la vista a destra. Ora la riga si taglia con «…» e il pallino resta sempre dentro.
+void DisplayText::setNbmElideLines (bool on)
+{
+  if (m_nbmElide == on) return;
+  m_nbmElide = on;
+  setHorizontalScrollBarPolicy (on ? Qt::ScrollBarAlwaysOff : Qt::ScrollBarAsNeeded);
+  if (on) horizontalScrollBar ()->setValue (0);
+  viewport ()->update ();
+}
+
+int DisplayText::nbmMarkerAt (QTextBlock const& b)
+{
+  if (!b.isValid ()) return -1;
+  QString const t = b.text ();
+  int marker = b.blockFormat ().hasProperty (kNbmMarkerProperty) ? b.blockFormat ().property (kNbmMarkerProperty).toInt () : -1;
+  if (marker < 0) marker = t.lastIndexOf (QChar {0x25CF});   // fuori dallo stile JTDX: pallino LoTW in fondo
+  return marker < t.size () ? marker : -1;
+}
+
+DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
+{
+  NbmRowFit f;
+  if (!m_nbmElide || !b.isValid () || !b.layout () || b.layout ()->lineCount () != 1) return f;
+  auto const line = b.layout ()->lineAt (0);
+  QString const t = b.text ();
+  if (t.isEmpty ()) return f;
+  qreal const x0 = b.layout ()->position ().x () - horizontalScrollBar ()->value ();
+  int const avail = viewport ()->width () - 2;
+  int const marker = nbmMarkerAt (b);
+  int markerX = -1, markerW = 0;
+  if (marker >= 0)
+    {
+      qreal const a = line.cursorToX (marker), z = line.cursorToX (marker + 1);
+      markerX = qRound (x0 + a);
+      markerW = qMax (1, qRound (z - a));
+    }
+  // spazio dei segni di fine riga disegnati in paintEvent (rombo PSK, quadratini JTDX), con le stesse misure
+  int marksW = 0;
+  int const st = b.userState ();
+  if (st > 0 && (st & (2 | 8 | 16 | 32)))
+    {
+      qreal const H = document ()->documentLayout ()->blockBoundingRect (b).height ();
+      qreal w = 6 + ((st & 2) ? H * 0.6 + 6 : 0);
+      int const n = ((st & 8) ? 1 : 0) + ((st & 16) ? 1 : 0) + (((st & 32) && dynamic_cast<NbmMarkData *> (b.userData ())) ? 1 : 0);
+      w += n * (H * 0.7 * 0.6 + 4);
+      marksW = qCeil (w);
+    }
+  QFont bold {char_font_};
+  bold.setBold (true);
+  int const ellW = QFontMetrics {bold}.horizontalAdvance (QChar {0x2026}) + 2;
+  int const textEnd = qCeil (x0 + line.cursorToX (t.size ()));
+  auto const p = nbm::bandLineFit::plan (textEnd, avail, markerX, markerW, ellW, marksW, qRound (x0 + line.cursorToX (0)));
+  if (!p.elide) return f;
+  // il taglio cade fra due caratteri, mai a meta'
+  int cut = line.xToCursor (p.cutX - x0, QTextLine::CursorBetweenCharacters);
+  while (cut > 0 && x0 + line.cursorToX (cut) > p.cutX + 0.5) --cut;
+  int const cutX = qRound (x0 + line.cursorToX (cut));
+  int const shift = p.cutX - cutX;
+  f.elided = true;
+  f.cutX = cutX;
+  f.cutAt = cut;
+  f.ellW = ellW;
+  f.markerAt = marker;
+  f.markerW = markerW;
+  f.markerX = p.markerX >= 0 ? p.markerX - shift : -1;
+  f.marksX = p.marksX - shift;
+  return f;
+}
+
+bool DisplayText::viewportEvent (QEvent * e)
+{
+  // voce 109: sopra una riga tagliata il fumetto mostra la riga intera
+  if (m_nbmElide && e->type () == QEvent::ToolTip)
+    {
+      auto * he = static_cast<QHelpEvent *> (e);
+      auto const b = cursorForPosition (he->pos ()).block ();
+      if (nbmRowFit (b).elided)
+        {
+          QToolTip::showText (he->globalPos (), b.text ().simplified (), viewport ());
+          return true;
+        }
+    }
+  return QTextEdit::viewportEvent (e);
 }
 
 void DisplayText::setContentFont(QFont const& font)
@@ -928,6 +1027,19 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           mc.mergeCharFormat (mf);
         }
     }
+  // voce 109: dove sta il pallino (per tenerlo in vista quando la riga e' piu' larga del pannello)
+  {
+    auto block = cursor.block ();
+    bool const had = block.blockFormat ().hasProperty (kNbmMarkerProperty);
+    if (m_nbmMarkerAt >= 0 || had)
+      {
+        QTextCursor pc {block};
+        auto bf = block.blockFormat ();
+        if (m_nbmMarkerAt >= 0) bf.setProperty (kNbmMarkerProperty, m_nbmMarkerAt);
+        else bf.clearProperty (kNbmMarkerProperty);
+        pc.setBlockFormat (bf);
+      }
+  }
   m_nbmMarkerAt = -1;
   m_nbmShowDxEnd = -1;
   m_nbmCompact = 0;
@@ -2282,7 +2394,49 @@ void DisplayText::paintEvent (QPaintEvent * e)
       auto const r = layout->blockBoundingRect (b).translated (-dx, -dy);
       if (r.top () > viewport ()->height ()) break;
       int const st = b.userState ();
+      // voce 109: riga piu' larga del pannello: «…» al taglio e pallino riportato dentro la vista
+      auto const fit = nbmRowFit (b);
+      if (fit.elided)
+        {
+          auto const line = b.layout ()->lineAt (0);
+          qreal const lineTop = b.layout ()->position ().y () - dy + line.y ();
+          qreal const base = lineTop + line.ascent ();
+          auto const backOf = [&b, this] (QTextCharFormat const& cf) {
+              if (cf.background ().style () != Qt::NoBrush) return cf.background ();
+              if (b.blockFormat ().background ().style () != Qt::NoBrush) return b.blockFormat ().background ();
+              return palette ().base ();
+            };
+          auto const formatAt = [&b] (int i) {
+              QTextCursor c {b};
+              c.setPosition (b.position () + qBound (1, i + 1, b.length () - 1));
+              return c.charFormat ();
+            };
+          auto const cf = formatAt (fit.cutAt);
+          p.fillRect (QRectF {qreal (fit.cutX), r.top (), qreal (viewport ()->width () - fit.cutX), r.height ()}, backOf (cf));
+          p.setFont (cf.font ());
+          p.setPen (cf.foreground ().style () != Qt::NoBrush ? cf.foreground ().color () : palette ().text ().color ());
+          p.drawText (QPointF {fit.cutX + 1.0, base}, QString {QChar {0x2026}});
+          if (fit.markerX >= 0 && fit.markerAt >= 0)
+            {
+              auto const mf = formatAt (fit.markerAt);
+              p.fillRect (QRectF {qreal (fit.markerX), lineTop, qreal (fit.markerW), line.height ()}, backOf (mf));
+              auto const ch = b.text ().at (fit.markerAt);
+              if (!ch.isSpace ())
+                {
+                  p.setFont (mf.font ());
+                  p.setPen (mf.foreground ().style () != Qt::NoBrush ? mf.foreground ().color () : palette ().text ().color ());
+                  p.drawText (QPointF {qreal (fit.markerX), base}, QString {ch});
+                }
+            }
+        }
       if (st <= 0) continue;
+      // fine del testo per i segni dopo la riga (sulla riga tagliata: dopo «…» e il pallino)
+      auto const textEndOf = [&] {
+          if (fit.elided) return qreal (fit.marksX);
+          qreal e = r.left () + document ()->documentMargin ();
+          if (b.layout () && b.layout ()->lineCount ()) e += b.layout ()->lineAt (b.layout ()->lineCount () - 1).naturalTextWidth ();
+          return e;
+        };
       qreal const y = r.bottom () - 1.5;
       if (st & 1)
         {
@@ -2294,8 +2448,7 @@ void DisplayText::paintEvent (QPaintEvent * e)
       if (st & 2)
         {
           // rombo giallo subito dopo il testo della riga
-          qreal textEnd = r.left () + document ()->documentMargin ();
-          if (b.layout () && b.layout ()->lineCount ()) textEnd += b.layout ()->lineAt (b.layout ()->lineCount () - 1).naturalTextWidth ();
+          qreal const textEnd = textEndOf ();
           qreal const h = r.height () * 0.6, cx = textEnd + 6 + h / 2, cy = r.center ().y ();
           QPolygonF d;
           d << QPointF {cx, cy - h / 2} << QPointF {cx + h / 2, cy} << QPointF {cx, cy + h / 2} << QPointF {cx - h / 2, cy};
@@ -2308,8 +2461,7 @@ void DisplayText::paintEvent (QPaintEvent * e)
       // in corso; colore della novita': altri messaggi standard), dopo il rombo se c'e'
       if (st & (8 | 16 | 32))
         {
-          qreal textEnd = r.left () + document ()->documentMargin ();
-          if (b.layout () && b.layout ()->lineCount ()) textEnd += b.layout ()->lineAt (b.layout ()->lineCount () - 1).naturalTextWidth ();
+          qreal const textEnd = textEndOf ();
           qreal const h = r.height () * 0.7;
           qreal x = textEnd + 6 + ((st & 2) ? r.height () * 0.6 + 6 : 0);
           auto box = [&] (QColor const& c) {

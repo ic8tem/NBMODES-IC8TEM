@@ -103,6 +103,17 @@ public:
   QFont contentFont () const {return char_font_;}
   // IC8TEM-Claude (9/12, voce 98): solo righe intere nella zona visibile (vista JTDX); l'avanzo va in fondo, sotto l'ultima
   void setNbmWholeLines (bool on) {m_nbmWholeLines = on; nbmFitWholeLines ();}
+  // IC8TEM-Claude (10/12, voce 109): righe piu' larghe del pannello tagliate con «…», pallino sempre in vista, niente
+  // scorrimento orizzontale (Attivita' di banda e Frequenza RX, tutte le viste)
+  void setNbmElideLines (bool on);
+  bool nbmElideLines () const {return m_nbmElide;}
+  // per le prove: la riga e' tagliata? dove sono il taglio e il pallino disegnato (coordinate della vista)
+  // cutX: inizio della parte coperta da «…»; markerX: pallino disegnato (-1 = al suo posto nel testo o assente);
+  // markerAt: posizione del pallino nella riga (-1 = nessuno); marksX: inizio dei segni di fine riga
+  struct NbmRowFit {bool elided {false}; int cutX {-1}; int cutAt {-1}; int markerX {-1}; int markerW {0}; int markerAt {-1};
+                    int marksX {-1}; int ellW {0};};
+  NbmRowFit nbmRowFit (QTextBlock const& block) const;
+  static int nbmMarkerAt (QTextBlock const& block);   // posizione del pallino nella riga (-1 = nessuno)
   void insertLineSpacer(QString const&);
   // NBMODES: barrato / grassetto per la prossima riga scritta con insertText (spot WSPR)
   void nbmNextLineStyle (bool strike, bool bold) {m_nbmStrike = strike; m_nbmBold = bold;}
@@ -143,6 +154,8 @@ private:
   void resizeEvent (QResizeEvent *) override;
   void nbmFitWholeLines ();
   bool m_nbmWholeLines {false};
+  bool m_nbmElide {false};
+  bool viewportEvent (QEvent *) override;   // voce 109: fumetto con la riga intera sopra una riga tagliata
   void paintEvent (QPaintEvent *) override;   // NBMODES: linea spessa, rombo, tratteggio delle doppie righe
 
   bool decodesFromTop () const;
@@ -168,6 +181,7 @@ private:
   int m_nbmCompact {0};
   int m_nbmShowDxEnd {-1};   // fine del paese da colorare (Show DX)
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
+  static constexpr int kNbmMarkerProperty = QTextFormat::UserProperty + 72;   // voce 109: posizione del pallino nella riga
 public:
   static QString nbmLineText (QTextBlock const& block);
   // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima ad Attivita' di banda (per le prove)
