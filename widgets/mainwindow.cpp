@@ -4447,6 +4447,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
       if (!m_nbmSecondChannelLine) nbmFsk441Decode (message);
+      // IC8TEM-Claude (11/12, voce 178, proposta 14): spot a PSK Reporter col modo vero (FSK441/JT6M); solo le righe di
+      // MSHV (non quelle MSK144 di WSJT-X), non dubbie, non del secondo canale SDR (come pskPost qui sotto)
+      if (nbmMsText && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmFsk441Spot (decodedtext);
     }
   else if ((!m_nbmSecondChannelLine || lateForMyQso) && !nbmMsDoubt)   // voce 23: la riga MS dubbia non guida il QSO
     {
@@ -9244,6 +9247,9 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
 }
 void MainWindow::pskPost (DecodedText const& decodedtext)
 {
+  // IC8TEM-Claude (11/12, voce 178, proposta 14): le righe dei modi MS a caratteri di MSHV (FSK441, JT6M, JTMS, ISCAT)
+  // passavano di qui col modo della radio, «MSK144»: lo spot FSK441 lo fa nbmFsk441Spot col modo giusto
+  if (nbm::msFamilyOf (m_nbmFastModeLabel) == nbm::MsFamily::Text) return;
   pskPost (decodedtext, currentDecodeOperatingContext ());
 }
 

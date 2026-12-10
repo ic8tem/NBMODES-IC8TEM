@@ -5679,6 +5679,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFastModeLabel = m_nbmMshv->mode ();
               m_nbmFskLastMs = ms;   // IC8TEM-Claude (8/12, voce 10): durata e forza del ping per il rapporto FSK441
               m_nbmFskLastDb = db;
+              m_nbmFskLastNoSpot = !tag.isEmpty ();   // IC8TEM-Claude (11/12, voce 178, proposta 14): riga con un segno, niente spot
               // IC8TEM-Claude (10/12, voce 148): in JT6M la durata ora arriva dalla larghezza del ping di MSHV
               // (NbmMshvEngine); la riga mediata ("*") non e' un ping misurato e non entra nel rapporto
               if (tag == QLatin1String ("*"))
@@ -5695,6 +5696,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               nbm::decodePingMark ().clear ();
               m_nbmFastModeLabel.clear ();
+              m_nbmFskLastNoSpot = false;
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
                     << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
@@ -12202,6 +12204,8 @@ void MainWindow::nbmClusterSettings ()
   LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
 }
 
+namespace {QString nbmFsk441Text (QString line);}   // IC8TEM-Claude (11/12, voce 178): definita piu' sotto, accanto a nbmFsk441Decode
+
 void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit)
 {
   QString call, grid, snr;
@@ -12218,8 +12222,20 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit
     }
   // IC8TEM-Claude (4/12, JTDX-2): per DXSummit la frequenza e' quella vera del segnale
   // (dial + offset audio), come in JTDX; per il cluster resta la sola dial come prima
-  double const kHz = m_operatingFrequency.rx () / 1000.0 + (dxSummit && audioHz > 0 ? audioHz / 1000.0 : 0.0);
-  nbmSpotDialog (call, grid, snr, m_mode, kHz, dxSummit);
+  double kHz = m_operatingFrequency.rx () / 1000.0 + (dxSummit && audioHz > 0 ? audioHz / 1000.0 : 0.0);
+  // IC8TEM-Claude (11/12, voce 178, proposta FSK441 14, IC8TEM: «spot al DX cluster»): una riga FSK441/JT6M di MSHV
+  // (non quelle MSK144 di WSJT-X, segnate (W)) e' testo libero: nominativo e locatore da nbm::fsk441::spot, modo vero
+  // (la radio e' in MSK144) col commento «FSK441 ping»; la finestra di conferma resta la stessa
+  QString mode = m_mode;
+  if (nbmFsk441Active () && decodedLine.contains ('&') && !decodedLine.contains (QStringLiteral ("(W)")))
+    {
+      auto const sp = nbm::fsk441::spot (nbmFsk441Text (decodedLine), m_config.my_callsign ());
+      if (!sp.call.isEmpty ()) {call = sp.call; grid = sp.grid;}
+      mode = m_nbmPing->msMode () + QStringLiteral (" ping");
+      auto const parts = decodedLine.simplified ().split (' ');
+      if (dxSummit) kHz = m_operatingFrequency.rx () / 1000.0 + (nbm::fsk441rx::kCenterHz + parts.value (3).toInt ()) / 1000.0;
+    }
+  nbmSpotDialog (call, grid, snr, mode, kHz, dxSummit);
 }
 
 // IC8TEM-Claude (4/12, T2): la stessa finestra di conferma per ogni spot (decodifiche della finestra
@@ -13304,6 +13320,32 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
     }
   if (m_config.quick_call ()) auto_tx_mode (true);   // come il doppio clic di WSJT-X con «Double-click on call sets Tx enable»
   return true;
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 14, IC8TEM: «spot delle decodifiche FSK441 a PSK Reporter»): col modo vero (FSK441/JT6M, non MSK144 della
+// radio), solo righe di un ping intero (non parziali, mediate, sommate ★ o ricomposte ~) e solo nominativi affidabili
+// (nbm::fsk441::spot). Con --test-mode PSKReporter non manda niente (voce 12)
+void MainWindow::nbmFsk441Spot (DecodedText const& decodedtext)
+{
+  if (m_nbmFskLastNoSpot || m_diskData || !m_config.spot_to_psk_reporter () || !m_nbmPing) return;
+  QString const msg = nbmFsk441Text (decodedtext.string ());
+  if (msg.contains (QChar {0x2605}) || msg.contains ('~')) return;
+  auto const sp = nbm::fsk441::spot (msg, m_config.my_callsign ());
+  if (sp.call.isEmpty ()) return;
+  // un ping ripete il messaggio e i ping del QSO arrivano a raffica: uno spot per nominativo ogni 2 minuti
+  static QHash<QString, qint64> last;
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (now - last.value (sp.call, 0) < 120000) return;
+  last.insert (sp.call, now);
+  auto const parts = decodedtext.string ().simplified ().split (' ');
+  int const snr = parts.value (1).toInt ();
+  int const df = parts.value (3).toInt ();
+  QString const mode = m_nbmPing->msMode ();
+  // frequenza del periodo decodificato (come pskPost), non quella di adesso: dopo una QSY a fine periodo sarebbe sbagliata
+  Frequency const f = currentDecodeOperatingContext ().periodFrequency + nbm::fsk441rx::kCenterHz + df;
+  LOG_INFO ("PSK Reporter: spot " << mode << ' ' << sp.call << ' ' << sp.grid << ' ' << f << " Hz " << snr << " dB");
+  if (!m_psk_Reporter.addRemoteStation (sp.call, sp.grid, f, mode, snr, QDateTime::currentDateTimeUtc ()))
+    showStatusMessage (tr ("PSK Reporter spot queue full; oldest spot dropped"));
 }
 
 void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const& rptRcvd, bool log, bool stopTx,
