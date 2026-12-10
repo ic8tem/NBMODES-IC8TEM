@@ -201,6 +201,7 @@
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
 #include "widgets/NbmClockFix.hpp"
+#include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
 #define FCL fortran_charlen_t
@@ -5239,6 +5240,33 @@ void MainWindow::stopWCTimeout()
   auto_tx_mode(false);
 }
 
+// IC8TEM-Claude (10/12, voce 134): wsjtx_status.txt e, uguale, nbmodes_status.txt (YA-ROT) nella
+// cartella temporanea dell'istanza; scrittura atomica (file temporaneo e rinomina), chi legge non
+// trova mai il file a meta'. Chiamata da statusChanged e a ogni cambio del locatore DX.
+void MainWindow::writeStatusFiles ()
+{
+  auto const text = nbm::status_file::line (m_operatingFrequency.rx (), m_mode, m_hisCall,
+                                            ui->rptSpinBox->value (), m_mode, m_hisGrid);
+  if (text == m_lastStatusFileText) return;   // niente da cambiare: non riscrive a ogni chiamata
+  QString error;
+  auto const wsjtxPath = m_config.temp_dir ().absoluteFilePath (nbm::status_file::wsjtxFileName ());
+  if (!nbm::status_file::writeAtomic (wsjtxPath, text, &error)) {
+    m_lastStatusFileText.clear ();
+    if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+    MessageBox::warning_message (this, tr ("Status File Error")
+                                 , tr ("Cannot open \"%1\" for writing: %2")
+                                 .arg (wsjtxPath).arg (error));
+    return;
+  }
+  auto const nbmodesPath = m_config.temp_dir ().absoluteFilePath (nbm::status_file::nbmodesFileName ());
+  if (!nbm::status_file::writeAtomic (nbmodesPath, text, &error)) {
+    m_lastStatusFileText.clear ();
+    LOG_WARN (QString {"File di stato: non riesco a scrivere %1: %2"}.arg (nbmodesPath).arg (error));
+    return;
+  }
+  m_lastStatusFileText = text;
+}
+
 void MainWindow::statusChanged()
 {
   if (m_modeSetupActive) return;
@@ -5251,27 +5279,7 @@ void MainWindow::statusChanged()
   if (m_specOp==SpecOp::Q65_PILEUP && m_mode != "Q65") on_actionQ65_triggered();
   QTimer::singleShot (50, this, &MainWindow::refreshWaitFeatureControls);
   statusUpdate ();
-  QFile f {m_config.temp_dir ().absoluteFilePath ("wsjtx_status.txt")};
-  if(f.open(QFile::WriteOnly | QIODevice::Text)) {
-    QTextStream out(&f);
-    QString tmpGrid = m_hisGrid;
-    if (!tmpGrid.size ()) tmpGrid="n/a"; // Not Available
-    out << qSetRealNumberPrecision (12) << (m_operatingFrequency.rx () / 1.e6)
-        << ";" << m_mode << ";" << m_hisCall << ";"
-        << ui->rptSpinBox->value() << ";" << m_mode << ";" << tmpGrid
-#if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
-        << Qt::endl
-#else
-        << endl
-#endif
-      ;
-    f.close();
-  } else {
-    if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-    MessageBox::warning_message (this, tr ("Status File Error")
-                                 , tr ("Cannot open \"%1\" for writing: %2")
-                                 .arg (f.fileName ()).arg (f.errorString ()));
-  }
+  writeStatusFiles ();
   on_dxGridEntry_textChanged(m_hisGrid);
   if (m_specOp!=SpecOp::HOUND) {
     setTxButtonsEnabled(true);
@@ -12687,6 +12695,7 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
     if (grid != m_hisGrid) {
       m_hisGrid = grid;
       statusUpdate ();
+      writeStatusFiles ();   // voce 134: YA-ROT gira il rotore appena c'e' il locatore
     }
     qint64 nsec = (QDateTime::currentMSecsSinceEpoch()/1000) % 86400;
     double utch=nsec/3600.0;
@@ -12711,6 +12720,7 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
       m_hisGrid.clear ();
       ui->labAz->clear ();
       statusUpdate ();
+      writeStatusFiles ();   // voce 134
     }
   }
 }
