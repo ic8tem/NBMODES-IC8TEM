@@ -254,6 +254,7 @@
 #include "models/IARURegions.hpp"
 #include "models/Modes.hpp"
 #include "models/FrequencyList.hpp"
+#include "models/TransverterOffset.hpp"
 #include "models/FrequencySuggestions.hpp"
 #include "models/StationList.hpp"
 #include "Network/NetworkServerLookup.hpp"
@@ -3749,6 +3750,65 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->stations_table_view->setItemDelegateForColumn (StationList::offset_column, new FrequencyDeltaDelegate {this});
   ui_->stations_table_view->setItemDelegateForColumn (StationList::tx_offset_column, new FrequencyDeltaDelegate {this});
   ui_->stations_table_view->setItemDelegateForColumn (StationList::band_column, new ForeignKeyDelegate {&bands_, &next_stations_, 0, StationList::band_column, this});
+
+  // NBMODES (voce 106): sotto la tabella, la regola del segno dell'offset con un esempio e
+  // l'anteprima della riga scelta («la radio andrà a X MHz»), con lo stesso conto di FrequencyAdapter.
+  {
+    auto * help = new QLabel {ui_->groupBox_2};
+    help->setObjectName ("transverter_offset_help_label");
+    help->setWordWrap (true);
+    help->setTextInteractionFlags (Qt::TextSelectableByMouse);
+    ui_->horizontalLayout_3->addWidget (help);
+    auto update_help = [this, help] {
+      QString text = tr ("Transverter offset = rig frequency - displayed frequency. "
+                         "Example: rig on 144 MHz to display 10368 MHz -> offset -10224 MHz.");
+      auto const current = ui_->stations_table_view->currentIndex ();
+      if (!current.isValid ())
+        {
+          help->setText (text + QLatin1Char {'\n'} + tr ("Select a row to see where the rig will go."));
+          return;
+        }
+      auto const band = current.sibling (current.row (), StationList::band_column).data (Qt::EditRole).toString ();
+      auto const offset = Radio::FrequencyDelta (current.sibling (current.row (), StationList::offset_column).data (Qt::EditRole).toLongLong ());
+      auto const tx_offset = Radio::FrequencyDelta (current.sibling (current.row (), StationList::tx_offset_column).data (Qt::EditRole).toLongLong ());
+      // frequenza d'esempio: quella di lavoro della banda nella lista Frequenze, altrimenti l'inizio della banda
+      Radio::Frequency shown {0};
+      auto const working = next_frequencies_.best_working_frequency (band);
+      if (working >= 0)
+        shown = next_frequencies_.index (working, FrequencyList_v2_101::frequency_column).data (Qt::EditRole).toULongLong ();
+      if (!shown)
+        {
+          auto const band_row = bands_.find (band);
+          if (band_row >= 0) shown = bands_.index (band_row, 1).data (Qt::EditRole).toULongLong ();
+        }
+      if (!shown)
+        {
+          help->setText (text);
+          return;
+        }
+      auto const rx = TransverterOffset::radio_frequency (shown, offset);
+      auto const tx = TransverterOffset::radio_frequency (shown, tx_offset);
+      text += QLatin1Char {'\n'};
+      if (!rx || !tx)
+        text += tr ("%1: with this offset the rig would go below 0 Hz at %2 MHz: check the sign.")
+          .arg (band, Radio::pretty_frequency_MHz_string (shown));
+      else if (tx == rx)
+        text += tr ("%1: to display %2 MHz the rig will go to %3 MHz.")
+          .arg (band, Radio::pretty_frequency_MHz_string (shown), Radio::pretty_frequency_MHz_string (rx));
+      else
+        text += tr ("%1: to display %2 MHz the rig will go to %3 MHz (TX %4 MHz).")
+          .arg (band, Radio::pretty_frequency_MHz_string (shown), Radio::pretty_frequency_MHz_string (rx),
+                Radio::pretty_frequency_MHz_string (tx));
+      help->setText (text);
+    };
+    connect (ui_->stations_table_view->selectionModel (), &QItemSelectionModel::currentChanged, help, update_help);
+    connect (&next_stations_, &QAbstractItemModel::dataChanged, help, update_help);
+    connect (&next_stations_, &QAbstractItemModel::modelReset, help, update_help);
+    connect (&next_stations_, &QAbstractItemModel::rowsRemoved, help, update_help);
+    connect (&next_stations_, &QAbstractItemModel::rowsInserted, help, update_help);
+    connect (&next_frequencies_, &QAbstractItemModel::modelReset, help, update_help);
+    update_help ();
+  }
 
   // stations actions
   ui_->stations_table_view->addAction (&station_delete_action_);
