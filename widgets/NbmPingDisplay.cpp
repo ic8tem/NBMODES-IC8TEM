@@ -290,6 +290,7 @@ namespace nbm
             if (!on) return;
             msMode_ = QString {m} == "ISCAT" ? QString {"ISCAT-B"} : QString {m};
             if (modeLab_) modeLab_->setText (msMode_);
+            updateFskBox ();
             Q_EMIT msModeChanged (msMode_);
           });
         // IC8TEM-Claude (6/12): pillole dei modi con i colori del tema (come la striscia dei modi), non piu' blu fisso
@@ -601,6 +602,40 @@ namespace nbm
       modeLab_->setObjectName ("nbmPingModeBox");
       modeLab_->setToolTip (tr ("Meteor scatter mode in reception (choose it with the mode pills)"));
       h->addWidget (modeLab_);
+      // IC8TEM-Claude (10/12, voce 110, IC8TEM: «Soglia di rilevamento dei ping bassa», «anche il testo parziale»)
+      fskBox_ = new QWidget {status_};
+      {
+        auto * fh = new QHBoxLayout {fskBox_};
+        fh->setContentsMargins (0, 0, 0, 0);
+        fh->setSpacing (4);
+        auto * l = new QLabel {tr ("Threshold"), fskBox_};
+        l->setObjectName ("nbmMuted");
+        fskThreshold_ = new QSpinBox {fskBox_};
+        fskThreshold_->setObjectName ("nbmFskThreshold");
+        fskThreshold_->setRange (-2, 6);
+        fskThreshold_->setValue (-1);
+        fskThreshold_->setSuffix (QStringLiteral (" dB"));
+        auto const tip = tr ("FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). "
+                             "Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines "
+                             "(shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines");
+        fskThreshold_->setToolTip (tip);
+        l->setToolTip (tip);
+        fskPartial_ = new QPushButton {tr ("Partial"), fskBox_};
+        fskPartial_->setObjectName ("nbmPingToggle");
+        fskPartial_->setCheckable (true);
+        fskPartial_->setChecked (true);
+        fskPartial_->setMinimumWidth (QFontMetrics {fskPartial_->font ()}.horizontalAdvance (fskPartial_->text ()) + 24);
+        fskPartial_->setToolTip (tr ("FSK441: short pings (up to 120 ms) also show the piece of message they carry, "
+                                     "instead of being discarded"));
+        fh->addWidget (l);
+        fh->addWidget (fskThreshold_);
+        fh->addWidget (fskPartial_);
+        auto const changed = [this] {Q_EMIT fskRxChanged (fskThreshold_->value (), fskPartial_->isChecked ());};
+        connect (fskThreshold_, QOverload<int>::of (&QSpinBox::valueChanged), this, changed);
+        connect (fskPartial_, &QPushButton::toggled, this, changed);
+      }
+      h->addWidget (fskBox_);
+      updateFskBox ();
       auto toggle = [this, h] (QString const& text, QString const& tip, bool on) {
           auto * b = new QPushButton {text, status_};
           b->setCheckable (true);
@@ -712,6 +747,19 @@ namespace nbm
     zoom_->update ();
     full_->update ();
     prev_->update ();
+  }
+
+  void PingDisplay::setFskRx (int thresholdDb, bool partial)
+  {
+    if (!fskThreshold_ || !fskPartial_) return;
+    QSignalBlocker b1 {fskThreshold_}, b2 {fskPartial_};
+    fskThreshold_->setValue (thresholdDb);
+    fskPartial_->setChecked (partial);
+  }
+
+  void PingDisplay::updateFskBox ()
+  {
+    if (fskBox_) fskBox_->setVisible (msMode_ == "FSK441" || msMode_ == "FSK315");
   }
 
   void PingDisplay::setMode (QString const& mode)

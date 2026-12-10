@@ -759,6 +759,14 @@ public:
     // sotto-decoder e tabelle. MSHV non dipende dal Logger di WSJT-X: la funzione la imposta MshvEngine
     // (nullptr = nessun log, come in MSHV classico e negli strumenti di prova).
     static void (*nbm_log)(QString const&);
+    // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglie del rivelatore dei ping e di chk441 (valori di MSHV
+    // di serie) e conteggi per il banco: [0] ping trovati, [1] scartati senza testo, [2] scartati da chk441,
+    // [3] scartati per DF, [4] righe emesse, [5] di cui parziali (ping corti accettati con le soglie dei parziali)
+    static int nbm_fsk_min_width_ms;   // larghezza minima di un ping (MSHV: 40 ms)
+    static bool nbm_fsk_partial;       // ping corti: righe anche coi pezzi di messaggio
+    static double nbm_fsk_partial_max_s;   // "corto" = fino a questa durata (s)
+    static int nbm_fsk_stats[6];
+    double nbm_chk_ccf_ {0.0}, nbm_chk_sb_ {0.0};   // ultime misure di chk441 (CCF normalizzata, aggancio del frammento)
     DecoderMs(QString);
     ~DecoderMs();
 

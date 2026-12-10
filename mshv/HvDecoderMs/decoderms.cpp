@@ -647,6 +647,10 @@ void DecoderMs::setBand(int ident)//2.76.7 for reset ap7
 // si creano solo per i modi che li usano quando nbm_lazy_subdecoders e' vero (MshvEngine di NBMODES).
 bool DecoderMs::nbm_lazy_subdecoders = false;
 void (*DecoderMs::nbm_log)(QString const&) = nullptr;   // IC8TEM-Claude (4/12, T1 misura): impostata da MshvEngine
+int DecoderMs::nbm_fsk_min_width_ms = 40;   // IC8TEM-Claude (10/12, voce 110): come MSHV
+bool DecoderMs::nbm_fsk_partial = false;
+double DecoderMs::nbm_fsk_partial_max_s = 0.12;
+int DecoderMs::nbm_fsk_stats[6] = {0, 0, 0, 0, 0, 0};
 
 void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
 {
@@ -1283,6 +1287,8 @@ void DecoderMs::wsjt1_mtdecode(double*raw_in,int count_in,bool pick)
     int nping = 0;
 
     int MinWidth=40;  //1.34 40 !Minimum width of pings, ms 40
+    // IC8TEM-Claude (10/12, voce 110): in FSK441/FSK315 la larghezza minima si regola (testo parziale dei ping corti)
+    if (s_mode == 2 || s_mode == 3) MinWidth = nbm_fsk_min_width_ms < 20 ? 20 : nbm_fsk_min_width_ms;
     int slim = G_MinSigdB;     //it t74=0db t75=-20bd MinWidth !Minimum ping strength, dB
 
     if (slim<-2)//1.77 -2 no possible -3,-4...
@@ -1383,6 +1389,7 @@ c20:
     }
     //qDebug()<<"222 mi="<<sss;
     nping = ping(sigdb,nz,dtbuf,slim,wmin,pingdat_);
+    if (!pick && (s_mode == 2 || s_mode == 3)) nbm_fsk_stats[0] += nping;   // voce 110: banco
     //qDebug()<<nping;
     //nping = 1;
     //! If this is a "mouse pick" and no ping was found, force a pseudo-ping
@@ -1414,6 +1421,7 @@ c20:
         //! Find starting place and length of data to be analyzed:
         QStringList list;
         QString msg;
+        bool nbmPartial = false;   // IC8TEM-Claude (10/12, voce 110): ping corto accettato con le soglie del clic
         int dfx_all = 0;
         double f0 = 0.0;
         double tstart=pingdat_[iping][0];
@@ -1500,14 +1508,33 @@ c20:
             nok = chk441(raw_in,count_in,tstart,width,nfreeze,mousedf,DFTol,pick,s_mode,dfx_real_hv);
             //qDebug()<<nok;
             //qDebug()<<"nping="<<nping<<iping<<"msglen="<<msglen<<"nok="<<nok<<tstart<<width;
-            if (msglen==0 || nok==0)//!Reject non-FSK441 signals
+            if (msglen==0)//!Reject non-FSK441 signals
+            {
+                if (!pick) nbm_fsk_stats[1]++;
                 goto c100;
+            }
+            if (nok==0)
+            {
+                // IC8TEM-Claude (10/12, voce 110, IC8TEM: «anche il testo parziale»): un ping corto porta pochi caratteri e
+                // chk441 lo scarta spesso. Con i parziali accesi, fino a nbm_fsk_partial_max_s si usano le soglie che MSHV
+                // usa gia' per il clic sul display (CCF 2,1 invece di 3,0, aggancio 0,60 invece di 0,75): la riga si mostra
+                if (nbm_fsk_partial && !pick && width <= nbm_fsk_partial_max_s && nbm_chk_ccf_ >= 2.1 && nbm_chk_sb_ >= 0.60)
+                    nbmPartial = true;
+                else
+                {
+                    if (!pick) nbm_fsk_stats[2]++;
+                    goto c100;
+                }
+            }
 
             //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
             //if(.not.pick .and. ((noffset.lt.nf1 .or. noffset.gt.nf2))) goto 100
             //qDebug()<<dfx_all<<nf1<<dfx_all<<nf2;
             if (!pick && ((dfx_all<nf1 || dfx_all>nf2)))
+            {
+                nbm_fsk_stats[3]++;
                 goto c100;
+            }
 
             dfx_all = (int)dfx_real_hv;//HV v1.09
         }
@@ -1529,6 +1556,12 @@ c20:
         list <<s_time<<QString("%1").arg(t2,0,'f',1)<<QString("%1").arg(mswidth)<<
         QString("%1").arg((int)peak)<<QString("%1").arg(nrpt)<<QString("%1").arg(dfx_all)
         <<msg<<QString("%1").arg((int)f0);
+        // IC8TEM-Claude (10/12, voce 110): colonna 8 = "p" se la riga viene da un ping corto accettato come parziale
+        if (s_mode == 2 || s_mode == 3)
+        {
+            list << (nbmPartial ? QStringLiteral ("p") : QString {});
+            if (!pick) {nbm_fsk_stats[4]++; if (nbmPartial) nbm_fsk_stats[5]++;}
+        }
         emit EmitDecodetText(list,s_fopen,true);//1.27 psk rep   fopen bool true    false no file open
 
         if (s_mousebutton == 0 && disp_lines_dec_cou < MAX_DISP_DEC_COU) //mousebutton Left=1, Right=3 fullfile=0 rtd=2

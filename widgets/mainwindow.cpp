@@ -14938,8 +14938,47 @@ void::MainWindow::VHF_features_enabled(bool b)
   }
 }
 
+// IC8TEM-Claude (10/12, voce 110 = resto della voce 10): periodo T/R proprio di FSK441 (15 o 30 s, per banda, chiavi
+// TRPeriod_FSK441_2m / _6m / TRPeriod_FSK441), separato da MSK144. La radio resta in MSK144 e la casella T/R e' la stessa:
+// passando a FSK441 si mette il periodo FSK441 della banda, tornando a MSK144 quello MSK144 della banda.
+void MainWindow::nbmFsk441TrModeChanged (QString const& msMode)
+{
+  auto const band = nominalRxBand ();
+  if (m_mode == "MSK144" && msMode == "FSK441")
+    {
+      if (m_nbmFskTr.active ()) return;
+      for (auto const b : {"2m", "6m", "70cm"})
+        m_nbmFskTr.setSaved (b, m_settings->value (nbm::fsk441rx::periodKey (b), 0).toInt ());
+      int const s = m_nbmFskTr.enter (band);
+      LOG_INFO ("FSK441: periodo T/R " << s << " s (" << (band.isEmpty () ? QStringLiteral ("banda ignota") : band)
+                << ", MSK144 era " << ui->sbTR->value () << " s)");
+      if (ui->sbTR->value () != s) ui->sbTR->setValue (s);
+      return;
+    }
+  if (!m_nbmFskTr.active ()) return;
+  m_nbmFskTr.leave ();
+  if (m_mode != "MSK144") return;
+  int const s = band == "2m" ? m_msk144_tr2 : (band == "6m" || band == "4m") ? m_msk144_tr6 : m_msk144_tr;
+  LOG_INFO ("FSK441 lasciato per " << msMode << ": periodo T/R di MSK144 " << s << " s");
+  if (ui->sbTR->value () != s) ui->sbTR->setValue (s);
+}
+
 void MainWindow::on_sbTR_valueChanged(int value)
 {
+  // IC8TEM-Claude (10/12, voce 110): in FSK441 la casella T/R la cambia solo l'operatore (15 o 30 s); i periodi MSK144
+  // messi dal programma (cambio banda, ripristino del modo, tasti di banda) tornano al periodo FSK441 della banda
+  if (m_nbmFskTr.active () && m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441")
+    {
+      bool const user = ui->sbTR->hasFocus ();
+      int const want = m_nbmFskTr.onValue (value, nominalRxBand (), user);
+      if (want != value)
+        {
+          LOG_INFO ("FSK441: periodo T/R " << value << " s " << (user ? "scelto" : "messo dal programma")
+                    << " -> " << want << " s");
+          ui->sbTR->setValue (want);
+          return;
+        }
+    }
   if (value != m_TRperiod) endQsoRepeat (QsoRepeatEnd::Superseded);
   //  if(!m_bFastMode and n>m_nSubMode) m_MinW=m_nSubMode;
   if(m_bFastMode or m_mode=="FreqCal" or m_mode=="FST4" or m_mode=="FST4W" or m_mode=="Q65") {
@@ -14990,7 +15029,11 @@ void MainWindow::on_sbTR_valueChanged(int value)
   check_button_color();
   if (!programStart) QTimer::singleShot (1000, this, [=] {
     if (m_mode=="Q65") m_settings->setValue ("TRPeriod_Q65", ui->sbTR->value ());
-    if (m_mode=="MSK144") {
+    if (m_mode=="MSK144" && m_nbmFskTr.active () && m_nbmPing && m_nbmPing->msMode () == "FSK441") {
+      // IC8TEM-Claude (10/12, voce 110): in FSK441 si salva il periodo FSK441 e non si tocca quello MSK144
+      auto const band = nominalRxBand ();
+      m_settings->setValue (nbm::fsk441rx::periodKey (band), m_nbmFskTr.saved (band));
+    } else if (m_mode=="MSK144") {
       if (nominalRxBand ()=="2m") {
         m_msk144_tr2=ui->sbTR->value ();
         m_settings->setValue ("TRPeriod_MSK144_2m", ui->sbTR->value ());

@@ -644,6 +644,8 @@ int DecoderMs::chk441(double *dat,int jz,double tstart,double width,int nfreeze,
     //save
 
     nspd = NSPD_FOM_MODE(mode);
+    nbm_chk_ccf_ = 0.0;   // IC8TEM-Claude (10/12, voce 110): misure per i parziali
+    nbm_chk_sb_ = 0.0;
 
     if (only1_s_mode!=mode)
     {
@@ -749,6 +751,7 @@ int DecoderMs::chk441(double *dat,int jz,double tstart,double width,int nfreeze,
     if(base==0.0)//no divide by zero
     	base=1.0;
     ccfmax=ccfmax/base;
+    nbm_chk_ccf_ = ccfmax;
     if (ccfmax<ccf0) goto c800;               //!Reject non-FSK441 signals
     //qDebug()<<"dfx"<<dfx;
     //! We seem to have an FSK441 ping, and we know DF; now find DT.
@@ -780,6 +783,7 @@ int DecoderMs::chk441(double *dat,int jz,double tstart,double width,int nfreeze,
     nok=1;
 
 c800: //continue;
+    nbm_chk_sb_ = sbest;
     //qDebug()<<"nok"<<nok<<dfx;
     delete [] cdat;
     delete [] s;

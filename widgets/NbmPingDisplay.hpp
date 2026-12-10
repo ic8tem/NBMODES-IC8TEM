@@ -19,6 +19,7 @@ class QListWidget;
 class QListWidgetItem;
 class QPushButton;
 class QCheckBox;
+class QSpinBox;
 class QSlider;
 class QVBoxLayout;
 class QHBoxLayout;
@@ -74,6 +75,10 @@ namespace nbm
     void addDecode (PingDecode d);
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
     Q_SIGNAL void msModeChanged (QString const& mode);
+    // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglia dei ping (dB, come «S dB» di MSHV) e testo parziale dei ping
+    // corti. I comandi stanno nella riga del modo e si vedono solo nei modi FSK
+    void setFskRx (int thresholdDb, bool partial);
+    Q_SIGNAL void fskRxChanged (int thresholdDb, bool partial);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
     void setAuto (bool on);
@@ -180,6 +185,10 @@ namespace nbm
     QPushButton * decodeAll_ {nullptr};
     QPushButton * live_ {nullptr};
     QLabel * modeLab_ {nullptr};
+    QWidget * fskBox_ {nullptr};   // voce 110: soglia e parziali (solo FSK441/FSK315)
+    QSpinBox * fskThreshold_ {nullptr};
+    QPushButton * fskPartial_ {nullptr};
+    void updateFskBox ();
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};
     int tone_ {50};
