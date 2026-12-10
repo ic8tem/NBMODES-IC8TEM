@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmKstChat.hpp"
+#include "../NbmAddressCheck.hpp"
 
 #include <QRegularExpression>
 #include <QTcpSocket>
@@ -121,9 +122,9 @@ namespace nbm
     inUserTable_ = false;
     userTable_.clear ();
     current_ = hostPort.trimmed ();
-    auto const parts = current_.split (':');
-    auto const host = parts.value (0);
-    auto const port = quint16 (parts.value (1, "23000").toUInt ());
+    QString host;
+    quint16 port {0};
+    address::splitHostPort (current_, 23000, &host, &port);   // voce 105: anche «[IPv6]:porta»
     if (host.isEmpty () || !port) {Q_EMIT stateChanged (tr ("no server")); return;}
     LOG_INFO ("Chat KST: collegamento a " << host << ':' << port);
     Q_EMIT stateChanged (tr ("connecting to %1").arg (current_));

@@ -274,6 +274,7 @@
 #include "widgets/NbmKeywordFilters.hpp"
 #include "widgets/NbmIcomLanSettings.hpp"   // NBMODES-IC8TEM (voce 68)
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
+#include "NbmAddressCheck.hpp"           // IC8TEM-Claude (9/12, voce 105)
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -777,6 +778,11 @@ private:
   Q_SLOT void host_info_results (QHostInfo);
   void check_multicast (QHostAddress const&);
   bool update_udp_destination_error (QLineEdit *, QLabel *);
+  // IC8TEM-Claude (9/12, voce 105): indirizzo non valido scritto accanto al campo, senza finestre
+  QLabel * new_address_label (QWidget * parent, QString const& name);
+  void show_address_problem (QLabel *, QWidget * field, QString const& text);
+  void check_n1mm_address ();
+  void check_cat_address ();
 
   void find_tab (QWidget *);
 
@@ -1316,6 +1322,9 @@ private:
   QString opCall_;
   QString udp_server_name_;
   bool udp_server_name_edited_;
+  QLabel * udp_server_format_label_ {nullptr};    // voce 105
+  QLabel * n1mm_server_format_label_ {nullptr};
+  QLabel * cat_address_label_ {nullptr};
   int dns_lookup_id_;
   port_type udp_server_port_;
   QStringList udp_interface_names_;
@@ -2863,10 +2872,27 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   SettingsDialogLayout::install (*ui_);
 
+  // IC8TEM-Claude (9/12, voce 105): le righe per l'indirizzo non valido, accanto ai campi
+  udp_server_format_label_ = new_address_label (ui_->udp_server_line_edit->parentWidget (), "udp_server_format_label");
+  ui_->udp_server_error_layout->insertWidget (0, udp_server_format_label_, 1);   // a tutta riga
+  n1mm_server_format_label_ = new_address_label (ui_->n1mm_server_name_line_edit->parentWidget (), "n1mm_server_format_label");
+  ui_->n1mm_server_error_layout->insertWidget (0, n1mm_server_format_label_, 1);
+  cat_address_label_ = new_address_label (ui_->CAT_control_group_box, "cat_address_error_label");
+  if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
+    cat_layout->insertWidget (1, cat_address_label_);   // subito sotto il campo della porta
+  connect (ui_->CAT_port_combo_box->lineEdit (), &QLineEdit::editingFinished, this, [this] {check_cat_address ();});
+  connect (ui_->CAT_port_combo_box, QOverload<int>::of (&QComboBox::activated), this, [this] (int) {check_cat_address ();});
+  connect (ui_->CAT_port_combo_box, &QComboBox::editTextChanged, this, [this] {
+      cat_address_label_->hide ();   // si ricontrolla quando l'operatore ha finito
+      ui_->CAT_port_combo_box->setAccessibleDescription ({});
+    });
+
   connect (ui_->n1mm_server_name_line_edit, &QLineEdit::editingFinished, this, [this] {
       update_udp_destination_error (ui_->n1mm_server_name_line_edit, ui_->n1mm_server_error_label);
+      check_n1mm_address ();
     });
   connect (ui_->n1mm_server_name_line_edit, &QLineEdit::textChanged, this, [this] {
+      n1mm_server_format_label_->hide ();
       update_udp_destination_error (ui_->n1mm_server_name_line_edit, ui_->n1mm_server_error_label);
     });
 
@@ -4224,6 +4250,7 @@ void Configuration::impl::initialize_models ()
   ui_->accept_udp_requests_check_box->setChecked (accept_udp_requests_);
   ui_->n1mm_server_name_line_edit->setText (n1mm_server_name_);
   update_udp_destination_error (ui_->n1mm_server_name_line_edit, ui_->n1mm_server_error_label);
+  check_n1mm_address ();
   ui_->n1mm_server_port_spin_box->setValue (n1mm_server_port_);
   ui_->enable_n1mm_broadcast_check_box->setChecked (broadcast_to_n1mm_);
   ui_->udpWindowToFront->setChecked(udpWindowToFront_);
@@ -4334,6 +4361,7 @@ void Configuration::impl::initialize_models ()
   normalize_rig_selections (true);
   initializing_models_ = false;
   set_rig_invariants ();
+  check_cat_address ();   // voce 105
 }
 
 void Configuration::impl::done (int r)
@@ -7122,6 +7150,7 @@ void Configuration::impl::on_CAT_serial_baud_combo_box_currentIndexChanged (int 
 void Configuration::impl::on_rig_combo_box_currentIndexChanged (int /* index */)
 {
   set_rig_invariants ();
+  check_cat_address ();   // voce 105
   if(ui_->rig_combo_box->currentText().startsWith("OmniRig") || ui_->rig_combo_box->currentText().startsWith("DX Lab") ||
      ui_->rig_combo_box->currentText().startsWith("Ham Radio") || ui_->rig_combo_box->currentText().startsWith("Kenwood TS-480") ||
      ui_->rig_combo_box->currentText().startsWith("Kenwood TS-850") ||
@@ -7680,7 +7709,55 @@ void Configuration::impl::on_udp_server_line_edit_textChanged (QString const&)
       QHostInfo::abortHostLookup (dns_lookup_id_);
       dns_lookup_id_ = -1;
     }
+  if (udp_server_format_label_) udp_server_format_label_->hide ();
   update_udp_destination_error (ui_->udp_server_line_edit, ui_->udp_server_error_label);
+}
+
+QLabel * Configuration::impl::new_address_label (QWidget * parent, QString const& name)
+{
+  auto * label = new QLabel {parent};
+  label->setObjectName (name);
+  label->setWordWrap (true);
+  label->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  label->hide ();
+  return label;
+}
+
+// testo vuoto = va bene, la riga sparisce
+void Configuration::impl::show_address_problem (QLabel * label, QWidget * field, QString const& text)
+{
+  if (!label) return;
+  if (!text.isEmpty ())
+    {
+      label->setText (QStringLiteral ("⚠ ") + text);
+      field->setAccessibleDescription (text);
+    }
+  else if (!label->isHidden ())
+    {
+      field->setAccessibleDescription ({});
+    }
+  label->setVisible (!text.isEmpty ());
+}
+
+void Configuration::impl::check_n1mm_address ()
+{
+  auto * edit = ui_->n1mm_server_name_line_edit;
+  // per l'indirizzo di PSK Reporter c'è già la sua riga
+  auto const problem = is_psk_reporter_destination (edit->text ()) ? nbm::address::Problem::None
+    : nbm::address::check (edit->text (), nbm::address::Field::Adif).problem;
+  show_address_problem (n1mm_server_format_label_, edit, nbm::address::message (problem));
+}
+
+void Configuration::impl::check_cat_address ()
+{
+  auto const type = transceiver_factory_.CAT_port_type (ui_->rig_combo_box->currentText ());
+  auto const text = ui_->CAT_port_combo_box->currentText ();
+  auto problem = nbm::address::Problem::None;
+  if (TransceiverFactory::Capabilities::network == type)
+    problem = nbm::address::check (text, nbm::address::Field::Cat).problem;
+  else if (TransceiverFactory::Capabilities::tci == type)
+    problem = nbm::address::check (text, nbm::address::Field::Tci).problem;
+  show_address_problem (cat_address_label_, ui_->CAT_port_combo_box, nbm::address::message (problem));
 }
 
 bool Configuration::impl::update_udp_destination_error (QLineEdit * edit, QLabel * error)
@@ -7693,14 +7770,24 @@ bool Configuration::impl::update_udp_destination_error (QLineEdit * edit, QLabel
 
 void Configuration::impl::on_udp_server_line_edit_editingFinished ()
 {
-  if (update_udp_destination_error (ui_->udp_server_line_edit, ui_->udp_server_error_label)) return;
+  if (update_udp_destination_error (ui_->udp_server_line_edit, ui_->udp_server_error_label))
+    {
+      show_address_problem (udp_server_format_label_, ui_->udp_server_line_edit, {});
+      return;
+    }
+  auto const checked = nbm::address::check (ui_->udp_server_line_edit->text (), nbm::address::Field::Udp);
+  show_address_problem (udp_server_format_label_, ui_->udp_server_line_edit, nbm::address::message (checked.problem));
   if (!isVisible ()) return;
 
   if (udp_server_name_edited_)
     {
       auto const& server = ui_->udp_server_line_edit->text ().trimmed ();
       QHostAddress ha {server};
-      if (server.size () && ha.isNull ())
+      if (!checked.ok () && nbm::address::Problem::MacAmbiguous != checked.problem)
+        {
+          check_multicast (QHostAddress {});   // voce 105: niente ricerca DNS di un indirizzo scritto male
+        }
+      else if (server.size () && ha.isNull ())
         {
           // queue a host address lookup
           // qDebug () << "server host DNS lookup:" << server;
@@ -7723,7 +7810,9 @@ void Configuration::impl::host_info_results (QHostInfo host_info)
   dns_lookup_id_ = -1;
   if (QHostInfo::NoError != host_info.error ())
     {
-      MessageBox::critical_message (this, tr ("UDP server DNS lookup failed"), host_info.errorString ());
+      // voce 105: accanto al campo, non in una finestra
+      show_address_problem (udp_server_format_label_, ui_->udp_server_line_edit
+                            , tr ("The name %1 cannot be found (%2).").arg (host_info.hostName (), host_info.errorString ()));
     }
   else
     {
@@ -7747,9 +7836,10 @@ void Configuration::impl::check_multicast (QHostAddress const& ha)
     {
       if (is_MAC_ambiguous_multicast_address (ha))
         {
-          MessageBox::warning_message (this, tr ("MAC-ambiguous multicast groups addresses not supported"));
-          find_tab (ui_->udp_server_line_edit);
+          // voce 105: il campo si svuota come prima, il perché sta accanto al campo
           ui_->udp_server_line_edit->clear ();
+          show_address_problem (udp_server_format_label_, ui_->udp_server_line_edit
+                                , nbm::address::message (nbm::address::Problem::MacAmbiguous));
         }
     }
   udp_server_name_edited_ = false;
