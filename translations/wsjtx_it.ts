@@ -17509,6 +17509,21 @@ Controlla l&apos;antenna</translation>
         <translation>chi mi chiama</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>everyone who calls me</source>
+        <translation>tutti quelli che mi chiamano</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="1"/>
+        <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
+        <translation>Quando chiamo CQ, rispondi a tutti (anche già a log, su questa o altre bande)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="1"/>
+        <source>Replies to my CQ are answered even from stations already in the log, on this band or on other bands (the hide/ignore worked-before filters do not drop them). Hunting the CQs of others does not change. Same option as in the Hunt W&amp;P+ options (⚙).</source>
+        <translation>Si risponde a chi risponde al mio CQ anche se è già a log, su questa banda o su altre bande (i filtri nascondi/ignora già lavorati non lo scartano). La caccia ai CQ degli altri non cambia. È la stessa opzione delle opzioni di Caccia W&amp;P+ (⚙).</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="154"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="222"/>
         <source>new DXCC on the band</source>
@@ -25723,6 +25738,11 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
         <translation>Rispondi a chi mi chiama (le risposte al mio CQ vengono prima)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmHunt.cpp" line="1"/>
+        <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
+        <translation>Quando chiamo CQ, rispondi a tutti (anche già a log, su questa o altre bande)</translation>
     </message>
 </context>
 <context>
