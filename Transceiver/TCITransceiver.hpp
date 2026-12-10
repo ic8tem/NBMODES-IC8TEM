@@ -115,6 +115,8 @@ public slots:
   void clear_jtty_pcm (TxAudioQueueEpoch epoch) noexcept override;
   void rx_gain_step (int step_db) override;   // IC8TEM-Claude (voce 91): agc_gain, un passo deciso da nbm::tciagc
   void rx_gain_restore () override;          // voce 91: torna al guadagno trovato all avvio
+  void query_rf_power () override;           // voce 120: potenza dell SDR (drive) sul cursore Potenza
+  void set_rf_power (int percent) override;  // voce 120: solo quando l operatore muove il cursore
 
 private slots:
   void onBinaryReceived(const QByteArray &data);
@@ -218,6 +220,7 @@ private:
   void mysleep7 (int ms = 1);
   void mysleep8 (int ms = 1);
   QString mode_to_command (QString) const;
+  QString drive_command (QString const& value) const;   // voce 120: drive:<rx>[,<valore>];
   std::unique_ptr<TransceiverBase> wrapped_; // may be null
   QString rx_;
   QString server_;
@@ -260,6 +263,8 @@ private:
   QTimer * linkTimer_ {nullptr};
   bool ready_seen_ {false};
   bool link_polling_ {false};   // tci_link_poll gia' in corso (link_tick o do_poll): niente secondo ripristino
+  bool drive_known_ {false};        // voce 120: drive letto dall SDR
+  bool frequency_refused_ {false};   // voce 120: l SDR ha rifiutato l ultima frequenza RX (niente TX)
   bool ESDR3;
   bool HPSDR;
   bool stream_channels_supported_ = false;

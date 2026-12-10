@@ -66,6 +66,16 @@ public:
       }
     failed_ = false;
   }
+  // IC8TEM-Claude (10/12, voce 120): la radio ha rifiutato una frequenza ma il collegamento resta aperto
+  // (TCI). Non e' un collegamento nuovo: la generazione resta la stessa, altrimenti Configuration scarta
+  // tutto quello che la radio manda dopo (aggiornamenti, letture del VFO, risultati, guasti). Si tolgono
+  // solo il blocco del rifiuto e le operazioni in corso; la frequenza stabilita prima resta.
+  void clear_refusal ()
+  {
+    cancel_pending ();
+    failed_ = false;
+  }
+  bool failed () const { return failed_; }
   void resolution (Radio::Frequency hz) { resolution_ = hz ? hz : 1; }
   void default_projection (Projection const& projection) { default_projection_ = projection; }
 

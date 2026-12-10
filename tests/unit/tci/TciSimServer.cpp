@@ -34,6 +34,14 @@ bool TciSimServer::listen ()
   return true;
 }
 
+bool TciSimServer::listen (quint16 port)
+{
+  if (server_->isListening ()) return server_->serverPort () == port;
+  if (!server_->listen (QHostAddress::LocalHost, port)) return false;
+  port_ = server_->serverPort ();
+  return true;
+}
+
 void TciSimServer::close ()
 {
   if (client_)

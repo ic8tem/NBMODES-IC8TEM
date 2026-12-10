@@ -63,6 +63,9 @@ private:
   Frequency tx_frequency_;        // requested Tx frequency
   bool split_; // requested split state
   bool tx_requested_ = false;
+  // IC8TEM-Claude (10/12, voce 120): dall'inizio di una TX finche' la manopola non si muove: una lettura
+  // uguale alla frequenza di TX e' l'eco della TX (anche in ritardo), non una QSY dell'operatore
+  bool tx_echo_window_ = false;
   Frequency frequency_resolution_ = 1;
   RigFrequency::Request emulated_tx_;
   RigFrequency::Request logical_rx_;

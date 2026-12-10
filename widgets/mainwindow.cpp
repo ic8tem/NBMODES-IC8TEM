@@ -98,6 +98,7 @@
 #endif
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include "itoneAndicw.h" // TCI
@@ -1569,8 +1570,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_config, &Configuration::radio_mode_control_changed,
            this, &MainWindow::handleRadioModeControl);
   m_config.set_frequency_activity_provider ([this] { return rigFrequencyActivity (); });
+  // IC8TEM-Claude (10/12, voce 120): frequenza RX rifiutata dall'SDR via TCI. Configuration manda prima il
+  // risultato (Failed, base Readback, con la frequenza che l'SDR ha davvero) e poi frequency_failure: qui si
+  // ricorda quella frequenza per riportarci la finestra (vedi frequency_failure).
+  auto const tciRefusedActual = std::make_shared<Frequency> (0);
   connect (&m_config, &Configuration::frequency_result, this,
-           [this] (RigFrequency::Result const& result) {
+           [this, tciRefusedActual] (RigFrequency::Result const& result) {
              m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation ());
              m_operatingFrequency.handleResult (result);
              synchronizeOperatingBandState ();
@@ -1580,6 +1585,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
                  m_nbmFailedTxPath = result.request.path == RigFrequency::Path::Tx;
                  m_nbmFailedDial = m_nbmFailedTxPath ? m_operatingFrequency.tx () : m_operatingFrequency.rx ();
                }
+             *tciRefusedActual = m_config.is_tci () && result.outcome == RigFrequency::Outcome::Failed
+               && result.basis == RigFrequency::Basis::Readback
+               && result.request.path == RigFrequency::Path::Rx ? result.applied : Frequency {0};
              if (result.outcome == RigFrequency::Outcome::Established
                  && result.request.path == RigFrequency::Path::Rx
                  && !m_operatingFrequency.recoveryRequired () && m_operatingFrequency.rx ())
@@ -1609,12 +1617,27 @@ MainWindow::MainWindow(QDir const& temp_directory,
              resumeModeRetune ();
            });
   connect (&m_config, &Configuration::frequency_failure, this,
-           [this] (QString const& reason) {
+           [this, tciRefusedActual] (QString const& reason) {
+             auto const actual = std::exchange (*tciRefusedActual, Frequency {0});
              m_operatingFrequency.requireRecovery ();
              m_first_error = false;
              m_nbmFreqFailurePending = true;     // avviso non bloccante: si puo' cambiare banda subito
              m_nbmRecoverDispatch = false;
              handle_transceiver_failure (reason);
+             // IC8TEM-Claude (10/12, voce 120): col TCI la frequenza vera dell'SDR e' nota (il collegamento resta
+             // aperto). La finestra non resta sulla banda rifiutata col punto rosso, sorda alle letture: riparte
+             // da sola dalla frequenza dell'SDR, come se l'operatore l'avesse scelta, e torna a seguire il VFO
+             // dell'SDR. Prima restava su 50,313 MHz mentre l'SDR riceveva su 14,074 (decodifiche sulla banda
+             // sbagliata). L'avviso resta aperto (nbmRecoverWithFrequency lo chiuderebbe).
+             if (actual)
+               QTimer::singleShot (0, this, [this, actual] {
+                 if (!m_operatingFrequency.recoveryRequired () || m_transmitting) return;
+                 QPointer<QMessageBox> const box {m_nbmRigBandBox};
+                 m_nbmRigBandBox = nullptr;
+                 LOG_INFO ("TCI: la finestra torna alla frequenza dell'SDR " << actual << " Hz");
+                 nbmRecoverWithFrequency (actual);
+                 m_nbmRigBandBox = box;
+               });
            });
   connect (&m_config, &Configuration::transceiverReceiveAudio, this,
            [this, live_data_sink] (ReceiveAudio audio) {

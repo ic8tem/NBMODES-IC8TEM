@@ -50,6 +50,8 @@ public:
   ~TciSimServer () override;
 
   bool listen ();
+  // IC8TEM-Claude (voce 120): riapre sulla stessa porta (server TCI riavviato)
+  bool listen (quint16 port);
   void close ();
   quint16 port () const;
   QString url () const;

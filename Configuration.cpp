@@ -9125,6 +9125,23 @@ void Configuration::impl::handle_frequency_result (RigFrequency::Result const& r
         dispatch_frequencies ();
       });
     }
+  // IC8TEM-Claude (10/12, voce 120): con il TCI una frequenza rifiutata dall'SDR (risposta con un'altra
+  // frequenza, base Readback: TCITransceiver::do_frequency) non chiude la radio: il collegamento TCI resta
+  // aperto, la finestra da' l'avviso non bloccante e la prossima frequenza scelta riparte sullo stesso
+  // collegamento. Un guasto vero (eccezione, base Retained) chiude la radio come prima.
+  // Non new_connection (): alzava la generazione e i collegamenti alla radio (rig_connections_, legati
+  // alla generazione dell'apertura) scartavano poi ogni aggiornamento, lettura del VFO e risultato
+  // della radio ancora aperta: la finestra restava ferma, sorda all'SDR (visto nella prova a vista).
+  if (is_tci_ && rig_active_ && translated->outcome == RigFrequency::Outcome::Failed
+      && result.basis == RigFrequency::Basis::Readback)
+    {
+      LOG_WARN ("TCI: frequency " << translated->request.target << " Hz not accepted by the SDR, TCI connection kept open");
+      frequency_adapter_.clear_refusal ();
+      deferred_frequency_retry_scheduled_ = false;
+      Q_EMIT self_->frequency_failure (
+        tr ("The SDR did not accept the frequency via TCI. The TCI connection stays open: choose another frequency or band."));
+      return;
+    }
   if (translated->outcome == RigFrequency::Outcome::Failed
       || translated->outcome == RigFrequency::Outcome::Rejected)
     {

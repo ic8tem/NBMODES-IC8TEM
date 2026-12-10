@@ -143,6 +143,9 @@ protected:
   void update_rx_frequency (Frequency, RigFrequency::Basis = RigFrequency::Basis::Retained);
   void update_other_frequency (Frequency = 0, RigFrequency::Basis = RigFrequency::Basis::Retained);
   void defer_frequency (RigFrequency::Path);
+  // IC8TEM-Claude (voce 120): la radio ha risposto con un altra frequenza (rifiuto): l operazione in corso
+  // finisce «Failed» con la frequenza letta (base Readback), ma la radio resta collegata (niente eccezione)
+  void refuse_frequency (RigFrequency::Path, Frequency actual);
   void fail_pending_frequencies ();
   void frequency_poll_complete ();
   void update_split (bool);

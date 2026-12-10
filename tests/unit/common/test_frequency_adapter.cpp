@@ -353,6 +353,38 @@ private:
     QVERIFY (!adapter.submit ({adapter.generation (), 6, Path::Tx, 7075600}, {}));
   }
 
+  // IC8TEM-Claude (10/12, voce 120): l'SDR (TCI) rifiuta una frequenza ma il collegamento resta aperto.
+  // clear_refusal non apre una generazione nuova: le letture del VFO dello stesso collegamento passano
+  // ancora e la frequenza dopo si applica.
+  Q_SLOT void refusalOnOpenConnectionKeepsGenerationAndDialReadings ()
+  {
+    FrequencyAdapter adapter;
+    auto const first = submit (adapter, 1, Path::Rx, 14074000);
+    QVERIFY (adapter.complete ({first, Outcome::Established, Basis::Readback, first.target}));
+    auto const refused = submit (adapter, 2, Path::Rx, 50313000);
+    auto const result = adapter.complete ({refused, Outcome::Failed, Basis::Readback, 14074000});
+    QVERIFY (result);
+    QCOMPARE (result->outcome, Outcome::Failed);
+    QCOMPARE (result->applied, Radio::Frequency {14074000});
+    QVERIFY (adapter.failed ());
+    QVERIFY (!adapter.submit ({adapter.generation (), 3, Path::Rx, 7074000}, {}));
+    auto const generation = adapter.generation ();
+    adapter.clear_refusal ();
+    QCOMPARE (adapter.generation (), generation);
+    QVERIFY (!adapter.failed ());
+    QVERIFY (!adapter.snapshot (Path::Rx).pending);
+    QCOMPARE (adapter.snapshot (Path::Rx).established->request.id, quint64 {1});
+    auto const dial = adapter.observe ({generation, 5, Path::Rx, 7074000, Basis::Readback, {}});
+    QVERIFY (dial);
+    QCOMPARE (dial->value, Radio::Frequency {7074000});
+    auto const next = submit (adapter, 4, Path::Rx, 14074000);
+    QVERIFY (next);
+    auto const accepted = adapter.complete ({next, Outcome::Established, Basis::Readback, next.target});
+    QVERIFY (accepted);
+    QCOMPARE (accepted->outcome, Outcome::Established);
+    QCOMPARE (adapter.snapshot (Path::Rx).established->request.id, quint64 {4});
+  }
+
   Q_SLOT void matchedReadbackResolvesIntermediateAmbiguity ()
   {
     FrequencyAdapter adapter;
