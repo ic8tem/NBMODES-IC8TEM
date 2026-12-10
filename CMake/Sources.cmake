@@ -268,6 +268,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
   widgets/NbmLogUpload.cpp
+  widgets/NbmWavelogQueue.cpp
   widgets/NbmLogWindow.cpp
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmWhoHearsMe.cpp

@@ -87,6 +87,13 @@ public:
 
   enum DataMode {data_mode_none, data_mode_USB, data_mode_data};
   Q_ENUM (DataMode)
+
+  // IC8TEM-Claude (10/12, voce 203): segreti (oggi la chiave API di Cloudlog/Wavelog) nel portachiavi del sistema,
+  // mai in chiaro nel .ini. Il portachiavi (widgets/NbmKeychain.cpp) sta nell'eseguibile e non in questa libreria:
+  // main.cpp imposta qui le due funzioni prima di creare la finestra. Senza (prove unitarie) vale il .ini come prima.
+  using SecretLoad = QString (*) (QString const& account);
+  using SecretStore = bool (*) (QString const& account, QString const& secret);   // secret vuoto = togli
+  static void set_secret_store (SecretLoad load, SecretStore store);
   enum Type2MsgGen {type_2_msg_1_full, type_2_msg_3_full, type_2_msg_5_only};
   Q_ENUM (Type2MsgGen)
 

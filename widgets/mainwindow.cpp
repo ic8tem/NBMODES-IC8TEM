@@ -12886,9 +12886,12 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
     }
 
   // Log to Cloudlog API if enabled
+  // IC8TEM-Claude (10/12, voce 203, idea da wavelog/WaveLogGate): il QSO passa dalla coda persistente
+  // (NbmWavelogQueue): se la rete o il server mancano resta nel file e riparte dopo, senza finestre modali
   if (m_config.cloudlog_enabled())
   {
-    m_cloudlog.logQso(ADIF);
+    if (m_nbmWavelogQueue) m_nbmWavelogQueue->submit (ADIF);
+    else m_cloudlog.logQso(ADIF);
   }
 
   // Log to eqsl.cc

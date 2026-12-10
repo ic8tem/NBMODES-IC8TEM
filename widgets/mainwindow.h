@@ -149,6 +149,7 @@ namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUploa
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
+namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace Ui {
 class MainWindow;
@@ -1734,6 +1735,7 @@ private:
   nbm::TropoAlert * m_nbmTropo {nullptr};
   QPointer<nbm::Rotator> m_nbmRotator;
   QPointer<nbm::LogUpload> m_nbmLogUpload;
+  QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};
   QPointer<QDialog> m_nbmClusterWin;

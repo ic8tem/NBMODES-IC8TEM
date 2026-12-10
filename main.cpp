@@ -71,6 +71,8 @@
 #include "MultiSettings.hpp"
 #include "widgets/NbmImportPending.hpp"
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
+#include "widgets/NbmKeychain.hpp"   // IC8TEM-Claude (10/12, voce 203): chiave Wavelog nel portachiavi
+#include "Configuration.hpp"
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -114,6 +116,31 @@ extern "C" {
 
 namespace
 {
+  // IC8TEM-Claude (10/12, voce 203): segreti della Configurazione (chiave API Wavelog/Cloudlog) nel portachiavi del
+  // sistema. Un posto per istanza (--rig-name: il nome dell'applicazione lo contiene); in --test-mode un posto a
+  // parte, cosi' le prove non toccano mai la chiave vera dell'operatore.
+  QString secretService ()
+  {
+    return QStringLiteral ("NBMODES-IC8TEM/wavelog") + (QStandardPaths::isTestModeEnabled () ? QStringLiteral ("-test") : QString {})
+      + QStringLiteral ("/") + QCoreApplication::applicationName ();
+  }
+
+  QString secretLoad (QString const& account)
+  {
+    return nbm::keychain::available () ? nbm::keychain::load (secretService (), account) : QString {};
+  }
+
+  bool secretStore (QString const& account, QString const& secret)
+  {
+    if (!nbm::keychain::available ()) return false;
+    if (secret.isEmpty ())
+      {
+        nbm::keychain::remove (secretService (), account);
+        return true;
+      }
+    return nbm::keychain::store (secretService (), account, secret);
+  }
+
 #if QT_VERSION < QT_VERSION_CHECK (5, 15, 0)
   struct RNGSetup
   {
@@ -1326,6 +1353,7 @@ int main(int argc, char *argv[])
               settings->setValue ("Configuration/clear_DXgrid", !qso_keep_grid);
             }
 #endif
+          Configuration::set_secret_store (&secretLoad, &secretStore);   // voce 203: prima della Configurazione
           MainWindow w(temp_dir, &multi_settings, decoderSession, downSampleFactor, &splash, env,
                        automated_test, original_style_sheet, std::move (audio_input),
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST

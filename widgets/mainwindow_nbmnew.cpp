@@ -9,6 +9,7 @@
 #include "widgets/NbmTropoAlert.hpp"
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmWavelogQueue.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "Configuration.hpp"
 #include "MultiSettings.hpp"
@@ -165,6 +166,36 @@ void MainWindow::nbmSetupNewFeatures ()
       });
     sub->addAction (club);
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addMenu (sub);
+  }
+
+  // ---- IC8TEM-Claude (10/12, voce 203, idea da wavelog/WaveLogGate): QSO a Wavelog/Cloudlog in coda ----
+  // L'invio resta quello di Impostazioni > Rapporti > Cloudlog/Wavelog (URL, chiave API, profilo di stazione,
+  // pulsante Test). Qui: coda persistente wavelog-in-coda.adi, un QSO alla volta, nuovo tentativo a tempo, e
+  // niente finestra modale a ogni errore. La chiave non compare mai nei messaggi (nbm::wavelog::redact).
+  {
+    QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+    m_cloudlog.setUploadWarningsShown (false);
+    m_nbmWavelogQueue = new nbm::wavelog::Queue {&m_cloudlog, &m_config, [this] {return m_config.cloudlog_enabled ();},
+                                                 data.absoluteFilePath ("wavelog-in-coda.adi"), this};
+    connect (m_nbmWavelogQueue.data (), &nbm::wavelog::Queue::status, this, [this] (bool ok, QString msg, int left) {
+        if (ok)
+          {
+            nbmNetOk (QStringLiteral ("Wavelog"));
+            LOG_INFO ("WAVELOG: QSO inviato, in coda " << left);
+            if (left > 0) showStatusMessage (tr ("Wavelog: QSO sent, %1 still queued").arg (left));
+          }
+        else
+          {
+            nbmNetProblem (QStringLiteral ("Wavelog"), msg);
+            LOG_WARN ("WAVELOG: invio non riuscito, in coda " << left << ": " << msg.toStdString ());
+            showStatusMessage (tr ("Wavelog: upload failed, %1 QSO queued — %2").arg (left).arg (msg));
+          }
+      });
+    if (m_nbmWavelogQueue->pending () > 0)
+      {
+        LOG_INFO ("WAVELOG: " << m_nbmWavelogQueue->pending () << " QSO in coda dalla sessione precedente");
+        QTimer::singleShot (20000, m_nbmWavelogQueue.data (), &nbm::wavelog::Queue::pump);
+      }
   }
 
   // ---- U8: profili di stazione a un clic ----

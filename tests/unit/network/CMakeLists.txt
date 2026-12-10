@@ -120,3 +120,17 @@ if (WSJT_ENABLE_TSAN)
     test_cloudlog_connection_check
     PROPERTIES ENVIRONMENT "${wsjt_tsan_network_test_environment}")
 endif ()
+
+# IC8TEM-Claude (10/12, voce 203, idea da wavelog/WaveLogGate): coda dei QSO per Wavelog/Cloudlog
+add_executable (test_nbm_wavelog_queue
+  test_nbm_wavelog_queue.cpp
+  test_cloudlog_revision_stub.cpp
+  ${CMAKE_SOURCE_DIR}/Network/Cloudlog.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmWavelogQueue.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmWavelogQueue.hpp
+  )
+add_dependencies (test_nbm_wavelog_queue revisiontag)
+target_include_directories (test_nbm_wavelog_queue PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_wavelog_queue Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_wavelog_queue COMMAND test_nbm_wavelog_queue)
+set_tests_properties (test_nbm_wavelog_queue PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

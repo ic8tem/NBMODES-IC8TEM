@@ -634,6 +634,11 @@ public:
       }
 
     auto request = ApiVersion::V2 == apiVersion ? v2PostRequest (url, apiKey) : jsonPostRequest (url);
+#if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
+    // IC8TEM-Claude (10/12, voce 203): ogni invio finisce sempre (errore di rete dopo 30 s): la coda dei QSO
+    // aspetta una risposta alla volta e senza tempo massimo un server muto la fermerebbe per sempre
+    request.setTransferTimeout (30000);
+#endif
     upload_reply_ = network_manager_->post (request, data);
     upload_reply_->setProperty ("cloudlogHttpFallback", httpFallback);
     upload_reply_->setProperty ("cloudlogUploadPayload", data);
@@ -1389,6 +1394,9 @@ private:
       {
         return;
       }
+    // IC8TEM-Claude (10/12, voce 203): NBMODES mette i QSO non partiti in coda e lo scrive nella barra di stato e
+    // nel registro verboso; una finestra modale a ogni QSO fermerebbe la Multi Answer (come N1MM, voce 30)
+    if (!upload_warnings_) return;
 
     QMessageBox msgBox;
     msgBox.setIcon (QMessageBox::Warning);
@@ -1495,6 +1503,8 @@ private:
   QList<Cloudlog::StationProfile> checked_station_profiles_;
   QString check_http_fallback_url_;
   bool check_using_http_fallback_ {false};
+public:
+  bool upload_warnings_ {true};   // voce 203: finestra d'errore dopo un invio non riuscito (WSJT-X: si')
 };
 
 #include "Cloudlog.moc"
@@ -1569,6 +1579,11 @@ void Cloudlog::checkConnection (ConnectionCheckRequest const& request)
 void Cloudlog::logQso (QByteArray ADIF)
 {
   m_->logQso (ADIF);
+}
+
+void Cloudlog::setUploadWarningsShown (bool shown)
+{
+  m_->upload_warnings_ = shown;
 }
 
 void Cloudlog::updateRadio (RadioState const& state)
