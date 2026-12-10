@@ -17,3 +17,12 @@ Ramo `v113-rotella` (da rel172), worktree `src-v113`, compilazione `wsjtx-build-
   da' il fuoco. Per provare il comportamento vero usare `QSpontaneKeyEvent::setSpontaneous(&ev)`
   (`<QtTest/qtestspontaneevent.h>`) e mandarli al figlio sotto il mouse (la riga di testo della casella).
 - Prova: `tests/unit/common/test_nbm_wheel_guard.cpp` (con la prova «senzaGuardia» che vede il difetto).
+
+## Stato al 10/12 (INTERROTTO per cambio di account)
+- Commit: 3da4198d1 (codice e prova), poi commit «INTERROTTO:» con la riga in `docs/COMMIT-MANCANTI.md`.
+- Fatto: filtro, aggancio in main.cpp, `test_nbm_wheel_guard` 11/11 (offscreen, `QT_QPA_FONTDIR=C:/Windows/Fonts`).
+- Manca: compilazione completa di nbmodes.exe in `wsjtx-build-v113` (fermata a meta', `build-v113.sh`, -j 1);
+  ctest completo (con WSJT_ENABLE_TESTS=ON, gia' configurato); prova a vista con
+  `bash avvia-prova.sh wsjtx-build-v113 --test-mode --rig-name=prova-v113` dentro `timeout`
+  (finestra principale: caselle Tx/Rx, F Tol, tendina banda; Impostazioni; waterfall con la rotella).
+- Da valutare: estendere `wheelEventsScrollThePage` di test_configuration_dialog_layout col filtro installato.

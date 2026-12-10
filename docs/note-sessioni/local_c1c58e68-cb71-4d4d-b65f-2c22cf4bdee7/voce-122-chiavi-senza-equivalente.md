@@ -1,0 +1,162 @@
+# Voce 122 — chiavi JTDX 2.2.160 senza equivalente in NBMODES (149), base per le voci 124-131
+
+Solo nomi, nessun valore. Raggruppate per prefisso/sezione.
+
+- 46 Common
+- 83 Configuration
+- 5 MainWindow
+- 5 QSYMessageCreator
+- 7 WSPR Band Hopping
+- 3 WideGraph
+
+```
+Common/AGCcompensation
+Common/AcceptUDPReplyMessages
+Common/AnswerWorkedB4
+Common/AutoErase
+Common/AutoFilter
+Common/BHMIN
+Common/BandAgcMemory
+Common/BypassAllTextFilters
+Common/BypassRXFreqTextFilters
+Common/CallHigherNewCall
+Common/CallMode
+Common/CallPriorityCQ
+Common/CallWorkedB4
+Common/CallsignShowQSOs
+Common/ClearWCallAtLog
+Common/ClearWGridAtLog
+Common/ColorTxMessageButtons
+Common/Crossband160mHL
+Common/Crossband160mJA
+Common/DTCenterInt
+Common/EnableHoundMode
+Common/EnableMainwindowPopup
+Common/EnableSuperHoundMode
+Common/EraseWindowsAtBandChange
+Common/FT8DecoderEarlyStart
+Common/Filter
+Common/HideFTContestMessages
+Common/HideTelemetryMessages
+Common/Hint
+Common/MaxDistance
+Common/ModeTx
+Common/NCandidateListThinning
+Common/NFT4Depth
+Common/NFT8SWLPasses
+Common/ReportMessagePriority
+Common/SMeterUnits
+Common/ShowHarmonics
+Common/ShowMainWindowTooltips
+Common/ShowMessageCreator
+Common/ShowMyCallMessagesRxWindow
+Common/ShowWantedCallMessagesRxWindow
+Common/SingleShotQSO
+Common/SpotText
+Common/SwitchFilterOff
+Common/UseDxpedMode
+Common/UseRigRXbwInfo
+Configuration/73RR73Marker
+Configuration/Aggressive
+Configuration/AllowSpotsDXSummit
+Configuration/ApplyFiltersToUDPmessages
+Configuration/AutoAGC
+Configuration/CATRequestPower
+Configuration/CATRequestSNR
+Configuration/CallsignFilterList
+Configuration/Content
+Configuration/CountryFilterList
+Configuration/EnableCallsignFilter
+Configuration/EnableContent
+Configuration/EnableCountryFilter
+Configuration/EnableTCPConnection
+Configuration/EnableUDP1adifSending
+Configuration/EnableUDP2adifBroadcast
+Configuration/FMaskDecoding
+Configuration/HarmonicsDecodingDepth
+Configuration/HideFreeMsgs
+Configuration/HideMsgsWith2ndCallAsHash
+Configuration/HideMsgsWithOwnContinent
+Configuration/HideMsgsWithUnknownDXCC
+Configuration/HideTxMessages
+Configuration/NotDecoded
+Configuration/RigPower
+Configuration/RigPower_off
+Configuration/RigShare_ptt
+Configuration/SWLuser
+Configuration/Sched_band_1
+Configuration/Sched_band_2
+Configuration/Sched_band_3
+Configuration/Sched_band_4
+Configuration/Sched_band_5
+Configuration/Sched_hh_1
+Configuration/Sched_hh_2
+Configuration/Sched_hh_3
+Configuration/Sched_hh_4
+Configuration/Sched_hh_5
+Configuration/Sched_mix_1
+Configuration/Sched_mix_2
+Configuration/Sched_mix_3
+Configuration/Sched_mix_4
+Configuration/Sched_mix_5
+Configuration/Sched_mm_1
+Configuration/Sched_mm_2
+Configuration/Sched_mm_3
+Configuration/Sched_mm_4
+Configuration/Sched_mm_5
+Configuration/Scroll
+Configuration/SeqAnswerCQCount
+Configuration/SeqAnswerCQCounterValue
+Configuration/SeqAnswerInCallCount
+Configuration/SeqAnswerInCallCounterValue
+Configuration/SeqHaltTxReplyOther
+Configuration/SeqSentRR7373Count
+Configuration/SeqSentRR7373CounterValue
+Configuration/SeqSentRReportCount
+Configuration/SeqSentRReportCounterValue
+Configuration/ShowCQ73MsgsOnly
+Configuration/ShowCQMsgsOnly
+Configuration/ShowCQRRR73MsgsOnly
+Configuration/StrictDirectionalCQ
+Configuration/TCIIntAudio
+Configuration/TCISR12000Audio
+Configuration/TCI_Audio_buffering
+Configuration/TCPServer
+Configuration/TCPServerPort
+Configuration/TopFrequencyJT65
+Configuration/UDP2Server
+Configuration/UDP2ServerPort
+Configuration/UseSchedBands
+Configuration/WriteDecodedDebugALLTXT
+Configuration/callsignLogFiltering
+Configuration/countryPrefix
+Configuration/gridLogFiltering
+Configuration/nPreampass
+Configuration/nSingleDecodeAttempts
+Configuration/nTrials
+Configuration/nTrialsRxFreqT10
+Configuration/nTrialsT10
+Configuration/preventFalseUDPspots
+Configuration/stateName
+Configuration/timeFromLogFiltering
+MainWindow/ShowWanted
+MainWindow/WantedCallCommaList
+MainWindow/WantedCountryCommaList
+MainWindow/WantedGridCommaList
+MainWindow/WantedPrefixCommaList
+QSYMessageCreator/bandQSY
+QSYMessageCreator/genQSY
+QSYMessageCreator/kHzQSY
+QSYMessageCreator/modeQSY
+QSYMessageCreator/whichTab
+WSPR Band Hopping/phases/1/bands
+WSPR Band Hopping/phases/2/bands
+WSPR Band Hopping/phases/3/bands
+WSPR Band Hopping/phases/4/bands
+WSPR Band Hopping/phases/5/bands
+WSPR Band Hopping/phases/6/bands
+WSPR Band Hopping/phases/size
+WideGraph/Flatten
+WideGraph/Fmin
+WideGraph/Scale
+```

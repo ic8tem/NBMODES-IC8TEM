@@ -1,0 +1,3 @@
+Voce 109 pronta (10/12, 09.55, dopo la scadenza delle 5.30): ramo v109-righe-banda, commit 449a7c87e (da lavoro-locale b9f683a72). Niente push.
+Prove: test_nbm_band_line_fit 20/20; test_displaytext 70/71 (rossa solo callsMeStripFitsNarrowView, già nota). Foto NBMODES-build/v109-shots/prima e dopo (8+8).
+Tocca displaytext.cpp/.h (paintEvent, insertText: proprietà del blocco UserProperty+72), mainwindow.cpp (2 righe dopo il connect di ScrollBarPosition), mainwindow_nbmlayout.cpp (gancio NBM_BAND_DEMO prima di NBM_TXCALLSME_DEMO), tests/unit/common/CMakeLists.txt (dopo test_nbm_jtdx_tx_rows), COMMIT-MANCANTI (1 riga).

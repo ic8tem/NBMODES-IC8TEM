@@ -1,0 +1,2 @@
+export PATH="/c/Users/IC8TEM/Documents/NBMODES-build/hamlib-prefix/bin:/c/Users/IC8TEM/Documents/NBMODES-build/fftw-prefix/bin:/c/msys64/ucrt64/bin:$PATH" QT_QPA_PLATFORM=offscreen
+cd /c/Users/IC8TEM/Documents/NBMODES-build/wsjtx-build-v111 && cmake --build . -j3 > /c/Users/IC8TEM/Documents/NBMODES-build/ctest-v111-build.log 2>&1; nice -n 15 ctest -j3 --timeout 600 > /c/Users/IC8TEM/Documents/NBMODES-build/ctest-v111.log 2>&1; nice -n 15 ctest -j2 --rerun-failed --timeout 900 > /c/Users/IC8TEM/Documents/NBMODES-build/ctest-v111-rerun.log 2>&1

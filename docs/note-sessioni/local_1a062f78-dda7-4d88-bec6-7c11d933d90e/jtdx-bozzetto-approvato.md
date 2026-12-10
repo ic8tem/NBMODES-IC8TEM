@@ -1,0 +1,2 @@
+Bozzetto JTDX approvato da IC8TEM l'8/12: docs/bozzetti/JTDX-approvato.html (+ .png 1600x1040, -1366.png). Tabella widget NBMODES / cosa manca dentro l'HTML. Pallino+paese dopo 45 caratteri, Attivita di banda larga 49ch. Nessun commit.
+- Decisione IC8TEM 8/12: messaggi oltre 45 caratteri NON vanno a capo e non si tagliano: continuano sullo stesso rigo, pallino e paese slittano a destra solo per quella riga.

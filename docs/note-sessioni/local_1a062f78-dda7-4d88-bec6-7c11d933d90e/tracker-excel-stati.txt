@@ -1,0 +1,2 @@
+{"77": ("Unita (e00a869d2, fec2ee42b), provata in laytest 1600x1040 e 1366x768", 70),
+ "23": ("Unita (2b414aac7), banco: vere grigie 0-0,7%, rumore grigio 89-94%", 60)}

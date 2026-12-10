@@ -10,3 +10,8 @@ Ramo `v115-applica-5` (da rel172), 10/12. Build `wsjtx-build-v115`, script `buil
 - Il criterio della finestra (`wide::channelInBand`) è provato uguale a `IqChannel::inBand` (la prova linka `lib/nbm_iqchan.cpp`).
 - Le stringhe dell'avviso stanno in `NbmWideModes.hpp` con `QCoreApplication::translate("nbm::WideWatch", …)` non letterale: lupdate non le trova, sono messe a mano in `wsjtx_it.ts`.
 - Con la lista di serie (14 frequenze su 7 bande) e un SDR a 192 kS/s l'avviso elenca quasi tutti i canali: è giusto, non è un difetto.
+
+## Stato 10/12 (INTERROTTO, commit 9fc37a677)
+- Codice e prova scritti e committati; test_nbm_wide_modes 15/15 compilato a mano con g++.
+- Build `wsjtx-build-v115` fermata al 79% (`bash build-v115.sh` la riprende, -j 1): NbmSdrInput, NbmWideWatch, mainwindow_nbmlayout non ancora compilati.
+- Mancano: compilazione completa, ctest (WSJT_ENABLE_TESTS=ON c'è già nello script), prova a vista con `avvia-prova.sh wsjtx-build-v115 --test-mode --rig-name=prova-v115`, prova con un SDR vero.

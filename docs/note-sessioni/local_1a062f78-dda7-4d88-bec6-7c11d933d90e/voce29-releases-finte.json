@@ -1,0 +1,7 @@
+[
+ {"tag_name":"v1.5.2","draft":false,"prerelease":false,"assets":[{"name":"NBMODES-IC8TEM-1.5.2.nbmpkg","url":"https://example.invalid/a/1.5.2","digest":"sha256:00"}]},
+ {"tag_name":"v1.6.0-rc1","draft":true,"prerelease":false,"assets":[{"name":"NBMODES-IC8TEM-1.6.0-rc1.nbmpkg","url":"https://example.invalid/a/rc1","digest":"sha256:00"}]},
+ {"tag_name":"v1.6.0-dev2","draft":false,"prerelease":true,"assets":[{"name":"NBMODES-IC8TEM-1.6.0-dev2.nbmpkg","url":"https://example.invalid/a/dev2","digest":"sha256:00"}]},
+ {"tag_name":"v1.6.0-dev3","draft":true,"prerelease":false,"assets":[{"name":"NBMODES-IC8TEM-1.6.0-dev3.nbmpkg","url":"https://example.invalid/a/dev3","digest":"sha256:00"}]},
+ {"tag_name":"v1.6.0-dev1","draft":false,"prerelease":true,"assets":[{"name":"NBMODES-IC8TEM-1.6.0-dev1.nbmpkg","url":"https://example.invalid/a/dev1","digest":"sha256:00"}]}
+]
