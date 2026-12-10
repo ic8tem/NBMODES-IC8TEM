@@ -2435,6 +2435,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               connect (m_nbmHuntDlg.data (), &nbm::HuntDialog::changed, this, [this] {
                   m_nbmHunt.save (m_settings);
                   nbmHuntUpdate ();
+                  nbmWaitPounceSync ();   // voce 133: la voce di menu «rispondi a tutti» segue la finestra
                 });
             }
           m_nbmHuntDlg->show ();
@@ -5856,7 +5857,7 @@ void MainWindow::nbmBuildCompact ()
       // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina, che in questa vista non si vede)
       auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
       nbm::wp::addOperating (menu, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
-                                    nbmGridAction ()});
+                                    nbmAnswerAllAction (), nbmGridAction ()});   // voce 133: rispondi a tutti
       menu->addSeparator ();
       if (auto * mb = menuBar ())
         for (auto * a : mb->actions ())
@@ -13976,7 +13977,7 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
   if (msg.startsWith (QStringLiteral ("CQ "))) {m_nbmHuntCands.push_back (d); return;}
   // 1/12: chi mi chiama (risposta al mio CQ: locatore o rapporto, non la chiusura di un QSO)
   auto const w = msg.split (' ', Qt::SkipEmptyParts);
-  if (m_nbmHunt.answerCallers && w.size () >= 2 && w[0] == m_config.my_callsign ()
+  if ((m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers) && w.size () >= 2 && w[0] == m_config.my_callsign ()
       && !(w.size () >= 3 && (w[2] == QLatin1String ("73") || w[2] == QLatin1String ("RR73") || w[2] == QLatin1String ("RRR"))))
     {
       // 1/12 (registro del mattino: JH5HDA chiamava insieme a US1VAA e dopo il QSO era dimenticato):
@@ -14190,7 +14191,8 @@ void MainWindow::nbmHuntComplete ()
   bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
   std::vector<DecodedText> cands;   // vive fino alla scelta (best punta qui)
-  if (answerCq || m_nbmHunt.answerCallers)
+  bool const answerCallers = m_nbmHunt.answerCallers || m_nbmHunt.answerAllCallers;   // voce 133
+  if (answerCq || answerCallers)
     {
       cands = m_nbmHuntCands;
       {
@@ -14208,7 +14210,7 @@ void MainWindow::nbmHuntComplete ()
       for (auto const& d : cands)
         {
           bool const callsMe = !d.message ().startsWith (QStringLiteral ("CQ "));
-          if (callsMe ? !m_nbmHunt.answerCallers : !answerCq) continue;
+          if (callsMe ? !answerCallers : !answerCq) continue;
           auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
           if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) continue;
           // IC8TEM-Claude (4/12, revisione): un bersaglio appena lasciato non si richiama per 10 minuti
@@ -14318,7 +14320,8 @@ void MainWindow::nbmHuntUpdate ()
   if (m_nbmHunt.newDxcc) crit << tr ("new DXCC");
   if (m_nbmHunt.newGridBand) crit << tr ("new grid/band");
   if (m_nbmHunt.farthest) crit << tr ("farthest");
-  if (m_nbmHunt.answerCallers) crit.prepend (tr ("who calls me"));
+  if (m_nbmHunt.answerAllCallers) crit.prepend (tr ("everyone who calls me"));   // voce 133
+  else if (m_nbmHunt.answerCallers) crit.prepend (tr ("who calls me"));
   parts << tr ("next criterion: %1 on %2").arg (crit.isEmpty () ? tr ("priority queue only") : crit.join (", "), m_currentBandPeriod);
   parts << tr ("QSOs in this session %1 / %2").arg (m_nbmHuntQsos).arg (m_nbmHunt.qsoLimit);
   if (m_nbmHunt.autoCq) parts << tr ("Auto CQ %1/%2").arg (m_nbmHuntCq).arg (m_nbmHunt.autoCqTimes);

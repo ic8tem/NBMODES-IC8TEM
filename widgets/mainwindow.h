@@ -1644,6 +1644,10 @@ private:
   void nbmWaitPounceTestHook ();
   QAction * nbmWaitPounceAction ();
   QAction * nbmGridAction ();
+  // IC8TEM-Claude (10/12, voce 133): al mio CQ si risponde anche ai gia' a log (spunta in Caccia W&P+ ⚙ e nel menu)
+  bool nbmAnswerAllCaller (DecodedText const&) const;
+  QAction * nbmAnswerAllAction ();
+  void nbmAnswerAllSet (bool on);
   QToolButton * nbmWaitPounceButton (QWidget * parent, QString const& name);
   QToolButton * nbmGridButton (QWidget * parent, QString const& name, QString const& text = QString {});
   void nbmArrangeTxGrid ();

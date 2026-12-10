@@ -11,12 +11,16 @@
 #include "Logger.hpp"
 #include "NbmWaitPounce.hpp"
 #include "Decoder/decodedtext.h"
+#include "AutoRespondPeriod.hpp"
+#include "NbmHunt.hpp"
 #include <QActionGroup>
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QSignalBlocker>
 #include <QPushButton>
+#include <QScopedValueRollback>
+#include <QSettings>
 #include <QStatusBar>
 #include <QContextMenuEvent>
 #include <QDateTime>
@@ -128,6 +132,12 @@ void MainWindow::nbmWaitPounceSync ()
           QSignalBlocker k {m.data ()};
           m->setChecked (b->isChecked ());
         }
+  // voce 133: la spunta «rispondi a tutti» segue l'impostazione (cambiata anche dalla finestra ⚙ di Caccia W&P+)
+  if (auto * all = findChild<QAction *> (QStringLiteral ("nbmActWpAnswerAll")); all && all->isChecked () != m_nbmHunt.answerAllCallers)
+    {
+      QSignalBlocker k {all};
+      all->setChecked (m_nbmHunt.answerAllCallers);
+    }
   auto const tip = enabled
                  ? tr ("Wait and Pounce: arm, and the station chosen by «CQ:» among those calling CQ is called "
                        "(in WSJT-X: right click on Enable Tx)")
@@ -151,6 +161,46 @@ QAction * MainWindow::nbmWaitPounceAction ()
   auto * t = new QTimer {a};
   connect (t, &QTimer::timeout, this, [this] {nbmWaitPounceSync ();});
   t->start (400);
+  return a;
+}
+
+// IC8TEM-Claude (10/12, voce 133, IC8TEM: «se il wait and pounce fa cq, poi le risposte arrivano da stazioni gia' a log
+// o su stessa banda o altre bande: serve rispondere a tutti: mi metti tickbox»). Risposta al mio CQ: l'ultima mia TX era
+// un CQ (m_bCallingCQ, messo a ogni inizio TX) e la riga e' diretta a me con locatore o rapporto.
+bool MainWindow::nbmAnswerAllCaller (DecodedText const& d) const
+{
+  if (!m_nbmHunt.answerAllCallers || !m_bCallingCQ) return false;
+  return nbm::wp::exemptFromWorkedFilters (m_nbmHunt.answerAllCallers,
+                                           isDirectAutoRespondCandidate (d, m_config.my_callsign ()));
+}
+
+void MainWindow::nbmAnswerAllSet (bool on)
+{
+  if (m_nbmHunt.answerAllCallers == on) return;
+  m_nbmHunt.answerAllCallers = on;
+  m_nbmHunt.save (m_settings);
+  if (m_nbmHuntDlg)
+    if (auto * b = m_nbmHuntDlg->findChild<QCheckBox *> (QStringLiteral ("nbmHuntAnswerAll")); b && b->isChecked () != on)
+      {
+        QSignalBlocker k {b};
+        b->setChecked (on);
+      }
+  LOG_INFO ("W&P rispondi a tutti al mio CQ (anche gia' a log): " << (on ? "acceso" : "spento"));
+  nbmHuntUpdate ();
+  nbmWaitPounceSync ();
+}
+
+QAction * MainWindow::nbmAnswerAllAction ()
+{
+  if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActWpAnswerAll"))) return a;
+  auto * a = new QAction {tr ("When I call CQ, answer everyone (also already in the log, on this or other bands)"), this};
+  a->setObjectName (QStringLiteral ("nbmActWpAnswerAll"));
+  a->setCheckable (true);
+  a->setChecked (m_nbmHunt.answerAllCallers);
+  a->setToolTip (tr ("Replies to my CQ are answered even from stations already in the log, on this band or on other bands "
+                     "(the hide/ignore worked-before filters do not drop them). Hunting the CQs of others does not change. "
+                     "Same option as in the Hunt W&P+ options (⚙)."));
+  connect (a, &QAction::toggled, this, [this] (bool on) {nbmAnswerAllSet (on);});
   return a;
 }
 
@@ -220,6 +270,8 @@ void MainWindow::nbmWaitPounceSetup ()
         });
       if (m_nbmFt8Menu) m_nbmFt8Menu->addMenu (sub);
     }
+  // voce 133: «rispondi a tutti» (spunta della finestra ⚙ di Caccia W&P+) anche in Accessori › FT8/FT4 e nel ☰
+  if (auto * all = nbmAnswerAllAction (); m_nbmFt8Menu && !m_nbmFt8Menu->actions ().contains (all)) m_nbmFt8Menu->addAction (all);
   if (m_nbmWinMenu && !m_nbmWinMenu->actions ().contains (grid)) m_nbmWinMenu->addAction (grid);
   // voce 99, verifica del menu: impostazioni che stavano solo nella scheda a destra della vista normale (nascosta nelle
   // viste compatta, MSHV e JTDX) diventano anche voci con spunta. La voce comanda la casella (stessa strada: impostazione,
@@ -292,6 +344,69 @@ void MainWindow::nbmWaitPounceSetup ()
 // pulsanti e menu dopo un clic; poi tutto spento come prima
 void MainWindow::nbmWaitPounceTestHook ()
 {
+  // voce 133: prova a vista della spunta «rispondi a tutti» (solo --test-mode e NBM_TEST_GUI). A 8 s apre la finestra ⚙
+  // di Caccia W&P+ (foto NBM_WP133_PNG), guarda la voce nel menu Accessori › FT8/FT4 e nel ☰ (foto del ☰ in
+  // NBM_WP133_PNG-menu.png), accende e spegne dal menu e controlla finestra, impostazione e decisione su una risposta
+  // finta al mio CQ. Niente TX: m_bCallingCQ si mette solo per la prova e si rimette com'era. Esito in NBM_WP133.
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WP133"))
+    QTimer::singleShot (8000, this, [this] {
+        QStringList out;
+        int errors = 0;
+        auto put = [&out, &errors] (bool ok, QString const& what) {
+            out << QString {"%1 %2"}.arg (ok ? "OK    " : "ERRORE", what);
+            if (!ok) ++errors;
+          };
+        auto const png = qEnvironmentVariable ("NBM_WP133_PNG");
+        auto * all = nbmAnswerAllAction ();
+        bool const was = m_nbmHunt.answerAllCallers;
+        put (!was, QString {"spenta di serie (impostazione %1)"}.arg (was));
+        put (m_nbmFt8Menu && m_nbmFt8Menu->actions ().contains (all), "voce in Accessori › FT8/FT4");
+        QMenu * burger = nullptr;
+        if (auto * b = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"))) burger = b->menu ();
+        if (burger)
+          {
+            Q_EMIT burger->aboutToShow ();
+            put (burger->actions ().contains (all), "voce nel menu ☰ (In aria)");
+            if (!png.isEmpty ()) {burger->adjustSize (); burger->grab ().save (png + QStringLiteral ("-menu.png"));}
+          }
+        else put (false, "menu ☰ non trovato");
+        if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->click ();
+        QCheckBox * box = m_nbmHuntDlg ? m_nbmHuntDlg->findChild<QCheckBox *> (QStringLiteral ("nbmHuntAnswerAll")) : nullptr;
+        put (box, QString {"spunta nella finestra ⚙ di Caccia W&P+: «%1»"}.arg (box ? box->text () : QString {}));
+        all->trigger ();   // acceso dal menu
+        put (m_nbmHunt.answerAllCallers && box && box->isChecked ()
+             && m_settings->value ("NBM/Hunt/AnswerAllCallers").toBool (), "acceso dal menu: finestra e impostazione seguono");
+        QApplication::processEvents ();
+        if (m_nbmHuntDlg && !png.isEmpty ()) m_nbmHuntDlg->grab ().save (png);
+        {
+          QScopedValueRollback<bool> cq {m_bCallingCQ, true};
+          auto const me = m_config.my_callsign ();
+          DecodedText const reply {QStringLiteral ("120015 -12  0.2 1234 ~  %1 DL1ABC JO62").arg (me)};
+          DecodedText const rr73 {QStringLiteral ("120015 -12  0.2 1234 ~  %1 DL1ABC RR73").arg (me)};
+          DecodedText const other {QStringLiteral ("120015 -12  0.2 1234 ~  CQ DL1ABC JO62")};
+          put (me.isEmpty () || nbmAnswerAllCaller (reply), QString {"acceso: risposta «%1 DL1ABC JO62» al mio CQ esente dai filtri gia' a log"}.arg (me));
+          put (!nbmAnswerAllCaller (rr73), "acceso: RR73 non e' una risposta al CQ");
+          put (!nbmAnswerAllCaller (other), "acceso: il CQ di un altro non cambia");
+          {
+            QScopedValueRollback<bool> nocq {m_bCallingCQ, false};
+            put (!nbmAnswerAllCaller (reply), "acceso ma ultima TX non CQ: non esente");
+          }
+          if (box) box->setChecked (false); else nbmAnswerAllSet (false);   // spento dalla finestra
+          put (!m_nbmHunt.answerAllCallers && !all->isChecked () && !nbmAnswerAllCaller (reply),
+               "spento dalla finestra: voce di menu e decisione seguono (come prima)");
+        }
+        nbmAnswerAllSet (was);
+        if (m_nbmHuntDlg) m_nbmHuntDlg->close ();
+        out << QString {"esito: %1"}.arg (errors ? QString {"%1 ERRORI"}.arg (errors) : QStringLiteral ("tutto OK"));
+        QFile f {qEnvironmentVariable ("NBM_WP133")};
+        if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+          {
+            QTextStream ts {&f};
+            ts.setCodec ("UTF-8");
+            for (auto const& l : out) ts << l << '\n';
+          }
+        LOG_INFO ("Prova voce 133 (rispondi a tutti) scritta: " << errors << " errori");
+      });
   // voce 101 (collaudo): W&P con un WAV vero (NBM_TEST_WAVSTART, mainwindow_nbmlayout.cpp). Solo --test-mode con
   // NBM_TEST_NO_TX: a 8 s «CQ:» = Primo e W&P acceso dal pulsante; poi si guarda ogni secondo, per 120 s, se W&P ha
   // scelto un CQ del WAV (DX nella casella, Abilita TX acceso; W&P resta acceso fino a fine QSO, come in WSJT-X).
