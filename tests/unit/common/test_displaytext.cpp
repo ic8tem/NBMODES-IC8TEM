@@ -654,6 +654,101 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (10/12, voce 132, IC8TEM 1.7.0): righe di Attivita' di banda piu' larghe del pannello. Dopo righe
+  // nuove, un nuovo periodo e un'evidenza la barra orizzontale torna a sinistra (ora e dB si vedono), e la striscia
+  // «mi chiamano», figlia della vista, non scorre con il testo.
+  void bandActivityStaysScrolledLeft ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    display.resize (260, 160);
+    display.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&display));
+    auto * h = display.horizontalScrollBar ();
+    auto const longLine = [] (int i) {
+        return QString {"0658%1 -15  0.2 1782 ~  CQ IU8PYW JN71 lunghissima riga di prova %2"}
+          .arg (i % 60, 2, 10, QLatin1Char {'0'}).arg (QString (40, QLatin1Char {'x'}));
+      };
+    for (int i = 0; i < 30; ++i) display.insertText (longLine (i));
+    QApplication::processEvents ();
+    QVERIFY (h->maximum () > 0);   // le righe sono piu' larghe del pannello
+    QCOMPARE (h->value (), 0);
+
+    // la vista spostata a destra (barra trascinata, rotella orizzontale, selezione): la riga nuova la riporta a sinistra
+    h->setValue (h->maximum ());
+    QVERIFY (h->value () > 0);
+    display.insertText (longLine (31));
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+
+    // anche con la vista ferma in alto (non «in diretta»)
+    display.verticalScrollBar ()->triggerAction (QAbstractSlider::SliderToMinimum);
+    QApplication::processEvents ();
+    h->setValue (h->maximum ());
+    display.insertText (longLine (32));
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+    display.scrollToLiveActivity ();
+
+    // nuovo periodo (separatore «------ 2026-12-10 ...») e riga decodificata
+    h->setValue (h->maximum ());
+    display.new_period ();
+    display.insertLineSpacer ("------ 2026-12-10 - 06:58:15 UTC - 15m - FT8 ------");
+    QVERIFY (display.displayDecodedText (DecodedText {"065815 -15  0.2 1782 ~  CQ IU8PYW JN71"},
+                                         "W1AAA", "FT8", true, logbook, "15m"));
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+    QVERIFY (display.document ()->lastBlock ().text ().startsWith ("0658"));
+
+    // evidenza / ricerca di un nominativo
+    h->setValue (h->maximum ());
+    display.highlight_callsign ("IU8PYW", QColor {Qt::yellow}, QColor {}, false);
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+
+    // clic vicino al bordo destro e selezione trascinata verso destra
+    QPoint const edge {display.viewport ()->width () - 2, 20};
+    sendMouseEvent (display, QEvent::MouseButtonPress, edge, Qt::LeftButton, Qt::LeftButton);
+    QCOMPARE (h->value (), 0);
+    h->setValue (h->maximum ());   // come lo scorrimento automatico della selezione
+    sendMouseEvent (display, QEvent::MouseButtonRelease, edge, Qt::LeftButton, Qt::NoButton);
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+    QTest::qWait (QApplication::doubleClickInterval () + 50);
+
+    // la striscia «mi chiamano» resta al suo posto anche con la vista spostata
+    QVERIFY (display.displayDecodedText (DecodedText {"065830 -10  0.3  815 ~  W1AAA R9WXK KO85"},
+                                         "W1AAA", "FT8", true, logbook, "15m"));
+    for (int i = 0; i < 30; ++i) display.insertText (longLine (i));
+    QApplication::processEvents ();
+    auto const * strip = display.nbmCallsMeStrip ();
+    QVERIFY (strip->isVisible ());
+    int const stripLeft = strip->geometry ().left ();
+    h->setValue (h->maximum ());
+    QApplication::processEvents ();
+    QVERIFY (h->value () > 0);
+    QCOMPARE (strip->geometry ().left (), stripLeft);
+    QVERIFY (strip->geometry ().left () >= 0);
+
+    // con il taglio «…» della voce 109 (come nel programma) la barra non si sposta proprio
+    display.setNbmElideLines (true);
+    QCOMPARE (h->value (), 0);
+    h->setValue (h->maximum ());
+    QCOMPARE (h->value (), 0);
+    display.insertText (longLine (33));
+    QApplication::processEvents ();
+    QCOMPARE (h->value (), 0);
+    QCOMPARE (strip->geometry ().left (), stripLeft);
+    style = nbm::WorkedStyle {};
+  }
+
   // voce 8: con «solo CQ» la riga a me non si scrive ma va nella striscia; la finestra Frequenza Rx non ha striscia
   // IC8TEM-Claude (9/12, voce 8): Attivita' di banda stretta (1366): la striscia non taglia il messaggio a destra
   void callsMeStripFitsNarrowView ()

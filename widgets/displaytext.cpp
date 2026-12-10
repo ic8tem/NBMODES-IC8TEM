@@ -182,8 +182,18 @@ DisplayText::DisplayText(QWidget *parent)
   connect (verticalScrollBar (), &QScrollBar::rangeChanged, this, &DisplayText::scrollRangeChanged);
   // voce 109: con le righe tagliate niente scorrimento orizzontale (prima una riga lunga spostava la vista a destra e
   // l'inizio delle righe, ora e pallino, spariva)
+  // IC8TEM-Claude (10/12, voce 132): QTextEdit::scrollContentsBy fa viewport ()->scroll (dx, dy), che sposta anche i
+  // figli della vista. Con la barra orizzontale non a zero la striscia «mi chiamano» (cornice rossa) e il pulsante
+  // «torna alle decodifiche» restavano spostati a sinistra: due linee fuori posto sopra e sotto una riga. Si rimettono
+  // al loro posto anche quando cambia lo scorrimento orizzontale (senza il taglio della voce 109 la barra si puo'
+  // ancora trascinare).
   connect (horizontalScrollBar (), &QScrollBar::valueChanged, this, [this] (int v) {
-      if (m_nbmElide && v != 0) horizontalScrollBar ()->setValue (0);
+      if (m_nbmElide && v != 0)
+        {
+          horizontalScrollBar ()->setValue (0);   // richiama questo stesso collegamento con 0
+          return;
+        }
+      updateReturnToLiveButton ();
     });
 
   // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima, solo quando la riga non si vede
@@ -676,6 +686,7 @@ void DisplayText::setContentFont(QFont const& font)
           live_scroll_position_ = vertical_scroll_bar->maximum ();
         }
     }
+  nbmScrollLeft ();
   updateReturnToLiveButton ();
 }
 
@@ -750,6 +761,14 @@ void DisplayText::mousePressEvent (QMouseEvent * event)
 {
   captureClick (event);
   QTextEdit::mousePressEvent (event);
+  nbmScrollLeft ();   // voce 132: il cursore messo vicino al bordo destro faceva scorrere la vista
+}
+
+// voce 132: anche la selezione trascinata verso destra fa scorrere la vista; al rilascio torna a sinistra
+void DisplayText::mouseReleaseEvent (QMouseEvent * event)
+{
+  QTextEdit::mouseReleaseEvent (event);
+  nbmScrollLeft ();
 }
 
 void DisplayText::mouseDoubleClickEvent (QMouseEvent * event)
@@ -772,6 +791,7 @@ void DisplayText::mouseDoubleClickEvent (QMouseEvent * event)
   click_state_ = ClickState::None;
   auto const token = pressed_token_;
   Q_EMIT selectCallsign (line, word, event->modifiers (), token);
+  nbmScrollLeft ();   // voce 132: la selezione della parola poteva portare la vista a destra
 }
 
 void DisplayText::insertLineSpacer(QString const& line)
@@ -1043,7 +1063,19 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     {
       live_scroll_position_ = vertical_scroll_bar->maximum ();
     }
+  nbmScrollLeft ();
   updateReturnToLiveButton ();
+}
+
+// IC8TEM-Claude (10/12, voce 132, IC8TEM 1.7.0: righe di Attivita' di banda «partite da meta'», senza ora e dB, e
+// separatore «26-12-10 ...»): la vista resta sempre a sinistra. Prima solo le righe nuove con la vista «in diretta»
+// la riportavano a sinistra (ensureCursorVisible sull'inizio riga); con la vista ferma in alto, dopo un doppio clic
+// su un nominativo vicino al bordo destro o con la rotella orizzontale restava spostata. Le righe lunghe si tagliano
+// a destra, mai a sinistra.
+void DisplayText::nbmScrollLeft ()
+{
+  auto * h = horizontalScrollBar ();
+  if (h->value () != h->minimum ()) h->setValue (h->minimum ());
 }
 
 void DisplayText::extend_vertical_scrollbar (int min, int max)
@@ -1117,6 +1149,7 @@ void DisplayText::new_period ()
       vertical_scroll_bar->setValue (vertical_scroll_bar->value ()
                                      + cursorRect (view_anchor).top () - anchor_offset);
     }
+  nbmScrollLeft ();
   updateReturnToLiveButton ();
 }
 
@@ -2051,6 +2084,7 @@ void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
         }
     }
   setCurrentCharFormat (old_format);
+  nbmScrollLeft ();   // voce 132: dopo ricerche ed evidenze la vista resta a sinistra
 }
 
 void DisplayText::AudioAlerts()
