@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 135 (10/12 sera): collaudo in aria RX/TX guidato, build a parte
+
+Ramo `v135-collaudo-in-aria` (da v1.7.2), **non da unire nella versione normale per forza**: il codice sta tutto sotto l’opzione CMake `NBM_COLLAUDO_ARIA` (la build normale compila la finestra ma non la usa). Installatore `NBMODES-COLLAUDO-ARIA-1.7.2-collaudo-aria-windows-x64-setup.exe` (in `installer\`, SHA-256 491ddab1d34004b87ae81c6c7cae8ad8a72445a84f2862e64d0d042b9e99c47e; si installa accanto a NBMODES-IC8TEM, impostazioni e dati suoi). Una finestra, 25 passi per IC-7300 + microHAM USB Interface III (CAT dal router, PTT RTS, audio microHAM, USB-D/DATA MOD ACC; per 40/30/20/15/10 m ricezione FT8, Accorda a bassa e ad alta potenza, QSO facoltativo; FT4 su 40 e 20 m), valutazione automatica ogni 3 s (stato CAT, potenza/ROS/ALC, ALL.TXT, ADIF, livello dei WAV), righe INIZIO/FINE nel registro verboso, «Salva tutto» a finestra aperta, zip per Claude in `DocumentiNBMODES-COLLAUDO-ARIA` (rapporto, registro e ALL.TXT della sessione, WAV, ini senza credenziali, ADIF del collaudo, dati del PC). Non comanda la radio e non trasmette. Prova `test_nbm_air_checkup` 16/16, foto in `NBMODES-build/v135-shots`. Guida: `docs/COLLAUDO-IN-ARIA.md`. Da fare: il collaudo vero di IC8TEM e l’analisi dello zip.
+
 ## Dopo la 1.7.0 (9/12 sera): stato per ripartire
 
 **1.7.0 consegnata** alle 15.49: `installer/NBMODES-IC8TEM-1.7.0-windows-x64-setup.exe`, SHA-256 d7adae29aaa5bb60c3c7774a5b12dc18d54b769feeaebde66150a51572311faa, sorgente lavoro-locale e134a447c (con la correzione 13 cm per IU8RYQ). Prove: 220/225; le 5 rosse (frequency_editors, operating_band, displaytext::callsMeStripFitsNarrowView, compact_controls e _scaled) lo erano già prima (virgola italiana, font in offscreen).
