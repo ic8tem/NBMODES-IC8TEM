@@ -1,5 +1,15 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## 1.7.2 consegnata (10/12 sera)
+
+- **Release v1.7.2** su GitHub: https://github.com/ic8tem/NBMODES-IC8TEM/releases/tag/v1.7.2, dall etichetta `v1.7.2` (1ec27ba4d, ramo `rel172`).
+- Windows: `installer/NBMODES-IC8TEM-1.7.2-windows-x64-setup.exe`, SHA-256 1d4a77849b776acb434d7ae8133d69c75af58f3c99a5a9adc0904cf2130517b3.
+- Linux x86_64 (prima volta, non provato su una macchina Linux vera), dal ramo `linux-pacchetti` (58f89bc45 = v1.7.2 + `.github/workflows/nbmodes-linux.yml`, Ubuntu 22.04, Qt 5.15, Hamlib 4.7), copie in `installer/linux-1.7.2/`:
+  - `NBMODES-IC8TEM-1.7.2-x86_64.AppImage`, SHA-256 88fec650f400ddf6a9c3bc1fb64c941780c90829f121a15cbb4f99dfccf01467;
+  - `nbmodes-ic8tem_1.7.2_amd64.deb`, SHA-256 e0746ce9cf954256573c54f66ff4f48d006c9c02abbbe7aa439ae75ee08e5628.
+- Prove: 968, al primo giro 8 rosse, al secondo giro (-j 1) verdi tranne 4. Le 4 (`test_configuration_dialog_layout` e _fusion/_scaled, `test_configuration_udp_destinations`) erano rosse solo perche' `prove-172.sh` esportava `QT_QPA_FONTDIR=C:/Windows/Fonts` a tutto ctest: Helvetica di offscreen ricade sul primo carattere installato (AcadEref di AutoCAD), 'X' ~36 px. Senza la variabile 4/4 verdi (`ctest-172-senza-fontdir.log`); codice delle Impostazioni identico alla 1.7.1. **QT_QPA_FONTDIR solo alle prove che lo dichiarano in CMake, mai in globale.**
+- Rami nuovi pronti, non uniti: `v112-ft8-activity` e13cf00cf, `v114-mio-continente` 1df31e9b4, `v118-striscia-istanza` 3b7d8763d.
+
 ## Dopo la 1.7.0 (9/12 sera): stato per ripartire
 
 **1.7.0 consegnata** alle 15.49: `installer/NBMODES-IC8TEM-1.7.0-windows-x64-setup.exe`, SHA-256 d7adae29aaa5bb60c3c7774a5b12dc18d54b769feeaebde66150a51572311faa, sorgente lavoro-locale e134a447c (con la correzione 13 cm per IU8RYQ). Prove: 220/225; le 5 rosse (frequency_editors, operating_band, displaytext::callsMeStripFitsNarrowView, compact_controls e _scaled) lo erano già prima (virgola italiana, font in offscreen).
