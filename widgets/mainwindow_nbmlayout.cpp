@@ -215,6 +215,7 @@
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
+#include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
 
 // IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): fascia in alto della vista compatta che si adatta alla larghezza
 // (spazi, scritta corta, poi «nessuna radio» e livello che cedono): widgets/NbmCompactBarFit.hpp
@@ -3393,8 +3394,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbmActivityRefresh ();
     makeCardCollapsible (l, ft8Title, m_settings, "ft8activity");
     m_nbmActCard = c;                                   // #19
-    m_nbmActActive = m_settings->value ("NBM/Activity/On", false).toBool ();
-    c->setVisible (m_nbmActActive);                     // visibile solo quando l'Attivita' FT8 e' accesa
+    // IC8TEM-Claude (10/12, voce 112): la scheda segue l'unico comando «FT8 Activity» (nbmSetFt8Activity,
+    // nbmFt8ActivityAuto); parte nascosta, la accende l'avvio del comando poco piu' sotto
+    m_nbmActActive = false;
+    c->setVisible (false);                              // visibile solo quando l'Attivita' FT8 e' accesa
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   asideLayout->addStretch (1);
@@ -3676,32 +3679,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmFt8Activity->setCheckable (true);
     m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
     m_nbmFt8Menu->addAction (m_nbmFt8Activity);   // menù FT8/FT4 (prima in Strumenti)
+    // solo «triggered» (clic dell'operatore): i cambi fatti dal programma passano da nbmSetFt8Activity o
+    // nbmFt8ActivityOffForEvening, che spostano la spunta con QSignalBlocker e non fanno ripartire niente
     connect (m_nbmFt8Activity, &QAction::triggered, this, [this] (bool on) {nbmSetFt8Activity (on, true);});
-    // IC8TEM-Claude (6/12, audit 3/12 IC8TEM: «portare l'auto-mercoledi' anche sul toggle
-    // comportamentale»): fuori dal mercoledi' il comando vero (1 slot, gia' lavorato dalla serata)
-    // resta spento per oggi, senza salvare: il prossimo mercoledi' riparte da solo. Il popup lo da'
-    // il tabellone (nbmSetupAircraft, che ha la stessa chiave accesa), qui solo il registro.
-    // IC8TEM-Claude (6/12, revisione): senza la sua voce di menu il tabellone non si spegnerebbe piu' da solo:
-    // all'avvio segue il comando vero
-    if (!m_settings->value ("NBM/Ft8Activity", false).toBool () && m_settings->value ("NBM/Activity/On", false).toBool ())
-      {
-        m_settings->setValue ("NBM/Activity/On", false);
-        m_nbmActActive = false;
-        if (m_nbmActCard) m_nbmActCard->setVisible (false);
-      }
-    if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
-      {
-        if (QDateTime::currentDateTimeUtc ().date ().dayOfWeek () != nbmActivityDay () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
-          {
-            nbm::setWorkedCutoffUtc ({});
-            LOG_INFO ("FT8 Activity (comando): oggi non e' mercoledi', spenta per oggi senza salvare");
-          }
-        else
-          {
-            m_nbmFt8Activity->setChecked (true);
-            nbmSetFt8Activity (true, false);
-          }
-      }
+    // IC8TEM-Claude (10/12, voce 112): un solo comando. La vecchia voce nascosta del tabellone (chiave
+    // NBM/Activity/On, creata in nbmSetupAircraft con un suo auto-mercoledi') non c'e' piu': tabellone, scheda,
+    // 1 slot del Multi Answer e gia' lavorato dalla serata seguono tutti questo comando. La chiave vecchia non si
+    // legge piu' (si scrive ancora come copia per chi torna a una versione precedente).
+    nbmFt8ActivityAuto (true);
   }
 
   // R4: ROS massimo e ALC coordinato col volume (menu Strumenti)
@@ -9851,20 +9836,110 @@ QString MainWindow::nbmVerifyCall3 () const
     .arg (entries).arg (badCall).arg (badGrid).arg (noGrid).arg (dupes);
 }
 
+// IC8TEM-Claude (10/12, voce 112): ora UTC usata dall'auto-mercoledi' e dalla fine orario. In modalita' di prova
+// (--test-mode) NBM_FT8ACT_NOW=<data e ora ISO UTC> la finge, per provare mercoledi' e giovedi' a qualsiasi ora.
+QDateTime MainWindow::nbmFt8ActivityNow () const
+{
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_FT8ACT_NOW"))
+    {
+      auto t = QDateTime::fromString (qEnvironmentVariable ("NBM_FT8ACT_NOW"), Qt::ISODate);
+      if (t.isValid ()) {t.setTimeSpec (Qt::UTC); return t;}
+    }
+  return QDateTime::currentDateTimeUtc ();
+}
+
+QDate MainWindow::nbmFt8ActivityEvening () const
+{
+  // le foto di prova (NBM_TEST_GUI) senza data finta trattano oggi come serata, come prima della voce 112
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !qEnvironmentVariableIsSet ("NBM_FT8ACT_NOW"))
+    return nbmFt8ActivityNow ().date ();
+  return nbm::ft8activity::eveningDate (nbmFt8ActivityNow (), nbmActivityDay (),
+                                        QTime::fromString (m_settings->value ("NBM/Activity/StartUtc", "17:00").toString (), "HH:mm"),
+                                        QTime::fromString (m_settings->value ("NBM/Activity/EndUtc", "21:00").toString (), "HH:mm"));
+}
+
+// IC8TEM-Claude (10/12, voce 112): auto-mercoledi' sull'unico comando. All'avvio e ogni minuto (timer in
+// nbmSetupAircraft): se l'operatore l'ha lasciato acceso e oggi c'e' la serata, il comando si accende da solo
+// (anche col programma rimasto aperto da martedi'); all'avvio di un altro giorno si spegne per oggi senza
+// salvare, con un avviso. Una serata chiusa con «Stop a fine orario» non si riaccende.
+void MainWindow::nbmFt8ActivityAuto (bool startup)
+{
+  if (!m_nbmFt8Activity) return;
+  QDate const evening = nbmFt8ActivityEvening ();
+  bool const savedOn = m_settings->value ("NBM/Ft8Activity", false).toBool ();
+  switch (nbm::ft8activity::autoStep (savedOn, m_nbmFt8Activity->isChecked (), startup, evening, m_nbmFt8ActivityOffEvening))
+    {
+    case nbm::ft8activity::Step::On:
+      LOG_INFO ("FT8 Activity: serata del " << evening.toString (Qt::ISODate).toStdString () << ", comando acceso da solo"
+                << (startup ? " all'avvio" : ""));
+      nbmSetFt8Activity (true, false);
+      m_nbmFt8ActivityByAuto = true;
+      if (!startup) showStatusMessage (tr ("FT8 Activity on"));
+      break;
+    case nbm::ft8activity::Step::OffForToday:
+      {
+        QDate const today = nbmFt8ActivityNow ().date ();
+        nbmFt8ActivityOffForEvening (today);
+        LOG_INFO ("FT8 Activity: oggi non e' il giorno dell'attivita', spenta per oggi senza salvare (torna da sola la prossima serata)");
+        QTimer::singleShot (6000, this, [this, today] {
+            QMessageBox::information (this, tr ("FT8 Activity is a Wednesday event"),
+              tr ("Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. "
+                  "It will switch back on automatically next Wednesday.")
+                .arg (QLocale {}.dayName (today.dayOfWeek ())));
+          });
+      }
+      break;
+    case nbm::ft8activity::Step::None:
+      // spento dall'operatore, gia' acceso, serata chiusa, o acceso a mano in un altro giorno: niente
+      break;
+    }
+}
+
+// IC8TEM-Claude (10/12, voce 112): spegne il comando per questa serata SENZA salvare (NBM/Ft8Activity resta
+// accesa, cosi' la prossima serata riparte da sola). Tutto quello che il comando accende si spegne: spunta (con
+// QSignalBlocker, niente «triggered» e niente nbmSetFt8Activity), gia' lavorato di nuovo dal log completo,
+// tabellone e scheda, 1 slot del Multi Answer (legge la spunta).
+void MainWindow::nbmFt8ActivityOffForEvening (QDate evening)
+{
+  m_nbmFt8ActivityOffEvening = evening;
+  bool const wasOn = m_nbmFt8Activity && m_nbmFt8Activity->isChecked ();
+  if (m_nbmFt8Activity && wasOn) {QSignalBlocker b {m_nbmFt8Activity}; m_nbmFt8Activity->setChecked (false);}
+  m_nbmActActive = false;
+  if (m_nbmActCard) m_nbmActCard->setVisible (false);
+  if (wasOn)
+    {
+      nbm::setWorkedCutoffUtc ({});
+      m_logBook.rescan ();
+    }
+}
+
 void MainWindow::nbmSetFt8Activity (bool on, bool ask)
 {
+  // IC8TEM-Claude (10/12, voce 112): la spunta segue sempre lo stato, senza segnali (il comando e' collegato a
+  // «triggered», e cosi' nemmeno un collegamento a «toggled» aggiunto dopo potrebbe farlo ripartire)
+  if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked () != on)
+    {
+      QSignalBlocker b {m_nbmFt8Activity};
+      m_nbmFt8Activity->setChecked (on);
+    }
+  m_nbmFt8ActivityByAuto = false;   // nbmFt8ActivityAuto lo rimette a true dopo la sua accensione
   if (on)
     {
       auto cutoff = m_settings->value ("NBM/Ft8ActivityCutoff").toDateTime ();
-      // IC8TEM-Claude (6/12, revisione): alla ripartenza automatica del mercoledi' l'inizio salvato e' della
-      // serata precedente: si porta a oggi, all'ora d'inizio delle Opzioni (ora locale) o a quella salvata
-      if (!ask && cutoff.isValid () && cutoff.toLocalTime ().date () != QDate::currentDate ())
+      // IC8TEM-Claude (6/12, revisione; 10/12 voce 112): alla ripartenza automatica l'inizio salvato e' della serata
+      // precedente: si porta all'inizio di questa serata dalle Opzioni (StartUtc, UTC). Prima si leggeva la chiave
+      // NBM/Activity/Start, in ora locale, che dall'8/12 non scrive piu' nessuno.
+      if (!ask)
         {
-          auto t = QTime::fromString (m_settings->value ("NBM/Activity/Start").toString (), "HH:mm");
-          if (!t.isValid ()) t = cutoff.toLocalTime ().time ();
-          cutoff = QDateTime {QDate::currentDate (), t, Qt::LocalTime}.toUTC ();
-          m_settings->setValue ("NBM/Ft8ActivityCutoff", cutoff);
-          LOG_INFO ("FT8 Activity: inizio serata portato a oggi " << cutoff.toString (Qt::ISODate).toStdString ());
+          auto const evening = nbmFt8ActivityEvening ();
+          auto const start = QTime::fromString (m_settings->value ("NBM/Activity/StartUtc", "17:00").toString (), "HH:mm");
+          auto const moved = nbm::ft8activity::autoCutoff (cutoff, evening, start);
+          if (moved != cutoff)
+            {
+              cutoff = moved;
+              m_settings->setValue ("NBM/Ft8ActivityCutoff", cutoff);
+              LOG_INFO ("FT8 Activity: inizio serata portato a " << cutoff.toString (Qt::ISODate).toStdString ());
+            }
         }
       if (ask || !cutoff.isValid ())
         {
@@ -9885,9 +9960,8 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
           l->addWidget (buttons);
           if (dlg.exec () != QDialog::Accepted)
             {
-              // IC8TEM-Claude (6/12): setChecked non manda «triggered», quindi prima restavano accesi
-              // NBM/Ft8Activity e il tabellone; ora si spegne tutto come dal menu
-              m_nbmFt8Activity->setChecked (false);
+              // IC8TEM-Claude (6/12; 10/12 voce 112): annullato = spento come dal menu; la spunta la toglie
+              // nbmSetFt8Activity stessa, senza segnali
               nbmSetFt8Activity (false, false);
               return;
             }
@@ -9897,7 +9971,7 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
       nbm::setWorkedCutoffUtc (cutoff);
       m_settings->setValue ("NBM/Ft8Activity", true);
       // IC8TEM-Claude (6/12, audit 3/12 #4: «FT8 Activity ON spegne la Caccia»): prima lo faceva solo la
-      // voce doppia del tabellone, che qui e' bloccata con QSignalBlocker
+      // voce doppia del tabellone, tolta con la voce 112
       if (m_nbmHuntOn) nbmHuntSet (false, tr ("FT8 Activity"));
       LOG_INFO ("FT8 Activity attiva: annullamento fittizio del log dalle " << cutoff.toString (Qt::ISODate).toStdString ());
       m_logBook.rescan ();
@@ -9932,12 +10006,11 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
       LOG_INFO ("FT8 Activity spenta: log completo di nuovo");
       m_logBook.rescan ();
     }
-  // Unificazione (3/12): il toggle principale «FT8 Activity» guida anche il tabellone
-  // #19 (punteggio) e la sua scheda, cosi' c'e' una sola FT8 Activity da accendere. Il tabellone
-  // ha anche la sua voce di menu, che resta per chi vuole solo il punteggio.
+  // Unificazione (3/12; 10/12 voce 112): l'unico comando «FT8 Activity» guida anche il tabellone #19
+  // (punteggio) e la sua scheda. NBM/Activity/On non si legge piu': resta scritta come copia per le versioni vecchie.
   m_nbmActActive = on;
   m_settings->setValue ("NBM/Activity/On", on);
-  if (m_nbmActAct && m_nbmActAct->isChecked () != on) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (on);}
+  if (on) m_nbmFt8ActivityOffEvening = {};   // riacceso a mano dopo una fine orario: la serata torna sua
   if (m_nbmActCard) m_nbmActCard->setVisible (on);
   if (on) nbmActivityRefresh ();
 }
@@ -12402,50 +12475,20 @@ void MainWindow::nbmSetupAircraft ()
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
   m_nbmAircraftMenu->addAction (opt);
-  // #19: l'Attivita' FT8 (tabellone) si accende/spegne da qui; conta solo da accesa
-  auto * ftActivityAction = new QAction {tr ("FT8 Activity (Wednesday)"), this};
-  m_nbmActAct = ftActivityAction;
-  ftActivityAction->setCheckable (true);
-  ftActivityAction->setChecked (m_settings->value ("NBM/Activity/On", false).toBool ());
-  connect (ftActivityAction, &QAction::toggled, this, [this] (bool on) {
-      m_nbmActActive = on;
-      m_settings->setValue ("NBM/Activity/On", on);
-      if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("FT8 Activity"));   // FT8 Activity spegne le attività interferenti (Caccia W&P+); Multi Answer resta a 1 slot
-      if (m_nbmActCard) m_nbmActCard->setVisible (on);
-      if (on) nbmActivityRefresh ();
-      showStatusMessage (on ? tr ("FT8 Activity on") : tr ("FT8 Activity off"));
-    });
+  // IC8TEM-Claude (10/12, voce 112): qui c'era la seconda «FT8 Activity» (tabellone, chiave NBM/Activity/On) con il suo
+  // auto-mercoledi': ora c'e' un solo comando (m_nbmFt8Activity, menu FT8/FT4) che guida anche il tabellone. Restano le Opzioni.
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
   connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
-  // IC8TEM-Claude (6/12, audit 3/12 IC8TEM: «rimuovere il doppione di menu»): nel menu resta una sola
-  // FT8 Activity, «FT8 Activity», che guida anche il tabellone; la voce del tabellone resta
-  // come oggetto (stato e auto-mercoledi') ma non compare piu'. Restano le Opzioni.
   if (m_nbmFt8Menu) {m_nbmFt8Menu->addAction (ftActivityOpt);}
   else {ui->menuTools->addAction (ftActivityOpt);}
-  // IC8TEM-Claude (8/12): la fine dell'orario si controlla anche senza decodifiche (Monitor spento)
+  // IC8TEM-Claude (8/12): la fine dell'orario si controlla anche senza decodifiche (Monitor spento);
+  // 10/12 voce 112: ogni minuto anche l'auto-mercoledi' (programma rimasto aperto fino alla serata)
   {
     auto * actTimer = new QTimer {this};
     actTimer->setInterval (60 * 1000);
-    connect (actTimer, &QTimer::timeout, this, [this] {nbmActivityCheckWindow ();});
+    connect (actTimer, &QTimer::timeout, this, [this] {nbmFt8ActivityAuto (false); nbmActivityCheckWindow ();});
     actTimer->start ();
   }
-  // FT8 Activity e' l'evento del mercoledi': se all'avvio e' accesa ma oggi non e' mercoledi',
-  // la spengo per oggi (senza salvare, cosi' torna attiva il prossimo mercoledi') e avviso con un popup.
-  // Evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi (richiesta IC8TEM 3/12).
-  if (ftActivityAction->isChecked () && QDateTime::currentDateTimeUtc ().date ().dayOfWeek () != nbmActivityDay ()
-      && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
-    {
-      m_nbmActActive = false;
-      if (m_nbmActCard) m_nbmActCard->setVisible (false);
-      {QSignalBlocker b {ftActivityAction}; ftActivityAction->setChecked (false);}
-      QTimer::singleShot (6000, this, [this] {
-          QMessageBox::information (this, tr ("FT8 Activity is a Wednesday event"),
-            tr ("Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. "
-                "It will switch back on automatically next Wednesday.")
-              .arg (QLocale {}.dayName (QDate::currentDate ().dayOfWeek ())));
-        });
-      LOG_INFO ("FT8 Activity: oggi non e' mercoledi', spenta per oggi (torna il prossimo mercoledi')");
-    }
   if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
     QTimer::singleShot (4000, this, [this, st] {
@@ -13920,7 +13963,7 @@ void MainWindow::nbmActivityCheckWindow ()
   bool const scoreboardOn = m_nbmActActive;
   bool const behaviourOn = m_nbmFt8Activity && m_nbmFt8Activity->isChecked ();
   if (!scoreboardOn && !behaviourOn) return;
-  auto const now = QDateTime::currentDateTimeUtc ();
+  auto const now = nbmFt8ActivityNow ();   // voce 112: in --test-mode si puo' fingere (NBM_FT8ACT_NOW)
   QDateTime from, to;
   // la serata di oggi, o quella di ieri se finisce dopo mezzanotte
   QDate day = now.date ();
@@ -13933,23 +13976,29 @@ void MainWindow::nbmActivityCheckWindow ()
   if (day.dayOfWeek () != nbmActivityDay () || now < to) return;
   if (now > to.addSecs (6 * 3600)) return;   // molto dopo la fine (programma aperto il giorno dopo): niente popup
   auto const key = day.toString (Qt::ISODate);
-  if (m_settings->value ("NBM/Activity/AskedFor").toString () == key) return;
+  bool const confine = m_settings->value ("NBM/Activity/Confine", false).toBool ();
+  if (m_settings->value ("NBM/Activity/AskedFor").toString () == key)
+    {
+      // IC8TEM-Claude (10/12, voce 112): serata gia' chiusa (programma riaperto dopo la fine, l'auto-mercoledi' lo
+      // aveva riacceso): con «Stop a fine orario» si spegne di nuovo, senza ripetere la domanda. Se l'ha riaccesa
+      // l'operatore a mano, resta accesa.
+      if (confine && behaviourOn && m_nbmFt8ActivityByAuto)
+        {
+          nbmFt8ActivityOffForEvening (day);
+          LOG_INFO ("FT8 Activity: serata gia' chiusa, riaccesa dall'avvio e spenta di nuovo");
+        }
+      return;
+    }
   m_settings->setValue ("NBM/Activity/AskedFor", key);
   int const mult = m_nbmActMults.size ();
   QString const summary = tr ("FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.")
     .arg (from.toString ("HH:mm"), to.toString ("HH:mm")).arg (m_nbmActQso).arg (mult).arg (m_nbmActQso * mult);
-  if (m_settings->value ("NBM/Activity/Confine", false).toBool ())
+  if (confine)
     {
-      // IC8TEM-Claude (6/12): si spegne per oggi SENZA salvare, cosi' la prossima serata riparte da sola
-      m_nbmActActive = false;
-      if (m_nbmActCard) m_nbmActCard->setVisible (false);
-      if (m_nbmActAct && m_nbmActAct->isChecked ()) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (false);}
-      if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ())
-        {
-          m_nbmFt8Activity->setChecked (false);
-          nbm::setWorkedCutoffUtc ({});
-          m_logBook.rescan ();
-        }
+      // IC8TEM-Claude (6/12): si spegne per questa serata SENZA salvare, cosi' la prossima riparte da sola.
+      // 10/12 voce 112: tutto in nbmFt8ActivityOffForEvening (prima un setChecked(false) sparso, senza segnali,
+      // e l'auto-mercoledi' lo avrebbe riacceso al minuto dopo)
+      nbmFt8ActivityOffForEvening (day);
       LOG_INFO ("FT8 Activity: fine orario, attivita' fermata");
     }
   LOG_INFO ("FT8 Activity: fine orario, domanda per l'estratto ADIF");

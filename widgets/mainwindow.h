@@ -1891,7 +1891,6 @@ private:
   QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto
   bool m_nbmActActive {false};                       // #19: tabellone FT8 Activity attivo solo se acceso dal menu
   QPointer<QWidget> m_nbmActCard;                     // #19: scheda del tabellone (mostrata solo quando attivo)
-  QPointer<QAction> m_nbmActAct;                       // #19: azione di menu del tabellone FT8 Activity
   int m_nbmActQso {0};                               // #1: QSO del tabellone FT8 Activity
   QSet<QString> m_nbmActMults;                       // #1: quadrati a 4 lavorati (moltiplicatori)
   QPointer<QLabel> m_nbmActScore;                    // #1: riga QSO/Mult/Punti
@@ -2015,7 +2014,13 @@ private:
   bool nbmIsMsMode () const;
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
-  QAction * m_nbmFt8Activity {nullptr};
+  QAction * m_nbmFt8Activity {nullptr};        // voce 112: l'unico comando FT8 Activity (guida anche il tabellone)
+  QDate m_nbmFt8ActivityOffEvening;              // voce 112: serata chiusa a fine orario (non si riaccende da sola)
+  bool m_nbmFt8ActivityByAuto {false};           // voce 112: acceso dall'auto-mercoledi' (non dall'operatore)
+  QDateTime nbmFt8ActivityNow () const;          // voce 112: ora UTC (finta in --test-mode con NBM_FT8ACT_NOW)
+  QDate nbmFt8ActivityEvening () const;          // voce 112: serata di adesso (non valida = oggi niente)
+  void nbmFt8ActivityAuto (bool startup);        // voce 112: auto-mercoledi' sul comando vero
+  void nbmFt8ActivityOffForEvening (QDate evening);   // voce 112: spento per la serata, senza salvare
   void nbmRunSelfTest (bool interactive);
   void nbmFirstRun ();                        // popup di primo avvio
   void nbmImportQsosDialog (int kind);
