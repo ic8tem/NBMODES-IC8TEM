@@ -106,6 +106,8 @@
 #include "PerformanceTrace.hpp"
 #include "revision_utils.hpp"
 #include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
+#include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
+#include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
@@ -6092,7 +6094,7 @@ bool MainWindow::pendingCqAutoRespondIntent() const
     && nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled()
     && ui->cbAutoSeq->isChecked()
-    && nbm::shown (ui->respondComboBox)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
     && AutoRespondPolicy::None != autoRespondPolicy()
     && selectedTxMessage().contains(cq_or_qrz_message_regexp);
 }
@@ -9390,7 +9392,10 @@ void MainWindow::guiUpdate()
                                        .arg (fTR * m_TRperiod, 0, 'f', 1), 8000);
           }
       }
-    if(g_iptt==0 && !nbmLateStart && m_config.radio_mode_ready ()
+    // IC8TEM-Claude (10/12, voce 101): prove a vista dell'aggancio e di W&P (solo --test-mode con NBM_TEST_NO_TX):
+    // Abilita TX si accende come sempre, la trasmissione non parte mai (niente PTT, niente audio verso la radio)
+    static bool const nbmTestNoTx = QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX");
+    if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
        && nbmCrossbandTxOk (true)) {   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
       setBestSPArmed (false);
@@ -9891,43 +9896,50 @@ void MainWindow::guiUpdate()
     bool nbmBackToCq = false;
     bool nbmRepeatStop = false;   // O10: TX fermata dopo le ripetizioni (questa TX parte e si registra, poi si ferma)
     {
+      // IC8TEM-Claude (10/12, voce 101): la regola e' in widgets/NbmAutoSeqRepeat.hpp (provata da test_nbm_wp_collaudo);
+      // non vale mentre l'aggancio della voce 90 chiama il suo DX (li' conta il watchdog)
       auto const bare = current_message.simplified ();
       int const maxRep = m_settings->value ("NBM/AutoSeqRepeats", 4).toInt ();
-      bool const autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
-      bool const applies = maxRep > 0 && m_auto && autoSeq && !m_tune && !m_nbmMaOn && SpecOp::NONE == m_specOp
-        && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "FT2") && m_ntx != 4 && m_ntx != 5 && m_ntx != 6
-        && !bare.startsWith (QLatin1String ("CQ "));
-      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
-      bool const consecutive = m_nbmRepeatLastMs > 0 && nowMs - m_nbmRepeatLastMs < qint64 (2500.0 * m_TRperiod);
-      if (!applies) nbmRepeatReset ();
-      else
+      nbm::repeat::Context rc;
+      rc.maxRepeats = maxRep;
+      rc.thenCq = m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ();
+      rc.txEnabled = m_auto;
+      rc.autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
+      rc.tune = m_tune;
+      rc.multiAnswer = m_nbmMaOn;
+      rc.specialOperation = SpecOp::NONE != m_specOp;
+      rc.mode = m_mode;
+      rc.ntx = m_ntx;
+      rc.callArmCalling = m_nbmCallArm.state () == nbm::CallArmState::Calling
+        && nbm::CallArm::sameCall (m_hisCall, m_nbmCallArm.call ());
+      nbm::repeat::State rs {m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs};
+      auto const outcome = nbm::repeat::onTxStart (rc, current_message, QDateTime::currentMSecsSinceEpoch (), m_TRperiod, rs);
+      m_nbmRepeatMsg = rs.message;
+      m_nbmRepeatCount = rs.count;
+      m_nbmRepeatLastMs = rs.lastMs;
+      if (rc.callArmCalling && maxRep > 0 && m_auto)
+        LOG_INFO ("TX: \"" << bare.toStdString () << "\" dell'aggancio a " << m_nbmCallArm.call ().toStdString ()
+                  << ": ripetizioni senza risposta non contate, vale il watchdog");
+      // IC8TEM-Claude (9/12, osservazione O10): con «poi CQ» spento (di serie) finite le ripetizioni si ferma la TX
+      // (come il watchdog: Enable TX spento, il DX resta), senza passare al CQ
+      if (outcome == nbm::repeat::Outcome::Stop)
         {
-          if (bare == m_nbmRepeatMsg && consecutive) ++m_nbmRepeatCount;
-          else {m_nbmRepeatMsg = bare; m_nbmRepeatCount = 1;}
-          m_nbmRepeatLastMs = nowMs;
-          // IC8TEM-Claude (9/12, osservazione O10): con «poi CQ» spento (di serie) finite le ripetizioni si ferma la TX
-          // (come il watchdog: Enable TX spento, il DX resta), senza passare al CQ
-          if (m_nbmRepeatCount > maxRep && !m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ())
-            {
-              LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: TX fermata (\"poi CQ\" spento)");
-              nbmRepeatReset ();
-              QTimer::singleShot (0, this, [this] {
-                  requestTxStop (TxEvidence::TxStopReason::Watchdog);
-                  if (m_auto) auto_tx_mode (false);
-                });
-              nbmRepeatStop = true;
-            }
-          else if (m_nbmRepeatCount > maxRep)
-            {
-              LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: torno al CQ");
-              nbmRepeatReset ();
-              ui->dxCallEntry->clear ();
-              ui->dxGridEntry->clear ();
-              genStdMsgs (m_rpt);
-              selectTx6Message ();
-              m_restart = true;   // la TX appena partita riparte subito col CQ (registrato dal passaggio di m_restart)
-              nbmBackToCq = true;
-            }
+          LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: TX fermata (\"poi CQ\" spento)");
+          QTimer::singleShot (0, this, [this] {
+              requestTxStop (TxEvidence::TxStopReason::Watchdog);
+              if (m_auto) auto_tx_mode (false);
+            });
+          nbmRepeatStop = true;
+        }
+      else if (outcome == nbm::repeat::Outcome::BackToCq)
+        {
+          LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: torno al CQ");
+          ui->dxCallEntry->clear ();
+          ui->dxGridEntry->clear ();
+          genStdMsgs (m_rpt);
+          selectTx6Message ();
+          m_restart = true;   // la TX appena partita riparte subito col CQ (registrato dal passaggio di m_restart)
+          nbmBackToCq = true;
         }
     }
     // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
@@ -12173,7 +12185,7 @@ void MainWindow::clearDX ()
   ui->dxCallEntry->clear ();
   if (m_config.clear_DXgrid () or (SpecOp::HOUND == m_specOp && m_config.superFox())) ui->dxGridEntry->clear ();
   if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-  if (nbm::shown (ui->respondComboBox)) {
+  if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())) {
     m_autoRespondScores.reset();
   }
   m_lastCallsign.clear ();
@@ -12411,7 +12423,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
     clearDX();                                   // clear dxCallEntry
     ui->dxGridEntry->clear ();                   // clear dxGridEntry
     if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-    if (nbm::shown (ui->respondComboBox)) {
+    if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())) {
       m_autoRespondScores.reset();
     }
     ui->DX_Call_Button->clearFocus();
@@ -18109,7 +18121,7 @@ void MainWindow::check_button_color()
     if (pounce) {
         autoButtonToolTip = "Toggle Auto-Tx On/Off.\n"
                             "Wait & Pounce is On.\n"
-                            "Right-click to turn Wait & Pounce Off.";
+                            "Use the W&P button to turn Wait & Pounce Off.";
     } else if (!m_auto && EnableTxWarning::HOUND_AUTO_REPLY == enableTxWarning) {
         autoButtonToolTip = "Toggle Auto-Tx On/Off.\n"
                             "Hound mode can enable Auto-Tx when the selected Fox replies.";
@@ -18132,7 +18144,7 @@ void MainWindow::check_button_color()
                                 "Wait & Pounce is unavailable in Fox mode.";
         } else {
             autoButtonToolTip = QString {"Toggle Auto-Tx On/Off.\n"
-                                         "Right-click to enable Wait & Pounce using %1."}.arg(respondMode);
+                                         "W&P button: enable Wait & Pounce using %1."}.arg(respondMode);
         }
     }
     if (ui->cbAutoSeq->isChecked()
@@ -19386,7 +19398,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !m_autoRespondSelectionLatch.isSelected()
-    && nbm::shown (ui->respondComboBox)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
     && pouncePolicy == AutoRespondPolicy::First;
   bool const selectCurrentFirst = currentPeriodCaller
     && AutoRespondPolicy::First == periodPolicy
@@ -19412,7 +19424,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
     && deGrid.contains(MainWindow::grid_regexp)
-    && nbm::shown (ui->respondComboBox)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
     && pouncePolicy == AutoRespondPolicy::MaxDistance;
   bool const selectCurrentDistance = currentPeriodCaller
     && AutoRespondPolicy::MaxDistance == periodPolicy;
@@ -19448,7 +19460,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && nbm::shown (ui->respondComboBox)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
     && pouncePolicy == AutoRespondPolicy::NewDxccThenDistance;
   bool const selectCurrentPriority = currentPeriodCaller
     && AutoRespondPolicy::NewDxccThenDistance == periodPolicy;
@@ -19491,7 +19503,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && nbm::shown (ui->respondComboBox)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
     && pouncePolicy == AutoRespondPolicy::MaxSignal;
   bool const selectCurrentMaximum = currentPeriodCaller
     && AutoRespondPolicy::MaxSignal == periodPolicy;
@@ -19517,7 +19529,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && nbm::shown (ui->respondComboBox)
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
     && pouncePolicy == AutoRespondPolicy::MinSignal;
   bool const selectCurrentMinimum = currentPeriodCaller
     && AutoRespondPolicy::MinSignal == periodPolicy;

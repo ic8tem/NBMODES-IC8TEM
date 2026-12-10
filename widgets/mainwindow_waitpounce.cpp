@@ -10,12 +10,17 @@
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "NbmWaitPounce.hpp"
+#include "Decoder/decodedtext.h"
 #include <QActionGroup>
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QSignalBlocker>
+#include <QPushButton>
+#include <QStatusBar>
 #include <QContextMenuEvent>
+#include <QDateTime>
+#include <QStandardPaths>
 #include <QFile>
 #include <QMouseEvent>
 #include <QPointer>
@@ -28,6 +33,7 @@
 #include <memory>
 
 extern bool pounce;
+void nbmCallArmTestShiftMs (qint64 ms);   // mainwindow_nbmcallarm.cpp, solo prove
 
 namespace
 {
@@ -39,20 +45,48 @@ namespace
 
 void MainWindow::nbmWaitPounceClick ()
 {
-  // stesso codice del clic destro su Abilita TX (WSJT-X 3.3, mousePressEvent)
-  if (!pounce && autoRespondPolicy () == AutoRespondPolicy::None)
+  // stesso codice del clic destro su Abilita TX (WSJT-X 3.3, mousePressEvent); la decisione e' in
+  // nbm::wp::clickOutcome (voce 101, provata da test_nbm_wp_collaudo)
+  auto const outcome = nbm::wp::clickOutcome (pounce, autoRespondPolicy () == AutoRespondPolicy::None, m_auto,
+                                              m_config.Wait_features_enabled (), SpecOp::FOX == m_specOp);
+  if (outcome == nbm::wp::ClickOutcome::NeedCqMode)
     {
       auto const message = tr ("Wait & Pounce requires a CQ response mode.\n"
                                "Change CQ: None to another option.");
-      ui->respondComboBox->setFocus (Qt::OtherFocusReason);
-      QTimer::singleShot (100, this, [this, message] {
-          QToolTip::showText (ui->respondComboBox->mapToGlobal (ui->respondComboBox->rect ().bottomLeft ()),
-                              message, ui->respondComboBox, QRect {}, 5000);
-        });
+      if (ui->respondComboBox->isVisible ())
+        {
+          ui->respondComboBox->setFocus (Qt::OtherFocusReason);
+          QTimer::singleShot (100, this, [this, message] {
+              QToolTip::showText (ui->respondComboBox->mapToGlobal (ui->respondComboBox->rect ().bottomLeft ()),
+                                  message, ui->respondComboBox, QRect {}, 5000);
+            });
+        }
+      else
+        {
+          // voce 101: nelle viste compatta, MSHV e JTDX la tendina non si vede: avviso sul pulsante W&P e nella barra,
+          // con la strada del menu
+          auto const where = message + QLatin1Char ('\n') + tr ("Choose it in ☰ › Answer to CQ (CQ:).");
+          QPointer<QWidget> at = ui->autoButton;
+          for (auto const& b : s_wpButtons)
+            if (b && b->isVisible ()) {at = b.data (); break;}
+          statusBar ()->showMessage (QString {where}.replace (QLatin1Char ('\n'), QLatin1Char (' ')), 8000);
+          QTimer::singleShot (100, this, [at, where] {
+              if (at) QToolTip::showText (at->mapToGlobal (QPoint {0, at->height ()}), where, at, QRect {}, 5000);
+            });
+        }
     }
   else
     {
-      if (!pounce && !m_auto && m_config.Wait_features_enabled () && SpecOp::FOX != m_specOp)
+      if (outcome == nbm::wp::ClickOutcome::TxBusy)
+        {
+          // voce 101: prima il clic non faceva niente, senza dire perche'
+          LOG_INFO ("Wait and Pounce non acceso: Abilita TX e' acceso");
+          auto const message = tr ("Wait & Pounce: turn Enable Tx off first.");
+          statusBar ()->showMessage (message, 5000);
+          QToolTip::showText (ui->autoButton->mapToGlobal (QPoint {0, ui->autoButton->height ()}), message,
+                              ui->autoButton, QRect {}, 5000);
+        }
+      if (outcome == nbm::wp::ClickOutcome::Arm)
         {
           cancelAutomaticCQSelection ();
           m_autoRespondScores.reset ();
@@ -81,6 +115,12 @@ void MainWindow::nbmWaitPounceSync ()
   s_wpButtons.removeAll (nullptr);   // quelli della vista JTDX spariscono uscendo dalla vista
   for (auto const& b : s_wpButtons) buttons << b.data ();
   nbm::wp::sync (a, buttons, pounce, nbm::wp::modeHasWaitPounce (m_mode), enabled);
+  // voce 101: il sottomenu «CQ:» c'e' quando c'e' la tendina per il modo (anche se la vista nasconde la sua scheda)
+  if (auto * cq = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse")))
+    {
+      bool const want = nbm::wp::selfShown (ui->respondComboBox) && nbm::wp::modeHasWaitPounce (m_mode);
+      if (cq->menuAction ()->isVisible () != want) cq->menuAction ()->setVisible (want);
+    }
   for (auto const& m : s_mirrors)
     if (m)
       if (auto * b = qobject_cast<QCheckBox *> (m->parent ()); b && b->isChecked () != m->isChecked ())
@@ -151,6 +191,35 @@ void MainWindow::nbmWaitPounceSetup ()
   // barra dei menu (vista normale e JTDX): Accessori › FT8/FT4, accanto a Multi Answer e alle liste W&P;
   // Locatori e DXCC c'e' gia' in Accessori › Finestre (stessa azione)
   if (m_nbmFt8Menu && !m_nbmFt8Menu->actions ().contains (wp)) m_nbmFt8Menu->addAction (wp);
+  // voce 101 (collaudo): la tendina «CQ:» (chi chiamare fra quelli che fanno CQ: serve a W&P) sta nella scheda a destra
+  // della vista normale, nascosta nelle viste compatta, MSHV e JTDX. Ora anche come sottomenu esclusivo legato alla
+  // tendina, accanto a Wait and Pounce (☰ › In aria e Accessori › FT8/FT4). Visibile quando lo e' la tendina per il modo.
+  if (auto * combo = ui->respondComboBox; combo && !findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse")))
+    {
+      auto * sub = new QMenu {tr ("Answer to CQ (CQ:)"), this};
+      sub->setObjectName (QStringLiteral ("nbmMenuCqResponse"));
+      sub->setToolTip (combo->toolTip ());
+      auto * grp = new QActionGroup {sub};
+      auto rebuild = [sub, grp, combo] {
+          for (auto * a : sub->actions ()) {grp->removeAction (a); sub->removeAction (a); a->deleteLater ();}
+          for (int i = 0; i < combo->count (); ++i)
+            {
+              auto * a = sub->addAction (combo->itemText (i));
+              a->setCheckable (true);
+              a->setChecked (combo->currentIndex () == i);
+              a->setEnabled (combo->isEnabled ());
+              grp->addAction (a);
+              QObject::connect (a, &QAction::triggered, combo, [combo, i] {if (combo->currentIndex () != i) combo->setCurrentIndex (i);});
+            }
+        };
+      rebuild ();
+      connect (sub, &QMenu::aboutToShow, combo, rebuild);   // testi e voci secondo il modo, ogni volta che si apre
+      connect (combo, QOverload<int>::of (&QComboBox::currentIndexChanged), sub, [sub] (int i) {
+          auto const acts = sub->actions ();
+          if (i >= 0 && i < acts.size ()) {QSignalBlocker k {acts[i]}; acts[i]->setChecked (true);}
+        });
+      if (m_nbmFt8Menu) m_nbmFt8Menu->addMenu (sub);
+    }
   if (m_nbmWinMenu && !m_nbmWinMenu->actions ().contains (grid)) m_nbmWinMenu->addAction (grid);
   // voce 99, verifica del menu: impostazioni che stavano solo nella scheda a destra della vista normale (nascosta nelle
   // viste compatta, MSHV e JTDX) diventano anche voci con spunta. La voce comanda la casella (stessa strada: impostazione,
@@ -223,6 +292,48 @@ void MainWindow::nbmWaitPounceSetup ()
 // pulsanti e menu dopo un clic; poi tutto spento come prima
 void MainWindow::nbmWaitPounceTestHook ()
 {
+  // voce 101 (collaudo): W&P con un WAV vero (NBM_TEST_WAVSTART, mainwindow_nbmlayout.cpp). Solo --test-mode con
+  // NBM_TEST_NO_TX: a 8 s «CQ:» = Primo e W&P acceso dal pulsante; poi si guarda ogni secondo, per 120 s, se W&P ha
+  // scelto un CQ del WAV (DX nella casella, Abilita TX acceso; W&P resta acceso fino a fine QSO, come in WSJT-X).
+  // Esito in NBM_WP_WAV, foto NBM_WP_WAV_PNG.
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX")
+      && qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WP_WAV"))
+    QTimer::singleShot (8000, this, [this] {
+        auto const file = qEnvironmentVariable ("NBM_WP_WAV");
+        auto const png = qEnvironmentVariable ("NBM_WP_WAV_PNG");
+        auto out = std::make_shared<QStringList> ();
+        int const first = ui->respondComboBox->findData (static_cast<int> (AutoRespondPolicy::First));
+        if (first >= 0) ui->respondComboBox->setCurrentIndex (first);
+        ui->dxCallEntry->clear ();
+        nbmWaitPounceAction ()->trigger ();
+        *out << QString {"%1 W&P acceso dal pulsante con CQ: «%2», modo %3: pounce=%4"}
+                .arg (pounce ? "OK    " : "ERRORE", ui->respondComboBox->currentText (), m_mode).arg (pounce);
+        if (!png.isEmpty ()) grab ().save (png + QStringLiteral ("-armato.png"));
+        auto * poll = new QTimer {this};
+        auto ticks = std::make_shared<int> (0);
+        connect (poll, &QTimer::timeout, this, [this, poll, ticks, out, file, png] {
+            ++*ticks;
+            bool const chose = !m_hisCall.isEmpty ();
+            if (!chose && *ticks < 120) return;
+            poll->stop ();
+            poll->deleteLater ();
+            *out << QString {"%1 dopo %2 s: DX scelto «%3», Abilita TX %4, W&P %5, Tx%6 «%7»"}
+                    .arg (chose && m_auto ? "OK    " : "ERRORE").arg (*ticks).arg (m_hisCall).arg (m_auto)
+                    .arg (pounce ? "ancora acceso" : "spento").arg (m_ntx).arg (ui->tx1->text ());
+            if (!png.isEmpty ()) grab ().save (png + QStringLiteral ("-scelto.png"));
+            if (m_auto) auto_tx_mode (false);
+            if (pounce) nbmWaitPounceAction ()->trigger ();
+            QFile f {file};
+            if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+              {
+                QTextStream ts {&f};
+                ts.setCodec ("UTF-8");
+                for (auto const& l : *out) ts << l << '\n';
+              }
+            LOG_INFO ("Prova voce 101 (W&P con WAV) scritta in " << file);
+          });
+        poll->start (1000);
+      });
   if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI") || !qEnvironmentVariableIsSet ("NBM_WP_CHECK")) return;
   auto const file = qEnvironmentVariable ("NBM_WP_CHECK");
   auto lines = std::make_shared<QStringList> ();
@@ -267,6 +378,10 @@ void MainWindow::nbmWaitPounceTestHook ()
                 auto const acts = ham->menu ()->actions ();
                 put (acts.contains (nbmWaitPounceAction ()) && acts.contains (nbmGridAction ()),
                      QString {"vista %1: menu ☰ con «Wait and Pounce» e «Locatori e DXCC…»"}.arg (v));
+                auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
+                put (cqm && acts.contains (cqm->menuAction ()) && cqm->menuAction ()->isVisible (),
+                     QString {"vista %1: menu ☰ con «Risposta ai CQ (CQ:)», tendina %2"}.arg (v)
+                     .arg (ui->respondComboBox->isVisible () ? "visibile" : "nascosta dalla vista"));
               }
             else
               put (m_nbmFt8Menu && m_nbmFt8Menu->actions ().contains (nbmWaitPounceAction ())
@@ -301,6 +416,74 @@ void MainWindow::nbmWaitPounceTestHook ()
                      QString {"vista %1: tasto destro su Abilita TX (sotto il cursore: %2) arma %3 e disarma %4 l'aggancio, W&P invariato %5"}
                      .arg (v, w->objectName ().isEmpty () ? QString::fromLatin1 (w->metaObject ()->className ()) : w->objectName ())
                      .arg (armed).arg (disarmed).arg (pounce == wp0));
+                // voce 101 (collaudo): il giro completo dell'aggancio in questa vista. Solo con NBM_TEST_NO_TX: Abilita TX
+                // si accende davvero (strada vera), la trasmissione no (blocco in guiUpdate)
+                if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX"))
+                  {
+                    auto const shots = qEnvironmentVariable ("NBM_WP_SHOTS");
+                    auto shot = [this, shots, v] (char const * what) {
+                        if (!shots.isEmpty ()) grab ().save (QString {"%1/aggancio-%2-%3x%4-%5.png"}
+                                                             .arg (shots, v).arg (width ()).arg (height ()).arg (QLatin1String {what}));
+                      };
+                    auto line = [] (QString const& msg) {
+                        return DecodedText {QStringLiteral ("%1 -12  0.2 1234 ~  %2")
+                                            .arg (QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hhmmss")), msg)};
+                      };
+                    if (m_auto) auto_tx_mode (false);
+                    ui->dxCallEntry->setText (QStringLiteral ("IK0PRV"));
+                    rightClick ();
+                    QWidget * badge = findChild<QWidget *> (QStringLiteral ("nbmCallArmBadge"));
+                    bool const signShown = (badge && badge->isVisible ()) || m_nbmCallArmLabel.isVisible ();
+                    put (m_nbmCallArm.state () == nbm::CallArmState::Waiting && signShown,
+                         QString {"vista %1: armato «%2», scritta «In attesa di» visibile %3"}
+                         .arg (v, m_nbmCallArm.call ()).arg (signShown));
+                    shot ("1-attesa");
+                    // un altro nominativo: niente
+                    nbmCallArmCollect (line (QStringLiteral ("CQ IZ8ZZZ JN70")));
+                    nbmCallArmComplete ();
+                    put (m_nbmCallArm.state () == nbm::CallArmState::Waiting && !m_auto,
+                         QString {"vista %1: CQ di un altro, resta in attesa (Abilita TX %2)"}.arg (v).arg (m_auto));
+                    // lui (la riga passa all'aggancio prima dei filtri, come in readFromStdout)
+                    nbmCallArmCollect (line (QStringLiteral ("CQ DX IK0PRV JN61")));
+                    nbmCallArmComplete ();
+                    int const maxC = nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod);
+                    put (m_nbmCallArm.state () == nbm::CallArmState::Calling && m_auto && m_ntx == 1
+                         && nbm::CallArm::sameCall (m_hisCall, QStringLiteral ("IK0PRV")),
+                         QString {"vista %1: IK0PRV decodificato, chiama: DX «%2», Abilita TX %3, Tx%4 «%5»"}
+                         .arg (v, m_hisCall).arg (m_auto).arg (m_ntx).arg (ui->tx1->text ()));
+                    shot ("2-chiama");
+                    // cicli del watchdog senza risposta (orologio dell'aggancio spostato in avanti di un ciclo TX+RX)
+                    qint64 const cycle = qint64 (2000.0 * (m_TRperiod > 0 ? m_TRperiod : 15.0));
+                    int n = 0;
+                    while (m_nbmCallArm.state () == nbm::CallArmState::Calling && m_auto && n < 500)
+                      {
+                        nbmCallArmTestShiftMs (cycle * ++n);
+                        nbmCallArmComplete ();
+                      }
+                    nbmCallArmTestShiftMs (0);
+                    put (n == maxC && m_nbmCallArm.state () == nbm::CallArmState::Waiting && !m_auto,
+                         QString {"vista %1: watchdog %2 min, modo %3: TX spenta dopo %4 cicli (attesi %5), di nuovo in attesa %6"}
+                         .arg (v).arg (m_config.watchdog ()).arg (m_mode).arg (n).arg (maxC)
+                         .arg (m_nbmCallArm.state () == nbm::CallArmState::Waiting));
+                    shot ("3-watchdog");
+                    // lo rivede: chiama di nuovo; poi Halt TX lo spegne
+                    nbmCallArmCollect (line (QStringLiteral ("CQ IK0PRV JN61")));
+                    nbmCallArmComplete ();
+                    bool const again = m_nbmCallArm.state () == nbm::CallArmState::Calling && m_auto;
+                    on_stopTxButton_clicked ();
+                    if (m_auto) auto_tx_mode (false);
+                    put (again && !m_nbmCallArm.armed (),
+                         QString {"vista %1: richiama dopo il watchdog %2, Halt TX disarma %3"}.arg (v).arg (again).arg (!m_nbmCallArm.armed ()));
+                    // riarmato, QSO nel log con lui: si spegne
+                    ui->dxCallEntry->setText (QStringLiteral ("IK0PRV"));
+                    rightClick ();
+                    bool const rearmed = m_nbmCallArm.armed ();
+                    nbmCallArmQsoLogged (QStringLiteral ("IK0PRV"));
+                    put (rearmed && !m_nbmCallArm.armed (),
+                         QString {"vista %1: riarmato %2, QSO nel log disarma %3"}.arg (v).arg (rearmed).arg (!m_nbmCallArm.armed ()));
+                    shot ("4-spento");
+                    if (m_auto) auto_tx_mode (false);
+                  }
                 ui->dxCallEntry->setText (oldDx);
               }
             else
@@ -328,6 +511,52 @@ void MainWindow::nbmWaitPounceTestHook ()
       if (a->isEnabled () && a->isVisible ()) a->trigger ();
       check ("dopo un clic");
       if (a->isEnabled () && a->isVisible ()) {a->trigger (); check ("dopo il secondo clic");}
+      // voce 101 (collaudo): i casi in cui il clic non accende
+      if (a->isEnabled () && a->isVisible ())
+        {
+          int const none = qMax (0, ui->respondComboBox->findData (static_cast<int> (AutoRespondPolicy::None)));
+          ui->respondComboBox->setCurrentIndex (none);
+          a->trigger ();
+          put (!pounce, QString {"W&P con CQ: «%1»: resta spento %2 (avviso sulla tendina)"}.arg (ui->respondComboBox->currentText ()).arg (!pounce));
+          check ("con CQ: Nessuna");
+          ui->respondComboBox->setCurrentIndex (ui->respondComboBox->count () > 1 ? 1 : 0);
+          if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX"))
+            {
+              auto_tx_mode (true);
+              bool const txOn = m_auto;
+              a->trigger ();
+              put (txOn && !pounce, QString {"W&P con Abilita TX acceso (%1): resta spento %2, avviso «%3»"}
+                   .arg (txOn).arg (!pounce).arg (statusBar ()->currentMessage ()));
+              check ("con Abilita TX acceso");
+              auto_tx_mode (false);
+            }
+          a->trigger ();
+          bool const on = pounce;
+          on_stopTxButton_clicked ();
+          put (on && !pounce, QString {"W&P acceso %1, Halt TX lo spegne %2"}.arg (on).arg (!pounce));
+          check ("dopo Halt TX");
+          // Caccia W&P+ (WSJT-Z) e W&P (WSJT-X) sono due cose diverse: la Caccia non tocca pounce; con la Caccia accesa
+          // l'aggancio del tasto destro non scatta (la TX e' sua)
+          if (m_nbmHuntBtn && QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX"))
+            {
+              bool const p0 = pounce;
+              m_nbmHuntBtn->setChecked (true);
+              bool const huntOn = m_nbmHuntOn;
+              ui->dxCallEntry->setText (QStringLiteral ("IK0PRV"));
+              nbmCallArmToggle ();
+              nbmCallArmCollect (DecodedText {QStringLiteral ("%1 -12  0.2 1234 ~  CQ IK0PRV JN61")
+                                              .arg (QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hhmmss")))});
+              nbmCallArmComplete ();
+              bool const held = m_nbmCallArm.state () == nbm::CallArmState::Waiting;
+              if (m_nbmCallArm.armed ()) nbmCallArmToggle ();
+              m_nbmHuntBtn->setChecked (false);
+              if (m_auto) auto_tx_mode (false);
+              ui->dxCallEntry->clear ();
+              put (huntOn && pounce == p0 && held && !m_nbmHuntOn,
+                   QString {"Caccia W&P+ accesa %1, W&P invariato %2, aggancio in attesa senza scattare %3, Caccia spenta %4"}
+                   .arg (huntOn).arg (pounce == p0).arg (held).arg (!m_nbmHuntOn));
+            }
+        }
       ui->respondComboBox->setCurrentIndex (cq);
       pounce = true;   // come il clic destro su Abilita TX
       check ("con pounce acceso da WSJT-X");

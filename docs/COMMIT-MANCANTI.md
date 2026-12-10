@@ -5,6 +5,7 @@
 **1.7.0 consegnata** alle 15.49: `installer/NBMODES-IC8TEM-1.7.0-windows-x64-setup.exe`, SHA-256 d7adae29aaa5bb60c3c7774a5b12dc18d54b769feeaebde66150a51572311faa, sorgente lavoro-locale e134a447c (con la correzione 13 cm per IU8RYQ). Prove: 220/225; le 5 rosse (frequency_editors, operating_band, displaytext::callsMeStripFitsNarrowView, compact_controls e _scaled) lo erano già prima (virgola italiana, font in offscreen).
 
 **Rami pronti per la prossima versione** (non uniti, niente push):
+- `v101-wp-collaudo` (da v99-wp-menu): collaudo di W&P e del tasto destro su Abilita TX, tabella `docs/COLLAUDO-WP.md`. Corretti: ripetizioni senza risposta che fermavano la chiamata dell aggancio prima del watchdog; W&P e risposta automatica ai CQ mai scattati nelle viste compatta/MSHV/JTDX (ora anche «CQ:» nel menu); clic W&P con Abilita TX acceso senza avviso; fumetto di Abilita TX; `test_wsjtx_best_sp` rotta dalla voce 99. Prova a vista con `NBM_TEST_NO_TX` (mai TX), foto in `v101-shots/dopo`.
 - `v89-voci`: ottimizzazioni CPU v34/v7/v66/v6/v40/v4/v90 + MSHV al primo uso (e1cf38392, 119f9bca7) + onda TX al primo uso (b31ff9f83); privata 615 -> 215 MB, exe 420 -> 62 MB; contiene già lavoro-locale e134a447c; prove verdi. Tabelle in `v89-risorse` (c8609f88c).
 - `v91-tci-agc` 575c1c4dd: AGC automatico via TCI (spunta, spento di serie); non provato con SunSDR vera.
 - `v92-qo100-offset` 31a03069f: frequenza decodificata sotto zero = non nota (non si avvolge). Il caso IU8RYQ era l offset +1967 con il segno sbagliato.

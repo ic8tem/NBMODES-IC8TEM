@@ -5663,7 +5663,10 @@ void MainWindow::nbmBuildCompact ()
           menu->addAction (huntOpts);
         }
       // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (spunta = pulsanti W&P) e Locatori e DXCC, stesse azioni dei pulsanti
-      nbm::wp::addOperating (menu, {nbmWaitPounceAction (), nbmGridAction ()});
+      // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina, che in questa vista non si vede)
+      auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
+      nbm::wp::addOperating (menu, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
+                                    nbmGridAction ()});
       menu->addSeparator ();
       if (auto * mb = menuBar ())
         for (auto * a : mb->actions ())
