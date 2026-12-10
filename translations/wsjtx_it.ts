@@ -27766,6 +27766,41 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 <context>
     <name>nbm::SettingsImportDialog</name>
     <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Meaning not verified in the MSHV code</source>
+        <translation>Significato non verificato nel codice di MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>MSHV transverter offsets</source>
+        <translation>Offset del transverter di MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>set them by hand in Settings › Frequencies › Station information</source>
+        <translation>impostali a mano in Impostazioni › Frequenze › Informazioni sulla stazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>MSHV values not taken by NBMODES</source>
+        <translation>Valori di MSHV non presi da NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>not imported, NBMODES keeps its own (MSK144 F Tol always starts from 500 Hz)</source>
+        <translation>non importati, NBMODES tiene i suoi (in MSK144 F Tol parte sempre da 500 Hz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>MSHV settings not yet in NBMODES</source>
+        <translation>Impostazioni di MSHV non ancora in NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
+        <source>Window positions, momentary values, log passwords and keys</source>
+        <translation>Posizioni delle finestre, valori del momento, password e chiavi dei log</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="947"/>
         <source>%1 (%2 configurations)</source>
         <translation>%1 (%2 configurazioni)</translation>
