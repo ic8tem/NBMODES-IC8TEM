@@ -15035,6 +15035,7 @@ void MainWindow::nbmFsk441BandChanged (QString const& band)
 
 void MainWindow::nbmFsk441TrModeChanged (QString const& msMode)
 {
+  nbmFsk441ModeQsy (msMode);   // IC8TEM-Claude (11/12, voce 178, proposta 7): 144,370 random di serie
   auto const band = nominalRxBand ();
   if (m_mode == "MSK144" && msMode == "FSK441")
     {

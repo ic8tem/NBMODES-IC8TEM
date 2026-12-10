@@ -289,6 +289,8 @@ namespace
 }
 
 extern qint32 g_iptt;
+extern bool keep_msk144_frequency;   // IC8TEM-Claude (11/12, voce 178): QSY FSK441 come la QSY MSK144 col Ctrl+doppio clic
+extern bool msk144qsy;
 
 namespace
 {
@@ -13268,7 +13270,18 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
   if (!s.ntx) return true;   // niente nominativo da chiamare: come WSJT-X, il doppio clic non cambia niente
   m_nbmFskLastMs = 0;        // il ping della riga cliccata non e' noto: il rapporto si fa coi prossimi
   m_nbmFskLastDb = -99;
+  // IC8TEM-Claude (11/12, voce 178, proposta 7, IC8TEM: «QSY dopo il CQ («CQ 370 …»)»): chi chiama «CQ 375 K1ABC» ascolta
+  // le risposte a 144,375: rispondendo col doppio clic la radio va li' (QSY temporanea come il Ctrl+doppio clic di
+  // MSK144: tornando al CQ, Tx6, si torna alla frequenza di prima)
+  // (revisione: dopo nbmFsk441Apply, che passa da Tx6 a Tx1: on_txrb6_toggled riporterebbe subito la radio alla base)
   nbmFsk441Apply (s.ntx, s.hisCall, s.reportRcvd, false, false, s.why, msg);
+  if (s.ntx == 1)
+    {
+      int const khz = nbm::fsk441::cqQsyKHz (msg);
+      if (khz >= 0)
+        nbmFsk441Qsy (nbm::fsk441::qsyDialHz (qint64 (m_operatingFrequency.rx ()), khz), true,
+                      QStringLiteral ("CQ %1 di %2").arg (khz).arg (s.hisCall));
+    }
   if (m_config.quick_call ()) auto_tx_mode (true);   // come il doppio clic di WSJT-X con «Double-click on call sets Tx enable»
   return true;
 }
@@ -13310,6 +13323,57 @@ void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const&
       LOG_INFO ("FSK441: 73 ricevuto, fine delle TX automatiche");
       cease_auto_Tx_after_QSO ();
     }
+}
+
+// ---- IC8TEM-Claude (11/12, voce 178, proposta FSK441 7; docs/FSK441-proposte.md, risposte dell'8/12) ----
+
+// QSY via CAT; temporary = come il Ctrl+doppio clic di MSK144 (tornando al CQ si torna alla frequenza base)
+bool MainWindow::nbmFsk441Qsy (qint64 dialHz, bool temporary, QString const& why)
+{
+  if (dialHz <= 0 || Frequency (dialHz) == m_operatingFrequency.rx ()) return false;
+  if (!nominalFrequencyChangeAllowed (FrequencyRequestOrigin::User))
+    {
+      LOG_INFO ("FSK441: QSY a " << dialHz << " Hz non fatta (cambio di frequenza non permesso ora) · " << why);
+      return false;
+    }
+  // revisione: con keep_msk144_frequency acceso la frequenza base di MSK144 non si aggiornava e al primo cambio di Tx
+  // (on_txrb6_toggled) la radio tornava a 144,360. Va acceso solo per la QSY temporanea (come il Ctrl+doppio clic)
+  keep_msk144_frequency = temporary;
+  bool ok = false;
+  {
+    QScopedValueRollback<bool> qsy {msk144qsy, temporary};
+    ok = requestNominalFrequencyChange (Frequency (dialHz), FrequencyRequestOrigin::User);
+    if (ok) qsy.commit ();
+  }
+  keep_msk144_frequency = false;
+  if (ok && !temporary) m_msk144basefreq = Frequency (dialHz);   // nuova frequenza base (il CQ, Tx6, torna qui)
+  LOG_INFO ("FSK441: QSY a " << dialHz << " Hz" << (temporary ? " (temporanea)" : "") << (ok ? "" : " NON riuscita") << " · " << why);
+  if (ok) showStatusMessage (tr ("FSK441: QSY to %1 MHz (%2)").arg (double (dialHz) / 1e6, 0, 'f', 3).arg (why));
+  return ok;
+}
+
+// proposta 7 (IC8TEM: «144,370 random di serie»): la pillola FSK441 mette la radio in MSK144, che su 2 m va a 144,360;
+// entrando in FSK441 da li' si va a 144,370, tornando a MSK144 da 144,370 si torna a 144,360. Una frequenza diversa
+// (scelta dall'operatore, uno sked) non si tocca. NBM/Fsk441Random=false spegne tutto
+void MainWindow::nbmFsk441ModeQsy (QString const& msMode)
+{
+  static QString last;
+  QString const prev = last;
+  last = msMode;
+  if (m_mode != "MSK144" || !m_settings->value ("NBM/Fsk441Random", true).toBool () || m_nbmSked.active ()) return;
+  bool const toFsk = msMode == "FSK441" && prev != "FSK441";
+  bool const toMsk = msMode == "MSK144" && prev == "FSK441";
+  if (!toFsk && !toMsk) return;
+  qint64 const hz = nbm::fsk441::randomDialHz (qint64 (m_operatingFrequency.rx ()), toFsk);
+  if (hz) {nbmFsk441Qsy (hz, false, toFsk ? QStringLiteral ("FSK441 random di serie") : QStringLiteral ("ritorno a MSK144"));  return;}
+  if (!toFsk) return;
+  // dalla pillola FSK441 la radio e' appena passata a MSK144: la frequenza di MSK144 (144,360) puo' arrivare dal CAT
+  // dopo il cambio di modo del display; si riguarda una volta dopo 1,5 s
+  QTimer::singleShot (1500, this, [this] {
+      if (!nbmFsk441Active () || m_nbmPing->msMode () != "FSK441" || m_nbmSked.active ()) return;
+      qint64 const later = nbm::fsk441::randomDialHz (qint64 (m_operatingFrequency.rx ()), true);
+      if (later) nbmFsk441Qsy (later, false, QStringLiteral ("FSK441 random di serie"));
+    });
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
