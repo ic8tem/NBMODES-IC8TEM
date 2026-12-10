@@ -7,6 +7,7 @@
 #include "NbmCall3.hpp"
 #include "NbmFalseDecode.hpp"
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
+#include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
@@ -9912,6 +9913,17 @@ void MainWindow::guiUpdate()
         }
       }
     }
+
+    // IC8TEM-Claude (11/12, voce 178, proposta FSK441 5, IC8TEM: «CW ID: sì, a fine QSO»): in FSK441/JT6M il messaggio e'
+    // testo libero (tipo -1): message_is_73 qui sopra non lo riconosce mai e il «CW ID dopo il 73» di WSJT-X non partiva.
+    // Il 73 FSK441 porta l'identificativo in CW: di serie (NBM/Fsk441CwId) o con la casella di WSJT-X. Il Modulator, nei
+    // modi veloci, lo suona negli ultimi 5 s del periodo al posto della coda dell'onda MSHV (come MSK144)
+    if (nbmFsk441Active () && !m_tune && m_ncw > 0 && nbm::fsk441::endsQso (m_currentMessage)
+        && (m_config.id_after_73 () || m_settings->value ("NBM/Fsk441CwId", true).toBool ()))
+      {
+        icw[0] = m_ncw;
+        LOG_INFO ("TX " << m_nbmPing->msMode () << ": \"" << m_currentMessage.trimmed () << "\" con l'identificativo in CW negli ultimi 5 s del periodo");
+      }
 
     if(m_config.id_interval () >0) {
       int nmin=(m_sec0-m_secID)/60;
