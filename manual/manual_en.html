@@ -20,200 +20,206 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — User manual</p>
-<p class="sottotitolo">Version 1.4.2 · December 2026</p>
+<p class="sottotitolo">Version 1.5.0 · December 2026</p>
 <div class="indice">
 <ul>
 <li><a href="#what-nbmodes-is" id="toc-what-nbmodes-is"><span
 class="toc-section-number">1</span> What NBMODES is</a></li>
+<li><a href="#what-is-new-in-1.7.0" id="toc-what-is-new-in-1.7.0"><span
+class="toc-section-number">2</span> What is new in 1.7.0</a></li>
+<li><a href="#what-is-new-in-1.6.0" id="toc-what-is-new-in-1.6.0"><span
+class="toc-section-number">3</span> What is new in 1.6.0</a></li>
+<li><a href="#what-is-new-in-1.5.0" id="toc-what-is-new-in-1.5.0"><span
+class="toc-section-number">4</span> What is new in 1.5.0</a></li>
 <li><a href="#what-is-new-in-1.4.1-and-1.4.2"
 id="toc-what-is-new-in-1.4.1-and-1.4.2"><span
-class="toc-section-number">2</span> What is new in 1.4.1 and
+class="toc-section-number">5</span> What is new in 1.4.1 and
 1.4.2</a></li>
 <li><a href="#installation-and-first-start"
 id="toc-installation-and-first-start"><span
-class="toc-section-number">3</span> Installation and first start</a>
+class="toc-section-number">6</span> Installation and first start</a>
 <ul>
 <li><a href="#installing" id="toc-installing"><span
-class="toc-section-number">3.1</span> Installing</a></li>
+class="toc-section-number">6.1</span> Installing</a></li>
 <li><a href="#guided-first-start" id="toc-guided-first-start"><span
-class="toc-section-number">3.2</span> Guided first start</a></li>
+class="toc-section-number">6.2</span> Guided first start</a></li>
 <li><a href="#station-profiles" id="toc-station-profiles"><span
-class="toc-section-number">3.3</span> Station profiles</a></li>
+class="toc-section-number">6.3</span> Station profiles</a></li>
 </ul></li>
 <li><a href="#the-main-window" id="toc-the-main-window"><span
-class="toc-section-number">4</span> The main window</a>
+class="toc-section-number">7</span> The main window</a>
 <ul>
 <li><a href="#the-areas-of-the-window"
 id="toc-the-areas-of-the-window"><span
-class="toc-section-number">4.1</span> The areas of the window</a></li>
+class="toc-section-number">7.1</span> The areas of the window</a></li>
 <li><a href="#automatic-arrangement-and-small-screens"
 id="toc-automatic-arrangement-and-small-screens"><span
-class="toc-section-number">4.2</span> Automatic arrangement and small
+class="toc-section-number">7.2</span> Automatic arrangement and small
 screens</a></li>
 <li><a href="#status-card" id="toc-status-card"><span
-class="toc-section-number">4.3</span> Status card</a></li>
+class="toc-section-number">7.3</span> Status card</a></li>
 <li><a href="#clock-and-period" id="toc-clock-and-period"><span
-class="toc-section-number">4.4</span> Clock and period</a></li>
+class="toc-section-number">7.4</span> Clock and period</a></li>
 <li><a href="#frequency-clicks-and-wheel"
 id="toc-frequency-clicks-and-wheel"><span
-class="toc-section-number">4.5</span> Frequency: clicks and
+class="toc-section-number">7.5</span> Frequency: clicks and
 wheel</a></li>
 </ul></li>
 <li><a href="#settings" id="toc-settings"><span
-class="toc-section-number">5</span> Settings</a>
+class="toc-section-number">8</span> Settings</a>
 <ul>
 <li><a href="#radio-cat" id="toc-radio-cat"><span
-class="toc-section-number">5.1</span> Radio (CAT)</a></li>
+class="toc-section-number">8.1</span> Radio (CAT)</a></li>
 <li><a href="#audio" id="toc-audio"><span
-class="toc-section-number">5.2</span> Audio</a></li>
+class="toc-section-number">8.2</span> Audio</a></li>
 <li><a href="#general-auto-sequence"
 id="toc-general-auto-sequence"><span
-class="toc-section-number">5.3</span> General: auto-sequence</a></li>
+class="toc-section-number">8.3</span> General: auto-sequence</a></li>
 <li><a href="#log-and-lotw" id="toc-log-and-lotw"><span
-class="toc-section-number">5.4</span> Log and LoTW</a></li>
+class="toc-section-number">8.4</span> Log and LoTW</a></li>
 </ul></li>
 <li><a href="#decoding" id="toc-decoding"><span
-class="toc-section-number">6</span> Decoding</a>
+class="toc-section-number">9</span> Decoding</a>
 <ul>
 <li><a href="#ft8-and-ft4-in-three-steps"
 id="toc-ft8-and-ft4-in-three-steps"><span
-class="toc-section-number">6.1</span> FT8 and FT4 in three
+class="toc-section-number">9.1</span> FT8 and FT4 in three
 steps</a></li>
 <li><a href="#slow-pcs-candidate-list-thinning"
 id="toc-slow-pcs-candidate-list-thinning"><span
-class="toc-section-number">6.2</span> Slow PCs: candidate list
+class="toc-section-number">9.2</span> Slow PCs: candidate list
 thinning</a></li>
 <li><a href="#drift-from-144-mhz" id="toc-drift-from-144-mhz"><span
-class="toc-section-number">6.3</span> Drift (from 144 MHz)</a></li>
+class="toc-section-number">9.3</span> Drift (from 144 MHz)</a></li>
 <li><a href="#a-priori-ap-decodes-and-the-a-priori-filter"
 id="toc-a-priori-ap-decodes-and-the-a-priori-filter"><span
-class="toc-section-number">6.4</span> A-priori (AP) decodes and the
+class="toc-section-number">9.4</span> A-priori (AP) decodes and the
 a-priori filter</a></li>
 <li><a href="#noise-and-interference"
 id="toc-noise-and-interference"><span
-class="toc-section-number">6.5</span> Noise and interference</a></li>
+class="toc-section-number">9.5</span> Noise and interference</a></li>
 </ul></li>
 <li><a href="#colors-notifications-and-filters"
 id="toc-colors-notifications-and-filters"><span
-class="toc-section-number">7</span> Colors, notifications and
+class="toc-section-number">10</span> Colors, notifications and
 filters</a>
 <ul>
 <li><a href="#line-colors" id="toc-line-colors"><span
-class="toc-section-number">7.1</span> Line colors</a></li>
+class="toc-section-number">10.1</span> Line colors</a></li>
 <li><a href="#worked-by-band-group" id="toc-worked-by-band-group"><span
-class="toc-section-number">7.2</span> Worked by band group</a></li>
+class="toc-section-number">10.2</span> Worked by band group</a></li>
 <li><a href="#notifications" id="toc-notifications"><span
-class="toc-section-number">7.3</span> Notifications</a></li>
+class="toc-section-number">10.3</span> Notifications</a></li>
 <li><a href="#filters" id="toc-filters"><span
-class="toc-section-number">7.4</span> Filters</a></li>
+class="toc-section-number">10.4</span> Filters</a></li>
 </ul></li>
 <li><a href="#making-a-qso" id="toc-making-a-qso"><span
-class="toc-section-number">8</span> Making a QSO</a>
+class="toc-section-number">11</span> Making a QSO</a>
 <ul>
 <li><a href="#double-click-and-first-message"
 id="toc-double-click-and-first-message"><span
-class="toc-section-number">8.1</span> Double-click and first
+class="toc-section-number">11.1</span> Double-click and first
 message</a></li>
 <li><a href="#auto-sequence" id="toc-auto-sequence"><span
-class="toc-section-number">8.2</span> Auto-sequence</a></li>
+class="toc-section-number">11.2</span> Auto-sequence</a></li>
 <li><a href="#wanted-and-dxpedition"
 id="toc-wanted-and-dxpedition"><span
-class="toc-section-number">8.3</span> Wanted and DXpedition</a></li>
+class="toc-section-number">11.3</span> Wanted and DXpedition</a></li>
 </ul></li>
 <li><a href="#multi-answer" id="toc-multi-answer"><span
-class="toc-section-number">9</span> Multi Answer</a>
+class="toc-section-number">12</span> Multi Answer</a>
 <ul>
 <li><a href="#the-queue" id="toc-the-queue"><span
-class="toc-section-number">9.1</span> The queue</a></li>
+class="toc-section-number">12.1</span> The queue</a></li>
 <li><a href="#simultaneous-slots-and-compound-messages"
 id="toc-simultaneous-slots-and-compound-messages"><span
-class="toc-section-number">9.2</span> Simultaneous slots and compound
+class="toc-section-number">12.2</span> Simultaneous slots and compound
 messages</a></li>
 <li><a href="#limits-and-unlock" id="toc-limits-and-unlock"><span
-class="toc-section-number">9.3</span> Limits and unlock</a></li>
+class="toc-section-number">12.3</span> Limits and unlock</a></li>
 <li><a href="#late-phase-and-multi-answer"
 id="toc-late-phase-and-multi-answer"><span
-class="toc-section-number">9.4</span> Late phase and Multi
+class="toc-section-number">12.4</span> Late phase and Multi
 Answer</a></li>
 </ul></li>
 <li><a href="#hunt-wp" id="toc-hunt-wp"><span
-class="toc-section-number">10</span> Hunt W&amp;P+</a></li>
+class="toc-section-number">13</span> Hunt W&amp;P+</a></li>
 <li><a href="#wednesday-ft8-activity"
 id="toc-wednesday-ft8-activity"><span
-class="toc-section-number">11</span> Wednesday FT8 Activity</a></li>
+class="toc-section-number">14</span> Wednesday FT8 Activity</a></li>
 <li><a href="#meteor-scatter" id="toc-meteor-scatter"><span
-class="toc-section-number">12</span> Meteor scatter</a>
+class="toc-section-number">15</span> Meteor scatter</a>
 <ul>
 <li><a href="#msk144" id="toc-msk144"><span
-class="toc-section-number">12.1</span> MSK144</a></li>
+class="toc-section-number">15.1</span> MSK144</a></li>
 <li><a href="#ms-display" id="toc-ms-display"><span
-class="toc-section-number">12.2</span> MS display</a></li>
+class="toc-section-number">15.2</span> MS display</a></li>
 <li><a href="#fsk441-jtms-iscat-jt6m-fsk315-and-mskms"
 id="toc-fsk441-jtms-iscat-jt6m-fsk315-and-mskms"><span
-class="toc-section-number">12.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+class="toc-section-number">15.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
 and MSKMS</a></li>
 <li><a href="#hot-spots" id="toc-hot-spots"><span
-class="toc-section-number">12.4</span> Hot spots</a></li>
+class="toc-section-number">15.4</span> Hot spots</a></li>
 </ul></li>
 <li><a href="#eme" id="toc-eme"><span
-class="toc-section-number">13</span> EME</a></li>
+class="toc-section-number">16</span> EME</a></li>
 <li><a href="#vhf-tropo-aircraft-chat-and-rotator"
 id="toc-vhf-tropo-aircraft-chat-and-rotator"><span
-class="toc-section-number">14</span> VHF: tropo, aircraft, chat and
+class="toc-section-number">17</span> VHF: tropo, aircraft, chat and
 rotator</a>
 <ul>
 <li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
-class="toc-section-number">14.1</span> Aircraft scatter</a></li>
+class="toc-section-number">17.1</span> Aircraft scatter</a></li>
 <li><a href="#kst-chat" id="toc-kst-chat"><span
-class="toc-section-number">14.2</span> KST chat</a></li>
+class="toc-section-number">17.2</span> KST chat</a></li>
 <li><a href="#dx-cluster" id="toc-dx-cluster"><span
-class="toc-section-number">14.3</span> DX cluster</a></li>
+class="toc-section-number">17.3</span> DX cluster</a></li>
 <li><a href="#who-hears-me-and-tropoes-alert"
 id="toc-who-hears-me-and-tropoes-alert"><span
-class="toc-section-number">14.4</span> Who hears me and tropo/Es
+class="toc-section-number">17.4</span> Who hears me and tropo/Es
 alert</a></li>
 <li><a href="#rotator" id="toc-rotator"><span
-class="toc-section-number">14.5</span> Rotator</a></li>
+class="toc-section-number">17.5</span> Rotator</a></li>
 </ul></li>
 <li><a href="#satellites-and-crossband"
 id="toc-satellites-and-crossband"><span
-class="toc-section-number">15</span> Satellites and crossband</a></li>
+class="toc-section-number">18</span> Satellites and crossband</a></li>
 <li><a href="#sdr-and-wideband-listening"
 id="toc-sdr-and-wideband-listening"><span
-class="toc-section-number">16</span> SDR and wideband listening</a>
+class="toc-section-number">19</span> SDR and wideband listening</a>
 <ul>
 <li><a href="#sdr-sources" id="toc-sdr-sources"><span
-class="toc-section-number">16.1</span> SDR sources</a></li>
+class="toc-section-number">19.1</span> SDR sources</a></li>
 <li><a href="#hf-wideband-listening"
 id="toc-hf-wideband-listening"><span
-class="toc-section-number">16.2</span> HF wideband listening</a></li>
+class="toc-section-number">19.2</span> HF wideband listening</a></li>
 </ul></li>
 <li><a href="#log-and-network-services"
 id="toc-log-and-network-services"><span
-class="toc-section-number">17</span> Log and network services</a></li>
+class="toc-section-number">20</span> Log and network services</a></li>
 <li><a href="#checking-tools" id="toc-checking-tools"><span
-class="toc-section-number">18</span> Checking tools</a>
+class="toc-section-number">21</span> Checking tools</a>
 <ul>
 <li><a href="#detailed-log" id="toc-detailed-log"><span
-class="toc-section-number">18.1</span> Detailed log</a></li>
+class="toc-section-number">21.1</span> Detailed log</a></li>
 <li><a href="#report-a-problem" id="toc-report-a-problem"><span
-class="toc-section-number">18.2</span> Report a problem</a></li>
+class="toc-section-number">21.2</span> Report a problem</a></li>
 <li><a href="#resources" id="toc-resources"><span
-class="toc-section-number">18.3</span> Resources</a></li>
+class="toc-section-number">21.3</span> Resources</a></li>
 <li><a href="#automatic-updates" id="toc-automatic-updates"><span
-class="toc-section-number">18.4</span> Automatic updates</a></li>
+class="toc-section-number">21.4</span> Automatic updates</a></li>
 <li><a href="#ft8-decoder-benchmark"
 id="toc-ft8-decoder-benchmark"><span
-class="toc-section-number">18.5</span> FT8 decoder benchmark</a></li>
+class="toc-section-number">21.5</span> FT8 decoder benchmark</a></li>
 <li><a href="#jtdx-in-parallel" id="toc-jtdx-in-parallel"><span
-class="toc-section-number">18.6</span> JTDX in parallel</a></li>
+class="toc-section-number">21.6</span> JTDX in parallel</a></li>
 </ul></li>
 <li><a href="#common-problems" id="toc-common-problems"><span
-class="toc-section-number">19</span> Common problems</a></li>
+class="toc-section-number">22</span> Common problems</a></li>
 <li><a href="#useful-shortcuts" id="toc-useful-shortcuts"><span
-class="toc-section-number">20</span> Useful shortcuts</a></li>
+class="toc-section-number">23</span> Useful shortcuts</a></li>
 <li><a href="#credits" id="toc-credits"><span
-class="toc-section-number">21</span> Credits</a></li>
+class="toc-section-number">24</span> Credits</a></li>
 </ul>
 </div>
 <h1 id="what-nbmodes-is"><a name="what-nbmodes-is"></a><span class="header-section-number">1</span>
@@ -251,10 +257,210 @@ and the <strong>Open PDF</strong> button to print it.</p>
 <blockquote>
 <p><strong>About names.</strong> In this manual commands are written as
 they appear in English: <em>Menu › Submenu › Item</em>. If you use
-another language the names change but the position stays the same.</p>
+another language the names change but the position stays the same. The
+language is chosen in <em>Settings › General › Interface language</em>
+(or with <code>--language &lt;code&gt;</code>): 37 languages (Arabic,
+Hebrew and Urdu right to left), with Qt’s standard buttons and dialogs
+(OK, Cancel, Yes/No) translated where Qt has them. In Arabic, Czech,
+Korean, Hebrew, Greek, Hindi, Indonesian, Icelandic, Lithuanian,
+Norwegian, Dutch, Romanian, Slovak, Thai and Urdu only the main menus
+and the compact view are translated for now; the rest and the manual
+stay in English.</p>
 </blockquote>
+<h1 id="what-is-new-in-1.7.0"><a name="what-is-new-in-1.7.0"></a><span
+class="header-section-number">2</span> What is new in 1.7.0</h1>
+<ul>
+<li><strong>Much lower idle CPU</strong>: the red notice no longer
+repaints continuously; idle nbmodes drops from about 57-81% of a core to
+under 1% (FT8, FT4, MSK144, Q65). Decoder start waits up to 30 s on a
+busy PC.</li>
+<li><strong>Automatic Hound</strong> with the Fox queue shown in «Queues
+and lists».</li>
+<li><strong>Callsign hook</strong>: right-click «Enable Tx» with the DX
+Call filled: as soon as that call is decoded (even if filtered) NBMODES
+calls it for the Tx watchdog time, then waits again; right-click again
+to cancel.</li>
+<li><strong>Wanted</strong>: automatic call on CQ from callsigns in the
+Wanted list.</li>
+<li><strong>More answers to my CQ</strong> without Multi Answer: new
+«CQ: DXCC+Dist» choice.</li>
+<li><strong>RF Power slider via CAT</strong> next to TX Vol, only if the
+rig supports it.</li>
+<li><strong>Smart noise blanker</strong> on the SDR path (File › SDR
+source), off by default.</li>
+<li><strong>More robust TCI</strong>: automatic reconnection every 5
+s.</li>
+<li><strong>New DXCC / ATNO</strong> from the local log, with a silent
+Windows notification (Settings › Notifications, off by default).</li>
+<li><strong>Callsign info</strong> (View), <strong>«Calling me» under
+the TX box</strong> (View, off by default).</li>
+<li><strong>Long tooltips wrap</strong> in every window;
+<strong>Settings</strong> restyled, no horizontal scroll at
+1366×768.</li>
+<li><strong>Languages</strong>: 8 new languages (partial), Qt standard
+buttons translated.</li>
+<li><strong>Compact view</strong> for two instances at 1366×768; RX Vol
+from −60 dB.</li>
+<li><strong>Lighter single-thread FT8</strong> (same decodes, 4-13% less
+CPU); Airscatter cache; FSK441 from file.</li>
+</ul>
+<h1 id="what-is-new-in-1.6.0"><a name="what-is-new-in-1.6.0"></a><span
+class="header-section-number">3</span> What is new in 1.6.0</h1>
+<ul>
+<li><strong>TX corrected while on air</strong> (item 0): when the late
+pass finds the DX reply during your TX, the message changes at once
+while there is time, otherwise in the next period.</li>
+<li><strong>Clock</strong> (item 2): warning in Band Activity when the
+PC clock is off, and DT correction.</li>
+<li><strong>Log on my RR73</strong> (item 5): the QSO is logged when my
+RR73 starts, with no duplicates.</li>
+<li><strong>“Who is calling me”</strong> (item 8) always visible in Band
+Activity, also with Filters on.</li>
+<li><strong>MSK144</strong> (item 9): “sum frames inside the ping”
+switch in the Decode menu.</li>
+<li><strong>FSK441</strong> (item 10): IARU auto-sequence like MSHV,
+report from pings, logging at RRR + 73.</li>
+<li><strong>Bands</strong> (item 18): <em>Settings › Frequencies</em>
+shows or hides bands, as in MSHV.</li>
+<li><strong>Automatic reconnection</strong> (item 31): CAT and sound
+card reconnect by themselves every 5 s, with no dialogs.</li>
+<li><strong>A few missing audio blocks</strong> (item 55): the FT8/FT4
+period is decoded anyway, as in JTDX.</li>
+<li><strong>Dummy log reset</strong> (item 56): check, single date and
+tooltip in all languages.</li>
+<li><strong>Two instances side by side</strong> (item 60): lower compact
+view (about 750 px) for two windows side by side at 1920×1080, with
+Multi Answer.</li>
+<li><strong>MSHV in parallel</strong> (item 84, O9): audio output set to
+None and copy check before start; waterfall at 40% and zero margins in
+the MSHV layout.</li>
+<li><strong>JTDX view</strong>: CL, AutoTX and Tx/Rx Split; phases 2 and
+3 with the missing controls.</li>
+<li><strong>Filters</strong> (item 86): right click on the compact
+Filters button for the general options (LoTW only, hide worked, band
+group, only new); <strong>Locators and DXCC</strong> button next to
+Filters; the current DX always stays visible (O5).</li>
+<li><strong>Repeats without reply</strong> (O10): “then CQ” box; off by
+default, TX stops.</li>
+<li><strong>Call lock</strong> (item 90): type the callsign in
+<strong>DX Call</strong> and right-click <strong>Enable Tx</strong> (in
+every view): the button gets an orange border and «Waiting for …»
+appears at the bottom. As soon as that callsign is decoded as sender,
+even if the Filters hide it, the call is prepared as with a double-click
+and Tx starts, for at most the Tx watchdog time; with no answer Tx stops
+and it waits again. If it answers, the QSO goes on with the normal
+auto-sequence. Logging the QSO, Halt Tx or another right-click turns it
+off; with Fox/Hound, Multi Answer or Hunt on it does not fire.</li>
+<li><strong>Wait and Pounce and Locators everywhere</strong> (item 99):
+the <strong>W&amp;P</strong> button (WSJT-X Wait and Pounce: arm it and,
+as soon as the station chosen by «CQ:» calls CQ, it is called) is in
+every view: in the normal view next to <strong>Hunt W&amp;P+</strong>,
+in the top strip of the compact and MSHV views, in the button grid of
+the JTDX view. When on it is green; it is a single command, so it is on
+or off everywhere together. It shows in the modes with automatic CQ
+replies (FT8, FT4, FST4, Q65, MSK144 and the MSHV MS modes, JT65, JT9),
+not in WSPR, FST4W, Echo and JT4. It needs «CQ:» other than None and
+<strong>Settings › General › Enable Wait features</strong> on. Before,
+W&amp;P was turned on only by right-clicking Enable Tx, which is now the
+call lock (item 90). <strong>Locators and DXCC…</strong> is also in
+every view (in JTDX as «DXCC…»). In the <strong>☰</strong> menu, under
+Operating, there are <strong>Wait and Pounce</strong> (with its check
+mark) and <strong>Locators and DXCC…</strong>; in the menu bar they are
+in <strong>Accessories › FT8/FT4</strong> and <strong>Accessories ›
+Windows</strong>. The menu also has the check boxes that were only in
+the Decode card of the normal view: <strong>Decode › Noise blanker
+NB2</strong>, <strong>Drift recovery</strong>, <strong>Largest drift
+searched</strong>, <strong>AP history</strong>; <strong>Tools › Filters
+on</strong> and <strong>Worked = whole band group</strong>. The MSHV MS
+modes (MSKMS, FSK441, JTMS, ISCAT, JT6M) and EME are also in
+<strong>Decode › Mode</strong>, the Tune duration also in <strong>Tools
+› TX power and SWR › Tune duration</strong>. <strong>File › Log ›
+Log…</strong> opens the Log window. Full list in
+<code>docs/MENU-VERIFICA-99.md</code>.</li>
+<li><strong>W&amp;P and call lock check-up</strong> (item 101): the
+<strong>«CQ:»</strong> choice (which CQ caller to answer) is also in the
+menu, next to Wait and Pounce: <strong>☰ › Answer to CQ (CQ:)</strong>
+and <strong>Accessories › FT8/FT4 › Answer to CQ (CQ:)</strong>. Before,
+it was only in the right-hand card of the normal view, and in the
+compact, MSHV and JTDX views W&amp;P and the automatic CQ answer never
+fired. Pressing W&amp;P with Enable Tx on leaves it off and tells you so
+(before, it said nothing). While the right-click call lock on Enable Tx
+is calling its DX, the <strong>repeats without an answer</strong>
+(Settings › General) do not count: the call lasts as long as the
+watchdog, as intended. Check-up table in
+<code>docs/COLLAUDO-WP.md</code>.</li>
+<li><strong>Answer everyone who replies to my CQ</strong> (item 133): in
+the <strong>Hunt W&amp;P+</strong> options (⚙) and in the menu
+(<strong>☰</strong> and <strong>Accessories › FT8/FT4</strong>) there
+is the <strong>When I call CQ, answer everyone (also already in the log,
+on this or other bands)</strong> check box, off at first. When on,
+whoever answers your CQ is served even if already in the log on this
+band or on other bands: the Hunt queues them like the other callers, and
+the «Hide/Ignore worked before» and «worked today» filters do not drop
+their reply. It applies only to replies to your CQ: hunting the CQs of
+others does not change. Off, everything as before.</li>
+<li><strong>Auto-sequence</strong> (O1/O2): to “MYCALL DX R locator” Tx4
+always answers RR73.</li>
+<li><strong>Compact view</strong> (O3): no coloured line on top for the
+unnamed instance; the freeze when changing view is halved.</li>
+<li><strong>Meteor scatter</strong>: a-priori MS recogniser (item 23);
+suspicious lines grey with ⚠ (item 24).</li>
+<li><strong>Updates</strong> (item 29): “development” channel for
+development builds.</li>
+<li><strong>Translations and manual</strong> (items 14 and 46): new
+strings and manual in 19 languages.</li>
+<li><strong>End-of-project bench</strong> (item 48) and Airscatter/KST
+prefilter (item 19, off by default), in <code>docs/</code>.</li>
+</ul>
+<h1 id="what-is-new-in-1.5.0"><a name="what-is-new-in-1.5.0"></a><span
+class="header-section-number">4</span> What is new in 1.5.0</h1>
+<ul>
+<li><strong>MSHV view</strong> (<em>View › Main window arrangement ›
+MSHV view</em>): a single window like MSHV, with the MS display inside
+it (current and previous period, Tone/Contrast, 2D/1D, D1/D2, Speed,
+Start and Band, Save 1/Save 2, ZAP, NB2), Band Activity and Rx Frequency
+side by side. The same menu goes back to the normal or compact
+view.</li>
+<li><strong>Icom LAN</strong>: new «Icom LAN» radio in <em>Settings ›
+Radio</em>: CAT, PTT and 48 kHz audio over the network cable, with no
+sound card or USB cable; user and password in the system keychain, model
+detected automatically. <em>Not yet tested with a real radio.</em></li>
+<li><strong>Single Filters window</strong>: the WSJT-X Filters tab is
+now part of the NBMODES Filters window; keywords and callsigns to hide
+are in one field.</li>
+<li><strong>Meteor scatter</strong>: «Fast Graph» is now <em>View ›
+Meteor scatter display</em>; the display no longer magnifies the
+selected ping, has a «White line level» slider (±20 dB) and no «Ping
+decodes» panel. In MSK144/FSK441 the TX button reads «TX 1st/odd» / «TX
+2nd/even». Decoding a click on the display runs separately and no longer
+freezes the window.</li>
+<li><strong>MSK144</strong>: every ping goes at once to both the WSJT-X
+and MSHV decoders and appears at once in Band Activity; in meteor
+scatter modes no filter removes lines; «Automatic» always uses both
+decoders.</li>
+<li><strong>New KST chat</strong>: room drop-down, filters by distance,
+«For me», «Only QRV in the mode», «Hide worked»; messages in a compact
+table and buttons for DX call, Sked?, QRV here, rotator, aircraft
+scatter.</li>
+<li><strong>Decodes like JTDX 2.2.160</strong>: default colours taken
+from JTDX; on CQ/73 lines the background stops at the dot; on coloured
+lines the text is black on light backgrounds and white on dark ones,
+also after changing theme. When a period shows no line, its grey line
+does not stay: the next period’s line replaces it.</li>
+<li><strong>Menus</strong>: «FT8 Activity» without the day; «FT8 AGC
+compensation» right below «Reduce false decodes»; both benchmarks in
+<em>Tools › Tests and comparisons</em>; translated theme names.</li>
+<li><strong>Verbose log</strong>: the file keeps only the last day, the
+rest goes to the archive (<em>File › Verbose log</em>).</li>
+<li><strong>EME and test bench</strong>: Doppler compared with
+MSHV-IC8TEM and with an independent calculation (NBMODES is right up to
+10 GHz); Q65-60D and Echo tested with simulated signals; LDPC(128,90)
+versus LDPC(174,91) comparison in
+<code>docs/LDPC-128-90-vs-174-91.md</code>.</li>
+<li><strong>Linux</strong>: only the x86_64 package remains.</li>
+</ul>
 <h1 id="what-is-new-in-1.4.1-and-1.4.2"><a name="what-is-new-in-1.4.1-and-1.4.2"></a><span
-class="header-section-number">2</span> What is new in 1.4.1 and
+class="header-section-number">5</span> What is new in 1.4.1 and
 1.4.2</h1>
 <ul>
 <li><strong>JTDX-style decodes</strong>: positive and negative DT are in
@@ -272,6 +478,17 @@ buttons, the volumes go in a column on the right of Tx1–Tx6. Smaller big
 buttons (10 pt) and narrower side margins.</li>
 <li><strong>«Malva» (mauve) theme</strong> in <em>View ›
 Theme</em>.</li>
+<li><strong>Callsign info</strong> (<em>View › Callsign info…</em>, like
+WSJT-Z «Call Info»): a separate window that follows the DX Call with
+DXCC, continent, CQ/ITU zones, distance and azimuth (from the locator,
+otherwise from the centre of the cty.dat entity) and the QSOs already
+made with the call, read from the log; what is new is in bold. The
+QRZ.com box (name, address, locator, e-mail) uses the QRZ XML login
+entered with the window’s <strong>QRZ.com access…</strong> button
+(QRZ.com user and password; a QRZ.com XML subscription is needed; the
+password stays in the system keychain, never in the settings file;
+leaving it empty keeps the saved one, <strong>Remove access</strong>
+deletes it): without a login it says «not configured».</li>
 <li><strong>FT8 as in JTDX 2.2.160</strong>: AGC compensation
 (<em>Decode › FT8 AGC compensation</em>, off by default: switch it on
 only with the radio’s AGC on) and automatic DT center.</li>
@@ -288,30 +505,41 @@ comparison of several sources (see the FT8 Activity chapter).</li>
 accepts «7.074.000», «14074 kHz», «28.074FT4» and says what it did not
 understand.</li>
 <li><strong>EME</strong>: Tx Shift up to ±999.999 MHz in 1 kHz steps,
-with the real TX frequency.</li>
+with the real TX frequency. As in MSHV, with <em>Own Echo</em> the Tx
+Shift is added to the TX too (RX = Sked + own echo, TX = Sked + Tx
+Shift): your echo still falls on the tone in Echo mode.</li>
 <li><strong>Linux</strong>: packages for Arch Linux ARM (aarch64) and
 Arch/Manjaro/EndeavourOS (x86_64), installer
 (<code>sudo pacman -U …</code>) or archive to use without installing
 (<code>./nbmodes.sh</code>).</li>
 </ul>
 <h1 id="installation-and-first-start"><a name="installation-and-first-start"></a><span
-class="header-section-number">3</span> Installation and first start</h1>
-<h2 id="installing"><a name="installing"></a><span class="header-section-number">3.1</span>
+class="header-section-number">6</span> Installation and first start</h1>
+<h2 id="installing"><a name="installing"></a><span class="header-section-number">6.1</span>
 Installing</h2>
 <ol style="list-style-type: decimal">
-<li>Run the installer <code>NBMODES-IC8TEM-…-win64.exe</code> and follow
-the steps. NBMODES installs next to WSJT-X and JTDX without touching
-them: folders, settings and logs are separate.</li>
-<li>The installer does not contain the SDRplay API or the Icom DLL for
-ExtIO: if you need them, download them from the manufacturers’
-sites.</li>
-<li>On the first start the <strong>automatic acceptance test</strong>
+<li><p>Run the installer <code>NBMODES-IC8TEM-…-win64.exe</code> and
+follow the steps. NBMODES installs next to WSJT-X and JTDX without
+touching them: folders, settings and logs are separate.</p></li>
+<li><p>The installer does not contain the SDRplay API or the Icom DLL
+for ExtIO: if you need them, download them from the manufacturers’
+sites. <strong>Linux</strong> (Arch Linux, Manjaro, EndeavourOS x86_64
+and Arch Linux ARM aarch64; <em>packages prepared, not yet tested</em>):
+installer
+<code>sudo pacman -U nbmodes-ic8tem-…-&lt;arch&gt;.pkg.tar.zst</code>
+(everything in <code>/opt/nbmodes-ic8tem</code> with its own Qt 5.15 and
+Hamlib 4.7; start with <code>nbmodes</code> or from the menu) or
+portable archive <code>…-&lt;arch&gt;-portatile.tar.gz</code> to extract
+and start with <code>./nbmodes.sh</code> (the required system libraries
+are listed in <code>LEGGIMI.txt</code>). For CAT on a serial port the
+user must be in the <code>uucp</code> group.</p></li>
+<li><p>On the first start the <strong>automatic acceptance test</strong>
 runs: it checks audio, CAT, the decoder on test WAV files, folders and
 network, and writes the result to the detailed log
-(<code>COLLAUDO</code> lines). It never transmits.</li>
+(<code>COLLAUDO</code> lines). It never transmits.</p></li>
 </ol>
 <h2 id="guided-first-start"><a name="guided-first-start"></a><span
-class="header-section-number">3.2</span> Guided first start</h2>
+class="header-section-number">6.2</span> Guided first start</h2>
 <p>On the first start a window offers, step by step, to:</p>
 <ul>
 <li><strong>import the settings</strong> from WSJT-X, JTDX or MSHV
@@ -326,24 +554,30 @@ sound card is missing, a warning says so at once.</li>
 </ul>
 <p>To redo everything from scratch use <strong>File › Guided
 reconfiguration…</strong>, which goes through the same steps.</p>
-<h2 id="station-profiles"><a name="station-profiles"></a><span class="header-section-number">3.3</span>
+<h2 id="station-profiles"><a name="station-profiles"></a><span class="header-section-number">6.3</span>
 Station profiles</h2>
 <p>If you use several radios or stations, each WSJT-X configuration is a
 <strong>profile</strong>. The <strong>Profiles</strong> menu on the menu
 bar lists them: the active one is ticked, the others are activated with
 one click (radio, audio and all the profile settings change
 together).</p>
-<h1 id="the-main-window"><a name="the-main-window"></a><span class="header-section-number">4</span>
+<h1 id="the-main-window"><a name="the-main-window"></a><span class="header-section-number">7</span>
 The main window</h1>
 <h2 id="the-areas-of-the-window"><a name="the-areas-of-the-window"></a><span
-class="header-section-number">4.1</span> The areas of the window</h2>
+class="header-section-number">7.1</span> The areas of the window</h2>
 <ul>
 <li><strong>Band Activity</strong> (left): all decodes of the
 period.</li>
 <li><strong>Rx Frequency</strong>: the lines on your receive frequency
 and of the QSO in progress.</li>
 <li><strong>Command card</strong>: Tx1–Tx6 messages, frequency, clock,
-big buttons (Enable Tx, Halt Tx, Monitor, Tune), RX and TX volumes.</li>
+big buttons (Enable Tx, Halt Tx, Monitor, Tune), RX and TX volumes. With
+<strong>View › Stations calling me under the TX box</strong> (off by
+default; also with a right click on «TX 00/30») the lines of the
+stations calling you in the last decoded period appear under the clock,
+at most 3, red (blue if it is the DX of the QSO in progress): one click
+on a line = answer, like a double click on that line in Band Activity.
+They stay until the next period arrives, or at most 2 periods.</li>
 <li><strong>Right column</strong>: the collapsible cards
 <strong>Status</strong>, <strong>Queues and lists</strong>,
 <strong>Decode</strong>, FT8 Activity and Filters. Drag the strip on the
@@ -355,7 +589,7 @@ a column (<strong>View › Bands and modes on the right</strong>). With
 show.</li>
 </ul>
 <h2 id="automatic-arrangement-and-small-screens"><a name="automatic-arrangement-and-small-screens"></a><span
-class="header-section-number">4.2</span> Automatic arrangement and small
+class="header-section-number">7.2</span> Automatic arrangement and small
 screens</h2>
 <p><strong>View › Main window arrangement</strong> offers three
 choices:</p>
@@ -370,7 +604,7 @@ full height, commands on the right;</li>
 closest one that fits and writes it to the log («Disposizione finestra»
 line).</p>
 <h3 id="compact-view-two-nbmodes-side-by-side"><a name="compact-view-two-nbmodes-side-by-side"></a><span
-class="header-section-number">4.2.1</span> Compact view (two NBMODES
+class="header-section-number">7.2.1</span> Compact view (two NBMODES
 side by side)</h3>
 <p><strong>View › Compact view</strong> (Ctrl+Shift+P) is for keeping
 two NBMODES next to each other on a 1920×1080 screen, for example one
@@ -379,6 +613,8 @@ row:</p>
 <ul>
 <li><strong>☰</strong> opens all the menus (also with
 Ctrl+Shift+M);</li>
+<li><strong>W&amp;P</strong> (Wait and Pounce) and <strong>Locators and
+DXCC…</strong>, the same as in the other views (item 99);</li>
 <li>the <strong>instance name</strong> (the one given with
 <code>-r</code>, for example <code>nbmodes.exe -r "IC-9700"</code>) in
 its color; the color is also the top border of the row and is changed
@@ -396,14 +632,19 @@ full window.</p>
 Screen</strong> has the <strong>Small screen</strong> item: slimmer
 buttons and fields and the MS Shell Dlg 2 font at 8 points. With
 <strong>Automatic</strong> the program decides at start.</p>
-<h2 id="status-card"><a name="status-card"></a><span class="header-section-number">4.3</span>
+<h2 id="status-card"><a name="status-card"></a><span class="header-section-number">7.3</span>
 Status card</h2>
 <p>The <strong>Status</strong> card shows in a grid: radio and CAT, TX,
 power and SWR, current activity, last transmission, Doppler, network,
 audio, RAM and CPU use. If the radio does not answer, if audio is
 missing for more than 10 seconds or if CAT loses replies, the warning
-appears here and not in a popup.</p>
-<h2 id="clock-and-period"><a name="clock-and-period"></a><span class="header-section-number">4.4</span>
+appears here and not in a popup. CAT reconnects by itself and the sound
+card restarts by itself, one attempt every 5 seconds (never while you
+transmit): the Radio or Audio row shows the attempt and the time to the
+next one, the log keeps the first attempts and then one a minute. After
+a CAT failure transmission stays off until you enable it again; the
+«Settings» link in the red box opens the Radio tab.</p>
+<h2 id="clock-and-period"><a name="clock-and-period"></a><span class="header-section-number">7.4</span>
 Clock and period</h2>
 <ul>
 <li>The large <strong>UTC clock</strong> also shows the offset from the
@@ -415,7 +656,7 @@ receiving and red while transmitting.</li>
 of the minute you transmit.</li>
 </ul>
 <h2 id="frequency-clicks-and-wheel"><a name="frequency-clicks-and-wheel"></a><span
-class="header-section-number">4.5</span> Frequency: clicks and
+class="header-section-number">7.5</span> Frequency: clicks and
 wheel</h2>
 <p>On the frequency (QRG) you can:</p>
 <ul>
@@ -426,24 +667,45 @@ it changes that digit, elsewhere it moves by ±1 kHz. The frequency goes
 to the radio 150 ms after the last step. While transmitting the wheel
 does nothing.</li>
 </ul>
-<h1 id="settings"><a name="settings"></a><span class="header-section-number">5</span>
+<h1 id="settings"><a name="settings"></a><span class="header-section-number">8</span>
 Settings</h1>
 <p>Open them with <strong>File › Settings…</strong> or
 <strong>F2</strong>. If you open them while receiving, the opening waits
 for the end of the period: you lose no decodes. On small screens the
 window stays inside the screen and every page scrolls.</p>
+<p>With an NBMODES theme (<em>View › Theme</em>) the window takes the
+style of the rest of the program: pill-shaped tabs, boxes as cards with
+rounded corners and <strong>OK</strong> in the theme colour. The
+settings are the same, in the same places. With the «WSJT-X classico»
+theme the window stays as it was.</p>
 <blockquote>
 <p><strong>The wheel on fields.</strong> A number box or a drop-down
 list changes value with the wheel <strong>only after a click on the
 field</strong>. Without a click, the wheel scrolls the page: nothing
 changes by mistake.</p>
 </blockquote>
-<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">5.1</span> Radio
+<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">8.1</span> Radio
 (CAT)</h2>
 <ul>
 <li>Choose radio, port and speed as in WSJT-X. For SDR radios there is
 <strong>TCI</strong> (ExpertSDR, SunSDR and compatibles), with RX and TX
 audio over TCI without restarting.</li>
+<li>If the SDR program closes TCI (or the network drops), NBMODES
+retries by itself every 5 s, with no dialogs, and restores audio and
+frequency when it is back. If the link drops while you transmit,
+transmission stops and stays stopped until you enable it again.</li>
+<li><strong>Allow NBMODES to adjust AGC</strong> (Settings › Radio,
+below the CAT box, TCI only; off by default, proposed by IZ0JNY):
+NBMODES slowly adjusts the radio’s receiver gain (TCI command
+<code>agc_gain</code>) so that the input level stays around 30 dB on the
+level meter. It corrects only while receiving (periods with TX do not
+count), with hysteresis (starts beyond ±6 dB, stops within ±3 dB), at
+most one 3 dB step every two periods and never more than 20 dB away from
+the value found at start; on an overload peak it steps down anyway. If
+you turn the knob yourself (or change the gain in ExpertSDR), NBMODES
+keeps your value and stops adjusting until you turn the option off or
+close the radio. Turning the option off or closing the radio puts the
+gain back as it was.</li>
 <li><strong>CAT search</strong>: if you do not know which settings to
 use, the automatic search tries port, speed, handshake and RTS. It never
 transmits. It also starts from the radio error popup.</li>
@@ -460,28 +722,38 @@ retries three times before closing the control. Advice: <em>CI-V
 Transceive</em> off and no other program on the same CI-V port.</li>
 </ul>
 <h3 id="several-programs-on-the-same-radio"><a name="several-programs-on-the-same-radio"></a><span
-class="header-section-number">5.1.1</span> Several programs on the same
+class="header-section-number">8.1.1</span> Several programs on the same
 radio</h3>
 <p>NBMODES offers a <strong>rigctld server</strong> (127.0.0.1:4532) and
 a <strong>TCI server</strong> (ws://127.0.0.1:41001) for other programs:
 <strong>Tools › Servers for other programs</strong>. It is better than a
 port splitter: if NBMODES sees replies meant for another program on its
 CAT port, it tells you in the Status card («CAT: missing replies»).</p>
-<h2 id="audio"><a name="audio"></a><span class="header-section-number">5.2</span> Audio</h2>
+<h2 id="audio"><a name="audio"></a><span class="header-section-number">8.2</span> Audio</h2>
 <p>As in WSJT-X. In addition, the Status card has an input level
 indicator and reports missing audio. The <strong>Vol RX</strong> and
 <strong>Vol TX</strong> volumes are in the row of big buttons; the dB
 value can be typed by hand.</p>
+<p>Next to Vol TX the <strong>Power</strong> slider (0–100 %) appears
+only if the radio, connected via CAT through Hamlib, lets NBMODES read
+and change the RF power. When the radio is opened NBMODES reads the
+power and shows it; it changes it only when you move the slider (one
+command when the slider stops) and then reads back the value the radio
+actually took. With radios that do not offer it (or with CAT «None»,
+OmniRig, TCI) the slider stays hidden.</p>
 <h2 id="general-auto-sequence"><a name="general-auto-sequence"></a><span
-class="header-section-number">5.3</span> General: auto-sequence</h2>
+class="header-section-number">8.3</span> General: auto-sequence</h2>
 <ul>
 <li><strong>TX watchdog</strong>: minutes of transmission without
 intervention after which TX stops. The same value is also in the main
 window.</li>
-<li><strong>Repeats, then CQ</strong>: after how many transmissions of
-the same message without an answer the program goes back to CQ (4 by
-default, 0 = never). It applies with <em>Auto Seq</em> on, not with
-Multi Answer, Fox/Hound and contests.</li>
+<li><strong>Repeats without answer</strong> and <strong>then
+CQ</strong>: after how many transmissions of the same message without an
+answer the auto-sequence gives up (4 by default, 0 = never). With
+<em>then CQ</em> off (default) transmitting stops (Enable TX off, the DX
+call stays); with <em>then CQ</em> on the DX is cleared and the program
+goes back to CQ. It applies with <em>Auto Seq</em> on, not with Multi
+Answer, Fox/Hound and contests.</li>
 <li><strong>MS: give up after</strong>: in meteor scatter random QSOs
 (MSK144, FSK441, JTMS, ISCAT, JT6M), with Auto on, after how many
 minutes without a ping from the station you are calling the program goes
@@ -490,16 +762,16 @@ back to CQ (10 by default, 0 = never).</li>
 current callsign» and «Filter logbook starting from date/time». They
 make sure only the right QSOs count as «worked before».</li>
 </ul>
-<h2 id="log-and-lotw"><a name="log-and-lotw"></a><span class="header-section-number">5.4</span> Log
+<h2 id="log-and-lotw"><a name="log-and-lotw"></a><span class="header-section-number">8.4</span> Log
 and LoTW</h2>
 <p>LoTW users: a callsign counts as a LoTW user if it uploaded less than
 N days ago <strong>or</strong> after a chosen date. The LoTW mark at the
 end of the line is switched on in <strong>View ›
 Appearance</strong>.</p>
-<h1 id="decoding"><a name="decoding"></a><span class="header-section-number">6</span>
+<h1 id="decoding"><a name="decoding"></a><span class="header-section-number">9</span>
 Decoding</h1>
 <h2 id="ft8-and-ft4-in-three-steps"><a name="ft8-and-ft4-in-three-steps"></a><span
-class="header-section-number">6.1</span> FT8 and FT4 in three steps</h2>
+class="header-section-number">9.1</span> FT8 and FT4 in three steps</h2>
 <p>NBMODES decodes each FT8 period at three moments:</p>
 <ol style="list-style-type: decimal">
 <li><strong>early decodes</strong> at about 11.8 and 13.5 s, to see
@@ -518,6 +790,9 @@ if the final decode arrives late or the PC is at its limit, and switches
 on again when it is back in time. The <code>FASE TARDIVA</code> lines in
 the log tell what it did. In tests it gave about 4% more lines in
 FT8.</p>
+<p>The single-thread FT8 decoder (the one used without multithreading
+and by the late phase) skips the third pass when the second one found
+nothing new: the lines are the same, and the PC works 4 to 13% less.</p>
 <p>Late lines can be clicked like the others. If a late line is an
 answer to you and arrives <strong>within 3 seconds</strong> of the start
 of the period (1.8 s in FT4), Multi Answer answers at once in this
@@ -526,8 +801,15 @@ period.</p>
 <p>On Windows 7 Decodium does not start (it needs Qt6): the late phase
 continues with beta8 and MSHV.</p>
 </blockquote>
+<p><strong>Lost audio</strong> (as in JTDX): if a few audio blocks of an
+FT8/FT4 period are missing (up to 6 of 52 in FT8, lost by the sound
+card, the USB link or a busy PC) the decode starts anyway, with the
+missing blocks filled with silence, and the status bar says so; with
+more blocks missing the period is not decoded and the «Audio lost»
+warning appears. In the log:
+<code>Decodifica con N/52 blocchi audio</code>.</p>
 <h2 id="slow-pcs-candidate-list-thinning"><a name="slow-pcs-candidate-list-thinning"></a><span
-class="header-section-number">6.2</span> Slow PCs: candidate list
+class="header-section-number">9.2</span> Slow PCs: candidate list
 thinning</h2>
 <p>If decoding does not keep up, NBMODES lightens it in steps
 (<strong>Decode › PC power</strong>):</p>
@@ -541,14 +823,14 @@ does everything by itself; you can also fix it or switch it off. The
 <code>NBM decode load level</code> lines in the log tell you which step
 you are on.</p>
 <h2 id="drift-from-144-mhz"><a name="drift-from-144-mhz"></a><span
-class="header-section-number">6.3</span> Drift (from 144 MHz)</h2>
+class="header-section-number">9.3</span> Drift (from 144 MHz)</h2>
 <p>On VHF and higher bands, when the DX (or a signal near your RX
 frequency) is not decoded, NBMODES looks for a <strong>linear
 drift</strong> up to ±5 Hz/s (adjustable from ±2 to ±6 in the Decode
 tab), corrects it and tries again. Lines recovered this way end with
 <strong>d</strong>. MadModem method by IZ6NNH.</p>
 <h2 id="a-priori-ap-decodes-and-the-a-priori-filter"><a name="a-priori-ap-decodes-and-the-a-priori-filter"></a><span
-class="header-section-number">6.4</span> A-priori (AP) decodes and the
+class="header-section-number">9.4</span> A-priori (AP) decodes and the
 a-priori filter</h2>
 <p>A-priori decodes (marked a1…a9, q1…q3) are the weakest but also the
 most at risk of error. The <strong>a-priori filter</strong>
@@ -560,14 +842,20 @@ writes them only to ALL.TXT;</li>
 active on PSK Reporter in the last 5 minutes, or <strong>[RIP]</strong>
 when the same message comes back in a later period;</li>
 <li><strong>always shows at once</strong> the messages for you from the
-station you are in QSO with.</li>
+station you are in QSO with;</li>
+<li>the same PSK Reporter answer (no extra request) also confirms the
+a-priori decodes of the <strong>wide band</strong> (before only the
+repetition) and the weak lines of the <strong>late phase</strong> (≤ −20
+dB), always and only as a confirmation: a sender that is missing is
+never discarded for that. With <code>--test-mode</code> the program
+sends no spots to PSK Reporter.</li>
 </ul>
 <p>From 50 MHz up the filter is off by default («Also from 50 MHz up»
 box). The benchmark window shows statistics and lets you show held lines
 by hand (<strong>[MAN]</strong> mark, never passed to the auto-sequence)
 or trust a sender for the session.</p>
 <h2 id="noise-and-interference"><a name="noise-and-interference"></a><span
-class="header-section-number">6.5</span> Noise and interference</h2>
+class="header-section-number">9.5</span> Noise and interference</h2>
 <ul>
 <li><strong>NB2</strong> (FT8, «with and without»): one pass with the
 noise blanker and one without.</li>
@@ -576,10 +864,10 @@ the AGC via CAT, there is a software RX attenuation adjustable per
 band.</li>
 </ul>
 <h1 id="colors-notifications-and-filters"><a name="colors-notifications-and-filters"></a><span
-class="header-section-number">7</span> Colors, notifications and
+class="header-section-number">10</span> Colors, notifications and
 filters</h1>
-<h2 id="line-colors"><a name="line-colors"></a><span class="header-section-number">7.1</span> Line
-colors</h2>
+<h2 id="line-colors"><a name="line-colors"></a><span class="header-section-number">10.1</span>
+Line colors</h2>
 <p>Colors follow JTDX: <strong>the color always applies to the whole
 line</strong>.</p>
 <ul>
@@ -594,7 +882,7 @@ to avoid a «harlequin» effect.</li>
 <p>Priority order and colors are changed in <strong>Settings ›
 Colors</strong>, for all bands or by groups (HF, VHF, UHF, Up).</p>
 <h3 id="dark-theme-grey-lines-and-bold-lines"><a name="dark-theme-grey-lines-and-bold-lines"></a><span
-class="header-section-number">7.1.1</span> Dark theme: grey lines and
+class="header-section-number">10.1.1</span> Dark theme: grey lines and
 bold lines</h3>
 <p>In the dark themes normal text is almost white, so grey and bold
 stand out more than in the light theme. They are not faults: they tell
@@ -625,18 +913,28 @@ novelty.</li>
 theme, black in the light theme) and the background of the novelty, if
 any.</p>
 <h2 id="worked-by-band-group"><a name="worked-by-band-group"></a><span
-class="header-section-number">7.2</span> Worked by band group</h2>
+class="header-section-number">10.2</span> Worked by band group</h2>
 <p>In the Filters card, <strong>«Worked = whole band group»</strong>: a
 callsign worked on one band of the group (HF 1.8–28 MHz, or from 50 MHz
 up) counts as worked on all of them. From 50 MHz up a new DXCC or grid
 on the band still remains to be worked.</p>
-<h2 id="notifications"><a name="notifications"></a><span class="header-section-number">7.3</span>
+<h2 id="notifications"><a name="notifications"></a><span class="header-section-number">10.3</span>
 Notifications</h2>
 <p><strong>Settings › Notifications</strong> has the four JTDX items:
 other standard messages, RR73/73, inverted text and background, and the
 <strong>marks</strong> (red/blue, hide the AP character). <strong>Sound
 alerts</strong> are off by design.</p>
-<h2 id="filters"><a name="filters"></a><span class="header-section-number">7.4</span>
+<p><strong>Desktop notification for DXCC</strong> (off by default): turn
+on «Desktop notification: new DXCC (ATNO)» and, if you like, «… DXCC new
+on the band». When a station of a country never worked in the log, or
+never worked on the band in use, appears in Band Activity, you get a
+Windows notification <strong>without sound</strong> and a message in the
+status bar, with the country status taken from the log: bands worked and
+whether it is confirmed on LoTW. The line has the «New DXCC» / «New DXCC
+on band» colour. The same country on the same band is announced once
+every 10 minutes. Everything comes from the log on the PC: no Club Log,
+no network.</p>
+<h2 id="filters"><a name="filters"></a><span class="header-section-number">10.4</span>
 Filters</h2>
 <ul>
 <li><strong>Tools › Filters: DXCC, grids, continents…</strong>:
@@ -651,10 +949,10 @@ do not use LoTW</strong>.</li>
 <li><strong>UDP filters</strong>: only CQs and messages for you go to
 JTAlert, GridTracker and similar, never uncertain decodes.</li>
 </ul>
-<h1 id="making-a-qso"><a name="making-a-qso"></a><span class="header-section-number">8</span>
+<h1 id="making-a-qso"><a name="making-a-qso"></a><span class="header-section-number">11</span>
 Making a QSO</h1>
 <h2 id="double-click-and-first-message"><a name="double-click-and-first-message"></a><span
-class="header-section-number">8.1</span> Double-click and first
+class="header-section-number">11.1</span> Double-click and first
 message</h2>
 <p>A <strong>double-click</strong> on a decode prepares the QSO. You can
 choose to start with <strong>Tx1</strong> (callsigns and locator) or
@@ -664,7 +962,7 @@ directly with the <strong>report</strong> (Tx2). With a
 <p>With compound or nonstandard callsigns Tx1 is required. In Fox/Hound
 the double-click decides; with Multi Answer on, the double-click queues
 the station.</p>
-<h2 id="auto-sequence"><a name="auto-sequence"></a><span class="header-section-number">8.2</span>
+<h2 id="auto-sequence"><a name="auto-sequence"></a><span class="header-section-number">11.2</span>
 Auto-sequence</h2>
 <ul>
 <li>It works as in WSJT-X, plus the JTDX rule: if the station you call
@@ -674,23 +972,58 @@ the log). It does not apply under slot-based Multi Answer.</li>
 <li>TX does not start if it is too late: in FT8 within 4.5 s from the
 start of the period, in FT4 within 1.8 s. Beyond that the truncated
 message could no longer be decoded.</li>
+<li><strong>When your RR73 goes out</strong> the QSO is logged at once,
+without waiting for the other station’s 73 and without the confirmation
+window (like Fox), even with «Prompt me to log QSO» and «Log
+automatically» off. With 73 or RRR it works as in WSJT-X. Fox, Hound and
+NCCC Sprint log as before.</li>
+<li><strong>No double logging</strong>: the same callsign on the same
+band and mode is logged automatically only once within 10 minutes. The
+<strong>Log QSO</strong> button always logs.</li>
+<li><strong>CQ: DXCC+Dist</strong> (CQ response drop-down): when several
+stations answer your CQ in the same period, the auto-sequence picks
+first a new DXCC, then a new DXCC on the band, then a callsign not yet
+worked on the band; on a tie the farthest one. With Multi Answer on it
+works like <em>CQ: First</em> (Multi Answer decides).</li>
 <li>The QSO is logged as in WSJT-X. With Multi Answer the same callsign
 is not logged twice within 10 minutes.</li>
 </ul>
 <h2 id="wanted-and-dxpedition"><a name="wanted-and-dxpedition"></a><span
-class="header-section-number">8.3</span> Wanted and DXpedition</h2>
+class="header-section-number">11.3</span> Wanted and DXpedition</h2>
 <p><strong>Accessories › FT8/FT4 › Wanted (W&amp;P) and DXpedition
 lists…</strong>: callsigns, prefixes (with <code>*</code>), DXCC
 entities and locators. Matching lines get their color. When you log a
 QSO with a wanted station, it is removed from the list by itself.</p>
-<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">9</span> Multi
-Answer</h1>
+<p>With the <strong>Call a Wanted station automatically when it calls
+CQ</strong> box (off at first) NBMODES answers a wanted station’s CQ by
+itself, like JTDX autocall: FT8/FT4 only, only with <strong>Enable
+Tx</strong> already on (it never turns it on), no QSO in progress, Hunt
+W&amp;P+ and Multi Answer off. Directed CQs (CQ DX, CQ NA…) are
+respected; a station already worked on the band is not called. If it
+does not answer (or answers someone else) it is dropped, NBMODES goes
+back to CQ and does not call it again for 10 minutes. <strong>Automatic
+Hound</strong> (<strong>Mode</strong> menu, on by default): in normal
+FT8, when a DXpedition Fox is decoded (compound «RR73;» messages in two
+periods), NBMODES switches to Hound without changing the radio frequency
+and puts the Rx frequency on the Fox; TX stays off (double-click the Fox
+to call it). While you are in Hound, the <strong>Queues and
+lists</strong> box (in the compact view, below the clock) shows the
+estimated <strong>Fox queue</strong>: who called it in the last minute,
+your place, QSOs per minute and the wait. When the QSO is over (RR73
+from the Fox) or the Fox is not heard for 5 minutes it goes back to
+normal FT8 by itself, with the previous Tx/Rx frequencies. It does not
+switch while you are working another station or have TX enabled; if you
+leave Hound by hand it does not try again for 30 minutes. It does not
+start without your callsign in the Settings. SuperFox cannot be decoded
+in normal FT8: for it, turn Hound on by hand.</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">12</span>
+Multi Answer</h1>
 <p><strong>Multi Answer</strong> (from LZ2HV’s MSHV) answers several
 stations: one after the other, or together in <strong>simultaneous
 slots</strong> like the WSJT-X Fox. Switch it on with
 <strong>Accessories › FT8/FT4 › Multi Answer</strong>; options are in
 <strong>Multi Answer options…</strong>.</p>
-<h2 id="the-queue"><a name="the-queue"></a><span class="header-section-number">9.1</span> The
+<h2 id="the-queue"><a name="the-queue"></a><span class="header-section-number">12.1</span> The
 queue</h2>
 <p>Stations calling you enter a queue, ordered like this:</p>
 <ol style="list-style-type: decimal">
@@ -705,8 +1038,8 @@ the strongest or arrival order.</li>
 it; Ctrl+click = remove it. If you click a station that was not calling
 you, the QSO starts from Tx1.</p>
 <h2 id="simultaneous-slots-and-compound-messages"><a name="simultaneous-slots-and-compound-messages"></a><span
-class="header-section-number">9.2</span> Simultaneous slots and compound
-messages</h2>
+class="header-section-number">12.2</span> Simultaneous slots and
+compound messages</h2>
 <ul>
 <li>With several slots, the signals are summed 60 Hz apart, like the
 Fox. Two stations are answered together with the compound message
@@ -719,14 +1052,14 @@ callsigns.</li>
 <li>Slot and queue marks are visible on the spectrum.</li>
 </ul>
 <h2 id="limits-and-unlock"><a name="limits-and-unlock"></a><span
-class="header-section-number">9.3</span> Limits and unlock</h2>
+class="header-section-number">12.3</span> Limits and unlock</h2>
 <p>Without unlock, several slots are allowed only on HF more than 4 kHz
 away from the standard frequencies. On VHF (≥ 50 MHz), near the standard
 frequencies and with FT8 Activity there is <strong>1 slot</strong>. The
 <strong>Unlock</strong> box (as in MSHV-IC8TEM) removes these limits:
 use it with judgement.</p>
 <h2 id="late-phase-and-multi-answer"><a name="late-phase-and-multi-answer"></a><span
-class="header-section-number">9.4</span> Late phase and Multi
+class="header-section-number">12.4</span> Late phase and Multi
 Answer</h2>
 <ul>
 <li>A call found by the late phase within 3 s, with an empty queue, is
@@ -736,7 +1069,7 @@ for the next period.</li>
 <li>Multi Answer stops only with Halt Tx, the watchdog or an error.
 Every choice is in the log (<code>MULTI ANSWER</code> lines).</li>
 </ul>
-<h1 id="hunt-wp"><a name="hunt-wp"></a><span class="header-section-number">10</span> Hunt
+<h1 id="hunt-wp"><a name="hunt-wp"></a><span class="header-section-number">13</span> Hunt
 W&amp;P+</h1>
 <p><strong>Hunt W&amp;P+</strong> (from the WSJT-Z forks) looks for
 interesting stations and calls them by itself. Switch it on with the
@@ -758,7 +1091,7 @@ without TX, quick RR73, stop on inactivity.</li>
 switching one on switches the other off. FT8 Activity also switches the
 Hunt off. Every choice is in the log (<code>CACCIA</code> lines).</p>
 <h1 id="wednesday-ft8-activity"><a name="wednesday-ft8-activity"></a><span
-class="header-section-number">11</span> Wednesday FT8 Activity</h1>
+class="header-section-number">14</span> Wednesday FT8 Activity</h1>
 <p>For the <strong>ft8activity.it</strong> evening: <strong>Accessories
 › FT8/FT4 › Wednesday FT8 Activity</strong>.</p>
 <ul>
@@ -788,9 +1121,9 @@ chat (if you are connected), PSK Reporter, DM4X cluster. A lower source
 can only refine the 6-character locator within the same square. The
 comparison is in the detailed log («FT8 Activity, locatore» lines).</li>
 </ul>
-<h1 id="meteor-scatter"><a name="meteor-scatter"></a><span class="header-section-number">12</span>
+<h1 id="meteor-scatter"><a name="meteor-scatter"></a><span class="header-section-number">15</span>
 Meteor scatter</h1>
-<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">12.1</span>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">15.1</span>
 MSK144</h2>
 <ul>
 <li><strong>T/R period per band</strong>: 30 s on 2 m, 15 s on 6 and 4 m
@@ -812,8 +1145,20 @@ decoded ping (0.5 s before and 1.5 s after), not the whole period.</li>
 impulses without touching pings.</li>
 <li>In MS modes the <strong>AGC must be off</strong>: NBMODES asks with
 a popup and switches it off via CAT when it can.</li>
+<li><strong>RX in one period only</strong> (MSK144 and FSK441, next to
+«TX 1st/odd» in every view): <strong>RX: both periods</strong> (the
+default), <strong>1st (odd) only</strong> or <strong>2nd (even)
+only</strong>. Useful in crowded areas, against strong unwanted
+stations. In the excluded period nothing is decoded (real time,
+automatic pings, MSHV end of period) and nothing reaches Band activity;
+the MS display shows it greyed out with «RX excluded», and a
+<strong>click</strong> on the display decodes it anyway. With
+<strong>Enable Tx</strong> on the choice does not apply: the sequence
+decides and the other station’s period is always received. The choice is
+saved per mode and, when active, the control is amber. In the log: «RX
+periodo escluso … saltato».</li>
 </ul>
-<h2 id="ms-display"><a name="ms-display"></a><span class="header-section-number">12.2</span> MS
+<h2 id="ms-display"><a name="ms-display"></a><span class="header-section-number">15.2</span> MS
 display</h2>
 <p>In meteor scatter modes the <strong>MS display</strong> opens
 (instead of the WSJT-X Fast Graph):</p>
@@ -835,17 +1180,17 @@ recognises meteors, aircraft, sparks and carriers and chooses by itself
 the zones to decode again, with a fraction of the CPU.</li>
 </ul>
 <h2 id="fsk441-jtms-iscat-jt6m-fsk315-and-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-and-mskms"></a><span
-class="header-section-number">12.3</span> FSK441, JTMS, ISCAT, JT6M,
+class="header-section-number">15.3</span> FSK441, JTMS, ISCAT, JT6M,
 FSK315 and MSKMS</h2>
 <p>These modes use the <strong>MSHV decoders and generators</strong>
 inside NBMODES, in receive and transmit. The mode is chosen in the MS
 display. Lines go to Band Activity and ALL.TXT with the mode name. The
 MSHV decoder already shows all pings.</p>
-<h2 id="hot-spots"><a name="hot-spots"></a><span class="header-section-number">12.4</span> Hot
+<h2 id="hot-spots"><a name="hot-spots"></a><span class="header-section-number">15.4</span> Hot
 spots</h2>
 <p>On MS mode lines the <strong>hot spot angles</strong> A and B appear
 (direct azimuth ± δ, AMS table), as in MSHV.</p>
-<h1 id="eme"><a name="eme"></a><span class="header-section-number">13</span> EME</h1>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">16</span> EME</h1>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Decode › Q65 Pile-up (EME
 DXpedition)</em>): list of callers in the Q65 card, click = call, # =
@@ -861,10 +1206,10 @@ external browser (Edge). If Edge or WebView2 have problems, use
 temperature per band, used in the Dgrd calculation.</li>
 </ul>
 <h1 id="vhf-tropo-aircraft-chat-and-rotator"><a name="vhf-tropo-aircraft-chat-and-rotator"></a><span
-class="header-section-number">14</span> VHF: tropo, aircraft, chat and
+class="header-section-number">17</span> VHF: tropo, aircraft, chat and
 rotator</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
-class="header-section-number">14.1</span> Aircraft scatter</h2>
+class="header-section-number">17.1</span> Aircraft scatter</h2>
 <p><strong>Accessories › Aircraft scatter</strong>: from 144 MHz up,
 with the DX locator, NBMODES reads aircraft positions (airplanes.live,
 OpenSky as backup) and warns you when an aircraft crosses the common
@@ -872,7 +1217,7 @@ volume. The popup shows aircraft, altitude (FL and metres), start and
 duration of the window and the Doppler. The options exclude aircraft
 below your horizon and those with too high an arrival angle; you can
 send the windows to the DX via KST.</p>
-<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">14.2</span> KST
+<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">17.2</span> KST
 chat</h2>
 <p><strong>Accessories › Chat &amp; Cluster › KST chat…</strong>: ON4KST
 client in three panes (messages, stations, typing), with distance and
@@ -880,7 +1225,7 @@ azimuth of each station, an aircraft dot (purple = now, red = within 3
 minutes) and a green square if the station is confirmed on PSK Reporter.
 The password stays only in the Windows keychain. On 160/80 m it uses the
 Low Band room.</p>
-<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">14.3</span> DX
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">17.3</span> DX
 cluster</h2>
 <p><strong>Accessories › Chat &amp; Cluster › DX cluster…</strong>:
 window with band and mode filters; click = QSY and DX call, double-click
@@ -893,7 +1238,7 @@ once, for 30 minutes; the 6-character locator declared by the spotter
 corrects CALL3.TXT. Connection awaited up to 60 s, new attempts from 60
 s up.</p>
 <h2 id="who-hears-me-and-tropoes-alert"><a name="who-hears-me-and-tropoes-alert"></a><span
-class="header-section-number">14.4</span> Who hears me and tropo/Es
+class="header-section-number">17.4</span> Who hears me and tropo/Es
 alert</h2>
 <ul>
 <li><strong>Accessories › Windows › Who hears me (PSK
@@ -903,14 +1248,30 @@ last half hour.</li>
 beyond 800 km on 2 m or beyond 1500 km on 6 m, NBMODES warns you with
 direction and stations. It uses only your decodes, no network.</li>
 </ul>
-<h2 id="rotator"><a name="rotator"></a><span class="header-section-number">14.5</span>
+<h2 id="rotator"><a name="rotator"></a><span class="header-section-number">17.5</span>
 Rotator</h2>
 <p><strong>Tools › Rotator (rotctld)…</strong>: with Hamlib’s rotctld
 server, a double-click on a decode turns the antenna towards the DX; a
 warning tells you when the DX is outside the lobe. For aircraft scatter
 there is also PstRotator via UDP (port 12040).</p>
+<p><strong>Status file for rotator programs (YA-ROT and
+similar)</strong>: NBMODES writes <code>nbmodes_status.txt</code> and,
+identical, <code>wsjtx_status.txt</code> in the instance’s temporary
+folder: <code>%TEMP%\NBMODES-IC8TEM</code>
+(e.g. <code>C:\Users\&lt;user&gt;\AppData\Local\Temp\NBMODES-IC8TEM</code>;
+with several instances, started with
+<code>--rig-name=&lt;name&gt;</code>,
+<code>%TEMP%\NBMODES-IC8TEM - &lt;name&gt;</code>). It is not the folder
+of <strong>File › Open log directory</strong>; the folder is deleted
+when the program closes. One line, fields separated by <code>;</code>,
+like MSHV’s <code>mshv_status.txt</code>: RX frequency in MHz with a
+dot; mode; DX call; report; TX mode; DX locator (<code>n/a</code> when
+missing), e.g. <code>144.174;FT8;IK0ABC;-15;FT8;JN61</code>. The file is
+updated as soon as the frequency, mode, report, DX call or DX locator
+change, and it is replaced in one go: a reader never finds it half
+written.</p>
 <h1 id="satellites-and-crossband"><a name="satellites-and-crossband"></a><span
-class="header-section-number">15</span> Satellites and crossband</h1>
+class="header-section-number">18</span> Satellites and crossband</h1>
 <p><strong>Tools › Crossband RX/TX (satellites, split)…</strong> is for
 receiving and transmitting on different bands:</p>
 <ul>
@@ -938,8 +1299,8 @@ FREQ_RX/BAND_RX, PROP_MODE SAT and SAT_NAME.</li>
 <p>The <strong>RX correction</strong> compensates the drift of the
 QO-100 LNB: adjust it until the beacon falls where it should.</p>
 <h1 id="sdr-and-wideband-listening"><a name="sdr-and-wideband-listening"></a><span
-class="header-section-number">16</span> SDR and wideband listening</h1>
-<h2 id="sdr-sources"><a name="sdr-sources"></a><span class="header-section-number">16.1</span> SDR
+class="header-section-number">19</span> SDR and wideband listening</h1>
+<h2 id="sdr-sources"><a name="sdr-sources"></a><span class="header-section-number">19.1</span> SDR
 sources</h2>
 <p><strong>File › SDR receive source…</strong> connects an SDR instead
 of (or beside) the radio audio:</p>
@@ -957,14 +1318,39 @@ in the «File or DLL» field, for example
 </ul>
 <p>SDRs that NBMODES does not control directly are controlled with
 SDRangel.</p>
+<h3 id="nb-smart-noise-blanker-on-the-iq"><a name="nb-smart-noise-blanker-on-the-iq"></a><span
+class="header-section-number">19.1.1</span> NB-smart (noise blanker on
+the I/Q)</h3>
+<p>With an SDR, NBMODES can remove <strong>impulse noise</strong>
+(engine ignition, static crashes, electric fences) before the audio is
+derived, in the manner of the Linrad blanker (SM5BSZ): on the wideband
+I/Q stream a pulse lasts only a few samples and stands far above the
+noise floor, while after the narrow filter it would already be smeared
+over the signal.</p>
+<ul>
+<li>The program estimates the <strong>floor</strong> (noise plus the
+signals inside the SDR bandwidth) and treats as a pulse only a
+<strong>short</strong> stretch (up to 1 ms) that exceeds it by at least
+<strong>14 dB</strong>.</li>
+<li>The hit stretch is <strong>not zeroed</strong> but replaced with a
+ramp between the good sample before and the one after, so no new
+«clicks» are created.</li>
+<li>A strong signal that switches on (a nearby FT8, a carrier, CW) lasts
+more than 1 ms and is <strong>left untouched</strong>; without pulses
+the audio is unchanged.</li>
+<li>It is <strong>off by default</strong>: switch it on with the
+<strong>Noise blanker › NB-smart</strong> box in <strong>File › SDR
+receive source…</strong>. The log shows the pulses removed every
+minute.</li>
+</ul>
 <h3 id="dual-listening"><a name="dual-listening"></a><span
-class="header-section-number">16.1.1</span> Dual listening</h3>
+class="header-section-number">19.1.2</span> Dual listening</h3>
 <p>From the same I/Q stream NBMODES can listen to <strong>two
 frequencies together</strong> (for example MSK144 on 144.360 and FSK441
 on 144.370), with two decoders and two MS displays. There is still only
 one transmission, from the radio.</p>
 <h2 id="hf-wideband-listening"><a name="hf-wideband-listening"></a><span
-class="header-section-number">16.2</span> HF wideband listening</h2>
+class="header-section-number">19.2</span> HF wideband listening</h2>
 <p><strong>Tools › HF wide listening (SDR)…</strong> decodes many
 channels together to find where DXpeditions are working:</p>
 <ul>
@@ -984,7 +1370,7 @@ most about <strong>8 FT8 or FT4 channels, or 4 FT2, or 4
 FT8+FT4</strong>. On a recent PC: up to 20 FT8 or FT4 channels. If the
 PC cannot keep up, the status line says «N periods skipped».</p>
 <h1 id="log-and-network-services"><a name="log-and-network-services"></a><span
-class="header-section-number">17</span> Log and network services</h1>
+class="header-section-number">20</span> Log and network services</h1>
 <ul>
 <li><strong>ADIF log</strong>: as in WSJT-X. «Worked before» is read
 directly from the ADIF log.</li>
@@ -1010,9 +1396,9 @@ locator different from CALL3 for at least 3 periods in 2 different
 minutes, NBMODES updates it. A small network learns from real outcomes
 and can only become stricter.</li>
 </ul>
-<h1 id="checking-tools"><a name="checking-tools"></a><span class="header-section-number">18</span>
+<h1 id="checking-tools"><a name="checking-tools"></a><span class="header-section-number">21</span>
 Checking tools</h1>
-<h2 id="detailed-log"><a name="detailed-log"></a><span class="header-section-number">18.1</span>
+<h2 id="detailed-log"><a name="detailed-log"></a><span class="header-section-number">21.1</span>
 Detailed log</h2>
 <p>Every test version writes the detailed log
 <code>NBMODES-verbose.log</code> in the data folder
@@ -1022,24 +1408,24 @@ every auto-sequence, Multi Answer, Hunt and late-phase choice, every
 option changed (before → after) and resource measurements. It is the
 first thing to send when something goes wrong.</p>
 <h2 id="report-a-problem"><a name="report-a-problem"></a><span
-class="header-section-number">18.2</span> Report a problem</h2>
+class="header-section-number">21.2</span> Report a problem</h2>
 <p><strong>Help › Report a problem…</strong> prepares a zip with the
 detailed log, ALL.TXT and screenshots, to send to IC8TEM.</p>
-<h2 id="resources"><a name="resources"></a><span class="header-section-number">18.3</span>
+<h2 id="resources"><a name="resources"></a><span class="header-section-number">21.3</span>
 Resources</h2>
 <p><strong>Help › Resources (RAM and CPU)…</strong> shows RAM and CPU of
 each process as a percentage of the PC. Above 30% (60 s average) a
 warning starts. The same measurements are in the log
 (<code>RISORSE</code> lines) every 5 minutes.</p>
 <h2 id="automatic-updates"><a name="automatic-updates"></a><span
-class="header-section-number">18.4</span> Automatic updates</h2>
+class="header-section-number">21.4</span> Automatic updates</h2>
 <p><strong>Help › Automatic updates…</strong>: NBMODES checks GitHub
 every 30 minutes (after a network error it retries after one hour) and
 downloads the new version silently. It installs itself only when the
 station is idle: no TX, Enable Tx off and no window open for at least 2
 minutes. Then NBMODES restarts with the same radio.</p>
 <h2 id="ft8-decoder-benchmark"><a name="ft8-decoder-benchmark"></a><span
-class="header-section-number">18.5</span> FT8 decoder benchmark</h2>
+class="header-section-number">21.5</span> FT8 decoder benchmark</h2>
 <p><strong>View › FT8 decoder benchmark…</strong> shows, for each FT8
 period, where each decode came from:</p>
 <table>
@@ -1048,45 +1434,45 @@ period, where each decode came from:</p>
 <col width="50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Column</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>UTC date and time, band, MHz, mode</td>
 <td>the period</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Decoder</td>
 <td><em>beta8</em> (single-thread decoder) or <em>multithread</em></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Total</td>
 <td>all lines of the period</td>
 </tr>
-<tr class="even">
+<tr>
 <td>b8 pass 1, 2, 3 and b8 total</td>
 <td>the three passes of the WSJT-X 3.3.0-beta8 FT8 decoder</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>SD</td>
 <td>the SD decoder of the multithread decoder</td>
 </tr>
-<tr class="even">
+<tr>
 <td>superldpc</td>
 <td>Decodium’s LDPC, when BP and OSD are not enough</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>BP+OSD</td>
 <td>the normal LDPC of the multithread decoder</td>
 </tr>
-<tr class="even">
+<tr>
 <td>FT8S</td>
 <td>the FT8S decoder of the multithread decoder</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Other</td>
 <td>drift recovery, NB2, a7, a8</td>
 </tr>
@@ -1100,12 +1486,12 @@ opens with Excel or LibreOffice) and to the detailed log
 (<code>BENCHMARK DECODER</code> lines). Late-phase decodes are not
 counted here: they have their own <code>FASE TARDIVA</code> lines.</p>
 <h2 id="jtdx-in-parallel"><a name="jtdx-in-parallel"></a><span
-class="header-section-number">18.6</span> JTDX in parallel</h2>
+class="header-section-number">21.6</span> JTDX in parallel</h2>
 <p><strong>Tools › Tests and comparisons › JTDX in parallel
 (comparison)</strong>: opens JTDX without CAT or PTT on the same audio
 and compares decodes period by period. On closing everything goes back
 as before.</p>
-<h1 id="common-problems"><a name="common-problems"></a><span class="header-section-number">19</span>
+<h1 id="common-problems"><a name="common-problems"></a><span class="header-section-number">22</span>
 Common problems</h1>
 <table>
 <colgroup>
@@ -1113,85 +1499,85 @@ Common problems</h1>
 <col width="50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Symptom</th>
 <th>What to check</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>No decodes</td>
 <td>Status card: is there audio? Red clock? (NTP offset above 0.5
 s)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Late decodes, lost periods</td>
 <td><em>Decode › PC power</em>: leave candidate thinning on Automatic;
 close other programs; look at the <code>NBM decode load level</code>
 lines</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>«CAT: missing replies»</td>
 <td>Another program uses the same CAT port: connect it to the NBMODES
 rigctld server</td>
 </tr>
-<tr class="even">
+<tr>
 <td>TX does not start</td>
 <td>Watchdog expired? Too late in the period (beyond 4.5 s in FT8)?
 Crossband active without split?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Band refused by the radio</td>
 <td>The radio does not have that band: choose another frequency or a
 transverter</td>
 </tr>
-<tr class="even">
+<tr>
 <td>AP lines appearing late</td>
 <td>It is the a-priori filter: wait for confirmation or lower the
 threshold in the benchmark</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Window does not fit the screen</td>
 <td><em>View › Main window arrangement › Automatic</em> and, below
 1600×900, <em>Small screen</em></td>
 </tr>
-<tr class="even">
+<tr>
 <td>The program closes or freezes</td>
 <td><em>Help › Report a problem…</em> and send the zip</td>
 </tr>
 </tbody>
 </table>
-<h1 id="useful-shortcuts"><a name="useful-shortcuts"></a><span class="header-section-number">20</span>
+<h1 id="useful-shortcuts"><a name="useful-shortcuts"></a><span class="header-section-number">23</span>
 Useful shortcuts</h1>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>F1</td>
 <td>WSJT-X online user guide</td>
 </tr>
-<tr class="even">
+<tr>
 <td>F2</td>
 <td>Settings</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>F3</td>
 <td>Keyboard shortcuts</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Esc</td>
 <td>Halt TX</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Alt+F1…F6</td>
 <td>Enable TX and send Tx1…Tx6</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Ctrl+Shift+P</td>
 <td>Compact view</td>
 </tr>
@@ -1199,7 +1585,7 @@ Useful shortcuts</h1>
 </table>
 <p>The full list is in <strong>Help › Keyboard shortcuts</strong> and
 <strong>Help › Special mouse commands</strong>.</p>
-<h1 id="credits"><a name="credits"></a><span class="header-section-number">21</span>
+<h1 id="credits"><a name="credits"></a><span class="header-section-number">24</span>
 Credits</h1>
 <p>NBMODES-IC8TEM is free software (GPL-3.0) by <strong>IC8TEM</strong>,
 based on:</p>
