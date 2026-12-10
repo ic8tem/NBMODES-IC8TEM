@@ -302,6 +302,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_autotest.cpp
   widgets/mainwindow_collaudo.cpp
   widgets/mainwindow_houndauto.cpp
+  widgets/mainwindow_superfox.cpp
   widgets/mainwindow_late.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp
@@ -502,6 +503,7 @@ set (wsjt_FSRCS
   lib/decoder_callbacks.f90
   lib/decoder_engine_types.f90
   lib/77bit/decoder_codec_context.f90
+  lib/nbm_sfprobe.f90
   lib/ft8_engine_kernel.f90
   lib/decoder_engine.f90
   lib/decoder.f90
@@ -1045,6 +1047,7 @@ set_source_files_properties (
 # subdirectories' own CMakeLists.txt -- set_source_files_properties() is
 # scoped to the directory it's called from, so it can't be done from here.
 set_source_files_properties (lib/ft8/foxgen.f90 PROPERTIES COMPILE_FLAGS "-Wno-unused-dummy-argument")
+set_source_files_properties (lib/nbm_sfprobe.f90 PROPERTIES COMPILE_FLAGS "-Wno-unused-dummy-argument")
 
 if (NOT WSJT_QDEBUG_IN_RELEASE)
   set_property (DIRECTORY APPEND PROPERTY

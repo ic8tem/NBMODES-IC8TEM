@@ -21,6 +21,42 @@ namespace HoundAuto
     return best;
   }
 
+  SuperFoxLine Tracker::parseSuperFoxLine (QString const& line)
+  {
+    static QRegularExpression const re {R"(^\s*(\d{6})\s*([+-]?\d+)\s+([+-]?\d+\.\d)\s+([+-]?\d+)\s+~\s+(\S.*)$)"};
+    SuperFoxLine l;
+    auto const m = re.match (line);
+    if (!m.hasMatch ()) return l;
+    l.utc = m.captured (1);
+    l.snr = m.captured (2).toInt ();
+    l.dt = m.captured (3).toDouble ();
+    l.offset = m.captured (4).toInt ();
+    l.message = m.captured (5).simplified ();
+    l.valid = !l.message.isEmpty ();
+    return l;
+  }
+
+  QString Tracker::superFoxCall (QString const& message)
+  {
+    static QRegularExpression const call {R"(^[A-Z0-9/]{3,13}$)"};
+    static QRegularExpression const tail {R"(^(RR73|[+-]\d{2})$)"};
+    auto const w = message.simplified ().toUpper ().split (' ', Qt::SkipEmptyParts);
+    if (w.size () < 2 || w.size () > 3) return {};
+    auto const fox = w.at (1);
+    if (!call.match (fox).hasMatch () || fox.startsWith ('/') || fox.endsWith ('/')) return {};
+    bool digit = false, letter = false;
+    for (auto ch : fox)
+      {
+        if (ch.isDigit ()) digit = true;
+        if (ch.isLetter ()) letter = true;
+      }
+    if (!digit || !letter) return {};
+    if (w.at (0) == "CQ" || w.at (0) == "$VERIFY$") return fox;
+    // «HOUND FOX -10» o «HOUND FOX RR73»
+    if (w.size () == 3 && tail.match (w.at (2)).hasMatch ()) return fox;
+    return {};
+  }
+
   void Tracker::reset ()
   {
     *this = Tracker {};
@@ -63,24 +99,44 @@ namespace HoundAuto
     auto const me = baseCall (ctx.myCall);
     bool qsoDone = false;
 
-    auto const cm = compound.match (msg);
-    if (cm.hasMatch ())
+    // un candidato Fox: riconosciuto dopo confirmPeriods periodi distinti con lo stesso nominativo e lo stesso
+    // tipo (Fox classico o SuperFox)
+    auto candidate = [this, &d] (QString const& fox, bool superFox) {
+        if (!m_foxCall.isEmpty ()) return;
+        if (fox != m_candidate || superFox != m_candidateSuperFox)
+          {
+            m_candidate = fox;
+            m_candidateSuperFox = superFox;
+            m_candidatePeriods.clear ();
+          }
+        if (!m_candidatePeriods.contains (d.period)) m_candidatePeriods << d.period;
+        if (m_candidatePeriods.size () >= confirmPeriods)
+          {
+            m_foxCall = fox;
+            m_foxSuperFox = superFox;
+            m_foxFirst = m_candidatePeriods.first ();
+          }
+      };
+
+    // voce 117: solo le righe del decoder SuperFox (mai un messaggio FT8 normale) riconoscono un SuperFox
+    if (d.superFox)
+      {
+        auto const fox = baseCall (superFoxCall (msg));
+        if (!fox.isEmpty ()) candidate (fox, true);
+      }
+
+    auto const cm = d.superFox ? QRegularExpressionMatch {} : compound.match (msg);
+    if (msg.startsWith ("$VERIFY$ "))
+      {
+        // firma del SuperFox: dice solo che il Fox c'e'
+        auto const w = msg.split (' ', Qt::SkipEmptyParts);
+        if (w.size () >= 2 && !m_foxCall.isEmpty () && baseCall (w.at (1)) == m_foxCall)
+          foxHeard (m_foxCall, d.frequency, d.period);
+      }
+    else if (cm.hasMatch ())
       {
         auto const fox = baseCall (cm.captured (3));
-        if (m_foxCall.isEmpty ())
-          {
-            if (fox != m_candidate)
-              {
-                m_candidate = fox;
-                m_candidatePeriods.clear ();
-              }
-            if (!m_candidatePeriods.contains (d.period)) m_candidatePeriods << d.period;
-            if (m_candidatePeriods.size () >= confirmPeriods)
-              {
-                m_foxCall = fox;
-                m_foxFirst = m_candidatePeriods.first ();
-              }
-          }
+        candidate (fox, false);
         if (fox == m_foxCall)
           {
             foxHeard (fox, d.frequency, d.period);

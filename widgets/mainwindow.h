@@ -1417,7 +1417,16 @@ private:
   qint64 m_nbmHoundAutoQueuePeriod {0};    // voce 89: coda da mostrare dopo la raffica di righe
   bool m_nbmHoundAutoQueuePending {false};
   bool m_nbmHoundAutoBusy {false};        // true mentre e' il Hound automatico a cambiare modo
-  struct {int txFreq {0}; int rxFreq {0}; bool hold {false}; bool saved {false};} m_nbmHoundAutoSaved;
+  struct {int txFreq {0}; int rxFreq {0}; bool hold {false}; bool saved {false};
+          bool superFox {false};} m_nbmHoundAutoSaved;   // voce 117: SuperFox di prima, da rimettere al ritorno
+  // IC8TEM-Claude (10/12, voce 117): SuperFox riconosciuto anche in FT8 normale (mainwindow_superfox.cpp)
+  void nbmSuperFoxSetup ();
+  bool nbmSuperFoxProbeWanted () const;
+  void nbmSuperFoxProbeRead ();
+  bool nbmSuperFoxLineClicked (QString const& line);
+  void nbmSuperFoxSetMode (bool superFox);
+  QAction * m_nbmSuperFoxAct {nullptr};
+  QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
   void nbmMaSetup ();
   void nbmMaSet (bool on);
   void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda

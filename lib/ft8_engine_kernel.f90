@@ -17,6 +17,7 @@ module ft8_engine_kernel
   use decode_completion_module, only: decode_completion_result,reset_decode_completion, &
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
+  use nbm_sfprobe, only: nbm_sfprobe_run,nbm_sfprobe_flag   ! IC8TEM-Claude (10/12, voce 117)
   use nbm_srcstat, only: nbm_src_write   ! IC8TEM-Claude (6/12): benchmark dei decoder
   use ft8_mod1, only : mycall12_0,         &
        mycall12_00,hiscall12_0,nmsg,odd,even,prepare_ft8_hint_history,nlasttx,          &
@@ -556,6 +557,18 @@ contains
               call timer('ft8drift',1)
            endif
         endif
+     endif
+
+     ! IC8TEM-Claude (10/12, voce 117): SuperFox anche in FT8 normale. Solo se la finestra lo chiede (bit 25),
+     ! nei periodi pari a periodo intero, mai in Fox/Hound (li' c'e' gia' il decoder ufficiale) ne' nelle
+     ! riprove o in EME. Le righe vanno in nbm_superfox.txt (lib/nbm_sfprobe.f90), non in Attivita' di banda.
+     ! Il bit 25 arriva solo nell'ultima decodifica del periodo; con l'FT8 MTD questa e' a nzhsym 48, 49 o 50.
+     if(iand(params%nexp_decode,nbm_sfprobe_flag).ne.0 .and. params%nmode.eq.8 .and. params%nzhsym.ge.48 &
+          .and. params%b_even_seq .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7    &
+          .and. .not.params%nagain .and. params%emedelay.eq.0.0) then
+        call timer('sfprobe ',0)
+        call nbm_sfprobe_run(knowledge,trim(temp_dir),params%yymmdd,params%nutc,id2)
+        call timer('sfprobe ',1)
      endif
 
      j=0

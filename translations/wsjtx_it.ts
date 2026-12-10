@@ -18707,6 +18707,36 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Hound automatico quando si sente un Fox</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Riconosci il SuperFox anche in FT8 normale</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. SuperFox messages are shown in Band Activity marked «SuperFox» and are never answered in FT8: double-click one to switch to Hound (SuperFox), or let the automatic Hound do it. Uses some more CPU every 30 seconds.</source>
+        <translation>In FT8 normale prova anche il decoder SuperFox nei primi periodi (pari). I messaggi SuperFox compaiono in Attività di banda marcati «SuperFox» e non si rispondono mai in FT8: doppio clic su uno per passare in Hound (SuperFox), oppure lo fa l'Hound automatico. Usa un po' di CPU in più ogni 30 secondi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="1"/>
+        <source>SuperFox %1 heard in normal FT8: double-click its «SuperFox» line to switch to Hound (SuperFox). TX stays off.</source>
+        <translation>Si sente il SuperFox %1 in FT8 normale: doppio clic sulla sua riga «SuperFox» per passare in Hound (SuperFox). Il TX resta spento.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="1"/>
+        <source>SuperFox free text: nothing to answer.</source>
+        <translation>Testo libero del SuperFox: niente a cui rispondere.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="1"/>
+        <source>Hound (SuperFox) for %1. TX stays off: enable it to call the Fox.</source>
+        <translation>Hound (SuperFox) per %1. Il TX resta spento: accendilo per chiamare il Fox.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>SuperFox %1 heard: automatic Hound mode (SuperFox). TX stays off: double-click the Fox to call it.</source>
+        <translation>Si sente il SuperFox %1: modo Hound automatico (SuperFox). Il TX resta spento: doppio clic sul Fox per chiamarlo.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
         <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
         <translation>In FT8 normale, quando si decodifica il Fox di una DXpedition (messaggi composti «RR73;») passa in Hound senza cambiare la frequenza della radio, mostra la coda del Fox con la mia posizione stimata e torna all&apos;FT8 normale finito il QSO col Fox o quando il Fox non si sente più. Il TX non viene mai abilitato da solo.</translation>
