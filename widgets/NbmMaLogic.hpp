@@ -14,10 +14,12 @@
 #include <QString>
 #include <QStringList>
 #include <algorithm>
+#include <cmath>
 #include <iterator>
 #include <limits>
 
 #include "Radio.hpp"
+#include "widgets/NbmSolar.hpp"
 
 namespace nbm
 {
@@ -69,16 +71,72 @@ namespace nbm
       return e.score == std::numeric_limits<int>::max () ? 2 : e.qso ? 1 : 0;
     }
 
+    // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot, GPL-3, «Priorité chemin favorable», codice
+    // riscritto): stima semplice (0-100) di quanto e' aperta in questo momento la tratta fra il mio locatore e il
+    // suo, dalla banda, dalla distanza e da giorno, notte e linea grigia ai due capi. SFI e Kp solo se noti
+    // (<0 = non noti: NBMODES oggi non li scarica e per questo non si apre nessuna rete nuova). Serve SOLO come
+    // spareggio fra due stazioni con lo stesso punteggio: le precedenze («rispondi subito», a meta' QSO,
+    // punteggio) restano sopra. 50 = non si sa (locatore mancante, banda VHF senza modello).
+    inline int pathScore (qint64 utcMs, double freqMHz, QString const& myGrid, QString const& hisGrid,
+                          int sfi = -1, int kp = -1)
+    {
+      double la1, lo1, la2, lo2;
+      if (freqMHz <= 0.0 || freqMHz >= 30.0
+          || !solar::gridToLatLon (myGrid, la1, lo1) || !solar::gridToLatLon (hisGrid, la2, lo2)) return 50;
+      double const r = solar::kDeg;
+      double const c = std::sin (la1 * r) * std::sin (la2 * r) + std::cos (la1 * r) * std::cos (la2 * r) * std::cos ((lo2 - lo1) * r);
+      double const km = std::acos (qBound (-1.0, c, 1.0)) * 6371.0;
+      double const e1 = solar::sunElevationDeg (utcMs, la1, lo1);
+      double const e2 = solar::sunElevationDeg (utcMs, la2, lo2);
+      // luce: 0 col sole 6 gradi sotto l'orizzonte (crepuscolo civile), 1 a 6 gradi sopra
+      auto light = [] (double e) {return qBound (0.0, (e + 6.0) / 12.0, 1.0);};
+      double const day = light (e1) * light (e2);                    // giorno ai due capi
+      double const dark = (1.0 - light (e1)) * (1.0 - light (e2));   // buio ai due capi
+      bool const grey = std::abs (e1) < 6.0 || std::abs (e2) < 6.0;  // un capo sulla linea grigia
+      double s;
+      if (freqMHz < 2.5)            // 160 m: solo col buio, vicino un po' anche di giorno
+        s = 10.0 + 75.0 * dark + (km < 800.0 ? 20.0 * (1.0 - light (e1)) : 0.0);
+      else if (freqMHz < 6.0)       // 80 e 60 m: buio per la distanza, di giorno solo vicino
+        s = 15.0 + 65.0 * dark + (km < 1000.0 ? 30.0 * day : 0.0);
+      else if (freqMHz < 8.0)       // 40 m
+        s = 30.0 + 45.0 * dark + (km < 1500.0 ? 25.0 * day : 0.0);
+      else if (freqMHz < 11.0)      // 30 m: buona quasi sempre, meglio col buio sulle lunghe distanze
+        s = 45.0 + (km > 3000.0 ? 25.0 * dark : 15.0 * day);
+      else if (freqMHz < 16.0)      // 20 m: giorno ai due capi, di notte chiude sulle lunghe distanze
+        s = 25.0 + 55.0 * day + (km < 3000.0 ? 10.0 : 0.0) - (km > 3000.0 ? 15.0 * dark : 0.0);
+      else                          // 17-10 m: serve il sole a tutti e due i capi
+        s = 10.0 + 75.0 * day;
+      if (grey && freqMHz < 16.0) s += 10.0;   // la linea grigia aiuta le bande basse e i 20 m
+      if (sfi >= 0 && freqMHz >= 16.0) s += qBound (-20.0, (sfi - 100) / 2.0, 20.0);   // 17-10 m col flusso
+      if (kp >= 0)
+        {
+          // tempesta geomagnetica: soffrono le tratte vicine ai poli
+          double const midLat = std::abs (la1 + la2) / 2.0;
+          if (kp >= 5 && midLat > 50.0) s -= 25.0;
+          else if (kp >= 4 && midLat > 55.0) s -= 10.0;
+        }
+      return int (qBound (0.0, s, 100.0) + 0.5);
+    }
+
+    // ordine fra due punteggi uguali (coda della Multi Answer e Caccia): vince la tratta piu' aperta; con lo
+    // spareggio spento path vale 0 per tutti e non cambia nulla
+    inline bool pathBreaksTie (int score, int path, int bestScore, int bestPath)
+    {
+      return score == bestScore && path > bestPath;
+    }
+
     // ordine della coda: prima il gruppo (6/12: DL5EAG mi mandava R+16 da quattro periodi ma con l'ordine per
     // distanza passavano davanti EX8ABQ e UK8APK, cliccati, a 4500 km; il suo QSO restava senza RR73), poi
-    // punteggio piu' alto, a pari punteggio chi chiama da piu' tempo
+    // punteggio piu' alto, a pari punteggio la tratta piu' aperta (voce 200), poi chi chiama da piu' tempo
     template <class Entry>
     bool better (QList<Entry> const& q, int i, int best)
     {
       if (best < 0) return true;
       int const ri = queueRank (q[i]), rb = queueRank (q[best]);
       if (ri != rb) return ri > rb;
-      return q[i].score > q[best].score || (q[i].score == q[best].score && q[i].ms < q[best].ms);
+      if (q[i].score != q[best].score) return q[i].score > q[best].score;
+      if (q[i].path != q[best].path) return pathBreaksTie (q[i].score, q[i].path, q[best].score, q[best].path);
+      return q[i].ms < q[best].ms;
     }
 
     // il migliore della coda tra quelli ammessi (-1 se nessuno)
@@ -103,6 +161,7 @@ namespace nbm
             x.sent.clear (); x.rcvd.clear (); x.grid.clear (); x.rFirst = false;
             x.tx1 = e.tx1;   // 6/12: vale l'ultimo messaggio (se ora mi chiama, niente piu' Tx1)
             x.qso = e.qso;   // 6/12: idem per «a meta' QSO» (R+rapporto o RRR)
+            x.path = e.path; // 10/12 (voce 200): la tratta cambia con l'ora, vale quella dell'ultima chiamata
             return true;
           }
       return false;

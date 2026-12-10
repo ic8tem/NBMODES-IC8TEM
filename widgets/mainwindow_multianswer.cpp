@@ -169,10 +169,12 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
       LOG_INFO ("MULTI ANSWER " << sender.toStdString () << " gia' lavorato sulla banda: non in coda");
       return;
     }
+  QString hisGrid;
   {
     QString dc, dg;
     d.deCallAndGrid (dc, dg);
-    e.km = nbm::gridDistanceKm (m_config.my_grid (), facts.grid.isEmpty () ? dg : facts.grid);
+    hisGrid = facts.grid.isEmpty () ? dg : facts.grid;
+    e.km = nbm::gridDistanceKm (m_config.my_grid (), hisGrid);
   }
   if (facts.worked && !facts.worked->entity) {e.tag = tr ("new DXCC"); e.score = 3000;}
   else if (facts.workedOnBand && !facts.workedOnBand->entity) {e.tag = tr ("new DXCC on the band"); e.score = 2500;}
@@ -184,6 +186,8 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
     case 1: e.score = e.snr; break;
     default: e.score = 0; break;
     }
+  // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): a pari punteggio va prima la tratta piu' aperta
+  if (m_nbmMa.pathTieBreak) e.path = nbmPathScoreNow (hisGrid);
   // ripete la chiamata: resta al suo posto e vale il messaggio nuovo (revisione 4/12; nbm::ma::queueRefresh)
   if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
     {
@@ -194,6 +198,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
   m_nbmMaQueue << e;
   LOG_INFO ("MULTI ANSWER in coda " << sender.toStdString () << " " << e.snr << " dB " << e.hz << " Hz "
             << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")"
+            << (m_nbmMa.pathTieBreak ? " tratta " + std::to_string (e.path) : std::string {})
             << (stale ? " (riga lenta di un periodo gia' passato)" : ""));
   nbmMaRefresh ();
   // le righe delle passate normali le serve nbmMaComplete a fine passata; quelle della fase tardiva arrivano dopo
@@ -300,8 +305,8 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     e.qso = !e.tx1 && cw.size () >= 3 && (to == my || to == Radio::base_callsign (my)) && nbm::ma::qsoInProgress (cw[2]);
   }
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
-  e.km =nbm::gridDistanceKm (m_config.my_grid (),
-                              facts.grid.isEmpty () ? (grid.contains (Radio::decoded_grid_pattern ()) ? grid : QString {}) : facts.grid);
+  auto const hisGrid = facts.grid.isEmpty () ? (grid.contains (Radio::decoded_grid_pattern ()) ? grid : QString {}) : facts.grid;
+  e.km = nbm::gridDistanceKm (m_config.my_grid (), hisGrid);
   if (facts.worked && !facts.worked->entity) {e.tag = tr ("new DXCC"); e.score = 3000;}
   else if (facts.workedOnBand && !facts.workedOnBand->entity) {e.tag = tr ("new DXCC on the band"); e.score = 2500;}
   else if (facts.workedOnBand && !facts.workedOnBand->grid && !facts.grid.isEmpty ()) {e.tag = tr ("new grid"); e.score = 2000;}
@@ -312,6 +317,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     case 1: e.score = e.snr; break;
     default: e.score = 0; break;
     }
+  if (m_nbmMa.pathTieBreak) e.path = nbmPathScoreNow (hisGrid);   // voce 200: spareggio della tratta
   // gia' in coda: aggiorno i dati volatili e lo lascio al suo posto (come nbmMaCollect)
   if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
     {
@@ -322,6 +328,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
   m_nbmMaQueue << e;
   LOG_INFO ("MULTI ANSWER clic: in coda " << call.toStdString () << " " << e.snr << " dB "
             << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")"
+            << (m_nbmMa.pathTieBreak ? " tratta " + std::to_string (e.path) : std::string {})
             << (e.tx1 ? ", partira' dal Tx1" : ""));
   nbmMaRefresh ();
   return true;
@@ -1240,4 +1247,13 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
         }
     }
   nbmMaRefresh ();
+}
+
+// IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot, GPL-3, codice riscritto): tratta aperta adesso
+// fra il mio locatore e hisGrid sulla frequenza di ricezione (0-100, 50 = non si sa). SFI e Kp NBMODES non li ha:
+// non si scaricano (niente rete nuova), la stima usa solo ora UTC, banda, distanza e sole ai due capi.
+int MainWindow::nbmPathScoreNow (QString const& hisGrid) const
+{
+  return nbm::ma::pathScore (QDateTime::currentMSecsSinceEpoch (), double (m_operatingFrequency.rx ()) / 1e6,
+                             m_config.my_grid (), hisGrid);
 }

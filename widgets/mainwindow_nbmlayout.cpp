@@ -29,6 +29,7 @@
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
+#include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
@@ -14683,6 +14684,7 @@ void MainWindow::nbmHuntComplete ()
   // scelta del prossimo
   DecodedText const * best = nullptr;
   int bestScore = -1;
+  int bestPath = 0;   // voce 200: tratta del migliore, per lo spareggio
   QString bestReason;
   bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
@@ -14731,10 +14733,15 @@ void MainWindow::nbmHuntComplete ()
             d.deCallAndGrid (dc, dg);
             auto const grid = facts.grid.isEmpty () ? dg : facts.grid;
             c.km = nbm::gridDistanceKm (m_config.my_grid (), grid);
+            // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): spareggio della tratta aperta adesso
+            if (m_nbmHunt.pathTieBreak) c.path = nbmPathScoreNow (grid);
           }
           QString reason;
           int const sc = nbm::huntScore (m_nbmHunt, c, &reason);
-          if (sc > bestScore) {bestScore = sc; best = &d; bestReason = reason;}
+          if (sc > bestScore || (sc >= 0 && nbm::ma::pathBreaksTie (sc, c.path, bestScore, bestPath)))
+            {
+              bestScore = sc; bestPath = c.path; best = &d; bestReason = reason;
+            }
         }
     }
   if (best && bestScore >= 0)
@@ -14747,7 +14754,8 @@ void MainWindow::nbmHuntComplete ()
       m_nbmHuntCq = 0;
       m_nbmHuntLastCq = false;
       m_nbmHuntReason = bestReason;
-      LOG_INFO ("CACCIA chiamo " << call.toStdString () << " (" << bestReason.toStdString () << ", " << best->snr () << " dB)");
+      LOG_INFO ("CACCIA chiamo " << call.toStdString () << " (" << bestReason.toStdString () << ", " << best->snr () << " dB"
+                << (m_nbmHunt.pathTieBreak ? ", tratta " + std::to_string (bestPath) : std::string {}) << ")");
       {
         QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
         processSyntheticMessage (*best, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);

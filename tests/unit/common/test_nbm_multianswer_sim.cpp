@@ -28,6 +28,7 @@ namespace
     bool rFirst {false};
     bool tx1 {false};
     bool qso {false};
+    int path {0};
   };
 
   struct Slot
@@ -139,6 +140,81 @@ private slots:
     q[2].score = 100;
     QCOMPARE (nbm::ma::pickBest (q, all), 1);
     QCOMPARE (nbm::ma::pickBest (QList<Entry> {}, all), -1);
+  }
+
+  // --- voce 200: spareggio della tratta aperta (idea di F4NJU/FT8-Autopilot) ---------------------
+
+  void pathScoreDayNightBands ()
+  {
+    // 21/6 12:00 UTC: sole alto in Europa e in Africa, in Giappone sono le 21 locali (buio)
+    qint64 const noonJune = QDateTime {QDate {2026, 6, 21}, QTime {12, 0}, Qt::UTC}.toMSecsSinceEpoch ();
+    qint64 const midnightDec = QDateTime {QDate {2026, 12, 21}, QTime {0, 0}, Qt::UTC}.toMSecsSinceEpoch ();
+    // JN70 (Napoli) - IO91 (Londra), 1600 km: a mezzogiorno 20 m aperta, 160 m chiusa
+    int const day20 = nbm::ma::pathScore (noonJune, 14.074, "JN70", "IO91");
+    int const day160 = nbm::ma::pathScore (noonJune, 1.840, "JN70", "IO91");
+    QVERIFY2 (day20 > 70, qPrintable (QString::number (day20)));
+    QVERIFY2 (day160 < 25, qPrintable (QString::number (day160)));
+    // a mezzanotte di dicembre il contrario
+    int const night20 = nbm::ma::pathScore (midnightDec, 14.074, "JN70", "IO91");
+    int const night160 = nbm::ma::pathScore (midnightDec, 1.840, "JN70", "IO91");
+    QVERIFY2 (night160 > 70, qPrintable (QString::number (night160)));
+    QVERIFY2 (night20 < day20, qPrintable (QString::number (night20)));
+    // 10 m: a mezzogiorno in Europa con l'Africa (giorno ai due capi) meglio che col Giappone (notte a JA)
+    int const af10 = nbm::ma::pathScore (noonJune, 28.074, "JN70", "KG33");
+    int const ja10 = nbm::ma::pathScore (noonJune, 28.074, "JN70", "PM95");
+    QVERIFY2 (af10 > ja10, qPrintable (QStringLiteral ("%1 %2").arg (af10).arg (ja10)));
+    // non si sa: locatore mancante o sbagliato, VHF senza modello
+    QCOMPARE (nbm::ma::pathScore (noonJune, 14.074, "JN70", ""), 50);
+    QCOMPARE (nbm::ma::pathScore (noonJune, 14.074, "JN70", "ZZ99"), 50);
+    QCOMPARE (nbm::ma::pathScore (noonJune, 144.174, "JN70", "IO91"), 50);
+    // SFI e Kp solo se noti: SFI alto aiuta i 10 m, Kp alto penalizza le tratte vicine al polo
+    QVERIFY (nbm::ma::pathScore (noonJune, 28.074, "JN70", "KG33", 180) >= af10);
+    int const polar = nbm::ma::pathScore (midnightDec, 3.573, "KP20", "KP03");
+    QVERIFY (nbm::ma::pathScore (midnightDec, 3.573, "KP20", "KP03", -1, 7) < polar);
+    // sempre 0-100
+    for (int h = 0; h < 24; h += 3)
+      for (double f : {1.84, 3.573, 7.074, 10.136, 14.074, 18.1, 21.074, 24.915, 28.074})
+        {
+          int const x = nbm::ma::pathScore (midnightDec + h * 3600000LL, f, "JN70", "PM95", 300, 9);
+          QVERIFY (x >= 0 && x <= 100);
+        }
+  }
+
+  void pathOnlyBreaksTies ()
+  {
+    auto const all = [] (Entry const&) {return true;};
+    // stesso punteggio: vince la tratta piu' aperta anche se ha chiamato dopo
+    QList<Entry> q {entry ("K1AAA", 100, kT0), entry ("G4BBB", 100, kT0 + 3000)};
+    q[0].path = 20; q[1].path = 80;
+    QCOMPARE (nbm::ma::pickBest (q, all), 1);
+    // punteggio diverso: la tratta non conta
+    q[0].score = 101;
+    QCOMPARE (nbm::ma::pickBest (q, all), 0);
+    // stessa tratta: chi chiama da piu' tempo, come prima
+    q[0].score = 100; q[0].path = 80;
+    QCOMPARE (nbm::ma::pickBest (q, all), 0);
+    // spareggio spento (path 0 per tutti): ordine di prima
+    q[0].path = q[1].path = 0;
+    QCOMPARE (nbm::ma::pickBest (q, all), 0);
+    // le precedenze restano sopra: «a meta' QSO» con tratta chiusa batte un CQ con tratta aperta
+    QList<Entry> r {entry ("DL5EAG", 26, kT0 + 5000), entry ("EX8ABQ", 26, kT0)};
+    r[0].qso = true; r[0].path = 5; r[1].path = 95;
+    QCOMPARE (nbm::ma::pickBest (r, all), 0);
+    // «rispondi subito» resta davanti a tutti
+    r << entry ("VK2CCC", 26, kT0 + 9000);
+    r[2].path = 0;
+    nbm::ma::promoteToTop (r, 2, kT0 + 9000);
+    QCOMPARE (r[nbm::ma::pickBest (r, all)].call, QString {"VK2CCC"});
+    // Caccia: stessa regola su punteggi interi
+    QVERIFY (nbm::ma::pathBreaksTie (3000, 70, 3000, 40));
+    QVERIFY (!nbm::ma::pathBreaksTie (3000, 70, 3001, 40));
+    QVERIFY (!nbm::ma::pathBreaksTie (3000, 0, 3000, 0));
+    // chi richiama aggiorna la tratta (cambia con l'ora)
+    Entry again = entry ("G4BBB", 100, kT0 + 60000);
+    again.path = 33;
+    QList<Entry> s {entry ("G4BBB", 100, kT0)};
+    QVERIFY (nbm::ma::queueRefresh (s, again));
+    QCOMPARE (s[0].path, 33);
   }
 
   void queueQsoInProgressFirst ()

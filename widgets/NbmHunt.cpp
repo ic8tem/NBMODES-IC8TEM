@@ -31,6 +31,7 @@ namespace nbm
     continents = s->value ("Continents", continents).toString ();
     if (continents == "AF AS NA SA OC AN") continents = "!MY";   // «fuori Europa» diventa «fuori dal mio continente»
     farthest = s->value ("Farthest", farthest).toBool ();
+    pathTieBreak = s->value ("PathTieBreak", pathTieBreak).toBool ();
     answerCallers = s->value ("AnswerCallers", answerCallers).toBool ();
     answerAllCallers = s->value ("AnswerAllCallers", answerAllCallers).toBool ();
     autoCq = s->value ("AutoCq", autoCq).toBool ();
@@ -59,6 +60,7 @@ namespace nbm
     s->setValue ("MinSnr", minSnr);
     s->setValue ("Continents", continents);
     s->setValue ("Farthest", farthest);
+    s->setValue ("PathTieBreak", pathTieBreak);
     s->setValue ("AnswerCallers", answerCallers);
     s->setValue ("AnswerAllCallers", answerAllCallers);
     s->setValue ("AutoCq", autoCq);
@@ -232,6 +234,8 @@ namespace nbm
     check (tr ("New DXCC"), &s_->newDxcc);
     check (tr ("New grid / new band"), &s_->newGridBand);
     check (tr ("Farthest first (distance from my locator)"), &s_->farthest);
+    // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): solo spareggio fra due candidati con lo stesso punteggio
+    check (tr ("Same score: first the path most open now (UTC time, band, distance, day/night at both ends)"), &s_->pathTieBreak);
     check (tr ("Answer who calls me (replies to my CQ come first)"), &s_->answerCallers);
     // voce 133: anche i gia' a log (stessa voce nel menu: Accessori › FT8/FT4 e ☰)
     check (tr ("When I call CQ, answer everyone (also already in the log, on this or other bands)"), &s_->answerAllCallers)

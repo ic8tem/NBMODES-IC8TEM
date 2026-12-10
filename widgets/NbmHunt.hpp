@@ -29,6 +29,7 @@ namespace nbm
     int minSnr {-18};
     QString continents {"*"};      // "*" = tutti, "!MY" = fuori dal proprio continente, altrimenti sigle (EU AS ...)
     bool farthest {false};         // 1/12: criterio «il piu' lontano» (distanza dal mio locatore)
+    bool pathTieBreak {true};      // 10/12 (voce 200): a pari punteggio prima la tratta piu' aperta
     bool answerCallers {true};     // 1/12: rispondi a chi mi chiama dopo il mio CQ
     bool answerAllCallers {false}; // voce 133: al mio CQ si risponde anche ai gia' a log (questa e altre bande)
     QString myContinent;           // non salvato: continente del mio nominativo
@@ -60,6 +61,7 @@ namespace nbm
     bool heardMe {false};
     bool callsMe {false};          // mi chiama (risposta al mio CQ)
     int km {-1};                   // distanza dal mio locatore, -1 se non nota
+    int path {0};                  // 10/12 (voce 200): tratta aperta 0-100, solo spareggio (0 = spento)
     QString continent;
   };
 

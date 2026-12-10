@@ -31,6 +31,7 @@ namespace nbm
     unlock = s->value ("Unlock", unlock).toBool ();
     followAnswer = s->value ("FollowAnswer", followAnswer).toBool ();
     cqFreeSlot = s->value ("CqFreeSlot", cqFreeSlot).toBool ();
+    pathTieBreak = s->value ("PathTieBreak", pathTieBreak).toBool ();
     s->endGroup ();
   }
 
@@ -46,6 +47,7 @@ namespace nbm
     s->setValue ("Unlock", unlock);
     s->setValue ("FollowAnswer", followAnswer);
     s->setValue ("CqFreeSlot", cqFreeSlot);
+    s->setValue ("PathTieBreak", pathTieBreak);
     s->endGroup ();
   }
 
@@ -105,6 +107,8 @@ namespace nbm
     order->setCurrentIndex (s_->order);
     connect (order, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {s_->order = i; Q_EMIT changed ();});
     row (tr ("Queue order"), order);
+    // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): solo spareggio, le precedenze restano sopra
+    check (tr ("Same score: first the path most open now (UTC time, band, distance, day/night at both ends)"), &s_->pathTieBreak);
     auto * tries = new QSpinBox {this};
     tries->setRange (1, 20);
     tries->setValue (s_->tries);
