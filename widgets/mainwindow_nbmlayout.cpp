@@ -4071,11 +4071,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     QTimer::singleShot (2500, this, [this] {
         if (m_mode != "MSK144") on_actionMSK144_triggered ();
         nbmEnsurePingDisplay ();
-        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_FSK441")) b->click ();
+        // voce 146: NBM_FSK441_DEMO_MODE=JT6M prova gli stessi messaggi in JT6M
+        auto const demoMode = qEnvironmentVariable ("NBM_FSK441_DEMO_MODE", QStringLiteral ("FSK441"));
+        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + demoMode)) b->click ();
         ui->dxCallEntry->setText (qEnvironmentVariable ("NBM_FSK441_DEMO").trimmed ().toUpper ());
         nbmFsk441GenMsgs ();
         LOG_INFO ("Prova FSK441: modo " << m_nbmPing->msMode () << ", DX " << ui->dxCallEntry->text () << ", Tx1 \""
-                  << ui->tx1->text () << "\" Tx6 \"" << ui->tx6->text () << "\"");
+                  << ui->tx1->text () << "\" Tx2 \"" << ui->tx2->text () << "\" Tx3 \"" << ui->tx3->text ()
+                  << "\" Tx6 \"" << ui->tx6->text () << "\"");
         auto const wavs = qEnvironmentVariable ("NBM_FSK441_WAV").split (QLatin1Char (';'), Qt::SkipEmptyParts);
         QString last;
         for (auto const& name : wavs)
@@ -4627,8 +4630,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     wiz->setObjectName (QStringLiteral ("nbmActGuidedReconfig"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (wiz, &QAction::triggered, this, [this] {nbmReinitWizard ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (2), wiz);
-    if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
-        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+    // IC8TEM-Claude (10/12, voce 147, IU5HIU: «un parametro che forza il setup»): --force-setup riapre il primo avvio
+    bool const nbmForceSetup = qEnvironmentVariableIsSet ("NBM_FORCE_SETUP");
+    if (nbmForceSetup) LOG_INFO ("--force-setup: finestra del primo avvio riaperta");
+    if (nbmForceSetup || (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))))
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
   }
 

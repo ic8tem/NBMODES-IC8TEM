@@ -401,6 +401,17 @@ int main(int argc, char *argv[])
       QCommandLineOption nbm_autotest_option (QStringList {} << "collaudo-auto",
         "NBMODES: run the unattended test suite (no radio, never transmits), then exit.");
       parser.addOption (nbm_autotest_option);
+      // IC8TEM-Claude (10/12, voce 147, IU5HIU: «un parametro che forza il setup», «uno che tipo --display che gli fa dire
+      // dove prende i vari cfg di setup», «--force-setup e --view-cfg tipo», «i soliti minimali di tutti i sw»):
+      // --help e --version c'erano gia'
+      QCommandLineOption nbm_force_setup_option (QStringList {} << "force-setup",
+        "Show the first-run setup window again (import of QSOs and of settings from WSJT-X/JTDX/MSHV, then Settings). "
+        "Nothing is deleted.");
+      parser.addOption (nbm_force_setup_option);
+      QCommandLineOption nbm_view_cfg_option (QStringList {} << "view-cfg",
+        "Show where this instance keeps its settings (.ini), log, data and WAV folders, then exit. "
+        "Use it with --rig-name=<name> for another instance.");
+      parser.addOption (nbm_view_cfg_option);
 
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       QCommandLineOption live_audio_test_option (
@@ -698,6 +709,8 @@ int main(int argc, char *argv[])
       smoke_phase ("command line accepted");
       QStandardPaths::setTestModeEnabled (parser.isSet (test_option) || automated_test);
       if (parser.isSet (nbm_autotest_option)) qputenv ("NBM_AUTOTEST", "1");
+      if (parser.isSet (nbm_force_setup_option)) qputenv ("NBM_FORCE_SETUP", "1");   // voce 147: letto da MainWindow
+      bool const nbm_view_cfg = parser.isSet (nbm_view_cfg_option);
 
       // support for multiple instances running from a single installation
       if (parser.isSet (rig_option) || parser.isSet (test_option) || automated_test)
@@ -719,7 +732,8 @@ int main(int argc, char *argv[])
               a.setApplicationName (a.applicationName () + " - test");
             }
         }
-      else
+      // voce 147: --view-cfg legge solo i percorsi, non chiede il nome di una seconda istanza se NBMODES e' gia' aperto
+      else if (!nbm_view_cfg)
         {
           // NBMODES-IC8TEM: configurazione unica per istanza. Se NBMODES-IC8TEM e' gia' aperto senza -r,
           // invece di fermarsi propone una seconda istanza (per un'altra radio) con un nome proprio,
@@ -830,6 +844,34 @@ int main(int argc, char *argv[])
           if (!error.isEmpty ()) throw std::runtime_error {error.toStdString ()};
         }
 #endif
+      // IC8TEM-Claude (10/12, voce 147): --view-cfg mostra i percorsi di questa istanza ed esce, prima del blocco
+      // dell'istanza: funziona anche con NBMODES gia' aperto (anche in aria) e non avvia ne' radio ne' audio
+      if (nbm_view_cfg)
+        {
+          auto * st = multi_settings.settings ();
+          QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+          auto const saveDir = st->value ("Configuration/SaveDir", data.absoluteFilePath ("save")).toString ();
+          auto const config = multi_settings.configuration_name ();
+          QString const text = QStringList {
+              QStringLiteral (NBM_APP_LABEL " %1").arg (a.applicationVersion ()),
+              QString {},
+              QStringLiteral ("Instance: %1").arg (a.applicationName ()),
+              QStringLiteral ("Configuration in use: %1").arg (config.isEmpty () ? QStringLiteral ("Default") : config),
+              QStringLiteral ("Settings file (.ini): %1").arg (QDir::toNativeSeparators (st->fileName ())),
+              QStringLiteral ("Data folder (ADIF log, ALL.TXT, cty.dat): %1").arg (QDir::toNativeSeparators (data.absolutePath ())),
+              QStringLiteral ("Verbose log: %1").arg (QDir::toNativeSeparators (data.absoluteFilePath ("NBMODES-verbose.log"))),
+              QStringLiteral ("WAV save folder: %1").arg (QDir::toNativeSeparators (saveDir)),
+              QStringLiteral ("Temporary folder: %1").arg (QDir::toNativeSeparators (QStandardPaths::writableLocation (QStandardPaths::TempLocation))),
+              QStringLiteral ("Program folder: %1").arg (QDir::toNativeSeparators (QCoreApplication::applicationDirPath ()))
+            }.join (QLatin1Char {'\n'});
+          LOG_INFO ("--view-cfg: " << text);
+#if defined (Q_OS_WIN)
+          MessageBox::information_message (nullptr, "Configuration paths", text);
+#else
+          std::cout << text.toLocal8Bit ().constData () << std::endl;
+#endif
+          return 0;
+        }
       if (nbm_autotest)
         {
           auto * st = multi_settings.settings ();
