@@ -32,6 +32,7 @@ namespace nbm
     followAnswer = s->value ("FollowAnswer", followAnswer).toBool ();
     cqFreeSlot = s->value ("CqFreeSlot", cqFreeSlot).toBool ();
     pathTieBreak = s->value ("PathTieBreak", pathTieBreak).toBool ();
+    lotwUnconfirmed = s->value ("LotwUnconfirmed", lotwUnconfirmed).toBool ();
     s->endGroup ();
   }
 
@@ -48,6 +49,7 @@ namespace nbm
     s->setValue ("FollowAnswer", followAnswer);
     s->setValue ("CqFreeSlot", cqFreeSlot);
     s->setValue ("PathTieBreak", pathTieBreak);
+    s->setValue ("LotwUnconfirmed", lotwUnconfirmed);
     s->endGroup ();
   }
 
@@ -115,6 +117,8 @@ namespace nbm
     connect (tries, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->tries = x; Q_EMIT changed ();});
     row (tr ("Tries per slot before leaving it"), tries);
     check (tr ("Skip who is already worked on the band"), &s_->skipWorked);
+    // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): solo priorita' e scritta nella coda, mai una TX in piu'
+    check (tr ("DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)"), &s_->lotwUnconfirmed);
     check (tr ("Unlock the TX slots (MSHV-IC8TEM)"), &s_->unlock);
     check (tr ("Auto-sequence follows who answers after I changed call (like JTDX)"), &s_->followAnswer);
     auto * warn = new QLabel {tr ("Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, "

@@ -26,6 +26,7 @@ namespace nbm
     newDxcc = s->value ("NewDxcc", newDxcc).toBool ();
     newGridBand = s->value ("NewGridBand", newGridBand).toBool ();
     lotwOnly = s->value ("LotwOnly", lotwOnly).toBool ();
+    lotwUnconfirmed = s->value ("LotwUnconfirmed", lotwUnconfirmed).toBool ();
     pskFirst = s->value ("PskFirst", pskFirst).toBool ();
     minSnr = s->value ("MinSnr", minSnr).toInt ();
     continents = s->value ("Continents", continents).toString ();
@@ -56,6 +57,7 @@ namespace nbm
     s->setValue ("NewDxcc", newDxcc);
     s->setValue ("NewGridBand", newGridBand);
     s->setValue ("LotwOnly", lotwOnly);
+    s->setValue ("LotwUnconfirmed", lotwUnconfirmed);
     s->setValue ("PskFirst", pskFirst);
     s->setValue ("MinSnr", minSnr);
     s->setValue ("Continents", continents);
@@ -123,6 +125,11 @@ namespace nbm
       }
     if (c.snr < s.minSnr) return -1;
     if (s.lotwOnly && !c.lotw) return -1;
+    // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot, GPL-3, codice riscritto): «solo DXCC non
+    // confermati su LoTW». Le conferme sono quelle del log (ADIF o rapporto LoTW): se il log non ne ha nessuna il
+    // filtro non vale (non si sa niente). Chi mi chiama dopo il mio CQ e' gestito sopra e non e' filtrato.
+    bool const unconfirmedOnly = s.lotwUnconfirmed && c.lotwKnown;
+    if (unconfirmedOnly && !c.dxccUnconfirmed) return -1;
     if (s.continents == QLatin1String ("!MY"))
       {
         if (!s.myContinent.isEmpty () && c.continent == s.myContinent) return -1;
@@ -134,6 +141,12 @@ namespace nbm
       {
         score += c.newGridBand ? 2000 : 1500;
         if (reason) *reason = c.newGridBand ? QObject::tr ("new grid on the band") : QObject::tr ("new on the band");
+      }
+    else if (unconfirmedOnly)
+      {
+        // DXCC gia' lavorato ma non confermato: vale come una novita', sotto il quadrato nuovo
+        score += 1800;
+        if (reason) *reason = QObject::tr ("DXCC not confirmed on LoTW");
       }
     else if (s.farthest && c.km >= 0)
       {
@@ -241,6 +254,8 @@ namespace nbm
     check (tr ("When I call CQ, answer everyone (also already in the log, on this or other bands)"), &s_->answerAllCallers)
       ->setObjectName (QStringLiteral ("nbmHuntAnswerAll"));
     check (tr ("LoTW users only"), &s_->lotwOnly);
+    // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): conferme lette dal log, nessuna credenziale nuova
+    check (tr ("Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)"), &s_->lotwUnconfirmed);
     check (tr ("Stations hearing me first (PSKReporter) 📶"), &s_->pskFirst);
     {
       auto * row = new QHBoxLayout;

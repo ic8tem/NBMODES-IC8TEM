@@ -188,6 +188,13 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
     }
   // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): a pari punteggio va prima la tratta piu' aperta
   if (m_nbmMa.pathTieBreak) e.path = nbmPathScoreNow (hisGrid);
+  // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): DXCC non confermato su LoTW avanti in coda e
+  // scritto nella coda; solo priorita', mai una TX in piu'
+  if (m_nbmMa.lotwUnconfirmed && nbmDxccUnconfirmed (facts))
+    {
+      e.score += nbm::ma::kLotwUnconfirmedBonus;
+      e.tag = e.tag.isEmpty () ? tr ("not confirmed on LoTW") : e.tag + QStringLiteral (", ") + tr ("not confirmed on LoTW");
+    }
   // ripete la chiamata: resta al suo posto e vale il messaggio nuovo (revisione 4/12; nbm::ma::queueRefresh)
   if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
     {
@@ -318,6 +325,11 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     default: e.score = 0; break;
     }
   if (m_nbmMa.pathTieBreak) e.path = nbmPathScoreNow (hisGrid);   // voce 200: spareggio della tratta
+  if (m_nbmMa.lotwUnconfirmed && nbmDxccUnconfirmed (facts))      // voce 201: DXCC non confermato su LoTW
+    {
+      e.score += nbm::ma::kLotwUnconfirmedBonus;
+      e.tag = e.tag.isEmpty () ? tr ("not confirmed on LoTW") : e.tag + QStringLiteral (", ") + tr ("not confirmed on LoTW");
+    }
   // gia' in coda: aggiorno i dati volatili e lo lascio al suo posto (come nbmMaCollect)
   if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
     {
@@ -1256,4 +1268,25 @@ int MainWindow::nbmPathScoreNow (QString const& hisGrid) const
 {
   return nbm::ma::pathScore (QDateTime::currentMSecsSinceEpoch (), double (m_operatingFrequency.rx ()) / 1e6,
                              m_config.my_grid (), hisGrid);
+}
+
+// IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot, GPL-3, codice riscritto): DXCC confermati su LoTW
+// letti dal log che NBMODES ha gia' (LOTW_QSL_RCVD=Y o rapporto LoTW), una scansione sola fino al prossimo
+// caricamento del log (finished_loading la azzera): niente lavoro per ogni riga decodificata sui PC lenti.
+QSet<QString> const& MainWindow::nbmLotwConfirmedDxcc ()
+{
+  if (!m_nbmLotwConfirmedValid)
+    {
+      m_nbmLotwConfirmed = m_logBook.worked_before ().confirmed_dxcc ();
+      m_nbmLotwConfirmedValid = true;
+      LOG_INFO ("LOTW: " << m_nbmLotwConfirmed.size () << " DXCC confermati nel log"
+                << (m_nbmLotwConfirmed.isEmpty () ? " (nessuna conferma: il filtro «non confermati» non vale)" : ""));
+    }
+  return m_nbmLotwConfirmed;
+}
+
+bool MainWindow::nbmDxccUnconfirmed (DecodeClassification const& facts)
+{
+  if (!facts.entity) return false;
+  return nbm::ma::dxccUnconfirmed (facts.entity->identity (AD1CCty::EntityView::DXCC).name, nbmLotwConfirmedDxcc ());
 }

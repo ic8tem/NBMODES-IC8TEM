@@ -11,6 +11,7 @@
 #include <QHash>
 #include <QList>
 #include <QRegularExpression>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <algorithm>
@@ -138,6 +139,22 @@ namespace nbm
       if (q[i].path != q[best].path) return pathBreaksTie (q[i].score, q[i].path, q[best].score, q[best].path);
       return q[i].ms < q[best].ms;
     }
+
+    // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot, GPL-3, «DXCC non validés LoTW uniquement»,
+    // codice riscritto): il DXCC del candidato non e' ancora confermato su LoTW. Le conferme sono quelle che
+    // NBMODES legge gia' dal log ADIF (LOTW_QSL_RCVD=Y) o dal rapporto scaricato da LoTW (WorkedBefore), senza
+    // credenziali nuove. Se il log non ha nessuna conferma (rapporto LoTW mai caricato) non si sa nulla: false.
+    // confirmedUpper: nomi DXCC (cty.dat) in maiuscolo con almeno un QSO confermato
+    inline bool dxccUnconfirmed (QString const& country, QSet<QString> const& confirmedUpper)
+    {
+      return !confirmedUpper.isEmpty () && !country.trimmed ().isEmpty ()
+        && !confirmedUpper.contains (country.trimmed ().toUpper ());
+    }
+
+    // spinta nella coda della Multi Answer per un DXCC non confermato (opzione accesa): sopra tutti quelli con la
+    // stessa novita' (le novita' valgono 2000-3000 piu' la distanza, al massimo 400), senza toccare i gruppi
+    // «rispondi subito» e «a meta' QSO», che stanno sopra al punteggio
+    constexpr int kLotwUnconfirmedBonus = 1000;
 
     // il migliore della coda tra quelli ammessi (-1 se nessuno)
     template <class Entry, class Pred>

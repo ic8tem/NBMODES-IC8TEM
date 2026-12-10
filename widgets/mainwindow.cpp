@@ -1138,6 +1138,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_logBook, &LogBook::loading_started, this, update_history_status);
   update_history_status ();
   connect (&m_logBook, &LogBook::finished_loading, [this] (int record_count, QString cty_version, QString const& error) {
+      // IC8TEM-Claude (10/12, voce 201): log ricaricato (anche il rapporto LoTW): i DXCC confermati si rileggono
+      m_nbmLotwConfirmedValid = false;
+      m_nbmLotwConfirmed.clear ();
       if (!m_startup_logbook_reported)
         {
           m_startup_logbook_reported = true;

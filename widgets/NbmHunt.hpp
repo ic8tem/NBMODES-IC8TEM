@@ -25,6 +25,7 @@ namespace nbm
     bool newDxcc {true};
     bool newGridBand {true};
     bool lotwOnly {false};
+    bool lotwUnconfirmed {false};  // 10/12 (voce 201): solo DXCC non confermati su LoTW (conferme dal log)
     bool pskFirst {true};
     int minSnr {-18};
     QString continents {"*"};      // "*" = tutti, "!MY" = fuori dal proprio continente, altrimenti sigle (EU AS ...)
@@ -58,6 +59,8 @@ namespace nbm
     bool newCallBand {false};
     bool workedCallBand {false};
     bool lotw {false};
+    bool lotwKnown {false};        // 10/12 (voce 201): il log ha conferme LoTW (altrimenti il filtro non vale)
+    bool dxccUnconfirmed {false};  // 10/12 (voce 201): DXCC lavorato o no, ma non confermato su LoTW
     bool heardMe {false};
     bool callsMe {false};          // mi chiama (risposta al mio CQ)
     int km {-1};                   // distanza dal mio locatore, -1 se non nota

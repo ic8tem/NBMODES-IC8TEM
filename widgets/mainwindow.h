@@ -1433,6 +1433,12 @@ private:
   void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda
   void nbmMaServeInPeriod (QString const& linePeriod, QString const& call);   // 6/12: entro 3 s, coda vuota
   int nbmPathScoreNow (QString const& hisGrid) const;   // 10/12 (voce 200): tratta aperta adesso, 0-100
+  // 10/12 (voce 201): DXCC confermati su LoTW nel log (maiuscolo), letti alla prima richiesta e tenuti finche'
+  // il log non si ricarica; vuoto = il log non ha conferme (il filtro allora non vale)
+  QSet<QString> const& nbmLotwConfirmedDxcc ();
+  bool nbmDxccUnconfirmed (DecodeClassification const& facts);
+  QSet<QString> m_nbmLotwConfirmed;
+  bool m_nbmLotwConfirmedValid {false};
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
   void nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)

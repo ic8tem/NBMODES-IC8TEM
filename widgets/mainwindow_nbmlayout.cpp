@@ -14736,6 +14736,12 @@ void MainWindow::nbmHuntComplete ()
             // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): spareggio della tratta aperta adesso
             if (m_nbmHunt.pathTieBreak) c.path = nbmPathScoreNow (grid);
           }
+          // IC8TEM-Claude (10/12, voce 201): conferme LoTW lette dal log (vuoto = nessuna conferma, filtro spento)
+          if (m_nbmHunt.lotwUnconfirmed)
+            {
+              c.lotwKnown = !nbmLotwConfirmedDxcc ().isEmpty ();
+              c.dxccUnconfirmed = nbmDxccUnconfirmed (facts);
+            }
           QString reason;
           int const sc = nbm::huntScore (m_nbmHunt, c, &reason);
           if (sc > bestScore || (sc >= 0 && nbm::ma::pathBreaksTie (sc, c.path, bestScore, bestPath)))
