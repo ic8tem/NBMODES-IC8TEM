@@ -7,12 +7,12 @@ class TestNbmPingWav : public QObject
   Q_OBJECT
 
 private Q_SLOTS:
-  void one_ping_is_two_seconds ()
+  void one_ping_is_five_seconds ()
   {
     auto const s = nbm::pingSlices ({7.3}, 12000, 30 * 12000);
     QCOMPARE (s.size (), 1);
-    QCOMPARE (s[0].first, int (std::floor (6.8 * 12000)));
-    QCOMPARE (s[0].first + s[0].count, int (std::ceil (8.8 * 12000)));
+    QCOMPARE (s[0].first, int (std::floor (6.3 * 12000)));   // voce 148: 1 s prima, 4 s dopo
+    QCOMPARE (s[0].first + s[0].count, int (std::ceil (11.3 * 12000)));
     QCOMPARE (s[0].t, 7.3);
   }
 
@@ -22,7 +22,7 @@ private Q_SLOTS:
     auto const s = nbm::pingSlices ({20.0, 7.3, 7.6}, 12000, 30 * 12000);
     QCOMPARE (s.size (), 2);
     QCOMPARE (s[0].t, 7.3);
-    QCOMPARE (s[0].first + s[0].count, int (std::ceil (9.1 * 12000)));
+    QCOMPARE (s[0].first + s[0].count, int (std::ceil (11.6 * 12000)));
     QCOMPARE (s[1].t, 20.0);
   }
 
@@ -32,6 +32,8 @@ private Q_SLOTS:
     QCOMPARE (s.size (), 2);
     QCOMPARE (s[0].first, 0);
     QCOMPARE (s[1].first + s[1].count, 30 * 12000);
+    QCOMPARE (s[0].count, 5 * 12000);   // voce 148: al bordo restano 5 s (JT6M vuole almeno 3,9 s)
+    QCOMPARE (s[1].count, 5 * 12000);
   }
 
   void nothing_to_save ()

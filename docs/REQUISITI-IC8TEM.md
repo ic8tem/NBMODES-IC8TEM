@@ -992,4 +992,5 @@ Brevi, FATTE il 10/12 sera (voci 146 e 148, rami `v146-jt6m-rapporti` e `v148-jt
 - i dB di JT6M (scala di MSHV dopo la normalizzazione) usano le soglie 5/11/15 dB del rapporto FSK441 di MSHV (forza 6/7/8/9) (voce 148);
 - TX JT6M: i caratteri che gen6m non conosce («+», «-» scritti a mano) si tolgono prima della TX, prima uscivano come il carattere precedente (voce 148);
 - cambio a meta' QSO fra JT6M e un altro modo MS: se il rapporto non e' ancora partito, i ping del modo prima si azzerano (scale diverse); FSK441 <-> MSK144 li tiene (voce 148).
-Prova: test_nbm_fsk441_seq (reportJt6m, jt6mLevel); banco offline nbm_ms_ndecode con NBM_NORM=1; a vista NBM_TEST_GUI=1 NBM_FSK441_DEMO=IV3KKW NBM_FSK441_DEMO_MODE=JT6M.
+- IC8TEM: «ma possiamo correggere il salvataggio dei wave a 5sec?»: i WAV «solo i ping» passano da 2 s (0,5 prima + 1,5 dopo la decodifica) a 5 s (1 + 4), e al bordo del periodo la finestra si sposta per restare di 5 s; i 53 WAV JT6M del 10/12 21:27-21:33 erano da 2,01 s e decoder6m ne vuole almeno 3,9 (voce 148).
+Prova: test_nbm_fsk441_seq (reportJt6m, jt6mLevel), test_nbm_ping_wav; banco offline nbm_ms_ndecode con NBM_NORM=1; a vista NBM_TEST_GUI=1 NBM_FSK441_DEMO=IV3KKW NBM_FSK441_DEMO_MODE=JT6M.
