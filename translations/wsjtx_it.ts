@@ -29378,4 +29378,331 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Dopo # va il numero del ricevitore, per esempio #2.</translation>
     </message>
 </context>
+<context>
+    <name>NbmIc7300Checkup</name>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT via USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Collega l'IC-7300 col cavo USB. Impostazioni › Radio: radio «Icom IC-7300» (Hamlib 3073), la porta COM della radio, 115200 baud; sulla radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Premi «Test CAT».</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Il pulsante «Test CAT» diventa verde e la finestra principale mostra la frequenza della radio.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Lettura della frequenza (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Gira la manopola principale della radio su 14,074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>La frequenza nella finestra principale segue la manopola entro circa un secondo.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Scrittura della frequenza (40 m e 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Scegli 40 m nell'elenco delle bande della finestra principale, poi 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>La radio va su 7.074.00 e poi su 14.074.00, senza messaggi di errore.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Modo USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Impostazioni › Radio › Modo: «Data/Pkt». Cambia banda una volta perché il modo venga inviato.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Il display della radio mostra USB-D (USB con la D di DATA), non USB semplice.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT via CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Collega un carico fittizio o un'antenna accordata e metti bassa la potenza RF della radio (10 %). Impostazioni › Radio › Metodo PTT: CAT. Premi tu «Prova PTT», poi premilo di nuovo per fermare.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>La radio passa in TX (spia TX rossa) e torna in RX quando premi di nuovo il pulsante.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Prova PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>Potenza letta e impostata</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Guarda il cursore «Potenza» accanto a Vol TX (compare solo se la radio offre la sua potenza RF). Portalo a 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Il cursore parte dal valore RF POWER della radio; dopo averlo mosso la radio mostra 10 % (non serve trasmettere).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>Livello audio RX</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Impostazioni › Audio › Ingresso: «USB Audio CODEC» della radio. Ascolta 14,074 MHz con la banda aperta.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Il livello in basso a sinistra resta fra 30 e 60 dB (verde); il waterfall mostra i segnali FT8.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>Accorda a bassa potenza su carico fittizio</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Carico fittizio collegato, potenza RF 10 %. Premi tu «Accorda»; premilo di nuovo per fermare.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>La radio manda una portante di circa 10 W per il tempo scelto e poi si ferma; ROS vicino a 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Accorda</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC a zero</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>Durante Accorda mostra l'ALC sulla radio (tasto METER). Abbassa Vol TX (o USB MOD Level della radio) finché la barra dell'ALC sparisce.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC a zero con la potenza ancora stabile: il segnale trasmesso è pulito.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>Decodifiche FT8 su 14,074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Modo FT8, banda 20 m (14,074 MHz), F Tol al massimo. Aspetta due periodi.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Entro 30 secondi compaiono righe in Attività di Banda.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT delle decodifiche</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Guarda la colonna DT delle righe decodificate.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>La maggior parte delle stazioni sta fra -0,5 e +0,5 s; altrimenti sincronizza l'orologio del PC.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>QSO FT8 completo con Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq acceso. Doppio clic su un CQ e premi tu «Abilita TX»; rispondi come al solito.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>La sequenza arriva da sola a RR73/73 e si apre la finestra di registrazione del QSO.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Abilita TX</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>Watchdog di TX</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Impostazioni › Generale › Tx watchdog: un tempo breve per la prova (es. 2 min). Chiama CQ premendo tu «Abilita TX» e aspetta senza toccare niente.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Scaduto il tempo, la TX si ferma da sola e compare il messaggio del watchdog.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Tasto destro su Abilita TX (aggancio)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>Con un nominativo nella casella Nominativo DX, tasto destro su «Abilita TX».</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Il nominativo resta agganciato: lo chiami per la durata del watchdog, poi il programma torna in attesa senza chiamare.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Simula</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Impostazioni › Radio › Operazione in Split: «Rig», poi «Simula». Ogni volta trasmetti tu con «Accorda» con la frequenza TX sopra 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Rig»: la radio usa il VFO B per la TX. «Simula»: la frequenza della radio si sposta durante la TX. In tutti e due i casi il tono audio resta fra 1500 e 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Frequenza dopo il cambio banda</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Vai su 40 m, poi 20 m, poi di nuovo 40 m con l'elenco delle bande.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>La radio torna ogni volta su 7.074.00 in USB-D; né banda né modo sbagliati.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>RIUSCITO</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>NON RIUSCITO</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>SALTATO</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>DA FARE</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>NBMODES-IC8TEM collaudo guidato dell'IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Versione: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Data: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Riusciti %1, non riusciti %2, saltati %3, da fare %4 (su %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Il collaudo non trasmette mai da solo: ogni trasmissione l'ha avviata l'operatore.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Atteso: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Nota: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>Collaudo guidato IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Il collaudo non comanda la radio e non trasmette mai: ogni trasmissione la avvii tu col pulsante indicato nel passo. Usa un carico fittizio o un'antenna accordata e bassa potenza.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Cosa fare</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Esito atteso</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Nota (facoltativa)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Cosa hai visto: porta COM, valori letti, messaggi…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Riuscito</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Non riuscito</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Salta</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Salva rapporto</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Il rapporto non si è potuto salvare in %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Rapporto salvato: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Passo %1 di %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Questo passo richiede una trasmissione. Avviala tu con «%1» nella finestra principale e fermala tu: il collaudo non trasmette mai.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Dipende da un passo non riuscito: %1. Puoi farlo lo stesso o saltarlo.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Riusciti %1 · non riusciti %2 · saltati %3 · da fare %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>collaudo completo</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)…</source>
+        <translation>Collaudo guidato IC-7300 (HF)…</translation>
+    </message>
+</context>
 </TS>

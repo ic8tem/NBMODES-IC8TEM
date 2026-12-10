@@ -257,6 +257,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmManualWindow.cpp
   widgets/NbmDecoderBench.cpp
   widgets/NbmRfPowerControl.cpp
+  widgets/NbmIc7300CheckupDialog.cpp
   widgets/NbmLiveTropo.cpp
   widgets/NbmAircraft.cpp
   widgets/NbmPingDisplay.cpp
