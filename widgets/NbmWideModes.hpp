@@ -38,11 +38,14 @@ namespace nbm
     // radioamatoriale HF/6 m («14074», «7074», «50313») e' in kHz: prima diventava un canale a 14 GHz, fuori dalla
     // banda dell'SDR, saltato senza dirlo («Applica» 4 su 5). Le frequenze vere in MHz sopra 1 GHz (1296, 2400,
     // 3400, 5760, 10368, 10489.5 del QO-100) non cadono in nessuna di queste bande e restano MHz.
+    // Anche 4 m, 2 m e 70 cm scritti in kHz («70154», «144174», «432174»): letti in MHz sarebbero 70-440 GHz.
+    // Unico caso ambiguo: 10100-10150 (30 m in kHz o 3 cm in MHz) vale 30 m; i 3 cm si scrivono 10368 o 10489.5.
     inline bool looksLikeHfKHz (double v)
     {
       static double const bands[][2] = {{1800, 2000}, {3500, 4000}, {5250, 5450}, {7000, 7300}, {10100, 10150},
                                         {14000, 14350}, {18068, 18168}, {21000, 21450}, {24890, 24990},
-                                        {28000, 29700}, {50000, 54000}};
+                                        {28000, 29700}, {50000, 54000}, {70000, 70500}, {144000, 148000},
+                                        {430000, 440000}};
       for (auto const& b : bands) if (v >= b[0] && v <= b[1]) return true;
       return false;
     }
@@ -175,14 +178,14 @@ namespace nbm
     inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz)
     {
       if (out.isEmpty ()) return {};
-      auto const tr = [] (char const * s) {return QCoreApplication::translate ("nbm::WideWatch", s);};
+      // chiamate letterali (non una lambda): cosi' lupdate le trova nel contesto nbm::WideWatch
       QStringList names;
       for (int k = 0; k < out.size () && k < 6; ++k)
-        names << tr ("channel %1 (%2 MHz)").arg (out[k] + 1).arg (formatMHz (dialsHz.value (out[k])));
-      if (out.size () > 6) names << tr ("and %1 more").arg (out.size () - 6);
-      return tr ("Outside the SDR band (%1-%2 MHz), not decoded: %3.").arg (loRfHz / 1e6, 0, 'f', 3)
+        names << QCoreApplication::translate ("nbm::WideWatch", "channel %1 (%2 MHz)").arg (out[k] + 1).arg (formatMHz (dialsHz.value (out[k])));
+      if (out.size () > 6) names << QCoreApplication::translate ("nbm::WideWatch", "and %1 more").arg (out.size () - 6);
+      return QCoreApplication::translate ("nbm::WideWatch", "Outside the SDR band (%1-%2 MHz), not decoded: %3.").arg (loRfHz / 1e6, 0, 'f', 3)
                .arg (hiRfHz / 1e6, 0, 'f', 3).arg (names.join (QStringLiteral (", ")))
-        + QLatin1Char (' ') + tr ("Move the SDR centre or raise its sample rate, or remove them from the list.");
+        + QLatin1Char (' ') + QCoreApplication::translate ("nbm::WideWatch", "Move the SDR centre or raise its sample rate, or remove them from the list.");
     }
 
     inline qint64 periodMs (QString const& mode)

@@ -13575,6 +13575,24 @@ void MainWindow::nbmWideWatch ()
   if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
     nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
   nbmApplySdrConfig (true);
+  // IC8TEM-Claude (10/12, voce 115): prova a vista del riquadro rosso senza SDR vero, solo con NBM_TEST_GUI.
+  // NBM_WIDE_BAND_DEMO = testo del campo Frequenze (letto come fa «Applica», senza salvare ne' toccare l'SDR);
+  // SDR finto a 192 kS/s centrato su 14,05 MHz, stesso criterio del canalizzatore; foto della finestra in NBM_WIDE_GRAB
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WIDE_BAND_DEMO"))
+    {
+      QList<double> d;
+      QList<QStringList> m;
+      nbm::wide::parseDials (qEnvironmentVariable ("NBM_WIDE_BAND_DEMO"), d, m);
+      m_nbmWide->setDialsHz (d);
+      double const fs = 192000.0, c = 14.05e6;
+      m_nbmWide->setBandCheck (nbm::wide::outOfBand (d, c, fs), c - fs / 2, c + fs / 2);
+      LOG_INFO ("Prova NBM_WIDE_BAND_DEMO: " << d.size () << " canali, avviso: «"
+                << m_nbmWide->bandWarning ().toStdString () << "»");
+      if (qEnvironmentVariableIsSet ("NBM_WIDE_GRAB"))
+        QTimer::singleShot (1500, this, [this] {
+            if (m_nbmWide) m_nbmWide->grab ().save (qEnvironmentVariable ("NBM_WIDE_GRAB"));
+          });
+    }
 }
 
 void MainWindow::nbmDecodeStatsLine (DecodedText const& d)

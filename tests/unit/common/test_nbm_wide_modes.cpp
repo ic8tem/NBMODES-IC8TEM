@@ -138,6 +138,18 @@ private Q_SLOTS:
     // fuori dalle bande HF: resta MHz come prima (non si indovina)
     parseDials ("14500", d, m, &ign);
     QCOMPARE (d[0], 14500e6);
+    // 4 m, 2 m e 70 cm in kHz senza unita'; con l'unita' o in Hz come prima
+    parseDials ("70154, 144174, 432174, 144.174, 14074 kHz, 14074000", d, m, &ign);
+    QCOMPARE (d.size (), 6);
+    QCOMPARE (d[0], 70.154e6);
+    QCOMPARE (d[1], 144.174e6);
+    QCOMPARE (d[2], 432.174e6);
+    QCOMPARE (d[3], 144.174e6);
+    QCOMPARE (d[4], 14.074e6);
+    QCOMPARE (d[5], 14.074e6);
+    // 30 m in kHz vince sui 3 cm (unico caso ambiguo); i 3 cm veri si scrivono fuori da 10100-10150
+    parseDials ("10136", d, m, &ign);
+    QCOMPARE (d[0], 10.136e6);
   }
 
   // il caso del log: 5 frequenze scritte, una in kHz; con l'SDR a 192 kS/s centrato in 20 m ora le riceve tutte
