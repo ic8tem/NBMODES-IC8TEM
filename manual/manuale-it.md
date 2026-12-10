@@ -450,6 +450,8 @@ Sulle righe dei modi MS compaiono gli **angoli degli hot spot** A e B (azimut di
 
 **Strumenti › Rotore (rotctld)…**: con il server rotctld di Hamlib, il doppio clic su una decodifica gira l'antenna verso il DX; un avviso dice quando il DX è fuori dal lobo. Per l'aircraft scatter c'è anche PstRotator via UDP (porta 12040).
 
+**File di stato per i programmi del rotore (YA-ROT e simili)**: NBMODES scrive `nbmodes_status.txt` e, uguale, `wsjtx_status.txt` nella cartella temporanea dell'istanza: `%TEMP%\NBMODES-IC8TEM` (es. `C:\Users\<utente>\AppData\Local\Temp\NBMODES-IC8TEM`; con più istanze, avviate con `--rig-name=<nome>`, `%TEMP%\NBMODES-IC8TEM - <nome>`). Non è la cartella di **File › Apri la cartella del log**; la cartella si cancella alla chiusura del programma. Una sola riga, campi separati da `;`, come `mshv_status.txt` di MSHV: frequenza RX in MHz col punto; modo; nominativo DX; rapporto; modo TX; locatore DX (`n/a` se manca), es. `144.174;FT8;IK0ABC;-15;FT8;JN61`. Il file si aggiorna appena cambiano frequenza, modo, rapporto, nominativo o locatore DX, ed è sostituito in un colpo solo: chi lo legge non lo trova mai a metà.
+
 # Satelliti e crossband
 
 **Strumenti › Crossband RX/TX (satelliti, split)...** serve quando ricevi e trasmetti su bande diverse:
