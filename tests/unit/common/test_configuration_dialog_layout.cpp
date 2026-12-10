@@ -17,9 +17,12 @@
 #include <QTest>
 #include <QWheelEvent>
 #include <QWindow>
+#include <QScopedPointer>
+#include <QtTest/qtestspontaneevent.h>
 
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/SettingsDialogLayout.hpp"
+#include "widgets/NbmWheelGuard.hpp"
 
 #include "ui_Configuration.h"
 
@@ -137,6 +140,23 @@ namespace
     QApplication::sendEvent (target, &event);
     settleLayouts ();
   }
+
+  // IC8TEM-Claude (10/12, voce 113): rotella «vera», come quella del mouse. Gli eventi mandati con
+  // sendEvent non sono spontanei e Qt non li propaga al genitore: qui il flag spontaneo e' acceso e
+  // l'evento va al figlio sotto il mouse (la riga di testo della casella).
+  void sendSpontaneousWheelEvent (QWidget * field, QPoint angle_delta)
+  {
+    QPoint const centre = field->rect ().center ();
+    QWidget * leaf = field->childAt (centre);
+    if (!leaf) leaf = field;
+    QPointF const local = leaf->mapFrom (field, centre);
+    QPointF const global = field->mapToGlobal (centre);
+    QWheelEvent event {local, global, {}, angle_delta,
+                       Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+    QSpontaneKeyEvent::setSpontaneous (&event);
+    qApp->notify (leaf, &event);
+    settleLayouts ();
+  }
 }
 
 class TestConfigurationDialogLayout final
@@ -159,6 +179,7 @@ private Q_SLOTS:
   void preferredDialogSizeKeepsPagesUsable ();
   void keyboardFocusRevealsOffscreenControls ();
   void wheelEventsScrollThePage ();
+  void wheelEventsScrollThePageWithAppGuard ();
   void wheelChangesFieldsOnlyAfterClick ();
   void colorsPageOwnsVerticalScrolling ();
 };
@@ -616,6 +637,56 @@ void TestConfigurationDialogLayout::wheelEventsScrollThePage ()
   QVERIFY (scroll_bar->value () > scroll_bar->minimum ());
   QCOMPARE (geometryIn (ui.configuration_dialog_button_box, &dialog), button_box_geometry);
 
+}
+
+// IC8TEM-Claude (10/12, voce 113): con il filtro unico del programma (NbmWheelGuard sull'applicazione,
+// come in main.cpp) una rotella vera sopra una casella senza fuoco fa scorrere la pagina e non cambia
+// il valore; dopo il clic la rotella cambia il valore e la pagina resta ferma. La vecchia guardia
+// delle Impostazioni (FieldWheelGuard) resta installata: le due non si pestano i piedi.
+void TestConfigurationDialogLayout::wheelEventsScrollThePageWithAppGuard ()
+{
+  QScopedPointer<QObject> guard {nbm::createWheelGuard (nullptr)};
+  qApp->installEventFilter (guard.data ());
+
+  DialogFixture fixture;
+  auto& dialog = fixture.dialog;
+  auto& ui = fixture.ui;
+  ui.configuration_tabs->setCurrentWidget (ui.advanced_tab);
+  showDialog (dialog, {620, 360});
+
+  auto * scroll_area = SettingsDialogLayout::pageScrollArea (ui.advanced_tab);
+  auto * scroll_bar = scroll_area->verticalScrollBar ();
+  QVERIFY (scroll_bar->maximum () > 0);
+  auto const button_box_geometry = geometryIn (ui.configuration_dialog_button_box, &dialog);
+
+  auto * spin = ui.sbNtrials;
+  QVERIFY (nbm::wheelGuardApplies (spin));
+  QVERIFY (!(spin->focusPolicy () & (Qt::WheelFocus & ~Qt::StrongFocus)));   // la rotella da sola non da' il fuoco
+  spin->setRange (0, 1000);
+  spin->setValue (500);
+  scroll_area->ensureWidgetVisible (spin);
+  settleLayouts ();
+  auto const scroll_before = scroll_bar->value ();
+  // verso dove la pagina puo' ancora scorrere
+  QPoint const delta {0, scroll_before < scroll_bar->maximum () ? -120 : 120};
+
+  QApplication::setActiveWindow (&dialog);
+  ui.configuration_dialog_button_box->setFocus ();
+  QVERIFY (!spin->hasFocus ());
+  sendSpontaneousWheelEvent (spin, delta);
+  QCOMPARE (spin->value (), 500);                         // niente cambiato per sbaglio
+  QVERIFY (scroll_bar->value () != scroll_before);        // la pagina e' scorsa
+  QVERIFY (!spin->hasFocus ());                           // e la rotella non ha dato il fuoco
+  QCOMPARE (geometryIn (ui.configuration_dialog_button_box, &dialog), button_box_geometry);
+
+  scroll_area->ensureWidgetVisible (spin);
+  settleLayouts ();
+  spin->setFocus (Qt::MouseFocusReason);                  // il clic
+  QTRY_VERIFY (spin->hasFocus ());
+  auto const scroll_focused = scroll_bar->value ();
+  sendSpontaneousWheelEvent (spin, {0, -120});
+  QVERIFY (spin->value () != 500);                        // con il fuoco la rotella cambia il valore
+  QCOMPARE (scroll_bar->value (), scroll_focused);        // e la pagina resta ferma
 }
 
 // IC8TEM-Claude (6/12, V6): senza fuoco la rotella sopra una casella numerica o una tendina fa
