@@ -1000,3 +1000,9 @@ Brevi, FATTE il 10/12 sera (voci 146 e 148, rami `v146-jt6m-rapporti` e `v148-jt
 - cambio a meta' QSO fra JT6M e un altro modo MS: se il rapporto non e' ancora partito, i ping del modo prima si azzerano (scale diverse); FSK441 <-> MSK144 li tiene (voce 148).
 - IC8TEM: «ma possiamo correggere il salvataggio dei wave a 5sec?»: i WAV «solo i ping» passano da 2 s (0,5 prima + 1,5 dopo la decodifica) a 5 s (1 + 4), e al bordo del periodo la finestra si sposta per restare di 5 s; i 53 WAV JT6M del 10/12 21:27-21:33 erano da 2,01 s e decoder6m ne vuole almeno 3,9 (voce 148).
 Prova: test_nbm_fsk441_seq (reportJt6m, jt6mLevel), test_nbm_ping_wav; banco offline nbm_ms_ndecode con NBM_NORM=1; a vista NBM_TEST_GUI=1 NBM_FSK441_DEMO=IV3KKW NBM_FSK441_DEMO_MODE=JT6M.
+
+Brevi, FATTE il 11/12 (voce 174 = ex 143, ramo `v174-airscatter-thread`), resto della voce 19 (IC8TEM: «valutare lo split (meno risorse impegnate) oltre al gating ≥50 MHz»; la valutazione ha scartato il processo esterno e lasciato da fare il «thread per il primo calcolo del giro»): con la KST aperta il primo calcolo di Airscatter bloccava la finestra:
+- le finestre degli aerei per i locatori della tabella KST si calcolano in un thread di lavoro, un lotto alla volta, a priorita' bassa, nessun thread sempre vivo (PC vecchi a 2 core); la finestra non calcola piu' e si aggiorna quando il lotto e' pronto;
+- aerei nuovi durante il calcolo: il lotto vecchio si scarta; KST chiusa o Airscatter spento: il calcolo si ferma; chiusura del programma col calcolo in corso: niente chiamate dopo;
+- finestre identiche a prima (stessa funzione, stessi dati).
+Prova: test_nbm_aircraft_async (sameAsInline, guiDoesNotCompute, oneBatchAtATime, newRoundDuringBatch, cancelWhileRunning, destroyWhileRunning, destroyBeforeStart), solo dati finti; collaudo con la KST vera a 144 MHz: IC8TEM.

@@ -261,6 +261,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmIc7300CheckupDialog.cpp
   widgets/NbmLiveTropo.cpp
   widgets/NbmAircraft.cpp
+  widgets/NbmAircraftAsync.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp

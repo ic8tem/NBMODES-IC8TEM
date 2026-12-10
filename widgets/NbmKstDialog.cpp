@@ -471,6 +471,12 @@ namespace nbm
     rebuildUsers ();
   }
 
+  void KstDialog::updateStations (QList<KstStationRow> const& rows)
+  {
+    for (auto const& r : rows) rows_.insert (r.call, r);
+    rebuildUsers ();
+  }
+
   void KstDialog::rebuildUsers ()
   {
     auto const q = search_->text ().trimmed ().toUpper ();

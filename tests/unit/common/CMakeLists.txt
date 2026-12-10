@@ -601,6 +601,17 @@ add_executable (test_nbm_aircraft_prefilter
 target_link_libraries (test_nbm_aircraft_prefilter Qt5::Test)
 add_test (NAME test_nbm_aircraft_prefilter COMMAND test_nbm_aircraft_prefilter)
 
+# IC8TEM-Claude (11/12, voce 174): finestre KST di Airscatter nel thread di lavoro: stessi risultati del calcolo in
+# linea, un lotto alla volta, giro nuovo durante il calcolo, chiusura col calcolo in corso (solo dati finti)
+add_executable (test_nbm_aircraft_async
+  test_nbm_aircraft_async.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraftAsync.cpp
+)
+target_link_libraries (test_nbm_aircraft_async Qt5::Concurrent Qt5::Test)
+add_test (NAME test_nbm_aircraft_async COMMAND test_nbm_aircraft_async)
+set_tests_properties (test_nbm_aircraft_async PROPERTIES TIMEOUT 300)
+
 # IC8TEM-Claude (9/12, voce 89): riquadro degli errori senza ridisegni continui, stessa altezza della 1.6.0
 add_executable (test_nbm_banner_fit test_nbm_banner_fit.cpp)
 target_link_libraries (test_nbm_banner_fit Qt5::Widgets Qt5::Test)

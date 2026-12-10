@@ -59,6 +59,10 @@ namespace nbm
     void appendMessage (nbm::KstMessage const& m);
     void setStations (QList<nbm::KstStationRow> const& rows);
     void updateStation (nbm::KstStationRow const& row);
+    // IC8TEM-Claude (11/12, voce 174): righe attuali e aggiornamento di piu' righe con un solo ridisegno (le finestre
+    // di Airscatter arrivano dal thread di lavoro per un lotto di locatori)
+    QList<nbm::KstStationRow> stations () const {return rows_.values ();}
+    void updateStations (QList<nbm::KstStationRow> const& rows);
     void setState (QString const& state, bool connected = false);
     void setRooms (QList<QPair<QString, QString>> const& rooms, QString const& current);
     // frequenza in MHz come testo («50.280»), modo («MSK144»), banda corta («6», «2», «70»), mio nominativo, DX call

@@ -11,6 +11,8 @@
 #include <QHash>
 #include <QList>
 #include <QString>
+#include <QStringList>
+#include <atomic>
 #include <functional>
 
 namespace nbm
@@ -97,13 +99,32 @@ namespace nbm
       int computed () const {return computed_;}   // quante volte ha calcolato davvero (per i test)
       int size () const {return byGrid_.size ();}
 
+      // IC8TEM-Claude (11/12, voce 174): le stesse regole di windows() divise in due, per il calcolo in un thread
+      // (GridWindowsJob): lookup() non calcola mai (vero se il locatore e' gia' pronto per questa generazione,
+      // mio locatore e corridoio; altrimenti la cache si svuota come in windows()); insert() mette i risultati
+      // di un lotto solo se sono ancora della generazione/locatore/corridoio di adesso (vero se li ha messi).
+      static QString key (QString const& grid) {return grid.trimmed ().toUpper ();}
+      bool lookup (GeoPoint const& me, QString const& grid, quint64 generation, double corridorKm, QList<AsWindow> * out);
+      bool insert (GeoPoint const& me, quint64 generation, double corridorKm, QHash<QString, QList<AsWindow>> const& byGrid);
+      bool matches (GeoPoint const& me, quint64 generation, double corridorKm) const;
+
     private:
+      void reset (GeoPoint const& me, quint64 generation, double corridorKm);
+
       quint64 generation_ {~quint64 (0)};
       GeoPoint me_;
       double corridorKm_ {-1.0};
       QHash<QString, QList<AsWindow>> byGrid_;
       int computed_ {0};
     };
+
+    // IC8TEM-Claude (11/12, voce 174): finestre di un lotto di locatori (chiavi gia' normalizzate con
+    // GridWindowsCache::key), come le calcolerebbe GridWindowsCache::windows() uno per uno. Funzione pura su copie:
+    // si puo' chiamare da un thread di lavoro. Se *cancel diventa vero si ferma fra un locatore e l'altro
+    // (i locatori gia' fatti restano nel risultato, completi).
+    QHash<QString, QList<AsWindow>> gridWindowsBatch (GeoPoint const& me, QStringList const& grids,
+                                                      QList<Aircraft> const& planes, QDateTime const& now,
+                                                      double corridorKm, std::atomic_bool const* cancel = nullptr);
 
     // vista libera dal terreno tra la stazione (quota del suolo + antenna) e l'aereo
     bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env);

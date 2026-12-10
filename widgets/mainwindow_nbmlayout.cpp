@@ -182,6 +182,7 @@
 #include "NbmHostDialogs.hpp"   // nbm::totalRamMB ()
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
+#include "NbmAircraftAsync.hpp"
 #include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -12567,10 +12568,43 @@ namespace
     bool busy {false};
     // IC8TEM-Claude (9/12, voce 19): generazione degli aerei (cresce a ogni giro riuscito) e finestre per locatore della tabella KST
     quint64 planesGen {0};
-    nbm::aircraft::GridWindowsCache kstCache;
+    // IC8TEM-Claude (11/12, voce 174): la cache per locatore ora si riempie in un thread di lavoro (un lotto alla
+    // volta); la tabella KST mostra subito quello che c'e' e si aggiorna quando il lotto e' pronto
+    std::unique_ptr<nbm::aircraft::GridWindowsJob> kstJob;
   };
 }
 Q_DECLARE_METATYPE (nbm::AsWindow)
+
+namespace
+{
+  // IC8TEM-Claude (11/12, voce 174): pallino aereo di una riga KST (prima dentro nbmKstRows), usato anche quando il
+  // lotto del thread di lavoro e' pronto per rifare solo questo campo. Le finestre vengono dalla cache del lavoro:
+  // se il locatore non e' ancora pronto non si calcola qui (bloccava la finestra), va nel lotto; intanto vale solo
+  // il controllo veloce (arancio, aereo sul percorso).
+  nbm::KstAir kstAirFor (AsState * as, nbm::GeoPoint const& me, nbm::GeoPoint const& dx, QString const& grid,
+                         QDateTime const& now, double corridor)
+  {
+    QList<nbm::AsWindow> wins;
+    as->kstJob->windows (me, grid, as->planes, as->planesGen, now, corridor, &wins);
+    nbm::KstAir air = nbm::KstAir::None;
+    for (auto const& w : wins)
+      {
+        if (w.start <= now && now < w.start.addSecs (w.durationS)) return nbm::KstAir::Now;
+        auto const dt = now.secsTo (w.start);
+        if (dt > 0 && dt <= 180) air = nbm::KstAir::Soon;
+      }
+    if (air != nbm::KstAir::None) return air;
+    double const pathKm = nbm::aircraft::distanceKm (me, dx);
+    for (auto const& a : as->planes)
+      {
+        nbm::GeoPoint const p {a.lat, a.lon, true};
+        double const along = nbm::aircraft::alongTrackKm (me, dx, p);
+        double const cross = std::fabs (nbm::aircraft::crossTrackKm (me, dx, p));
+        if (along > 0 && along < pathKm && cross < corridor) return nbm::KstAir::PlanNotAlt;
+      }
+    return air;
+  }
+}
 
 void MainWindow::nbmSetupAircraft ()
 {
@@ -12581,6 +12615,33 @@ void MainWindow::nbmSetupAircraft ()
   nbm::aircraft::setPrefilter (m_settings->value ("NBM/AS/Prefilter", true).toBool ());
   LOG_INFO ("Aircraft scatter: prefiltro delle finestre " << (nbm::aircraft::prefilter () ? "acceso" : "spento"));
   st->net = new QNetworkAccessManager {st};
+  // IC8TEM-Claude (11/12, voce 174, IC8TEM: il primo calcolo di Airscatter con la KST aperta blocca la finestra):
+  // le finestre per i locatori della tabella KST si calcolano nel thread di lavoro; quando un lotto e' pronto si
+  // rifanno solo le righe di quei locatori (se la finestra KST e' ancora aperta). Il lavoro muore con st: il
+  // thread ha solo copie e si ferma al locatore dopo, il risultato non torna piu'.
+  st->kstJob.reset (new nbm::aircraft::GridWindowsJob {[this, st] (QStringList const& grids, int ms) {
+      LOG_INFO ("Aircraft scatter: finestre KST di " << grids.size () << " locatori calcolate nel thread di lavoro in "
+                << ms << " ms" << (m_nbmKstWin ? "" : " (finestra KST chiusa)"));
+      if (!m_nbmKstWin || !m_settings->value ("NBM/AS/On", false).toBool () || st->planes.isEmpty ()) return;
+      auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
+      double const corridor = m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ();
+      // revisione: se nel frattempo sono arrivati aerei nuovi (o cambiati mio locatore/corridoio) queste finestre sono
+      // gia' vecchie: rifare le righe svuoterebbe la cache e toglierebbe i pallini; si aspetta il lotto del giro nuovo
+      if (!st->kstJob->cache ().matches (me, st->planesGen, corridor)) return;
+      // solo il pallino aereo: bande dal log, distanza e PSKReporter non cambiano (niente secondo giro sul log)
+      QSet<QString> const done (grids.begin (), grids.end ());
+      auto const now = QDateTime::currentDateTimeUtc ();
+      QList<nbm::KstStationRow> rows;
+      for (auto r : m_nbmKstWin->stations ())
+        {
+          if (!done.contains (nbm::aircraft::GridWindowsCache::key (r.grid))) continue;
+          auto const dx = nbm::GeoPoint::fromLocator (r.grid);
+          if (!me.valid || !dx.valid) continue;
+          r.air = kstAirFor (st, me, dx, r.grid, now, corridor);
+          rows << r;
+        }
+      if (!rows.isEmpty ()) m_nbmKstWin->updateStations (rows);
+    }});
   st->timer = new QTimer {st};
   st->timer->setInterval (30000);
   connect (st->timer, &QTimer::timeout, this, [this] {nbmAircraftPoll ();});
@@ -12595,7 +12656,7 @@ void MainWindow::nbmSetupAircraft ()
       m_settings->setValue ("NBM/AS/On", on);
       LOG_INFO ("Aircraft scatter: " << (on ? "acceso" : "spento"));
       if (on) {nbmLiveTropoOffer (); st->timer->start (); nbmAircraftPoll ();}
-      else st->timer->stop ();
+      else {st->timer->stop (); st->kstJob->cancel ();}   // voce 174: niente calcolo per una tabella che non lo usa
     });
   m_nbmAircraftMenu->addAction (act);   // Accessori ▸ Aircraft scatter
   auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
@@ -15381,27 +15442,9 @@ QList<nbm::KstStationRow> MainWindow::nbmKstRows (QList<nbm::KstUser> const& use
       auto const dx = nbm::GeoPoint::fromLocator (u.grid);
       if (!planes.isEmpty () && me.valid && dx.valid)
         {
-          // voce 19: una volta per locatore e per giro di Airscatter, non per ogni elenco utenti / utente che entra
-          auto const wins = as->kstCache.windows (me, u.grid, planes, as->planesGen, now, corridor);
-          nbm::KstAir air = nbm::KstAir::None;
-          for (auto const& w : wins)
-            {
-              if (w.start <= now && now < w.start.addSecs (w.durationS)) {air = nbm::KstAir::Now; break;}
-              auto const dt = now.secsTo (w.start);
-              if (dt > 0 && dt <= 180 && air == nbm::KstAir::None) air = nbm::KstAir::Soon;
-            }
-          if (air == nbm::KstAir::None)
-            {
-              double const pathKm = nbm::aircraft::distanceKm (me, dx);
-              for (auto const& a : planes)
-                {
-                  nbm::GeoPoint const p {a.lat, a.lon, true};
-                  double const along = nbm::aircraft::alongTrackKm (me, dx, p);
-                  double const cross = std::fabs (nbm::aircraft::crossTrackKm (me, dx, p));
-                  if (along > 0 && along < pathKm && cross < corridor) {air = nbm::KstAir::PlanNotAlt; break;}
-                }
-            }
-          r.air = air;
+          // voce 19: una volta per locatore e per giro di Airscatter, non per ogni elenco utenti / utente che entra;
+          // voce 174: calcolo nel thread di lavoro (kstAirFor)
+          r.air = kstAirFor (as, me, dx, u.grid, now, corridor);
         }
       r.psk = nbm::pskHeardMe ().contains (u.call) || nbm::pskValidated ().contains (u.call);
       rows << r;
@@ -15475,6 +15518,10 @@ void MainWindow::nbmKstWindow ()
   auto * dlg = new nbm::KstDialog {this};
   m_nbmKstWin = dlg;
   dlg->setAttribute (Qt::WA_DeleteOnClose);
+  // IC8TEM-Claude (11/12, voce 174): KST chiusa col calcolo delle finestre in corso: si ferma (PC vecchi, CPU libera);
+  // contesto = lo stato di Airscatter, cosi' alla chiusura del programma non si chiama niente di gia' distrutto
+  if (auto * as = static_cast<AsState *> (m_nbmAs))
+    connect (dlg, &QObject::destroyed, as, [as] {as->kstJob->cancel ();});
   connect (dlg, &nbm::KstDialog::sendText, this, [this] (QString const& t) {if (m_nbmKst) m_nbmKst->sendChat (t);});
   connect (dlg, &nbm::KstDialog::sendCommand, this, [this] (QString const& c) {if (m_nbmKst) m_nbmKst->sendCommand (c);});
   // IC8TEM-Claude (8/12, bozzetto KST approvato): stanza a tendina, frequenza/modo/banda per «Sked?» e «QRV qui»,
