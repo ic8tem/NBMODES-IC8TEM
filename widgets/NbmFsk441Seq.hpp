@@ -17,6 +17,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <QtGlobal>
 
 namespace nbm
 {
@@ -79,6 +80,49 @@ namespace nbm
     // doppio clic su una riga: chi chiamare e con quale messaggio
     //  «IC8TEM K1ABC [26|R26]» -> come la risposta a un CQ; «CQ K1ABC», «CQ 370 K1ABC», «K1ABC G4XYZ 27» -> G4XYZ (chi trasmette), Tx1
     Step pick (QString const& text, QString const& myCall);
+
+    // ---- IC8TEM-Claude (11/12, voce 178: proposte FSK441 5, 7, 14, 17) ----
+
+    // proposta 5 (IC8TEM: «CW ID: sì, a fine QSO»): il messaggio trasmesso chiude il QSO (porta un «73» a parola intera,
+    // non un CQ): dopo di lui va l'identificativo in CW
+    bool endsQso (QString const& txText);
+
+    // proposta 7 (IC8TEM: «144,370 random di serie; QSY dopo il CQ»): «CQ 375 K1ABC» = chi chiama ascolta le risposte a
+    // 144,375 (kHz della stessa banda, come MSHV e WSJT); -1 se la riga non ha un CQ con il numero
+    int cqQsyKHz (QString const& text);
+    // frequenza della QSY: stessi MHz della frequenza attuale, kHz del CQ (144,360 e «CQ 375» -> 144,375)
+    qint64 qsyDialHz (qint64 dialHz, int kHz);
+    // frequenza random di FSK441 su 2 m (144,370) e quella di MSK144 (144,360) da cui la pillola FSK441 la sposta;
+    // 0 = non si cambia (altra banda, o frequenza scelta dall'operatore, es. uno sked)
+    qint64 const kRandom2mHz = 144370000;
+    qint64 const kMsk1442mHz = 144360000;
+    qint64 randomDialHz (qint64 dialHz, bool toFsk441);
+
+    // proposta 14 (IC8TEM: «spot a PSK Reporter e al DX cluster»): chi trasmette la riga e il suo locatore.
+    // Il testo FSK441 e' rumoroso: il nominativo vale solo se ripetuto (due volte nella riga) o se la riga e' un messaggio
+    // pulito («CQ K1ABC [KN05]», «CQ 375 K1ABC», «G4XYZ K1ABC [26|R26]»); il mio nominativo non si spotta mai
+    struct Spot
+    {
+      QString call;   // vuoto = niente spot
+      QString grid;
+    };
+    Spot spot (QString const& text, QString const& myCall);
+
+    // proposta 17 (IC8TEM: «sked da KST in un clic»): messaggio di sked nella chat ON4KST, es. «sked 144.370 FSK441 1st»,
+    // «pse sked 370 fsk u 2nd», «QRV FSK441 144370 I go 1st». 1st/2nd e' il periodo di chi scrive, salvo «U»/«YOU»/«UR»
+    // prima (allora e' il mio)
+    struct KstSked
+    {
+      bool ok {false};
+      qint64 dialHz {0};       // frequenza (0 = non scritta: resta la mia)
+      QString mode;            // "FSK441", "MSK144"... (vuoto = non scritto)
+      int myFirst {-1};        // 1 = io trasmetto nel primo periodo, 0 = nel secondo, -1 = non scritto
+    };
+    // dialHz = frequenza attuale, per completare «370» (kHz) in 144,370
+    KstSked parseKstSked (QString const& text, qint64 dialHz);
+    // messaggi pronti per KST (si mandano solo col clic dell'operatore)
+    QString kstQrvText (QString const& mode, qint64 dialHz, bool txFirst);   // «QRV FSK441 144.370 1st»
+    QString kstTnxText (QString const& mode);   // «TNX QSO FSK441 73» (diretto al corrispondente)
   }
 }
 

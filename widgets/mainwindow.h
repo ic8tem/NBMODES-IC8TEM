@@ -1928,6 +1928,19 @@ private:
   int m_nbmFskPingMs {0}, m_nbmFskPingDb {-99};     // ping piu' lungo e piu' forte del corrispondente
   int m_nbmFskLastMs {0}, m_nbmFskLastDb {-99};     // ping della riga in arrivo (dal motore MSHV)
   QString m_nbmFskLogged;                           // corrispondente gia' registrato in questo QSO
+  // IC8TEM-Claude (11/12, voce 178): proposte FSK441 5, 7, 8, 9, 14, 15, 17 e periodo al cambio banda
+  void nbmFsk441BandChanged (QString const& band);  // periodo FSK441 della banda nuova (tasti di banda)
+  void nbmFsk441ModeQsy (QString const& msMode);    // 144,360 <-> 144,370 entrando/uscendo da FSK441
+  bool nbmFsk441Qsy (qint64 dialHz, bool temporary, QString const& why);   // QSY via CAT (scritta nel verboso)
+  void nbmFsk441Sked (bool on, int minutes, QString const& why);           // sked: 1st/2nd fisso, fine a tempo
+  void nbmFsk441SkedTick ();
+  void nbmFsk441Spot (DecodedText const& decodedtext);                     // spot FSK441 a PSK Reporter
+  bool nbmFsk441KstPropose (QString const& to, QString const& text);       // messaggio pronto in KST (non inviato)
+  void nbmFsk441MsWindow ();                                               // finestra DF del waterfall
+  nbm::fsk441rx::SkedPolicy m_nbmSked;
+  QTimer * m_nbmSkedTimer {nullptr};
+  QString m_nbmKstQrvKey;                           // QRV gia' proposto per questa frequenza e periodo
+  bool m_nbmFskLastNoSpot {false};                  // riga parziale/mediata/sommata: niente spot
   void nbmPingPick (double t0, double t1, bool wide);
   void nbmLoadFilter ();
   void nbmFilterDialog ();

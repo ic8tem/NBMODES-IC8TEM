@@ -9,6 +9,7 @@
 
 #include <QHash>
 #include <QString>
+#include <QtGlobal>
 
 namespace nbm
 {
@@ -65,6 +66,17 @@ namespace nbm
         setSaved (band, s);
         return s;
       }
+      // IC8TEM-Claude (11/12, voce 178, difetto della voce 110 «Non verificato»): con i tasti di banda la casella T/R
+      // cambia PRIMA della frequenza (requestBandButtonFrequency): onValue vede ancora la banda vecchia e rimette il
+      // periodo FSK441 di quella; poi la frequenza cambia e nessuno corregge (il ripristino MSK144 dopo 750 ms non
+      // emette niente se il valore e' gia' quello), e band_ restava vecchio: la prima scelta dell'operatore sulla banda
+      // nuova veniva scartata. Al cambio di banda vero: periodo FSK441 della banda nuova (0 = FSK441 non attivo)
+      int onBand (QString const& band)
+      {
+        if (!active_) return 0;
+        band_ = band;
+        return saved (band);
+      }
     private:
       QHash<QString, int> saved_;
       QString band_;
@@ -86,6 +98,55 @@ namespace nbm
     double const kPartialMaxS = 0.12;
     int const kPartialMinWidthMs = 20;   // un passo del rivelatore di MSHV (221 campioni a 11025 Hz)
     int const kMshvMinWidthMs = 40;
+
+    // --- IC8TEM-Claude (11/12, voce 178, proposta 9, IC8TEM: «durata in ms e tipo di ping») ---
+    // tipo del ping come nel meteor scatter: corto (scia sottodensa, sotto 1 s) o lungo («burst», scia sovradensa)
+    int const kLongPingMs = 1000;
+    inline bool longPing (int ms) {return ms >= kLongPingMs;}
+
+    // --- proposta 15 (IC8TEM: «tolleranza DF massima di serie»): finestra del waterfall in FSK441 ---
+    // i quattro toni di FSK441 (882, 1323, 1764, 2205 Hz, decoderfsk441.cpp) piu' e meno la tolleranza del decoder
+    int const kToneLowHz = 882;
+    int const kToneHighHz = 2205;
+    struct DfWindow {int lowHz; int highHz;};
+    inline DfWindow dfWindow (int tolHz) {return {kToneLowHz - tolHz, kToneHighHz + tolHz};}
+    // frequenza audio media dei toni, per lo spot a PSK Reporter (dial + centro + DF)
+    int const kCenterHz = (kToneLowHz + kToneHighHz + 1) / 2;
+
+    // --- proposta 8 (IC8TEM: «1st/2nd fissati per tutto lo sked; fine sked a tempo») ---
+    // Lo sked blocca il periodo di TX scelto all'inizio (nessun cambio, ne' automatico ne' per sbaglio) e finisce da solo
+    // dopo N minuti (TX spenta), separato dalla rinuncia dei QSO random (NBM/MsGiveUpMin), che durante lo sked non vale
+    int const kSkedMinDefault = 60;
+    class SkedPolicy
+    {
+    public:
+      void start (bool txFirst, qint64 nowMs, int minutes)
+      {
+        active_ = true;
+        txFirst_ = txFirst;
+        startMs_ = nowMs;
+        minutes_ = minutes > 0 ? minutes : kSkedMinDefault;
+      }
+      void stop () {active_ = false;}
+      bool active () const {return active_;}
+      bool txFirst () const {return txFirst_;}
+      int minutes () const {return minutes_;}
+      // periodo che la casella 1st/2nd deve avere: durante lo sked quello dell'inizio
+      bool lockTxFirst (bool value) const {return active_ ? txFirst_ : value;}
+      bool expired (qint64 nowMs) const {return active_ && nowMs - startMs_ >= qint64 (minutes_) * 60000;}
+      // minuti che restano, arrotondati in su (0 = finito)
+      int minutesLeft (qint64 nowMs) const
+      {
+        if (!active_) return 0;
+        qint64 const left = qint64 (minutes_) * 60000 - (nowMs - startMs_);
+        return left <= 0 ? 0 : int ((left + 59999) / 60000);
+      }
+    private:
+      bool active_ {false};
+      bool txFirst_ {true};
+      qint64 startMs_ {0};
+      int minutes_ {kSkedMinDefault};
+    };
   }
 }
 
