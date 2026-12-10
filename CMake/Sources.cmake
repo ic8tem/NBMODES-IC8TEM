@@ -128,6 +128,7 @@ set (wsjt_qt_CXXSRCS
   HelpText.cpp
   FoxGuardBands.cpp
   widgets/NbmToolTipWrap.cpp
+  widgets/NbmWheelGuard.cpp   # IC8TEM-Claude (10/12, voce 113): rotella su caselle e tendine solo dopo un clic
   )
 
 set (wsjt_qtmm_CXXSRCS

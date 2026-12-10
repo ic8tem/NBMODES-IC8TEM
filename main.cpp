@@ -61,6 +61,7 @@
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
+#include "widgets/NbmWheelGuard.hpp"     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
 #include "MetaDataRegistry.hpp"
 #include "qt_helpers.hpp"
 #include "L10nLoader.hpp"
@@ -312,6 +313,7 @@ int main(int argc, char *argv[])
 
   ExceptionCatchingApplication a(argc, argv);
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
+  nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
   bool startup_smoke_test {false};
   bool automated_test {false};
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
