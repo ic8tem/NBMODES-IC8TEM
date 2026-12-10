@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPingDisplay.hpp"
 #include "lib/nbm_pingfeatures.hpp"
+#include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
 
 #include <algorithm>
 #include <cmath>
@@ -633,6 +634,23 @@ namespace nbm
         auto const changed = [this] {Q_EMIT fskRxChanged (fskThreshold_->value (), fskPartial_->isChecked ());};
         connect (fskThreshold_, QOverload<int>::of (&QSpinBox::valueChanged), this, changed);
         connect (fskPartial_, &QPushButton::toggled, this, changed);
+        // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «Sked: 1st/2nd fissati per tutto lo sked; fine sked a tempo»)
+        skedBtn_ = new QPushButton {tr ("Sked"), fskBox_};
+        skedBtn_->setObjectName ("nbmPingToggle");
+        skedBtn_->setCheckable (true);
+        skedBtn_->setMinimumWidth (QFontMetrics {skedBtn_->font ()}.horizontalAdvance (tr ("Sked %1'").arg (240)) + 24);
+        skedBtn_->setToolTip (tr ("Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the "
+                                  "minutes on the right the sked ends by itself with Tx disabled. The give-up of random "
+                                  "QSOs does not apply during a sked"));
+        skedMin_ = new QSpinBox {fskBox_};
+        skedMin_->setRange (5, 240);
+        skedMin_->setSingleStep (5);
+        skedMin_->setValue (60);
+        skedMin_->setSuffix (QStringLiteral (" min"));
+        skedMin_->setToolTip (tr ("Length of the sked: Tx is disabled when it ends"));
+        fh->addWidget (skedBtn_);
+        fh->addWidget (skedMin_);
+        connect (skedBtn_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT skedChanged (on, skedMin_->value ());});
       }
       h->addWidget (fskBox_);
       updateFskBox ();
@@ -755,6 +773,16 @@ namespace nbm
     QSignalBlocker b1 {fskThreshold_}, b2 {fskPartial_};
     fskThreshold_->setValue (thresholdDb);
     fskPartial_->setChecked (partial);
+  }
+
+  void PingDisplay::setSked (bool on, int minutes, int minutesLeft)
+  {
+    if (!skedBtn_ || !skedMin_) return;
+    QSignalBlocker b1 {skedBtn_}, b2 {skedMin_};
+    skedBtn_->setChecked (on);
+    if (minutes > 0) skedMin_->setValue (minutes);
+    skedMin_->setEnabled (!on);
+    skedBtn_->setText (on ? tr ("Sked %1'").arg (minutesLeft) : tr ("Sked"));
   }
 
   void PingDisplay::updateFskBox ()

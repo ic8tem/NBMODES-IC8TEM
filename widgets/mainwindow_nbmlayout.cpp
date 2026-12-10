@@ -5600,6 +5600,12 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_settings->setValue ("NBM/Fsk441Parziali", on);
             if (m_nbmMshv) m_nbmMshv->setFskRx (db, on);
           });
+        // IC8TEM-Claude (11/12, voce 178, proposta 8): sked dal pulsante «Sked» del display MS (minuti in NBM/MsSkedMin)
+        connect (m_nbmPing.data (), &nbm::PingDisplay::skedChanged, this, [this] (bool on, int minutes) {
+            m_settings->setValue ("NBM/MsSkedMin", minutes);
+            nbmFsk441Sked (on, minutes, on ? QStringLiteral ("pulsante Sked") : QStringLiteral ("pulsante Sked spento"));
+          });
+        m_nbmPing->setSked (false, m_settings->value ("NBM/MsSkedMin", nbm::fsk441rx::kSkedMinDefault).toInt (), 0);
       }
       // IC8TEM-Claude (6/12, voce 9c): MSHV pronto su MSK144 se lavora (WSJT-X + MSHV o solo MSHV)
       QTimer::singleShot (0, this, [this] {nbmApplyMskDecoders ("display MS");});
@@ -13570,6 +13576,54 @@ void MainWindow::nbmSelectMsMode (QString const& mode)
         if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + mode)) b->click ();
       nbmSyncMsPills ();
     });
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «1st/2nd fissati per tutto lo sked; fine sked a tempo»)
+void MainWindow::nbmFsk441Sked (bool on, int minutes, QString const& why)
+{
+  if (on)
+    {
+      m_nbmSked.start (ui->txFirstCheckBox->isChecked (), QDateTime::currentMSecsSinceEpoch (), minutes);
+      if (!m_nbmSkedTimer)
+        {
+          m_nbmSkedTimer = new QTimer {this};
+          m_nbmSkedTimer->setInterval (10000);
+          connect (m_nbmSkedTimer, &QTimer::timeout, this, [this] {nbmFsk441SkedTick ();});
+        }
+      m_nbmSkedTimer->start ();
+      LOG_INFO ("Sked " << (m_hisCall.isEmpty () ? QStringLiteral ("(DX non scritto)") : m_hisCall) << ": TX "
+                << (m_nbmSked.txFirst () ? "1st" : "2nd") << " fisso, fine fra " << m_nbmSked.minutes () << " min · " << why);
+    }
+  else if (m_nbmSked.active ())
+    {
+      m_nbmSked.stop ();
+      if (m_nbmSkedTimer) m_nbmSkedTimer->stop ();
+      LOG_INFO ("Sked finito · " << why);
+    }
+  if (m_nbmPing) m_nbmPing->setSked (m_nbmSked.active (), m_nbmSked.minutes (),
+                                     m_nbmSked.minutesLeft (QDateTime::currentMSecsSinceEpoch ()));
+}
+
+void MainWindow::nbmFsk441SkedTick ()
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (!m_nbmSked.active ()) {if (m_nbmSkedTimer) m_nbmSkedTimer->stop (); return;}
+  // revisione: il pulsante Sked c'e' solo in FSK441; fuori (FT8, display in MSK144...) lo sked si chiude, senza toccare la TX
+  if (m_mode != "MSK144" || !m_nbmPing || m_nbmPing->msMode () != "FSK441")
+    {
+      nbmFsk441Sked (false, 0, QStringLiteral ("uscito da FSK441 (%1 %2)").arg (m_mode, m_nbmPing ? m_nbmPing->msMode () : QString {}));
+      return;
+    }
+  if (m_nbmSked.expired (now))
+    {
+      LOG_INFO ("Sked con " << (m_hisCall.isEmpty () ? QStringLiteral ("?") : m_hisCall) << ": " << m_nbmSked.minutes ()
+                << " min passati, TX spenta");
+      if (m_auto) auto_tx_mode (false);
+      showStatusMessage (tr ("Sked ended after %1 min: Tx disabled").arg (m_nbmSked.minutes ()));
+      nbmFsk441Sked (false, 0, QStringLiteral ("tempo scaduto"));
+      return;
+    }
+  if (m_nbmPing) m_nbmPing->setSked (true, m_nbmSked.minutes (), m_nbmSked.minutesLeft (now));
 }
 
 void MainWindow::nbmSyncMsPills ()

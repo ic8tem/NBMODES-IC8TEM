@@ -10035,7 +10035,8 @@ void MainWindow::guiUpdate()
         int const giveUpMin = m_settings->value ("NBM/MsGiveUpMin", 10).toInt ();
         qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
         bool const applies = giveUpMin > 0 && m_auto && !m_tune && nbmIsMsMode () && !dx.isEmpty () && m_ntx != 6
-          && !bare.startsWith (QLatin1String ("CQ ")) && SpecOp::NONE == m_specOp;
+          && !bare.startsWith (QLatin1String ("CQ ")) && SpecOp::NONE == m_specOp
+          && !m_nbmSked.active ();   // IC8TEM-Claude (11/12, voce 178, proposta 8): lo sked finisce a tempo, non per rinuncia
         if (!applies) m_nbmMsQsoCall.clear ();
         else
           {
@@ -10920,6 +10921,16 @@ void MainWindow::ba2msg(QByteArray ba, char message[])             //ba2msg()
 
 void MainWindow::on_txFirstCheckBox_stateChanged(int nstate)        //TxFirst
 {
+  // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «1st/2nd fissati per tutto lo sked»): durante lo sked il periodo di
+  // TX resta quello dell'inizio, chiunque lo cambi (doppio clic su una riga, risposta automatica, clic per sbaglio)
+  if (m_nbmSked.active () && m_mode == "MSK144" && (nstate == 2) != m_nbmSked.lockTxFirst (nstate == 2))
+    {
+      LOG_INFO ("Sked: periodo di TX lasciato a " << (m_nbmSked.txFirst () ? "1st" : "2nd") << " (cambio rifiutato)");
+      showStatusMessage (tr ("Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)")
+                         .arg (m_nbmSked.txFirst () ? QStringLiteral ("1st") : QStringLiteral ("2nd")));
+      ui->txFirstCheckBox->setChecked (m_nbmSked.txFirst ());
+      return;
+    }
   m_txFirst = (nstate==2);
 }
 

@@ -79,6 +79,9 @@ namespace nbm
     // corti. I comandi stanno nella riga del modo e si vedono solo nei modi FSK
     void setFskRx (int thresholdDb, bool partial);
     Q_SIGNAL void fskRxChanged (int thresholdDb, bool partial);
+    // IC8TEM-Claude (11/12, voce 178, proposta 8): pulsante «Sked» (1st/2nd fisso, fine dopo N minuti) e minuti che restano
+    void setSked (bool on, int minutes, int minutesLeft);
+    Q_SIGNAL void skedChanged (bool on, int minutes);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
     void setAuto (bool on);
@@ -188,6 +191,8 @@ namespace nbm
     QWidget * fskBox_ {nullptr};   // voce 110: soglia e parziali (solo FSK441/FSK315)
     QSpinBox * fskThreshold_ {nullptr};
     QPushButton * fskPartial_ {nullptr};
+    QPushButton * skedBtn_ {nullptr};   // voce 178
+    QSpinBox * skedMin_ {nullptr};
     void updateFskBox ();
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};
