@@ -1,0 +1,179 @@
+# NBMODES-IC8TEM - pacchetti Linux x86_64 per Ubuntu/Debian e derivate (IC8TEM, 10/12: «pubblica la 1.7.2 anche come
+# pacchetto linux x86_64», formato «tutti e due»: AppImage e .deb).
+# Compila su Ubuntu 22.04 (glibc 2.35: l'AppImage parte anche sulle distribuzioni di quegli anni e successive) con la
+# Qt 5.15 di Ubuntu e Hamlib 4.7 compilata qui (stessa Hamlib della versione Windows), come packaging/archlinux/PKGBUILD:
+#   - nbmodes-ic8tem_<ver>_amd64.deb         tutto in /opt/nbmodes-ic8tem (non si scontra col pacchetto wsjtx),
+#                                            /usr/bin/nbmodes e voce nel menu; dipendenze calcolate da dpkg-shlibdeps
+#   - NBMODES-IC8TEM-<ver>-x86_64.AppImage   un solo file con Qt e librerie dentro (linuxdeploy + plugin Qt)
+# I file restano negli artefatti della run (nbmodes-ic8tem-linux-x86_64). Parte col push sul ramo linux-pacchetti
+# oppure a mano (Actions › NBMODES-IC8TEM Linux › Run workflow, se il file e' anche sul ramo principale).
+name: NBMODES-IC8TEM Linux
+
+on:
+  push:
+    branches: [linux-pacchetti]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "versione mostrata dal programma (es. 1.7.2)"
+        default: "1.7.2"
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      NBM_VERSION: ${{ inputs.version || '1.7.2' }}
+      PREFIX: /opt/nbmodes-ic8tem
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Pacchetti per compilare
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential gfortran cmake ninja-build git pkg-config autoconf automake libtool texinfo file \
+            qtbase5-dev qtbase5-private-dev qttools5-dev qttools5-dev-tools qtmultimedia5-dev libqt5serialport5-dev \
+            libqt5websockets5-dev libqt5sql5-sqlite libqt5svg5-dev qt5-image-formats-plugins qtwayland5 \
+            libboost-all-dev libfftw3-dev libusb-1.0-0-dev libudev-dev portaudio19-dev libssl-dev \
+            libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 \
+            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot
+
+      - name: Hamlib 4.7
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch Hamlib-4.7 https://github.com/Hamlib/Hamlib.git hamlib-src
+          cd hamlib-src
+          ./bootstrap
+          ./configure --prefix="$PREFIX" --enable-shared --disable-static --without-cxx-binding --without-readline \
+            --without-perl-binding --without-python-binding --without-tcl-binding --without-lua-binding
+          make -j"$(nproc)"
+          sudo make install
+          sudo ldconfig
+
+      - name: Compilazione
+        run: |
+          set -euo pipefail
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+            -DCMAKE_PREFIX_PATH="$PREFIX" \
+            -DCMAKE_INSTALL_RPATH="$PREFIX/lib" \
+            -DNBM_VERSION="$NBM_VERSION" \
+            -DWSJT_ENABLE_TESTS=OFF \
+            -DWSJT_GENERATE_DOCS=OFF \
+            -DWSJT_SKIP_MANPAGES=ON \
+            -DWSJT_BUILD_UTILS=OFF \
+            -DWSJT_SKIP_QMAP=ON \
+            -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -DNBM_WERROR=OFF
+          cmake --build build -j"$(nproc)" -- -k 0 2>&1 | tee build.log
+
+      - name: Registro della compilazione (anche se fallisce)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-compilazione-linux
+          path: |
+            build.log
+            build/CMakeFiles/CMakeError.log
+            build/CMakeFiles/CMakeOutput.log
+          if-no-files-found: ignore
+
+      - name: Pacchetto .deb
+        run: |
+          set -euo pipefail
+          D="$PWD/deb"
+          rm -rf "$D"
+          DESTDIR="$D" cmake --install build
+          # Hamlib dentro /opt/nbmodes-ic8tem/lib, senza intestazioni ne' librerie statiche
+          mkdir -p "$D$PREFIX/lib"
+          cp -a "$PREFIX"/lib/libhamlib.so* "$D$PREFIX/lib/"
+          rm -rf "$D$PREFIX/include" "$D$PREFIX/lib/pkgconfig" "$D$PREFIX/share/aclocal"
+          find "$D$PREFIX/lib" -name '*.la' -delete
+          mkdir -p "$D/usr/bin" "$D/usr/share/applications" "$D/usr/share/pixmaps" "$D/DEBIAN"
+          ln -s "$PREFIX/bin/nbmodes" "$D/usr/bin/nbmodes"
+          cat > "$D/usr/share/applications/nbmodes-ic8tem.desktop" <<EOF
+          [Desktop Entry]
+          Version=1.0
+          Name=NBMODES-IC8TEM
+          Comment=Narrow band digital modes for Amateur Radio (based on WSJT-X)
+          Exec=$PREFIX/bin/nbmodes
+          Icon=nbmodes-ic8tem
+          Terminal=false
+          Type=Application
+          Categories=AudioVideo;Audio;HamRadio;
+          StartupNotify=true
+          EOF
+          sed -i 's/^ *//' "$D/usr/share/applications/nbmodes-ic8tem.desktop"
+          cp icons/Unix/wsjtx_icon.png "$D/usr/share/pixmaps/nbmodes-ic8tem.png"
+          # dipendenze dalle librerie davvero usate (Qt5, Boost, FFTW, gfortran, portaudio, libusb...)
+          mkdir -p debian
+          printf 'Source: nbmodes-ic8tem\n\nPackage: nbmodes-ic8tem\nArchitecture: amd64\n' > debian/control
+          exes=$(find "$D$PREFIX/bin" -type f -executable -exec sh -c 'file -b "$1" | grep -q ELF' _ {} \; -print)
+          deps=$(dpkg-shlibdeps -O -l"$D$PREFIX/lib" --ignore-missing-info $exes 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
+          rm -rf debian
+          cat > "$D/DEBIAN/control" <<EOF
+          Package: nbmodes-ic8tem
+          Version: $NBM_VERSION
+          Section: hamradio
+          Priority: optional
+          Architecture: amd64
+          Maintainer: IC8TEM <https://github.com/ic8tem/NBMODES-IC8TEM>
+          Depends: $deps, libqt5multimedia5-plugins, libqt5sql5-sqlite
+          Conflicts: nbmodes-ic8tem-portatile
+          Homepage: https://github.com/ic8tem/NBMODES-IC8TEM
+          Description: NBMODES-IC8TEM, narrow band digital modes for amateur radio
+           Based on WSJT-X 3.3: FT8, FT4, MSK144, FSK441, Q65 and more, with Multi Answer,
+           late decoding and VHF/UHF/meteor scatter tools. Installed in $PREFIX.
+          EOF
+          echo "--- control"; cat "$D/DEBIAN/control"
+          mkdir -p out
+          fakeroot dpkg-deb --build -Zxz "$D" "out/nbmodes-ic8tem_${NBM_VERSION}_amd64.deb"
+          dpkg-deb --info "out/nbmodes-ic8tem_${NBM_VERSION}_amd64.deb"
+
+      - name: AppImage
+        run: |
+          set -euo pipefail
+          A="$PWD/AppDir"
+          rm -rf "$A"
+          mkdir -p "$A/usr"
+          # lo stesso albero del .deb, con /opt/nbmodes-ic8tem al posto di /usr dentro l'AppImage
+          cp -a "deb$PREFIX/." "$A/usr/"
+          mkdir -p "$A/usr/share/applications" "$A/usr/share/icons/hicolor/256x256/apps"
+          sed "s|^Exec=.*|Exec=nbmodes|" deb/usr/share/applications/nbmodes-ic8tem.desktop > "$A/usr/share/applications/nbmodes-ic8tem.desktop"
+          cp icons/Unix/wsjtx_icon.png "$A/usr/share/icons/hicolor/256x256/apps/nbmodes-ic8tem.png"
+          wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy*.AppImage
+          extra=""
+          for e in "$A"/usr/bin/*; do
+            [ -f "$e" ] && file -b "$e" | grep -q ELF && [ "$(basename "$e")" != nbmodes ] && extra="$extra --executable=$e"
+          done
+          export QMAKE=/usr/bin/qmake LD_LIBRARY_PATH="$A/usr/lib" EXTRA_QT_PLUGINS="multimedia;sqldrivers;printsupport"
+          export LDAI_OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage" OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          ./linuxdeploy-x86_64.AppImage --appimage-extract-and-run --appdir "$A" \
+            --executable "$A/usr/bin/nbmodes" $extra \
+            --desktop-file "$A/usr/share/applications/nbmodes-ic8tem.desktop" \
+            --icon-file "$A/usr/share/icons/hicolor/256x256/apps/nbmodes-ic8tem.png" \
+            --plugin qt --output appimage
+          ls -l out
+
+      - name: SHA-256
+        run: |
+          set -euo pipefail
+          cd out
+          sha256sum * > SHA256-linux.txt
+          cat SHA256-linux.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nbmodes-ic8tem-linux-x86_64
+          path: out/*
+          if-no-files-found: error
