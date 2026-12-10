@@ -14,6 +14,9 @@
 name: NBMODES-IC8TEM Arch Linux
 
 on:
+  # IC8TEM 10/12: «fuori dai collaudi mi serve una versione -x86_64.pkg.tar.zst»: parte anche col push sul ramo linux-arch
+  push:
+    branches: [linux-arch]
   workflow_dispatch:
     inputs:
       version:
@@ -52,7 +55,7 @@ jobs:
     steps:
       - id: m
         env:
-          ARCH: ${{ inputs.arch || 'entrambe' }}
+          ARCH: ${{ inputs.arch || 'x86_64' }}
           QEMU: ${{ inputs.aarch64_qemu && 'true' || 'false' }}
         run: |
           set -euo pipefail
@@ -139,7 +142,7 @@ jobs:
           key: ${{ steps.qtcache.outputs.cache-primary-key }}
       - name: makepkg
         env:
-          NBM_VERSION: ${{ inputs.version || '1.6.0-prova' }}
+          NBM_VERSION: ${{ inputs.version || '1.7.2' }}
           IMAGE: ${{ matrix.image }}
           PLATFORM: ${{ matrix.platform }}
           KEYRING: ${{ matrix.keyring }}
