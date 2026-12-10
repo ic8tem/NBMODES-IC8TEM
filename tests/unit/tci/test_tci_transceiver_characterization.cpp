@@ -1835,8 +1835,11 @@ private slots:
         return server.connection_generation () > first_generation;}, 7000),
               qPrintable (harness.diagnostics ()));
     // primo tentativo dopo 5 s (su Windows un tentativo verso la porta chiusa resta in corso ~2 s: puo'
-    // riuscire appena la porta riapre, oppure riesce il tentativo dopo)
-    QVERIFY (down.elapsed () >= 6500);
+    // riuscire appena la porta riapre, oppure riesce il tentativo dopo).
+    // IC8TEM-Claude (10/12, voce 120): non «>= 6500». L'attesa di wait_for usa un QTimer «coarse» che su
+    // Windows puo' scadere fino al 5 % prima (~6175 ms): sotto carico la prova falliva 1 volta su 24
+    // (3 copie x 8). Qui conta che il collegamento non torni prima dell'intervallo di 5 s.
+    QVERIFY2 (down.elapsed () >= 5000, qPrintable (QString::number (down.elapsed ())));
     auto const second_generation = server.connection_generation ();
     QVERIFY2 (server.wait_for ([&server, second_generation] {
         for (auto const& m : server.messages (Direction::ClientToServer, QStringLiteral ("vfo")))

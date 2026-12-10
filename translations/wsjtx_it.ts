@@ -13327,6 +13327,16 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>La radio non ha accettato via CAT la frequenza di trasmissione (split) %1.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="300"/>
+        <source>The SDR did not accept the transmit (split) frequency %1 via TCI.</source>
+        <translation>L&apos;SDR non ha accettato via TCI la frequenza di trasmissione (split) %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="302"/>
+        <source>The SDR did not accept %1 via TCI (perhaps it is outside its range). The TCI connection stays open and the window goes back to the SDR frequency.</source>
+        <translation>L&apos;SDR non ha accettato via TCI %1 (forse è fuori dalla sua gamma). Il collegamento TCI resta aperto e la finestra torna alla frequenza dell&apos;SDR.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
         <translation>Banda non accettata dalla radio</translation>

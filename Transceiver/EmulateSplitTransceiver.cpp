@@ -51,6 +51,8 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
   tx_frequency_ = s.tx_frequency ();
   split_ = s.split ();
   tx_requested_ = s.ptt () && split_;
+  if (tx_requested_) tx_echo_window_ = true;          // voce 120: eco della TX possibile da qui
+  else if (!split_) tx_echo_window_ = false;
 
   TransceiverState emulated_state {s};
   auto const rx = s.frequency_request (RigFrequency::Path::Rx);
@@ -106,9 +108,15 @@ void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Eviden
       // IC8TEM-Claude (10/12, voce 120): con Fake It l'SDR (TCI) puo' rimandare la frequenza di TX anche
       // all'inizio della TX o in ritardo, dopo che la RX e' gia' stata rimessa. Quell'eco e' la frequenza
       // di trasmissione, non una nuova frequenza RX: si riporta sul percorso TX, come fa handle_update.
-      if (split_ && tx_frequency_ && !matches_rx
-          && RigFrequency::within_resolution (report.value, tx_frequency_, frequency_resolution_))
-        logical.path = RigFrequency::Path::Tx;
+      // Solo dall'inizio della TX finche' la manopola non si muove: se in ricezione l'operatore gira la
+      // manopola (un'altra frequenza) e poi arriva proprio sulla frequenza di TX, quella e' una QSY sul
+      // percorso RX (prova test_emulate_split_transceiver::manualQsyAcrossTransmitCycle).
+      if (split_ && tx_frequency_ && !matches_rx)
+        {
+          bool const tx_echo = RigFrequency::within_resolution (report.value, tx_frequency_, frequency_resolution_);
+          if (tx_echo && tx_echo_window_) logical.path = RigFrequency::Path::Tx;
+          else if (!tx_echo && !tx_requested_) tx_echo_window_ = false;
+        }
     }
   Q_EMIT frequency_observation (logical);
 }

@@ -295,7 +295,14 @@ void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, b
   QString const where = band.isEmpty () ? mhz (failed) + " MHz"
                                         : QStringLiteral ("%1 MHz (%2)").arg (mhz (failed), band);
   QString text;
-  if (txPath)
+  // IC8TEM-Claude (10/12, voce 120): col TCI l'avviso non parla di CAT; l'SDR resta sulla sua frequenza e
+  // la finestra ci torna da sola (frequency_failure in mainwindow.cpp)
+  bool const tci = m_config.is_tci ();
+  if (tci && txPath)
+    text = tr ("The SDR did not accept the transmit (split) frequency %1 via TCI.").arg (mhz (failed) + " MHz");
+  else if (tci && !rejectedBeforeSend)
+    text = tr ("The SDR did not accept %1 via TCI (perhaps it is outside its range). The TCI connection stays open and the window goes back to the SDR frequency.").arg (where);
+  else if (txPath)
     text = tr ("The radio did not accept the transmit (split) frequency %1 via CAT.").arg (mhz (failed) + " MHz");
   else if (rejectedBeforeSend)
     text = tr ("The radio reports via CAT that it cannot tune %1: the frequency was not changed.").arg (where);
@@ -305,7 +312,7 @@ void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, b
   QString info = tr ("You can change band or frequency right away: rig control restarts by itself with the new frequency.");
   if (!rejectedBeforeSend && back)
     info += ' ' + tr ("Or go back to %1 MHz, the last frequency the radio accepted.").arg (mhz (back));
-  LOG_WARN ("CAT: avviso banda/frequenza non accettata: " << text.toStdString ());
+  LOG_WARN ((tci ? "TCI" : "CAT") << ": avviso banda/frequenza non accettata: " << text.toStdString ());
 
   // ogni avviso e' una finestra nuova: ricostruire i pulsanti di una QMessageBox gia' visibile
   // lascerebbe il tasto Esc puntato al vecchio pulsante Chiudi distrutto
