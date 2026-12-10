@@ -244,6 +244,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmPskConfirm.cpp
   widgets/NbmMsPriori.cpp
   widgets/NbmFsk441Seq.cpp
+  widgets/NbmFsk441N.cpp
+  widgets/NbmFsk441NRunner.cpp
   widgets/NbmCallArm.cpp
   widgets/NbmApPskQuery.cpp
   widgets/NbmApBenchmark.cpp

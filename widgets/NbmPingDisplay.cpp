@@ -633,6 +633,20 @@ namespace nbm
         auto const changed = [this] {Q_EMIT fskRxChanged (fskThreshold_->value (), fskPartial_->isChecked ());};
         connect (fskThreshold_, QOverload<int>::of (&QSpinBox::valueChanged), this, changed);
         connect (fskPartial_, &QPushButton::toggled, this, changed);
+        // IC8TEM-Claude (11/12, voce 210, IC8TEM: «magari questo motore lo chiami in altro modo mettendo una lettera nelle
+        // parentesi»): secondo motore FSK441 accanto a quello di MSHV; le righe trovate solo da lui portano «(N)».
+        // Solo FSK441, spento di serie finche' IC8TEM non l'ha provato in aria
+        fskEngineN_ = new QPushButton {tr ("N"), fskBox_};
+        fskEngineN_->setObjectName ("nbmPingToggle");
+        fskEngineN_->setCheckable (true);
+        fskEngineN_->setChecked (false);
+        fskEngineN_->setMinimumWidth (QFontMetrics {fskEngineN_->font ()}.horizontalAdvance (fskEngineN_->text ()) + 24);
+        fskEngineN_->setToolTip (tr ("FSK441: second decoder «N» (ideas of G4KLX wstools and FSK441-PLUS) next to the MSHV one. "
+                                     "It looks for pings on the 4 tones only, with the noise of the quietest second of the period, "
+                                     "and discards wideband clicks. Lines found only by it are marked (N): they are shown and "
+                                     "logged, but do not drive the auto-sequence"));
+        fh->addWidget (fskEngineN_);
+        connect (fskEngineN_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
       }
       h->addWidget (fskBox_);
       updateFskBox ();
@@ -757,9 +771,17 @@ namespace nbm
     fskPartial_->setChecked (partial);
   }
 
+  void PingDisplay::setFskEngineN (bool on)
+  {
+    if (!fskEngineN_) return;
+    QSignalBlocker b {fskEngineN_};
+    fskEngineN_->setChecked (on);
+  }
+
   void PingDisplay::updateFskBox ()
   {
     if (fskBox_) fskBox_->setVisible (msMode_ == "FSK441" || msMode_ == "FSK315");
+    if (fskEngineN_) fskEngineN_->setVisible (msMode_ == "FSK441");   // voce 210: il motore N e' solo FSK441
   }
 
   void PingDisplay::setMode (QString const& mode)

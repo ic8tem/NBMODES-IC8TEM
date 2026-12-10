@@ -73,12 +73,17 @@ namespace nbm
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
     void addDecodeLine (QString const& line, bool picked = false);
     void addDecode (PingDecode d);
+    // IC8TEM-Claude (11/12, voce 210): il periodo e' ancora nel display (corrente o precedente)
+    bool holdsPeriod (QString const& utc) const {return current_.utc == utc || previous_.utc == utc;}
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
     Q_SIGNAL void msModeChanged (QString const& mode);
     // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglia dei ping (dB, come «S dB» di MSHV) e testo parziale dei ping
     // corti. I comandi stanno nella riga del modo e si vedono solo nei modi FSK
     void setFskRx (int thresholdDb, bool partial);
     Q_SIGNAL void fskRxChanged (int thresholdDb, bool partial);
+    // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N» (solo FSK441), spento di serie
+    void setFskEngineN (bool on);
+    Q_SIGNAL void fskEngineNChanged (bool on);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
     void setAuto (bool on);
@@ -188,6 +193,7 @@ namespace nbm
     QWidget * fskBox_ {nullptr};   // voce 110: soglia e parziali (solo FSK441/FSK315)
     QSpinBox * fskThreshold_ {nullptr};
     QPushButton * fskPartial_ {nullptr};
+    QPushButton * fskEngineN_ {nullptr};   // voce 210: motore N
     void updateFskBox ();
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};

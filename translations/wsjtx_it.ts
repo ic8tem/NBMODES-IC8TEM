@@ -27497,6 +27497,14 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>FSK441: anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano, invece di essere scartati</translation>
     </message>
     <message>
+        <source>N</source>
+        <translation>N</translation>
+    </message>
+    <message>
+        <source>FSK441: second decoder «N» (ideas of G4KLX wstools and FSK441-PLUS) next to the MSHV one. It looks for pings on the 4 tones only, with the noise of the quietest second of the period, and discards wideband clicks. Lines found only by it are marked (N): they are shown and logged, but do not drive the auto-sequence</source>
+        <translation>FSK441: secondo decodificatore «N» (idee di wstools di G4KLX e di FSK441-PLUS) accanto a quello di MSHV. Cerca i ping solo sui 4 toni, col rumore misurato nel secondo più silenzioso del periodo (1 s), e scarta gli impulsi a larga banda. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non guidano l'auto-sequenza</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
         <translation>Dec · UTC · t (s) · dB · ms · DF · Messaggio</translation>

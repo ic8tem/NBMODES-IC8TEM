@@ -1154,3 +1154,12 @@ target_include_directories (test_nbm_air_checkup PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_air_checkup Qt5::Test)
 add_test (NAME test_nbm_air_checkup COMMAND test_nbm_air_checkup)
 set_tests_properties (test_nbm_air_checkup PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (11/12, voce 210): motore FSK441 «N» (idee di wstools G4KLX, sdroxide/FSK441-PLUS, M1GEO), confrontato
+# col decoder FSK441 di MSHV sugli stessi periodi sintetici
+add_executable (test_nbm_fsk441n test_nbm_fsk441n.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441N.cpp)
+target_include_directories (test_nbm_fsk441n PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (test_nbm_fsk441n mshvms Qt5::Test)
+set_target_properties (test_nbm_fsk441n PROPERTIES CXX_EXTENSIONS ON)
+add_test (NAME test_nbm_fsk441n COMMAND test_nbm_fsk441n)
+set_tests_properties (test_nbm_fsk441n PROPERTIES TIMEOUT 900)

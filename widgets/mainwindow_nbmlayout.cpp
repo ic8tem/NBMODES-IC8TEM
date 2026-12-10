@@ -169,6 +169,7 @@
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
+#include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
@@ -216,6 +217,9 @@
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
+
+extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
+extern bool ignored;
 
 // IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): fascia in alto della vista compatta che si adatta alla larghezza
 // (spazi, scritta corta, poi «nessuna radio» e livello che cedono): widgets/NbmCompactBarFit.hpp
@@ -5599,6 +5603,56 @@ void MainWindow::nbmEnsurePingDisplay ()
             if (m_nbmMshv) m_nbmMshv->setFskRx (db, on);
           });
       }
+      // IC8TEM-Claude (11/12, voce 210, IC8TEM: «studia e compila in una nuova sessione. magari questo motore lo chiami in
+      // altro modo mettendo una lettera nelle parentesi»): secondo motore FSK441 «N» (NbmFsk441N: idee di wstools G4KLX,
+      // FSK441-PLUS/sdroxide, M1GEO). Stesso audio del periodo passato a MSHV; parte a fine passata di MSHV, in un thread
+      // a parte. Le righe che MSHV ha gia' dato non si ripetono; quelle nuove escono con «(N)» nella colonna delle
+      // annotazioni (come «(L)»), nel display MS e nel registro verboso («FSK441-N»). Come le righe tardive non guidano
+      // auto-sequenza, rapporto dai ping e PSK Reporter. Spento di serie (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
+      {
+        auto * fskN = new nbm::Fsk441NRunner {m_nbmMshv};
+        bool const on = m_settings->value ("NBM/Fsk441MotoreN", false).toBool ();
+        fskN->setEnabled (on);
+        m_nbmPing->setFskEngineN (on);
+        connect (m_nbmPing.data (), &nbm::PingDisplay::fskEngineNChanged, fskN, [this, fskN] (bool v) {
+            m_settings->setValue ("NBM/Fsk441MotoreN", v);
+            fskN->setEnabled (v);
+          });
+        // l'audio del periodo arriva (periodStart) dal collegamento di periodCompleted piu' sotto, dopo il controllo dei
+        // periodi esclusi (voce 97) e subito prima di decodePeriod; righe e fine di MSHV arrivano in coda, dopo
+        connect (m_nbmMshv, &nbm::MshvEngine::decoded, fskN,
+                 [fskN] (QString const& utc, double t, int ms, int, int df, QString const& msg, bool, QString const&) {
+            fskN->mainLine (utc, t, ms, df, msg);
+          });
+        connect (m_nbmMshv, &nbm::MshvEngine::finished, fskN, [this, fskN] {
+            // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
+            if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (); else fskN->cancel ();
+          });
+        connect (fskN, &nbm::Fsk441NRunner::decoded, this,
+                 [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg) {
+            if (!m_nbmPing || m_nbmPing->msMode () != "FSK441" || m_mode != "MSK144") return;
+            nbm::PingDecode d;
+            d.utc = utc;
+            d.t = t;
+            d.durationMs = ms;
+            d.snr = db;
+            d.df = df;
+            d.message = msg + QStringLiteral (" (N)");
+            // revisione: PC lento, risultato di un periodo gia' uscito dal display: va solo in Attivita' di banda
+            if (m_nbmPing->holdsPeriod (utc)) m_nbmPing->addDecode (d);
+            int const hms = utc.left (6).toInt ();
+            // «(N)» sempre in colonna 62 (24 + 38): col «?» finale del testo FSK441 column_marked lo prenderebbe per una sigla
+            auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
+              + msg.left (37).leftJustified (38) + QStringLiteral ("(N)");
+            m_nbmFastModeLabel = QStringLiteral ("FSK441");
+            m_nbmSecondChannelLine = true;   // come la fase tardiva: niente auto-sequenza, PSK Reporter, rapporto dai ping
+            filtered = ignored = false;      // stato per riga del display (vedi nbmLateIngest)
+            m_muted = false;
+            nbmFastDecodeLine (line, 0);
+            m_nbmSecondChannelLine = false;
+            m_nbmFastModeLabel.clear ();
+          });
+      }
       // IC8TEM-Claude (6/12, voce 9c): MSHV pronto su MSK144 se lavora (WSJT-X + MSHV o solo MSHV)
       QTimer::singleShot (0, this, [this] {nbmApplyMskDecoders ("display MS");});
       connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
@@ -5632,6 +5686,9 @@ void MainWindow::nbmEnsurePingDisplay ()
               // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione: MSHV non lo decodifica
               if (m_mode == "MSK144" && !nbmRxPeriodOk (p.utc.left (6).toInt (), false, "fine periodo (MSHV)")) return;
               m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
+              // IC8TEM-Claude (11/12, voce 210): il motore N tiene l'audio dei soli periodi che MSHV decodifica davvero
+              if (auto * fskN = m_nbmMshv->findChild<nbm::Fsk441NRunner *> ())
+                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples);
               m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
             }
         });
