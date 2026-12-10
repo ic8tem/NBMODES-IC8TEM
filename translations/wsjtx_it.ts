@@ -19727,6 +19727,10 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>click to decode anyway</source>
         <translation>clic per decodificare lo stesso</translation>
     </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC non confermato su LoTW</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -25824,6 +25828,14 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Quando chiamo CQ, rispondi a tutti (anche già a log, su questa o altre bande)</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>A parità di punteggio: prima la tratta più aperta adesso (ora UTC, banda, distanza, giorno/notte ai due capi)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Solo DXCC non confermati su LoTW (conferme lette dal log o dal rapporto LoTW)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -27134,6 +27146,14 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity» acceso: 1 slot e niente SMSG. Con più slot (FT8) la potenza si divide fra gli slot, come nel Fox.</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>A parità di punteggio: prima la tratta più aperta adesso (ora UTC, banda, distanza, giorno/notte ai due capi)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>Prima i DXCC non confermati su LoTW (conferme lette dal log o dal rapporto LoTW)</translation>
     </message>
 </context>
 <context>
@@ -29585,6 +29605,54 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source> · beacon %1</source>
         <translation> · beacon %1</translation>
     </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Ascolto a rotazione di banda (solo RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Cambia banda ogni N periodi, secondo notte, giorno e linea grigia al tuo locatore. Finché è acceso la trasmissione resta bloccata.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Ascolto a rotazione di banda (solo RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Ascolto a rotazione di banda</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Scrivi il tuo locatore in Impostazioni › Generale: serve per alba e tramonto.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Ascolto a rotazione acceso: trasmissione bloccata</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Ascolto a rotazione spento</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Ascolto a rotazione di banda (solo RX): trasmissione bloccata</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Ascolto a rotazione: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>non confermato su LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO inviato, %1 ancora in coda</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: invio non riuscito, %1 QSO in coda — %2</translation>
+    </message>
 </context>
 <context>
     <name>NbmAddressCheck</name>
@@ -29966,6 +30034,77 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Collaudo guidato IC-7300 (HF)…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Ascolto a rotazione di banda (solo RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>Per l&apos;ascolto senza operatore (per esempio di notte, con gli spot su PSK Reporter): la banda cambia ogni N periodi, scelta secondo notte, giorno e linea grigia al tuo locatore. Idea di BANDHOPPER di SQ5WBW.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>notte</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>linea grigia dell&apos;alba</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>giorno</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>linea grigia del tramonto</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Locatore %1: oggi il sole non sorge o non tramonta. Adesso: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Locatore %1: alba %2 UTC, tramonto %3 UTC. Adesso: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Scrivi il tuo locatore in Impostazioni › Generale: serve per alba e tramonto.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Periodi su ogni banda</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Linea grigia attorno ad alba e tramonto</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Notte</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Alba</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Giorno</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Tramonto</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Con l&apos;ascolto a rotazione acceso la trasmissione è bloccata: Abilita TX, Tune e CQ sono spenti. La banda cambia solo dopo l&apos;ultima decodifica del periodo, mai durante una trasmissione.</translation>
     </message>
 </context>
 </TS>
