@@ -16,6 +16,12 @@ target_include_directories (test_echo_txshift PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_echo_txshift Qt5::Test)
 add_test (NAME test_echo_txshift COMMAND test_echo_txshift)
 
+# voce 107 (voce 79): correzioni RX/TX al passo della radio senza tremolio (widgets/nbm_doppler_step.hpp)
+add_executable (test_doppler_step test_doppler_step.cpp)
+target_include_directories (test_doppler_step PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_doppler_step Qt5::Test)
+add_test (NAME test_doppler_step COMMAND test_doppler_step)
+
 add_executable (test_radio_callsign test_radio_callsign.cpp)
 target_link_libraries (test_radio_callsign wsjt_qt Qt5::Test)
 add_test (NAME test_radio_callsign COMMAND test_radio_callsign)

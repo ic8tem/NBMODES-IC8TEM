@@ -92,6 +92,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Network/Cloudlog.hpp"
 #include "logbook/logbook.h"
 #include "astro.h"
+#include "widgets/nbm_doppler_step.hpp"
 #include "qtextbrowser.h"
 #include "widgets/QSYMessageCreator.h"
 #include "widgets/QSYMessage.h"
@@ -1227,6 +1228,7 @@ private:
   double  m_fDither {0.};
   double  m_fAudioShift {0.};
   int     m_echoAudioOffset {0};   // voce 27: scarto audio della propria eco con CFOM
+  nbm::doppler::RxTxHold m_nbmDopplerHold;   // voce 107: correzioni RX/TX date alla radio, senza tremolio
   double  m_skedFreq {1296.065};
 
   float   m_DTtol;
