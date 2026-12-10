@@ -370,7 +370,9 @@ QVariant StationList::impl::data (QModelIndex const& index, int role) const
 
               case Qt::ToolTipRole:
               case Qt::AccessibleDescriptionRole:
-                item = tr ("Frequency offset");
+                // NBMODES (voce 106): il segno dell'offset, con la formula e un esempio
+                item = tr ("Transverter offset = rig frequency - displayed frequency.\n"
+                           "Example: rig on 144 MHz to display 10368 MHz -> offset -10224 MHz.");
                 break;
 
               case Qt::TextAlignmentRole:
@@ -398,7 +400,10 @@ QVariant StationList::impl::data (QModelIndex const& index, int role) const
               case Qt::ToolTipRole:
               case Qt::AccessibleDescriptionRole:
                 item = tr ("Transverter offset in transmission, when different from reception "
-                           "(used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.");
+                           "(used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.")
+                  + QLatin1Char {'\n'}
+                  + tr ("Transverter offset = rig frequency - displayed frequency.\n"
+                        "Example: rig on 144 MHz to display 10368 MHz -> offset -10224 MHz.");
                 break;
 
               case Qt::TextAlignmentRole:
@@ -447,6 +452,13 @@ QVariant StationList::impl::headerData (int section, Qt::Orientation orientation
         case description_column: header = tr ("Antenna Description"); break;
         case tx_offset_column: header = tr ("TX offset"); break;
         }
+    }
+  else if (Qt::ToolTipRole == role && Qt::Horizontal == orientation
+           && (offset_column == section || tx_offset_column == section))
+    {
+      // NBMODES (voce 106): l'aiuto sul segno anche sull'intestazione della colonna
+      header = tr ("Transverter offset = rig frequency - displayed frequency.\n"
+                   "Example: rig on 144 MHz to display 10368 MHz -> offset -10224 MHz.");
     }
   else
     {

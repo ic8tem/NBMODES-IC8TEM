@@ -476,6 +476,12 @@ add_executable (test_frequency_adapter test_frequency_adapter.cpp)
 target_link_libraries (test_frequency_adapter Qt5::Test)
 add_test (NAME test_frequency_adapter COMMAND test_frequency_adapter)
 
+# NBMODES (voce 106): segno dell'offset del transverter (offset = radio - mostrata)
+add_executable (test_transverter_offset test_transverter_offset.cpp)
+target_include_directories (test_transverter_offset PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_transverter_offset Qt5::Test)
+add_test (NAME test_transverter_offset COMMAND test_transverter_offset)
+
 add_executable (test_mainwindow_compact_controls
   test_mainwindow_compact_controls.cpp
   ${CMAKE_SOURCE_DIR}/widgets/TxDriveSlider.cpp

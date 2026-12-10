@@ -4938,6 +4938,54 @@ void MainWindow::nbmApplyTooltips ()
                   // voce 100: schede della colonna in finestra separata (asidewin) o di nuovo dentro (asidein)
                   if (id == QLatin1String ("asidewin") && m_nbmAsideWindowAct) {m_nbmAsideWindowAct->setChecked (true); return;}
                   if (id == QLatin1String ("asidein") && m_nbmAsideWindowAct) {m_nbmAsideWindowAct->setChecked (false); return;}
+                  // voce 106: Impostazioni › Frequenze con una riga Stazioni di prova (NBM_GRAB_STATION=banda:offset_Hz,
+                  // es. 3cm:-10224000000), foto della finestra in NBM_GRAB_SETTINGS e testo dell'aiuto in <foto>.txt;
+                  // poi Annulla, cosi' nella configurazione di prova non si salva niente
+                  if (id == QLatin1String ("freqsettings"))
+                    {
+                      QTimer::singleShot (2500, qApp, [] {
+                          auto * dlg = QApplication::activeModalWidget ();
+                          if (!dlg) {LOG_INFO ("Prova NBM_GRAB: Impostazioni non aperte"); return;}
+                          if (auto * tabs = dlg->findChild<QTabWidget *> (QStringLiteral ("configuration_tabs")))
+                            if (auto * page = dlg->findChild<QWidget *> (QStringLiteral ("frequencies_tab"))) tabs->setCurrentWidget (page);
+                          auto * view = dlg->findChild<QAbstractItemView *> (QStringLiteral ("stations_table_view"));
+                          auto const spec = qEnvironmentVariable ("NBM_GRAB_STATION").split (QLatin1Char (':'));
+                          if (view && view->model () && spec.size () == 2)
+                            {
+                              auto * model = view->model ();
+                              int const row = model->rowCount ();
+                              model->insertRow (row);
+                              model->setData (model->index (row, StationList::band_column), spec[0]);
+                              model->setData (model->index (row, StationList::offset_column), spec[1].toLongLong ());
+                              for (int r = 0; r < model->rowCount (); ++r)
+                                if (model->index (r, StationList::band_column).data ().toString () == spec[0])
+                                  view->setCurrentIndex (model->index (r, StationList::offset_column));
+                            }
+                          QTimer::singleShot (1500, qApp, [dlg, view] {
+                              auto const file = qEnvironmentVariable ("NBM_GRAB_SETTINGS");
+                              bool const ok = !file.isEmpty () && dlg->grab ().save (file);
+                              QStringList lines;
+                              if (auto * help = dlg->findChild<QLabel *> (QStringLiteral ("transverter_offset_help_label")))
+                                lines << QStringLiteral ("aiuto: ") + help->text ();
+                              if (view && view->model ())
+                                {
+                                  lines << QStringLiteral ("fumetto intestazione Offset: ")
+                                    + view->model ()->headerData (StationList::offset_column, Qt::Horizontal, Qt::ToolTipRole).toString ();
+                                  auto const cur = view->currentIndex ();
+                                  if (cur.isValid ())
+                                    lines << QStringLiteral ("fumetto cella Offset: ")
+                                      + cur.sibling (cur.row (), StationList::offset_column).data (Qt::ToolTipRole).toString ();
+                                }
+                              QFile out {file + QStringLiteral (".txt")};
+                              if (!file.isEmpty () && out.open (QIODevice::WriteOnly | QIODevice::Text))
+                                out.write (lines.join (QLatin1Char ('\n')).toUtf8 () + '\n');
+                              LOG_INFO ("Prova NBM_GRAB: Impostazioni salvate in " << file << (ok ? "" : " (errore)"));
+                              if (auto * d = qobject_cast<QDialog *> (dlg)) d->reject ();
+                            });
+                        });
+                      ui->actionSettings->trigger ();
+                      return;
+                    }
                   LOG_INFO ("Prova NBM_GRAB: vista scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
                   if (a) a->trigger ();
                 });

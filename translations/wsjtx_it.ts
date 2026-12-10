@@ -999,6 +999,26 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Transverter offset = rig frequency - displayed frequency. Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
+        <translation>Offset del transverter = frequenza della radio − frequenza mostrata. Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</translation>
+    </message>
+    <message>
+        <source>Select a row to see where the rig will go.</source>
+        <translation>Scegli una riga per vedere dove andrà la radio.</translation>
+    </message>
+    <message>
+        <source>%1: with this offset the rig would go below 0 Hz at %2 MHz: check the sign.</source>
+        <translation>%1: con questo offset a %2 MHz la radio andrebbe sotto 0 Hz: controlla il segno.</translation>
+    </message>
+    <message>
+        <source>%1: to display %2 MHz the rig will go to %3 MHz.</source>
+        <translation>%1: per mostrare %2 MHz la radio andrà a %3 MHz.</translation>
+    </message>
+    <message>
+        <source>%1: to display %2 MHz the rig will go to %3 MHz (TX %4 MHz).</source>
+        <translation>%1: per mostrare %2 MHz la radio andrà a %3 MHz (TX %4 MHz).</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="2642"/>
         <location filename="../Configuration.cpp" line="5352"/>
         <source>Find CAT settings</source>
@@ -20490,6 +20510,12 @@ Errore(%2): %3</translation>
 </context>
 <context>
     <name>StationList::impl</name>
+    <message>
+        <source>Transverter offset = rig frequency - displayed frequency.
+Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
+        <translation>Offset del transverter = frequenza della radio − frequenza mostrata.
+Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</translation>
+    </message>
     <message>
         <location filename="../models/StationList.cpp" line="337"/>
         <source>Band name</source>

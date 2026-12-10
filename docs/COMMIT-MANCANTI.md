@@ -13,6 +13,7 @@
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
 - `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
+- `v106-offset-aiuto` (voce 106): segno dell offset del transverter spiegato nelle Impostazioni › Frequenze › Stazioni (offset = radio − mostrata, es. 144 per mostrare 10368 → −10224 MHz): riga d aiuto, anteprima «la radio andrà a X MHz» della riga scelta, avviso se il segno porta sotto zero, fumetti su Offset/TX offset. QtTest test_transverter_offset 9/9, test_frequency_adapter 114/114. Foto in `v106-shots/dopo`.
 
 - `v93-msk144-rt` a920aff94 (voce 93, IC8FAX senza decodifiche MSK144): nessun difetto del decodificatore, la causa era F Tol 50 salvato. MSK144 ora riparte sempre da F Tol 500 (avvio e ingresso nel modo), QtTest `test_nbm_ftol_start` 9/9. Unito nella 1.7.1 il 10/12.
 
