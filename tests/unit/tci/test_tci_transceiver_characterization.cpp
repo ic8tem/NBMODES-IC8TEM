@@ -18,6 +18,7 @@
 #include "TciSimScript.hpp"
 #include "TciSimServer.hpp"
 #include "Transceiver/TCITransceiver.hpp"
+#include "Transceiver/EmulateSplitTransceiver.hpp"
 #include "widgets/itoneAndicw.h"
 
 namespace
@@ -1261,7 +1262,10 @@ private slots:
     QVERIFY (harness.state ().online ());
   }
 
-  void unacknowledged_rx_vfo_fails_boundedly_without_dependent_commands ()
+  // IC8TEM-Claude (10/12, voce 120): prima una frequenza RX non confermata dall'SDR era un guasto che
+  // chiudeva la radio (e il collegamento TCI). Ora l'operazione e' rifiutata entro 2 s, senza guasto,
+  // senza comandi di modo dopo, sullo stesso collegamento, che resta buono per la frequenza dopo.
+  void unacknowledged_rx_vfo_is_refused_boundedly_and_connection_stays_open ()
   {
     RigHarness harness;
     QVERIFY (harness.listen ());
@@ -1282,9 +1286,10 @@ private slots:
 
     QElapsedTimer deadline;
     deadline.start ();
-    harness.set (requested, 20);
-    QVERIFY2 (harness.wait_for_failure (failure_cursor),
-              qPrintable (harness.diagnostics ()));
+    auto const refused_cursor = harness.set (requested, 20);
+    QVERIFY2 (harness.wait_for_state (refused_cursor, 20, [] (State const& state) {
+      return state.frequency () == initial_frequency;
+    }), qPrintable (harness.diagnostics ()));
 
     auto const& server = harness.server ();
     auto const attempts = server.messages (Direction::ClientToServer,
@@ -1301,9 +1306,11 @@ private slots:
     QCOMPARE (message_index (server, operation_start, Direction::ClientToServer,
                              QStringLiteral ("modulation")), -1);
     QVERIFY (deadline.elapsed () < 6000);
-    QVERIFY (harness.failure_count () - failure_cursor <= 1);
-    QVERIFY (harness.wait_for_current_state (
-      [] (State const& state) {return !state.online ();}));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+    QVERIFY (harness.state ().online ());
+    QCOMPARE (harness.state ().frequency (), initial_frequency);
+    QVERIFY (server.client_connected ());
+    QCOMPARE (server.connection_count (), 1);
 
     auto const attempts_after_failure = matching_attempts;
     QTest::qWait (50);
@@ -1318,6 +1325,180 @@ private slots:
           }
       }
     QCOMPARE (attempts_after_wait, attempts_after_failure);
+
+    // la frequenza dopo passa sullo stesso collegamento
+    harness.set_command_handler ({});
+    auto next = state_from (harness);
+    next.frequency (14074125);
+    auto const next_cursor = harness.set (next, 21);
+    QVERIFY2 (harness.wait_for_state (next_cursor, 21, [] (State const& state) {
+      return state.frequency () == 14074125;
+    }), qPrintable (harness.diagnostics ()));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+    QCOMPARE (server.connection_count (), 1);
+  }
+
+  // IC8TEM-Claude (10/12, voce 120): con la richiesta di frequenza (percorso di Configuration) il rifiuto
+  // arriva come «Failed» con la frequenza letta (base Readback: Configuration non chiude la radio) e dopo
+  // un rifiuto la TX non parte su quella frequenza (nessun trx:0,true verso l'SDR).
+  void refused_frequency_request_reports_readback_and_blocks_tx ()
+  {
+    using namespace RigFrequency;
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    QSignalSpy results {&harness.rig (), &Transceiver::frequency_result};
+    harness.set_command_handler ([] (QString const& verb, QStringList const& args, int) {
+      return verb == QStringLiteral ("vfo") && args == QStringList {"0", "0", "144174000"};
+    });
+    auto state = state_from (harness);
+    state.frequency (144174000);
+    state.mode (Transceiver::USB);
+    state.frequency_request ({11, 600, Path::Rx, 144174000});
+    auto const operation_start = harness.server ().transcript ().size ();
+    harness.set_now (state, 90);
+    QVERIFY (results.size () >= 2);
+    auto const result = qvariant_cast<Result> (results.last ().at (0));
+    QCOMPARE (result.request.id, quint64 {600});
+    QCOMPARE (result.outcome, Outcome::Failed);
+    QCOMPARE (result.basis, Basis::Readback);
+    QCOMPARE (result.applied, initial_frequency);
+    QCOMPARE (harness.failure_count (), failure_cursor);
+    QVERIFY (harness.server ().client_connected ());
+    QCOMPARE (message_index (harness.server (), operation_start, Direction::ClientToServer,
+                             QStringLiteral ("modulation")), -1);
+
+    auto tx = state_from (harness);
+    tx.frequency (144174000);
+    tx.ptt (true);
+    auto const failure_before_tx = harness.failure_count ();
+    harness.set (tx, 91);
+    QVERIFY2 (harness.wait_for_failure (failure_before_tx), qPrintable (harness.diagnostics ()));
+    QVERIFY2 (harness.diagnostics ().contains ("did not accept the frequency"), qPrintable (harness.diagnostics ()));
+    QCOMPARE (message_index (harness.server (), operation_start, Direction::ClientToServer,
+                             QStringLiteral ("trx"),
+                             [] (Message const& message) {return message.args.value (1) == "true";}), -1);
+  }
+
+  // IC8TEM-Claude (10/12, voce 120): Split «Fake It» sopra il TCI. L'SDR rimanda la frequenza di TX
+  // all'inizio della TX e una seconda volta in ritardo, dopo che la RX e' stata rimessa: la finestra non
+  // deve mai vederla come frequenza RX (ne' nello stato ne' come lettura sul percorso RX).
+  void fake_it_tx_echo_is_not_adopted_as_rx_frequency ()
+  {
+    Frequency constexpr rx_dial {14074000};
+    Frequency constexpr tx_dial {14075500};
+    RigHarness harness {[] (Transceiver::logger_type * logger, QString const& address) {
+      return std::unique_ptr<Transceiver> {new EmulateSplitTransceiver {logger,
+        std::unique_ptr<Transceiver> {new TCITransceiver {logger, {}, QStringLiteral ("0"), address, true, 0}}}};
+    }};
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    QVector<RigFrequency::Evidence> reports;
+    QObject receiver;
+    connect (&harness.rig (), &Transceiver::frequency_observation, &receiver,
+             [&reports] (RigFrequency::Evidence const& report) {reports.append (report);});
+    auto& server = harness.server ();
+    int reports_at_restore {-1};
+    bool tx_ended {false};
+    harness.set_command_handler ([&] (QString const& verb, QStringList const& args, int) {
+      if (verb == QStringLiteral ("trx") && args.value (1) == QStringLiteral ("true"))
+        {
+          server.send_text (QStringLiteral ("trx:0,true"));
+          server.send_text (QStringLiteral ("vfo:0,0,%1").arg (tx_dial));   // eco all'inizio della TX
+          return true;
+        }
+      if (verb == QStringLiteral ("trx") && args.value (1) == QStringLiteral ("false")) tx_ended = true;
+      if (verb == QStringLiteral ("vfo") && args == QStringList {"0", "0", QString::number (rx_dial)}
+          && reports_at_restore < 0 && tx_ended)
+        {
+          reports_at_restore = reports.size ();
+          server.send_text (QStringLiteral ("vfo:0,0,%1").arg (rx_dial));
+          server.send_text_later (QStringLiteral ("vfo:0,0,%1").arg (tx_dial), 20);   // eco in ritardo
+          return true;
+        }
+      return false;
+    });
+
+    auto requested = state_from (harness);
+    requested.frequency (rx_dial);
+    requested.tx_frequency (tx_dial);
+    requested.split (true);
+    requested.ptt (false);
+    auto cursor = harness.set (requested, 80);
+    QVERIFY2 (harness.wait_for_state (cursor, 80, [] (State const& state) {return state.split ();}),
+              qPrintable (harness.diagnostics ()));
+    auto const watch_cursor = harness.observation_count ();
+    reports.clear ();
+    requested.ptt (true);
+    cursor = harness.set (requested, 81);
+    QVERIFY2 (harness.wait_for_state (cursor, 81, [] (State const& state) {return state.ptt ();}),
+              qPrintable (harness.diagnostics ()));
+    QVERIFY2 (message_index (server, 0, Direction::ClientToServer, QStringLiteral ("vfo"),
+                             [] (Message const& m) {return has_args (m, {"0", "0", QString::number (tx_dial)});}) >= 0,
+              qPrintable (harness.diagnostics ()));
+    requested.ptt (false);
+    cursor = harness.set (requested, 82);
+    QVERIFY2 (harness.wait_for_state (cursor, 82, [] (State const& state) {return !state.ptt ();}),
+              qPrintable (harness.diagnostics ()));
+    // si aspetta che l'eco in ritardo (20 ms dopo la conferma della RX) sia stata letta dal TCI
+    QVERIFY2 (server.wait_for ([&] {
+        if (reports_at_restore < 0) return false;
+        for (int i = reports_at_restore; i < reports.size (); ++i)
+          if (reports.at (i).value == tx_dial) return true;
+        return false;
+      }, 2000), qPrintable (harness.diagnostics ()));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+    for (auto const& report : reports)
+      if (report.value == tx_dial && !report.operation)
+        QVERIFY2 (report.path == RigFrequency::Path::Tx, "TX echo reported as an RX dial reading");
+    QVERIFY2 (!harness.observed_state_since (watch_cursor, [] (State const& state) {
+        return !state.ptt () && state.frequency () == tx_dial;
+      }), qPrintable (harness.diagnostics ()));
+    QVERIFY (harness.wait_for_current_state ([] (State const& state) {
+        return state.frequency () == rx_dial && state.tx_frequency () == tx_dial && state.split ();
+      }));
+  }
+
+  // IC8TEM-Claude (10/12, voce 120): potenza del programma SDR (drive) sul cursore Potenza (voce 47).
+  // Lettura su richiesta, cambio fatto nel programma SDR, scrittura solo con set_rf_power; caduta = nascosto.
+  void sdr_drive_reaches_power_slider_and_is_written_only_on_request ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto& server = harness.server ();
+    QSignalSpy levels {&harness.rig (), &Transceiver::rf_power_level};
+    harness.set_command_handler ([&server] (QString const& verb, QStringList const& args, int) {
+      if (verb != QStringLiteral ("drive")) return false;
+      if (args == QStringList {"0"}) server.send_text (QStringLiteral ("drive:0,37"));
+      else if (args.size () == 2) server.send_text (QStringLiteral ("drive:0,%1").arg (args.at (1)));
+      return true;
+    });
+    auto const level_is = [&levels] (bool available, int percent) {
+      return !levels.isEmpty () && levels.last ().at (0).toBool () == available
+        && levels.last ().at (1).toInt () == percent;
+    };
+    QVERIFY (QMetaObject::invokeMethod (&harness.rig (), "query_rf_power", Qt::QueuedConnection));
+    QVERIFY2 (server.wait_for ([&] {return level_is (true, 37);}, 2000), qPrintable (harness.diagnostics ()));
+    server.send_text (QStringLiteral ("drive:0,55"));   // l'operatore la cambia in ExpertSDR/Thetis
+    QVERIFY2 (server.wait_for ([&] {return level_is (true, 55);}, 2000), qPrintable (harness.diagnostics ()));
+    auto const writes = [&server] {
+      int n {0};
+      for (auto const& m : server.messages (Direction::ClientToServer, QStringLiteral ("drive")))
+        if (m.args.size () == 2) ++n;
+      return n;
+    };
+    QCOMPARE (writes (), 0);
+    QVERIFY (QMetaObject::invokeMethod (&harness.rig (), "set_rf_power", Qt::QueuedConnection, Q_ARG (int, 80)));
+    QVERIFY2 (server.wait_for ([&] {return level_is (true, 80);}, 2000), qPrintable (harness.diagnostics ()));
+    QCOMPARE (writes (), 1);
+    QCOMPARE (message_index (server, 0, Direction::ClientToServer, QStringLiteral ("drive"),
+                             [] (Message const& m) {return has_args (m, {"0", "80"});}) >= 0, true);
+    server.close_client ();
+    QVERIFY2 (server.wait_for ([&] {return level_is (false, 0);}, 2000), qPrintable (harness.diagnostics ()));
+    QCOMPARE (writes (), 1);
   }
 
   void split_and_tx_vfo_settle_before_ptt ()
@@ -1430,6 +1611,48 @@ private slots:
     QVERIFY (harness.state ().split ());
     QCOMPARE (harness.state ().tx_frequency (), tx_frequency);
     QVERIFY (harness.state ().ptt ());
+  }
+
+  // IC8TEM-Claude (10/12, voce 120): causa dell'instabilita' di split_and_tx_vfo_settle_before_ptt (circa 1
+  // volta su 9 sotto carico). La conferma dello «split_enable:false» dell'avvio arrivava in ritardo, mentre
+  // rig_split aspettava la risposta al suo «split_enable:0,true», e chiudeva l'attesa: «TCI failed to
+  // enable split». Qui il server la rimanda apposta fino al comando di split, in modo deterministico.
+  void late_startup_split_acknowledgement_does_not_end_split_wait ()
+  {
+    RigHarness harness;
+    auto& server = harness.server ();
+    bool startup_ack_held {false};
+    bool split_ack_sent {false};
+    harness.set_command_handler ([&] (QString const& verb, QStringList const& args, int) {
+      if (verb != QStringLiteral ("split_enable")) return false;
+      if (args == QStringList {"false"} && !startup_ack_held)
+        {
+          startup_ack_held = true;   // conferma dell'avvio trattenuta
+          return true;
+        }
+      if (args == QStringList {"0", "true"} && !split_ack_sent)
+        {
+          split_ack_sent = true;
+          server.send_text (QStringLiteral ("split_enable:0,false"));   // la conferma vecchia, adesso
+          server.send_text_later (QStringLiteral ("split_enable:0,true"), 25);
+          return true;
+        }
+      return false;
+    });
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    QVERIFY2 (server.wait_for ([&startup_ack_held] {return startup_ack_held;}, 2000),
+              qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    auto requested = state_from (harness);
+    requested.tx_frequency (14076000);
+    requested.split (true);
+    auto const cursor = harness.set (requested, 31);
+    QVERIFY2 (harness.wait_for_state (cursor, 31, [] (State const& state) {
+        return state.split () && state.tx_frequency () == 14076000;
+      }), qPrintable (harness.diagnostics ()));
+    QVERIFY (split_ack_sent);
+    QCOMPARE (harness.failure_count (), failure_cursor);
   }
 
   void unsolicited_split_divergence_converges_without_ptt ()
@@ -1580,6 +1803,53 @@ private slots:
       update_cursor, 52,
       [] (State const& state) {return state.frequency () == 14074125;}),
       qPrintable (harness.diagnostics ()));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+  }
+
+  // IC8TEM-Claude (10/12, voce 120): il server TCI si chiude del tutto (programma SDR riavviato): il primo
+  // tentativo dopo 5 s trova la porta chiusa, senza guasto; quando la porta riapre il collegamento torna
+  // da solo, con l'avvio rifatto e la frequenza dell'operatore.
+  void server_restart_reconnects_after_refused_attempts ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    auto& server = harness.server ();
+    auto const port = server.port ();
+    auto const first_generation = server.connection_generation ();
+    auto requested = state_from (harness);
+    requested.frequency (14074175);
+    auto cursor = harness.set (requested, 53);
+    QVERIFY2 (harness.wait_for_state (cursor, 53, [] (State const& state) {return state.frequency () == 14074175;}),
+              qPrintable (harness.diagnostics ()));
+
+    QElapsedTimer down;
+    down.start ();
+    server.close ();   // client chiuso e porta chiusa
+    QVERIFY (!server.wait_for ([&server, first_generation] {
+        return server.connection_generation () > first_generation;}, 6500));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+    QVERIFY (server.listen (port));
+    QVERIFY2 (server.wait_for ([&server, first_generation] {
+        return server.connection_generation () > first_generation;}, 7000),
+              qPrintable (harness.diagnostics ()));
+    // primo tentativo dopo 5 s (su Windows un tentativo verso la porta chiusa resta in corso ~2 s: puo'
+    // riuscire appena la porta riapre, oppure riesce il tentativo dopo)
+    QVERIFY (down.elapsed () >= 6500);
+    auto const second_generation = server.connection_generation ();
+    QVERIFY2 (server.wait_for ([&server, second_generation] {
+        for (auto const& m : server.messages (Direction::ClientToServer, QStringLiteral ("vfo")))
+          if (m.connection_generation == second_generation && has_args (m, {"0", "0", "14074175"})) return true;
+        return false;
+      }, 4000), qPrintable (harness.diagnostics ()));
+    QCOMPARE (harness.failure_count (), failure_cursor);
+
+    requested = state_from (harness);
+    requested.frequency (14074225);
+    cursor = harness.set (requested, 54);
+    QVERIFY2 (harness.wait_for_state (cursor, 54, [] (State const& state) {return state.frequency () == 14074225;}),
+              qPrintable (harness.diagnostics ()));
     QCOMPARE (harness.failure_count (), failure_cursor);
   }
 

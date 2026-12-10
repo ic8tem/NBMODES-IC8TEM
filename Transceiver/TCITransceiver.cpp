@@ -340,6 +340,9 @@ void TCITransceiver::onDisconnected()
       stream_audio_ = false;
       PTT_ = false;
       requested_PTT_ = false;
+      // voce 120: senza collegamento la potenza dell'SDR non e' nota (il cursore si nasconde fino alla rilettura)
+      drive_known_ = false;
+      Q_EMIT rf_power_level (false, 0);
       if (m_state != Idle)
         {
           m_state = Idle;
@@ -518,6 +521,7 @@ int TCITransceiver::do_start ()
   other_frequency_ = "";
   requested_drive_ = "";
   drive_ = "";
+  drive_known_ = false;
   level_ = -54;
   txAtten = 45;
   power_ = 0;
@@ -911,7 +915,11 @@ void TCITransceiver::processMessage(const QString &str)
           if (args.at(1) == "false") split_ = false;
           else if (args.at(1) == "true") split_ = true;
           if (!tci_Ready) {started_split_ = split_;}
-          else if (busy_split_) tci_done5();
+          // IC8TEM-Claude (10/12, voce 120): rig_split aspetta la SUA risposta. Prima qualunque split_enable
+          // (per esempio la conferma in ritardo dello «split_enable:false» mandato all'avvio) chiudeva
+          // l'attesa e lo split risultava non acceso: «TCI failed to enable split» sotto carico (prova
+          // split_and_tx_vfo_settle_before_ptt instabile). Un'altra risposta lascia correre l'attesa.
+          else if (busy_split_) {if (split_ == requested_split_) tci_done5();}
           else if (requested_split_ != split_ && !tci_timer5_->isActive()) {
               CAT_TRACE("tci_timer5 started in onMessageReceived-Cmd_SplitEnable");
             tci_timer5_->start(210);
@@ -926,6 +934,16 @@ void TCITransceiver::processMessage(const QString &str)
           if (ESDR3 || HPSDR) drive_ = args.at(1); else drive_ = args.at(0);
           if (requested_drive_.isEmpty()) requested_drive_ = drive_;
           busy_drive_ = false;
+          // IC8TEM-Claude (10/12, voce 120): la potenza del programma SDR (drive, 0-100 %) va al cursore
+          // Potenza della finestra (voce 47), sia come risposta alla lettura sia quando l'operatore la
+          // cambia in ExpertSDR/Thetis. NBMODES la scrive solo quando l'operatore muove il cursore.
+          bool ok {false};
+          double const value = drive_.toDouble (&ok);
+          if (ok && std::isfinite (value))
+            {
+              drive_known_ = true;
+              Q_EMIT rf_power_level (true, qBound (0, int (std::lround (value)), 100));
+            }
         }
         break;
       case Cmd_Volume:
@@ -1544,6 +1562,10 @@ void TCITransceiver::do_ptt (bool on)
           CAT_DEBUG ("TCI PTT: after " << waited.elapsed () << " ms connected=" << inConnected
                      << " ready=" << tci_Ready << " power=" << _power_);
         }
+      // IC8TEM-Claude (10/12, voce 120): l'SDR ha rifiutato l'ultima frequenza RX (con Fake It e' quella di
+      // trasmissione): non si trasmette su una frequenza diversa da quella chiesta.
+      if (on && frequency_refused_)
+        throw error {tr ("TCI: the SDR did not accept the frequency, transmission not started")};
       if (busy_PTT_ || !tci_Ready || !_power_) {
         // NBMODES-IC8TEM: prima questo ritorno era silenzioso; ora resta nel log verboso.
         CAT_DEBUG ("TCI PTT ignored: " << (busy_PTT_ ? "previous PTT command still running " : "")
@@ -1641,10 +1663,24 @@ void TCITransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
         error_.clear ();
         requested_rx_frequency_ = rx_frequency_;
         busy_rx_frequency_ = false;
-        throw error {tr ("TCI failed set rxfreq")};
+        // IC8TEM-Claude (10/12, voce 120): niente eccezione, che chiudeva la radio e faceva cadere il
+        // collegamento TCI. L'operazione finisce «rifiutata» con la frequenza che l'SDR ha davvero; la
+        // finestra da' l'avviso non bloccante e il collegamento resta aperto. Niente comando di modo
+        // dopo il rifiuto. Una TX su questa frequenza non parte (do_ptt).
+        frequency_refused_ = true;
+        auto const actual = string_to_frequency (rx_frequency_);
+        CAT_WARNING ("TCI: l'SDR non ha accettato la frequenza RX " << f << " Hz, resta su " << actual
+                     << " Hz; il collegamento resta aperto");
+        if (actual) update_rx_frequency (actual, RigFrequency::Basis::Readback);
+        refuse_frequency (RigFrequency::Path::Rx, actual);
+        return;
       }
+      frequency_refused_ = false;
       busy_rx_frequency_ = false;
-    } else update_rx_frequency (string_to_frequency (rx_frequency_), RigFrequency::Basis::Readback);
+    } else {
+      frequency_refused_ = false;
+      update_rx_frequency (string_to_frequency (rx_frequency_), RigFrequency::Basis::Readback);
+    }
 
     if (m != UNK && !requested_mode_.isEmpty() && requested_mode_ != mode_ && !busy_mode_) {
       busy_mode_ = true;
@@ -2327,6 +2363,47 @@ void TCITransceiver::rx_gain_restore ()
   sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (agc_gain_base_) + SmTZ);
 }
 
+// IC8TEM-Claude (10/12, voce 120): potenza dell'SDR via TCI (comando drive), stesso contratto della
+// potenza via CAT (voce 47): query_rf_power legge, set_rf_power scrive solo su richiesta dell'operatore.
+// La risposta (o il cambio fatto nel programma SDR) arriva in processMessage (Cmd_Drive).
+QString TCITransceiver::drive_command (QString const& value) const
+{
+  QString cmd = CmdDrive;
+  if (ESDR3 || HPSDR) cmd += SmDP + rx_ + (value.isEmpty () ? QString {} : SmCM + value);
+  else if (!value.isEmpty ()) cmd += SmDP + value;
+  return cmd + SmTZ;
+}
+
+void TCITransceiver::query_rf_power ()
+{
+  if (!commander_ || !inConnected || !tci_Ready)
+    {
+      Q_EMIT rf_power_level (false, 0);
+      return;
+    }
+  if (drive_known_)
+    {
+      bool ok {false};
+      double const value = drive_.toDouble (&ok);
+      if (ok) Q_EMIT rf_power_level (true, qBound (0, int (std::lround (value)), 100));
+    }
+  sendTextMessage (drive_command ({}));
+}
+
+void TCITransceiver::set_rf_power (int percent)
+{
+  if (!commander_ || !inConnected || !tci_Ready)
+    {
+      CAT_WARNING ("TCI: potenza non impostata, collegamento TCI non pronto");
+      Q_EMIT rf_power_level (false, 0);
+      return;
+    }
+  percent = qBound (0, percent, 100);
+  CAT_INFO ("TCI: potenza dell'SDR impostata dall'operatore: " << percent << "%");
+  requested_drive_ = QString::number (percent);
+  sendTextMessage (drive_command (requested_drive_));
+}
+
 void TCITransceiver::link_tick ()
 {
   // mai dentro un comando in corso (le attese dei comandi girano su loop annidati)
@@ -2410,6 +2487,7 @@ bool TCITransceiver::tci_resume ()
   // la frequenza dell'operatore (l'SDR riavviato puo' essere altrove)
   if (!requested_rx_frequency_.isEmpty () && requested_rx_frequency_ != rx_frequency_)
     sendTextMessage (CmdVFO + SmDP + rx_ + SmCM + "0" + SmCM + requested_rx_frequency_ + SmTZ);
+  sendTextMessage (drive_command ({}));   // voce 120: rilegge la potenza dell'SDR per il cursore
   if (stream_audio_) do_audio (true);
   return inConnected && tci_Ready;
 }

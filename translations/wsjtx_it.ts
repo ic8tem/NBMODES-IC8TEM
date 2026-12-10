@@ -2338,6 +2338,11 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Non è stato possibile impostare la frequenza. Riprova il controllo della radio per ripristinare la frequenza richiesta.</translation>
     </message>
     <message>
+        <location filename="../Configuration.cpp" line="9137"/>
+        <source>The SDR did not accept the frequency via TCI. The TCI connection stays open: choose another frequency or band.</source>
+        <translation>L&apos;SDR non ha accettato la frequenza via TCI. Il collegamento TCI resta aperto: scegli un&apos;altra frequenza o banda.</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="4836"/>
         <source>TCI server:</source>
         <translation>Server TCI:</translation>
@@ -20920,6 +20925,11 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <location filename="../Transceiver/TCITransceiver.cpp" line="1525"/>
         <source>TCI failed set rxfreq</source>
         <translation>TCI non è riuscito a impostare la freq RX</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1551"/>
+        <source>TCI: the SDR did not accept the frequency, transmission not started</source>
+        <translation>TCI: l&apos;SDR non ha accettato la frequenza, trasmissione non avviata</translation>
     </message>
     <message>
         <source>TCI failed set mode</source>

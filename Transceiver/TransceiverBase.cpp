@@ -157,7 +157,12 @@ void TransceiverBase::set (TransceiverState const& s,
             {
               apply_frequency (s, RigFrequency::Path::Rx, ptt_off);
               apply_frequency (s, RigFrequency::Path::Tx, ptt_on);
-              if (s.mode () != UNK && s.mode () != requested_.mode ())
+              // IC8TEM-Claude (voce 120): frequenza RX rifiutata dalla radio (refuse_frequency): niente modo dopo
+              auto const rx_request = s.frequency_request (RigFrequency::Path::Rx);
+              bool const rx_refused = rx_request
+                && RigFrequency::same_operation (frequency_results_[0].request, rx_request)
+                && frequency_results_[0].outcome == RigFrequency::Outcome::Failed;
+              if (!rx_refused && s.mode () != UNK && s.mode () != requested_.mode ())
                 {
                   do_mode (s.mode ());
                   do_post_mode (s.mode ());
@@ -441,6 +446,15 @@ void TransceiverBase::defer_frequency (RigFrequency::Path path)
 {
   auto result = active_frequency_result_[path == RigFrequency::Path::Tx];
   if (result) result->outcome = RigFrequency::Outcome::Deferred;
+}
+
+void TransceiverBase::refuse_frequency (RigFrequency::Path path, Frequency actual)
+{
+  auto result = active_frequency_result_[path == RigFrequency::Path::Tx];
+  if (!result) return;
+  result->outcome = RigFrequency::Outcome::Failed;
+  result->basis = RigFrequency::Basis::Readback;
+  result->applied = actual;
 }
 
 void TransceiverBase::fail_pending_frequencies ()

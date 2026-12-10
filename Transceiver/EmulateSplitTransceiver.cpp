@@ -103,6 +103,12 @@ void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Eviden
           && report.basis != RigFrequency::Basis::Retained)
         physical_path_ = RigFrequency::Path::Rx;
       logical.path = physical_path_;
+      // IC8TEM-Claude (10/12, voce 120): con Fake It l'SDR (TCI) puo' rimandare la frequenza di TX anche
+      // all'inizio della TX o in ritardo, dopo che la RX e' gia' stata rimessa. Quell'eco e' la frequenza
+      // di trasmissione, non una nuova frequenza RX: si riporta sul percorso TX, come fa handle_update.
+      if (split_ && tx_frequency_ && !matches_rx
+          && RigFrequency::within_resolution (report.value, tx_frequency_, frequency_resolution_))
+        logical.path = RigFrequency::Path::Tx;
     }
   Q_EMIT frequency_observation (logical);
 }
