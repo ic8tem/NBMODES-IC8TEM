@@ -4126,6 +4126,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::wideChannel, this, [this] (int i, QVector<short> x, qint64 ms) {
             if (m_nbmWide) m_nbmWide->addSamples (i, x, ms);
           }, Qt::QueuedConnection);
+        // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
+        connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
+            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi);
+          }, Qt::QueuedConnection);
       }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
@@ -13622,6 +13626,24 @@ void MainWindow::nbmWideWatch ()
   if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
     nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
   nbmApplySdrConfig (true);
+  // IC8TEM-Claude (10/12, voce 115): prova a vista del riquadro rosso senza SDR vero, solo con NBM_TEST_GUI.
+  // NBM_WIDE_BAND_DEMO = testo del campo Frequenze (letto come fa «Applica», senza salvare ne' toccare l'SDR);
+  // SDR finto a 192 kS/s centrato su 14,05 MHz, stesso criterio del canalizzatore; foto della finestra in NBM_WIDE_GRAB
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WIDE_BAND_DEMO"))
+    {
+      QList<double> d;
+      QList<QStringList> m;
+      nbm::wide::parseDials (qEnvironmentVariable ("NBM_WIDE_BAND_DEMO"), d, m);
+      m_nbmWide->setDialsHz (d);
+      double const fs = 192000.0, c = 14.05e6;
+      m_nbmWide->setBandCheck (nbm::wide::outOfBand (d, c, fs), c - fs / 2, c + fs / 2);
+      LOG_INFO ("Prova NBM_WIDE_BAND_DEMO: " << d.size () << " canali, avviso: «"
+                << m_nbmWide->bandWarning ().toStdString () << "»");
+      if (qEnvironmentVariableIsSet ("NBM_WIDE_GRAB"))
+        QTimer::singleShot (1500, this, [this] {
+            if (m_nbmWide) m_nbmWide->grab ().save (qEnvironmentVariable ("NBM_WIDE_GRAB"));
+          });
+    }
 }
 
 void MainWindow::nbmDecodeStatsLine (DecodedText const& d)

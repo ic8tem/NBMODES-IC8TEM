@@ -67,6 +67,11 @@ namespace nbm
     auto * apply = new QPushButton {tr ("Apply"), this};
     row->addWidget (apply);
     v->addLayout (row);
+    bandWarn_ = new QLabel {this};
+    bandWarn_->setObjectName ("nbmErrorBanner");
+    bandWarn_->setWordWrap (true);
+    bandWarn_->hide ();
+    v->addWidget (bandWarn_);
     // T2 (30/11): un intero segmento di banda a passi di 2,8 kHz (l'audio 200-3000 Hz di ogni canale
     // copre il passo), per scoprire le spedizioni fuori dalle frequenze standard
     auto * segRow = new QHBoxLayout;
@@ -302,6 +307,7 @@ namespace nbm
 
   void WideWatch::setChannels (QList<double> const& d, QList<QStringList> const& explicitModes)
   {
+    bool const sameDials = d == dials_;
     dials_ = d;
     explicit_ = explicitModes;
     while (explicit_.size () < d.size ()) explicit_ << QStringList {};
@@ -324,7 +330,24 @@ namespace nbm
     jobs_.clear ();
     skipped_ = 0;
     status_->setText (tr ("%1 channels, %2").arg (d.size ()).arg (modesText ()));
+    if (!sameDials)   // voce 115: gli indici sono cambiati, l'SDR ridice quali canali non riceve
+      {
+        bandWarn_->clear ();
+        bandWarn_->hide ();
+      }
   }
+
+  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz)
+  {
+    QList<int> out;
+    for (int i : outOfBand) if (i >= 0 && i < dials_.size ()) out << i;
+    QString const t = wide::outOfBandWarning (dials_, out, loRfHz, hiRfHz);
+    bandWarn_->setText (t.isEmpty () ? QString {} : QStringLiteral ("⚠ ") + t);
+    bandWarn_->setVisible (!t.isEmpty ());
+    if (!t.isEmpty ()) LOG_INFO ("Ascolto a banda larga: " << out.size () << " canali su " << dials_.size () << " fuori dalla banda dell'SDR");
+  }
+
+  QString WideWatch::bandWarning () const {return bandWarn_->text ();}
 
   QString WideWatch::modesText () const
   {
