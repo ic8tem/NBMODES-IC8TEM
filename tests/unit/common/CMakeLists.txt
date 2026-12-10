@@ -1030,3 +1030,12 @@ target_compile_definitions (test_nbm_wp_collaudo PRIVATE _USE_MATH_DEFINES)
 target_link_libraries (test_nbm_wp_collaudo Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_wp_collaudo COMMAND test_nbm_wp_collaudo)
 set_tests_properties (test_nbm_wp_collaudo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (10/12, voce 133): W&P al mio CQ risponde a tutti (anche gia' a log, su questa o altre bande)
+add_executable (test_nbm_wp_answer_all test_nbm_wp_answer_all.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.hpp)
+target_include_directories (test_nbm_wp_answer_all PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_wp_answer_all PRIVATE _USE_MATH_DEFINES)
+target_link_libraries (test_nbm_wp_answer_all Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_wp_answer_all COMMAND test_nbm_wp_answer_all)
+set_tests_properties (test_nbm_wp_answer_all PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
