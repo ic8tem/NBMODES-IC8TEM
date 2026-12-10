@@ -21,6 +21,7 @@
 #include "echograph.h"
 #include "widegraph.h"
 #include "messageaveraging.h"
+#include "widgets/NbmWaitPounce.hpp"   // IC8TEM-Claude (10/12, voce 101): nbm::wp::selfShown
 
 using SpecOp = Configuration::SpecialOperatingActivity;
 
@@ -233,7 +234,7 @@ bool MainWindow::installAutoTxEnabled (bool checked)
     m_autoRespondScores.reset();
   }
   m_maxPoints=-1;
-  if (checked && nbm::shown (ui->respondComboBox) && autoRespondPolicy () != AutoRespondPolicy::None
+  if (checked && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ()) && autoRespondPolicy () != AutoRespondPolicy::None
       && CALLING == m_QSOProgress) {
       m_bAutoReply = false;         // ready for next
   }
@@ -260,7 +261,7 @@ void MainWindow::on_stopButton_clicked()                       //stopButton
   invalidateWaitRetries ();
   no_wait_and_call = false;
   m_specOp=m_config.special_op_id();
-  if (nbm::shown (ui->respondComboBox) and autoRespondPolicy () != AutoRespondPolicy::None and !m_diskData) {
+  if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ()) and autoRespondPolicy () != AutoRespondPolicy::None and !m_diskData) {
     m_autoRespondScores.reset();
     if (!(m_mode=="Q65" or m_mode=="JT65")) {
       clearDX();                                   // clear dxCallEntry
@@ -657,7 +658,7 @@ void MainWindow::reset_transmit_controls_after_stop ()
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   no_wait_and_call = false;
   m_specOp=m_config.special_op_id();
-  if (nbm::shown (ui->respondComboBox) && autoRespondPolicy () != AutoRespondPolicy::None) {
+  if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ()) && autoRespondPolicy () != AutoRespondPolicy::None) {
       m_autoRespondScores.reset();
   }
   cancelAutomaticCQSelection ();
@@ -877,7 +878,7 @@ MainWindow::CompetingCQSelection MainWindow::competingCQSelection () const
   };
   if (wait_and_call && !no_wait_and_call && wait_and_call_arming_eligible (context))
     return CompetingCQSelection::WaitAndCall;
-  if (pounce && context.waitFeaturesEnabled && nbm::shown (ui->respondComboBox)
+  if (pounce && context.waitFeaturesEnabled && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
       && autoRespondPolicy () != AutoRespondPolicy::None)
     return CompetingCQSelection::WaitAndPounce;
   return CompetingCQSelection::None;

@@ -541,14 +541,10 @@ bool BestSPApplicationTestController::competingCQSelections ()
       }
     selectPolicy (AutoRespondPolicy::First);
     window_->ui->respondComboBox->setVisible (true);
-    QApplication::setActiveWindow (window_);
-    window_->ui->autoButton->setFocus ();
-    if (!require (window_->ui->autoButton->hasFocus (),
-                  "The Pounce activation control did not receive focus.")) return false;
-    QMouseEvent event {QEvent::MouseButtonPress, QPointF {}, Qt::RightButton,
-                       Qt::RightButton, Qt::NoModifier};
-    QApplication::sendEvent (window_, &event);
-    return require (pounce, "Right-click did not activate Wait and Pounce.");
+    // IC8TEM-Claude (10/12, voce 101): dalla voce 99 il tasto destro su Abilita TX e' l'aggancio del nominativo
+    // (voce 90); Wait and Pounce si arma col pulsante W&P (stessa logica del vecchio tasto destro)
+    window_->nbmWaitPounceClick ();
+    return require (pounce, "The W&P button did not activate Wait and Pounce.");
   };
   auto const waitCallRejected = QCoreApplication::translate (
     "MainWindow", "Turn off Wait & Call before arming Best S+P.");
@@ -669,14 +665,8 @@ bool BestSPApplicationTestController::settingsCQSelection ()
     return require (visited && !timedOut, "The isolated Wait-features Settings edit did not finish.");
   };
   auto const armPounce = [this] {
-    QApplication::setActiveWindow (window_);
-    window_->ui->autoButton->setFocus ();
-    if (!require (window_->ui->autoButton->hasFocus (),
-                  "The Pounce activation control did not receive focus.")) return false;
-    QMouseEvent event {QEvent::MouseButtonPress, QPointF {}, Qt::RightButton,
-                       Qt::RightButton, Qt::NoModifier};
-    QApplication::sendEvent (window_, &event);
-    return require (pounce, "Right-click did not arm Pounce.");
+    window_->nbmWaitPounceClick ();   // voce 101: pulsante W&P (il tasto destro e' l'aggancio, voce 90)
+    return require (pounce, "The W&P button did not arm Pounce.");
   };
   if (!startRequest (14080000, "Settings preserve Best S+P until Pounce is explicitly rearmed")) return false;
   window_->setBestSPArmed (false);
@@ -707,14 +697,8 @@ bool BestSPApplicationTestController::pounceSelections ()
 {
   auto * scripted = static_cast<ScriptedDecoderBackend *> (backend_);
   auto const arm = [this] {
-    QApplication::setActiveWindow (window_);
-    window_->ui->autoButton->setFocus ();
-    if (!require (window_->ui->autoButton->hasFocus (),
-                  "The Pounce activation control did not receive focus.")) return false;
-    QMouseEvent event {QEvent::MouseButtonPress, QPointF {}, Qt::RightButton,
-                       Qt::RightButton, Qt::NoModifier};
-    QApplication::sendEvent (window_, &event);
-    return require (pounce, "Right-click did not arm Pounce.");
+    window_->nbmWaitPounceClick ();   // voce 101: pulsante W&P (il tasto destro e' l'aggancio, voce 90)
+    return require (pounce, "The W&P button did not arm Pounce.");
   };
   auto const begin = [this, &arm] (AutoRespondPolicy policy, QString const& scenario) {
     if (!startRequest (14080000, scenario)) return false;

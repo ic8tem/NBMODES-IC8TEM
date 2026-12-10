@@ -40,6 +40,43 @@ namespace nbm
       return false;
     }
 
+    // IC8TEM-Claude (10/12, voce 101, collaudo): la tendina «CQ:» (respondComboBox) si nasconde DA SOLA per il modo e
+    // per Auto Seq (setVisible sul controllo). Le viste compatta, MSHV e JTDX nascondono invece la scheda che la
+    // contiene: con nbm::shown (che guarda anche i genitori) W&P e la risposta automatica ai CQ non scattavano mai in
+    // quelle viste (provato col WAV FT8 di esempio: in vista JTDX nessuna scelta, in vista normale F5RXL). Per la
+    // logica conta solo il controllo stesso.
+    inline bool selfShown (QWidget const * w)
+    {
+      return w && !(w->testAttribute (Qt::WA_WState_ExplicitShowHide) && w->testAttribute (Qt::WA_WState_Hidden));
+    }
+
+    // la scelta «CQ:» e' attiva per la logica (W&P, risposta automatica ai CQ): tendina non nascosta per il modo o per
+    // Auto Seq, e non in modo SWL (solo ascolto: li' W&P resta dormiente, come in WSJT-X, test_wsjtx_best_sp)
+    inline bool respondAvailable (QWidget const * combo, bool swlMode)
+    {
+      return selfShown (combo) && !swlMode;
+    }
+
+    // IC8TEM-Claude (10/12, voce 101, collaudo): cosa fa un clic sul pulsante/voce W&P (era tutto dentro
+    // MainWindow::nbmWaitPounceClick, il vecchio tasto destro di WSJT-X 3.3). Ordine dei controlli come in WSJT-X.
+    enum class ClickOutcome
+    {
+      NeedCqMode,    // spento e «CQ:» = Nessuna: avviso sulla tendina «CQ:», resta spento
+      Arm,           // si accende
+      Disarm,        // era acceso: si spegne
+      TxBusy,        // spento con Abilita TX acceso: resta spento (prima nessun avviso, ora un fumetto)
+      Unavailable,   // spento con le funzioni Wait spente o in Fox: resta spento
+    };
+
+    inline ClickOutcome clickOutcome (bool pounce, bool cqNone, bool txEnabled, bool waitFeatures, bool fox)
+    {
+      if (!pounce && cqNone) return ClickOutcome::NeedCqMode;
+      if (pounce) return ClickOutcome::Disarm;
+      if (!waitFeatures || fox) return ClickOutcome::Unavailable;
+      if (txEnabled) return ClickOutcome::TxBusy;
+      return ClickOutcome::Arm;
+    }
+
     // pulsante di una vista legato all'azione: il testo e' l'iconText dell'azione (corto, «W&P»)
     inline QToolButton * makeButton (QAction * action, QWidget * parent, QString const& objectName)
     {
