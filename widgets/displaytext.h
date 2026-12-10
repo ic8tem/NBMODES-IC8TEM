@@ -139,6 +139,7 @@ private:
   void captureClick (QMouseEvent const *);
   void mousePressEvent (QMouseEvent *) override;
   void mouseDoubleClickEvent (QMouseEvent *) override;
+  void mouseReleaseEvent (QMouseEvent *) override;
   void resizeEvent (QResizeEvent *) override;
   void nbmFitWholeLines ();
   bool m_nbmWholeLines {false};
@@ -150,6 +151,7 @@ private:
   void scrollRangeChanged (int minimum, int maximum);
   void userScrolledTo (int position);
   void updateReturnToLiveButton ();
+  void nbmScrollLeft ();   // voce 132: barra orizzontale sempre a sinistra
 
   Configuration const * m_config;
   bool m_bPrincipalPrefix;

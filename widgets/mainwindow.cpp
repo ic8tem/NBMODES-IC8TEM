@@ -11916,8 +11916,11 @@ void MainWindow::set_rr73_tx4 (bool enabled)
   genStdMsgs (m_rpt);
 }
 
-void MainWindow::ScrollBarPosition(int n) {
-  m_position=n;
+// IC8TEM-Claude (10/12, voce 132): JTDX ricordava dove si era trascinata la barra orizzontale di Attivita' di banda e
+// la rimetteva li' dopo ogni decodifica (m_position, sette punti). Bastava trascinarla una volta per avere tutte le
+// righe nuove senza ora e dB. Ora non la ricorda piu': m_position resta 0 e le righe ripartono da sinistra.
+void MainWindow::ScrollBarPosition(int) {
+  m_position = 0;
 }
 
 void MainWindow::genStdMsgsForSelection(QString const& rpt, bool unconditional)

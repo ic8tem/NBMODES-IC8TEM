@@ -4421,6 +4421,29 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmShowPileup ({"0412  -24  K1JT  FN20", "0413  -21  DL7APA  JO62 #", "0413  -26  JA6XED  PM53",
                           "0414  -19  OZ1LPR  JO55", "0414  -27  VK3UM  QF22"});
         });
+    // IC8TEM-Claude (10/12, voce 132): solo per le prove (NBM_TEST_GUI + NBM_HSCROLL_DEMO, con NBM_CALLSME_DEMO): la
+    // barra orizzontale di Attivita' di banda trascinata a destra (come in JTDX, che la ricordava), poi un periodo nuovo
+    // con righe lunghe -> le righe devono ripartire da sinistra (ora e dB) e la striscia «mi chiamano» restare al suo posto
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_HSCROLL_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          auto * h = ui->decodedTextBrowser->horizontalScrollBar ();
+          auto const me = m_config.my_callsign ().isEmpty () ? QStringLiteral ("IC8TEM") : m_config.my_callsign ();
+          ui->decodedTextBrowser->new_period ();
+          ui->decodedTextBrowser->insertLineSpacer ("------ 2026-12-10 - 06:58:15 UTC - 15m - FT8 ------");
+          static char const * const msgs[] {"R9WXK R2ZJJ +05", "CQ IU8PYW JN71", "R9WXK 5B4ATR KM64", "CQ POTA KH6/KL7ABC/P",
+                                            "<PJ4/K1ABC> W9XYZ R-12", "CQ NA VE3/DL1ABCD/P"};
+          for (int i = 0; i < 6; ++i)
+            {
+              h->setValue (h->maximum ());
+              ScrollBarPosition (h->maximum ());   // come il trascinamento della barra
+              ui->decodedTextBrowser->displayDecodedText (
+                  DecodedText {QStringLiteral ("065815 -%1  0.2 %2 ~  %3").arg (5 + i, 2).arg (635 + 230 * i, 4)
+                               .arg (QString::fromLatin1 (msgs[i]))},
+                  me, m_mode, m_config.DXCC (), m_logBook, m_currentBandPeriod, m_config.ppfx ());
+              if (m_position != 0) h->setValue (m_position);   // il ripristino di JTDX dopo le decodifiche
+            }
+          LOG_INFO ("voce 132: barra orizzontale " << h->value () << " su " << h->maximum ());
+        });
   }
 
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
