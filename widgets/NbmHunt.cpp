@@ -32,6 +32,7 @@ namespace nbm
     if (continents == "AF AS NA SA OC AN") continents = "!MY";   // «fuori Europa» diventa «fuori dal mio continente»
     farthest = s->value ("Farthest", farthest).toBool ();
     answerCallers = s->value ("AnswerCallers", answerCallers).toBool ();
+    answerAllCallers = s->value ("AnswerAllCallers", answerAllCallers).toBool ();
     autoCq = s->value ("AutoCq", autoCq).toBool ();
     autoCqTimes = s->value ("AutoCqTimes", autoCqTimes).toInt ();
     autoAnswer = s->value ("AutoAnswer", autoAnswer).toBool ();
@@ -59,6 +60,7 @@ namespace nbm
     s->setValue ("Continents", continents);
     s->setValue ("Farthest", farthest);
     s->setValue ("AnswerCallers", answerCallers);
+    s->setValue ("AnswerAllCallers", answerAllCallers);
     s->setValue ("AutoCq", autoCq);
     s->setValue ("AutoCqTimes", autoCqTimes);
     s->setValue ("AutoAnswer", autoAnswer);
@@ -96,7 +98,9 @@ namespace nbm
 
   int huntScore (HuntSettings const& s, HuntCandidate const& c, QString * reason)
   {
-    if (c.call.isEmpty () || c.workedCallBand) return -1;            // mai un doppio sulla banda
+    if (c.call.isEmpty ()) return -1;
+    // mai un doppio sulla banda; voce 133: salvo chi risponde al mio CQ con la spunta «rispondi a tutti»
+    if (c.workedCallBand && !(c.callsMe && s.answerAllCallers)) return -1;
     if (s.queueOn)
       {
         int const q = s.queue.indexOf (c.call);
@@ -111,7 +115,7 @@ namespace nbm
     if (c.callsMe)
       {
         // chi mi chiama dopo il mio CQ: subito dopo la coda, senza i filtri di continente e novita'
-        if (!s.answerCallers) return -1;
+        if (!s.answerCallers && !s.answerAllCallers) return -1;   // voce 133: «rispondi a tutti» li comprende
         if (reason) *reason = s.farthest && c.km >= 0 ? QObject::tr ("calls me, %1 km").arg (c.km) : QObject::tr ("calls me");
         return 50000 + order;
       }
@@ -229,6 +233,9 @@ namespace nbm
     check (tr ("New grid / new band"), &s_->newGridBand);
     check (tr ("Farthest first (distance from my locator)"), &s_->farthest);
     check (tr ("Answer who calls me (replies to my CQ come first)"), &s_->answerCallers);
+    // voce 133: anche i gia' a log (stessa voce nel menu: Accessori › FT8/FT4 e ☰)
+    check (tr ("When I call CQ, answer everyone (also already in the log, on this or other bands)"), &s_->answerAllCallers)
+      ->setObjectName (QStringLiteral ("nbmHuntAnswerAll"));
     check (tr ("LoTW users only"), &s_->lotwOnly);
     check (tr ("Stations hearing me first (PSKReporter) 📶"), &s_->pskFirst);
     {

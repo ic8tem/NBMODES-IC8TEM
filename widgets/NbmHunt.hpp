@@ -30,6 +30,7 @@ namespace nbm
     QString continents {"*"};      // "*" = tutti, "!MY" = fuori dal proprio continente, altrimenti sigle (EU AS ...)
     bool farthest {false};         // 1/12: criterio «il piu' lontano» (distanza dal mio locatore)
     bool answerCallers {true};     // 1/12: rispondi a chi mi chiama dopo il mio CQ
+    bool answerAllCallers {false}; // voce 133: al mio CQ si risponde anche ai gia' a log (questa e altre bande)
     QString myContinent;           // non salvato: continente del mio nominativo
     bool autoCq {true};
     int autoCqTimes {10};

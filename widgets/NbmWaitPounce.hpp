@@ -77,6 +77,39 @@ namespace nbm
       return ClickOutcome::Arm;
     }
 
+    // IC8TEM-Claude (10/12, voce 133, IC8TEM: «se il wait and pounce fa cq, poi le risposte arrivano da stazioni gia'
+    // a log o su stessa banda o altre bande: serve rispondere a tutti: mi metti tickbox»).
+    // Risposta al mio CQ = messaggio diretto a me con locatore o rapporto (non R/RRR/RR73/73) mentre l'ultima mia TX
+    // era un CQ. Con la spunta «rispondi a tutti» accesa i filtri «gia' a log» non la scartano piu'; tutto il resto
+    // (la caccia ai CQ degli altri, le righe non dirette a me) resta come prima. Spunta spenta = come prima.
+    struct ReplyFacts
+    {
+      bool repliesToMyCq {false};    // risponde al mio CQ
+      bool workedOnBand {false};     // gia' a log su questa banda (e modo)
+      bool workedOtherBand {false};  // gia' a log su un'altra banda (o oggi, per i filtri «lavorati oggi»)
+    };
+
+    struct WorkedFilters
+    {
+      bool onBand {false};           // Nascondi/Ignora i gia' lavorati sulla banda (e la Caccia, che non chiama doppi)
+      bool anyBand {false};          // Nascondi/Ignora i lavorati oggi (su qualunque banda)
+    };
+
+    // i filtri «gia' a log» non valgono per questa riga
+    inline bool exemptFromWorkedFilters (bool answerAll, bool repliesToMyCq)
+    {
+      return answerAll && repliesToMyCq;
+    }
+
+    // decisione pura: vero = si risponde (la riga non e' scartata perche' gia' a log)
+    inline bool answerReply (bool answerAll, ReplyFacts const& f, WorkedFilters const& w)
+    {
+      if (exemptFromWorkedFilters (answerAll, f.repliesToMyCq)) return true;
+      if (w.onBand && f.workedOnBand) return false;
+      if (w.anyBand && (f.workedOnBand || f.workedOtherBand)) return false;
+      return true;
+    }
+
     // pulsante di una vista legato all'azione: il testo e' l'iconText dell'azione (corto, «W&P»)
     inline QToolButton * makeButton (QAction * action, QWidget * parent, QString const& objectName)
     {
