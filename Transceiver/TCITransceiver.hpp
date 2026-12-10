@@ -297,6 +297,8 @@ private:
   bool agc_gain_known_ {false};
   bool agc_gain_changed_ {false}; // NBMODES lo ha cambiato: da rimettere a posto allo spegnimento
   int agc_gain_pending_ {0};      // passo chiesto prima della prima lettura
+  bool agc_gain_await_echo_ {false}; // il prossimo agc_gain è la risposta al nostro comando (la radio può limitarlo)
+  bool agc_gain_manual_ {false};  // l operatore ha girato la manopola: NBMODES non regola più fino a spunta spenta o radio chiusa
   bool requested_split_;
   bool split_;
   bool started_split_;

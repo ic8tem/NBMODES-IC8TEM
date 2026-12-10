@@ -617,6 +617,8 @@ void TCITransceiver::do_stop ()
   CAT_TRACE ("TCITransceiver TCI close\n");
   if (!commander_) return;
   if (tci_Ready && inConnected) rx_gain_restore ();   // voce 91: il guadagno RX torna com'era
+  agc_gain_known_ = false;      // alla riapertura si rilegge il valore della radio
+  agc_gain_manual_ = false;
   if (stream_audio_ && tci_Ready && inConnected && _power_) {
     stream_audio (false);
     mysleep7(500);
@@ -936,11 +938,22 @@ void TCITransceiver::processMessage(const QString &str)
           double const g = args.at (1).toDouble (&ok);
           if (!ok) break;
           int const gain = int (std::lround (g));
-          if (!agc_gain_known_ || gain != agc_gain_)
+          bool const echo = agc_gain_await_echo_;
+          agc_gain_await_echo_ = false;
+          if (!agc_gain_known_)
             {
-              // prima lettura o cambio fatto da altri: diventa il nuovo centro dei limiti
+              agc_gain_base_ = gain;          // prima lettura: centro dei limiti
+              agc_gain_changed_ = false;
+            }
+          else if (gain != agc_gain_ && !echo)
+            {
+              // cambio fatto dall operatore (manopola o ExpertSDR): il suo valore resta e NBMODES smette di regolare
+              if (!agc_gain_manual_)
+                CAT_INFO ("TCI (voce 91): agc_gain messo a mano a " << gain << " dB, regolazione automatica ferma");
               agc_gain_base_ = gain;
               agc_gain_changed_ = false;
+              agc_gain_manual_ = true;
+              agc_gain_pending_ = 0;
             }
           agc_gain_ = gain;
           bool const first = !agc_gain_known_;
@@ -2283,6 +2296,7 @@ qint16 TCITransceiver::postProcessSample (qint16 sample) const
 void TCITransceiver::rx_gain_step (int step_db)
 {
   if (!commander_ || !inConnected || !tci_Ready || !_power_ || PTT_ || requested_PTT_) return;
+  if (agc_gain_manual_) return;   // l operatore ha deciso lui: niente più passi
   int const range = nbm::tciagc::Params {}.rangeDb;
   if (!agc_gain_known_)
     {
@@ -2296,17 +2310,20 @@ void TCITransceiver::rx_gain_step (int step_db)
   CAT_INFO ("TCI (voce 91): agc_gain " << agc_gain_ << " -> " << v << " dB (avvio " << agc_gain_base_ << ")");
   agc_gain_ = v;
   agc_gain_changed_ = true;
+  agc_gain_await_echo_ = true;
   sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (v) + SmTZ);
 }
 
 void TCITransceiver::rx_gain_restore ()
 {
   agc_gain_pending_ = 0;
+  agc_gain_manual_ = false;       // spunta spenta o radio chiusa: alla prossima accensione si riparte
   if (!agc_gain_known_ || !agc_gain_changed_ || !commander_ || !inConnected) return;
   agc_gain_changed_ = false;
   if (agc_gain_ == agc_gain_base_) return;
   CAT_INFO ("TCI (voce 91): agc_gain rimesso a " << agc_gain_base_ << " dB");
   agc_gain_ = agc_gain_base_;
+  agc_gain_await_echo_ = true;
   sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (agc_gain_base_) + SmTZ);
 }
 
