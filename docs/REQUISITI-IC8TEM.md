@@ -1000,3 +1000,9 @@ Brevi, FATTE il 10/12 sera (voci 146 e 148, rami `v146-jt6m-rapporti` e `v148-jt
 - cambio a meta' QSO fra JT6M e un altro modo MS: se il rapporto non e' ancora partito, i ping del modo prima si azzerano (scale diverse); FSK441 <-> MSK144 li tiene (voce 148).
 - IC8TEM: «ma possiamo correggere il salvataggio dei wave a 5sec?»: i WAV «solo i ping» passano da 2 s (0,5 prima + 1,5 dopo la decodifica) a 5 s (1 + 4), e al bordo del periodo la finestra si sposta per restare di 5 s; i 53 WAV JT6M del 10/12 21:27-21:33 erano da 2,01 s e decoder6m ne vuole almeno 3,9 (voce 148).
 Prova: test_nbm_fsk441_seq (reportJt6m, jt6mLevel), test_nbm_ping_wav; banco offline nbm_ms_ndecode con NBM_NORM=1; a vista NBM_TEST_GUI=1 NBM_FSK441_DEMO=IV3KKW NBM_FSK441_DEMO_MODE=JT6M.
+
+Brevi, FATTE l'11/12 (voce 182 = voce 139 del piano, ramo `v182-ms-etichetta-periodo`), dalla voce 93 («in tratti senza TX il WAV prende il nome del periodo DOPO: l'audio del periodo 161630 del log è nel file 161700»):
+- il nome del WAV MSK144 è giusto: l'ora di scrittura nei WAV (ICRD) è la fine del periodo del nome, i confini dei file coincidono con le TX di IK8IUQ, `nbm_msk144_bench` lo trova in tutti i WAV :00 (161700-162300) e in nessun :30, e le sue decodifiche dal vivo nel registro cadono solo nei secondi :00-:29;
+- sbagliata era l'etichetta delle righe della decodifica automatica di fine periodo del display MS (righe del periodo nuovo con l'ora del vecchio): è il guasto già corretto dalla voce 96 (`40963d21f`, `mskrtd` con lock comune fra clic e tempo reale), che non era nella 1.6.0 del tester;
+- ritocco: il nome del WAV si calcola con l'orologio corretto (voce 2) come i periodi del Detector, non con quello grezzo del PC (con T/R 5 s e PC indietro di oltre ~1,6 s il nome era del periodo prima; T/R 10-30 s erano giusti).
+Prova: test_nbm_ping_wav (wav_name_*), test_mskrtd_threads (ctest -R 'ping_wav|msk').

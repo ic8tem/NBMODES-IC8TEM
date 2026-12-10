@@ -6,12 +6,41 @@
 #ifndef NBM_PING_WAV_HPP
 #define NBM_PING_WAV_HPP
 
+#include <QDateTime>
+#include <QString>
 #include <QVector>
+#include <QtGlobal>
 #include <algorithm>
 #include <cmath>
 
 namespace nbm
 {
+  // IC8TEM-Claude (11/12, voce 182 = 139 del piano, dalla voce 93: «in tratti senza TX il WAV prende il nome del
+  // periodo DOPO»): sui WAV del tester del 9/12 il nome era giusto (ICRD = fine del periodo del nome, IK8IUQ solo nei
+  // file :00 come le sue decodifiche dal vivo); sbagliata era l'etichetta delle righe di fine periodo, gia' corretta
+  // dalla voce 96. Resta un difetto vero: fastSink calcolava il nome con l'orologio grezzo del PC, mentre il Detector
+  // fa cominciare i periodi con l'orologio corretto (voce 2, fino a ±3 s). Con T/R 5 s e PC indietro di oltre ~1,6 s il
+  // salvataggio (dal 92% alla fine del periodo) cade, sull'orologio grezzo, prima di meta' periodo: nome del periodo
+  // prima, e a meta' finestra il nome cambiava (nbmSavePingWavs programmava due serie di spezzoni). T/R 10-30 s: giusto.
+  // Regola di WSJT-X (secondi interi), ora sull'orologio corretto: prima di meta' periodo il salvataggio e' del
+  // periodo appena finito, dopo meta' di quello in corso. Solo T/R sotto i 60 s (MSK144, FSK441, modi veloci).
+  inline qint64 wavPeriodStartMs (qint64 nowMs, double trPeriod)
+  {
+    qint64 const periodMs = qMax<qint64> (1000, qRound64 (trPeriod * 1000.0));
+    qint64 into = nowMs % periodMs;
+    if (into < 0) into += periodMs;
+    qint64 start = nowMs - into;
+    // salvataggio subito dopo la fine: periodo appena finito. Secondi interi come WSJT-X (con T/R 5 s: 0-2 s prima)
+    if (double (into / 1000) < trPeriod / 2.0) start -= periodMs;
+    return start;
+  }
+
+  // nome del WAV (senza cartella ne' .wav): «yyMMdd_hhmmss» dell'inizio del periodo, ora UTC
+  inline QString wavPeriodName (qint64 nowMs, double trPeriod)
+  {
+    return QDateTime::fromMSecsSinceEpoch (wavPeriodStartMs (nowMs, trPeriod), Qt::UTC).toString ("yyMMdd_hhmmss");
+  }
+
   struct PingSlice
   {
     int first {0};    // primo campione
