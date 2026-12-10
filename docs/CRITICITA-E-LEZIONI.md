@@ -92,7 +92,7 @@ file md di commento»). Per ogni voce: che cosa è successo, la causa, come si �
   modificare.
 - **Portatile**: `bin/qt.conf` (Prefix ../qt5) per i plugin; `nbmodes.sh` mette ./lib e ./qt5/lib in
   LD_LIBRARY_PATH.
-- **A lungo termine**: portare NBMODES a Qt6, unica strada che evita di trascinarsi Qt5.
+- ~~A lungo termine: portare NBMODES a Qt6~~ — voce 61 ANNULLATA 11/12 da IC8TEM: «la voce che chiede qt6 la cancelli» (Qt6 non gira su Windows 7): si resta su Qt5 (Linux porta la sua Qt 5.15).
 
 ## 6. JTDX come fonte
 

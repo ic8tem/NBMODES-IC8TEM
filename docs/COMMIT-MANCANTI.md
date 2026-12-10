@@ -387,7 +387,6 @@ e, dove serve, sul PC vecchio).
 | 50 | ~~NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12)~~ SCRITTA 9/12 (ramo locale `v50-nbsmart`): classe `nbm::SmartBlanker` sull'I/Q a banda larga prima di ogni canale (fondo = media della potenza fuori dagli impulsi, 50 ms; impulso = tratto sopra il fondo di 14 dB, allargato finche' resta 6 dB sopra + 10 µs per lato; solo tratti fino a 1 ms, quelli piu' lunghi sono segnali e non si toccano; tratto sostituito con interpolazione lineare, non azzerato; ritardo ≤ 1 ms). Spento di serie: casella «Noise blanker › NB-smart» nella finestra File › Sorgente SDR in ricezione (chiavi NBM/Sdr/NbSmart e NbSmartDb, 14 dB), 3 stringhe in 20 lingue; senza chiave vale `NBM_SDR_NBSMART`. Banco `test_nbm_smart_blanker` (I/Q sintetici a 192 kS/s): portante debole SNR pulito -5,0 dB, con 100 impulsi/s -20,8 dB, con NB -5,1 dB (+15,7 dB); con portante forte in banda +16,9 dB (perdita 0,8 dB sul pulito); 400 impulsi/s +15,4 dB; senza impulsi uscita identica bit per bit (48 k, 192 k, 2,048 M); segnale forte manipolato lasciato stare. FT8 vero (210703_133430) in I/Q a 96 kS/s con 100 impulsi/s: 20 decodifiche pulito, 5 con impulsi, 18 con NB, nessuna inventata. **Da calibrare con l'RSP1 vero** | media | `Audio/NbmSmartBlanker.*` (nuovo), `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmSdrDialog`/`nbmApplySdrConfig`, `tests/unit/common/test_nbm_smart_blanker.cpp` |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila»). 9/12: FATTA, banco e confronto (ramo `v53-ft4`): attuale 971/1440 vere, 1 falsa, 47 s; JTDX 931, 1 falsa, 129 s: **JTDX non entra** (port nella storia, `f7aa58533`) | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
-| 61 | Portare NBMODES a Qt6 (Arch e altre distribuzioni non hanno piu' Qt5; oggi Linux porta la sua Qt 5.15) — stima: settimane; Windows 7 non funzionerebbe piu' | lunga | tutto il programma: `CMakeLists.txt`, `widgets/`, `Audio/`, `Network/` (QAudio, QRegExp, QTextCodec...) |
 | 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX» (REQUISITI T3 0%, T2 manca la segnalazione) — stima: settimane | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
 
 Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con 46 blocchi audio su 52, come JTDX: fatta 9/12, ramo v55-blocchi, da collaudare in aria).
@@ -1648,6 +1647,8 @@ Verificate in `git log`:
 - Layout del bozzetto 3/12, G4 popup 3/7/9, «Solo CQ» di JTDX-2, filtri messaggi/UDP, ricercati, bande programmate,
   DXSummit;
 - T4 VKVSkimmer: chiusa da IC8TEM il 5/12, niente codice.
+
+Voce 61 (Portare NBMODES a Qt6): ANNULLATA 11/12 da IC8TEM: «la voce che chiede qt6 la cancelli» (Qt6 non gira su Windows 7); i commit Qt6 restano sul ramo `origin/cloud-dev`.
 
 Escluse per decisione di IC8TEM: X8 collaboratori l-papadopol e IZ0JNY (7/12: «non risponderanno», voce 63 chiusa); V13 FlexRadio («ESCLUSO finche' IC8TEM non lo chiede»), gruppo C di VU2CPL («non
 riproporlo»).

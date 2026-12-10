@@ -48,7 +48,7 @@ e le voci 124-131 che la 122 deve ancora definire.
 | 43 | IC-7610 Main+Sub insieme | — | 0% | tutto (lunga) |
 | 44 | Altre sorgenti SDR (SpyServer, KiwiSDR…) | — | 0% | tutto (lunga) |
 | 51 | IC-7300 IF 12 kHz come sorgente I/Q | — | 0% | tutto, prova con la radio |
-| 61 | Qt6 | — | 0% | tutto (settimane; addio Windows 7) |
+| 61 | ~~Qt6~~ ANNULLATA 11/12 da IC8TEM: «la voce che chiede qt6 la cancelli» (Qt6 non gira su Windows 7) | — | — | — |
 | 62 | Segnalazione DX da banda larga HF | — | 0% | tutto (settimane) |
 | 34r | Club Log online e Telegram | v34-atno (parte locale unita) | 0% | la parte in rete |
 | 66r | HamQTH e fumetto nella compatta | v66-info (unito) | 0% | HamQTH, fumetto |
