@@ -18824,6 +18824,21 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait &amp; Pounce: turn Enable Tx off first.</source>
+        <translation>Wait &amp; Pounce: prima spegni Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Answer to CQ (CQ:)</source>
+        <translation>Risposta ai CQ (CQ:)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Choose it in ☰ › Answer to CQ (CQ:).</source>
+        <translation>Sceglila in ☰ › Risposta ai CQ (CQ:).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
         <source>DXCC…</source>
         <translation>DXCC…</translation>
     </message>

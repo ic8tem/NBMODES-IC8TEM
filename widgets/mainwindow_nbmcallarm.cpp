@@ -102,6 +102,8 @@ static QPointer<ArmBadge> s_nbmCallArmBadge;
 
 // solo per la prova NBM_CALLARM_DEMO: sposta in avanti l'orologio dell'aggancio per simulare lo scadere del watchdog
 static qint64 s_nbmCallArmDemoShiftMs = 0;
+// voce 101: la prova a vista NBM_WP_CHECK (mainwindow_waitpounce.cpp) simula lo scadere del watchdog allo stesso modo
+void nbmCallArmTestShiftMs (qint64 ms) {s_nbmCallArmDemoShiftMs = ms;}
 
 void MainWindow::nbmCallArmSetup ()
 {

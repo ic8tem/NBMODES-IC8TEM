@@ -12,6 +12,7 @@
 #include <cmath>
 #include <algorithm>
 #include <QScopedValueRollback>
+#include "widgets/NbmWaitPounce.hpp"   // IC8TEM-Claude (10/12, voce 101): nbm::wp::selfShown
 
 extern bool pounce;
 extern bool filtered;
@@ -321,7 +322,7 @@ void MainWindow::applyLogCompletionEffects (QsoLogRequest const& request)
         });
     }
     m_inQSOwith.clear ();
-    if (nbm::shown (ui->respondComboBox) && autoRespondPolicy () != AutoRespondPolicy::None)
+    if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ()) && autoRespondPolicy () != AutoRespondPolicy::None)
       m_autoRespondScores.reset ();
     invalidateWaitRetries ();
   }

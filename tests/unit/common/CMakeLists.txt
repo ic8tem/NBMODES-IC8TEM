@@ -1019,3 +1019,14 @@ target_include_directories (test_nbm_wait_pounce PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wait_pounce Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_wait_pounce COMMAND test_nbm_wait_pounce)
 set_tests_properties (test_nbm_wait_pounce PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (10/12, voce 101): collaudo delle impostazioni di Wait & Pounce e del tasto destro su Abilita TX
+# (clic W&P, ripetizioni senza risposta e «poi CQ», watchdog dell'aggancio, Caccia W&P+)
+add_executable (test_nbm_wp_collaudo test_nbm_wp_collaudo.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCallArm.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.hpp)
+target_include_directories (test_nbm_wp_collaudo PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_wp_collaudo PRIVATE _USE_MATH_DEFINES)
+target_link_libraries (test_nbm_wp_collaudo Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_wp_collaudo COMMAND test_nbm_wp_collaudo)
+set_tests_properties (test_nbm_wp_collaudo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
