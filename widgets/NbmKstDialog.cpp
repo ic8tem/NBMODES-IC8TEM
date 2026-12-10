@@ -2,6 +2,7 @@
 // IC8TEM-Claude (8/12, bozzetto KST approvato con le correzioni di IC8TEM: arancione per i messaggi verso di me, righe
 // strette): vedi NbmKstDialog.hpp.
 #include "NbmKstDialog.hpp"
+#include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): sked da KST
 #include "NbmKstChat.hpp"   // per nbm::KstMessage
 #include <QAction>
 #include <QComboBox>
@@ -226,8 +227,21 @@ namespace nbm
         rebuildUsers ();
         rebuildMessages ();
       });
+    // IC8TEM-Claude (11/12, voce 178, proposta FSK441 17, IC8TEM: «sked da KST in un clic»): se l'ultimo messaggio della
+    // stazione scelta e' una richiesta di sked («sked 144.370 FSK441 1st»), un pulsante la mette in NBMODES: DX call e
+    // locatore, frequenza, modo, periodo di TX e sked (1st/2nd fisso, fine a tempo). Nella chat non parte niente
+    skedGo_ = new QPushButton {this};
+    skedGo_->setStyleSheet ("QPushButton{color:#000;background:#F5A040;font-weight:600;}");
+    skedGo_->setToolTip (tr ("Sked request found in the last message of this station: one click sets DX call, frequency, "
+                             "mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)"));
+    skedGo_->hide ();
+    connect (skedGo_, &QPushButton::clicked, this, [this] {
+        auto const* s = station (selected_);
+        Q_EMIT skedAccepted (selected_, s ? s->grid : QString {}, skedHz_, skedMode_, skedFirst_);
+      });
     auto * convRow = new QHBoxLayout;
     for (auto * b : convButtons_) convRow->addWidget (b);
+    convRow->addWidget (skedGo_);
     convRow->addStretch (1);
     auto * convBox = new QWidget {this};
     auto * cv = new QVBoxLayout {convBox};
@@ -548,6 +562,48 @@ namespace nbm
     while (lines.size () > 200) lines.removeFirst ();
     conv_->setPlainText (lines.join ('\n'));
     conv_->moveCursor (QTextCursor::End);
+    refreshSkedButton ();
+  }
+
+  // IC8TEM-Claude (11/12, voce 178, proposta 17): l'ultimo messaggio della stazione scelta (a me o a tutti), se e' uno
+  // sked riconoscibile
+  void KstDialog::refreshSkedButton ()
+  {
+    if (!skedGo_) return;
+    bool ok = false;
+    qint64 const here = qint64 (freq_.toDouble () * 1e6 + 0.5);
+    for (int i = all_.size () - 1; i >= 0; --i)
+      {
+        auto const& m = all_[i];
+        if (m.from != selected_ || (!m.to.isEmpty () && m.to != myCall_)) continue;
+        auto const k = fsk441::parseKstSked (m.text, here);
+        if (k.ok)
+          {
+            ok = true;
+            skedHz_ = k.dialHz;
+            skedMode_ = k.mode;
+            skedFirst_ = k.myFirst;
+          }
+        break;   // conta solo l'ultimo messaggio: uno sked vecchio superato da altri messaggi non si offre
+      }
+    skedGo_->setVisible (ok);
+    if (!ok) return;
+    QStringList parts;
+    if (skedHz_ > 0) parts << QString::number (double (skedHz_) / 1e6, 'f', 3);
+    parts << (skedMode_.isEmpty () ? mode_ : skedMode_);
+    if (skedFirst_ >= 0) parts << (skedFirst_ ? tr ("me 1st") : tr ("me 2nd"));
+    skedGo_->setText (tr ("Sked: %1").arg (parts.join (QStringLiteral (" · "))));
+  }
+
+  bool KstDialog::proposeText (QString const& to, QString const& text)
+  {
+    if (!input_->text ().trimmed ().isEmpty ()) return false;
+    // (revisione) un messaggio a tutti non toglie il destinatario che l'operatore ha scelto: si propone piu' tardi
+    if (to.isEmpty () && !to_.isEmpty ()) return false;
+    setRecipient (to);
+    input_->setText (text);
+    input_->setToolTip (tr ("Ready to send: press Send (or Enter) to send it, or clear it"));
+    return true;
   }
 
   void KstDialog::setRecipient (QString const& call)

@@ -10085,6 +10085,13 @@ void MainWindow::guiUpdate()
               }
           }
       }
+    // IC8TEM-Claude (11/12, voce 178, proposta 17, IC8TEM: «QRV FSK441 144.370 1st all'avvio del CQ», «con la conferma»):
+    // al primo CQ FSK441 su una frequenza/periodo il messaggio QRV per la chat KST resta pronto nella riga di invio
+    if (!m_tune && !nbmBackToCq && m_ntx == 6 && nbmFsk441Active () && !m_nbmKstWin.isNull ())
+      {
+        auto const qrv = nbm::fsk441::kstQrvText (m_nbmPing->msMode (), qint64 (m_operatingFrequency.rx ()), m_txFirst);
+        if (qrv != m_nbmKstQrvKey && nbmFsk441KstPropose ({}, qrv)) m_nbmKstQrvKey = qrv;
+      }
     // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
     if (!nbmBackToCq) nbmMaTxStarted ();   // W2: chi ho chiamato e quando
     LOG_INFO ("TX: messaggio \"" << current_message.trimmed ().toStdString () << "\" a " << ui->TxFreqSpinBox->value ()

@@ -13380,6 +13380,9 @@ void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const&
         }
       else
         LOG_INFO ("FSK441: QSO con " << m_hisCall << " completo; richiesta di log e log automatico spenti nelle impostazioni");
+      // IC8TEM-Claude (11/12, voce 178, proposta 17, IC8TEM: «QSO completato dopo il log», «con la conferma»): nella chat
+      // KST il ringraziamento al corrispondente resta pronto nella riga di invio, parte solo col clic su Invia
+      nbmFsk441KstPropose (m_hisCall, nbm::fsk441::kstTnxText (m_nbmPing ? m_nbmPing->msMode () : QStringLiteral ("FSK441")));
     }
   if (stopTx)
     {
@@ -15711,6 +15714,42 @@ void MainWindow::nbmKstWindow ()
       nbmAircraftKst ();
     });
   connect (dlg, &nbm::KstDialog::openSettings, this, [this] {nbmKstSettings ();});
+  // IC8TEM-Claude (11/12, voce 178, proposta FSK441 17, IC8TEM: «sked da KST in un clic»): DX call e locatore, modo MS
+  // (pillola), frequenza via CAT (solo nella banda dove sono), periodo di TX e sked (proposta 8). La TX resta com'era:
+  // la abilita l'operatore
+  connect (dlg, &nbm::KstDialog::skedAccepted, this,
+           [this] (QString const& call, QString const& grid, qint64 dialHz, QString const& mode, int myFirst) {
+      if (call.isEmpty ()) return;
+      LOG_INFO ("KST: sked accettato con " << call << " " << grid << ", " << dialHz << " Hz, modo "
+                << (mode.isEmpty () ? QStringLiteral ("non scritto") : mode) << ", io "
+                << (myFirst < 0 ? QStringLiteral ("periodo non scritto") : myFirst ? QStringLiteral ("1st") : QStringLiteral ("2nd")));
+      if (m_nbmSked.active ()) nbmFsk441Sked (false, 0, QStringLiteral ("nuovo sked da KST"));
+      ui->dxCallEntry->setText (call);
+      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+      // revisione: modo non scritto nel messaggio = resta il modo di adesso (prima si passava sempre a FSK441)
+      QString const ms = mode;
+      bool const msMode = ms == "FSK441" || ms == "MSK144" || ms == "JT6M" || ms == "JTMS" || ms == "ISCAT";
+      if (msMode && (m_mode != "MSK144" || !m_nbmPing || m_nbmPing->msMode () != ms)) nbmSelectMsMode (ms);
+      // la frequenza, il periodo e lo sked dopo il cambio di modo (la pillola rimette la frequenza di MSK144)
+      QTimer::singleShot (2000, this, [this, dialHz, myFirst] {
+          if (dialHz > 0)
+            {
+              auto const here = qint64 (m_operatingFrequency.rx ());
+              if (dialHz / 1000000 == here / 1000000) nbmFsk441Qsy (dialHz, false, QStringLiteral ("sked da KST"));
+              else LOG_INFO ("KST: frequenza dello sked " << dialHz << " Hz in un'altra banda: non cambiata");
+            }
+          if (myFirst >= 0 && ui->txFirstCheckBox->isChecked () != bool (myFirst)) ui->txFirstCheckBox->setChecked (myFirst);
+          if (nbmFsk441Active ())
+            {
+              nbmFsk441GenMsgs ();
+              setTxMsg (1);
+            }
+          // lo sked (pulsante nel display MS) e' di FSK441: negli altri modi solo DX, frequenza e periodo
+          if (m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441")
+            nbmFsk441Sked (true, m_settings->value ("NBM/MsSkedMin", nbm::fsk441rx::kSkedMinDefault).toInt (),
+                           QStringLiteral ("sked da KST"));
+        });
+    });
   nbmKstApplySettings ();
   if (m_nbmKst)
     {
@@ -15719,6 +15758,17 @@ void MainWindow::nbmKstWindow ()
       QTimer::singleShot (6000, this, [this] {if (m_nbmKst && m_nbmKst->isConnected ()) m_nbmKst->requestUsers ();});
     }
   dlg->show ();
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 17, IC8TEM: «con conferma»): un messaggio pronto nella riga di invio della chat KST, che parte solo col clic
+// dell'operatore; con la chat chiusa o non collegata non si fa niente
+bool MainWindow::nbmFsk441KstPropose (QString const& to, QString const& text)
+{
+  if (!m_nbmKstWin || !m_nbmKst || !m_nbmKst->isConnected () || text.isEmpty ()) return false;
+  if (!m_nbmKstWin->proposeText (to, text)) return false;   // l'operatore sta scrivendo: non si tocca la sua riga
+  LOG_INFO ("KST: messaggio pronto (non inviato) " << (to.isEmpty () ? QStringLiteral ("a tutti") : QStringLiteral ("a ") + to)
+            << ": " << text);
+  return true;
 }
 
 void MainWindow::nbmKstSettings ()
