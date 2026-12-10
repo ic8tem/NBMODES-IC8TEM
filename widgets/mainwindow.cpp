@@ -6841,6 +6841,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(m_mode.startsWith("FST4")) dec_data.params.nexp_decode += 256*(ui->sbNB->value()+3);
   // IC8TEM-Claude (7/12): compensazione AGC del FT8 (bit 24, letto in ft8_engine_kernel)
   if(m_mode=="FT8" && m_nbmAgcc && m_nbmAgcc->isChecked()) dec_data.params.nexp_decode |= (1 << 24);
+  // IC8TEM-Claude (10/12, voce 117): prova SuperFox in FT8 normale (bit 25, lib/nbm_sfprobe.f90)
+  if(nbmSuperFoxProbeWanted ()) dec_data.params.nexp_decode |= (1 << 25);
   dec_data.params.max_drift=ui->sbMaxDrift->value();
   QString hisGrid;
   hisGrid=ui->dxGridEntry->text ();
@@ -8192,6 +8194,7 @@ void MainWindow::finishDecodeUi ()
     return;
   }
   if(m_mode=="Q65") m_wideGraph->drawRed(0,0);
+  nbmSuperFoxProbeRead ();   // voce 117: righe SuperFox della prova in FT8 normale
   if ("FST4W" == m_mode)
     {
       if (m_uploadWSPRSpots
@@ -11147,6 +11150,8 @@ void MainWindow::handleDecodeSelection(
   QString const& line, Qt::KeyboardModifiers modifiers,
   DecodedMessageReaction::SelectionOrigin selection_origin, QString const& clicked_token)
 {
+  // voce 117: una riga «SuperFox» non e' un messaggio FT8 da chiamare: propone il passaggio in Hound SuperFox
+  if (nbmSuperFoxLineClicked (line)) return;
   // IC8TEM-Claude (4/12, da JTDX): «Double-click copies DX call to clipboard» (CallsignToClipboard).
   // Solo per il doppio clic dell'operatore sui pannelli: le scelte automatiche (Multi Answer, Caccia,
   // auto-sequenza) non arrivano qui come scelta manuale e non copiano mai. Si copia il nominativo

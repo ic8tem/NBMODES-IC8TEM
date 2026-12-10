@@ -6,7 +6,9 @@
 // della DXpedition («A RR73; B <FOX> -10»), decide quando passare in Hound e quando tornare all'FT8 normale
 // (QSO col Fox finito, Fox muto = fine DXpedition) e stima la coda del Fox con la mia posizione.
 // Nessuna trasmissione parte da qui: MainWindow applica le decisioni (mainwindow_houndauto.cpp) e non abilita mai il TX.
-// Il SuperFox in FT8 normale non si decodifica: il passaggio automatico avviene solo per il Fox classico.
+// IC8TEM-Claude (10/12, voce 117): anche il SuperFox. In FT8 normale il decoder fa una prova SuperFox nei periodi
+// pari (lib/nbm_sfprobe.f90) e le righe arrivano marcate (Decode::superFox): solo quelle possono far riconoscere un
+// SuperFox, mai i messaggi FT8 normali (per il Fox classico servono i messaggi composti «RR73;»).
 
 #include <QHash>
 #include <QList>
@@ -33,6 +35,18 @@ namespace HoundAuto
     QString message;   // solo il messaggio, es. «K1ABC RR73; IC8TEM <KH1/KH7Z> -08»
     int frequency {0}; // Hz nel passabanda
     qint64 period {0}; // numero del periodo (secondi UTC / durata del periodo)
+    bool superFox {false}; // riga del decoder SuperFox (prova in FT8 normale)
+  };
+
+  // una riga di nbm_superfox.txt (sfox_unpack: «HHMMSS snr dt df ~  messaggio», df = scarto dai 750 Hz)
+  struct SuperFoxLine
+  {
+    bool valid {false};
+    QString utc;          // HHMMSS
+    int snr {0};
+    double dt {0.0};
+    int offset {0};       // Hz dai 750 nominali
+    QString message;
   };
 
   struct Context
@@ -84,7 +98,13 @@ namespace HoundAuto
     QueueEstimate queue (qint64 period) const;
     int trackedCallers () const {return m_callers.size ();}   // per le prove (voce 89)
 
+    bool foxIsSuperFox () const {return m_foxSuperFox;}   // il Fox riconosciuto e' un SuperFox
+
     static QString baseCall (QString const&);
+    static SuperFoxLine parseSuperFoxLine (QString const&);
+    // il Fox di un messaggio SuperFox («CQ FOX GRID», «HOUND FOX -10», «HOUND FOX RR73», «$VERIFY$ FOX 123456»);
+    // vuoto per il testo libero o per una riga che non sembra un nominativo
+    static QString superFoxCall (QString const& message);
 
   private:
     struct Caller
@@ -97,6 +117,8 @@ namespace HoundAuto
     void noteCaller (QString const& call, qint64 period);
 
     QString m_candidate;
+    bool m_candidateSuperFox {false};
+    bool m_foxSuperFox {false};
     QList<qint64> m_candidatePeriods;
     QString m_foxCall;
     int m_foxFrequency {0};

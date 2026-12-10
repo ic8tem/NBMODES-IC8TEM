@@ -236,6 +236,124 @@ private Q_SLOTS:
     QVERIFY (!t.foxKnown ());
   }
 
+  // voce 117: SuperFox in FT8 normale, righe della prova SuperFox (Decode::superFox)
+  static Decode sf (QString const& msg, qint64 p)
+  {
+    Decode d {msg, 750, p};
+    d.superFox = true;
+    return d;
+  }
+
+  void superFoxNeedsTwoPeriods ()
+  {
+    Tracker t;
+    QCOMPARE (t.observe (sf ("K1RAA K1JT -01", 200), normal ()), Action::None);
+    QCOMPARE (t.observe (sf ("K1RAB K1JT RR73", 200), normal ()), Action::None);   // stesso periodo: non basta
+    QVERIFY (!t.foxKnown ());
+    QCOMPARE (t.observe (sf ("CQ K1JT FN20", 202), normal ()), Action::SwitchToHound);
+    QVERIFY (t.foxKnown ());
+    QVERIFY (t.foxIsSuperFox ());
+    QCOMPARE (t.foxCall (), QString {"K1JT"});
+    QCOMPARE (t.foxFrequency (), 750);
+  }
+
+  void superFoxNeverFromNormalFt8 ()
+  {
+    // gli stessi testi come messaggi FT8 normali (senza la marca della prova SuperFox): mai un Fox
+    Tracker t;
+    for (int p = 0; p < 10; ++p)
+      {
+        QCOMPARE (t.observe (dec ("CQ K1JT FN20", 1500, p), normal ()), Action::None);
+        QCOMPARE (t.observe (dec ("K1RAA K1JT -01", 1500, p), normal ()), Action::None);
+        QCOMPARE (t.observe (dec ("K1RAB K1JT RR73", 1500, p), normal ()), Action::None);
+        QCOMPARE (t.observe (dec ("$VERIFY$ K1JT 123456", 1500, p), normal ()), Action::None);
+      }
+    QVERIFY (!t.foxKnown ());
+    QVERIFY (!t.foxIsSuperFox ());
+  }
+
+  void superFoxFreeTextAndJunkIgnored ()
+  {
+    Tracker t;
+    for (int p = 0; p < 6; ++p)
+      {
+        QCOMPARE (t.observe (sf ("HELLO SUPERFOX", p), normal ()), Action::None);       // testo libero
+        QCOMPARE (t.observe (sf ("2S/IZFUZBRXJF", p), normal ()), Action::None);
+        QCOMPARE (t.observe (sf ("K1RAA ABCDEF -01", p), normal ()), Action::None);     // non e' un nominativo
+        QCOMPARE (t.observe (sf ("K1RAA K1JT JN70", p), normal ()), Action::None);      // non e' un messaggio del Fox
+      }
+    QVERIFY (!t.foxKnown ());
+  }
+
+  void superFoxClassicFoxStaysClassic ()
+  {
+    // un Fox classico (messaggi composti) resta classico: Hound senza SuperFox
+    Tracker t;
+    t.observe (dec ("K1ABC RR73; W9XYZ <KH1/KH7Z> -08", 600, 100), normal ());
+    QCOMPARE (t.observe (dec ("W9XYZ RR73; G4ABC <KH1/KH7Z> -03", 600, 102), normal ()), Action::SwitchToHound);
+    QVERIFY (!t.foxIsSuperFox ());
+    // un candidato SuperFox e uno classico con lo stesso nominativo non si sommano
+    Tracker u;
+    u.observe (sf ("K1RAA KH7Z -01", 100), normal ());
+    QCOMPARE (u.observe (dec ("W9XYZ RR73; G4ABC <KH1/KH7Z> -03", 600, 102), normal ()), Action::None);
+    QVERIFY (!u.foxKnown ());
+  }
+
+  void superFoxQsoAndReturn ()
+  {
+    Tracker t;
+    t.observe (sf ("K1RAA K1JT -01", 200), normal ());
+    QCOMPARE (t.observe (sf ("K1RAB K1JT -02", 202), normal ()), Action::SwitchToHound);
+    t.switchedToHound (202);
+    auto h = hound (true);
+    h.dxCall = "K1JT";
+    // in Hound SuperFox le righe arrivano dal decoder ufficiale, senza la marca
+    t.observe (dec ("K1JT IC8TEM JN70", 1200, 203), h);
+    t.observe (dec ("$VERIFY$ K1JT 123456", 750, 204), h);
+    t.observe (dec ("IC8TEM K1JT -05", 750, 204), h);
+    QCOMPARE (t.tick (205, h), Action::None);
+    t.observe (dec ("IC8TEM K1JT RR73", 750, 206), h);
+    QCOMPARE (t.tick (206, h), Action::None);
+    QCOMPARE (t.tick (207, h), Action::ReturnToNormal);
+    QCOMPARE (t.lastReturnReason (), ReturnReason::QsoComplete);
+  }
+
+  void superFoxDisabledOrBusy ()
+  {
+    Tracker t;
+    auto off = normal ();
+    off.enabled = false;
+    t.observe (sf ("K1RAA K1JT -01", 200), off);
+    QCOMPARE (t.observe (sf ("K1RAB K1JT -02", 202), off), Action::None);   // riconosciuto, ma niente passaggio
+    QVERIFY (t.foxIsSuperFox ());
+    auto tx = normal ();
+    tx.txEnabled = true;
+    QCOMPARE (t.observe (sf ("K1RAC K1JT -03", 204), tx), Action::None);
+    QCOMPARE (t.observe (sf ("K1RAD K1JT -04", 206), normal ("IK8XYZ")), Action::None);
+  }
+
+  void superFoxLines ()
+  {
+    // righe di nbm_superfox.txt: formato di sfox_unpack '(i6.6,i4,f5.1,i5,1x,"~",2x,a)'
+    auto l = Tracker::parseSuperFoxLine ("120000 -12  0.4    3 ~  K1RAA K1JT -01");
+    QVERIFY (l.valid);
+    QCOMPARE (l.utc, QString {"120000"});
+    QCOMPARE (l.snr, -12);
+    QCOMPARE (l.offset, 3);
+    QCOMPARE (l.message, QString {"K1RAA K1JT -01"});
+    l = Tracker::parseSuperFoxLine ("093030   5 -0.1  -12 ~  $VERIFY$ K1JT 123456");
+    QVERIFY (l.valid);
+    QCOMPARE (l.snr, 5);
+    QCOMPARE (l.offset, -12);
+    QVERIFY (!Tracker::parseSuperFoxLine ("").valid);
+    QVERIFY (!Tracker::parseSuperFoxLine ("garbage").valid);
+    QCOMPARE (Tracker::superFoxCall ("CQ K1JT FN20"), QString {"K1JT"});
+    QCOMPARE (Tracker::superFoxCall ("K1RAA KH1/KH7Z RR73"), QString {"KH1/KH7Z"});
+    QCOMPARE (Tracker::superFoxCall ("$VERIFY$ K1JT 123456"), QString {"K1JT"});
+    QCOMPARE (Tracker::superFoxCall ("HELLO SUPERFOX"), QString {});
+    QCOMPARE (Tracker::superFoxCall ("K1RAA K1JT JN70"), QString {});
+  }
+
   void baseCalls ()
   {
     QCOMPARE (Tracker::baseCall ("<KH1/KH7Z>"), QString {"KH7Z"});

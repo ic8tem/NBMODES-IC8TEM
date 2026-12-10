@@ -109,6 +109,8 @@ void MainWindow::nbmHoundAutoSetup ()
   connect (m_nbmHoundAutoTimer, &QTimer::timeout, this, [this] {nbmHoundAutoTick ();});
   m_nbmHoundAutoTimer->start ();
 
+  nbmSuperFoxSetup ();   // voce 117: la casella SuperFox va subito sotto l'Hound automatico
+
   if (houndDemoAllowed ())
     QTimer::singleShot (4000, this, [this] {nbmHoundAutoDemo ();});
 }
@@ -172,6 +174,7 @@ void MainWindow::nbmHoundAutoTick ()
   if (m_nbmHoundAuto.autoActive () && !ctx.houndActive && !m_nbmHoundAutoBusy)
     {
       m_nbmHoundAuto.manualExit (period);
+      if (m_nbmHoundAutoSaved.saved) nbmSuperFoxSetMode (m_nbmHoundAutoSaved.superFox);   // voce 117
       m_nbmHoundAutoSaved.saved = false;
       LOG_INFO ("Hound automatico: uscita a mano dall'Hound, niente ritorno automatico");
     }
@@ -188,15 +191,21 @@ void MainWindow::nbmHoundAutoApply (HoundAuto::Action action, qint64 period)
       m_nbmHoundAutoSaved.txFreq = ui->TxFreqSpinBox->value ();
       m_nbmHoundAutoSaved.rxFreq = ui->RxFreqSpinBox->value ();
       m_nbmHoundAutoSaved.hold = ui->cbHoldTxFreq->isChecked ();
+      m_nbmHoundAutoSaved.superFox = m_config.superFox ();
       m_nbmHoundAutoSaved.saved = true;
+      // voce 117: Hound SuperFox per un SuperFox, Hound classico per un Fox classico
+      nbmSuperFoxSetMode (m_nbmHoundAuto.foxIsSuperFox ());
       ui->houndButton->setChecked (true);
       // Preserve: la radio resta dove si sente il Fox (niente salto alla frequenza di lavoro)
       configureHound (true, ModeEntry::RetunePolicy::Preserve);
       if (m_nbmHoundAuto.foxFrequency () > 0) ui->RxFreqSpinBox->setValue (m_nbmHoundAuto.foxFrequency ());
       m_nbmHoundAuto.switchedToHound (period);
-      showStatusMessage (tr ("Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.")
+      showStatusMessage ((m_nbmHoundAuto.foxIsSuperFox ()
+                          ? tr ("SuperFox %1 heard: automatic Hound mode (SuperFox). TX stays off: double-click the Fox to call it.")
+                          : tr ("Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it."))
                          .arg (m_nbmHoundAuto.foxCall ()));
-      LOG_INFO ("Hound automatico: Fox " << m_nbmHoundAuto.foxCall ().toStdString () << " a "
+      LOG_INFO ("Hound automatico: " << (m_nbmHoundAuto.foxIsSuperFox () ? "SuperFox " : "Fox ")
+                << m_nbmHoundAuto.foxCall ().toStdString () << " a "
                 << m_nbmHoundAuto.foxFrequency () << " Hz, passo in Hound");
     }
   else if (HoundAuto::Action::ReturnToNormal == action)
@@ -211,6 +220,7 @@ void MainWindow::nbmHoundAutoApply (HoundAuto::Action action, qint64 period)
           ui->cbHoldTxFreq->setChecked (m_nbmHoundAutoSaved.hold);
           ui->TxFreqSpinBox->setValue (m_nbmHoundAutoSaved.txFreq);
           ui->RxFreqSpinBox->setValue (m_nbmHoundAutoSaved.rxFreq);
+          nbmSuperFoxSetMode (m_nbmHoundAutoSaved.superFox);   // voce 117: SuperFox com'era prima
           m_nbmHoundAutoSaved.saved = false;
         }
       m_nbmHoundAuto.returnedToNormal ();
