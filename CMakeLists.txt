@@ -124,7 +124,14 @@ include_directories (${CMAKE_BINARY_DIR}/generated)
 # di registro diversi, niente aggiornamento automatico, finestra Collaudo con la checklist.
 # Il nome sta in nbm_variant.h, incluso solo dai file che servono (ccache riusa il resto).
 option (NBM_COLLAUDO "Build di collaudo mirato Multi Answer + MAP (installabile accanto)" OFF)
-if (NBM_COLLAUDO)
+# IC8TEM-Claude (voce 135, 10/12): collaudo in aria RX/TX guidato (IC-7300 + microHAM), con nome suo
+# (NBMODES-COLLAUDO-ARIA: ini e cartella dati nuovi anche se c'e' ancora la vecchia build MA-MAP).
+option (NBM_COLLAUDO_ARIA "Build di collaudo in aria RX/TX guidato (installabile accanto)" OFF)
+if (NBM_COLLAUDO_ARIA)
+  set (NBM_APP_NAME "NBMODES-COLLAUDO-ARIA")
+  set (NBM_APP_LABEL "NBMODES-IC8TEM COLLAUDO IN ARIA")
+  set (NBM_COLLAUDO_DEFINE "#define NBM_COLLAUDO 1\n#define NBM_COLLAUDO_ARIA 1")
+elseif (NBM_COLLAUDO)
   set (NBM_APP_NAME "NBMODES-COLLAUDO")
   set (NBM_APP_LABEL "NBMODES-IC8TEM COLLAUDO MA-MAP")
   set (NBM_COLLAUDO_DEFINE "#define NBM_COLLAUDO 1")

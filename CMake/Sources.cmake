@@ -285,6 +285,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmMultiAnswer.cpp
   widgets/NbmBandSchedule.cpp
   widgets/NbmCollaudo.cpp
+  widgets/NbmAirCheckupWindow.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp
   widgets/NbmQo100View.cpp

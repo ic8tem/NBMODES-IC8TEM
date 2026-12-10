@@ -846,9 +846,16 @@ int main(int argc, char *argv[])
       if (nbm_collaudo_first || !multi_settings.settings ()->value ("NBM/CollaudoInit", false).toBool ())
         {
           auto * st = multi_settings.settings ();
+#ifdef NBM_COLLAUDO_ARIA
+          // voce 135: collaudo in aria RX/TX: Multi Answer spento (un QSO alla volta), letture di potenza/ROS/ALC
+          // accese (le valuta il collaudo)
+          st->setValue ("NBM/MultiAnswer/On", false);
+          st->setValue ("Configuration/PWRandSWR", true);
+#else
           st->setValue ("NBM/MultiAnswer/On", true);
           st->setValue ("NBM/MultiAnswer/MaxSlots", 2);
           st->setValue ("NBM/MultiAnswer/Smsg", true);
+#endif
           for (auto const * key : {"NBM/Late/On", "NBM/Late/Decodium", "NBM/Late/Mshv", "NBM/Ft8Activity",
                                    "NBM/Activity/On", "NBM/PskUnderline", "NBM/Rotor/On", "NBM/Upload/Qrz",
                                    "NBM/Upload/ClubLog", "NBM/AS/On", "NBM/Update/Enabled",
