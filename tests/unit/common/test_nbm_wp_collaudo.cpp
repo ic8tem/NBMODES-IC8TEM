@@ -393,6 +393,32 @@ private slots:
     QVERIFY (nbm::huntScore (s, farC, &why) > nbm::huntScore (s, nearC, nullptr));
     QVERIFY (why.contains (QStringLiteral ("9000")));
   }
+
+  // voce 133: «Quando chiamo CQ, rispondi a tutti»: spenta di serie (Caccia come prima); accesa, chi mi chiama gia' a
+  // log sulla banda viene risposto; i CQ degli altri gia' a log restano esclusi
+  void huntAnswerAllCallers ()
+  {
+    nbm::HuntSettings s;
+    QVERIFY (!s.answerAllCallers);
+    nbm::HuntCandidate me;
+    me.call = QStringLiteral ("SP9ABC");
+    me.callsMe = true;
+    me.workedCallBand = true;
+    QCOMPARE (nbm::huntScore (s, me, nullptr), -1);
+    s.answerAllCallers = true;
+    QVERIFY (nbm::huntScore (s, me, nullptr) > 49000);
+    me.callsMe = false;
+    me.newDxcc = true;
+    QCOMPARE (nbm::huntScore (s, me, nullptr), -1);
+    // decisione dei filtri «gia' a log» per la stessa riga
+    wp::WorkedFilters w;
+    w.onBand = true;
+    wp::ReplyFacts f;
+    f.repliesToMyCq = true;
+    f.workedOnBand = true;
+    QVERIFY (wp::answerReply (true, f, w));
+    QVERIFY (!wp::answerReply (false, f, w));
+  }
 };
 
 QTEST_MAIN (TestNbmWpCollaudo)

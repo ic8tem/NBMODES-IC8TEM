@@ -4030,7 +4030,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // nella finestra delle decodifiche. questo non lo voglio»): dopo il QSO delle 11:30 DL5WP era nascosto da «nascondi gia'
   // lavorati». Nei modi meteor scatter un ping decodificato si mostra sempre in Attivita' di banda (gia' lavorato o
   // lavorato oggi resta colorato come tale); valgono ancora l'elenco esclusi e i filtri DXCC/quadrati della casella Filtri
-  ctx.hideB4 = ui->actionHideB4->isChecked() && !nbmIsMsMode ();
+  // IC8TEM-Claude (10/12, voce 133): con «rispondi a tutti» la risposta al mio CQ non e' scartata perche' gia' a log
+  bool const nbmAnswerAll = nbmAnswerAllCaller (decodedtext);
+  ctx.hideB4 = ui->actionHideB4->isChecked() && !nbmIsMsMode () && !nbmAnswerAll;
   ctx.hideEU = ui->actionHideEU->isChecked();
   ctx.hideAS = ui->actionHideAS->isChecked();
   ctx.hideNA = ui->actionHideNA->isChecked();
@@ -4065,7 +4067,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           && !deCall.isEmpty () && !deCall.startsWith ('<')
           && !decodedtext.string ().contains (' ' + m_config.my_callsign () + ' ')
           && !nbmIsLotwUser (deCall)) filtered = true;
-      if (ui->actionHideToday->isChecked() && !(ui->cbBypass->isChecked() || msAll) && !nbmIsMsMode () && (
+      if (ui->actionHideToday->isChecked() && !(ui->cbBypass->isChecked() || msAll) && !nbmIsMsMode () && !nbmAnswerAll && (
             txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
             or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
          filtered = true;
@@ -4074,13 +4076,13 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         ignored = true;
         m_muted = true;
       }
-      if (ui->actionIgnoreToday->isChecked() && (txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
+      if (ui->actionIgnoreToday->isChecked() && !nbmAnswerAll && (txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
           or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
         ignored = true;
         m_muted = true;
       }
   }
-  if (ui->actionIgnoreB4->isChecked() && (pounce or m_auto)) {
+  if (ui->actionIgnoreB4->isChecked() && (pounce or m_auto) && !nbmAnswerAll) {
     QString deCall;
     QString deGrid;
     decodedtext.deCallAndGrid(/*out*/deCall,deGrid);
@@ -19145,7 +19147,9 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   visibilityContext.territory2 = m_config.Territory2();
   visibilityContext.territory3 = m_config.Territory3();
   visibilityContext.territory4 = m_config.Territory4();
-  visibilityContext.hideWorkedBefore = ui->actionHideB4->isChecked();
+  // IC8TEM-Claude (10/12, voce 133): con «rispondi a tutti» la risposta al mio CQ resta anche se gia' a log
+  bool const nbmAnswerAll = nbmAnswerAllCaller (decodedtext);
+  visibilityContext.hideWorkedBefore = ui->actionHideB4->isChecked() && !nbmAnswerAll;
   visibilityContext.hideEurope = ui->actionHideEU->isChecked();
   visibilityContext.hideAsia = ui->actionHideAS->isChecked();
   visibilityContext.hideNorthAmerica = ui->actionHideNA->isChecked();
@@ -19164,7 +19168,7 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
     }
   visibilityContext.myCall = m_config.my_callsign ();
   visibilityContext.isLotwUser = [this] (QString const& call) { return nbmIsLotwUser (call); };
-  visibilityContext.hideWorkedToday = ui->actionHideToday->isChecked();
+  visibilityContext.hideWorkedToday = ui->actionHideToday->isChecked() && !nbmAnswerAll;
   visibilityContext.includeYesterday = m_config.twoDays();
   visibilityContext.txLog = txLog;
   if (visibilityContext.hideWorkedToday) {
