@@ -4086,6 +4086,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           {
             QVector<short> zero (3584, 0);
             m_nbmPing->feed (zero.constData (), 3584, QStringLiteral ("235959"), 30.0);   // chiude l'ultimo periodo
+            // voce 148: dopo la decodifica, ping misurati e Tx2 (rapporto dai ping del DX)
+            QTimer::singleShot (3000, this, [this] {
+                nbmFsk441GenMsgs ();
+                LOG_INFO ("Prova FSK441: dopo i WAV, ping " << m_nbmFskPingMs << " ms " << m_nbmFskPingDb << " dB, Tx2 \""
+                          << ui->tx2->text () << "\" Tx3 \"" << ui->tx3->text () << "\"");
+              });
           }
         // NBM_FSK441_OPEN=<file.wav>: gli stessi passi di File › Apri (on_actionOpen_triggered senza la finestra di scelta)
         auto const open = qEnvironmentVariable ("NBM_FSK441_OPEN");
@@ -5602,6 +5608,20 @@ void MainWindow::nbmEnsurePingDisplay ()
           nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
+          // IC8TEM-Claude (10/12, voce 148): i dB dei ping FSK441 e JT6M stanno su scale diverse (picco del ping /
+          // sincronismo JT6M tagliato a 20): cambiando modo a meta' QSO, se il rapporto non e' ancora partito, si
+          // rimisura coi ping del modo nuovo. Un rapporto gia' inviato resta quello (IARU: non cambia nel QSO)
+          // (revisione: solo se la scala cambia davvero, JT6M <-> gli altri; FSK441 -> MSK144 -> FSK441 la tiene)
+          static QString lastScaleMode;
+          bool const scaleChanged = !lastScaleMode.isEmpty () && ((lastScaleMode == "JT6M") != (mode == "JT6M"));
+          lastScaleMode = mode;
+          if (scaleChanged && m_nbmFskRptSent.isEmpty () && (m_nbmFskPingMs > 0 || m_nbmFskPingDb > -99))
+            {
+              LOG_INFO ("Display MS: " << mode << ", ping misurati nel modo prima (" << m_nbmFskPingMs << " ms "
+                        << m_nbmFskPingDb << " dB) azzerati per il rapporto");
+              m_nbmFskPingMs = 0;
+              m_nbmFskPingDb = -99;
+            }
           // IC8TEM-Claude (8/12, voce 10): Tx1..Tx6 nel formato del modo (FSK441 IARU o MSK144 a 77 bit)
           if (m_mode == "MSK144") genStdMsgs (QString::number (ui->rptSpinBox->value ()));
         });
@@ -5650,12 +5670,19 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFastModeLabel = m_nbmMshv->mode ();
               m_nbmFskLastMs = ms;   // IC8TEM-Claude (8/12, voce 10): durata e forza del ping per il rapporto FSK441
               m_nbmFskLastDb = db;
+              // IC8TEM-Claude (10/12, voce 148): in JT6M la durata ora arriva dalla larghezza del ping di MSHV
+              // (NbmMshvEngine); la riga mediata ("*") non e' un ping misurato e non entra nel rapporto
+              if (tag == QLatin1String ("*"))
+                {
+                  m_nbmFskLastMs = 0;
+                  m_nbmFskLastDb = -99;
+                }
               nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               m_nbmFastModeLabel.clear ();
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
                     << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
-                    << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : ""));   // voce 110
+                    << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : tag == QLatin1String ("*") ? " (media del periodo)" : ""));   // voce 110, 148
         });
       m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
       connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {
@@ -13128,7 +13155,20 @@ int MainWindow::nbmMsTxModeId () const
 void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
 {
   int const id = nbmMsTxModeId ();
-  QByteArray const text = QByteArray (message, 37).trimmed ().toUpper ();
+  QByteArray text = QByteArray (message, 37).trimmed ().toUpper ();
+  // IC8TEM-Claude (10/12, voce 148; foto della voce 146: Tx2 JT6M «IV3KKW IC8TEM +02»): gen6m di MSHV conosce solo
+  // 0-9 A-Z spazio . , / # ? $ e per un altro carattere (il «+» o il «-» di un rapporto scritto a mano) ripete il
+  // codice di quello prima: in aria usciva un carattere sbagliato. Gli altri si tolgono, come nei messaggi generati
+  if (m_nbmPing->msMode () == "JT6M")
+    {
+      QByteArray const ok = nbm::fsk441::clean (QString::fromLatin1 (text)).toLatin1 ();
+      if (ok != text) LOG_INFO ("TX MS JT6M: \"" << text.constData () << "\" -> \"" << ok.constData ()
+                                << "\" (caratteri che JT6M non trasmette tolti)");
+      // revisione: un messaggio fatto solo di caratteri non validi (es. «+++») resterebbe vuoto e gen6m manderebbe
+      // 30 s di spazi; si lascia com'era (come prima della voce 148) e lo si segnala
+      if (ok.isEmpty () && !text.isEmpty ()) LOG_WARN ("TX MS JT6M: \"" << text.constData () << "\" senza caratteri JT6M, lasciato com'era");
+      else text = ok;
+    }
   std::vector<float> w;
   int const n = nbm_ms_txgen_48k (text.constData (), id, w);
   size_t const cap = NBM_FOXWAVE_N;
@@ -13170,7 +13210,9 @@ void MainWindow::nbmFsk441GenMsgs ()
       m_nbmFskPingDb = -99;
       m_nbmFskLogged.clear ();
     }
-  QString const rpt = m_nbmFskRptSent.isEmpty () ? nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb) : m_nbmFskRptSent;
+  // IC8TEM-Claude (10/12, voce 148): in JT6M la forza va sulla scala dei dB di JT6M (strengthDigitJt6m)
+  bool const jt6m = m_nbmPing && m_nbmPing->msMode () == "JT6M";
+  QString const rpt = m_nbmFskRptSent.isEmpty () ? nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb, jt6m) : m_nbmFskRptSent;
   auto const m = nbm::fsk441::messages (m_config.my_callsign (), his, rpt);
   ui->tx1->setText (m.tx[1]);
   ui->tx2->setText (m.tx[2]);
@@ -13244,7 +13286,8 @@ void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const&
   if (!rptRcvd.isEmpty ()) m_rptRcvd = rptRcvd;
   // il rapporto si fissa alla prima TX che lo porta (IARU: non cambia durante il QSO)
   if ((ntx == 2 || ntx == 3) && m_nbmFskRptSent.isEmpty ())
-    m_nbmFskRptSent = nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb);
+    m_nbmFskRptSent = nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb,
+                                           m_nbmPing && m_nbmPing->msMode () == "JT6M");   // voce 148
   nbmFsk441GenMsgs ();
   if (ntx) setTxMsg (ntx);
   LOG_INFO ("FSK441 auto-sequenza: \"" << line << "\" -> " << why << (ntx ? QStringLiteral (" (Tx%1)").arg (ntx) : QString {})

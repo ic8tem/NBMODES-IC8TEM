@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmMshvEngine.hpp"
+#include "NbmJt6mLevel.hpp"
 
 #include <cmath>
 #include <QDateTime>
@@ -90,8 +91,19 @@ namespace nbm
           }
         // IC8TEM-Claude (10/12, voce 110): colonna 8 di FSK441/FSK315 = "p" per un ping corto accettato come parziale
         bool const partial = (mode_ == "FSK441" || mode_ == "FSK315") && at (8) == QLatin1String ("p");
-        Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_,
-                        partial ? QStringLiteral ("p") : QString {});
+        // IC8TEM-Claude (10/12, voce 148, IC8TEM: «voglio prove di miglioramento del jt6m»; ALL.TXT di MSHV del 10/12
+        // 20:05, «R26 R26 DH8BQA IZ8DSX» largo 14.16 s): in JT6M la colonna 2 e' la larghezza del ping in secondi
+        // (decoder6m, width_all: somma dei pezzi sopra soglia del periodo, come la mostra MSHV; con piu' ping separati
+        // risulta piu' lunga del ping singolo, limite noto), non i ms; prima si passava 0 e il rapporto restava «26». La riga mediata ("* N" in
+        // colonna 6, larghezza 0) non e' un ping: va segnata con "*" perche' non entri nel rapporto.
+        int ms = at (2).toInt ();
+        QString tag = partial ? QStringLiteral ("p") : QString {};
+        if (mode_ == "JT6M")
+          {
+            ms = int (std::lround (at (2).toDouble () * 1000.0));
+            if (at (6).startsWith ('*')) tag = QStringLiteral ("*");
+          }
+        Q_EMIT decoded (at (0), at (1).toDouble (), ms, at (3).toInt (), df, msg, picking_, tag);
       }, Qt::QueuedConnection);
     // IC8TEM-Claude (5/12, T3 multimodo): le righe FT8/FT4/FT2 fanno due passi in coda (sotto-decoder -> DecoderMs
     // nel thread principale -> qui), la fine del periodo uno solo. Con il thread principale occupato la fine
@@ -188,6 +200,7 @@ namespace nbm
     if (!dec_ || mode_.isEmpty () || m.isEmpty () || n < 12000) return;
     if (m == "MSK144" || m == "MSKMS" || m == "FT8" || m == "FT4" || m == "FT2") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
+    if (m == "JT6M") jt6m::normalize (buf_);   // IC8TEM-Claude (10/12, voce 148): livello fisso (NbmJt6mLevel.hpp)
     picking_ = false;
     busy_ = true;
     ++gen_;   // una richiesta nuova sostituisce quella che aspettava ancora il thread
@@ -253,6 +266,9 @@ namespace nbm
     int const a = std::max (0, int (t0 * 12000)), b = std::min (n, int (t1 * 12000));
     if (b - a < 2400) return;
     buf_ = resample12kTo11025 (x + a, b - a);
+    // voce 148 (revisione): la finestra del clic e' quasi tutta ping: il rumore si misura su tutto il periodo (12 kHz,
+    // il ricampionamento a 11025 Hz lo cambia di poco)
+    if (mode_ == "JT6M") jt6m::normalize (buf_, jt6m::noiseRms (x, size_t (n)));
     picking_ = true;
     // Left=1 Right=3, t_istart = inizio della zona in campioni a 11025 Hz
     // IC8TEM-Claude (5/12, T3): buf_ cambia, una decodifica del periodo in attesa viene sostituita da questa

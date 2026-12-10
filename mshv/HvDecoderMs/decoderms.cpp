@@ -2126,7 +2126,9 @@ void DecoderMs::dtrim(int *dat,int count)
         for (int n = 0; n<nz; n++)
         {//do n=1,nz
             //k=k+1
-            int x=dat[k];
+            // IC8TEM-Claude (10/12, voce 148, revisione): in double; con l'audio JT6M al livello fisso di NbmJt6mLevel.hpp
+            // (rumore 1.5e5) x*x fra int andava in overflow e dtrim azzerava il primo secondo del periodo
+            double x=dat[k];
             sq=sq + x*x;
             k++;
         }

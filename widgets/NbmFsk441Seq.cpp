@@ -75,10 +75,24 @@ namespace nbm
       return 9;
     }
 
-    QString report (int maxPingMs, int maxPingDb)
+    // IC8TEM-Claude (10/12, voce 148, IC8TEM: «jt6m rapporti come fsk441»): in JT6M il dB della riga di MSHV
+    // (decoder6m.cpp) e' il segnale di sincronismo sul rumore mediato fra i pezzi del ping, con l'audio portato al
+    // livello fisso di NbmJt6mLevel.hpp: stessa scala di MSHV (ALL.TXT del 10/12: righe vere 0-44 dB, tipiche 5-15).
+    // Con le soglie FSK441 7/15/23 i ping JT6M tipici davano quasi sempre 6-7. MSHV non fa il rapporto JT6M; per FSK441
+    // il suo rapporto automatico (decoderms.cpp, «S-unit Hanbook 7.00» di LZ2HV) usa 5/11/15 dB: si usano quelle
+    int strengthDigitJt6m (int pingDb)
+    {
+      if (pingDb < 5) return 6;
+      if (pingDb < 11) return 7;
+      if (pingDb < 15) return 8;
+      return 9;
+    }
+
+    QString report (int maxPingMs, int maxPingDb, bool jt6m)
     {
       if (maxPingMs <= 0) return QStringLiteral ("26");
-      return QString::number (durationDigit (maxPingMs)) + QString::number (strengthDigit (maxPingDb));
+      return QString::number (durationDigit (maxPingMs))
+        + QString::number (jt6m ? strengthDigitJt6m (maxPingDb) : strengthDigit (maxPingDb));
     }
 
     QString baseCall (QString const& call)
