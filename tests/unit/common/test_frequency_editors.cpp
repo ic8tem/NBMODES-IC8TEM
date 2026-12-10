@@ -123,6 +123,10 @@ class TestFrequencyEditors
   Q_OBJECT
 
 private Q_SLOTS:
+  // IC8TEM-Claude (9/12, voce 103): le voci digitate usano il punto decimale; con la lingua italiana di
+  // Windows (virgola) i campi frequenza le rifiutano. Si prova con la lingua C, come nella CI.
+  void initTestCase () {QLocale::setDefault (QLocale::c ());}
+
   void japanese_region_editor_preserves_key ()
   {
     QTranslator translator;

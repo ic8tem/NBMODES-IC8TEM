@@ -487,6 +487,12 @@ add_test (NAME test_mainwindow_compact_controls_scaled COMMAND test_mainwindow_c
 set_tests_properties (test_mainwindow_compact_controls_scaled PROPERTIES
   ENVIRONMENT "QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.5"
 )
+# IC8TEM-Claude (9/12, voce 103): in offscreen Qt non trova caratteri senza la cartella di Windows, e le
+# larghezze di pulsanti e righe risultano false (con lo schermo vero la variabile non ha effetto)
+if (WIN32)
+  set_property (TEST test_mainwindow_compact_controls test_mainwindow_compact_controls_scaled test_displaytext
+    APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+endif ()
 
 qt5_add_translation (test_l10n_QM_FILES
   l10n/wsjtx_hu.ts

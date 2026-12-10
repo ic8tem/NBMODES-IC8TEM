@@ -1033,7 +1033,9 @@ bool OperatingBandApplicationTestController::modalObservation ()
         queued = window_->m_modeEntries.active () && window_->m_mode == "Echo";
         window_->m_rigErrorMessageBox.done (0);
       });
-      window_->rigFailure ("Operating-band integration test: injected radio fault during mode setup.");
+      // IC8TEM-Claude (9/12, voce 103): rigFailure() non apre piu' la finestra bloccante (voce 31: riquadro e
+      // nuovo tentativo ogni 5 s); qui serve un ciclo modale durante l'impostazione del modo, aperto a mano.
+      window_->m_rigErrorMessageBox.exec ();
     });
   {
     QScopedValueRollback<bool> error {window_->m_first_error, false};
