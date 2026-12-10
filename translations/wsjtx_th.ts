@@ -112,7 +112,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
         <source>on days</source>
-        <translation type="unfinished"></translation>
+        <translation>ในวัน</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
@@ -123,7 +123,7 @@
         <location filename="../widgets/activeStations.ui" line="214"/>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือก…</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
@@ -148,22 +148,22 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 วัน</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 วัน</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="274"/>
         <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
-        <translation type="unfinished"></translation>
+        <translation>วัน (UTC) ที่ QSO นับเป็นติดต่อแล้ว: %1 คลิกเพื่อเปลี่ยน</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="286"/>
         <source>No days chosen: every QSO counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือกวัน: ทุก QSO นับ</translation>
     </message>
 </context>
 <context>
@@ -377,7 +377,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -454,42 +454,42 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake None</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake Hardware</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake Default</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation type="unfinished"></translation>
+        <translation>, บังคับ RTS สูง</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation type="unfinished"></translation>
+        <translation>, บังคับ RTS ต่ำ</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
         <source>, 2 stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>, 2 สต็อปบิต</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="144"/>
         <source>, 1 stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>, 1 สต็อปบิต</translation>
     </message>
 </context>
 <context>
@@ -531,23 +531,23 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่ง QSO ไป Wavelog ไม่ได้</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog ส่งการตอบอัปโหลด API v2 ที่ไม่คาดคิด</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog ปฏิเสธการอัปโหลด QSO</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP สถานะ %1 ไม่มีสรุปการนำเข้า ADIF ที่ถูกต้อง</translation>
     </message>
 </context>
 <context>
@@ -565,51 +565,51 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งสถานะวิทยุสดไป Wavelog ไม่ได้</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP สถานะ %1 ไม่มีการตอบสถานะวิทยุที่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ Wavelog API v2</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น wl2_ ต้องใช้ Wavelog 3.1.0 ขึ้นไป</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น Wavelog API v2 ไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็นถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>การตอบโทเค็น Wavelog API v2 ใช้ไม่ได้</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น Wavelog API v2 ขาดสโคปที่จำเป็น</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สโคปที่ต้องใช้: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="916"/>
@@ -623,37 +623,37 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น Wavelog API v2 มีสโคปรายงานวิทยุสดที่ต้องการ</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>การตอบสถานี Wavelog API v2 ใช้ไม่ได้</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบโทเค็น Wavelog API v2 โปรไฟล์สถานี และการอัปโหลด QSO ทดลองแล้ว</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>การทดลอง QSO API v2 ถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น API ใช้โปรไฟล์สถานีที่กำหนดไม่ได้</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>การอัปโหลดทดลอง Wavelog API v2 ถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>การตอบทดลอง Wavelog API v2 ใช้ไม่ได้</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
@@ -668,7 +668,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>คีย์ API เขียนได้สำหรับรายงานวิทยุสด</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
@@ -678,7 +678,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้างคีย์ API อ่าน/เขียนก่อนเปิดการอัปโหลด</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
@@ -759,7 +759,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> ไม่มี HTTPS; เชื่อมต่อผ่าน HTTP</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
@@ -880,6 +880,54 @@
     <message>
         <location filename="../Configuration.cpp" line="1625"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>เปิดแหล่งประวัติเพื่อดูรายงานการสแกนเต็มและรายละเอียดการวินิจฉัย</translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>ละติจูด:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>ลองจิจูด:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>ภาษา (ต้องรีสตาร์ท):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท WSJT-X</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>YYYYMMDDHHMMSS</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>การกรองสมุดบันทึก</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>ใช้สัญญาณเรียกขานปัจจุบัน</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>นับเฉพาะการติดต่อตั้งแต่วันที่/เวลา UTC นี้เป็นติดต่อแล้ว (ว่าง = ทั้งบันทึก)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>กรองสมุดบันทึกตั้งแต่วันที่/เวลา (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -902,7 +950,7 @@
         <location filename="../Configuration.cpp" line="2773"/>
         <location filename="../Configuration.cpp" line="5611"/>
         <source>Find CAT settings</source>
-        <translation type="unfinished"></translation>
+        <translation>หาการตั้งค่า CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2774"/>
@@ -912,12 +960,12 @@
     <message>
         <location filename="../Configuration.cpp" line="2801"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>ค่าเริ่มต้นของระบบ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>อังกฤษ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2881"/>
@@ -1082,22 +1130,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2953"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ footswitch</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2955"/>
         <source>Footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต footswitch</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2956"/>
         <source>Footswitch input line</source>
-        <translation type="unfinished"></translation>
+        <translation>สายอินพุต footswitch</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2957"/>
@@ -1117,12 +1165,12 @@
     <message>
         <location filename="../Configuration.cpp" line="2965"/>
         <source>Browse suggestions...</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกดูคำแนะนำ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2966"/>
         <source>Dismiss</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2976"/>
@@ -1202,17 +1250,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2992"/>
         <source>Manage worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>จัดการแหล่งประวัติการติดต่อ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2993"/>
         <source>Worked-before history loading status</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานะการโหลดประวัติการติดต่อ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2994"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation type="unfinished"></translation>
+        <translation>ผลสแกนล่าสุด เปิดแหล่งประวัติเพื่อดูพาธแหล่งและรายละเอียดข้อผิดพลาด</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3332"/>
@@ -1237,7 +1285,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3596"/>
         <source>Add suggested frequencies ...</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มความถี่ที่แนะนำ ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3601"/>
@@ -1262,7 +1310,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3634"/>
         <source>Bands shown</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่านที่แสดง</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3636"/>
@@ -1277,22 +1325,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3658"/>
         <source>Show all the bands</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงทุกย่าน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3697"/>
         <source>Automatic (small below 1600x900)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ (เล็กเมื่อต่ำกว่า 1600x900)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3698"/>
         <source>Small screen (e.g. 1440x900, 1366x768)</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าจอเล็ก (เช่น 1440x900, 1366x768)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3699"/>
         <source>Normal screen</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าจอปกติ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3700"/>
@@ -1302,13 +1350,13 @@
     <message>
         <location filename="../Configuration.cpp" line="3701"/>
         <source>Screen (at next start):</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าจอ (เมื่อเริ่มครั้งถัดไป):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3712"/>
         <location filename="../Configuration.cpp" line="3732"/>
         <source>never</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่เคย</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3713"/>
@@ -1318,12 +1366,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3714"/>
         <source>Repeats without answer:</source>
-        <translation type="unfinished"></translation>
+        <translation>ทำซ้ำโดยไม่มีการตอบ:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3721"/>
         <source>then CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>แล้ว CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3722"/>
@@ -1333,7 +1381,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3731"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> นาที</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3733"/>
@@ -1343,12 +1391,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3734"/>
         <source>MS: give up after:</source>
-        <translation type="unfinished"></translation>
+        <translation>MS: เลิกหลังจาก:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3753"/>
         <source>or since</source>
-        <translation type="unfinished"></translation>
+        <translation>หรือตั้งแต่</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3754"/>
@@ -1358,12 +1406,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3768"/>
         <source>Logbook filtering</source>
-        <translation type="unfinished"></translation>
+        <translation>การกรองสมุดบันทึก</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3770"/>
         <source>Use current callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้สัญญาณเรียกขานปัจจุบัน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3771"/>
@@ -1373,47 +1421,47 @@
     <message>
         <location filename="../Configuration.cpp" line="3774"/>
         <source>YYYYMMDDHHMMSS</source>
-        <translation type="unfinished"></translation>
+        <translation>YYYYMMDDHHMMSS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3777"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
-        <translation type="unfinished"></translation>
+        <translation>นับเฉพาะการติดต่อตั้งแต่วันที่/เวลา UTC นี้เป็นติดต่อแล้ว (ว่าง = ทั้งบันทึก)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3781"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
-        <translation type="unfinished"></translation>
+        <translation>กรองสมุดบันทึกตั้งแต่วันที่/เวลา (YYYYMMDDHHMMSS)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3826"/>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>การแจ้งเตือน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3828"/>
         <source>Alert sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียงแจ้งเตือน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3829"/>
         <source>Log and LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกและ LoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3835"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>เคยติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3840"/>
         <source>Rescan the ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>สแกนบันทึก ADIF ใหม่</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3841"/>
         <source>LoTW user if uploaded within:</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ใช้ LoTW ถ้าอัปโหลดภายใน:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3882"/>
@@ -1428,12 +1476,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3891"/>
         <source>NBMODES colors (light themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>สี NBMODES (ธีมสว่าง)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3894"/>
         <source>NBMODES colors (dark themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>สี NBMODES (ธีมมืด)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3898"/>
@@ -1498,7 +1546,7 @@
     <message>
         <location filename="../Configuration.cpp" line="5094"/>
         <source>TCI server:</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ TCI:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5095"/>
@@ -1540,22 +1588,22 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5348"/>
         <source>Invalid station coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>พิกัดสถานีไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5349"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>ละติจูดต้องอยู่ระหว่าง -90 ถึง +90 องศา และลองจิจูดระหว่าง -180 ถึง +180 องศา</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5371"/>
         <source>Inconsistent station location</source>
-        <translation type="unfinished"></translation>
+        <translation>ตำแหน่งสถานีไม่สอดคล้องกัน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5372"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation type="unfinished"></translation>
+        <translation>ละติจูดและลองจิจูดต้องอยู่ในตัวระบุตำแหน่ง My Grid</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5381"/>
@@ -1581,12 +1629,12 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5418"/>
         <source>Invalid footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต footswitch ไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5419"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกพอร์ตอนุกรมสำหรับ footswitch ที่ไม่ได้ใช้กับ CAT หรือ PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5428"/>
@@ -1612,29 +1660,31 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5506"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
-        <translation type="unfinished"></translation>
+        <translation>การค้นหาอัตโนมัติใช้ได้เฉพาะวิทยุที่ Hamlib ควบคุมผ่านพอร์ตอนุกรม (COM)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5550"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีพอร์ตอนุกรมให้ลอง: เชื่อมต่อวิทยุและเลือกพอร์ต CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5556"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+ไม่ลองพอร์ต PTT %1 วิทยุจึงส่งไม่ได้</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5563"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุไม่ตอบบน %1 ลองพอร์ตอนุกรมอื่นไหม?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5564"/>
         <source>Try the serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>ลองพอร์ตอนุกรมไหม?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
@@ -1646,7 +1696,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5580"/>
         <source>Search the CAT settings automatically?</source>
-        <translation type="unfinished"></translation>
+        <translation>ค้นหาการตั้งค่า CAT อัตโนมัติไหม?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5581"/>
@@ -1656,29 +1706,30 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5610"/>
         <source>Searching the CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังค้นหาการตั้งค่า CAT...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5610"/>
         <location filename="../Configuration.cpp" line="5619"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>หยุด</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5629"/>
         <source>Stopping after the current try...</source>
-        <translation type="unfinished"></translation>
+        <translation>หยุดหลังการลองปัจจุบัน...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5652"/>
         <source>Try %1 of %2:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>ลองครั้งที่ %1 จาก %2:
+%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5682"/>
         <source>The radio answered.</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุตอบกลับแล้ว</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5683"/>
@@ -1688,7 +1739,12 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
 Frequency read from the radio: %2 MHz
 
 Apply them?</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าที่ใช้ได้:
+%1
+
+ความถี่ที่อ่านจากวิทยุ: %2 MHz
+
+ใช้การตั้งค่าเหล่านี้หรือไม่?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5715"/>
@@ -1705,7 +1761,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="5721"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุไม่ตอบกับการตั้งค่า %1 แบบที่ลอง</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6411"/>
@@ -1725,7 +1781,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6440"/>
         <source>Worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่งประวัติการติดต่อ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6449"/>
@@ -1735,43 +1791,43 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6456"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก WSJT-X (QSO ใหม่บันทึกที่นี่):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6461"/>
         <location filename="../Configuration.cpp" line="6719"/>
         <source>Writable WSJT-X ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก ADIF ของ WSJT-X ที่เขียนได้</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6465"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดโฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6468"/>
         <source>Open writable log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดโฟลเดอร์บันทึกที่เขียนได้</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6475"/>
         <source>Change &amp;log...</source>
-        <translation type="unfinished"></translation>
+        <translation>เปลี่ยนบันทึก(&amp;L)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6476"/>
         <source>Default log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6479"/>
         <source>Choose a different writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกไฟล์บันทึก ADIF ที่เขียนได้ไฟล์อื่น</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6480"/>
         <source>Use the default writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ไฟล์บันทึก ADIF ที่เขียนได้เริ่มต้น</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6491"/>
@@ -1781,27 +1837,27 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6493"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับไปที่ nbmodes_log.adi ในไดเรกทอรีบันทึก</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6497"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่ง&amp;ประวัติ ADIF เพิ่มเติม (อ่านอย่างเดียว):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6502"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่งประวัติ ADIF แบบอ่านอย่างเดียวเพิ่มเติม</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6503"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
-        <translation type="unfinished"></translation>
+        <translation>ชนิดแหล่ง พาธเต็ม และขอบเขตโฟลเดอร์ การลบแหล่งไม่ลบไฟล์ของมัน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6513"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6513"/>
@@ -1811,32 +1867,32 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6516"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>รวมโฟลเดอร์ย่อย</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6516"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะโฟลเดอร์นี้</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6527"/>
         <source>Same file as primary log</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์เดียวกับบันทึกหลัก</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6562"/>
         <source>Include &amp;subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>รวมโฟลเดอร์ย่อย(&amp;S)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6564"/>
         <source>Include subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>รวมโฟลเดอร์ย่อย</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6565"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>รวมไฟล์ ADIF ในโฟลเดอร์ใต้โฟลเดอร์ที่เลือกด้วย</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6569"/>
@@ -1846,94 +1902,94 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6573"/>
         <source>Add &amp;files...</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มไฟล์(&amp;F)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6574"/>
         <source>Add f&amp;older...</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มโฟลเดอร์(&amp;O)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6575"/>
         <source>&amp;Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบออก(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6576"/>
         <source>Open fol&amp;der</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดโฟลเดอร์(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6581"/>
         <source>Add read-only ADIF history files</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มไฟล์ประวัติ ADIF แบบอ่านอย่างเดียว</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6582"/>
         <location filename="../Configuration.cpp" line="6639"/>
         <source>Add read-only ADIF history folder</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มโฟลเดอร์ประวัติ ADIF แบบอ่านอย่างเดียว</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6583"/>
         <source>Remove selected history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบแหล่งประวัติที่เลือก</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6584"/>
         <source>Open selected history source folder</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดโฟลเดอร์แหล่งประวัติที่เลือก</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
         <source>Add read-only ADIF history</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มประวัติ ADIF แบบอ่านอย่างเดียว</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6625"/>
         <location filename="../Configuration.cpp" line="6721"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์ ADIF (*.adi *.adif);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6633"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้ามไฟล์ที่เลือกแล้วและบันทึก WSJT-X ที่เขียนได้</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6666"/>
         <source>This folder is already selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกโฟลเดอร์นี้แล้ว</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6671"/>
         <source>Removed from this selection. The files have not been deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบออกจากการเลือกนี้แล้ว ไม่ได้ลบไฟล์</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6685"/>
         <source>Last scan of saved sources:</source>
-        <translation type="unfinished"></translation>
+        <translation>การสแกนแหล่งที่บันทึกล่าสุด:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6692"/>
         <source>Worked-before scan result and source errors</source>
-        <translation type="unfinished"></translation>
+        <translation>ผลสแกนประวัติการติดต่อและข้อผิดพลาดของแหล่ง</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6695"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้สแกนประวัติการติดต่อ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6701"/>
         <source>Rescan saved sources</source>
-        <translation type="unfinished"></translation>
+        <translation>สแกนแหล่งที่บันทึกใหม่</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6705"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>สแกนแหล่งที่บันทึกอยู่ตอนนี้ การเปลี่ยนแหล่งของกล่องนี้มีผลหลังกดตกลงในการตั้งค่า</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6712"/>
@@ -1998,7 +2054,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7237"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเตรียมโหมดวิทยุ คลิกยกเลิกการทดสอบ PTT เพื่อยกเลิก</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7240"/>
@@ -2008,7 +2064,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7253"/>
         <source>Cancel PTT test</source>
-        <translation type="unfinished"></translation>
+        <translation>ยกเลิกการทดสอบ PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7253"/>
@@ -2023,12 +2079,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7284"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>ยกเลิกการทดสอบ PTT เพราะวิทยุไม่พร้อมส่งอีกต่อไป</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7391"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>พิกัดที่แม่นยำที่ผู้ใช้ป้อน; ใช้คำนวณทางดาราศาสตร์</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7392"/>
@@ -2038,12 +2094,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7393"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>ละติจูดของสถานีบ้านเป็นองศาทศนิยม เหนือเป็นบวก ใต้เป็นลบ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7394"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>ลองจิจูดของสถานีบ้านเป็นองศาทศนิยม ตะวันออกเป็นบวก ตะวันตกเป็นลบ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7647"/>
@@ -2085,38 +2141,39 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7744"/>
         <source>Invalid frequency: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ไม่ถูกต้อง: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7746"/>
         <source>Unknown region: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ภูมิภาคที่ไม่รู้จัก: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7755"/>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7757"/>
         <source>Unknown mode: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมดที่ไม่รู้จัก: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7760"/>
         <source>Invalid dates: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>วันที่ไม่ถูกต้อง: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7761"/>
         <source>Some working frequencies were skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้ามบางความถี่ทำงาน</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7762"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้า %1 จาก %2 รายการ ข้าม %3:
+%4</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7769"/>
@@ -2178,7 +2235,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7896"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>มีความถี่ที่แนะนำ เลือกอันที่ต้องการเพิ่มโดยไม่รีเซ็ตรายการของคุณ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7965"/>
@@ -2203,7 +2260,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8642"/>
         <source>PTT test canceled because TX inhibit is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>ยกเลิกการทดสอบ PTT เพราะ TX inhibit ทำงานอยู่</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8710"/>
@@ -2230,6 +2287,58 @@ Reverted Hamlib will be used after restart</source>
         <source>Not found</source>
         <comment>audio device missing</comment>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2793"/>
+        <source>Allow NBMODES to adjust AGC</source>
+        <translation>อนุญาตให้ NBMODES ปรับ AGC</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2795"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>ละติจูด:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>ลองจิจูด:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>ภาษา (ต้องรีสตาร์ท):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท WSJT-X</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>ทุกย่าน</translation>
+    </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>เปิดแหล่งประวัติเพื่อดูรายงานการสแกนเต็มและรายละเอียดการวินิจฉัย</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>ทำซ้ำ แล้ว CQ:</translation>
+    </message>
+    <message>
+        <source>QO-100</source>
+        <translation>QO-100</translation>
     </message>
 </context>
 <context>
@@ -2331,7 +2440,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
 </context>
 <context>
@@ -2457,52 +2566,52 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>คำนำหน้าใหม่</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="449"/>
         <source>New DXCC in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC ใหม่ในกลุ่มย่าน</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="450"/>
         <source>New Grid in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>กริดใหม่ในกลุ่มย่าน</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="451"/>
         <source>New Call in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานใหม่ในกลุ่มย่าน</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการ (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="454"/>
         <source>Uncertain decode</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัสไม่แน่ใจ</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>รัฐใหม่</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>รัฐใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>คำนำหน้าใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
@@ -2620,7 +2729,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ละรายการสารบัญที่ไม่ถูกต้อง: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2751,12 +2860,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="56"/>
         <source>Cabrillo log for the ARRL EME contest</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก Cabrillo สำหรับคอนเทสต์ ARRL EME</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="71"/>
         <source>Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
@@ -2766,42 +2875,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
         <source>Add file…</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มไฟล์…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="79"/>
         <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มบันทึก ADIF อื่น เช่น จากพีซีเครื่องอื่นของสถานี อ่านอย่างเดียว</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="82"/>
         <source>Add WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มบันทึกของ WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="83"/>
         <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มบันทึก ADIF ของ WSJT-X เอง (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="86"/>
         <source>Only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่านอย่างเดียว</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="92"/>
         <source>Contest days</source>
-        <translation type="unfinished"></translation>
+        <translation>วันแข่งขัน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="100"/>
         <source>No days chosen: nothing to export.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือกวัน: ไม่มีอะไรให้ส่งออก</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="115"/>
         <source>Leave out QSOs made on the other band group&apos;s weekend</source>
-        <translation type="unfinished"></translation>
+        <translation>ละ QSO ที่ทำในสุดสัปดาห์ของกลุ่มย่านอื่น</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
@@ -2811,7 +2920,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
         <source>Missing grids</source>
-        <translation type="unfinished"></translation>
+        <translation>กริดที่ขาด</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
@@ -2821,32 +2930,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
         <source>Entry</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="132"/>
         <source>Single operator</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ปฏิบัติงานคนเดียว</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="133"/>
         <source>Multioperator</source>
-        <translation type="unfinished"></translation>
+        <translation>Multioperator</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="137"/>
         <source>Operators</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ปฏิบัติงาน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>ตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>ARRL section (US and Canada), else DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่วน ARRL (US และ Canada) ไม่เช่นนั้น DX</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
@@ -2856,192 +2965,192 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>ที่อยู่</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="151"/>
         <source>City</source>
-        <translation type="unfinished"></translation>
+        <translation>เมือง</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="152"/>
         <source>State/Province</source>
-        <translation type="unfinished"></translation>
+        <translation>รัฐ/จังหวัด</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="153"/>
         <source>Postcode</source>
-        <translation type="unfinished"></translation>
+        <translation>รหัสไปรษณีย์</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="154"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>ประเทศ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation type="unfinished"></translation>
+        <translation>อีเมล</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>For ARRL&apos;s replies</source>
-        <translation type="unfinished"></translation>
+        <translation>สำหรับการตอบของ ARRL</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="171"/>
         <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปโหลดที่ contests.arrl.org/arrlemescoresubmission.php</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="174"/>
         <source>Save…</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="177"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="277"/>
         <source>ADIF log for the Cabrillo entry (only read)</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก ADIF สำหรับ Cabrillo (อ่านอย่างเดียว)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="278"/>
         <source>ADIF log (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก ADIF (*.adi *.adif);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="321"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่าน %1 ไม่ได้: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="351"/>
         <source>no QSOs logged yet</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่มี QSO ที่บันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="356"/>
         <source>cannot read it</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่านไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="365"/>
         <source>%1 QSOs, %2 on the days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO, %2 ในวันนั้น</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="367"/>
         <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 ไม่มีวันที่ใช้งานได้ (ไม่นับ)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="382"/>
         <source>No log chosen - add one.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือกบันทึก - เพิ่มหนึ่งรายการ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="391"/>
         <source>WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกของ WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="392"/>
         <source>in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ใน %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="400"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบออก</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือก…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 วัน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 วัน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="440"/>
         <source>(choose the contest days)</source>
-        <translation type="unfinished"></translation>
+        <translation>(เลือกวันแข่งขัน)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="469"/>
         <source>No log chosen - add one above.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือกบันทึก - เพิ่มด้านบน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call ว่างเปล่า (การตั้งค่า, ทั่วไป)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>My Grid ว่างหรือไม่ใช่กริด (การตั้งค่า, ทั่วไป)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
         <source>Choose the contest days first.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกวันแข่งขันก่อน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="477"/>
         <source>Not a Saturday or Sunday: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ใช่วันเสาร์หรืออาทิตย์: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="479"/>
         <source>No EME QSOs on these days, bands and modes.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี QSO EME ในวัน ย่าน และโหมดเหล่านี้</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="485"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ละ QSO %1 รายการในสุดสัปดาห์ของกลุ่มย่านอื่น: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="486"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 รายการในสุดสัปดาห์ของกลุ่มย่านอื่น - ตรวจสอบ: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="494"/>
         <source>%1 QSO(s) need a grid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 รายการต้องมีกริด: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="498"/>
         <source>%1 QSO(s) without a time left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 รายการไม่มีเวลาถูกละ: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกเป็น %1 ไม่ใช่ My Call %2 - ตรวจสอบ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกจาก %1 ไม่ใช่ My Grid %2 - ตรวจสอบ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
         <source>Some QSOs have no own grid: cannot be saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>บาง QSO ไม่มีกริดของตัวเอง: บันทึกไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
@@ -3051,129 +3160,129 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>รวม</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="541"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="543"/>
         <source>Claimed score %1 x %2 = %3</source>
-        <translation type="unfinished"></translation>
+        <translation>คะแนนที่อ้าง %1 x %2 = %3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="559"/>
         <source>both groups equally</source>
-        <translation type="unfinished"></translation>
+        <translation>ทั้งสองกลุ่มเท่ากัน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="560"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>no QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>Weekend %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>สุดสัปดาห์ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="563"/>
         <source>Weekends: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สุดสัปดาห์: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="567"/>
         <source>%1 dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ้ำ %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="568"/>
         <source>%1 in two logs</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ในสองบันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="569"/>
         <source>%1 satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>ดาวเทียม %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="570"/>
         <source>%1 not EME (PROP_MODE)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ไม่ใช่ EME (PROP_MODE)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="571"/>
         <source>%1 in unticked modes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ในโหมดที่ไม่ได้ติ๊ก</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="572"/>
         <source>Left out: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>ละไว้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="577"/>
         <source>Dupes (worked before on the band from the same grid): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ้ำ (ติดต่อแล้วบนย่านจากกริดเดียวกัน): %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="586"/>
         <source>Also in the logs as operator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>อยู่ในบันทึกเป็นผู้ปฏิบัติงานด้วย: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="604"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="617"/>
         <source>untick any that weren&apos;t EME</source>
-        <translation type="unfinished"></translation>
+        <translation>เอาติ๊กออกอันที่ไม่ใช่ EME</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="635"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่านความถี่</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="665"/>
         <source>logs disagree: %1 or %2</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกไม่ตรงกัน: %1 หรือ %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="670"/>
         <source>%1: already counted - retype if it was another grid</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: นับแล้ว - พิมพ์ใหม่ถ้าเป็นกริดอื่น</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="675"/>
         <source>entered</source>
-        <translation type="unfinished"></translation>
+        <translation>ป้อนแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="680"/>
         <source>%1 from another QSO - check</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 จาก QSO อื่น - ตรวจสอบ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="683"/>
         <source>needed</source>
-        <translation type="unfinished"></translation>
+        <translation>ที่ต้องการ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="781"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก Cabrillo</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
@@ -3183,33 +3292,34 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียน "%1" ไม่ได้: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
         <source>Save Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกล็อก Cabrillo</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="811"/>
         <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก Cabrillo (*.log *.cbr);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="814"/>
         <source>Saved %1 QSOs (claimed score %2) to
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก %1 QSO (คะแนนที่อ้าง %2) ไปที่
+%3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="819"/>
         <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด %1 รายการที่คุณพิมพ์อยู่ในไฟล์ Cabrillo เท่านั้น: บันทึก ADIF ไม่เปลี่ยน</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="821"/>
         <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปโหลดที่ contests.arrl.org/arrlemescoresubmission.php</translation>
     </message>
 </context>
 <context>
@@ -3634,12 +3744,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>การกำหนดค่าจับภาพ JTTY สังเคราะห์ไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>การจับภาพ JTTY แบบเร่งต้องใช้ขอบเขตเสียงที่คาดไว้</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
@@ -3708,17 +3818,17 @@ Error: %2 - %3</source>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch: เปิด %1 ไม่ได้: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch: ข้อผิดพลาดพอร์ต: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch: %1 อ่านสายอินพุตไม่ได้: %2</translation>
     </message>
 </context>
 <context>
@@ -4417,118 +4527,118 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
         <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: ผู้ใช้และรหัสผ่านต้องเป็น ASCII 1-16 ตัวอักษร</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
         <source>Icom LAN: disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: ตัดการเชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
         <source>Icom LAN: unknown address %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: ไม่รู้จักแอดเดรส %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
         <source>Icom LAN: cannot open UDP sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: เปิดซ็อกเก็ต UDP ไม่ได้</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
         <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: กำลังเชื่อมต่อ %1 พอร์ต %2/%3/%4</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
         <source>Icom LAN: %1 - retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - ลองใหม่</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="472"/>
         <source>Icom LAN: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
         <source>Icom LAN: %1 - login</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - เข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
         <source>stream closed by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>สตรีมถูกปิดโดยวิทยุ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
         <source>the radio rejected user or password</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุปฏิเสธผู้ใช้หรือรหัสผ่าน</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
         <source>token renewal rejected</source>
-        <translation type="unfinished"></translation>
+        <translation>การต่ออายุโทเค็นถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
         <source>Icom LAN: %1 - opening CI-V and audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - กำลังเปิด CI-V และเสียง</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
         <source>the radio released the streams (another client?)</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุปล่อยสตรีม (ไคลเอนต์อื่น?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
         <source>authentication failed</source>
-        <translation type="unfinished"></translation>
+        <translation>การยืนยันตัวตนล้มเหลว</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
         <source>the radio ended the session</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุจบเซสชัน</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
         <source>Icom LAN: %1 - radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - วิทยุ %2</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
         <source>Icom LAN: connected to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: เชื่อมต่อกับ %1 แล้ว</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
         <source>Icom LAN: connected to %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: เชื่อมต่อกับ %1 (%2) แล้ว</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
         <location filename="../Audio/NbmIcomLan.cpp" line="975"/>
         <source>no answer from the radio (address, port, Network Control ON?)</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุไม่ตอบ (แอดเดรส พอร์ต Network Control ON?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
         <source>no stream grant (radio busy with another client?)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้รับสิทธิ์สตรีม (วิทยุไม่ว่างกับไคลเอนต์อื่น?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
         <source>CI-V/audio streams did not open</source>
-        <translation type="unfinished"></translation>
+        <translation>สตรีม CI-V/เสียงไม่เปิด</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
         <source>the radio stopped answering</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุหยุดตอบ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
         <source>session token expired</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็นเซสชันหมดอายุ</translation>
     </message>
 </context>
 <context>
@@ -4536,7 +4646,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
         <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: เขียนแอดเดรสของวิทยุในการตั้งค่า &gt; วิทยุ &gt; เซิร์ฟเวอร์เครือข่าย</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
@@ -4546,32 +4656,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
         <source>Icom LAN: no connection to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: ไม่มีการเชื่อมต่อกับ %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
         <source>Icom LAN: the radio is not connected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: วิทยุไม่ได้เชื่อมต่อ (%1)</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
         <source>Icom LAN: the radio did not answer the CI-V command %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: วิทยุไม่ตอบคำสั่ง CI-V %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
         <source>Icom LAN: unexpected frequency reply %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: การตอบความถี่ที่ไม่คาดคิด %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: วิทยุปฏิเสธความถี่ %1 Hz</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: วิทยุปฏิเสธการส่ง</translation>
     </message>
 </context>
 <context>
@@ -4579,73 +4689,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>เปลี่ยนชื่อ...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="21"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบ</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="22"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="177"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>คืนค่าเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="25"/>
         <source>JTTY Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>แมโคร JTTY</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="27"/>
         <source>New...</source>
-        <translation type="unfinished"></translation>
+        <translation>ใหม่...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="28"/>
         <source>Make a new set, starting from a copy of the one shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้างชุดใหม่ โดยเริ่มจากสำเนาของชุดที่แสดง</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="29"/>
         <source>Put back this built-in set&apos;s original macros.</source>
-        <translation type="unfinished"></translation>
+        <translation>คืนแมโครเดิมของชุดในตัวนี้</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="32"/>
         <source>Macro set:</source>
-        <translation type="unfinished"></translation>
+        <translation>ชุดแมโคร:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>คีย์</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>ป้ายชื่อ</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Macro</source>
-        <translation type="unfinished"></translation>
+        <translation>แมโคร</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="47"/>
         <source>Run: F1 CQ, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>Run: F1 CQ, F2 exchange, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="49"/>
         <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;P: F4 สัญญาณของฉัน, F2 exchange, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งข้อความ (ช่อง Tx)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
@@ -4655,7 +4765,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
         <source>Enter sends:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter ส่ง:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
@@ -4665,7 +4775,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <source>New macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>ชุดแมโครใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4676,33 +4786,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
         <source>My set</source>
-        <translation type="unfinished"></translation>
+        <translation>ชุดของฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="159"/>
         <source>Rename macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>เปลี่ยนชื่อชุดแมโคร</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="160"/>
         <source>That name is empty or already in use.</source>
-        <translation type="unfinished"></translation>
+        <translation>ชื่อนั้นว่างเปล่าหรือถูกใช้แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="168"/>
         <source>Delete macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบชุดแมโคร</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบชุดแมโคร "%1" หรือไม่?</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>แทนที่แมโครทั้งหมดใน "%1" ด้วยค่าเดิมหรือไม่?</translation>
     </message>
 </context>
 <context>
@@ -4733,7 +4843,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลาหลัง 180 วินาที</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
@@ -4743,7 +4853,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>คำขอที่ส่งระหว่างปล่อย PTT เริ่มก่อนการยกเลิก</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
@@ -4758,7 +4868,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>งาน JTTY ที่ยกเลิกส่งการแจ้งเสร็จสิ้น</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
@@ -4788,7 +4898,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>การเล่นสังเคราะห์ส่งเช็กพอยต์ต่อท้ายที่เก่าหรือไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
@@ -4833,12 +4943,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟิกซ์เจอร์ข้อความยาวเกินความกว้างบัฟเฟอร์ถอดรหัสฝั่งรับ</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>เซกเมนต์ฟิกซ์เจอร์ข้อความยาวมีความยาวหรือขอบเขตรูปคลื่นไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
@@ -4848,12 +4958,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบจอแสดงการส่ง JTTY</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตั้งค่าขอบเขตการจับภาพ JTTY สังเคราะห์ไม่ได้</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
@@ -4873,27 +4983,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>การต่อท้ายแบบไร้ช่องว่างพลาดช่วงเล่นภายในข้อความแรก</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบอินพุต JTTY ปุ่มส่ง หรือจอแสดงการส่งที่ต้องใช้</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>ร่าง JTTY ยาวที่ตรวจสอบแล้วถูกเปลี่ยนโดยการส่ง</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>ปุ่มส่งไม่แสดงข้อความยาวที่รออยู่</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความยาวที่เข้าคิวปรากฏว่าส่งแล้วก่อนเสียงเริ่ม</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
@@ -4908,37 +5018,37 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>ร่างใหม่ที่ยังไม่ส่งหายไปก่อนการตรวจสอบการยกเลิก</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่คงร่างยาวใหม่ขณะรอปล่อย PTT</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียก Stop Tx สำหรับข้อความ JTTY ที่รอไม่ได้</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ไม่ยกเลิกข้อความที่รอเพียงครั้งเดียว ทำให้ช่อง Tx ไม่ตรงที่คาด</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ทิ้งข้อความที่ยกเลิกไว้ในช่องความถี่ QSO ราวกับส่งไปแล้ว</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>การยกเลิกข้อความที่เลื่อนไว้ทำให้สตรีมเสียงที่จับภาพรีสตาร์ท</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>จอแสดงการส่งไม่แสดงทุกเซกเมนต์ระหว่างการเล่น</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
@@ -4973,17 +5083,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>การจบการส่งที่เข้าคิวเปลี่ยนร่างใหม่ที่ยังไม่ส่ง</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>ปุ่มส่งยังรายงานข้อความที่รออยู่หลังเซสชันระบายแล้ว</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>จอแสดงการส่งข้ามเซกเมนต์ที่เสร็จแล้ว: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
@@ -5030,6 +5140,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5041,7 +5155,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลารอเสียง JTTY หรือข้อความที่ถอดรหัส</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
@@ -5056,7 +5170,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>การจัดตารางเวลา FT8 เริ่มรอบที่ทับซ้อนหรือไม่คาดคิด</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
@@ -5071,7 +5185,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวตน/จำนวนการจัดตารางเวลา FT8 ไม่ตรงกัน</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
@@ -5081,7 +5195,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>การจัดตารางเวลา FT8 ได้รับบล็อกที่ถูกปฏิเสธ มีช่องว่าง หรือผิดคาบ</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
@@ -5131,42 +5245,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>จุดจัดตารางเวลา FT8 %1 มีลำดับหรือเจ้าของตัวถอดรหัสที่ไม่คาดคิด</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 half-symbol %1 ละเมิดการจัดตารางเวลา: available=%2 captured=%3 published=%4</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>คำขอ FT8 ไม่มีทริกเกอร์ตามตารางที่ half-symbol %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>คำขอ FT8 half-symbol %1 ไม่ผ่านการตรวจตัวตน การกำหนดค่า การจัดตารางเวลา หรือเสียง</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>เอาต์พุตการจัดตารางเวลา FT8 มาโดยไม่มีการเรียกที่ทำงานอยู่</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ half-symbol %1 รอบ %2 ข้อมูลอ้างอิง %3 ใน %4</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>ขั้น 41 ของ FT8 ไม่ส่งข้อความอ้างอิงผ่านเอาต์พุตดิบ การประมวลผล GUI และการแสดงผล</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 half-symbol 41 กู้ข้อมูลอ้างอิงขั้นหลัง %1 โดยไม่คาดคิด</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
@@ -5211,12 +5325,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>การจัดตารางเวลา FT8 ต้องใช้ฟิกเซอร์อ้างอิง 12 kHz</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่าน PCM อ้างอิงการจัดตารางเวลา FT8 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
@@ -5266,7 +5380,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลารอการตรวจความถี่ JTTY เสร็จ</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
@@ -5282,7 +5396,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>การจัดตารางเวลา FT8 ไม่เสร็จหนึ่งรอบพอดีต่อการเรียกที่เข้าเกณฑ์</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
@@ -5338,7 +5452,7 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>หาข้อความ JTTY ที่แสดงอยู่ไม่พบ: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
@@ -5373,7 +5487,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>SNR, ความถี่เสียง หรือข้อความใน JTTY ALL.TXT ต่างจากการถอดรหัสที่รับ</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
@@ -5807,7 +5921,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
@@ -5909,7 +6023,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
         <source>Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขาน:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
@@ -5919,7 +6033,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
         <source>Sent:</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งแล้ว:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
@@ -5929,7 +6043,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
         <source>Rcvd:</source>
-        <translation type="unfinished"></translation>
+        <translation>รับแล้ว:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
@@ -6393,12 +6507,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1673"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
-        <translation type="unfinished"></translation>
+        <translation>ติ๊กเพื่อใช้ข้อมูลอ้างอิงการสอบเทียบนอกช่วงที่ rig รายงาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่วงที่เพิกเฉย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1687"/>
@@ -7376,22 +7490,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3961"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3968"/>
         <source>Shift+F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3975"/>
         <source>Shift+F5</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
@@ -7401,12 +7515,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3989"/>
         <source>Shift+F7</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Shift+F8</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4003"/>
@@ -7491,22 +7605,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4090"/>
         <source>Macro set </source>
-        <translation type="unfinished"></translation>
+        <translation>ชุดแมโคร </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4100"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกชุดแมโครสำหรับ F1-F8 และ Shift+F1-F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้ไขแมโคร ป้ายปุ่ม และชุดแมโคร</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4116"/>
         <source>Edit macros...</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้ไขแมโคร...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
@@ -7516,7 +7630,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
         <source>Enter sends message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter ส่งข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4177"/>
@@ -7542,7 +7656,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
-        <translation type="unfinished"></translation>
+        <translation>เฟรม JTTY ที่ส่ง / เฟรมทั้งหมดที่ต้องใช้สำหรับข้อความปัจจุบัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4248"/>
@@ -8056,7 +8170,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Open the folder containing the ADIF log in use</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดโฟลเดอร์ที่มีบันทึก ADIF ที่ใช้อยู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5762"/>
@@ -8913,7 +9027,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="1670"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
         <source>Find CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>หาการตั้งค่า CAT...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1746"/>
@@ -8930,33 +9044,33 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1757"/>
         <source>it is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>เป็นพอร์ต CAT หรือ PTT ด้วย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1765"/>
         <source>Footswitch is closed: release it to arm it</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch ปิดอยู่: ปล่อยเพื่อเตรียมพร้อม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1768"/>
         <location filename="../widgets/mainwindow.cpp" line="14010"/>
         <source>Footswitch released: ready</source>
-        <translation type="unfinished"></translation>
+        <translation>ปล่อย footswitch: พร้อม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1777"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>การส่งด้วย footswitch หยุดหลัง 3 นาที: ปล่อยแล้วกดอีกครั้งเพื่อส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1782"/>
         <source>Footswitch active again on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch ทำงานอีกครั้งบน %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1792"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>ปล่อย footswitch: ต้องใช้พอร์ตสำหรับ CAT หรือ PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1818"/>
@@ -9011,17 +9125,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2132"/>
         <source>Hide free-text messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนข้อความอิสระ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: ซ่อนข้อความอิสระ (ไม่ใช่ CQ) ข้อความที่มีสัญญาณของคุณยังแสดงเสมอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Hide contest messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนข้อความคอนเทสต์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2136"/>
@@ -9031,12 +9145,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2138"/>
         <source>Hide telemetry messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนข้อความเทเลเมทรี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2139"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: ซ่อนข้อความเทเลเมทรี (คำเลขฐานสิบหกเดียว)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2149"/>
@@ -9066,12 +9180,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2173"/>
         <source>Decoder adaptation to the PC on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดการปรับตัวถอดรหัสตามพีซี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2173"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิดการปรับตัวถอดรหัสตามพีซี: ใช้การตั้งค่าของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2179"/>
@@ -9096,12 +9210,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2199"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ (เฉพาะเมื่อพีซีถึงขีดจำกัด)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2200"/>
         <source>Off: all candidates</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด: ทุกตัวเลือก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2227"/>
@@ -9121,27 +9235,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Automatic (GPU if suitable)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ (GPU ถ้าเหมาะสม)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Always with the GPU</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ GPU เสมอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Always with the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ CPU เสมอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2274"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ด้วยตัวถอดรหัสและตัวสร้าง MSHV (LZ2HV) ในจอแสดง MS</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2288"/>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
-        <translation type="unfinished"></translation>
+        <translation>EME: เฉพาะปุ่มโหมด Q65 และ JT65 ปิด aircraft scatter; คลิกอีกครั้งเพื่อกลับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9161,47 +9275,47 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2387"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
-        <translation type="unfinished"></translation>
+        <translation>ระบายสีทุกบรรทัด (CQ, รายงาน, RRR, 73)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2389"/>
         <source>Green background</source>
-        <translation type="unfinished"></translation>
+        <translation>พื้นหลังสีเขียว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2390"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดฆ่า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2391"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดเส้นใต้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2395"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดเส้นใต้สีเหลือง: ได้สำเนาฉัน (PSKReporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a thin yellow line</source>
-        <translation type="unfinished"></translation>
+        <translation>   เป็นเส้นสีเหลืองบาง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a thick yellow line (3x)</source>
-        <translation type="unfinished"></translation>
+        <translation>   เป็นเส้นสีเหลืองหนา (3x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a yellow diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>   เป็นข้าวหลามตัดสีเหลือง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2414"/>
         <source>LoTW mark at the end of the line</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องหมาย LoTW ที่ท้ายบรรทัด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2652"/>
@@ -9248,7 +9362,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4422"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าจะเปิดในอึดใจ: การถอดรหัสของคาบนี้เริ่มก่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4577"/>
@@ -9322,12 +9436,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5530"/>
         <source>WSPR band-hopping period</source>
-        <translation type="unfinished"></translation>
+        <translation>คาบการสลับย่าน WSPR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5531"/>
         <source>SWR status</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานะ SWR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5532"/>
@@ -9357,7 +9471,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5635"/>
         <source>Tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>จูน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5647"/>
@@ -9367,17 +9481,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5649"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรอวิทยุใช้โหมดดิจิทัลที่กำหนดไว้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5653"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมดวิทยุไม่พร้อม; ปิด Enable Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5653"/>
         <source>Preparing radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเตรียมโหมดวิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5692"/>
@@ -9392,7 +9506,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5766"/>
         <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการข้อมูล ADIF ของบันทึกเพื่อส่ง (FT8 Activity) หรือไม่?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5913"/>
@@ -9468,14 +9582,14 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="6589"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัสด้วยมือ FST4W ใช้ได้เฉพาะไฟล์ WAV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6599"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการรับ %1 ที่เสร็จสมบูรณ์ให้ถอดรหัสอีกครั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7016"/>
@@ -9495,72 +9609,72 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7060"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>การตรวจข้อผิดพลาดเอาต์พุตต้องใช้เอาต์พุตสังเคราะห์ที่ว่าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7104"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาดเอาต์พุตค้างเปิดกล่องโต้ตอบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7109"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>การล้างข้อผิดพลาดเอาต์พุตไม่ได้มาก่อนกล่องโต้ตอบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7111"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>เอาต์พุตตามเวลา underrun ทำให้การส่งหยุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7117"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลาระหว่างส่งข้อผิดพลาดเอาต์พุต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7136"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>การแจ้งข้อผิดพลาดเอาต์พุตไม่ไปตามเส้นทางที่คาด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7164"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาดเอาต์พุตสุดท้ายไม่ได้ขอหยุดแหล่งเพียงครั้งเดียว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาดเอาต์พุตซ้ำเกิดซ้ำหรือขัดขวางการปล่อย PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7192"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาดเอาต์พุตค้างกระทบการส่งปัจจุบัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7198"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>underrun ตามเวลาขอให้ยกเลิกแหล่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7220"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>จัดเตรียมคอมมิตแหล่งบีคอนที่รอไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7228"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>คอมมิตแหล่งที่หยุดแล้วทำเครื่องหมายว่าการส่งบีคอนเริ่มแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7241"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลาระบายคำขอหยุดเอาต์พุตสังเคราะห์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7248"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลาปล่อย PTT สังเคราะห์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7369"/>
@@ -9572,27 +9686,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7384"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสออกก่อนเสร็จ handshake เริ่มต้น (รหัส %1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7388"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสไม่เสร็จ handshake เริ่มต้นภายในห้าวินาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7391"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสรายงาน handshake เริ่มต้นที่เข้ากันไม่ได้หรือไม่คาดคิด (เวอร์ชัน %1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7395"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสปฏิเสธสัญญาหน่วยความจำร่วม: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7399"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสรายงาน handshake เริ่มต้นที่ผิดรูปหรือผิดลำดับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7417"/>
@@ -9674,18 +9788,18 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9902"/>
         <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity: %1 ไม่ใช่โหมดที่อนุญาตบน %2 MHz (กฎ: %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10240"/>
         <location filename="../widgets/mainwindow.cpp" line="10247"/>
         <source> Receiving, Filters On </source>
-        <translation type="unfinished"></translation>
+        <translation> กำลังรับ, เปิดตัวกรอง </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10243"/>
         <source> Receiving, Filters bypassed </source>
-        <translation type="unfinished"></translation>
+        <translation> กำลังรับ, ข้ามตัวกรอง </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10263"/>
@@ -9709,7 +9823,7 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10589"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>ยกเลิกการส่ง JTTY แล้ว; ข้อความบางส่วนอาจส่งไปแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10662"/>
@@ -9725,23 +9839,23 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10826"/>
         <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกขวาที่การถอดรหัสเพื่อเลือก Tx1 หรือรายงานสำหรับ QSO นั้นเท่านั้น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
         <source>Now: QSOs start with Tx1 (locator).</source>
-        <translation type="unfinished"></translation>
+        <translation>ตอนนี้: QSO เริ่มด้วย Tx1 (ตัวระบุตำแหน่ง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10828"/>
         <source>Now: QSOs start with the report (Tx2).</source>
-        <translation type="unfinished"></translation>
+        <translation>ตอนนี้: QSO เริ่มด้วยรายงาน (Tx2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10837"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8471"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิก: ส่งข้อความนี้ทันที · คลิกขวา: ข้อความถัดไปที่จะส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10863"/>
@@ -9756,27 +9870,27 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10868"/>
         <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ไม่ได้ในโหมด Fox/Hound: ดับเบิลคลิกเป็นตัวกำหนดข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10870"/>
         <source>Multi Answer is on: the double-click queues the station.</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด Multi Answer: ดับเบิลคลิกจะเข้าคิวสถานี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10875"/>
         <source>Not available in this contest mode: QSOs start with the report.</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ไม่ได้ในโหมดคอนเทสต์นี้: QSO เริ่มด้วยรายงาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10877"/>
         <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องใช้ Tx1 พร้อมสัญญาณเรียกขานของคุณ (แบบผสมหรือไม่เป็นมาตรฐาน): ข้ามไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10879"/>
         <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ไม่ได้ในโหมดคอนเทสต์ VHF ของ EU: QSO เริ่มด้วย Tx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11106"/>
@@ -9804,7 +9918,7 @@ checkbox, or choose another station.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11211"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 อยู่นอกกลีบสายอากาศ (สายอากาศ %2°, DX %3°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11629"/>
@@ -9827,12 +9941,12 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11680"/>
         <source>CQ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11680"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 กำลังเรียก CQ %2: การเรียกไม่ได้ถึงทวีปของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11815"/>
@@ -9858,7 +9972,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12701"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียนไปที่ "%1" ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12953"/>
@@ -10315,7 +10429,7 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13727"/>
         <source>Erase Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบล้มเหลว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13728"/>
@@ -10330,47 +10444,47 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13953"/>
         <source>Footswitch: no port selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch: ไม่ได้เลือกพอร์ต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13959"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch ไม่เริ่ม: %1 เป็นพอร์ต CAT หรือ PTT ด้วย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13964"/>
         <source>Footswitch active on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch ทำงานบน %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13985"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่สนใจ footswitch ขณะ WSJT-X กำลังส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13994"/>
         <source>Foot TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Foot TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14190"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9591"/>
         <source>Pwr TX</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลัง TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14190"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2328"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
         <source>Vol TX</source>
-        <translation type="unfinished"></translation>
+        <translation>ระดับเสียง TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14204"/>
         <location filename="../widgets/mainwindow.cpp" line="14246"/>
         <source>SWR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14243"/>
@@ -10379,12 +10493,16 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; %1 !!!
+
+หยุดการส่งแล้ว
+
+ตรวจสอบสายอากาศของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14355"/>
         <source>The audio backend stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>แบ็กเอนด์เสียงหยุดทำงาน: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14711"/>
@@ -10452,7 +10570,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15906"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีข้อมูลอ้างอิง FreqCal ในช่วงของวิทยุ (ติ๊กเพิกเฉยช่วงเพื่อใช้)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
@@ -10536,7 +10654,7 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="18117"/>
         <location filename="../widgets/mainwindow.cpp" line="18124"/>
         <source>Hide stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนสถานีจาก %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18104"/>
@@ -10544,22 +10662,22 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="18118"/>
         <location filename="../widgets/mainwindow.cpp" line="18125"/>
         <source>Highlight stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฮไลต์สถานีจาก %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18133"/>
         <source>Hide stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนสถานีที่ติดต่อวันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18134"/>
         <source>Ignore stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิกเฉยสถานีที่ติดต่อวันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18135"/>
         <source>Highlight callsigns worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฮไลต์สัญญาณเรียกขานที่ติดต่อวันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18677"/>
@@ -10596,7 +10714,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19531"/>
         <source>Ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการเพิกเฉย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19533"/>
@@ -10612,163 +10730,163 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11671"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13913"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>ยกเลิก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19564"/>
         <source>Ignore list: %1 callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการเพิกเฉย: %1 สัญญาณเรียกขาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19579"/>
         <source>CALL3.TXT updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดต CALL3.TXT แล้ว: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19579"/>
         <source>CALL3.TXT not updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้อัปเดต CALL3.TXT: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19582"/>
         <source>CALL3.TXT updated</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดต CALL3.TXT แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19583"/>
         <source>CALL3.TXT not updated</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้อัปเดต CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19594"/>
         <source>Updating CALL3.TXT...</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังอัปเดต CALL3.TXT...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19640"/>
         <source>cycles %1, sensitivity %2</source>
-        <translation type="unfinished"></translation>
+        <translation>รอบ %1, ความไว %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19641"/>
         <source>, candidates %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, ตัวเลือก %1%</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19646"/>
         <source>depth %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ความลึก %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19650"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสกลับไปตามการตั้งค่าของคุณ (ถอดรหัสล่าสุด %1 วิ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19651"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
-        <translation type="unfinished"></translation>
+        <translation>พีซีถึงขีดจำกัด (ถอดรหัส %1 วิ จาก %2 วิ ที่มี): ลดตัวถอดรหัสเป็น %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19653"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>มีกำลังสำรอง (ถอดรหัส %1 วิ): ตัวถอดรหัสเพิ่มเป็น %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19684"/>
         <source>enough memory again: everything as before</source>
-        <translation type="unfinished"></translation>
+        <translation>มีหน่วยความจำพอแล้ว: ทุกอย่างเหมือนเดิม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19685"/>
         <source>waterfall drawn by the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>วอเตอร์ฟอลล์วาดโดย CPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19686"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>วอเตอร์ฟอลล์โดย CPU และตัวถอดรหัส FT8 เธรดเดียว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19687"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
-        <translation type="unfinished"></translation>
+        <translation>วอเตอร์ฟอลล์โดย CPU, ตัวถอดรหัส FT8 เธรดเดียว, G7VRD หยุดชั่วคราว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19688"/>
         <source>Free RAM %1 MB: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM ว่าง %1 MB: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="58"/>
         <source>Not checked yet</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้ตรวจสอบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="111"/>
         <source>Automatic updates are only available on Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>การอัปเดตอัตโนมัติมีเฉพาะบน Windows</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="129"/>
         <source>Test: release list %1 not readable</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบ: อ่านรายการปล่อย %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="146"/>
         <source>Checking GitHub…</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังตรวจสอบ GitHub…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="169"/>
         <source>The GitHub token is not valid or has expired</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น GitHub ไม่ถูกต้องหรือหมดอายุ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="170"/>
         <source>GitHub not reachable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เข้าถึง GitHub ไม่ได้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="192"/>
         <source>Up to date among public versions; test versions need the GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>เป็นปัจจุบันในเวอร์ชันสาธารณะ; เวอร์ชันทดสอบต้องใช้โทเค็น GitHub</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="193"/>
         <source>Up to date (%1), checked at %2</source>
-        <translation type="unfinished"></translation>
+        <translation>เป็นปัจจุบัน (%1), ตรวจสอบเมื่อ %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="199"/>
         <location filename="../widgets/NbmUpdater.cpp" line="273"/>
         <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>เวอร์ชัน %1 พร้อมแล้ว: NBMODES รีสตาร์ทเองเมื่อคุณไม่ได้ส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="206"/>
         <source>Test: version %1 would be downloaded (channel %2)</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบ: จะดาวน์โหลดเวอร์ชัน %1 (ช่อง %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
         <source>Downloading %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังดาวน์โหลด %1…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="247"/>
         <source>Download of %1 failed: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ดาวน์โหลด %1 ล้มเหลว: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="256"/>
         <source>Package %1 discarded: checksum does not match</source>
-        <translation type="unfinished"></translation>
+        <translation>ทิ้งแพ็กเกจ %1: checksum ไม่ตรง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="265"/>
         <source>Package %1 not valid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>แพ็กเกจ %1 ไม่ถูกต้อง: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
@@ -10778,32 +10896,32 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
         <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
-        <translation type="unfinished"></translation>
+        <translation>เวอร์ชัน %1 พร้อมแล้ว: รอจนหน้าต่าง NBMODES อื่นปิด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="396"/>
         <source>Cannot write the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียนสคริปต์อัปเดตไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="405"/>
         <source>Cannot start the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่มสคริปต์อัปเดตไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="430"/>
         <source>Updated from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดตจาก %1 เป็น %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="447"/>
         <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดตเป็น %1 ล้มเหลวสองครั้ง: จะไม่ลองใหม่ (ดูบันทึกละเอียด)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="451"/>
         <source>Update to %1 did not complete: retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดตเป็น %1 ไม่สำเร็จ: กำลังลองใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
@@ -10823,56 +10941,56 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="97"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกการถอดรหัสเพื่อหมุนสายอากาศไปที่แอซิมุท (Hamlib rotctld) ตั้งเซิร์ฟเวอร์ที่นี่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="102"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>โรเตเตอร์ (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>ที่อยู่ rotctld (โฮสต์:พอร์ต) ว่างเพื่อปิดโรเตเตอร์:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="105"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิดโรเตเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="112"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>โรเตเตอร์: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปโหลดบันทึก %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>ตกลง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้มเหลว — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="129"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อมูลรับรอง (keychain ของระบบ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="134"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี keychain ของระบบ: ข้อมูลรับรองอยู่เฉพาะเซสชันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="137"/>
@@ -10887,7 +11005,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>คีย์ API ของ QRZ Logbook:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="149"/>
@@ -10897,22 +11015,22 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>อีเมล Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="161"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>รหัสผ่าน Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="162"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>คีย์ API แอปพลิเคชัน Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="174"/>
@@ -10937,63 +11055,63 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="238"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 เปิดไปที่ %2° บน %3: %4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="253"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>ใครได้ยินฉัน (PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>ประเทศ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ระยะทางสูงสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>SNR เฉลี่ย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>แอซิมุท</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="270"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="288"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>ทุกย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดต %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรอ PSK Reporter…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="299"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุไม่รับความถี่ส่ง (สปลิต) %1 ผ่าน CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="301"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุรายงานผ่าน CAT ว่าจูน %1 ไม่ได้: ไม่ได้เปลี่ยนความถี่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="303"/>
@@ -11008,33 +11126,33 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="307"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>หรือกลับไปที่ %1 MHz ความถี่ล่าสุดที่วิทยุรับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุไม่รับย่านนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="327"/>
         <source>Back to %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับไปที่ %1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Retry %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>ลองใหม่ %1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="330"/>
         <source>Radio settings</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าวิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="63"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="66"/>
         <source>Crossband RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Crossband RX/TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
@@ -11062,17 +11180,17 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
         <source>Crossband: transmission refused</source>
-        <translation type="unfinished"></translation>
+        <translation>Crossband: การส่งถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="197"/>
         <source>Custom pair</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่กำหนดเอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="198"/>
         <source>TX %1 MHz  (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX %1 MHz  (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="206"/>
@@ -11086,13 +11204,15 @@ TX dial sent to the rig: %3 MHz%4%5</source>
         <location filename="../widgets/mainwindow_crossband.cpp" line="210"/>
         <source>
 RX correction: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>
+การแก้ไข RX: %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
         <source>
 Split operation is off: transmission refused</source>
-        <translation type="unfinished"></translation>
+        <translation>
+ปิดการทำงานแบบสปลิต: การส่งถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="366"/>
@@ -11127,7 +11247,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
         <source>Frames: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>เฟรม: %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
@@ -11137,17 +11257,17 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
         <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
-        <translation type="unfinished"></translation>
+        <translation>แทนที่อักขระที่ไม่รองรับแล้ว วางเมาส์เหนือปุ่มส่งเพื่อตรวจข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="579"/>
         <source>A JTTY segment exceeds the audio queue capacity.</source>
-        <translation type="unfinished"></translation>
+        <translation>เซกเมนต์ JTTY เกินความจุคิวเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="853"/>
         <source>JTTY font size %1 pt</source>
-        <translation type="unfinished"></translation>
+        <translation>ขนาดฟอนต์ JTTY %1 pt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
@@ -11157,77 +11277,77 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (%1 left)</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่ง (เหลือ %1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (finishing)</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่ง (กำลังจบ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="875"/>
         <source>Pending text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความที่รอ:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Diddle</source>
-        <translation type="unfinished"></translation>
+        <translation>Diddle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="909"/>
         <source>Tx → Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx → Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="912"/>
         <source>Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก QSO แล้ว ป้อน DX Call ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ใส่ DX Call ก่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
         <source>JTTY transmission complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>การส่ง JTTY เสร็จสมบูรณ์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1145"/>
         <source>The audio backend rejected a JTTY segment.</source>
-        <translation type="unfinished"></translation>
+        <translation>แบ็กเอนด์เสียงปฏิเสธเซกเมนต์ JTTY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1193"/>
         <source>The JTTY audio backend timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>แบ็กเอนด์เสียง JTTY หมดเวลา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>ป้อน DX Call ก่อนส่งแมโครนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>ป้อน Call next ก่อนส่งแมโครนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
         <source>%1: empty</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: ว่างเปล่า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
@@ -11282,12 +11402,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1493"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9579"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq · Message</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1495"/>
         <source>for me and QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>สำหรับฉันและ QSO ที่กำลังดำเนินการ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1514"/>
@@ -11297,17 +11417,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1540"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบออก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1541"/>
         <source>Go back to the PC clock as it is (correction 0 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับไปใช้นาฬิกาพีซีตามเดิม (แก้ 0 วิ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1544"/>
         <source>Hide this warning until the measure changes</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนคำเตือนนี้จนกว่าค่าที่วัดจะเปลี่ยน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1554"/>
@@ -11317,7 +11437,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1557"/>
         <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้การแก้ไขที่เสนอทันทีเมื่อนาฬิกาคลาดเกิน 0.5 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1596"/>
@@ -11327,18 +11447,18 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1600"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้างหน้าต่าง Band activity (การถอดรหัสยังอยู่ใน ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1601"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้างหน้าต่างความถี่ RX (การถอดรหัสยังอยู่ใน ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1615"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9581"/>
         <source>Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>กิจกรรมย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1690"/>
@@ -11349,18 +11469,18 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1767"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC · %2 · %3 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <source>2nd odd</source>
-        <translation type="unfinished"></translation>
+        <translation>คี่ที่ 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1714"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลา UTC และคาบ T/R: แดง = กำลังส่ง เขียว = คาบส่งของฉัน เทา = รับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
@@ -11371,54 +11491,54 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>UTC time of this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลา UTC ของพีซีนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <source>1st even</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่ที่ 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1792"/>
         <source>Radio profile</source>
-        <translation type="unfinished"></translation>
+        <translation>โปรไฟล์วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1795"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
-        <translation type="unfinished"></translation>
+        <translation>การกำหนดค่าที่บันทึก (เมนูการกำหนดค่า): เลือกเพื่อเปิดใช้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1805"/>
         <source>Instance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>อินสแตนซ์: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1822"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11079"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1902"/>
         <source>Enable TX</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดใช้ TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1903"/>
         <source>Halt TX</source>
-        <translation type="unfinished"></translation>
+        <translation>หยุด TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1904"/>
         <source>Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>มอนิเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1942"/>
         <source>Tune duration</source>
-        <translation type="unfinished"></translation>
+        <translation>ระยะเวลาจูน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1951"/>
@@ -11449,39 +11569,39 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2136"/>
         <source>button</source>
-        <translation type="unfinished"></translation>
+        <translation>ปุ่ม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2140"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวเลือกล่า W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2178"/>
         <source>Watchdog TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Watchdog TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2182"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2183"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2185"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX watchdog: หยุดส่งหลังจากกี่นาทีที่ไม่มีกิจกรรมของผู้ปฏิบัติงาน (0 = ปิด)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2257"/>
         <source>Vol RX</source>
-        <translation type="unfinished"></translation>
+        <translation>ระดับเสียง RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2268"/>
@@ -11493,13 +11613,13 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2270"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>ระดับเสียงรับเป็น dB: พิมพ์ค่าหรือใช้แถบเลื่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2291"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12126"/>
         <source>AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2298"/>
@@ -11509,17 +11629,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2302"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>การลดทอน RX เป็น dB: พิมพ์ค่าหรือใช้แถบเลื่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2340"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>การลดทอน TX เป็น dB: พิมพ์ค่าหรือใช้แถบเลื่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise blanker NB2 (มีและไม่มี)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2566"/>
@@ -11529,7 +11649,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2583"/>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>การกู้คืน drift (จาก 144 MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
@@ -11545,33 +11665,33 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
         <source>AP history</source>
-        <translation type="unfinished"></translation>
+        <translation>ประวัติ AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2623"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: ถอดรหัส a priori ด้วยสัญญาณเรียกขานที่ได้ยินแล้ว (JTDX hint decoding)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2635"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>ความลึก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2656"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10119"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวกรอง DXCC กริด และทวีปบน Band activity (บรรทัดที่กรองยังอยู่ใน ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2663"/>
         <source>Filters…</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวกรอง…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2664"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อน เพิกเฉย หรือไฮไลต์สถานีตามทวีป สถานะติดต่อ และรายการ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2672"/>
@@ -11589,12 +11709,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2682"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10064"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนสถานีที่ติดต่อแล้วบนย่านนี้ (ตัวเลือกเดียวกับในหน้าต่างตัวกรอง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2689"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อแล้ว = ทั้งกลุ่มย่าน (HF / VHF ขึ้นไป)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2691"/>
@@ -11611,7 +11731,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2713"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
-        <translation type="unfinished"></translation>
+        <translation>แผนที่ตัวระบุตำแหน่งและ DXCC ที่ได้ยินและติดต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
@@ -11621,139 +11741,139 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2759"/>
         <source>Decode ▾</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัส ▾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2760"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัสที่ใช้และโหลด CPU เลือกตัวที่จะรัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2808"/>
         <source>Depth (only one)</source>
-        <translation type="unfinished"></translation>
+        <translation>ความลึก (เดียว)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2817"/>
         <source>quick decode</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัสเร็ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2819"/>
         <source>more passes and AP</source>
-        <translation type="unfinished"></translation>
+        <translation>หลายรอบขึ้นและ AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
         <source>False decode filter</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวกรองถอดรหัสผิด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>กฎ JTDX: อันที่ทิ้งทำเครื่องหมายใน ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
         <source>callsigns heard recently</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานที่ได้ยินล่าสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2828"/>
         <source>coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>จะมาในเวอร์ชันถัดไป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
         <source>SD decoder (MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัส SD (MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
         <source>FT8, in the QSO with the DX · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, ใน QSO กับ DX · เปิดตลอด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2832"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2834"/>
         <source>always on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดตลอด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>superldpc + OSD (Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc + OSD (Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2, OSD ลำดับ 0–3 · เปิดตลอด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
         <source>Double noise blanker</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise blanker คู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
         <source>decode with and without NB, then merge</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัสทั้งมีและไม่มี NB แล้วรวม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2836"/>
         <source>Drift recovery (MadModem)</source>
-        <translation type="unfinished"></translation>
+        <translation>การกู้คืน drift (MadModem)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2842"/>
         <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
-        <translation type="unfinished"></translation>
+        <translation>ตั้งแต่ 144 MHz ขึ้นไป · สูงสุด ±%1 Hz/s · quadratic dechirp</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
         <source>Multiple FTOL Q65</source>
-        <translation type="unfinished"></translation>
+        <translation>หลาย FTOL Q65</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
         <source>narrow windows: 4 (1–8)</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่างแคบ: 4 (1–8)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
         <source>Dual listening SDR + radio</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟังคู่ SDR + วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
         <source>doubles the load</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มโหลดเป็นสองเท่า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2864"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ เปิด · ☐ ปิด · ▮ โหลด CPU: เบาสุดอยู่บน หนักสุดอยู่ล่าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2885"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Q65 Pile-up</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2895"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวเลือก Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2905"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation type="unfinished"></translation>
+        <translation>#  Freq  Call    Loc   El  Age</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: สถานีใน QSO (▶) และ Hound ในคิว ตามลำดับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2936"/>
@@ -11763,7 +11883,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2984"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิก: ตอบด้วย Tx3 (R + ตัวระบุตำแหน่ง) · Ctrl+คลิก: ลบออกจากรายการ · # = ได้สำเนาคุณแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2992"/>
@@ -11774,7 +11894,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3007"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานะ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3021"/>
@@ -11785,33 +11905,33 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3051"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11088"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3052"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3053"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9383"/>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
         <source>Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>กิจกรรม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3055"/>
         <source>Last TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ล่าสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3056"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3057"/>
@@ -11821,7 +11941,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3058"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
@@ -11838,17 +11958,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้างกระดานคะแนน Activity (QSO และตัวคูณ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงทุกสถานี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิดตัวกรองเฉพาะ LoTW ตัวกรอง และซ่อนที่ติดต่อแล้ว เพื่อให้ทุกสถานีแสดงและนับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3181"/>
@@ -11858,7 +11978,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3183"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกตำแหน่งปุ่มโหมดและย่าน: ด้านบน หรือด้านขวา (ไม่ใช่ทั้งสอง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3194"/>
@@ -11869,39 +11989,39 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3203"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3204"/>
         <source>Band activity full height</source>
-        <translation type="unfinished"></translation>
+        <translation>กิจกรรมย่านเต็มความสูง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3205"/>
         <source>Classic</source>
-        <translation type="unfinished"></translation>
+        <translation>คลาสสิก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3253"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9479"/>
         <source>Legend:</source>
-        <translation type="unfinished"></translation>
+        <translation>คำอธิบาย:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3254"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9489"/>
         <source>● LoTW user</source>
-        <translation type="unfinished"></translation>
+        <translation>● ผู้ใช้ LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3257"/>
         <source>calls you</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3258"/>
         <source>your QSO partner</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่ QSO ของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3262"/>
@@ -11911,32 +12031,32 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3266"/>
         <source>d recovered with drift</source>
-        <translation type="unfinished"></translation>
+        <translation>d กู้คืนด้วย drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
         <source>S only from the SDR (dual listening)</source>
-        <translation type="unfinished"></translation>
+        <translation>S เฉพาะจาก SDR (ฟังคู่)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3268"/>
         <source>AP2 = a priori</source>
-        <translation type="unfinished"></translation>
+        <translation>AP2 = a priori</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3269"/>
         <source># = has copied you (Pile-up)</source>
-        <translation type="unfinished"></translation>
+        <translation># = ได้สำเนาคุณแล้ว (Pile-up)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3270"/>
         <source>L = late (3rd FT8 decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>L = ช้า (การถอดรหัส FT8 ครั้งที่ 3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3302"/>
         <source>⚑ Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>⚑ รายงานปัญหา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3303"/>
@@ -11946,32 +12066,32 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3314"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลา UTC ของพีซีนี้และส่วนต่างจากเซิร์ฟเวอร์ NTP (คลิกขวา: เลือกเซิร์ฟเวอร์)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
         <source>NTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ NTP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
         <source>NTP server to compare the PC clock with:</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ NTP เพื่อเทียบกับนาฬิกาพีซี:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3348"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>นาฬิกาพีซีต่างจาก %1: %2 วิ (บวก = พีซีเร็ว) FT8 ต้องการภายใน ±0.5 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
         <source>NTP server %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ NTP %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
         <source>waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3385"/>
@@ -12001,7 +12121,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3447"/>
         <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
-        <translation type="unfinished"></translation>
+        <translation>รับและส่งคนละย่าน: QO-100, RS-44, สปลิต 160 m เอเชีย หรือคู่กำหนดเอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3461"/>
@@ -12023,12 +12143,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3509"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต %1 ถูกใช้งานอยู่แล้ว (มี rigctld ตัวอื่นทำงานอยู่?)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
         <source>rigctld server</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ rigctld</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3527"/>
@@ -12045,12 +12165,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3553"/>
         <source>Port %1 is already in use</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต %1 ถูกใช้งานอยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
         <source>TCI server</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ TCI</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3616"/>
@@ -12065,12 +12185,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3621"/>
         <source>Complete automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบอัตโนมัติแบบสมบูรณ์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3622"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation type="unfinished"></translation>
+        <translation>การทดสอบทำงานเองสองสามนาทีและไม่เคยส่ง ปิด Enable Tx อยู่ เริ่มหรือไม่?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3627"/>
@@ -12138,22 +12258,22 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3877"/>
         <source>Automatic (WSJT-X + MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ (WSJT-X + MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
         <source>WSJT-X + MSHV (double decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X + MSHV (ถอดรหัสสองทาง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3879"/>
         <source>WSJT-X only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะ WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>MSHV only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะ MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3896"/>
@@ -12188,7 +12308,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3959"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตอบผู้ที่เรียกฉันหลัง CQ ของฉันตามลำดับ โดยไม่มี CQ คั่น (โปรโตคอล MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3962"/>
@@ -12213,7 +12333,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4061"/>
         <source>Wanted and DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการและ DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
@@ -12223,12 +12343,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4071"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการ (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4076"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
@@ -12288,7 +12408,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
         <source>Log upload %1</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปโหลดบันทึก %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4172"/>
@@ -12330,82 +12450,82 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4433"/>
         <source>Message 1: his call, my call and my locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ 1: สัญญาณของเขา สัญญาณของฉัน และตัวระบุตำแหน่งของฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4434"/>
         <source>Message 2: report</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ 2: รายงาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4435"/>
         <source>Message 3: R plus report</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ 3: R บวกรายงาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4436"/>
         <source>Message 4: RRR or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ 4: RRR หรือ RR73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4437"/>
         <source>Message 6: CQ (click the text to edit it)</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ 6: CQ (คลิกข้อความเพื่อแก้ไข)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4438"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise blanker: เปอร์เซ็นต์ของอิมพัลส์ที่จะลบ (0 = ปิด)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4439"/>
         <source>Serial number sent in contests</source>
-        <translation type="unfinished"></translation>
+        <translation>หมายเลขลำดับที่ส่งในคอนเทสต์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4440"/>
         <source>Lowest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่เสียงต่ำสุดที่ตัวถอดรหัสค้นหา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
         <source>Highest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่เสียงสูงสุดที่ตัวถอดรหัสค้นหา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4442"/>
         <source>Also answer stations already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>ตอบสถานีที่ติดต่อแล้วด้วย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4443"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่แสดงการถอดรหัสที่มีสัญญาณของฉันใน Band activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4444"/>
         <source>Show or hide the menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงหรือซ่อนแถบเมนู</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4445"/>
         <source>Transmission sequence among the stations (round robin)</source>
-        <translation type="unfinished"></translation>
+        <translation>ลำดับการส่งระหว่างสถานี (round robin)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4446"/>
         <source>WSPR transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่เสียงส่ง WSPR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4448"/>
         <source>Superfox: choose this slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Superfox: เลือกสล็อตนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4578"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด Meteor scatter: ปิด AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4579"/>
@@ -12417,22 +12537,22 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>Turn AGC off via CAT (also next times)</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด AGC ผ่าน CAT (รวมครั้งต่อไป)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ต้องแสดงอีก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4605"/>
         <source>RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4606"/>
         <source>RX frequency · %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ RX · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4670"/>
@@ -12444,120 +12564,120 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4682"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation type="unfinished"></translation>
+        <translation>RX %1 · TX %2 MHz · ที่วิทยุ %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>หลาย FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Fox · Hounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox · Hounds</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Queues and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>คิวและรายการ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
         <source>Fox: no Hound in the queue yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: ยังไม่มี Hound ในคิว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
         <source>Q65 Pile-up: callers appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up: ผู้เรียกปรากฏที่นี่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4743"/>
         <source>reconnecting: attempt %1, next in %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเชื่อมต่อใหม่: ครั้งที่ %1, ถัดไปใน %2 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4744"/>
         <source>reconnecting: attempt %1</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเชื่อมต่อใหม่: ครั้งที่ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4745"/>
         <source>CAT lost %1 s ago: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT ขาดหายเมื่อ %1 วิที่แล้ว: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4752"/>
         <source>delay %1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>หน่วงเวลา %1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4759"/>
         <source>PSK %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
         <source>%L1 users</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ใช้ %L1 ราย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
         <source>not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้โหลด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4768"/>
         <source>last OK %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ตกลงล่าสุด %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4771"/>
         <source>Reconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4773"/>
         <source>PSK Reporter %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
         <source>updated (%1 users)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดตแล้ว (%1 ผู้ใช้)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4783"/>
         <source>Astro window open</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่าง Astro เปิดอยู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4796"/>
         <source>CAT: missing replies</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT: ไม่มีการตอบกลับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4798"/>
@@ -12572,22 +12692,22 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4821"/>
         <source>the SDR</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4822"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง TCI ของวิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4823"/>
         <source>sound card «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>การ์ดเสียง «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4824"/>
         <source>none chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้เลือก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4829"/>
@@ -12598,19 +12718,19 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4830"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="19"/>
         <source>NBMODES restarts the sound card by itself every 5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES รีสตาร์ทการ์ดเสียงเองทุก 5 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4831"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4838"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4926"/>
         <source>No receive audio</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีเสียงรับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4863"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES เชื่อมต่อใหม่เองทุก 5 วิ; การส่งยังปิดจนกว่าคุณเปิดอีกครั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
@@ -12627,23 +12747,23 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4949"/>
         <source>restarting the sound card: attempt %1, next in %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรีสตาร์ทการ์ดเสียง: ครั้งที่ %1, ถัดไปใน %2 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4950"/>
         <source>restarting the sound card</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรีสตาร์ทการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5177"/>
         <source>Network: %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>เครือข่าย: %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5219"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7977"/>
         <source>close</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5314"/>
@@ -12787,127 +12907,127 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5905"/>
         <source>Spot</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5907"/>
         <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งการถอดรหัสไป PSK Reporter (ช่องเดียวกับในการตั้งค่า)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5923"/>
         <source>Tx frequency = Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ Tx = ความถี่ Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5924"/>
         <source>Rx frequency = Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ Rx = ความถี่ Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
         <source>DT </source>
-        <translation type="unfinished"></translation>
+        <translation>DT </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5943"/>
         <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>หน่วงระหว่าง PTT กับเริ่มเสียง TX (ค่าเดียวกับในการตั้งค่า)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5964"/>
         <source>Wanted</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6052"/>
         <source>Clr</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6053"/>
         <source>Empty this list</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้างรายการนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6062"/>
         <source>List switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดรายการแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
         <source>callsigns:</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขาน:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
         <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนข้อความที่มีสัญญาณเรียกขานหรือคำเหล่านี้ (ตัวกรอง › คำสำคัญ › ซ่อน)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
         <source>grids:</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
         <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนกริดเหล่านี้ เช่น JN*, KN05 (ตัวกรอง › กริด › ซ่อน; เมื่อเปิดตัวกรอง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
         <source>countries:</source>
-        <translation type="unfinished"></translation>
+        <translation>ประเทศ:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
         <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนประเทศเหล่านี้ เช่น Italy, OH, SP (ตัวกรอง › DXCC › ซ่อน; เมื่อเปิดตัวกรอง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6127"/>
         <source>AGCc</source>
-        <translation type="unfinished"></translation>
+        <translation>AGCc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
         <source>Clear DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้าง DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
         <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้างสัญญาณ DX กริด และรายงาน: QSO เริ่มใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6156"/>
         <source>SkipTx1</source>
-        <translation type="unfinished"></translation>
+        <translation>SkipTx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6158"/>
         <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่ม QSO จาก Tx 2 โดยไม่มี Tx 1 (เหมือนดับเบิลคลิกที่ Tx 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6213"/>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้าม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
         <source>1 QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>1 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
         <source>Switch TX off after sending 73 (the same box as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด TX หลังส่ง 73 (ช่องเดียวกับในการตั้งค่า)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
         <source>Ans. B4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ans. B4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
@@ -13009,7 +13129,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7200"/>
         <source>Spectrum · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สเปกตรัม · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7340"/>
@@ -13045,27 +13165,27 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7916"/>
         <source>not available in WSPR</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ไม่ได้ใน WSPR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7917"/>
         <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
-        <translation type="unfinished"></translation>
+        <translation>ใน WSPR การ์ดคำสั่งไม่มีข้อความ Tx: ใช้การจัดวางแบบคลาสสิก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7933"/>
         <source>does not fit: %1 px of width and %2 px of height missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พอดี: ขาดความกว้าง %1 px และความสูง %2 px</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7934"/>
         <source>does not fit: %1 px of width missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พอดี: ขาดความกว้าง %1 px</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7935"/>
         <source>does not fit: %1 px of height missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พอดี: ขาดความสูง %1 px</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7941"/>
@@ -13133,17 +13253,17 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8446"/>
         <source>Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8488"/>
         <source>Generate standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้างข้อความมาตรฐาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8605"/>
         <source>Standard settings</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่ามาตรฐาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8606"/>
@@ -13153,12 +13273,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8761"/>
         <source>too low: raise the receiver or sound card level</source>
-        <translation type="unfinished"></translation>
+        <translation>ต่ำเกินไป: เพิ่มระดับเครื่องรับหรือการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8762"/>
         <source>low: a little more level would help</source>
-        <translation type="unfinished"></translation>
+        <translation>ต่ำ: เพิ่มระดับอีกหน่อยจะดี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8763"/>
@@ -13170,17 +13290,17 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8764"/>
         <source>high: lower it a little</source>
-        <translation type="unfinished"></translation>
+        <translation>สูง: ลดลงเล็กน้อย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8765"/>
         <source>too high: overload, lower the level</source>
-        <translation type="unfinished"></translation>
+        <translation>สูงเกินไป: โอเวอร์โหลด ลดระดับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8792"/>
         <source>CALL3.TXT not found</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8809"/>
@@ -13196,174 +13316,176 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8868"/>
         <source>Worked before since %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>เคยติดต่อตั้งแต่ %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
         <source>LoTW user list: update started</source>
-        <translation type="unfinished"></translation>
+        <translation>รายชื่อผู้ใช้ LoTW: เริ่มอัปเดตแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
         <source>LoTW user list: already up to date</source>
-        <translation type="unfinished"></translation>
+        <translation>รายชื่อผู้ใช้ LoTW: เป็นปัจจุบันแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8874"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: เริ่มอัปเดตแล้ว (สรุปแยกเมื่อเสร็จ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8878"/>
         <source>G7VRD lookup of missing locators: on</source>
-        <translation type="unfinished"></translation>
+        <translation>G7VRD ค้นหาตัวระบุตำแหน่งที่ขาด: เปิด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8880"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation type="unfinished"></translation>
+        <translation>การแก้ไขจากคลัสเตอร์: มากับหน้าต่าง DX cluster (rc4)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8882"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
-        <translation type="unfinished"></translation>
+        <translation>Double slot และ SMSG: ปิด (มากับ Multi Answer, rc5)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8930"/>
         <source>writable folder %1</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์ที่เขียนได้ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8931"/>
         <source>folder not writable %1</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์เขียนไม่ได้ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8936"/>
         <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ CALL3.TXT (ดาวน์โหลดด้วย ไฟล์ › รายการและฐานข้อมูล)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8947"/>
         <source>decoder present: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>มีตัวถอดรหัส: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8948"/>
         <source>decoder not found or not executable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตัวถอดรหัสหรือรันไม่ได้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8958"/>
         <source>%1: TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: เสียง TCI</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8961"/>
         <source>%1: no sound card chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: ไม่ได้เลือกการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8968"/>
         <source>%1: «%2» is not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» ไม่ได้เชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8969"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» ไม่รับ 48 kHz 16 บิต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8970"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» 48 kHz 16 บิต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8984"/>
         <source>no radio chosen (CAT)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือกวิทยุ (CAT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8985"/>
         <source>radio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8991"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>การทดสอบการยอมรับ: %1 ตกลง, %2 คำเตือน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8998"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+รายละเอียดอยู่ในบันทึกละเอียด (บรรทัด COLLAUDO)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9005"/>
         <source>network: %1 reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>เครือข่าย: เข้าถึง %1 ได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9006"/>
         <source>network: %1 not resolved (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>เครือข่าย: แปลง %1 ไม่ได้ (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9020"/>
         <source>QLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล QLog</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9021"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล SQLite (*.db *.sqlite);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9025"/>
         <source>Log4OM 2 database</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล Log4OM 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9026"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล Log4OM (*.SQLite *.sqlite *.db);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9030"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล KLog</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9031"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล KLog (*.dat *.db *.sqlite);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9035"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล PyQSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9036"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล SQLite (*.db *.sqlite *.pyqso);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9040"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>สมุดบันทึก SQLite</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9041"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ฐานข้อมูล SQLite (*.db *.sqlite *.dat);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9049"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9050"/>
@@ -13373,25 +13495,26 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9058"/>
         <source>ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์ ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9059"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif);;ทุกไฟล์ (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9068"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9073"/>
         <source>QSO import</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้า QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
         <source>Import failed:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าล้มเหลว:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9074"/>
@@ -13407,62 +13530,62 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9077"/>
         <source>already in the NBMODES log, not written again: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>มีในบันทึก NBMODES แล้ว ไม่เขียนซ้ำ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานและตัวระบุตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบสัญญาณเรียกขานและตัวระบุตำแหน่ง Maidenhead ในแท็บทั่วไป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>การ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบการ์ดเสียงอินพุต เอาต์พุต และอัตราสุ่มตัวอย่าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุและ CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบรุ่นวิทยุ พอร์ต CAT และวิธี PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่านและความถี่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบความถี่ทำงานและย่านที่คุณใช้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>ขั้นสูง (ไม่บังคับ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่บังคับ: ตัวเลือกขั้นสูง — กิจกรรมการปฏิบัติงานพิเศษ การถอดรหัสและวอเตอร์ฟอลล์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าบันทึกของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
@@ -13472,32 +13595,32 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9101"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>กำหนดค่าใหม่แบบนำทาง — ขั้นที่ %1 จาก %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดการตั้งค่า…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้า QSO…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9105"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ย้อนกลับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9106"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>เสร็จสิ้น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9144"/>
         <source>Welcome to NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>ยินดีต้อนรับสู่ NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9146"/>
@@ -13507,17 +13630,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9150"/>
         <source>Import from QLog</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าจาก QLog</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9151"/>
         <source>Import from Log4OM</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าจาก Log4OM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9152"/>
         <source>Import from ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าจากไฟล์ ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9166"/>
@@ -13527,7 +13650,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9170"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าการตั้งค่าจาก WSJT-X / JTDX / MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9186"/>
@@ -13537,27 +13660,27 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9191"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>จากนั้นตั้งค่าทั่วไปให้เสร็จ: สัญญาณเรียกขาน ตัวระบุตำแหน่ง วิทยุ (CAT) และเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9195"/>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดการตั้งค่า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9196"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>ภายหลัง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9262"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>ใครสำเนาคุณ (WSPRnet) · 2 ชั่วโมงล่าสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9265"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · Receiver · Locator · SNR · km · Az · Drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9274"/>
@@ -13567,28 +13690,28 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9282"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>  (ยังไม่มี: รายการจะมาหลังการส่งครั้งแรกของคุณ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9292"/>
         <source>WSPR cycle · 2 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>รอบ WSPR · 2 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9323"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9352"/>
         <source>Transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>การส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9375"/>
         <source>TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9396"/>
         <source>Upload spots to WSPRnet</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปโหลดสปอตไป WSPRnet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9397"/>
@@ -13598,27 +13721,27 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9398"/>
         <source>Hide my own decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนการถอดรหัสของตัวเอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9418"/>
         <source>UTC times</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลา UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9425"/>
         <source>Band hopping active</source>
-        <translation type="unfinished"></translation>
+        <translation>การสลับย่านกำลังทำงาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9447"/>
         <source>Transmit next cycle</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งในรอบถัดไป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9457"/>
         <source>level</source>
-        <translation type="unfinished"></translation>
+        <translation>ระดับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9485"/>
@@ -13626,7 +13749,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="179"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="307"/>
         <source>new grid</source>
-        <translation type="unfinished"></translation>
+        <translation>กริดใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9486"/>
@@ -13635,18 +13758,18 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="177"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="305"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9487"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9818"/>
         <source>distance record</source>
-        <translation type="unfinished"></translation>
+        <translation>สถิติระยะทางไกลสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9488"/>
         <source>already received (struck)</source>
-        <translation type="unfinished"></translation>
+        <translation>รับแล้ว (ขีดฆ่า)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9499"/>
@@ -13656,167 +13779,167 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9578"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9589"/>
         <source>WSPR spots · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอต WSPR · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
         <source>transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
         <source>receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
         <source>decode at 1:54</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัสที่ 1:54</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9627"/>
         <source>next TX planned %1</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ถัดไปวางแผนที่ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9630"/>
         <source>no transmission (0 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการส่ง (0 %)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9631"/>
         <source> · never two TX in a row</source>
-        <translation type="unfinished"></translation>
+        <translation> · ไม่ TX สองครั้งติดกัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>ประเภท 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>types 1 and 3</source>
-        <translation type="unfinished"></translation>
+        <translation>ประเภท 1 และ 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>ประเภท 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9660"/>
         <source>in %1: at the radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ใน %1: ที่วิทยุ %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>night</source>
-        <translation type="unfinished"></translation>
+        <translation>กลางคืน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>dawn</source>
-        <translation type="unfinished"></translation>
+        <translation>รุ่งอรุณ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>day</source>
-        <translation type="unfinished"></translation>
+        <translation>วัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>dusk</source>
-        <translation type="unfinished"></translation>
+        <translation>พลบค่ำ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9701"/>
         <source>%1 in the period: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ในคาบ: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9717"/>
         <source>now: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ตอนนี้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9743"/>
         <source>  nobody yet in the last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>  ยังไม่มีใครใน 2 ชั่วโมงที่ผ่านมา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
         <source>Receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องรับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9758"/>
         <source>   farthest today</source>
-        <translation type="unfinished"></translation>
+        <translation>   ไกลที่สุดวันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9774"/>
         <source>%1 (your TX, %2 dBm)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (TX ของคุณ, %2 dBm)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9930"/>
         <source>Real frequency %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่จริง %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9931"/>
         <source> (radio %1 + transverter)</source>
-        <translation type="unfinished"></translation>
+        <translation> (วิทยุ %1 + transverter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9934"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9936"/>
         <source>Transmission outside the band limits</source>
-        <translation type="unfinished"></translation>
+        <translation>การส่งนอกขีดจำกัดย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9940"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตั้งขีดจำกัดสำหรับ %1: %2 – %3 (แก้ได้ด้วย «แก้ขีดจำกัด»)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9942"/>
         <source>It is only a warning: you decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>เป็นเพียงคำเตือน: คุณตัดสินใจ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9948"/>
         <source>Transmit anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งต่อไป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9949"/>
         <source>Correct limits</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้ไขขีดจำกัด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9969"/>
         <source>TX limits for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดจำกัด TX สำหรับ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Lower limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดจำกัดล่าง (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9975"/>
         <source>Upper limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดจำกัดบน (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10077"/>
@@ -13832,47 +13955,47 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10099"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10107"/>
         <source>Filters: DXCC, grids, continents</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวกรอง: DXCC, กริด, ทวีป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10115"/>
         <source>Filters on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดตัวกรอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10134"/>
         <source>Applies to</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้กับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10145"/>
         <source>decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัส</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10146"/>
         <source>cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>คลัสเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10147"/>
         <source>Wait and Pounce</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10148"/>
         <source>sound alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียงแจ้งเตือน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10149"/>
         <source>only new (band)</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะใหม่ (ย่าน)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10154"/>
         <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะ W&amp;&amp;P และ CQ: ก่อน (แสดงทุกอย่าง)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10156"/>
@@ -13882,17 +14005,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10165"/>
         <source>Worked:</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อแล้ว:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10186"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>ทวีป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10206"/>
         <source>hide my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนทวีปของฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10207"/>
@@ -13903,43 +14026,43 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10230"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10268"/>
         <source>show only</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงเฉพาะ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10232"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10266"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>e.g. Italy, OH, SP</source>
-        <translation type="unfinished"></translation>
+        <translation>เช่น Italy, OH, SP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>e.g. JN*, KN05, JO6*</source>
-        <translation type="unfinished"></translation>
+        <translation>เช่น JN*, KN05, JO6*</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10247"/>
         <source>Keywords (callsign or words of the message)</source>
-        <translation type="unfinished"></translation>
+        <translation>คำสำคัญ (สัญญาณเรียกขานหรือคำในข้อความ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10258"/>
         <source>words separated by commas, e.g. TEST, /QRP</source>
-        <translation type="unfinished"></translation>
+        <translation>คำคั่นด้วยจุลภาค เช่น TEST, /QRP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10267"/>
@@ -13954,7 +14077,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10270"/>
         <source>always pass</source>
-        <translation type="unfinished"></translation>
+        <translation>ผ่านเสมอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
@@ -13964,7 +14087,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10272"/>
         <source>look only at the callsign of the calling station</source>
-        <translation type="unfinished"></translation>
+        <translation>ดูเฉพาะสัญญาณเรียกขานของสถานีที่เรียก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10274"/>
@@ -13974,89 +14097,89 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
         <source>Worked and ignored stations</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานีที่ติดต่อและเพิกเฉย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10353"/>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
         <source>not on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่อยู่บน LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10311"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10354"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฮไลต์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10312"/>
         <source>whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการอนุญาต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>เคยติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อแล้ววันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการเพิกเฉย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10324"/>
         <source>Hide messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10325"/>
         <source>free text</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความอิสระ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10326"/>
         <source>contest</source>
-        <translation type="unfinished"></translation>
+        <translation>คอนเทสต์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10327"/>
         <source>telemetry</source>
-        <translation type="unfinished"></translation>
+        <translation>เทเลเมทรี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10331"/>
         <source>worked today also counts for yesterday (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อวันนี้นับเป็นของเมื่อวานด้วย (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10333"/>
         <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อน เพิกเฉย และไฮไลต์ «ติดต่อวันนี้» ใช้สถานีที่ติดต่อวันนี้และเมื่อวาน (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10340"/>
         <source>Territories</source>
-        <translation type="unfinished"></translation>
+        <translation>ดินแดน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10362"/>
         <source>Territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ดินแดน %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10366"/>
         <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
-        <translation type="unfinished"></translation>
+        <translation>ชื่อประเทศ (หรือบางส่วน) ตามรายการ DXCC เช่น Italy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10375"/>
@@ -14086,119 +14209,119 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10605"/>
         <source>DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10609"/>
         <source>DX cluster (separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster (หน้าต่างแยก)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัดการเชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10626"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่านความถี่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10646"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13851"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10649"/>
         <source>only new grids/DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะกริด/DXCC ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10657"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>ความคิดเห็น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10683"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิก = QSY และสัญญาณ DX · ดับเบิลคลิก = QSY และเรียก · สีแถวตามการถอดรหัส (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10687"/>
         <source>Manual spot…</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอตด้วยมือ…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10688"/>
         <source>Cluster command…</source>
-        <translation type="unfinished"></translation>
+        <translation>คำสั่งคลัสเตอร์…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัดการเชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10691"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13816"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
         <source>Cluster command</source>
-        <translation type="unfinished"></translation>
+        <translation>คำสั่งคลัสเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
         <source>Command (e.g. sh/dx 20):</source>
-        <translation type="unfinished"></translation>
+        <translation>คำสั่ง (เช่น sh/dx 20):</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10782"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10784"/>
         <source>DX cluster: settings</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster: การตั้งค่า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10795"/>
         <source>host:port, e.g. dxspider.example:7300</source>
-        <translation type="unfinished"></translation>
+        <translation>โฮสต์:พอร์ต เช่น dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10796"/>
         <source>Add server…</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มเซิร์ฟเวอร์…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
         <source>Add server</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มเซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10836"/>
         <source>host:port</source>
-        <translation type="unfinished"></translation>
+        <translation>โฮสต์:พอร์ต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10802"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14213"/>
         <source>Server</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10813"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกเฉพาะใน keychain ของระบบ ไม่ใส่ในไฟล์ตั้งค่า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10814"/>
@@ -14208,38 +14331,38 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
         <source>in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>ใน keychain ของระบบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
         <source>this session only (not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะเซสชันนี้ (ไม่บันทึก)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10821"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14217"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>รหัสผ่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10826"/>
         <source>Startup commands</source>
-        <translation type="unfinished"></translation>
+        <translation>คำสั่งเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10829"/>
         <source>automatic reconnection</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อใหม่อัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10833"/>
         <source>backup server if the first does not answer</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์สำรองถ้าตัวแรกไม่ตอบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10841"/>
         <source>Enable DXSummit spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดใช้การสปอต DXSummit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10843"/>
@@ -14249,42 +14372,42 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10850"/>
         <source>Test connection</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบการเชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10862"/>
         <source>testing…</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังทดสอบ…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
         <source>✓ %1 answers</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ ตอบ %1 ครั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
         <source>✗ %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
         <source>Spot to DXSummit</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอตไป DXSummit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
         <source>Spot to DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอตไปยัง DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10946"/>
         <source>add the signal (%1 dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มสัญญาณ (%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
         <source>dxsummit.fi · as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>dxsummit.fi · เป็น %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
@@ -14293,210 +14416,210 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
         <source>not set</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้ตั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10956"/>
         <source>Cluster: %1 · as %2</source>
-        <translation type="unfinished"></translation>
+        <translation>คลัสเตอร์: %1 · เป็น %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10971"/>
         <source>Send spot</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งสปอต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10978"/>
         <source>Spot text preview: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวอย่างข้อความสปอต: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10986"/>
         <source>Set your callsign in Settings › General</source>
-        <translation type="unfinished"></translation>
+        <translation>ตั้งสัญญาณเรียกขานในการตั้งค่า › ทั่วไป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10992"/>
         <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกคลัสเตอร์ในอุปกรณ์เสริม › แชทและคลัสเตอร์ › การตั้งค่า DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10993"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้เชื่อมต่อ: จะเชื่อมต่อและส่งสปอตหลังเข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
         <source>DXSummit: spot sent</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: ส่งสปอตแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11019"/>
         <source>DXSummit: spot not sent (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: ไม่ได้ส่งสปอต (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11041"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์ MSHV-IC8TEM (ที่มี settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11254"/>
         <source>Import from MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าจาก MSHV-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการตั้งค่า MSHV-IC8TEM ใน %1 (ไม่พบ settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
         <source>valid callsign: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานถูกต้อง: นำเข้าได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
         <source>callsign not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานไม่ถูกต้องหรือว่าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
         <source>valid locator: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่งถูกต้อง: นำเข้าได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
         <source>locator not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่งไม่ถูกต้องหรือว่าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบรุ่นในการตั้งค่า › วิทยุ ก่อนกดตกลง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
         <source>no radio in MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีวิทยุใน MSHV-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11101"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11106"/>
         <source>%1 present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>มี %1: นำเข้าได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11107"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ %1 ในคอมพิวเตอร์เครื่องนี้: นำเข้าเมื่อเชื่อมต่อภายหลังเท่านั้น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11113"/>
         <source>PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11116"/>
         <source>PTT method: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>วิธี PTT: นำเข้าได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
         <source>sound card present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>มีการ์ดเสียง: นำเข้าได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
         <source>sound card not found with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบการ์ดเสียงชื่อนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11131"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>อินพุตการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11132"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>เอาต์พุตการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11136"/>
         <source>FT8 decode depth</source>
-        <translation type="unfinished"></translation>
+        <translation>ความลึกถอดรหัส FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <source>importable</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>Transverter offsets</source>
-        <translation type="unfinished"></translation>
+        <translation>ออฟเซ็ต Transverter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่า › ความถี่ › ข้อมูลสถานี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>nothing to import</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีอะไรให้นำเข้า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องป้อนด้วยมือ (พร้อมคอลัมน์ออฟเซ็ต TX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11154"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ตเซิร์ฟเวอร์ rig เครือข่าย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
         <source>importable (rigctld server, Tools)</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าได้ (เซิร์ฟเวอร์ rigctld, เครื่องมือ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11167"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11170"/>
         <source>Import from MSHV-IC8TEM item by item</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าจาก MSHV-IC8TEM ทีละรายการ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11193"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11194"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้าม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11195"/>
         <source>Import all the safe ones</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าทั้งหมดที่ปลอดภัย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11206"/>
         <source>Item %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการ %1 จาก %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11255"/>
@@ -14531,12 +14654,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดกิจกรรม FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิดกิจกรรม FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11326"/>
@@ -14546,7 +14669,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11350"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity เป็นกิจกรรมวันพุธ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11351"/>
@@ -14557,12 +14680,12 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11402"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Aircraft source not available</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีแหล่งเครื่องบิน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11407"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>airplanes.live ไม่ตอบมา 2 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11408"/>
@@ -14572,98 +14695,98 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11415"/>
         <source>Enter OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>ป้อนข้อมูลรับรอง OpenSky</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11423"/>
         <source>OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อมูลรับรอง OpenSky</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11428"/>
         <source>Client ID</source>
-        <translation type="unfinished"></translation>
+        <translation>Client ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11430"/>
         <source>Client secret</source>
-        <translation type="unfinished"></translation>
+        <translation>Client secret</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11432"/>
         <source>Saved only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกเฉพาะใน keychain ของระบบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11433"/>
         <source>No system keychain: used for this session only.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี keychain ของระบบ: ใช้เฉพาะเซสชันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11579"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11581"/>
         <source>Aircraft scatter: window coming</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft scatter: หน้าต่างกำลังมา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>large</source>
-        <translation type="unfinished"></translation>
+        <translation>ใหญ่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>small</source>
-        <translation type="unfinished"></translation>
+        <translation>เล็ก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>medium</source>
-        <translation type="unfinished"></translation>
+        <translation>ปานกลาง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11586"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>ใน %1 วิ · %2 (%3, %4) · FL%5 (~%6 ม.)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11595"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>ผ่านปริมาตรร่วม %1 – %2 (%3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11597"/>
         <source>Start %1 duration ~%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่ม %1 ระยะเวลา ~%2 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11598"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11600"/>
         <source>Rotator %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>โรเตเตอร์ %1° เงย %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11602"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>ชี้โรเตเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11603"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>หมุนเสาอากาศไปที่เครื่องบิน (แอซิมุทและมุมเงย)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11608"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>โรเตเตอร์: az %1° el %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11611"/>
         <source>Quiet 10 min</source>
-        <translation type="unfinished"></translation>
+        <translation>เงียบ 10 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11638"/>
@@ -14674,78 +14797,78 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11643"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11646"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft scatter: ส่งหน้าต่างไปยัง DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11649"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความถึง ON4KST แชท 144 MHz:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11653"/>
         <source>include the frequency and the period</source>
-        <translation type="unfinished"></translation>
+        <translation>รวมความถี่และคาบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11664"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>«ส่ง» คัดลอกข้อความ: วางในแชท KST (Ctrl+V)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11669"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11670"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้ไข</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11810"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Resources (RAM and CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>ทรัพยากร (RAM และ CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>Process</source>
-        <translation type="unfinished"></translation>
+        <translation>ประมวลผล</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>RAM in use</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM ที่ใช้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>RAM % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % ของพีซี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>Committed</source>
-        <translation type="unfinished"></translation>
+        <translation>คอมมิตแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU now (1 core)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU ตอนนี้ (1 คอร์)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU % ของพีซี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU total</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU รวม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>เธรด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11826"/>
@@ -14755,47 +14878,47 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11872"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>รวม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
         <source>SDR receive source</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่งรับ SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12071"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
-        <translation type="unfinished"></translation>
+        <translation>รับจาก SDR แทนการ์ดเสียง (TX ยังอยู่ที่วิทยุ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12075"/>
         <source>I/Q WAV file (I left, Q right)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์ I/Q WAV (I ซ้าย, Q ขวา)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ExtIO DLL เฉพาะ 64 บิต (ExtIO ส่วนใหญ่สำหรับ HDSDR เป็น 32 บิต)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12077"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation type="unfinished"></translation>
+        <translation>IC-7610 ตรง, พอร์ต I/Q [USB 2] (ไดรเวอร์ FTDI D3XX จากแพ็กเกจ Icom)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12078"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q จากการ์ดเสียงสเตอริโอ (FUNcube, Softrock, FiFi-SDR; ชื่อการ์ดเสียงใน ไฟล์หรือ DLL)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12079"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP (SDRplay API 3.x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12080"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI I/Q (ExpertSDR, SunSDR; แอดเดรสใน ไฟล์หรือ DLL เช่น localhost:40001)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12081"/>
@@ -14815,72 +14938,72 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12088"/>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกดู…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12092"/>
         <source>File or DLL</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์หรือ DLL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
         <source>SDR source</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่ง SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>WAV (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV (*.wav)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>DLL (*.dll)</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL (*.dll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12103"/>
         <source>Center frequency (IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่กลาง (IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
         <source>Sample rate (S/s)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตราสุ่มตัวอย่าง (S/s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12113"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>ออฟเซ็ต Transverter (RF − IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12118"/>
         <source>Audio gain</source>
-        <translation type="unfinished"></translation>
+        <translation>เกนเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12129"/>
         <source>LNA state</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานะ LNA</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12131"/>
         <source>gain reduction</source>
-        <translation type="unfinished"></translation>
+        <translation>ลดเกน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12135"/>
         <source>SDRplay RSP</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12136"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่องที่สอง (ฟังคู่; รวมถึงเมื่อวิทยุเป็นเครื่องรับหลัก)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12151"/>
         <source>Dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟังคู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12152"/>
@@ -14890,78 +15013,79 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12292"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation type="unfinished"></translation>
+        <translation>จอ MS ช่องที่สอง: %1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12334"/>
         <source>Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>มีการฟังคู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12336"/>
         <source>🎧 Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 มีการฟังคู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12339"/>
         <source>I/Q file</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์ I/Q</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12342"/>
         <source>the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12343"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>โปรไฟล์ใช้ &lt;b&gt;%1&lt;/b&gt; และยังมีวิทยุ &lt;b&gt;%2&lt;/b&gt; ด้วย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12344"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการถอดรหัสทั้งสองแหล่งร่วมกันหรือไม่? การถอดรหัสจะรวมกันและแสดง S, R หรือ S+R</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12347"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation type="unfinished"></translation>
+        <translation>โหลด CPU เกือบสองเท่า (Raspberry Pi: ไม่แนะนำใน Q65 Deep)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12351"/>
         <source>Enable dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดใช้การฟังคู่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12352"/>
         <source>One source only</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่งเดียวเท่านั้น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
         <source>HF wide listening</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟังกว้าง HF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือก SDR ก่อน: ไฟล์ › แหล่งรับ SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12562"/>
         <source>%1 decodes (%2 shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัส %1 (แสดง %2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12565"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · DT เฉลี่ย %4 วิ
+ส่งมอบ %2 วิ (เฉลี่ย %3 วิ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12607"/>
         <source>avg DT</source>
-        <translation type="unfinished"></translation>
+        <translation>DT เฉลี่ย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12608"/>
@@ -14971,12 +15095,12 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12609"/>
         <source>not measured</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้วัด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12611"/>
         <source>not enough decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัสได้ไม่พอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12613"/>
@@ -14986,67 +15110,67 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12619"/>
         <source>⚠ Clock ahead %1 s (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ นาฬิกาเร็ว %1 วิ (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12620"/>
         <source>⚠ Clock behind %1 s (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ นาฬิกาช้า %1 วิ (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12621"/>
         <source>Correct %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้ %1 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12622"/>
         <source>NBMODES uses PC time %1 s from now on</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES ใช้เวลาพีซี %1 วิ ต่อจากนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12632"/>
         <source>⏱ corrected %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>⏱ แก้ %1 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12663"/>
         <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้นาฬิกา %1 วิ: NBMODES ใช้เวลาพีซี %2 วิ ตอนนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12664"/>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบการแก้นาฬิกาแล้ว: NBMODES ใช้เวลาพีซีตามที่เป็น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12675"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · Mult %2 · คะแนน %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวคูณ: —</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวคูณ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12696"/>
         <source>Removed from the Wanted list: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบออกจากรายการ Wanted: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12728"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิดตัวกรอง: แสดงทุกสถานี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12757"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวเลือกกิจกรรม FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12759"/>
@@ -15061,22 +15185,22 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12772"/>
         <source>Start (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่ม (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12773"/>
         <source>End (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>สิ้นสุด (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12774"/>
         <source>Recommended: Wednesday 17:00–21:00 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>แนะนำ: วันพุธ 17:00–21:00 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12781"/>
         <source>Stop FT8 Activity by itself at the end time</source>
-        <translation type="unfinished"></translation>
+        <translation>หยุด FT8 Activity เองเมื่อถึงเวลาสิ้นสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12784"/>
@@ -15087,112 +15211,112 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12826"/>
         <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity สิ้นสุด (%1–%2 UTC) เซสชัน: QSO %3 · Mult %4 · คะแนน %5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12846"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>กิจกรรม FT8 สิ้นสุดแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12847"/>
         <source>Do you want the ADIF extract of the log to send?</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการข้อมูล ADIF ของบันทึกเพื่อส่งหรือไม่?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12885"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี QSO ของช่วงเย็น FT8 Activity ในบันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12894"/>
         <source>Save the ADIF extract to send (%1 QSO)</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกข้อมูล ADIF ที่จะส่ง (%1 QSO)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12895"/>
         <source>ADIF files (*.adi *.adif)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์ ADIF (*.adi *.adif)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12901"/>
         <source>Cannot write &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียน "%1" ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12916"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวเลือก Aircraft scatter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12933"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>ทิ้งที่ต่ำกว่าขอบฟ้า (โปรไฟล์ หรือ ≤ 0° ถ้าไม่มี)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12936"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่จำกัด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12941"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>มุมที่มาถึงที่เหมาะสม (scatter ดีที่สุด)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12942"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>ทิ้งถ้ามุมที่มาถึง &gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12943"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>มาสก์ขอบฟ้า</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12944"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>ความสูงเครื่องบินสูงสุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12945"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>ทางเดิน Fresnel (จากแกน IC8TEM–DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12946"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลานำหน้าหน้าต่าง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12952"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12953"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12959"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบ (มุมไปยัง DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12960"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>โปรโตคอล</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12962"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>โฮสต์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12963"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12965"/>
@@ -15202,128 +15326,128 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12969"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>โรเตเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12979"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบโรเตเตอร์: az %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
         <source>Where is jtdx.exe?</source>
-        <translation type="unfinished"></translation>
+        <translation>jtdx.exe อยู่ที่ไหน?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
         <source>JTDX in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX แบบขนาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
         <source>JTDX could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่ม JTDX ไม่ได้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
         <source>MSHV in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV แบบขนาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
         <source>Which MSHV?</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV ตัวไหน?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
         <source>Where is MSHV?</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV อยู่ที่ไหน?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
         <source>MSHV (MSHV*.exe)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (MSHV*.exe)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
         <source>MSHV could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่ม MSHV ไม่ได้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13247"/>
         <source>no operator activity for %1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีกิจกรรมของผู้ปฏิบัติงาน %1 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13253"/>
         <source>%1 QSOs reached</source>
-        <translation type="unfinished"></translation>
+        <translation>ถึง %1 QSO แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13476"/>
         <source>Hunt active</source>
-        <translation type="unfinished"></translation>
+        <translation>ล่าที่ใช้งาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13480"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>เป้าหมาย &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (คิว %2 จาก %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13481"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>เป้าหมาย &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13485"/>
         <source>new grid/band</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด/ย่านใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13486"/>
         <source>farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>ไกลที่สุด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13487"/>
         <source>who calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>ใครเรียกฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
         <source>next criterion: %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>เกณฑ์ถัดไป: %1 บน %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
         <source>priority queue only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะคิวลำดับความสำคัญ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13489"/>
         <source>QSOs in this session %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ในเซสชันนี้ %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13490"/>
         <source>Auto CQ %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13491"/>
         <source>listening: %1 cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังฟัง: %1 รอบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13492"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>หยุดเองถ้าไม่กดอะไรเป็นเวลา %1 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
@@ -15334,17 +15458,17 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13511"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13514"/>
         <source>%1 · SWR %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · SWR %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13531"/>
         <source>period %1/%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>คาบ %1/%2 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13557"/>
@@ -15354,47 +15478,47 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13586"/>
         <source>Automatic updates</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดตอัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13588"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปเดตเองและรีสตาร์ท (เฉพาะเมื่อไม่ได้ส่งและปิด Enable Tx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13595"/>
         <source>Development builds only (releases tagged -dev)</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะบิลด์พัฒนา (รุ่นที่แท็ก -dev)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13598"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation type="unfinished"></translation>
+        <translation>เวอร์ชันทดสอบ (ร่าง ต้องใช้โทเค็น)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
         <source>Public versions only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะเวอร์ชันสาธารณะ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13602"/>
         <source>Versions:</source>
-        <translation type="unfinished"></translation>
+        <translation>เวอร์ชัน:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13606"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกใน keychain ของระบบ (เขียนอันใหม่เพื่อแทนที่)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13607"/>
         <source>github_pat_…</source>
-        <translation type="unfinished"></translation>
+        <translation>github_pat_…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13608"/>
         <source>GitHub token:</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น GitHub:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13610"/>
@@ -15405,22 +15529,23 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13619"/>
         <source>Installed version: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>เวอร์ชันที่ติดตั้ง: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13625"/>
         <source>Check now</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบเลย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
         <source>GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>โทเค็น GitHub</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี keychain ของระบบ: ไม่ได้บันทึกโทเค็น</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13703"/>
@@ -15432,53 +15557,53 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
         <source>today</source>
-        <translation type="unfinished"></translation>
+        <translation>วันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
         <source>yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>เมื่อวาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13709"/>
         <source>GFS: %1Z run of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>GFS: รอบ %1Z ของ %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13717"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13720"/>
         <source>LIVETROPOVHF data found</source>
-        <translation type="unfinished"></translation>
+        <translation>พบข้อมูล LIVETROPOVHF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13722"/>
         <source>permission</source>
-        <translation type="unfinished"></translation>
+        <translation>สิทธิ์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13732"/>
         <source>In %1 there are:</source>
-        <translation type="unfinished"></translation>
+        <translation>ใน %1 มี:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13738"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ขออ่านเพื่อ aircraft scatter ได้ไหม? &lt;b&gt;อ่านอย่างเดียว&lt;/b&gt; ไม่เปลี่ยนอะไร</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13743"/>
         <source>Yes, read</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช่ อ่านแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13744"/>
         <source>Choose folder</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกโฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13745"/>
         <source>No, I download</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ ฉันดาวน์โหลดเอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13746"/>
@@ -15488,45 +15613,45 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13757"/>
         <source>LIVETROPOVHF Dati folder</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์ Dati ของ LIVETROPOVHF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13762"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีไทล์ COP30 หรือแคช GFS ในโฟลเดอร์นี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13793"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13796"/>
         <source>SDRangel: start failed</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: เริ่มต้นล้มเหลว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13798"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
-        <translation type="unfinished"></translation>
+        <translation>แหล่ง SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13809"/>
         <source>Log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13814"/>
         <source>Run the script again</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกใช้สคริปต์อีกครั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13815"/>
         <source>Open log</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดบันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13838"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13841"/>
         <source>Mode and band buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>ปุ่มโหมดและย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13844"/>
@@ -15536,12 +15661,12 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
         <source>Bands HF</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่าน HF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
         <source>Bands VHF / UHF</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่าน VHF / UHF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13912"/>
@@ -15551,7 +15676,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13914"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>นำไปใช้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13989"/>
@@ -15566,7 +15691,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14115"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>แชท KST</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14116"/>
@@ -15578,12 +15703,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14173"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14191"/>
         <source>connecting…</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเชื่อมต่อ…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14178"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>โรเตเตอร์: ตั้งใน เครื่องมือ › โรเตเตอร์ (rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14180"/>
@@ -15593,32 +15718,32 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14201"/>
         <source>KST chat settings</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าแชท KST</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14207"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>ห้องที่ใช้ตั้งแต่ 50 MHz ขึ้นไป บน 160 และ 80 m แชทไปห้อง Low Band เอง</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
         <source>saved in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกใน keychain ของระบบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
         <source>for this session only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะเซสชันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14214"/>
         <source>Chat group</source>
-        <translation type="unfinished"></translation>
+        <translation>กลุ่มแชท</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14215"/>
         <source>Users command</source>
-        <translation type="unfinished"></translation>
+        <translation>คำสั่งผู้ใช้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
@@ -15655,12 +15780,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14338"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14344"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อมแซม Edge / WebView2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14328"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียนสคริปต์ซ่อมแซมลงโฟลเดอร์ชั่วคราวไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14339"/>
@@ -15670,17 +15795,17 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14341"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่มการซ่อมแซมไม่ได้ (ไม่มี PowerShell)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14345"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>การซ่อมแซมนี้สำหรับ Windows (Microsoft Edge / WebView2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14359"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>อุณหภูมิสัญญาณรบกวนระบบ EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14361"/>
@@ -15690,47 +15815,47 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14458"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME ใช้กับ 50 MHz ขึ้นไป</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14465"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – หน้าต่างดวงจันทร์ร่วม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14469"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่างดวงจันทร์และการเสื่อมของสถานีที่เห็นบนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>ดวงจันทร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14489"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดแชท EME (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14491"/>
@@ -15740,35 +15865,37 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14547"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>ทั้งสองสถานีเห็นดวงจันทร์ตอนนี้</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel กำลังทำงาน (API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: ไม่มีแพ็กเก็ตใน 5 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
         <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
 Send Claude the file:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบอัตโนมัติเสร็จสิ้น: %1 ตกลง, %2 คำเตือน, %3 ข้อผิดพลาด
+ส่งไฟล์ให้ Claude:
+%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="440"/>
         <source>Automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>ทดสอบอัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
         <location filename="../widgets/mainwindow_autotest.cpp" line="557"/>
         <source>Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>รายงานปัญหา</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
@@ -15779,12 +15906,13 @@ Send Claude the file:
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
         <source>Ready. Send this file (nothing has been sent automatically):
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>พร้อมแล้ว ส่งไฟล์นี้ (ไม่มีอะไรถูกส่งอัตโนมัติ):
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="559"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดโฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="35"/>
@@ -15799,27 +15927,27 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
         <source>ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="160"/>
         <source>Event log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกเหตุการณ์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="165"/>
         <source>Log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="170"/>
         <source>Lists and databases</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการและฐานข้อมูล</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="176"/>
         <source>Verbose log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกละเอียด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="180"/>
@@ -15844,7 +15972,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="213"/>
         <source>Writes every CAT poll of the radio: only to study a radio problem</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียนการโพล CAT ทุกครั้งของวิทยุ: เพื่อศึกษาปัญหาวิทยุเท่านั้น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="221"/>
@@ -15864,79 +15992,79 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="243"/>
         <source>QSY</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="245"/>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>รูปลักษณ์</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="249"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>จอแสดง Meteor scatter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="260"/>
         <source>AP and averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>AP และการเฉลี่ย</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="263"/>
         <source>PC power</source>
-        <translation type="unfinished"></translation>
+        <translation>พลังงานพีซี</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="277"/>
         <source>TX power and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลัง TX และ SWR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="279"/>
         <source>Servers for other programs</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์สำหรับโปรแกรมอื่น</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="281"/>
         <source>Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>การสอบเทียบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="285"/>
         <source>Tests and comparisons</source>
-        <translation type="unfinished"></translation>
+        <translation>การทดสอบและการเปรียบเทียบ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="293"/>
         <source>Quick start guides</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่มือเริ่มต้นใช้งาน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="296"/>
         <source>Downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>ดาวน์โหลด</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="52"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="178"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="306"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC ใหม่บนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="180"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="308"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="647"/>
         <source>wait</source>
-        <translation type="unfinished"></translation>
+        <translation>รอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="656"/>
@@ -15949,24 +16077,26 @@ Click: select · right click: close, repeat, back to queue</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>คิว %1 · %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="691"/>
         <source>In queue, position %1: %2
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
-        <translation type="unfinished"></translation>
+        <translation>ในคิว ลำดับที่ %1: %2
+%3 dB · %4 Hz%5%6
+คลิก: เลือก · คลิกขวา: ตอบเดี๋ยวนี้ ลบออก</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="708"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ สล็อต %1 %2 %3 · ลอง %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="717"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ %1  สล็อต 1 · ลอง %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
@@ -15981,12 +16111,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation type="unfinished"></translation>
+        <translation>คิวว่าง: CQ ตามหลัง RR73 (Halt เพื่อหยุด)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="761"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TX หยุด (Halt, watchdog หรือข้อผิดพลาด): กด Enable TX เพื่อเริ่มจาก CQ ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1170"/>
@@ -16069,12 +16199,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="310"/>
         <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตารางเวลาย่าน: เลื่อนการเปลี่ยนเป็น %1 (กำลัง TX หรือ QSO)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="343"/>
         <source>Band schedule: switched to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ตารางเวลาย่าน: สลับไป %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="435"/>
@@ -16181,6 +16311,486 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_qso.cpp" line="269"/>
         <source>Warning:  DX Call field is empty.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>ล่า W&amp;P+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
+        <source>Confine to a start/end time window</source>
+        <translation>จำกัดในช่วงเวลาเริ่ม/สิ้นสุด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
+        <source>Start (local)</source>
+        <translation>เริ่ม (ท้องถิ่น)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
+        <source>End (local)</source>
+        <translation>สิ้นสุด (ท้องถิ่น)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
+        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
+At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
+        <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
+Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11904"/>
+        <source>Error sending log to N1MM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11905"/>
+        <source>Write returned &quot;%1&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="14430"/>
+        <source>Network Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="14431"/>
+        <source>Error: %1
+UDP server %2:%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and decode cards in a separate window</source>
+        <translation>การ์ดสถานะและถอดรหัสในหน้าต่างแยก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Decode cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>NBMODES - Status and decoding</source>
+        <translation>NBMODES - สถานะและการถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
+        <source>Wednesday FT8 Activity</source>
+        <translation>กิจกรรม FT8 วันพุธ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
+        <source>More radios or more kinds of station? You can run several instances of NBMODES at the same time, one for each radio or setup (for example HF, VHF/UHF, QO-100 with the SDR): each one has its own settings, log and colour. Start each one with --rig-name=NAME, for example from a second desktop shortcut.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
+        <source>the territories are set in Settings</source>
+        <translation>ตั้งค่าดินแดนในการตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
+        <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
+        <translation>ถอดรหัสคู่ MSK144 (WSJT-X + MSHV) — ทดลอง</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
+        <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
+        <translation>วินาทีของนาทีที่ฉันส่ง (Tx even/1st ตั้งค่าให้)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX period</source>
+        <translation>คาบ TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX %1 s</source>
+        <translation>TX %1 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>ข้อมูล ADIF ของช่วงเย็น (%1 QSO): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>คลิก: เปิดหรือปิดตัวกรอง · คลิกขวา: เปิดหน้าต่างตัวกรอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>ตัวถอดรหัสไม่เสร็จ handshake เริ่มต้นภายในสามสิบวินาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
+        <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, back to CQ</source>
+        <translation>Wanted auto-call: ไม่มีการตอบ กลับไป CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, Tx off</source>
+        <translation>Wanted auto-call: ไม่มีการตอบ ปิด Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: calling %1</source>
+        <translation>Wanted auto-call: กำลังเรียก %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+ระยะ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Hound อัตโนมัติเมื่อได้ยิน Fox</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
+        <translation>ได้ยิน Fox %1: โหมด Hound อัตโนมัติ TX ยังปิดอยู่: ดับเบิลคลิก Fox เพื่อเรียก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>QSO with Fox %1 complete: back to normal FT8.</source>
+        <translation>QSO กับ Fox %1 เสร็จสมบูรณ์: กลับสู่ FT8 ปกติ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 no longer heard: back to normal FT8.</source>
+        <translation>ไม่ได้ยิน Fox %1 อีกแล้ว: กลับสู่ FT8 ปกติ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1: %2 calling</source>
+        <translation>Fox %1: %2 เรียก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1</source>
+        <translation>, ฉัน ~#%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1 if I call now</source>
+        <translation>, ฉัน ~#%1 ถ้าเรียกตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, %1 QSO/min</source>
+        <translation>, %1 QSO/นาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, wait ~%1 min</source>
+        <translation>, รอประมาณ %1 นาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>Callsign info…</source>
+        <translation>ข้อมูลสัญญาณเรียกขาน…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
+        <translation>DXCC โซน ระยะทาง และ QSO ในบันทึกของสัญญาณ DX (ใหม่เป็นตัวหนา) และข้อมูล QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me under the TX box</source>
+        <translation>สถานีที่เรียกฉันใต้ช่อง TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
+        <translation>ใต้ «TX 00/30»: บรรทัดของสถานีที่เรียกฉันในคาบล่าสุด คลิก = ตอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: ลบสัญญาณรบกวนพัลส์สั้นจาก I/Q (แบบ Linrad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>Noise blanker</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>อินพุตเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>เอาต์พุตเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>ส่วนหัว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>โฟลเดอร์ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>แพ็กเกจถูกตัดทอน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>พาธยาวเกินไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>ไม่อนุญาตพาธ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>ข้อมูลไม่ถูกต้องใน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>เขียน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>แพ็กเกจว่างเปล่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>ไม่พบ bin/nbmodes.exe</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Aggancio spento: non attendo più %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>W&amp;&amp;P</source>
+        <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>DXCC…</source>
+        <translation>DXCC…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Largest drift searched</source>
+        <translation>drift ที่ค้นหามากที่สุด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: arm, and the station chosen by «CQ:» among those calling CQ is called (in WSJT-X: right click on Enable Tx)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: turn on «Enable Wait features» in Settings › General to use it</source>
+        <translation>Wait and Pounce: เปิด «Enable Wait features» ในการตั้งค่า › ทั่วไปเพื่อใช้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>ล็อกสัญญาณ: รอ %1 เริ่ม Tx ทันทีที่ถอดรหัสได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>ล็อกสัญญาณ: พิมพ์สัญญาณเรียกขานในช่อง DX Call ก่อน แล้วคลิกขวา Enable Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>พิมพ์สัญญาณเรียกขานในช่อง DX Call ก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>ล็อกสัญญาณ: ถอดรหัส %1 แล้ว กำลังเรียก (สูงสุด %2 ครั้ง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>ล็อกสัญญาณ: ไม่มีการตอบจาก %1 ปิด Tx รออีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>ปิดล็อกสัญญาณ: บันทึก QSO กับ %1 แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>กำลังรอ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>กำลังเรียก %1 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>QSO กับ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: both periods</source>
+        <translation>RX: ทั้งสองคาบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 1st (odd) only</source>
+        <translation>RX: เฉพาะคาบที่ 1 (คี่)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 2nd (even) only</source>
+        <translation>RX: เฉพาะคาบที่ 2 (คู่)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QO-100 wide view</source>
+        <translation>มุมมองกว้าง QO-100</translation>
+    </message>
+    <message>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>split</source>
+        <translation>สปลิต</translation>
+    </message>
+    <message>
+        <source>split off</source>
+        <translation>ปิดสปลิต</translation>
+    </message>
+    <message>
+        <source>Decoding:</source>
+        <translation>กำลังถอดรหัส:</translation>
+    </message>
+    <message>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <source>FT8 only</source>
+        <translation>เฉพาะ FT8</translation>
+    </message>
+    <message>
+        <source>FT4 only</source>
+        <translation>เฉพาะ FT4</translation>
+    </message>
+    <message>
+        <source>TX engine:</source>
+        <translation>เอนจิน TX:</translation>
+    </message>
+    <message>
+        <source>15 s</source>
+        <translation>15 วิ</translation>
+    </message>
+    <message>
+        <source>7,5 s</source>
+        <translation>7,5 วิ</translation>
+    </message>
+    <message>
+        <source>TX here</source>
+        <translation>TX ที่นี่</translation>
+    </message>
+    <message>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>ฟังอย่างเดียว · ดับเบิลคลิกเพื่อส่งใน %1</translation>
+    </message>
+    <message>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · วิทยุ %2</translation>
+    </message>
+    <message>
+        <source> · beacon %1</source>
+        <translation> · บีคอน %1</translation>
     </message>
 </context>
 <context>
@@ -16300,7 +16910,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="69"/>
         <source>Crossband RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Crossband RX/TX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
@@ -16311,12 +16921,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="86"/>
         <source>Custom pair</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่กำหนดเอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
         <source>RX/TX pair:</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่ RX/TX:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
@@ -16326,92 +16936,92 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
         <source>RX correction (LNB drift):</source>
-        <translation type="unfinished"></translation>
+        <translation>การแก้ไข RX (LNB drift):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
         <source>Non-inverting: TX = RX + offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่กลับเฟส: TX = RX + ออฟเซ็ต</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
         <source>Inverting: TX = sum − RX (transmit in LSB)</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับเฟส: TX = ผลรวม − RX (ส่งใน LSB)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
         <source>Transponder:</source>
-        <translation type="unfinished"></translation>
+        <translation>ทรานสพอนเดอร์:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
         <source>RX dial:</source>
-        <translation type="unfinished"></translation>
+        <translation>ไดอัล RX:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
         <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
-        <translation type="unfinished"></translation>
+        <translation>ปฏิเสธการส่งนอกช่วงนี้; ปล่อย 0 เพื่อข้ามการตรวจ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
         <source>Uplink from:</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปลิงก์จาก:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
         <source>Uplink to:</source>
-        <translation type="unfinished"></translation>
+        <translation>อัปลิงก์ไปยัง:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
         <source>e.g. AO-7 (empty: not a satellite)</source>
-        <translation type="unfinished"></translation>
+        <translation>เช่น AO-7 (ว่าง: ไม่ใช่ดาวเทียม)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
         <source>Satellite (log SAT_NAME):</source>
-        <translation type="unfinished"></translation>
+        <translation>ดาวเทียม (บันทึก SAT_NAME):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
         <source>OK and go to RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ตกลงและไปที่ความถี่ RX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
         <source>Sum uplink + downlink:</source>
-        <translation type="unfinished"></translation>
+        <translation>ผลรวมอัปลิงก์ + ดาวน์ลิงก์:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
         <source>TX offset from RX:</source>
-        <translation type="unfinished"></translation>
+        <translation>ออฟเซ็ต TX จาก RX:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
         <source>Off: RX and TX work as usual.</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด: RX และ TX ทำงานตามปกติ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
         <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่กำหนดเอง: ป้อนไดอัล RX และออฟเซ็ต TX (หรือผลรวมสำหรับทรานสพอนเดอร์แบบกลับเฟส)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>ไดอัล RX %1 MHz → TX ที่ %2 MHz สำหรับออฟเซ็ตเสียง 1500 Hz (%3)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
         <source>inverting: moving the audio up moves the uplink down</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับเฟส: ยกเสียงขึ้นทำให้อัปลิงก์ลง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
         <source>non-inverting</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่กลับเฟส</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
@@ -16434,7 +17044,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="97"/>
         <source>No QSO table found in the database</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตาราง QSO ในฐานข้อมูล</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
@@ -16444,7 +17054,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(ต้องเปิด CQRLOG ไว้ หรือส่งออกเป็น ADIF แล้วนำเข้า .adi แทน)</translation>
     </message>
 </context>
 <context>
@@ -16452,12 +17062,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="234"/>
         <source>WSJT-X classic</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X คลาสสิก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="235"/>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>สว่าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
@@ -16467,22 +17077,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
         <source>Black</source>
-        <translation type="unfinished"></translation>
+        <translation>ดำ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="238"/>
         <source>Pastel blue</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟ้าพาสเทล</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="239"/>
         <source>Mauve</source>
-        <translation type="unfinished"></translation>
+        <translation>ม่วงอ่อน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
-        <translation type="unfinished"></translation>
+        <translation>ทางดาวตก</translation>
     </message>
 </context>
 <context>
@@ -16559,27 +17169,27 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่านไฟล์ CSV ผู้ใช้ LotW ไม่สำเร็จ: '%1'</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: พอร์ต UDP %1 ไม่ว่าง (%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel กำลังทำงาน (API %1%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel ไม่ตอบบน API %1 (เริ่มมัน หรือตั้งโปรแกรม/สคริปต์ใน ไฟล์หรือ DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
         <source>SDRangel not answering on API %1 after starting the script</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel ไม่ตอบบน API %1 หลังเริ่มสคริปต์</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
@@ -16589,117 +17199,117 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
         <source>%1: centre frequency not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: ไม่รับความถี่กลาง</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="207"/>
         <source>device %1 not started</source>
-        <translation type="unfinished"></translation>
+        <translation>อุปกรณ์ %1 ไม่ได้เริ่มทำงาน</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="211"/>
         <source>device %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>อุปกรณ์ %1 เริ่มทำงาน</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="247"/>
         <source>UDP Sink channel not configured</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้ตั้งค่าช่อง UDP Sink</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่อง UDP Sink, I/Q 48 kHz บน %1 MHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
         <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้สร้างช่อง UDP Sink (SDRangel ขาดปลั๊กอิน?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="292"/>
         <source>I/Q over UDP arriving (port %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q ผ่าน UDP กำลังมา (พอร์ต %1)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="305"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: ไม่มีแพ็กเก็ตใน 5 วิ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmRtlTcp.cpp" line="112"/>
         <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
-        <translation type="unfinished"></translation>
+        <translation>rtl_tcp: อ่าน «%1» ไม่ได้ (ตัวอย่าง: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
         <source>RTL-SDR via network (rtl_tcp)</source>
-        <translation type="unfinished"></translation>
+        <translation>RTL-SDR ผ่านเครือข่าย (rtl_tcp)</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="35"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="165"/>
         <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
-        <translation type="unfinished"></translation>
+        <translation>จอ %1: %2×%3 พิกเซล, สเกลระบบ %4%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="189"/>
         <source>%1 adapts to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ปรับตามคอมพิวเตอร์เครื่องนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="200"/>
         <source>%1 has adjusted itself to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ปรับตัวเข้ากับคอมพิวเตอร์เครื่องนี้แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="206"/>
         <source>Processor: %1, %2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>โปรเซสเซอร์: %1, %2 เธรด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="207"/>
         <source>System: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>ระบบ: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="208"/>
         <source>Memory: %1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>หน่วยความจำ: %1 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="211"/>
         <source>not detected</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจไม่พบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="212"/>
         <source>, %1 MB dedicated</source>
-        <translation type="unfinished"></translation>
+        <translation>, เฉพาะ %1 MB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="213"/>
         <source>, %1 MB shared</source>
-        <translation type="unfinished"></translation>
+        <translation>, แชร์ %1 MB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="215"/>
         <source>, current load %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, โหลดปัจจุบัน %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>การ์ดจอ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
         <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัส FT8: superldpc, บิลด์ AVX2 เร็ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
@@ -16709,12 +17319,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
         <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัส FT8 หลายเธรด: %1 จาก %2 เธรด เพื่อไม่ให้ใช้หน่วยความจำมากเกินไป</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="224"/>
         <source>Multithread FT8 decoder: all %1 available threads</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัส FT8 หลายเธรด: ทั้ง %1 เธรดที่มี</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
@@ -16724,12 +17334,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
         <source>Interface: operating system scale for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>อินเทอร์เฟซ: สเกลของระบบปฏิบัติการสำหรับแต่ละจอ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>วอเตอร์ฟอลล์และสเปกตรัม: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
@@ -16739,17 +17349,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
         <source>On %1 some recent network functions may not be available</source>
-        <translation type="unfinished"></translation>
+        <translation>บน %1 ฟังก์ชันเครือข่ายใหม่ๆ บางอย่างอาจใช้ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="246"/>
         <source>What I found</source>
-        <translation type="unfinished"></translation>
+        <translation>สิ่งที่พบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="247"/>
         <source>How I adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>วิธีที่ฉันปรับ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
@@ -16764,132 +17374,132 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
         <source>Closing the program</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังปิดโปรแกรม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="274"/>
         <source>Do you want to close %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการปิด %1 หรือไม่?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="277"/>
         <source>Thank you for using me: I hope I was useful.</source>
-        <translation type="unfinished"></translation>
+        <translation>ขอบคุณที่ใช้ฉัน: หวังว่าจะเป็นประโยชน์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="295"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="296"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
         <source>drawn by the CPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย CPU (ตามที่คุณเลือก)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="233"/>
         <source>drawn by the CPU: OpenGL not available</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย CPU: ไม่มี OpenGL</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="234"/>
         <source>drawn by the GPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย GPU (ตามที่คุณเลือก)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="235"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย CPU: มีเฉพาะไดรเวอร์กราฟิกซอฟต์แวร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย CPU: RAM น้อยกว่า 3 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย CPU: GPU ทำงานอยู่แล้ว %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="240"/>
         <source>drawn by the GPU (OpenGL)</source>
-        <translation type="unfinished"></translation>
+        <translation>วาดโดย GPU (OpenGL)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="46"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องบินในปริมาตรร่วมตอนนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="47"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องบินภายใน 3 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="48"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องบินอยู่แนวเส้นทางแต่ไม่สูงพอ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="201"/>
         <source>met.</source>
-        <translation type="unfinished"></translation>
+        <translation>อุตุ.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="201"/>
         <source>air.</source>
-        <translation type="unfinished"></translation>
+        <translation>อากาศ.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="216"/>
         <source>no previous period yet</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่มีคาบก่อนหน้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="217"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation type="unfinished"></translation>
+        <translation>รอเสียง (MSK144, เปิดมอนิเตอร์)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
         <source>priority queue %1</source>
-        <translation type="unfinished"></translation>
+        <translation>คิวลำดับความสำคัญ %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกฉัน, %1 กม.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="126"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>กริดใหม่บนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>ใหม่บนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>farthest, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>ไกลที่สุด, %1 กม.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="287"/>
@@ -16899,7 +17509,25 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2788"/>
         <source>CPU load</source>
+        <translation>โหลด CPU</translation>
+    </message>
+    <message>
+        <source>OOB</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>จะมาในเวอร์ชันถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>ยกเว้น RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>click to decode anyway</source>
+        <translation>คลิกเพื่อถอดรหัสอยู่ดี</translation>
     </message>
 </context>
 <context>
@@ -17469,7 +18097,8 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้ติดตั้ง SSL/TLS ดึงข้อมูลไม่ได้:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
@@ -17688,12 +18317,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="35"/>
         <source>NBMODES-IC8TEM — Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM — ยินดีต้อนรับ</translation>
     </message>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อมูลเริ่มต้นของ NBMODES-IC8TEM กด Esc เพื่อปิด</translation>
     </message>
 </context>
 <context>
@@ -17734,7 +18363,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
         <source>= RX</source>
-        <translation type="unfinished"></translation>
+        <translation>= RX</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
@@ -17764,7 +18393,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ออฟเซ็ต TX</translation>
     </message>
 </context>
 <context>
@@ -17772,72 +18401,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="34"/>
         <source>Show frequencies already in my list</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงความถี่ที่อยู่ในรายการของฉันแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="35"/>
         <source>New suggestions only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะคำแนะนำใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="36"/>
         <source>Show selected only</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงเฉพาะที่เลือก</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="40"/>
         <source>Add suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มความถี่ที่แนะนำ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="44"/>
         <source>Select the frequencies to add to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกความถี่ที่จะเพิ่มในรายการทำงานของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="47"/>
         <source>All bands</source>
-        <translation type="unfinished"></translation>
+        <translation>ทุกย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="48"/>
         <source>All modes</source>
-        <translation type="unfinished"></translation>
+        <translation>ทุกโหมด</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="49"/>
         <source>Filter suggested frequencies by band</source>
-        <translation type="unfinished"></translation>
+        <translation>กรองความถี่ที่แนะนำตามย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="50"/>
         <source>Filter suggested frequencies by mode</source>
-        <translation type="unfinished"></translation>
+        <translation>กรองความถี่ที่แนะนำตามโหมด</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="71"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่าน:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="74"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="83"/>
         <source>Suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ที่แนะนำ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="84"/>
         <source>Check individual frequencies to add them to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>ติ๊กความถี่แต่ละรายการเพื่อเพิ่มในรายการทำงานของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="94"/>
         <source>Add selected</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มที่เลือก</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -17857,12 +18486,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Region</source>
-        <translation type="unfinished"></translation>
+        <translation>ภูมิภาค</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ไดอัล</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -17872,17 +18501,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานะ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่ม %1 MHz, %2, %3</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
         <source>Add selected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มที่เลือก (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
@@ -17892,22 +18521,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
         <source>Already in your working list</source>
-        <translation type="unfinished"></translation>
+        <translation>อยู่ในรายการทำงานของคุณแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="234"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="249"/>
         <source>No suggested frequencies match these filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีความถี่ที่แนะนำตรงกับตัวกรองเหล่านี้</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="250"/>
         <source>Your working list already contains every shipped frequency suggestion.</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการทำงานของคุณมีทุกความถี่ที่แนะนำที่มากับโปรแกรมแล้ว</translation>
     </message>
 </context>
 <context>
@@ -18045,7 +18674,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
         <source>TCI connection closed during startup</source>
-        <translation type="unfinished"></translation>
+        <translation>การเชื่อมต่อ TCI ปิดระหว่างเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
@@ -18088,12 +18717,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: โปรแกรม SDR ยังไม่เริ่ม (กด Start/Power ใน ExpertSDR/Thetis)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
         <source>TCI: the SDR program is not ready yet</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: โปรแกรม SDR ยังไม่พร้อม</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
@@ -18115,17 +18744,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
         <source>TCI failed to enable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI เปิดใช้สปลิตล้มเหลว</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
         <source>TCI failed set txfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ตั้ง txfreq ล้มเหลว</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ปิดสปลิตล้มเหลว</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1803"/>
@@ -18142,6 +18771,11 @@ Error(%2): %3</source>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
+        <source>TCI connection lost during transmission: transmission stopped</source>
+        <translation>การเชื่อมต่อ TCI ขาดระหว่างการส่ง: หยุดการส่ง</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -18156,7 +18790,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>หมดเวลารอการถอดรหัส WAV %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
@@ -18171,147 +18805,147 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัส %1 ไม่กลับมาทำงานหลังรีสตาร์ทตัวถอดรหัส</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัสด้วยมือไม่เริ่มหลังรีสตาร์ทตัวถอดรหัส</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>แบ็กเอนด์ตัวถอดรหัสรีสตาร์ทระหว่างการทดสอบ</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>รอบถอดรหัส %1 ถูกยกเลิก</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>รอบถอดรหัส %1 ที่ไม่คาดคิด %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV %1 เงียบสั้นแสดงการถอดรหัสเก่า: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC ไม่ถูกต้องในบรรทัดที่แสดง: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบข้อความ %1 ในจอแสดงการถอดรหัส</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องมีไฟล์ WAV และข้อความที่คาดไว้</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตัวควบคุม GUI %1 ที่จำเป็น</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตัวควบคุม noise blanker</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตัวควบคุมการค้นหา FST4</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตัวควบคุมความถี่ FST4W</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>ตั้งค่าการถอดรหัส %1A ปกติไม่ได้</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้างไดเรกทอรีฟิกซ์เจอร์ WAV สั้นไม่ได้</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>โหลด WAV %1 แบบสั้นไม่ได้: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบตัวควบคุมการโหลด WAV</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV %1 แบบสั้นไม่พร้อมสำหรับการถอดรหัสด้วยมือ</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัสด้วยมือไม่เริ่มสำหรับ WAV %1 แบบสั้น</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>การมอนิเตอร์ %1 ไม่พร้อมทำงานต่อหลังโหลด WAV</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>การมอนิเตอร์ %1 ไม่คืนตัวควบคุมถอดรหัสสด</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ยอมรับการทำซ้ำด้วยมือที่ค้างหลังกลับมามอนิเตอร์สด</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>รอบ %1 ไม่แสดงข้อความที่คาดไว้: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัส %1 ไม่กลับสู่สถานะข้อมูลดิสก์ว่าง</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่มการโหลด WAV %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ยอมรับการทำซ้ำที่มีคาบรับไม่เข้ากัน</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัสด้วยมือไม่เริ่มก่อนรีสตาร์ทตัวถอดรหัส</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>การรีสตาร์ทตัวถอดรหัสถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>การรีสตาร์ทตัวถอดรหัสไม่ยกเลิกรอบ %1 ที่ทำงานอยู่</translation>
     </message>
 </context>
 <context>
@@ -18549,27 +19183,27 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.cpp" line="73"/>
         <location filename="../widgets/widegraph.cpp" line="97"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>สเปกตรัม</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="75"/>
         <source>separate window · moves to a second monitor · position saved</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่างแยก · ย้ายไปจอที่สองได้ · จำตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="82"/>
         <source>Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>จานสี</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="84"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>ความเร็ว</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="89"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่างหลัก</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
@@ -18593,147 +19227,147 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="684"/>
         <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL ซ้ำ (อาจขาด &lt;EOR&gt;); ละช่องถัดไป</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="692"/>
         <source>Unterminated ADIF descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวอธิบาย ADIF ไม่จบ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="707"/>
         <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ความยาวช่อง ADIF อ่านไม่ได้; การสแกนกลับมาที่ตัวอธิบายถัดไป</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="713"/>
         <source>Malformed datatype suffix; declared payload length retained</source>
-        <translation type="unfinished"></translation>
+        <translation>คำต่อท้ายชนิดข้อมูลผิดรูป; คงความยาว payload ที่ประกาศ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="719"/>
         <source>Conflicting duplicate field; first readable value retained</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่องซ้ำที่ขัดแย้งกัน; คงค่าแรกที่อ่านได้</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="891"/>
         <source>Incomplete ADIF header or record</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่วนหัวหรือเรกคอร์ด ADIF ไม่สมบูรณ์</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="892"/>
         <source>Unfinished tail not imported; end of file reached</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่นำเข้าส่วนท้ายที่ไม่จบ ถึงท้ายไฟล์แล้ว</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="898"/>
         <source>Header read with warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่านส่วนหัวพร้อมคำเตือน</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="919"/>
         <source>Contact before the log reset time (FT8 Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>การติดต่อก่อนเวลารีเซ็ตบันทึก (FT8 Activity)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="930"/>
         <source>Contact made with another callsign (log filter)</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อด้วยสัญญาณเรียกขานอื่น (ตัวกรองบันทึก)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="948"/>
         <source>Contact imported with unavailable fields</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าการติดต่อโดยมีช่องที่ไม่มีข้อมูล</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="949"/>
         <source>Contact imported</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าการติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="954"/>
         <source>Contact skipped: CALL is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้ามการติดต่อ: ไม่มี CALL</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="956"/>
         <source>Missing or empty CALL</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี CALL หรือว่างเปล่า</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="975"/>
         <source>Error reading ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาดในการอ่านไฟล์ ADIF: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="981"/>
         <source>Error opening ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาดในการเปิดไฟล์ ADIF: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="994"/>
         <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้า %1 เรกคอร์ด; นำเข้าบางส่วน %2; ข้าม %3 เรกคอร์ด; ส่วนท้ายไม่จบ %4 %5</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="996"/>
         <source>Scan stopped early.</source>
-        <translation type="unfinished"></translation>
+        <translation>การสแกนหยุดก่อนกำหนด</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="997"/>
         <source>Scan reached end of file.</source>
-        <translation type="unfinished"></translation>
+        <translation>การสแกนถึงท้ายไฟล์</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="999"/>
         <source>Line %1: %2%3. %4 %5 %6</source>
-        <translation type="unfinished"></translation>
+        <translation>บรรทัด %1: %2%3. %4 %5 %6</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1004"/>
         <source>%1 additional diagnostics omitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>ละการวินิจฉัยเพิ่มเติม %1 รายการ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1094"/>
         <source>Folder does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีโฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1095"/>
         <source>Not a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ใช่โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1100"/>
         <source>Folder cannot be read or searched</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่านหรือค้นหาในโฟลเดอร์ไม่ได้</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1139"/>
         <source>Folder — %1 — %2 — %3 matching files</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์ — %1 — %2 — ไฟล์ที่ตรงกัน %3</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1142"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>รวมโฟลเดอร์ย่อย</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1143"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะโฟลเดอร์นี้</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1146"/>
         <source>; discovery incomplete (%1 directory failures)</source>
-        <translation type="unfinished"></translation>
+        <translation>; การค้นหาไม่สมบูรณ์ (ไดเรกทอรีล้มเหลว %1)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1519"/>
         <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>โหลดประวัติแล้ว: รายการติดต่อไม่ซ้ำ %1; โหลด %2 ไฟล์</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
@@ -18748,28 +19382,28 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
         <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>โหลดประวัติล้มเหลว: รายการติดต่อไม่ซ้ำ %1; ไม่ได้โหลดไฟล์; ล้มเหลว %2</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1538"/>
         <source> The primary log was absent when scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation> บันทึกหลักไม่อยู่ตอนสแกน</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1541"/>
         <source> Directory discovery failures: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> การค้นหาไดเรกทอรีล้มเหลว: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1545"/>
         <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการที่ตรงกันในโฟลเดอร์อาจซ้อนกัน; จำนวนที่โหลดรวมคือไฟล์ที่ไม่ซ้ำ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1558"/>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังโหลดประวัติ… ผลก่อนหน้ายังใช้อยู่จนกว่าโหลดเสร็จ</translation>
     </message>
 </context>
 <context>
@@ -18837,22 +19471,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="125"/>
         <source>Latitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>ละติจูด:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>ละติจูดของสถานีบ้านเป็นองศาทศนิยม เหนือเป็นบวก ใต้เป็นลบ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="127"/>
         <source>Longitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>ลองจิจูด:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>ลองจิจูดของสถานีบ้านเป็นองศาทศนิยม ตะวันออกเป็นบวก ตะวันตกเป็นลบ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="137"/>
@@ -18887,17 +19521,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="196"/>
         <source>Language (requires restart):</source>
-        <translation type="unfinished"></translation>
+        <translation>ภาษา (ต้องรีสตาร์ท):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกภาษาของอินเทอร์เฟซ ตัวเลือกบรรทัดคำสั่ง --language แทนที่การตั้งค่านี้</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>ภาษาของอินเทอร์เฟซ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
@@ -18907,7 +19541,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="231"/>
         <source>Changes take effect after restarting WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -19052,7 +19686,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>ดับเบิลคลิกคัดลอกสัญญาณ DX ไปคลิปบอร์ด</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="416"/>
@@ -19286,7 +19920,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้าง DX Call และ DX Grid เมื่อออก</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -19620,27 +20254,27 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>Footswitch T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ footswitch</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ตอนุกรมที่ footswitch เชื่อมต่ออยู่</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>อินพุต:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>สายสถานะพอร์ตอนุกรมที่ footswitch ขับ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
@@ -19911,7 +20545,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง TCI RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
@@ -19921,7 +20555,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง TCI TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
@@ -20217,7 +20851,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
         <source>Distance to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>ระยะทางในความคิดเห็น</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2557"/>
@@ -20275,7 +20909,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>การสปอต PSK Reporter</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
@@ -20300,18 +20934,18 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>การเชื่อมต่อแอปพลิเคชัน (WSJT-X UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>แลกเปลี่ยนการถอดรหัส สถานะ และการติดต่อที่บันทึกกับแอปพลิเคชันคู่หู</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>ที่อยู่แอปพลิเคชัน:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
@@ -20387,7 +21021,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
         <source>Do not send low-confidence (?) decodes over UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ส่งการถอดรหัสความเชื่อมั่นต่ำ (?) ผ่าน UDP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
@@ -20397,17 +21031,17 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
         <source>Send over UDP only CQ and messages to me</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งผ่าน UDP เฉพาะ CQ และข้อความถึงฉัน</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>เอาต์พุต ADIF (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งการติดต่อที่บันทึกไปยังแอปพลิเคชันที่ตั้งให้รับเรกคอร์ด ADIF ธรรมดา</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
@@ -20417,7 +21051,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดใช้เอาต์พุต ADIF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
@@ -20587,7 +21221,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่งประวัติ...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
@@ -20602,7 +21236,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่ได้สแกนประวัติการติดต่อ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
@@ -20863,17 +21497,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>รายงานสถานะวิทยุสดไป Cloudlog หรือ Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>รายงานสถานะวิทยุสด</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>ชื่อวิทยุ: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
@@ -20883,7 +21517,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
@@ -21714,22 +22348,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Only waiting and doubtful</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะที่รอและน่าสงสัย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
         <source>Show selected in Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงที่เลือกใน Band Activity</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
         <source>Always trust the sender (this session)</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อถือผู้ส่งเสมอ (เซสชันนี้)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
         <source>A-priori benchmark</source>
-        <translation type="unfinished"></translation>
+        <translation>เบนช์มาร์ก A-priori</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="68"/>
@@ -21739,7 +22373,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
         <source>Hold only a-priori decodes weaker than</source>
-        <translation type="unfinished"></translation>
+        <translation>ค้างเฉพาะการถอดรหัส a-priori ที่อ่อนกว่า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="80"/>
@@ -21749,72 +22383,72 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="89"/>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตั้งแต่ 50 MHz ขึ้นไปด้วย (6 m, 4 m, 2 m ขึ้นไป)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
         <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิดเป็นค่าเริ่มต้น: ตั้งแต่ 50 MHz ขึ้นไปแสดงการถอดรหัส a-priori ทันที เหมือนไม่มีตัวกรอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="94"/>
         <source>Statistics since start</source>
-        <translation type="unfinished"></translation>
+        <translation>สถิติตั้งแต่เริ่ม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Mode / AP</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด / AP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>รวม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>PSK at once</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK ทันที</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>PSK later</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK ภายหลัง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Repeated</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ้ำ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังรอ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Doubtful</source>
-        <translation type="unfinished"></translation>
+        <translation>น่าสงสัย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>By hand</source>
-        <translation type="unfinished"></translation>
+        <translation>ด้วยมือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="113"/>
         <source>Held and doubtful decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัสที่ค้างและน่าสงสัย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
@@ -21829,7 +22463,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>AP</source>
-        <translation type="unfinished"></translation>
+        <translation>AP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
@@ -21839,17 +22473,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>Sender</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>State</source>
-        <translation type="unfinished"></translation>
+        <translation>รัฐ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Reason</source>
-        <translation type="unfinished"></translation>
+        <translation>เหตุผล</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="128"/>
@@ -21864,67 +22498,67 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="132"/>
         <source>Clear statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>ล้างสถิติ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="191"/>
         <source>A-priori decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัส A-priori</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="192"/>
         <source>Confirmed by PSKReporter (at once + later)</source>
-        <translation type="unfinished"></translation>
+        <translation>ยืนยันโดย PSKReporter (ทันที + ภายหลัง)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="194"/>
         <source>Confirmed by repetition</source>
-        <translation type="unfinished"></translation>
+        <translation>ยืนยันโดยการทำซ้ำ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="195"/>
         <source>QSO in progress (not held)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ที่กำลังดำเนินการ (ไม่ค้าง)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="196"/>
         <source>Still waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังรออยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="197"/>
         <source>Doubtful (never confirmed)</source>
-        <translation type="unfinished"></translation>
+        <translation>น่าสงสัย (ไม่เคยยืนยัน)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="198"/>
         <source>Shown by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงด้วยมือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="199"/>
         <source>Trusted calls</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานที่เชื่อถือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="200"/>
         <source>Shown at once (filter off or above the level)</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงทันที (ปิดตัวกรองหรือสูงกว่าระดับ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="218"/>
         <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: ยังไม่ได้สอบถาม (สอบถามเริ่มเมื่อมีการถอดรหัส a-priori รออยู่เท่านั้น)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="224"/>
         <source> (answer cut at 4 MB)</source>
-        <translation type="unfinished"></translation>
+        <translation> (ตัดคำตอบที่ 4 MB)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="225"/>
         <source> (partial list: a missing call is not taken as inactive)</source>
-        <translation type="unfinished"></translation>
+        <translation> (รายการบางส่วน: สัญญาณที่ขาดไม่ถือว่าไม่ทำงาน)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="226"/>
@@ -21934,22 +22568,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="232"/>
         <source> · next query allowed from %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation> · อนุญาตให้ค้นหาครั้งถัดไปตั้งแต่ %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
         <source> · next query allowed now</source>
-        <translation type="unfinished"></translation>
+        <translation> · อนุญาตให้ค้นหาครั้งถัดไปได้ตอนนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="235"/>
         <source> · query in progress</source>
-        <translation type="unfinished"></translation>
+        <translation> · กำลังค้นหา</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="239"/>
         <source>Trusted for this session: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อถือสำหรับเซสชันนี้: %1</translation>
     </message>
 </context>
 <context>
@@ -21957,12 +22591,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>ตารางเวลาย่าน FT8</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="112"/>
         <source>Use band schedule (FT8)</source>
-        <translation type="unfinished"></translation>
+        <translation>ใช้ตารางเวลาย่าน (FT8)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
@@ -21972,12 +22606,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
         <source>No change</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่เปลี่ยน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="144"/>
         <source>%1-%2 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>
@@ -21985,33 +22619,33 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="72"/>
         <source>no answer in %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการตอบใน %1 วิ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="81"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาด: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="115"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีเซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="119"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเชื่อมต่อ %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="131"/>
         <location filename="../widgets/NbmCluster.cpp" line="154"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัดการเชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="142"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="165"/>
@@ -22022,13 +22656,13 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="214"/>
         <source>connected as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อเป็น %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="248"/>
         <location filename="../widgets/NbmCluster.cpp" line="249"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์บล็อกการเข้าสู่ระบบ %1 วิ: ลองใหม่ภายหลัง</translation>
     </message>
 </context>
 <context>
@@ -22036,7 +22670,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="87"/>
         <source>FT8 decoder benchmark</source>
-        <translation type="unfinished"></translation>
+        <translation>เบนช์มาร์กตัวถอดรหัส FT8</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
@@ -22051,12 +22685,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Date UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>วันที่ UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Time UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลา UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22066,7 +22700,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22076,57 +22710,57 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวถอดรหัส</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>รวม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 1</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 รอบ 1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 2</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 รอบ 2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 3</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 รอบ 3</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 total</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 ทั้งหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
-        <translation type="unfinished"></translation>
+        <translation>SD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>superldpc</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
-        <translation type="unfinished"></translation>
+        <translation>BP+OSD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>FT8S</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8S</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>อื่นๆ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
@@ -22136,17 +22770,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
         <source>Open CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด CSV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="115"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="180"/>
         <source>%1 periods · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 คาบ · %2</translation>
     </message>
 </context>
 <context>
@@ -22154,7 +22788,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
         <source>Locators and DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่งและ DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
@@ -22164,33 +22798,33 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="112"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="223"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="114"/>
         <source>Cont.</source>
-        <translation type="unfinished"></translation>
+        <translation>ทวีป</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="116"/>
         <source>CQ zone</source>
-        <translation type="unfinished"></translation>
+        <translation>โซน CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="118"/>
         <source>ITU zone</source>
-        <translation type="unfinished"></translation>
+        <translation>โซน ITU</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="127"/>
         <source>confirmed only (LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะที่ยืนยันแล้ว (LoTW)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
@@ -22205,53 +22839,53 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Others</source>
-        <translation type="unfinished"></translation>
+        <translation>อื่นๆ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="259"/>
         <source>Tot.</source>
-        <translation type="unfinished"></translation>
+        <translation>รวม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="174"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>กริดใหม่บนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="175"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC ใหม่บนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="179"/>
         <source>band in use</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่านที่ใช้งานอยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="222"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="224"/>
         <source>Callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขาน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="225"/>
         <source>CQ zones</source>
-        <translation type="unfinished"></translation>
+        <translation>โซน CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="226"/>
         <source>ITU zones</source>
-        <translation type="unfinished"></translation>
+        <translation>โซน ITU</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="227"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>ทวีป</translation>
     </message>
 </context>
 <context>
@@ -22260,37 +22894,37 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>ล่า W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
         <source>opens with ⚙ next to the button</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดด้วย ⚙ ข้างปุ่ม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="211"/>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation>เป้าหมาย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="212"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
-        <translation type="unfinished"></translation>
+        <translation>ล็อกที่สัญญาณเรียกขานจนกว่า QSO จบ (Pounce)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Priority queue</source>
-        <translation type="unfinished"></translation>
+        <translation>คิวลำดับความสำคัญ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="217"/>
         <source>Ctrl + double click = add</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl + ดับเบิลคลิก = เพิ่ม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="227"/>
         <source>Who to call next (Auto Call Next)</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียกใครต่อไป (Auto Call Next)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="228"/>
@@ -22300,32 +22934,32 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="229"/>
         <source>New grid / new band</source>
-        <translation type="unfinished"></translation>
+        <translation>กริด / ย่านใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="230"/>
         <source>Farthest first (distance from my locator)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไกลที่สุดก่อน (ระยะจากตัวระบุตำแหน่งของฉัน)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
-        <translation type="unfinished"></translation>
+        <translation>ตอบคนที่เรียกฉัน (ตอบ CQ ของฉันก่อน)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>LoTW users only</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะผู้ใช้ LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
-        <translation type="unfinished"></translation>
+        <translation>สถานีที่ได้ยินฉันก่อน (PSKReporter) 📶</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="236"/>
         <source>Minimum SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>SNR ต่ำสุด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="237"/>
@@ -22335,97 +22969,113 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="238"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>ทวีป</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>ทั้งหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="242"/>
         <source>outside my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>นอกทวีปของฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="252"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="255"/>
         <source>Auto CQ: calls CQ by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ: เรียก CQ เอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="256"/>
         <source> times</source>
-        <translation type="unfinished"></translation>
+        <translation> ครั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="260"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Answer: ตอบสถานีที่กรองไว้เอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="261"/>
         <source>Alternate CQ and answers</source>
-        <translation type="unfinished"></translation>
+        <translation>สลับ CQ และการตอบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source>Limits and safety</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดจำกัดและความปลอดภัย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="266"/>
         <source>QSOs per session</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ต่อเซสชัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>Listen without TX every</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟังโดยไม่ TX ทุก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="274"/>
         <source> QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation> QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="275"/>
         <source>for</source>
-        <translation type="unfinished"></translation>
+        <translation>สำหรับ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="276"/>
         <source> cycles</source>
-        <translation type="unfinished"></translation>
+        <translation> รอบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Quick RR73 (double click on Tx2)</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73 ด่วน (ดับเบิลคลิกที่ Tx2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation type="unfinished"></translation>
+        <translation>หยุดถ้าผู้ปฏิบัติงานไม่แตะอะไรเป็นเวลา</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> นาที</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="288"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX watchdog และการหยุดเมื่อไม่มีกิจกรรมพร้อมใช้เสมอ; ปิดได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="307"/>
         <source>Click to remove %1 from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกเพื่อลบ %1 ออกจากคิว</translation>
+    </message>
+    <message>
+        <source>priority queue %1</source>
+        <translation>คิวลำดับความสำคัญ %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>DXCC ใหม่</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>กริดใหม่บนย่าน</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>ใหม่บนย่าน</translation>
     </message>
 </context>
 <context>
@@ -22433,7 +23083,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
         <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง Icom LAN ต้องใช้เส้นทางเสียง 48 kHz (ตัวคูณ downsample 4)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
@@ -22443,7 +23093,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
         <source>Icom LAN audio: 48 kHz from the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง Icom LAN: 48 kHz จากวิทยุ</translation>
     </message>
 </context>
 <context>
@@ -22451,7 +23101,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
         <source>Icom LAN audio: no readable transmit source</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง Icom LAN: ไม่มีแหล่งส่งที่อ่านได้</translation>
     </message>
 </context>
 <context>
@@ -22459,12 +23109,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
         <source>Icom LAN</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
         <source>RX and TX audio over the network (48 kHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง RX และ TX ผ่านเครือข่าย (48 kHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
@@ -22477,17 +23127,17 @@ The model is recognised from the radio when connecting.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
         <source>UDP port of the CI-V stream (radio default 50002)</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต UDP ของสตรีม CI-V (ค่าเริ่มต้นวิทยุ 50002)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
         <source>UDP port of the audio stream (radio default 50003)</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต UDP ของสตรีมเสียง (ค่าเริ่มต้นวิทยุ 50003)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
         <source>Network user name set on the radio (1-16 ASCII characters)</source>
-        <translation type="unfinished"></translation>
+        <translation>ชื่อผู้ใช้เครือข่ายที่ตั้งบนวิทยุ (ASCII 1-16 ตัวอักษร)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
@@ -22504,17 +23154,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
         <source>CI-V port:</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต CI-V:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
         <source>Audio port:</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ตเสียง:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
         <source>User:</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ใช้:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
@@ -22524,17 +23174,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
         <source>Model: %1 (CI-V address %2h)</source>
-        <translation type="unfinished"></translation>
+        <translation>รุ่น: %1 (แอดเดรส CI-V %2h)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
         <source>Model: recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>รุ่น: รู้จากวิทยุตอนเชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>(บันทึกใน keychain ของระบบ)</translation>
     </message>
 </context>
 <context>
@@ -22542,17 +23192,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="74"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้าง %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="96"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียน %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="110"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ JTDX</translation>
     </message>
 </context>
 <context>
@@ -22560,38 +23210,38 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="97"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาด: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="127"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีเซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="129"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเชื่อมต่อ %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="139"/>
         <location filename="../widgets/NbmKstChat.cpp" line="157"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัดการเชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="146"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>เชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="210"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>กำลังเข้าสู่ระบบเป็น %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="221"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ในแชทเป็น %1</translation>
     </message>
 </context>
 <context>
@@ -22600,28 +23250,28 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="139"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>แชท KST</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="93"/>
         <source>ON4KST room</source>
-        <translation type="unfinished"></translation>
+        <translation>ห้อง ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="98"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="335"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="101"/>
         <source>any distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ทุกระยะทาง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="102"/>
         <source>within %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>ภายใน %1 กม.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -22631,81 +23281,81 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All messages of the room</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความทั้งหมดของห้อง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="112"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="377"/>
         <source>For me</source>
-        <translation type="unfinished"></translation>
+        <translation>ถึงฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="112"/>
         <source>Only the messages addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะข้อความที่ส่งถึงคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="113"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="366"/>
         <source>Only QRV in this mode</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะ QRV ในโหมดนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="113"/>
         <source>Only the messages that name the mode you are using</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะข้อความที่ระบุโหมดที่คุณใช้อยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="114"/>
         <source>Hide worked</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนที่ติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="114"/>
         <source>Hide the stations already worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนสถานีที่ติดต่อแล้วบนย่านนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="132"/>
         <source>Show the server text</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงข้อความของเซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="134"/>
         <source>Refresh the user list</source>
-        <translation type="unfinished"></translation>
+        <translation>รีเฟรชรายชื่อผู้ใช้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="135"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าแชท KST…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>From</source>
-        <translation type="unfinished"></translation>
+        <translation>จาก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>To</source>
-        <translation type="unfinished"></translation>
+        <translation>ถึง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>กม.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
@@ -22717,52 +23367,52 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="407"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="547"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>ทั้งหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="171"/>
         <source>Click a callsign to open the conversation</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกสัญญาณเรียกขานเพื่อเปิดการสนทนา</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="189"/>
         <source>Put in DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>ใส่ในสัญญาณ DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="189"/>
         <source>DX call and locator of this station in NBMODES</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณ DX และตัวระบุตำแหน่งของสถานีนี้ใน NBMODES</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="190"/>
         <source>Sked?</source>
-        <translation type="unfinished"></translation>
+        <translation>Sked?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="190"/>
         <source>Prepare a sked request on your frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>เตรียมคำขอ sked ตามความถี่และโหมดของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="191"/>
         <source>QRV here</source>
-        <translation type="unfinished"></translation>
+        <translation>QRV ที่นี่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="191"/>
         <source>Prepare a message with your frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>เตรียมข้อความพร้อมความถี่และโหมดของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="192"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>ชี้โรเตเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="192"/>
         <source>Turn the antenna to this station</source>
-        <translation type="unfinished"></translation>
+        <translation>หมุนเสาอากาศไปที่สถานีนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -22772,33 +23422,33 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter windows towards this station</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่าง Aircraft scatter ไปยังสถานีนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="194"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="194"/>
         <source>Mark this station as worked in this session</source>
-        <translation type="unfinished"></translation>
+        <translation>ทำเครื่องหมายสถานีนี้ว่าติดต่อแล้วในเซสชันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="195"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้าม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="195"/>
         <source>Grey out this station for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>ทำสถานีนี้เป็นสีเทาในเซสชันนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="251"/>
         <source>search callsign or locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ค้นหาสัญญาณเรียกขานหรือตัวระบุตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -22813,133 +23463,153 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>ล่าสุด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>aircraft now</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องบินตอนนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>within 3 min</source>
-        <translation type="unfinished"></translation>
+        <translation>ภายใน 3 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>hears you on PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>ได้ยินคุณบน PSK Reporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="272"/>
         <source>red dot = away</source>
-        <translation type="unfinished"></translation>
+        <translation>จุดแดง = ไม่อยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="294"/>
         <source>Directed message: click to send to everybody instead</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความระบุผู้รับ: คลิกเพื่อส่งถึงทุกคนแทน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="298"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความ หรือคำสั่งที่ขึ้นต้นด้วย /</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="299"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="301"/>
         <source>To all</source>
-        <translation type="unfinished"></translation>
+        <translation>ถึงทุกคน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="302"/>
         <source>Send to the whole room, without a recipient</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งถึงทั้งห้อง โดยไม่ระบุผู้รับ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="319"/>
         <source>Click a callsign = conversation · double click = DX call and locator in NBMODES</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกสัญญาณเรียกขาน = สนทนา · ดับเบิลคลิก = สัญญาณ DX และตัวระบุตำแหน่งใน NBMODES</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="366"/>
         <source>Only QRV in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เฉพาะ QRV ใน %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="377"/>
         <source>For me (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>ถึงฉัน (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="491"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="505"/>
         <source>away</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่อยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="491"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>มีอยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="496"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>บน PSKReporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="502"/>
         <source>bands already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่านที่ติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="504"/>
         <source>%1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="505"/>
         <source>%1 (away)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (ไม่อยู่)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="520"/>
         <source>Connected users (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ใช้ที่เชื่อมต่อ (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="535"/>
         <source>Conversation with %1</source>
-        <translation type="unfinished"></translation>
+        <translation>การสนทนากับ %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="540"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>ติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="541"/>
         <source>skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้ามแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="557"/>
         <source>To: %1 ✕</source>
+        <translation>ถึง: %1 ✕</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
+        <source>Chat messages appear here</source>
+        <translation>ข้อความแชทปรากฏที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
+        <source>Call</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
+        <source>Air</source>
+        <translation>ออกอากาศ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
+        <source>Users</source>
+        <translation>ผู้ใช้</translation>
     </message>
 </context>
 <context>
@@ -22947,68 +23617,68 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="75"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อมูลรับรอง (keychain ของระบบ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="84"/>
         <source>no QSO to send</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มี QSO ที่จะส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="98"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>อีเมล Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="99"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>รหัสผ่าน Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="100"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>คีย์ API แอปพลิเคชัน Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="101"/>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="169"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีข้อมูลรับรอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="133"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>คีย์ API ของ QRZ Logbook:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="134"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีคีย์ API</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="158"/>
         <source>%1 QSOs added, %2 refused or already present</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่ม %1 QSO, ปฏิเสธหรือมีอยู่แล้ว %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="167"/>
         <source>eQSL user (callsign):</source>
-        <translation type="unfinished"></translation>
+        <translation>ผู้ใช้ eQSL (สัญญาณเรียกขาน):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="168"/>
         <source>eQSL password:</source>
-        <translation type="unfinished"></translation>
+        <translation>รหัสผ่าน eQSL:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="215"/>
         <source>Where is TQSL (TrustedQSL)?</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL (TrustedQSL) อยู่ที่ไหน?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="216"/>
         <source>TQSL not found</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ TQSL</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
@@ -23018,37 +23688,37 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
         <source>TQSL station location name:</source>
-        <translation type="unfinished"></translation>
+        <translation>ชื่อตำแหน่งสถานี TQSL:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="224"/>
         <source>station location missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีตำแหน่งสถานี</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="228"/>
         <source>cannot write the temporary file</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียนไฟล์ชั่วคราวไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>all QSOs were already on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ทั้งหมดอยู่บน LoTW แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>sent (some QSOs were already on LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งแล้ว (บาง QSO อยู่บน LoTW แล้ว)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>signed and sent</source>
-        <translation type="unfinished"></translation>
+        <translation>เซ็นและส่งแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="244"/>
         <source>TQSL error %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อผิดพลาด TQSL %1: %2</translation>
     </message>
 </context>
 <context>
@@ -23056,12 +23726,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีคีย์ API</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีข้อมูลรับรอง</translation>
     </message>
 </context>
 <context>
@@ -23069,7 +23739,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>วันที่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
@@ -23089,7 +23759,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
@@ -23115,12 +23785,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <source>Freq kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ kHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Prop</source>
-        <translation type="unfinished"></translation>
+        <translation>การแพร่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
@@ -23130,48 +23800,49 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>ความคิดเห็น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="64"/>
         <source>NBMODES-IC8TEM log</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="71"/>
         <source>☰ Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>☰ เมนู</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="74"/>
         <source>Create new log (with a copy of the old one)</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้างบันทึกใหม่ (พร้อมสำเนาของเก่า)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="75"/>
         <source>Create a copy of the log</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้างสำเนาของบันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="78"/>
         <source>Copy saved:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกสำเนาแล้ว:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="81"/>
         <source>Add ADIF to the log (without duplicates)…</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่ม ADIF ลงในบันทึก (ไม่มีรายการซ้ำ)…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="82"/>
         <source>Add ADIF to the log</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่ม ADIF ลงในบันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="82"/>
         <source>ADIF (*.adi *.adif)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="88"/>
@@ -23179,67 +23850,70 @@ The PTT goes through CAT.</source>
 added: %2
 already in the log: %3
 without callsign or date: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ที่อ่าน: %1
+เพิ่ม: %2
+มีในบันทึกแล้ว: %3
+ไม่มีสัญญาณเรียกขานหรือวันที่: %4</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="92"/>
         <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่มจาก QLog / Log4OM / CQRLOG / KLog…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="97"/>
         <source>Export selected in ADIF…</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกที่เลือกเป็น ADIF…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="98"/>
         <source>Export all in ADIF…</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกทั้งหมดเป็น ADIF…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="99"/>
         <source>Export in Cabrillo…</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกเป็น Cabrillo…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="100"/>
         <source>Export in EDI (VHF/UHF contests)…</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกเป็น EDI (คอนเทสต์ VHF/UHF)…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="106"/>
         <source>Send selected QSOs to</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่ง QSO ที่เลือกไปที่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="116"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือก QSO: ส่ง QSO ทั้ง %1 รายการของบันทึกไป %2 หรือไม่?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="126"/>
         <source>Find and delete duplicate QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>ค้นหาและลบ QSO ซ้ำ…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="127"/>
         <source>Log statistics by band and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>สถิติบันทึกตามย่านและโหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="130"/>
         <source>Find:</source>
-        <translation type="unfinished"></translation>
+        <translation>ค้นหา:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="132"/>
         <source>callsign, locator, comment…</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขาน, ตัวระบุตำแหน่ง, ความคิดเห็น…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="135"/>
         <source>Fictitious log reset (UTC):</source>
-        <translation type="unfinished"></translation>
+        <translation>รีเซ็ตบันทึกสมมติ (UTC):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
@@ -23255,70 +23929,70 @@ without callsign or date: %4</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="166"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
         <source>Edit QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>แก้ไข QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
         <source>Add QSO manually</source>
-        <translation type="unfinished"></translation>
+        <translation>เพิ่ม QSO ด้วยมือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="168"/>
         <source>Delete selected</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบที่เลือก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="169"/>
         <source>Default sort</source>
-        <translation type="unfinished"></translation>
+        <translation>การเรียงเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="170"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="177"/>
         <source>Select one QSO to edit.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือก QSO หนึ่งรายการเพื่อแก้ไข</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
         <source>QSOs in the log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ในบันทึก: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
         <source> (shown %1)</source>
-        <translation type="unfinished"></translation>
+        <translation> (แสดง %1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="305"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="484"/>
         <source>No QSO selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือก QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
         <source>Export in ADIF</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกเป็น ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
         <source>ADIF (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="312"/>
         <source>%1 QSOs exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออก %1 QSO แล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
         <source>Export in Cabrillo</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกเป็น Cabrillo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
@@ -23329,49 +24003,49 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
         <source>Cabrillo (*.log *.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo (*.log *.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="339"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
         <source>Export in EDI</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกเป็น EDI</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่าน:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
         <source>EDI (*.edi)</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI (*.edi)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="362"/>
         <source>Duplicate QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ซ้ำ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="364"/>
         <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ซ้ำคือ QSO ที่มีสัญญาณเรียกขาน ย่าน และโหมดเดียวกัน และ:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="365"/>
         <source>the same start time (identical QSOs)</source>
-        <translation type="unfinished"></translation>
+        <translation>เวลาเริ่มเดียวกัน (QSO เหมือนกัน)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="366"/>
         <source>start within (minutes):</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่มภายใน (นาที):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="370"/>
         <source>the same UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>วัน UTC เดียวกัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="379"/>
@@ -23381,45 +24055,59 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="391"/>
         <source>No duplicate QSOs found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ QSO ซ้ำ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
         <source>%1 duplicate QSOs in %2 groups: delete them from the log?
 A copy of the log is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO ซ้ำ %1 รายการใน %2 กลุ่ม: ลบออกจากบันทึกหรือไม่?
+เก็บสำเนาบันทึกไว้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="406"/>
         <source>Log statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>สถิติบันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="431"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>รวม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="473"/>
         <source>Callsign and date (YYYYMMDD) are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องมีสัญญาณเรียกขานและวันที่ (YYYYMMDD)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="487"/>
         <source>Delete %1 QSOs from the log?
 %2
 A copy of the log is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>ลบ %1 QSO จากบันทึกหรือไม่?
+%2
+เก็บสำเนาบันทึกไว้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="497"/>
         <source>Start a new empty log? The current one is kept as a copy next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>เริ่มบันทึกใหม่ที่ว่างหรือไม่? บันทึกปัจจุบันเก็บเป็นสำเนาข้างๆ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="501"/>
         <source>Could not copy the old log: nothing changed.</source>
+        <translation>คัดลอกบันทึกเก่าไม่ได้: ไม่มีอะไรเปลี่ยน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23428,27 +24116,27 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="56"/>
         <source>NBMODES manual</source>
-        <translation type="unfinished"></translation>
+        <translation>คู่มือ NBMODES</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="59"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ย้อนกลับ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="61"/>
         <source>Contents</source>
-        <translation type="unfinished"></translation>
+        <translation>สารบัญ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="62"/>
         <source>Find in the manual…</source>
-        <translation type="unfinished"></translation>
+        <translation>ค้นหาในคู่มือ…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="65"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>ก่อนหน้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
@@ -23458,22 +24146,22 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
         <source>Open PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด PDF</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="69"/>
         <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดคู่มือเดียวกันเป็นไฟล์ PDF เพื่อพิมพ์หรืออ่านด้วยโปรแกรมอ่าน PDF ของคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="117"/>
         <source>Not found: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดคู่มือ PDF ไม่ได้: %1</translation>
     </message>
 </context>
 <context>
@@ -23481,27 +24169,27 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="92"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สร้าง %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="123"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียน %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="131"/>
         <source>cannot copy %1</source>
-        <translation type="unfinished"></translation>
+        <translation>คัดลอก %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="156"/>
         <source>MSHV not found</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="178"/>
         <source>the copy could still reach the radio (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>สำเนายังอาจไปถึงวิทยุได้ (%1)</translation>
     </message>
 </context>
 <context>
@@ -23510,87 +24198,87 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="56"/>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="60"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="63"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>โปรโตคอล Multi Answer Auto Seq ของ MSHV (LZ2HV) พร้อมการปลดล็อกสล็อตของ MSHV-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="91"/>
         <source>TX slots at most</source>
-        <translation type="unfinished"></translation>
+        <translation>สล็อต TX สูงสุด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="91"/>
         <source>(1-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>(1-5)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความผสม SMSG (RR73 + รายงาน เหมือน Fox)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ในสล็อตว่าง (เหมือน MSHV): เมื่อ QSO น้อยกว่าสล็อต หนึ่งสล็อตว่างเรียก CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="96"/>
         <source>standard</source>
-        <translation type="unfinished"></translation>
+        <translation>มาตรฐาน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="97"/>
         <source>non-standard</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่เป็นมาตรฐาน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="100"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>โปรโตคอล</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="102"/>
         <source>new ones, then the farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>อันใหม่ก่อน แล้วไกลที่สุด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="103"/>
         <source>the strongest</source>
-        <translation type="unfinished"></translation>
+        <translation>แรงที่สุด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="104"/>
         <source>order of arrival</source>
-        <translation type="unfinished"></translation>
+        <translation>ตามลำดับที่มาถึง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="107"/>
         <source>Queue order</source>
-        <translation type="unfinished"></translation>
+        <translation>ลำดับคิว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Tries per slot before leaving it</source>
-        <translation type="unfinished"></translation>
+        <translation>จำนวนครั้งต่อสล็อตก่อนออก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="113"/>
         <source>Skip who is already worked on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้ามผู้ที่ติดต่อแล้วบนย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="114"/>
         <source>Unlock the TX slots (MSHV-IC8TEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>ปลดล็อกสล็อต TX (MSHV-IC8TEM)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="115"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto-sequence ตามผู้ที่ตอบหลังฉันเปลี่ยนสัญญาณ (เหมือน JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
@@ -23603,57 +24291,57 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="48"/>
         <source>Check and highlight new CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์ CQZ ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="49"/>
         <source>Check and highlight new ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์ ITUZ ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="50"/>
         <source>Check and highlight new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์ DXCC ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="51"/>
         <source>Check and highlight new state</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์รัฐใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="52"/>
         <source>Check and highlight new grids</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์กริดใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="53"/>
         <source>Check and highlight new prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์คำนำหน้าใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="54"/>
         <source>Check and highlight new calls</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบและไฮไลต์สัญญาณเรียกขานใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="63"/>
         <source>New CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQZ ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="64"/>
         <source>New CQZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>CQZ ใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="65"/>
         <source>New ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>ITUZ ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="66"/>
         <source>New ITUZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ITUZ ใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
@@ -23663,17 +24351,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
         <source>New DXCC on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC ใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="69"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>รัฐใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="70"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>รัฐใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
@@ -23683,17 +24371,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
         <source>New Grid on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>กริดใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="73"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>คำนำหน้าใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="74"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>คำนำหน้าใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
@@ -23703,123 +24391,123 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
         <source>New Call on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานใหม่ใน Band/Mode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="100"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>การแจ้งเตือนสถานะ 'อันใหม่' และ 'worked B4'</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="106"/>
         <source>per band</source>
-        <translation type="unfinished"></translation>
+        <translation>ต่อย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="107"/>
         <source>per mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ต่อโหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="107"/>
         <source>Beep as well</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งเสียงบี๊บด้วย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="124"/>
         <source>Highlight worked ones</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฮไลต์ที่ติดต่อแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="125"/>
         <source>strike it</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดฆ่า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="126"/>
         <source>underline it</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดเส้นใต้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="127"/>
         <source>don&apos;t show it</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ต้องแสดง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="136"/>
         <source>Beep on my call</source>
-        <translation type="unfinished"></translation>
+        <translation>บี๊บเมื่อมีสัญญาณของฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="137"/>
         <source>Beep on 1st decoded message</source>
-        <translation type="unfinished"></translation>
+        <translation>บี๊บเมื่อถอดรหัสข้อความแรก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="139"/>
         <source>Show DX</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดง DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="140"/>
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงชื่อประเทศ/คำนำหน้า DX ในข้อความด้วยสีของ «My Call in message»</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="146"/>
         <source>Highlight other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฮไลต์ข้อความมาตรฐานอื่น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="147"/>
         <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบ DXCC/กริด/สัญญาณใหม่กับรายงาน RRR และ 73 ด้วย ไม่ใช่แค่ CQ และการเรียกถึงฉัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="148"/>
         <source>Inverse text/background color</source>
-        <translation type="unfinished"></translation>
+        <translation>สีข้อความ/พื้นหลังกลับกัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="149"/>
         <source>Swap text and background colour of received messages</source>
-        <translation type="unfinished"></translation>
+        <translation>สลับสีข้อความและพื้นหลังของข้อความที่รับ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="155"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="173"/>
         <source>Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องหมาย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>red / my call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>แดง / สัญญาณของฉันในข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="157"/>
         <source>blue / my call at QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>น้ำเงิน / สัญญาณของฉันใน QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="158"/>
         <source>Red marker at the end of the line when the message is addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องหมายแดงท้ายบรรทัดเมื่อข้อความส่งถึงคุณ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="159"/>
         <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องหมายสีน้ำเงินแทนสีแดงเมื่อข้อความมาจากสถานีของ QSO ที่กำลังดำเนินการ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="160"/>
         <source>Hide hint char</source>
-        <translation type="unfinished"></translation>
+        <translation>ซ่อนอักขระคำใบ้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="161"/>
         <source>Other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความมาตรฐานอื่นๆ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
@@ -23829,22 +24517,22 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่แสดงแท็ก a priori (a1...a9) ท้ายบรรทัด; '?' ยังอยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="189"/>
         <source>Colour set to edit:</source>
-        <translation type="unfinished"></translation>
+        <translation>ชุดสีที่จะแก้ไข:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="190"/>
         <source>light theme</source>
-        <translation type="unfinished"></translation>
+        <translation>ธีมสว่าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="191"/>
         <source>dark theme</source>
-        <translation type="unfinished"></translation>
+        <translation>ธีมมืด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="192"/>
@@ -23854,17 +24542,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="194"/>
         <source>Default colours</source>
-        <translation type="unfinished"></translation>
+        <translation>สีเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="195"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับสู่สีมาตรฐานของชุดที่เลือก (ยกเลิกเพื่อทิ้ง)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="205"/>
         <source>Configuration tips: click a button to choose its colour</source>
-        <translation type="unfinished"></translation>
+        <translation>เคล็ดลับการกำหนดค่า: คลิกปุ่มเพื่อเลือกสี</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="225"/>
@@ -23875,13 +24563,13 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="234"/>
         <source>RR73/73</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="238"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
         <source>CQ/73 in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ/73 ในข้อความ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="239"/>
@@ -23893,7 +24581,7 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="248"/>
         <source>Other standard message</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความมาตรฐานอื่น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
@@ -23904,6 +24592,26 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="277"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="285"/>
         <source>Worked one</source>
+        <translation>ติดต่อแล้วหนึ่งครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>แจ้งเตือนเดสก์ท็อป: DXCC ใหม่ (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>แจ้งเตือนเดสก์ท็อป: DXCC ใหม่บนย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23912,12 +24620,12 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการตอบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="54"/>
         <source>server not found</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบเซิร์ฟเวอร์</translation>
     </message>
 </context>
 <context>
@@ -23926,7 +24634,7 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="264"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>จอแสดง Meteor scatter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="275"/>
@@ -23936,12 +24644,12 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="286"/>
         <source>same view for all MS modes, as in MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>มุมมองเดียวกันสำหรับทุกโหมด MS เหมือน MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="290"/>
         <source>ZAP carriers</source>
-        <translation type="unfinished"></translation>
+        <translation>ZAP carriers</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="291"/>
@@ -23951,7 +24659,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>NB2 (spares the pings)</source>
-        <translation type="unfinished"></translation>
+        <translation>NB2 (ไม่แตะ ping)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="294"/>
@@ -23961,7 +24669,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
         <source>Auto (neural network)</source>
-        <translation type="unfinished"></translation>
+        <translation>อัตโนมัติ (โครงข่ายประสาท)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="302"/>
@@ -23972,17 +24680,17 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="309"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1039"/>
         <source>Previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>คาบก่อนหน้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="318"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>หน้าต่างหลัก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="357"/>
         <source>White line level</source>
-        <translation type="unfinished"></translation>
+        <translation>ระดับเส้นขาว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="358"/>
@@ -23992,84 +24700,84 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="380"/>
         <source>Back to 0 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>กลับเป็น 0 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
         <source>left click: narrow window</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกซ้าย: หน้าต่างแคบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
         <source>right click: double window</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกขวา: หน้าต่างคู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="416"/>
         <source>Tone · Contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>โทน · คอนทราสต์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="439"/>
         <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
-        <translation type="unfinished"></translation>
+        <translation>โทน: วอเตอร์ฟอลล์สว่างขึ้นหรือมืดลง (เฉพาะการวาด ไม่เปลี่ยนการถอดรหัส)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="441"/>
         <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
-        <translation type="unfinished"></translation>
+        <translation>คอนทราสต์: สัญญาณอ่อนเปลี่ยนเป็นสีเหลืองเร็วแค่ไหน (เฉพาะการวาด ไม่เปลี่ยนการถอดรหัส)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="461"/>
         <source>2D: current period and previous period one under the other</source>
-        <translation type="unfinished"></translation>
+        <translation>2D: คาบปัจจุบันและคาบก่อนหน้าซ้อนกันบนล่าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="462"/>
         <source>1D: one display only, twice as tall (D1 or D2)</source>
-        <translation type="unfinished"></translation>
+        <translation>1D: จอเดียว สูงเป็นสองเท่า (D1 หรือ D2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="463"/>
         <source>D1: with one display, show the current period</source>
-        <translation type="unfinished"></translation>
+        <translation>D1: เมื่อมีจอเดียว แสดงคาบปัจจุบัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="464"/>
         <source>D2: with one display, show the previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>D2: เมื่อมีจอเดียว แสดงคาบก่อนหน้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="484"/>
         <source>Ping decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ping decodes</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="487"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · Message</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="497"/>
         <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
-        <translation type="unfinished"></translation>
+        <translation>ดับเบิลคลิก: ถอดรหัส ping นี้ (หน้าต่างแคบ) · คลิกขวา: หน้าต่างแคบหรือคู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="504"/>
         <source>Decode this ping (narrow window)</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัส ping นี้ (หน้าต่างแคบ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="505"/>
         <source>Decode this ping (double window)</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัส ping นี้ (หน้าต่างคู่)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="544"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>ความเร็ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="545"/>
@@ -24084,47 +24792,47 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="551"/>
         <source>Lowest audio frequency shown on the display</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่เสียงต่ำสุดที่แสดงบนจอ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="552"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>ความกว้าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="553"/>
         <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
-        <translation type="unfinished"></translation>
+        <translation>แบนด์วิดท์เสียงที่แสดงบนจอ (สูงสุด 6000 Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
         <source>Save 1</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก 1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="567"/>
         <source>Save the current period (display 1) as a WAV file in the Save folder</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกคาบปัจจุบัน (จอ 1) เป็นไฟล์ WAV ในโฟลเดอร์บันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
         <source>Save 2</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก 2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="569"/>
         <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกคาบก่อนหน้า (จอ 2) เป็นไฟล์ WAV ในโฟลเดอร์บันทึก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="588"/>
         <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด Meteor scatter ในการรับ (เลือกด้วยปุ่มโหมด)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="599"/>
         <source>Decode all</source>
-        <translation type="unfinished"></translation>
+        <translation>ถอดรหัสทั้งหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="600"/>
@@ -24134,7 +24842,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="604"/>
         <source>Real time</source>
-        <translation type="unfinished"></translation>
+        <translation>เรียลไทม์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="605"/>
@@ -24144,58 +24852,58 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
         <source>Message being sent or about to be sent</source>
-        <translation type="unfinished"></translation>
+        <translation>ข้อความที่กำลังส่งหรือกำลังจะส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="938"/>
         <source>Nothing to save yet: the display is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>ยังไม่มีอะไรให้บันทึก: จอแสดงว่างเปล่า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
         <source>Saved: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกแล้ว: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
         <source>Could not save: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกไม่ได้: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1035"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
         <source>Selected ping</source>
-        <translation type="unfinished"></translation>
+        <translation>Ping ที่เลือก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1036"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>ซูมบริเวณที่คลิกด้านล่าง (%1–%2 วิ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
         <source>click on a ping below</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกที่ ping ด้านล่าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1040"/>
         <source>Whole period</source>
-        <translation type="unfinished"></translation>
+        <translation>ทั้งคาบ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1041"/>
         <source>previous</source>
-        <translation type="unfinished"></translation>
+        <translation>ก่อนหน้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1051"/>
         <source>click</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1058"/>
         <source>(not decoded) · double click to decode</source>
-        <translation type="unfinished"></translation>
+        <translation>(ไม่ได้ถอดรหัส) · ดับเบิลคลิกเพื่อถอดรหัส</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1075"/>
@@ -24207,18 +24915,41 @@ A copy of the log is kept.</source>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>จะมาในเวอร์ชันถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
+        <translation>หมายเลข Dec ตรงกับเส้นแดงบนสเปกตรัม; คอลัมน์ ms คือความยาว ping</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>รอเสียง (MSK144, เปิดมอนิเตอร์)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
+        <source>waterfall · power curve · red lines = decodes</source>
+        <translation>วอเตอร์ฟอลล์ · เส้นโค้งกำลัง · เส้นแดง = การถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>ยกเว้น RX</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="291"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>อินพุต SDR ต้องใช้เส้นทางเสียง 48 kHz (ตัวคูณ downsample 4)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="305"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่ง SDR "%1" ไม่มีในคอมพิวเตอร์เครื่องนี้</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="311"/>
@@ -24228,7 +24959,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="354"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>แหล่ง SDR "%1": %2</translation>
     </message>
 </context>
 <context>
@@ -24236,17 +24967,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="190"/>
         <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>คัดลอก %1 ไปยัง %2 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="209"/>
         <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่าน %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="244"/>
         <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>เขียน %1 ไม่ได้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="280"/>
@@ -24264,7 +24995,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="289"/>
         <source>Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>ฮาร์ดแวร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="293"/>
@@ -24284,17 +25015,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>Region %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ภูมิภาค %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>ปิด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="387"/>
@@ -24306,88 +25037,88 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="391"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="745"/>
         <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>สัญญาณเรียกขานไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="398"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="752"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="402"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="756"/>
         <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวระบุตำแหน่งไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="413"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="764"/>
         <source>IARU region</source>
-        <translation type="unfinished"></translation>
+        <translation>ภูมิภาค IARU</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="428"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการ์ดเสียงชื่อนี้ในคอมพิวเตอร์เครื่องนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="444"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>อินพุตการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="445"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="786"/>
         <source>Input channel</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่องอินพุต</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="446"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="782"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>เอาต์พุตการ์ดเสียง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="447"/>
         <source>Output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่องเอาต์พุต</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="798"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>รุ่นนี้ไม่อยู่ในรายการวิทยุของ NBMODES: เลือกด้วยมือในการตั้งค่า › วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="468"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุจะเชื่อมต่อใหม่เมื่อกดตกลงในการตั้งค่า: ตรวจสอบ PTT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="481"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="822"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต CAT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="488"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="560"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบ %1 ในคอมพิวเตอร์เครื่องนี้: ติ๊กเฉพาะถ้าจะเชื่อมต่อ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="491"/>
         <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>ขึ้นกับรุ่นวิทยุ: ตรวจสอบด้วยมือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="502"/>
@@ -24414,59 +25145,59 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="542"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="858"/>
         <source>PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>วิธี PTT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="862"/>
         <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>ตรวจสอบพอร์ต PTT ก่อนส่ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="555"/>
         <source>PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ต PTT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="571"/>
         <source>Split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>การทำงานแบบสปลิต</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="585"/>
         <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
+        <translation>ช่วงเวลาโพล CAT (วิ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="595"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="894"/>
         <source>UDP server</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ UDP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="599"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
+        <translation>อาจชี้ไป JTAlert หรือ GridTracker: ติ๊กเฉพาะถ้า NBMODES ควรส่งไปที่นั่นด้วย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="608"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="909"/>
         <source>UDP server port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ตเซิร์ฟเวอร์ UDP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="613"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>not a valid port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ตไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="630"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="883"/>
         <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอตไปยัง PSK Reporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="631"/>
@@ -24477,180 +25208,180 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
         <source>on, contests only</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด เฉพาะคอนเทสต์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
         <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิด ทุก QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="647"/>
         <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึก QSO อัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="660"/>
         <source>Frequency list</source>
-        <translation type="unfinished"></translation>
+        <translation>รายการความถี่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="661"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>มีอยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
         <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้นำเข้า: NBMODES ใช้แผนย่านของตัวเอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="669"/>
         <source>Other configurations</source>
-        <translation type="unfinished"></translation>
+        <translation>การกำหนดค่าอื่น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="672"/>
         <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้อ่าน: นำเข้าเฉพาะการกำหนดค่าที่ใช้อยู่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="686"/>
         <source>Notifications: colours and choices</source>
-        <translation type="unfinished"></translation>
+        <translation>การแจ้งเตือน: สีและตัวเลือก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="687"/>
         <source>NBMODES ones</source>
-        <translation type="unfinished"></translation>
+        <translation>ของ NBMODES</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
         <source>%1 colours, %2 choices (%3 set)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 สี, %2 ตัวเลือก (ตั้ง %3)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
         <source>dark</source>
-        <translation type="unfinished"></translation>
+        <translation>มืด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
         <source>light</source>
-        <translation type="unfinished"></translation>
+        <translation>สว่าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
         <source>Macros, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>แมโคร, อัปโหลดบันทึก, รหัสผ่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="699"/>
         <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>แมโคร, สี, อัปโหลดบันทึก, รหัสผ่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="701"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="944"/>
         <source>never imported</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่เคยนำเข้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="716"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1120"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการตั้งค่า MSHV ใน %1 (ไม่พบ settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="767"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV ใส่หมายเลขภูมิภาคแบบของตัวเอง: ตั้งด้วยมือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="789"/>
         <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>ความหมายยังไม่ยืนยัน: ตั้งด้วยมือ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV มีรายการวิทยุของตัวเอง: เลือกรุ่นด้วยมือในการตั้งค่า › วิทยุ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="809"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV มีรายการวิทยุของตัวเอง: ติ๊กเฉพาะถ้าเป็นรุ่นเดียวกันจริงๆ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="831"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
+        <translation>วิทยุของ NBMODES ไม่ใช้พอร์ตอนุกรม: เลือกรุ่นวิทยุด้วยมือก่อน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="832"/>
         <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกรุ่นวิทยุด้วยมือถ้าไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="887"/>
         <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
+        <translation>ความหมายยังไม่ยืนยัน: ติ๊กเมื่อแน่ใจเท่านั้น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="926"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>พอร์ตเซิร์ฟเวอร์ rig เครือข่าย</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="933"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
+        <translation>เซิร์ฟเวอร์ rigctld เมนูเครื่องมือ: บันทึกทันที (ไม่ผ่านการตั้งค่า) ใช้ตั้งแต่เริ่มครั้งถัดไป</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="942"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
+        <translation>แมโคร, สี, การตั้งค่า MSHV อื่นๆ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>%1 (%2 configurations)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 การกำหนดค่า)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="993"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="995"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าการตั้งค่าจาก WSJT-X / JTDX / MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1002"/>
         <source>Other .ini file…</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์ .ini อื่น…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1003"/>
         <source>MSHV folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์ MSHV…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>พารามิเตอร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>NBMODES now</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES ตอนนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Imported</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าแล้ว</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>หมายเหตุ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1022"/>
@@ -24660,17 +25391,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
         <source>Import selected</source>
-        <translation type="unfinished"></translation>
+        <translation>นำเข้าที่เลือก</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1057"/>
         <source>same value</source>
-        <translation type="unfinished"></translation>
+        <translation>ค่าเดียวกัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1075"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่พบการตั้งค่า WSJT-X, JTDX หรือ MSHV ในคอมพิวเตอร์เครื่องนี้: เลือกไฟล์หรือโฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
@@ -24681,32 +25412,32 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1102"/>
         <source>WSJT-X or JTDX settings file</source>
-        <translation type="unfinished"></translation>
+        <translation>ไฟล์การตั้งค่า WSJT-X หรือ JTDX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1104"/>
         <source>Settings (*.ini)</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่า (*.ini)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1109"/>
         <source>This is a settings file of NBMODES itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>นี่คือไฟล์การตั้งค่าของ NBMODES เอง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>โฟลเดอร์ MSHV (ที่มี settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1150"/>
         <source>Nothing selected: nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้เลือกอะไร: ไม่มีการเปลี่ยนแปลง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1161"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกสำเนาการตั้งค่า NBMODES ไปที่ %1 ไม่ได้: ไม่มีอะไรถูกนำเข้า</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1224"/>
@@ -24723,22 +25454,22 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1228"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่ได้นำเข้า วิทยุของ NBMODES ใช้พอร์ตชนิดอื่น (เลือกรุ่นวิทยุก่อน): %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1231"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>บันทึกทันที ใช้ตั้งแต่เริ่ม NBMODES ครั้งถัดไป: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1232"/>
         <source>Nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่มีการเปลี่ยนแปลง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1233"/>
         <source>Copies: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>สำเนา: %1</translation>
     </message>
 </context>
 <context>
@@ -24747,28 +25478,29 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมดดิจิทัลแบนด์แคบ
+โดย Costantino IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดสเปกตรัม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
         <location filename="../widgets/NbmStrips.cpp" line="313"/>
         <source>Open MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดจอแสดง MS</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดหน้าต่างสเปกตรัมและวอเตอร์ฟอลล์แบบกว้าง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>เปิดจอแสดง meteor scatter (ping และการถอดรหัส)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
@@ -24783,7 +25515,7 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="181"/>
         <source>%1: coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: จะมาในเวอร์ชันถัดไป</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="220"/>
@@ -24801,27 +25533,27 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="313"/>
         <source>Spot map</source>
-        <translation type="unfinished"></translation>
+        <translation>แผนที่สปอต</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="314"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ขีดเส้นใต้สีส้ม = อยู่ในการสลับย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="321"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่าน: มุมมอง › ปุ่ม VHF / UHF · ความถี่: ไฟล์ › การตั้งค่า › ความถี่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="329"/>
         <source>Choose modes and bands</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกโหมดและย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="329"/>
         <source>Modes: View › Mode buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>โหมด: มุมมอง › ปุ่มโหมด</translation>
     </message>
 </context>
 <context>
@@ -24829,12 +25561,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="39"/>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
-        <translation type="unfinished"></translation>
+        <translation>ฟังกว้าง HF (FT8/FT4 จาก SDR)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="54"/>
         <source>Frequencies (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>ความถี่ (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
@@ -24849,17 +25581,17 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>นำไปใช้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="73"/>
         <source>Whole segment</source>
-        <translation type="unfinished"></translation>
+        <translation>ทั้งช่วง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="82"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>เติม</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
@@ -24870,13 +25602,13 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
@@ -24887,7 +25619,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <source>Audio Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>เสียง Hz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
@@ -24899,7 +25631,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="97"/>
@@ -24924,12 +25656,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>จำนวน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>ใหม่</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="101"/>
@@ -24939,17 +25671,17 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="126"/>
         <source>All decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>การถอดรหัสทั้งหมด</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="127"/>
         <source>DX heard</source>
-        <translation type="unfinished"></translation>
+        <translation>ได้ยิน DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="132"/>
         <source>Report these decodes to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>รายงานการถอดรหัสเหล่านี้ไป PSK Reporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="133"/>
@@ -24959,47 +25691,52 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="154"/>
         <source>not understood: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่เข้าใจ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="228"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอต %1 ไปยัง DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="230"/>
         <source>Spot %1 to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>สปอต %1 ไป DXSummit…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="231"/>
         <source>Tune the radio there</source>
-        <translation type="unfinished"></translation>
+        <translation>จูนวิทยุไปที่นั่น</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
         <source>band</source>
-        <translation type="unfinished"></translation>
+        <translation>ย่าน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="326"/>
         <source>%1 channels, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ช่อง, %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="361"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ช่อง, %2 - ข้าม %3 คาบ: ช่องมากเกินไปสำหรับพีซีนี้</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="529"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ช่อง, %2 · ถอดรหัส %3 · ล่าสุด %4 บน %5 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="531"/>
         <source> · %1 periods skipped</source>
-        <translation type="unfinished"></translation>
+        <translation> · ข้าม %1 คาบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
+        <translation>ความถี่ไดอัลคั่นด้วยจุลภาคเป็น MHz; ต้องอยู่ในย่าน SDR ทั้งหมด</translation>
     </message>
 </context>
 <context>
@@ -25013,6 +25750,804 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: ผู้ใช้และรหัสผ่านต้องเป็น ASCII 1-16 ตัวอักษร</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: ตัดการเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: ไม่รู้จักแอดเดรส %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: เปิดซ็อกเก็ต UDP ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: กำลังเชื่อมต่อ %1 พอร์ต %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - ลองใหม่</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - เข้าสู่ระบบ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>สตรีมถูกปิดโดยวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>วิทยุปฏิเสธผู้ใช้หรือรหัสผ่าน</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>การต่ออายุโทเค็นถูกปฏิเสธ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - กำลังเปิด CI-V และเสียง</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>วิทยุปล่อยสตรีม (ไคลเอนต์อื่น?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>การยืนยันตัวตนล้มเหลว</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>วิทยุจบเซสชัน</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - วิทยุ %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: เชื่อมต่อกับ %1 แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: เชื่อมต่อกับ %1 (%2) แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>วิทยุไม่ตอบ (แอดเดรส พอร์ต Network Control ON?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>ไม่ได้รับสิทธิ์สตรีม (วิทยุไม่ว่างกับไคลเอนต์อื่น?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>สตรีม CI-V/เสียงไม่เปิด</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>วิทยุหยุดตอบ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>โทเค็นเซสชันหมดอายุ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CallInfo</name>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Callsign info</source>
+        <translation>ข้อมูลสัญญาณเรียกขาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>From cty.dat and the log (new in bold)</source>
+        <translation>จาก cty.dat และบันทึก (ใหม่เป็นตัวหนา)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>No DX call</source>
+        <translation>ไม่มีสัญญาณ DX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>ยังไม่ได้กำหนดค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>searching…</source>
+        <translation>กำลังค้นหา…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new</source>
+        <translation>ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>ไม่เคยติดต่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>ใหม่บน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>ไม่พบใน cty.dat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>CQ zone</source>
+        <translation>โซน CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>ITU zone</source>
+        <translation>โซน ITU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Locator</source>
+        <translation>ตัวระบุตำแหน่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>ระยะทาง, แอซิมุท</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(จากศูนย์กลาง DXCC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>QSO ในบันทึก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>QSO ล่าสุด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Bands</source>
+        <translation>ย่านความถี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>โหมด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>ชื่อ (บันทึก)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>ไม่พบใน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>ที่อยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>อีเมล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>การเข้าถึง QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>ผู้ใช้และรหัสผ่านของการสมัคร QRZ.com XML</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>การเข้าถึง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>สัญญาณเรียกขานของคุณบน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>บันทึกแล้ว – เว้นว่างเพื่อคงไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>รหัสผ่าน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>ผู้ใช้:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>ผู้ใช้ว่างและบันทึก: ลบการเข้าถึง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>ไม่มี keychain ของระบบ: บันทึกรหัสผ่านไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>ลบสิทธิ์เข้าถึง</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>กำลังส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>กำลัง RF วิทยุผ่าน CAT NBMODES เปลี่ยนเฉพาะเมื่อคุณเลื่อนแถบนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>กำลัง RF ของวิทยุ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>DXCC ที่ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1: ไม่เคยติดต่อ (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: ใหม่บน %2 (ติดต่อเมื่อ %3, ยืนยันบน LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: ใหม่บน %2 (ติดต่อเมื่อ %3, ยังไม่ยืนยัน)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: ยืนยันบน LoTW เมื่อ %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: ติดต่อเมื่อ %2, ยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC ที่ติดต่อ %1, ยืนยันบน LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: DXCC ใหม่</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Call3Updater</name>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: ดาวน์โหลดล้มเหลว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: ไฟล์ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (ใหม่ %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (ใหม่ %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>เข้าถึงแหล่งไม่ได้หรือเล็กเกินไป: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>จาก CALL3.TXT ก่อนหน้า: %1 (+%2 ที่มี 6 อักขระ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>ตัวระบุตำแหน่งที่เรียนรู้ทางอากาศ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>ตัวระบุตำแหน่งที่แก้แล้ว: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>เขียน CALL3.TXT ล้มเหลว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 สัญญาณเรียกขาน — %2 อันก่อนหน้าอยู่ใน CALL3.bak</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Page</name>
+    <message>
+        <source>Frequencies in use (updated while you change the dial or the LO)</source>
+        <translation>ความถี่ที่ใช้ (อัปเดตขณะเปลี่ยนไดอัลหรือ LO)</translation>
+    </message>
+    <message>
+        <source>Reception (downlink, dial)</source>
+        <translation>การรับ (ดาวน์ลิงก์, ไดอัล)</translation>
+    </message>
+    <message>
+        <source>At the SDR (feed)</source>
+        <translation>ที่ SDR (ฟีด)</translation>
+    </message>
+    <message>
+        <source>PSK beacon</source>
+        <translation>บีคอน PSK</translation>
+    </message>
+    <message>
+        <source>Transmission (uplink)</source>
+        <translation>การส่ง (อัปลิงก์)</translation>
+    </message>
+    <message>
+        <source>To the radio via CAT</source>
+        <translation>ไปยังวิทยุผ่าน CAT</translation>
+    </message>
+    <message>
+        <source>TX audio</source>
+        <translation>เสียง TX</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use QO-100 (narrowband transponder)</source>
+        <translation>ใช้ QO-100 (ทรานสพอนเดอร์แบนด์แคบ)</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 · %1</source>
+        <translation>FT8 และ FT4 · %1</translation>
+    </message>
+    <message>
+        <source>FT8 only · %1</source>
+        <translation>เฉพาะ FT8 · %1</translation>
+    </message>
+    <message>
+        <source>FT4 only · %1</source>
+        <translation>เฉพาะ FT4 · %1</translation>
+    </message>
+    <message>
+        <source>Starting dial:</source>
+        <translation>ไดอัลเริ่มต้น:</translation>
+    </message>
+    <message>
+        <source>downlink − 8089,500 MHz (fixed)</source>
+        <translation>ดาวน์ลิงก์ − 8089,500 MHz (คงที่)</translation>
+    </message>
+    <message>
+        <source>TX conversion:</source>
+        <translation>การแปลง TX:</translation>
+    </message>
+    <message>
+        <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LNB LO:</source>
+        <translation>LNB LO:</translation>
+    </message>
+    <message>
+        <source>external radio, via CAT (split)</source>
+        <translation>วิทยุภายนอก ผ่าน CAT (สปลิต)</translation>
+    </message>
+    <message>
+        <source>Transmission:</source>
+        <translation>การส่ง:</translation>
+    </message>
+    <message>
+        <source>The 2.4 GHz transverter is set as today in Frequencies › Station (13cm band).</source>
+        <translation>transverter 2.4 GHz ตั้งไว้เหมือนวันนี้ในความถี่ › สถานี (ย่าน 13cm)</translation>
+    </message>
+    <message>
+        <source>Beacon alignment</source>
+        <translation>การจัดแนวบีคอน</translation>
+    </message>
+    <message>
+        <source>Continuous automatic lock to the PSK beacon %1</source>
+        <translation>ล็อกอัตโนมัติต่อเนื่องกับบีคอน PSK %1</translation>
+    </message>
+    <message>
+        <source>Search within:</source>
+        <translation>ค้นหาใน:</translation>
+    </message>
+    <message>
+        <source>Current correction:</source>
+        <translation>การแก้ไขปัจจุบัน:</translation>
+    </message>
+    <message>
+        <source>keep the last correction</source>
+        <translation>คงการแก้ไขล่าสุด</translation>
+    </message>
+    <message>
+        <source>go back to zero</source>
+        <translation>กลับเป็นศูนย์</translation>
+    </message>
+    <message>
+        <source>Without beacon:</source>
+        <translation>ไม่มีบีคอน:</translation>
+    </message>
+    <message>
+        <source>Open the wide view…</source>
+        <translation>เปิดมุมมองกว้าง…</translation>
+    </message>
+    <message>
+        <source>Reset the correction</source>
+        <translation>รีเซ็ตการแก้ไข</translation>
+    </message>
+    <message>
+        <source>Reception with the SDR (the same options as «SDR receive source…»)</source>
+        <translation>การรับด้วย SDR (ตัวเลือกเดียวกับ «แหล่งรับ SDR…»)</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>Receive from the SDR:</source>
+        <translation>รับจาก SDR:</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR ผ่านเครือข่าย (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>TCI I/Q</source>
+        <translation>TCI I/Q</translation>
+    </message>
+    <message>
+        <source>I/Q sound card</source>
+        <translation>การ์ดเสียง I/Q</translation>
+    </message>
+    <message>
+        <source>IC-7610 I/Q</source>
+        <translation>IC-7610 I/Q</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>ไฟล์ I/Q WAV</translation>
+    </message>
+    <message>
+        <source>Engine:</source>
+        <translation>เอนจิน:</translation>
+    </message>
+    <message>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <source>Device / file:</source>
+        <translation>อุปกรณ์ / ไฟล์:</translation>
+    </message>
+    <message>
+        <source>SDR source</source>
+        <translation>แหล่ง SDR</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll)</source>
+        <translation>DLL (*.dll)</translation>
+    </message>
+    <message>
+        <source>Sample rate:</source>
+        <translation>อัตราสุ่มตัวอย่าง:</translation>
+    </message>
+    <message>
+        <source>Audio gain:</source>
+        <translation>เกนเสียง:</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>SDRplay LNA / GR:</source>
+        <translation>SDRplay LNA / GR:</translation>
+    </message>
+    <message>
+        <source>NB-smart (short pulses on the I/Q)</source>
+        <translation>NB-smart (พัลส์สั้นบน I/Q)</translation>
+    </message>
+    <message>
+        <source>Noise blanker:</source>
+        <translation>Noise blanker:</translation>
+    </message>
+    <message>
+        <source>SDR center:</source>
+        <translation>ศูนย์กลาง SDR:</translation>
+    </message>
+    <message>
+        <source>QO-100 band · %1 list</source>
+        <translation>ย่าน QO-100 · รายการ %1</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> และ </translation>
+    </message>
+    <message>
+        <source>− LNB LO
+%1
+− drift %2
+→</source>
+        <translation>− LNB LO
+%1
+− drift %2
+→</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>waiting for the SDR</source>
+        <translation>กำลังรอ SDR</translation>
+    </message>
+    <message>
+        <source>outside the SDR band</source>
+        <translation>นอกย่าน SDR</translation>
+    </message>
+    <message>
+        <source>locked</source>
+        <translation>ล็อก</translation>
+    </message>
+    <message>
+        <source>searching</source>
+        <translation>กำลังค้นหา</translation>
+    </message>
+    <message>
+        <source>%1 · offset %2 · S/N %3 dB</source>
+        <translation>%1 · ออฟเซ็ต %2 · S/N %3 dB</translation>
+    </message>
+    <message>
+        <source>= reception − 8089,500 MHz</source>
+        <translation>= การรับ − 8089,500 MHz</translation>
+    </message>
+    <message>
+        <source>13cm offset
+(Frequencies › Station)
+%1
+→</source>
+        <translation>ออฟเซ็ต 13cm
+(ความถี่ › สถานี)
+%1
+→</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <source>real TX %1</source>
+        <translation>TX จริง %1</translation>
+    </message>
+    <message>
+        <source>%1 (on the SDR)</source>
+        <translation>%1 (บน SDR)</translation>
+    </message>
+    <message>
+        <source>follows the dial (%1 MHz)</source>
+        <translation>ตามไดอัล (%1 MHz)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100View</name>
+    <message>
+        <source>QO-100 wide view (from the SDR)</source>
+        <translation>มุมมองกว้าง QO-100 (จาก SDR)</translation>
+    </message>
+    <message>
+        <source>Whole transponder</source>
+        <translation>ทั้งทรานสพอนเดอร์</translation>
+    </message>
+    <message>
+        <source>Digital segment</source>
+        <translation>ช่วงดิจิทัล</translation>
+    </message>
+    <message>
+        <source>Around the beacon</source>
+        <translation>รอบบีคอน</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset the LNB correction</source>
+        <translation>รีเซ็ตการแก้ไข LNB</translation>
+    </message>
+    <message>
+        <source>Click in the spectrum = move the RX dial there (only in the digital segment) · wheel = zoom · drag = scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automatic lock to the beacon</source>
+        <translation>ล็อกบีคอนอัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>Beacon locked</source>
+        <translation>บีคอนล็อกอยู่</translation>
+    </message>
+    <message>
+        <source>Waiting for the SDR</source>
+        <translation>กำลังรอ SDR</translation>
+    </message>
+    <message>
+        <source>Beacon outside the SDR band</source>
+        <translation>บีคอนอยู่นอกย่าน SDR</translation>
+    </message>
+    <message>
+        <source>Searching for the beacon</source>
+        <translation>กำลังค้นหาบีคอน</translation>
+    </message>
+    <message>
+        <source>LNB offset %1</source>
+        <translation>ออฟเซ็ต LNB %1</translation>
+    </message>
+    <message>
+        <source>S/N %1 dB</source>
+        <translation>S/N %1 dB</translation>
+    </message>
+    <message>
+        <source>S/N —</source>
+        <translation>S/N —</translation>
+    </message>
+    <message>
+        <source>updated %1</source>
+        <translation>อัปเดต %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Plot</name>
+    <message>
+        <source>digital segment</source>
+        <translation>ช่วงดิจิทัล</translation>
+    </message>
+    <message>
+        <source>CW beacon %1</source>
+        <translation>บีคอน CW %1</translation>
+    </message>
+    <message>
+        <source>beacon %1</source>
+        <translation>บีคอน %1</translation>
+    </message>
+    <message>
+        <source>PSK beacon %1</source>
+        <translation>บีคอน PSK %1</translation>
+    </message>
+    <message>
+        <source>measured %1 → %2</source>
+        <translation>วัดได้ %1 → %2</translation>
+    </message>
+    <message>
+        <source>RX dial %1</source>
+        <translation>ไดอัล RX %1</translation>
+    </message>
+    <message>
+        <source>waterfall · last 60 s</source>
+        <translation>วอเตอร์ฟอลล์ · 60 วิล่าสุด</translation>
     </message>
 </context>
 </TS>
