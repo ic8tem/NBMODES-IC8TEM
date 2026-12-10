@@ -113,6 +113,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "QsoProgress.hpp"
 #include "widgets/NbmMultiAnswer.hpp"
 #include "widgets/NbmBandSchedule.hpp"
+#include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
@@ -1520,6 +1521,19 @@ private:
   int m_nbmBandSchedWarnHour {-1};     // ora UTC per cui ho già scritto «rinviato» nel log
   qint64 m_nbmBandSchedBusyMs {0};     // ultima volta (ms UTC) che ho visto TX abilitato o in corso
   QString m_nbmBandSchedLastQso;        // stato QSO + nominativo DX visti al minuto precedente
+  // IC8TEM-Claude (10/12, voce 202, idea di sq5wbw/BANDHOPPER): ascolto a rotazione delle bande, SOLO RX
+  // (mainwindow_rxhop.cpp). Acceso = TX bloccata. Non si salva: a ogni avvio parte spento.
+  void nbmRxHopSetup ();
+  void nbmRxHopSet (bool on);
+  void nbmRxHopApplyLock ();
+  void nbmRxHopComplete ();
+  nbm::rxhop::Settings m_nbmRxHop;
+  bool m_nbmRxHopOn {false};
+  int m_nbmRxHopPeriods {0};           // periodi ascoltati sulla banda attuale
+  int m_nbmRxHopPart {-1};             // parte del giorno vista l'ultima volta (solar::DayPart), -1 = nessuna
+  QStringList m_nbmRxHopSkipped;       // bande rifiutate dalla radio o senza frequenza in questa sessione
+  QAction * m_nbmRxHopAct {nullptr};
+  QLabel * m_nbmRxHopLabel {nullptr};  // scritta «TX bloccata» nella barra di stato, creata al primo uso
   QPointer<QListWidget> m_nbmMaList;
   // slot simultanei (come il Fox): uno stato di QSO per slot, un'onda sola con tutti i messaggi
   struct NbmMaSlot

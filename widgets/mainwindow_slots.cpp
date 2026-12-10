@@ -130,6 +130,9 @@ void MainWindow::on_autoButton_clicked (bool checked)
 
 bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent) const
 {
+  // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Abilita TX non si accende da nessuna origine
+  // (pulsante, tasti, UDP, Multi Answer, Caccia, Ricercati)
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
   if (origin == TxControlOrigin::Automatic
       && (m_pendingRigTune || rigTuneTimer.isActive () || m_config.radio_mode_yielded ())) return false;
   if (m_mode != "WSPR" && m_mode != "FST4W"
@@ -576,6 +579,13 @@ void MainWindow::on_tuneButton_clicked (bool checked)
 
 void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
 {
+  // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Tune non si accende
+  if (checked && nbm::rxhop::txBlocked (m_nbmRxHopOn))
+    {
+      ui->tuneButton->setChecked (false);
+      showStatusMessage (tr ("Band rotation listening (RX only): transmission blocked"));
+      return;
+    }
   if (checked) endQsoRepeat (QsoRepeatEnd::Superseded);
   cancelRigTune ();
   bool const recovering_mode = checked && !m_config.radio_mode_ready ();

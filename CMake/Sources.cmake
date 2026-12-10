@@ -285,6 +285,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
   widgets/NbmBandSchedule.cpp
+  widgets/NbmRxHop.cpp
   widgets/NbmCollaudo.cpp
   widgets/NbmAirCheckupWindow.cpp
   widgets/mainwindow_band.cpp
@@ -317,6 +318,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp
+  widgets/mainwindow_rxhop.cpp
   widgets/mainwindow_slots.cpp
   widgets/RoundRobinSelection.cpp
   main.cpp

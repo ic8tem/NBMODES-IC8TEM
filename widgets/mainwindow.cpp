@@ -2420,6 +2420,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
+    nbmRxHopSetup ();          // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione delle bande, solo RX
     {
       auto * sub = ui->menuView->addMenu (tr ("Theme"));
       sub->setObjectName (QStringLiteral ("nbmMenuTheme"));   // IC8TEM-Claude (5/12, menu ad albero)
@@ -9193,6 +9194,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
           nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
           nbmCallArmComplete ();       // voce 90: scatto dell aggancio, cicli del watchdog
+          nbmRxHopComplete ();         // voce 202: ascolto a rotazione, cambio di banda dopo la passata finale
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -9468,7 +9470,9 @@ void MainWindow::guiUpdate()
     // IC8TEM-Claude (10/12, voce 101): prove a vista dell'aggancio e di W&P (solo --test-mode con NBM_TEST_NO_TX):
     // Abilita TX si accende come sempre, la trasmissione non parte mai (niente PTT, niente audio verso la radio)
     static bool const nbmTestNoTx = QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX");
-    if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && m_config.radio_mode_ready ()
+    // IC8TEM-Claude (10/12, voce 202): con l'ascolto a rotazione (solo RX) la TX non parte mai, qualunque cosa
+    // abbia acceso Abilita TX o Tune (ultimo controllo, oltre a quelli dei pulsanti)
+    if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && !nbm::rxhop::txBlocked (m_nbmRxHopOn) && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
        && nbmCrossbandTxOk (true)) {   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
       setBestSPArmed (false);

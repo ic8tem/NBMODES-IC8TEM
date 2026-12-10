@@ -1164,3 +1164,10 @@ target_compile_definitions (test_nbm_lotw_unconfirmed PRIVATE _USE_MATH_DEFINES 
 target_link_libraries (test_nbm_lotw_unconfirmed Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_lotw_unconfirmed COMMAND test_nbm_lotw_unconfirmed)
 set_tests_properties (test_nbm_lotw_unconfirmed PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (10/12, voce 202, idea di sq5wbw/BANDHOPPER): ascolto a rotazione delle bande, solo RX
+add_executable (test_nbm_rxhop test_nbm_rxhop.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmRxHop.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmRxHop.hpp)
+target_include_directories (test_nbm_rxhop PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_rxhop Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_rxhop COMMAND test_nbm_rxhop)
+set_tests_properties (test_nbm_rxhop PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
