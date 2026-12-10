@@ -1396,6 +1396,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (ui->decodedTextBrowser, &DisplayText::erased, this, &MainWindow::band_activity_cleared);
   connect (ui->decodedTextBrowser2, &DisplayText::erased, this, &MainWindow::rx_frequency_activity_cleared);
   connect (ui->decodedTextBrowser->horizontalScrollBar(),SIGNAL(sliderMoved(int)),SLOT(ScrollBarPosition(int)));
+  // IC8TEM-Claude (10/12, voce 109, foto IU1TKT/IW1DQS): in Attivita' di banda e Frequenza RX la riga piu' larga del
+  // pannello si taglia con «…» e il pallino della notifica resta in vista, in tutte le viste (niente scorrimento a destra)
+  ui->decodedTextBrowser->setNbmElideLines (true);
+  ui->decodedTextBrowser2->setNbmElideLines (true);
 
   m_config.set_ui_language_preference (m_multi_settings->common_value ("UiLanguage").toString ());
   connect (&m_config, &Configuration::ui_language_preference_changed, this, [this] (QString const& language) {

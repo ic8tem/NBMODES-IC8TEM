@@ -617,6 +617,21 @@ add_test (NAME test_nbm_compact_bar_fit COMMAND test_nbm_compact_bar_fit)
 set_tests_properties (test_nbm_compact_bar_fit PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
+# IC8TEM-Claude (10/12, voce 109, foto IU1TKT/IW1DQS): righe di Attivita' di banda tagliate con «…» e pallino sempre in vista
+add_executable (test_nbm_band_line_fit
+  test_nbm_band_line_fit.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/displaytext.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmPskValidate.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp
+)
+target_include_directories (test_nbm_band_line_fit PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_band_line_fit wsjt_qt wsjt_fort_common Qt5::Test)
+add_test (NAME test_nbm_band_line_fit COMMAND test_nbm_band_line_fit)
+set_tests_properties (test_nbm_band_line_fit PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 120)
 
 # IC8TEM-Claude (4/12, prove simulate): banco di prove simulate (niente radio, rete o porte seriali)
 # Wanted / DXpedition: evidenziazione e rimozione dopo un QSO registrato (cty.dat e log finti)
