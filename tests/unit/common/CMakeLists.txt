@@ -1121,3 +1121,12 @@ target_include_directories (test_nbm_status_file PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_status_file Qt5::Test)
 add_test (NAME test_nbm_status_file COMMAND test_nbm_status_file)
 set_tests_properties (test_nbm_status_file PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (10/12, voce 113 = voce 32 V6): la rotella cambia caselle numeriche e tendine solo dopo un clic,
+# filtro unico sull'applicazione (widgets/NbmWheelGuard); liste e waterfall non toccati
+add_executable (test_nbm_wheel_guard test_nbm_wheel_guard.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmWheelGuard.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmWheelGuard.hpp)
+target_include_directories (test_nbm_wheel_guard PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wheel_guard Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_wheel_guard COMMAND test_nbm_wheel_guard)
+set_tests_properties (test_nbm_wheel_guard PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
