@@ -824,6 +824,13 @@ target_link_libraries (test_nbm_settings_keep_keys Qt5::Test)
 add_test (NAME test_nbm_settings_keep_keys COMMAND test_nbm_settings_keep_keys)
 set_tests_properties (test_nbm_settings_keep_keys PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (10/12, voce 123): import completo delle impostazioni MSHV
+add_executable (test_nbm_mshv_full_import test_nbm_mshv_full_import.cpp)
+target_include_directories (test_nbm_mshv_full_import PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_mshv_full_import Qt5::Test)
+add_test (NAME test_nbm_mshv_full_import COMMAND test_nbm_mshv_full_import)
+set_tests_properties (test_nbm_mshv_full_import PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (9/12, voce 95): vista MSHV nei modi MS, comandi a destra di Tx1-Tx6 (widgets/NbmMshvMsCard.hpp)
 add_executable (test_nbm_mshv_ms_card test_nbm_mshv_ms_card.cpp)
 target_include_directories (test_nbm_mshv_ms_card PRIVATE ${CMAKE_SOURCE_DIR})

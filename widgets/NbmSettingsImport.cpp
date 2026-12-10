@@ -42,6 +42,7 @@
 #include "models/IARURegions.hpp"
 #include "Audio/AudioDevice.hpp"
 #include "NbmMshvImport.hpp"
+#include "NbmMshvFullImport.hpp"
 
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -802,8 +803,10 @@ namespace
       }
     QString err;
     L.copy = QDir {backupDir}.absoluteFilePath ("MSHV-" + safeName (QFileInfo {src.path}.fileName ()) + "-" + pathTag (L.file));
+    // IC8TEM-Claude (10/12, voce 123): si copiano e si leggono tutti i file di impostazioni di MSHV (sempre dalla copia)
     QMap<QString, QString> values;
-    for (auto const name : {"ms_settings", "ms_macros", "ms_stinfonet", "ms_start"})
+    QStringList copies;
+    for (auto const& name : nbm::mshvFull::fileNames ())
       {
         auto const from = QDir {L.file}.absoluteFilePath (name);
         if (!QFile::exists (from)) continue;
@@ -813,8 +816,9 @@ namespace
             L.error = err;
             return L;
           }
-        if (QString {name} != "ms_start") nbm::MshvSettings::readFile (c, values);
+        copies << c;
       }
+    nbm::mshvFull::readAll (copies, values);
     auto value = [&] (QString const& k) {return values.value (k).trimmed ();};
     auto oldv = [&] (QString const& k, QVariant const& def = {}) {return settings->value ("Configuration/" + k, def);};
     auto add = [&] (Item const& it) {if (!it.importable || !it.newText.isEmpty ()) L.items << it;};
@@ -864,14 +868,17 @@ namespace
       };
     audio (nbm::SettingsImportDialog::tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, "SoundInName", "audio_in");
     audio (nbm::SettingsImportDialog::tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, "SoundOutName", "audio_out");
-    if (!value ("default_in_channel").isEmpty ())
+    // IC8TEM-Claude (10/12, voce 123): default_in_channel di MSHV: 0 = sinistro, 1 = destro (main_ms.cpp)
+    if (value ("default_in_channel") == "0" || value ("default_in_channel") == "1")
       {
         Item it;
         it.label = nbm::SettingsImportDialog::tr ("Input channel");
-        it.newText = value ("default_in_channel");
-        it.importable = false;
-        it.note = warn (nbm::SettingsImportDialog::tr ("meaning not verified: set it by hand"));
-        L.items << it;
+        it.newText = AudioDevice::toString (value ("default_in_channel") == "0" ? AudioDevice::Left : AudioDevice::Right);
+        it.oldText = AudioDevice::toString (AudioDevice::fromString (oldv ("AudioInputChannel", "Mono").toString ()));
+        it.safe = true;
+        it.prefillKey = "audio_in_channel";
+        it.prefillValue = it.newText;
+        add (it);
       }
     QString portType;
     auto const rigSrc = value ("default_rig_name");
@@ -933,6 +940,31 @@ namespace
             add (it);
           }
       }
+    // IC8TEM-Claude (10/12, voce 123): radio in rete (HRD, FLRig, DX Commander, TCI, rigctl, Flex): l'indirizzo e'
+    // nella riga di net_rig_srv_port del suo tipo ("indirizzo;porta" separate da #, ordine fisso di main_ms.cpp)
+    else if ((portType == "network" || portType == "tci") && !rig.isEmpty ())
+      {
+        auto const rows = value ("net_rig_srv_port").split ('#');
+        auto const r = rig.toLower ();
+        int const row = portType == "tci" ? 3 : r.contains ("ham radio deluxe") || r.contains ("hrd") ? 0
+          : r.contains ("flrig") ? 1 : r.contains ("dx commander") ? 2 : r.contains ("flex") ? 6
+          : r.contains ("rigctl") || r.contains ("net") ? 5 : -1;
+        auto const f = row >= 0 ? rows.value (row).split (';') : QStringList {};
+        if (f.size () >= 2 && !f[0].trimmed ().isEmpty () && !f[1].trimmed ().isEmpty ())
+          {
+            auto const key = portType == "tci" ? QString {"CATTCIPort"} : QString {"CATNetworkPort"};
+            Item it;
+            it.label = nbm::SettingsImportDialog::tr ("CAT port");
+            it.newText = f[0].trimmed () + ":" + f[1].trimmed ();
+            it.oldText = oldv (key).toString ();
+            it.safe = false;
+            it.note = nbm::SettingsImportDialog::tr ("MSHV has its own radio list: tick it only if it is really the same model");
+            it.prefillKey = "cat_port";
+            it.prefillValue = it.newText;
+            it.catPortType = portType;
+            add (it);
+          }
+      }
     {
       nbm::MshvSettings ms;
       ms.values = values;
@@ -958,6 +990,24 @@ namespace
         it.safe = true;
         it.prefillKey = "prompt_to_log";
         it.prefillValue = b;
+        add (it);
+      }
+    // IC8TEM-Claude (10/12, voce 123): direct_log_qso di MSHV («Log Automatically QSO») registra ogni QSO, non solo
+    // nei contest: come per AutoQSOLogging di JTDX, ContestingOnly spento quando e' acceso
+    if (value ("direct_log_qso") == "0" || value ("direct_log_qso") == "1")
+      {
+        bool const b = value ("direct_log_qso") == "1";
+        auto txt = [] (bool on, bool contestOnly) {
+            return !on ? onOff (false) : contestOnly ? nbm::SettingsImportDialog::tr ("on, contests only") : nbm::SettingsImportDialog::tr ("on, every QSO");
+          };
+        Item it;
+        it.label = nbm::SettingsImportDialog::tr ("Log QSO automatically");
+        it.newText = txt (b, !b);
+        it.oldText = txt (oldv ("AutoLog", true).toBool (), oldv ("ContestingOnly", true).toBool ());
+        it.safe = true;
+        it.prefillKey = "autolog";
+        it.prefillValue = b;
+        it.extraPrefill["contesting_only"] = !b;
         add (it);
       }
     if (!value ("psk_spot_val").isEmpty ())
@@ -1001,29 +1051,88 @@ namespace
           add (it);
         }
     }
+    // IC8TEM-Claude (10/12, voce 123, IC8TEM: «anche MSHV completo»): tutte le altre chiavi di MSHV che hanno un
+    // equivalente in NBMODES, a gruppi (NbmMshvFullImport.hpp); si applicano al prossimo avvio (NbmImportPending.hpp),
+    // perche' NBMODES le tiene in memoria e le riscrive alla chiusura. Il gruppo col significato non verificato nel
+    // codice di MSHV non e' mai spuntato di serie.
     {
-      bool num {false};
-      auto const port = value ("net_rig_srv_port").toUInt (&num);
-      if (num)
+      QVariantMap current;
+      current["Common/NDepth"] = settings->value ("Common/NDepth", 3);
+      auto const res = nbm::mshvFull::convert (values, current);
+      QString const groupName[] {
+        nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
+        nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),
+        nbm::SettingsImportDialog::tr ("Log and network"), nbm::SettingsImportDialog::tr ("Meaning not verified in the MSHV code")};
+      for (int g = 0; g < nbm::mshvFull::GroupCount; ++g)
         {
           Item it;
-          it.label = nbm::SettingsImportDialog::tr ("Network rig server port");
-          it.newText = QString::number (port);
-          it.oldText = settings->value ("NBM/RigctldPort", 4532).toString ();
-          it.importable = port > 0 && port < 65536;
-          // IC8TEM-Claude (4/12, import impostazioni): non passa dalle Impostazioni (si salva subito,
-          // Annulla non lo scarta): mai spuntata di default, e la nota lo dice
-          it.safe = false;
-          it.note = it.importable ? warn (nbm::SettingsImportDialog::tr ("rigctld server, Tools menu: saved at once (not through Settings), used from the next start"))
-                                  : warn (nbm::SettingsImportDialog::tr ("not a valid port"));
-          it.nbmKey = "NBM/RigctldPort";
-          it.nbmValue = port;
-          add (it);
+          QStringList lines;
+          int total = 0, different = 0;
+          for (auto const& c : res.changes)
+            {
+              if (c.group != g) continue;
+              ++total;
+              bool changed = false;
+              for (auto i = c.nbm.constBegin (); i != c.nbm.constEnd (); ++i)
+                {
+                  auto const now = settings->value (i.key ());
+                  if (!now.isValid () || now.toString () != i.value ().toString ()) changed = true;
+                  it.pending[i.key ()] = i.value ();
+                }
+              if (changed) ++different;
+              lines << QString {"%1%2 = %3"}.arg (changed ? QString {"• "} : QString {"   "}, c.mshvKey, c.mshvText);
+            }
+          if (!total) continue;
+          it.label = "MSHV: " + groupName[g];
+          it.newText = nbm::SettingsImportDialog::tr ("%n setting(s)", nullptr, total);
+          it.oldText = different ? nbm::SettingsImportDialog::tr ("%n different", nullptr, different) : it.newText;
+          it.detail = lines.join ('\n');
+          it.safe = g != nbm::mshvFull::Uncertain;
+          it.note = g == nbm::mshvFull::Uncertain
+            ? warn (nbm::SettingsImportDialog::tr ("meaning not verified: tick it only if you are sure"))
+            : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+          L.items << it;
         }
+      auto const offsets = [&] {nbm::MshvSettings ms; ms.values = values; return ms.transverterOffsets ();} ();
+      if (!offsets.isEmpty ())
+        {
+          Item it;
+          it.label = nbm::SettingsImportDialog::tr ("MSHV transverter offsets");
+          it.newText = QString::number (offsets.size ());
+          it.importable = false;
+          QStringList lines;
+          for (auto o = offsets.constBegin (); o != offsets.constEnd (); ++o) lines << o.key () + ": " + o.value () + " Hz";
+          it.detail = lines.join ('\n');
+          it.note = warn (nbm::SettingsImportDialog::tr ("set them by hand in Settings › Frequencies › Station information"));
+          L.items << it;
+        }
+      if (!res.skipped.isEmpty ())
+        {
+          Item it;
+          it.label = nbm::SettingsImportDialog::tr ("MSHV values not taken by NBMODES");
+          it.newText = QString::number (res.skipped.size ());
+          it.importable = false;
+          it.detail = res.skipped.join ('\n');
+          it.note = nbm::SettingsImportDialog::tr ("not imported, NBMODES keeps its own (MSK144 F Tol always starts from 500 Hz)");
+          L.items << it;
+        }
+      if (!res.unavailable.isEmpty ())
+        {
+          Item it;
+          it.label = nbm::SettingsImportDialog::tr ("MSHV settings not yet in NBMODES");
+          it.newText = QString::number (res.unavailable.size ());
+          it.importable = false;
+          it.detail = res.unavailable.join ('\n');
+          it.note = nbm::SettingsImportDialog::tr ("not imported: NBMODES has no such function yet (list in the tooltip)");
+          L.items << it;
+        }
+      LOG_INFO ("Importazione impostazioni MSHV: " << values.size () << " chiavi, " << res.changes.size () << " con equivalente, "
+                << res.skipped.size () << " non prese, " << res.unavailable.size () << " senza equivalente, "
+                << res.never.size () << " mai importate");
     }
     {
       Item it;
-      it.label = nbm::SettingsImportDialog::tr ("Macros, colours, other MSHV settings");
+      it.label = nbm::SettingsImportDialog::tr ("Window positions, momentary values, log passwords and keys");
       it.importable = false;
       it.note = nbm::SettingsImportDialog::tr ("never imported");
       L.items << it;
