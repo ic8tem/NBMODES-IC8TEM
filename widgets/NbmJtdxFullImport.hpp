@@ -70,7 +70,7 @@ namespace nbm
         {"Common/dBm", "Common/dBm", Conv::Same, Station, 0, 60},
         {"Common/OutAttenuation", "Common/OutAttenuation", Conv::Same, Station, 0, 450},
         {"Common/LockTxFreq", "Common/HoldTxFreq", Conv::Same, Station},
-        {"Common/SkipTx1", "Common/SkipTx1", Conv::Same, Station},
+        {"Common/SkipTx1", "Common/tx1State", Conv::Invert, Station},   // NBMODES: tx1State = Tx1 acceso (voce 123)
         {"Common/RRR/RR73", "Common/RR73", Conv::Same, Station},
         {"MainWindow/RRR/RR73", "Common/RR73", Conv::Same, Station},                  // 2.2.160: in MainWindow
         {"Common/73TxDisable", "Configuration/73TxDisable", Conv::Same, Station},       // 2.2.160: in Common
