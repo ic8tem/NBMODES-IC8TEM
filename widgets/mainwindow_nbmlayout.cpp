@@ -11068,12 +11068,12 @@ void MainWindow::nbmLoadFilter ()
 bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 {
   auto const msg = decoded.message ();
-  auto const me = m_config.my_callsign ();
-  if (!me.isEmpty () && msg.contains (me)) return true;   // le righe per me passano sempre
+  // le righe per me passano sempre (voce 114: anche col mio nominativo base, es. «IC8TEM» se uso «IC8TEM/P»);
   // IC8TEM-Claude (8/12, osservazione O5): anche le righe del DX in corso passano sempre
   auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
-  if (nbm::involvesCurrentDx (msg, {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)},
-                              +baseOf))
+  if (nbm::alwaysShown (msg, m_config.my_callsign (),
+                        {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)},
+                        +baseOf))
     return true;
   QString call, grid;
   decoded.deCallAndGrid (call, grid);
@@ -11174,6 +11174,11 @@ void MainWindow::nbmFilterDialog ()
       auto * b = new QPushButton {text, parent};
       b->setCheckable (true);
       b->setProperty ("nbmPill", true);
+      // IC8TEM-Claude (10/12, voce 114, foto): accesa la pillola e' in grassetto (NbmTheme, font-weight 600) e
+      // la prima lettera si tagliava («ıascondi il mio continente»): la larghezza minima si misura sul grassetto
+      QFont bold {b->font ()};
+      bold.setWeight (QFont::DemiBold);
+      b->setMinimumWidth (QFontMetrics {bold}.horizontalAdvance (QString {text}.replace ("&&", "&")) + 30);
       return b;
     };
 
@@ -11255,6 +11260,9 @@ void MainWindow::nbmFilterDialog ()
   auto * hideMine = pillButton (tr ("hide my continent"), contBox);
   hideMine->setToolTip (tr ("Hide the stations of your own continent (taken from your callsign); lines for you are always shown"));
   hideMine->setChecked (m_settings->value ("NBM/Filter/HideMyContinent", false).toBool ());
+  // voce 114: solo per la foto di prova (con NBM_FILTER_GRAB la finestra si chiude senza salvare)
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_HIDEMINE_DEMO"))
+    hideMine->setChecked (true);
   contRow2->addWidget (hideMine);
   contRow2->addStretch (1);
   contV->addLayout (contRow2);
