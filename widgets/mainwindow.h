@@ -1662,6 +1662,7 @@ private:
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi piu' stretta (0 come 1.3.11,
   // 1 volumi su una riga propria, 2 anche frequenza/orologio/DX sopra i comandi)
   void nbmSetCardCompact (int level);
+  void nbmPlaceSideExtra (NbmMockup& mk, bool volsSide);   // voce 111: comandi sotto i volumi (vista normale)
   void nbmApplyTooltips ();
   void nbmApplyLogFilter ();
   bool nbmDialDigitClick (QMouseEvent *);
