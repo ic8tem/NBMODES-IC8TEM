@@ -112,7 +112,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
         <source>on days</source>
-        <translation type="unfinished"></translation>
+        <translation>해당 날짜</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
@@ -123,7 +123,7 @@
         <location filename="../widgets/activeStations.ui" line="214"/>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>선택…</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
@@ -148,22 +148,22 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1일</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1일</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="274"/>
         <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO를 교신으로 간주하는 날짜(UTC): %1. 클릭하여 변경하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="286"/>
         <source>No days chosen: every QSO counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 날짜 없음: 모든 QSO가 집계됩니다.</translation>
     </message>
 </context>
 <context>
@@ -377,7 +377,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -454,42 +454,42 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation type="unfinished"></translation>
+        <translation>핸드셰이크 없음</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>핸드셰이크 XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>핸드셰이크 하드웨어</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation type="unfinished"></translation>
+        <translation>핸드셰이크 기본값</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation type="unfinished"></translation>
+        <translation>, RTS를 High로 고정</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation type="unfinished"></translation>
+        <translation>, RTS를 Low로 고정</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
         <source>, 2 stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>, 스톱 비트 2</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="144"/>
         <source>, 1 stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>, 스톱 비트 1</translation>
     </message>
 </context>
 <context>
@@ -531,23 +531,23 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO를 Wavelog로 보낼 수 없었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog가 예상치 못한 API v2 업로드 응답을 반환했습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 업로드가 Wavelog에서 거부되었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP 상태 %1에 유효한 ADIF 가져오기 요약이 없습니다.</translation>
     </message>
 </context>
 <context>
@@ -565,51 +565,51 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>실시간 무전기 상태를 Wavelog로 보낼 수 없었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP 상태 %1에 유효한 무전기 상태 응답이 없습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2를 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>wl2_ 토큰에는 Wavelog 3.1.0 이상이 필요합니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 토큰이 유효하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>토큰이 거부되었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 토큰 응답을 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 토큰에 필요한 권한이 없습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>필요한 권한: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="916"/>
@@ -623,37 +623,37 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 토큰에 필요한 실시간 무전기 보고 권한이 있습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 스테이션 응답을 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 토큰, 스테이션 프로필 및 시험 QSO 업로드가 검증되었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>API v2 QSO 시험 실행이 거부되었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>설정된 스테이션 프로필을 API 토큰에서 사용할 수 없었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 시험 업로드가 거부되었습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 시험 응답을 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
@@ -668,7 +668,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>API 키로 실시간 무전기 보고를 쓸 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
@@ -678,7 +678,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>업로드를 켜기 전에 읽기/쓰기 API 키를 생성하십시오.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
@@ -759,7 +759,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> HTTPS를 사용할 수 없어 HTTP로 연결했습니다.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
@@ -880,6 +880,54 @@
     <message>
         <location filename="../Configuration.cpp" line="1625"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>전체 검사 보고서와 진단 세부 정보는 이력 소스를 여십시오.</translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>위도:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>경도:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>언어 (다시 시작해야 함):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>변경 사항은 WSJT-X를 다시 시작한 후에 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>YYYYMMDDHHMMSS</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>로그북 필터링</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>현재 호출부호 사용</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>이 UTC 날짜/시간 이후의 교신만 이전 교신으로 계산됩니다 (비어 있음 = 로그 전체)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>로그북을 날짜/시간부터 필터링 (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -902,7 +950,7 @@
         <location filename="../Configuration.cpp" line="2773"/>
         <location filename="../Configuration.cpp" line="5611"/>
         <source>Find CAT settings</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 설정 찾기</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2774"/>
@@ -912,12 +960,12 @@
     <message>
         <location filename="../Configuration.cpp" line="2801"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 기본값</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>English</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2881"/>
@@ -1082,22 +1130,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2953"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 사용</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2955"/>
         <source>Footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 포트</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2956"/>
         <source>Footswitch input line</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 입력선</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2957"/>
@@ -1117,12 +1165,12 @@
     <message>
         <location filename="../Configuration.cpp" line="2965"/>
         <source>Browse suggestions...</source>
-        <translation type="unfinished"></translation>
+        <translation>추천 찾아보기...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2966"/>
         <source>Dismiss</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2976"/>
@@ -1202,17 +1250,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2992"/>
         <source>Manage worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신 이력 소스 관리</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2993"/>
         <source>Worked-before history loading status</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신 이력 불러오기 상태</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2994"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막 검사 결과. 소스 경로와 오류 세부 정보는 이력 소스를 여십시오.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3332"/>
@@ -1237,7 +1285,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3596"/>
         <source>Add suggested frequencies ...</source>
-        <translation type="unfinished"></translation>
+        <translation>추천 주파수 추가 ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3601"/>
@@ -1262,7 +1310,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3634"/>
         <source>Bands shown</source>
-        <translation type="unfinished"></translation>
+        <translation>표시할 밴드</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3636"/>
@@ -1277,22 +1325,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3658"/>
         <source>Show all the bands</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 밴드 표시</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3697"/>
         <source>Automatic (small below 1600x900)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 (1600x900 미만이면 작게)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3698"/>
         <source>Small screen (e.g. 1440x900, 1366x768)</source>
-        <translation type="unfinished"></translation>
+        <translation>작은 화면 (예: 1440x900, 1366x768)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3699"/>
         <source>Normal screen</source>
-        <translation type="unfinished"></translation>
+        <translation>일반 화면</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3700"/>
@@ -1302,13 +1350,13 @@
     <message>
         <location filename="../Configuration.cpp" line="3701"/>
         <source>Screen (at next start):</source>
-        <translation type="unfinished"></translation>
+        <translation>화면 (다음 시작 시):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3712"/>
         <location filename="../Configuration.cpp" line="3732"/>
         <source>never</source>
-        <translation type="unfinished"></translation>
+        <translation>안 함</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3713"/>
@@ -1318,12 +1366,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3714"/>
         <source>Repeats without answer:</source>
-        <translation type="unfinished"></translation>
+        <translation>응답 없는 반복:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3721"/>
         <source>then CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>그다음 CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3722"/>
@@ -1333,7 +1381,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3731"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 분</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3733"/>
@@ -1343,12 +1391,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3734"/>
         <source>MS: give up after:</source>
-        <translation type="unfinished"></translation>
+        <translation>MS: 다음 후 포기:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3753"/>
         <source>or since</source>
-        <translation type="unfinished"></translation>
+        <translation>또는 이후</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3754"/>
@@ -1358,12 +1406,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3768"/>
         <source>Logbook filtering</source>
-        <translation type="unfinished"></translation>
+        <translation>로그북 필터링</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3770"/>
         <source>Use current callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 호출부호 사용</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3771"/>
@@ -1373,47 +1421,47 @@
     <message>
         <location filename="../Configuration.cpp" line="3774"/>
         <source>YYYYMMDDHHMMSS</source>
-        <translation type="unfinished"></translation>
+        <translation>YYYYMMDDHHMMSS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3777"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 UTC 날짜/시간 이후의 교신만 이전 교신으로 계산됩니다 (비어 있음 = 로그 전체)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3781"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
-        <translation type="unfinished"></translation>
+        <translation>로그북을 날짜/시간부터 필터링 (YYYYMMDDHHMMSS)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3826"/>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>알림</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3828"/>
         <source>Alert sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>알림음</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3829"/>
         <source>Log and LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 및 LoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3835"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3840"/>
         <source>Rescan the ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 로그 다시 검사</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3841"/>
         <source>LoTW user if uploaded within:</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 기간 내 업로드한 LoTW 사용자:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3882"/>
@@ -1428,12 +1476,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3891"/>
         <source>NBMODES colors (light themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 색상 (밝은 테마)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3894"/>
         <source>NBMODES colors (dark themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 색상 (어두운 테마)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3898"/>
@@ -1498,7 +1546,7 @@
     <message>
         <location filename="../Configuration.cpp" line="5094"/>
         <source>TCI server:</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 서버:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5095"/>
@@ -1540,22 +1588,22 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5348"/>
         <source>Invalid station coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 스테이션 좌표</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5349"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>위도는 -90에서 +90도 사이, 경도는 -180에서 +180도 사이여야 합니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5371"/>
         <source>Inconsistent station location</source>
-        <translation type="unfinished"></translation>
+        <translation>일관되지 않은 스테이션 위치</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5372"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation type="unfinished"></translation>
+        <translation>위도와 경도는 My Grid 로케이터 안에 있어야 합니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5381"/>
@@ -1581,12 +1629,12 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5418"/>
         <source>Invalid footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 풋스위치 포트</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5419"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 또는 PTT에 사용하지 않는 풋스위치용 시리얼 포트를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5428"/>
@@ -1612,29 +1660,31 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5506"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 검색은 시리얼(COM) 포트로 Hamlib이 제어하는 무전기에서만 작동합니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5550"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
-        <translation type="unfinished"></translation>
+        <translation>시도할 시리얼 포트가 없습니다: 무전기를 연결하고 CAT 포트를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5556"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+PTT 포트 %1은(는) 시도하지 않으므로 무전기가 송신할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5563"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 %1에서 응답하지 않았습니다. 다른 시리얼 포트를 시도할까요?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5564"/>
         <source>Try the serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>시리얼 포트를 시도할까요?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
@@ -1646,7 +1696,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5580"/>
         <source>Search the CAT settings automatically?</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 설정을 자동으로 검색할까요?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5581"/>
@@ -1656,29 +1706,30 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5610"/>
         <source>Searching the CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 설정을 검색하는 중...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5610"/>
         <location filename="../Configuration.cpp" line="5619"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>중지</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5629"/>
         <source>Stopping after the current try...</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 시도 후 중지하는 중...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5652"/>
         <source>Try %1 of %2:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>시도 %1/%2:
+%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5682"/>
         <source>The radio answered.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 응답했습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5683"/>
@@ -1688,7 +1739,12 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
 Frequency read from the radio: %2 MHz
 
 Apply them?</source>
-        <translation type="unfinished"></translation>
+        <translation>작동 설정:
+%1
+
+무전기에서 읽은 주파수: %2 MHz
+
+적용하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5715"/>
@@ -1705,7 +1761,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="5721"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
-        <translation type="unfinished"></translation>
+        <translation>시도한 %1개 설정 중 어느 것에도 무전기가 응답하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6411"/>
@@ -1725,7 +1781,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6440"/>
         <source>Worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신 이력 소스</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6449"/>
@@ -1735,43 +1791,43 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6456"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 로그 (새 QSO가 여기에 저장됨):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6461"/>
         <location filename="../Configuration.cpp" line="6719"/>
         <source>Writable WSJT-X ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기 가능한 WSJT-X ADIF 로그</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6465"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 열기</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6468"/>
         <source>Open writable log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기 가능한 로그 폴더 열기</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6475"/>
         <source>Change &amp;log...</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 변경(&amp;L)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6476"/>
         <source>Default log</source>
-        <translation type="unfinished"></translation>
+        <translation>기본 로그</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6479"/>
         <source>Choose a different writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기 가능한 다른 ADIF 로그 파일 선택</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6480"/>
         <source>Use the default writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>기본 쓰기 가능 ADIF 로그 파일 사용</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6491"/>
@@ -1781,27 +1837,27 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6493"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 디렉터리의 nbmodes_log.adi로 돌아갑니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6497"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation type="unfinished"></translation>
+        <translation>추가 ADIF 이력 소스(&amp;H) (읽기 전용):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6502"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>추가 읽기 전용 ADIF 이력 소스</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6503"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
-        <translation type="unfinished"></translation>
+        <translation>소스 유형, 전체 경로 및 폴더 범위. 소스를 제거해도 해당 파일은 삭제되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6513"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6513"/>
@@ -1811,32 +1867,32 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6516"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>하위 폴더 포함</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6516"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>이 폴더만</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6527"/>
         <source>Same file as primary log</source>
-        <translation type="unfinished"></translation>
+        <translation>기본 로그와 같은 파일</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6562"/>
         <source>Include &amp;subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>하위 폴더 포함(&amp;S)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6564"/>
         <source>Include subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>하위 폴더 포함</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6565"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 폴더 아래 폴더의 ADIF 파일도 포함합니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6569"/>
@@ -1846,94 +1902,94 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6573"/>
         <source>Add &amp;files...</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 추가(&amp;F)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6574"/>
         <source>Add f&amp;older...</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 추가(&amp;O)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6575"/>
         <source>&amp;Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>제거(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6576"/>
         <source>Open fol&amp;der</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 열기(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6581"/>
         <source>Add read-only ADIF history files</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기 전용 ADIF 이력 파일 추가</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6582"/>
         <location filename="../Configuration.cpp" line="6639"/>
         <source>Add read-only ADIF history folder</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기 전용 ADIF 이력 폴더 추가</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6583"/>
         <source>Remove selected history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 이력 소스 제거</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6584"/>
         <source>Open selected history source folder</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 이력 소스 폴더 열기</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
         <source>Add read-only ADIF history</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기 전용 ADIF 이력 추가</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6625"/>
         <location filename="../Configuration.cpp" line="6721"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 파일 (*.adi *.adif);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6633"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>이미 선택한 파일과 쓰기 가능한 WSJT-X 로그는 건너뛰었습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6666"/>
         <source>This folder is already selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 폴더는 이미 선택되어 있습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6671"/>
         <source>Removed from this selection. The files have not been deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 선택에서 제거되었습니다. 파일은 삭제되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6685"/>
         <source>Last scan of saved sources:</source>
-        <translation type="unfinished"></translation>
+        <translation>저장된 소스의 마지막 검사:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6692"/>
         <source>Worked-before scan result and source errors</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신 검사 결과 및 소스 오류</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6695"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신 이력이 검사되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6701"/>
         <source>Rescan saved sources</source>
-        <translation type="unfinished"></translation>
+        <translation>저장된 소스 다시 검사</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6705"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 저장된 소스를 검사합니다. 이 대화상자의 소스 변경은 설정 확인 후 적용됩니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6712"/>
@@ -1998,7 +2054,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7237"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 모드를 준비하는 중입니다. 취소하려면 Cancel PTT test를 클릭하십시오.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7240"/>
@@ -2008,7 +2064,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7253"/>
         <source>Cancel PTT test</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 테스트 취소</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7253"/>
@@ -2023,12 +2079,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7284"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 더 이상 송신할 준비가 되지 않아 PTT 테스트가 취소되었습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7391"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자가 입력한 정밀 좌표. 천문 계산에 사용됩니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7392"/>
@@ -2038,12 +2094,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7393"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>자택 스테이션의 위도(십진 도). 북쪽은 양수, 남쪽은 음수입니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7394"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>자택 스테이션의 경도(십진 도). 동쪽은 양수, 서쪽은 음수입니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7647"/>
@@ -2085,38 +2141,39 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7744"/>
         <source>Invalid frequency: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 주파수: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7746"/>
         <source>Unknown region: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>알 수 없는 지역: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7755"/>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7757"/>
         <source>Unknown mode: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>알 수 없는 모드: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7760"/>
         <source>Invalid dates: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 날짜: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7761"/>
         <source>Some working frequencies were skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>일부 작업 주파수를 건너뛰었습니다</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7762"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%2개 중 %1개 항목을 가져왔습니다. %3개 건너뜀:
+%4</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7769"/>
@@ -2178,7 +2235,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7896"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>추천 주파수를 사용할 수 있습니다. 목록을 초기화하지 않고 추가할 항목을 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7965"/>
@@ -2203,7 +2260,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8642"/>
         <source>PTT test canceled because TX inhibit is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 금지가 활성화되어 PTT 테스트가 취소되었습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8710"/>
@@ -2230,6 +2287,58 @@ Reverted Hamlib will be used after restart</source>
         <source>Not found</source>
         <comment>audio device missing</comment>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2793"/>
+        <source>Allow NBMODES to adjust AGC</source>
+        <translation>NBMODES가 AGC를 조정하도록 허용</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2795"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>위도:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>경도:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>언어 (다시 시작해야 함):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>변경 사항은 WSJT-X를 다시 시작한 후에 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>모든 밴드</translation>
+    </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>전체 검사 보고서와 진단 세부 정보는 이력 소스를 여십시오.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>반복 후 CQ:</translation>
+    </message>
+    <message>
+        <source>QO-100</source>
+        <translation>QO-100</translation>
     </message>
 </context>
 <context>
@@ -2331,7 +2440,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
 </context>
 <context>
@@ -2457,52 +2566,52 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>새 프리픽스</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="449"/>
         <source>New DXCC in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 그룹의 새 DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="450"/>
         <source>New Grid in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 그룹의 새 그리드</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="451"/>
         <source>New Call in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 그룹의 새 호출부호</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="454"/>
         <source>Uncertain decode</source>
-        <translation type="unfinished"></translation>
+        <translation>불확실한 디코딩</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>새 주(State)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 주(State)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 프리픽스</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
@@ -2620,7 +2729,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 내용 항목 무시됨: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2751,12 +2860,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="56"/>
         <source>Cabrillo log for the ARRL EME contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL EME 콘테스트용 Cabrillo 로그</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="71"/>
         <source>Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>로그</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
@@ -2766,42 +2875,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
         <source>Add file…</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 추가…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="79"/>
         <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 ADIF 로그를 추가합니다. 예: 스테이션의 다른 PC의 로그. 읽기만 합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="82"/>
         <source>Add WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 로그 추가</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="83"/>
         <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 자체 ADIF 로그 추가 (%1).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="86"/>
         <source>Only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기만 합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="92"/>
         <source>Contest days</source>
-        <translation type="unfinished"></translation>
+        <translation>콘테스트 날짜</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="100"/>
         <source>No days chosen: nothing to export.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 날짜 없음: 내보낼 것이 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="115"/>
         <source>Leave out QSOs made on the other band group&apos;s weekend</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 밴드 그룹의 주말에 이루어진 QSO를 제외합니다</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
@@ -2811,7 +2920,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
         <source>Missing grids</source>
-        <translation type="unfinished"></translation>
+        <translation>누락된 그리드</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
@@ -2821,32 +2930,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
         <source>Entry</source>
-        <translation type="unfinished"></translation>
+        <translation>항목</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="132"/>
         <source>Single operator</source>
-        <translation type="unfinished"></translation>
+        <translation>단일 운용자</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="133"/>
         <source>Multioperator</source>
-        <translation type="unfinished"></translation>
+        <translation>멀티 오퍼레이터</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="137"/>
         <source>Operators</source>
-        <translation type="unfinished"></translation>
+        <translation>운용자</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>위치</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>ARRL section (US and Canada), else DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL 섹션 (미국 및 캐나다), 그 외 DX</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
@@ -2856,192 +2965,192 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>주소</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="151"/>
         <source>City</source>
-        <translation type="unfinished"></translation>
+        <translation>도시</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="152"/>
         <source>State/Province</source>
-        <translation type="unfinished"></translation>
+        <translation>주/도</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="153"/>
         <source>Postcode</source>
-        <translation type="unfinished"></translation>
+        <translation>우편번호</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="154"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>국가</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation type="unfinished"></translation>
+        <translation>이메일</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>For ARRL&apos;s replies</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL 응답용</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="171"/>
         <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
-        <translation type="unfinished"></translation>
+        <translation>contests.arrl.org/arrlemescoresubmission.php에서 업로드</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="174"/>
         <source>Save…</source>
-        <translation type="unfinished"></translation>
+        <translation>저장…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="177"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="277"/>
         <source>ADIF log for the Cabrillo entry (only read)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo 항목용 ADIF 로그 (읽기 전용)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="278"/>
         <source>ADIF log (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 로그 (*.adi *.adif);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="321"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 읽을 수 없음: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="351"/>
         <source>no QSOs logged yet</source>
-        <translation type="unfinished"></translation>
+        <translation>아직 기록된 QSO 없음</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="356"/>
         <source>cannot read it</source>
-        <translation type="unfinished"></translation>
+        <translation>읽을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="365"/>
         <source>%1 QSOs, %2 on the days</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1개, 해당 날짜에 %2개</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="367"/>
         <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
-        <translation type="unfinished"></translation>
+        <translation>, 사용 가능한 날짜가 없는 항목 %1개 (집계되지 않음)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="382"/>
         <source>No log chosen - add one.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 로그 없음 - 추가하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="391"/>
         <source>WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 로그</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="392"/>
         <source>in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="400"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>제거</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>선택…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1일</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1일</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="440"/>
         <source>(choose the contest days)</source>
-        <translation type="unfinished"></translation>
+        <translation>(콘테스트 날짜를 선택하십시오)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="469"/>
         <source>No log chosen - add one above.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 로그 없음 - 위에서 추가하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call이 비어 있습니다 (설정, 일반).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>My Grid가 비어 있거나 그리드가 아닙니다 (설정, 일반).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
         <source>Choose the contest days first.</source>
-        <translation type="unfinished"></translation>
+        <translation>먼저 콘테스트 날짜를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="477"/>
         <source>Not a Saturday or Sunday: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>토요일 또는 일요일이 아닙니다: %1.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="479"/>
         <source>No EME QSOs on these days, bands and modes.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 날짜, 밴드, 모드에 EME QSO가 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="485"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 밴드 그룹의 주말에 이루어진 QSO %1개 제외됨: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="486"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 밴드 그룹의 주말에 이루어진 QSO %1개 - 확인: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="494"/>
         <source>%1 QSO(s) need a grid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1개에 그리드 필요: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="498"/>
         <source>%1 QSO(s) without a time left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>시간이 없는 QSO %1개 제외됨: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(으)로 기록됨, My Call %2이(가) 아님 - 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에서 기록됨, My Grid %2이(가) 아님 - 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
         <source>Some QSOs have no own grid: cannot be saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>일부 QSO에 자신의 그리드가 없어 저장할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
@@ -3051,129 +3160,129 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>합계</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="541"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>그리드</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="543"/>
         <source>Claimed score %1 x %2 = %3</source>
-        <translation type="unfinished"></translation>
+        <translation>신청 점수 %1 x %2 = %3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="559"/>
         <source>both groups equally</source>
-        <translation type="unfinished"></translation>
+        <translation>두 그룹 동등하게</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="560"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>no QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 없음</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>Weekend %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>주말 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="563"/>
         <source>Weekends: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>주말: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="567"/>
         <source>%1 dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>중복 %1개</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="568"/>
         <source>%1 in two logs</source>
-        <translation type="unfinished"></translation>
+        <translation>두 로그에 %1개</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="569"/>
         <source>%1 satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>위성 %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="570"/>
         <source>%1 not EME (PROP_MODE)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1은(는) EME 아님 (PROP_MODE)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="571"/>
         <source>%1 in unticked modes</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 해제된 모드에 %1개</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="572"/>
         <source>Left out: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>제외됨: %1.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="577"/>
         <source>Dupes (worked before on the band from the same grid): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>중복 (같은 그리드에서 이 밴드에 이전 교신): %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="586"/>
         <source>Also in the logs as operator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>로그에도 운용자로 표시됨: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="604"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>모드</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="617"/>
         <source>untick any that weren&apos;t EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME가 아니었던 것은 선택 해제하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="635"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="665"/>
         <source>logs disagree: %1 or %2</source>
-        <translation type="unfinished"></translation>
+        <translation>로그가 일치하지 않음: %1 또는 %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="670"/>
         <source>%1: already counted - retype if it was another grid</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 이미 집계됨 - 다른 그리드였다면 다시 입력하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="675"/>
         <source>entered</source>
-        <translation type="unfinished"></translation>
+        <translation>입력됨</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="680"/>
         <source>%1 from another QSO - check</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 다른 QSO에서 온 것임 - 확인하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="683"/>
         <source>needed</source>
-        <translation type="unfinished"></translation>
+        <translation>필요함</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="781"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo 로그</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
@@ -3183,33 +3292,34 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1"을(를) 쓸 수 없음: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
         <source>Save Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo 로그 저장</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="811"/>
         <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo 로그 (*.log *.cbr);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="814"/>
         <source>Saved %1 QSOs (claimed score %2) to
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1개 저장됨 (신청 점수 %2), 위치:
+%3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="819"/>
         <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>입력한 그리드 %1개는 Cabrillo 파일에만 반영됩니다: ADIF 로그는 변경되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="821"/>
         <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
-        <translation type="unfinished"></translation>
+        <translation>contests.arrl.org/arrlemescoresubmission.php에서 업로드하십시오.</translation>
     </message>
 </context>
 <context>
@@ -3634,12 +3744,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 합성 JTTY 캡처 구성입니다.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>가속 JTTY 캡처에는 예상 오디오 범위가 필요합니다.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
@@ -3708,17 +3818,17 @@ Error: %2 - %3</source>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치: %1을(를) 열 수 없음: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치: 포트 오류: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치: %1이(가) 입력선을 읽을 수 없습니다: %2</translation>
     </message>
 </context>
 <context>
@@ -4417,118 +4527,118 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
         <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 사용자와 비밀번호는 ASCII 문자 1-16자여야 합니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
         <source>Icom LAN: disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 연결 끊김</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
         <source>Icom LAN: unknown address %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 알 수 없는 주소 %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
         <source>Icom LAN: cannot open UDP sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: UDP 소켓을 열 수 없습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
         <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1에 연결 중, 포트 %2/%3/%4</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
         <source>Icom LAN: %1 - retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - 다시 시도 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="472"/>
         <source>Icom LAN: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
         <source>Icom LAN: %1 - login</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - 로그인</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
         <source>stream closed by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 스트림을 닫았습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
         <source>the radio rejected user or password</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 사용자 또는 비밀번호를 거부했습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
         <source>token renewal rejected</source>
-        <translation type="unfinished"></translation>
+        <translation>토큰 갱신이 거부됨</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
         <source>Icom LAN: %1 - opening CI-V and audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - CI-V 및 오디오 여는 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
         <source>the radio released the streams (another client?)</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 스트림을 해제했습니다 (다른 클라이언트?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
         <source>authentication failed</source>
-        <translation type="unfinished"></translation>
+        <translation>인증 실패</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
         <source>the radio ended the session</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 세션을 종료했습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
         <source>Icom LAN: %1 - radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - 무전기 %2</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
         <source>Icom LAN: connected to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1에 연결됨</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
         <source>Icom LAN: connected to %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1에 연결됨 (%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
         <location filename="../Audio/NbmIcomLan.cpp" line="975"/>
         <source>no answer from the radio (address, port, Network Control ON?)</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 응답 없음 (주소, 포트, Network Control ON?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
         <source>no stream grant (radio busy with another client?)</source>
-        <translation type="unfinished"></translation>
+        <translation>스트림 허가 없음 (무전기가 다른 클라이언트와 사용 중?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
         <source>CI-V/audio streams did not open</source>
-        <translation type="unfinished"></translation>
+        <translation>CI-V/오디오 스트림이 열리지 않았습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
         <source>the radio stopped answering</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 응답을 멈췄습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
         <source>session token expired</source>
-        <translation type="unfinished"></translation>
+        <translation>세션 토큰 만료됨</translation>
     </message>
 </context>
 <context>
@@ -4536,7 +4646,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
         <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 설정 &gt; 무전기 &gt; 네트워크 서버에 무전기 주소를 입력하십시오</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
@@ -4546,32 +4656,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
         <source>Icom LAN: no connection to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1에 연결되지 않음</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
         <source>Icom LAN: the radio is not connected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 무전기가 연결되어 있지 않습니다 (%1)</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
         <source>Icom LAN: the radio did not answer the CI-V command %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 무전기가 CI-V 명령 %1에 응답하지 않았습니다</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
         <source>Icom LAN: unexpected frequency reply %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 예상치 못한 주파수 응답 %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 무전기가 주파수 %1 Hz를 거부했습니다</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: 무전기가 송신을 거부했습니다</translation>
     </message>
 </context>
 <context>
@@ -4579,73 +4689,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>이름 바꾸기...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="21"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>삭제</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="22"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="177"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>기본값 복원</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="25"/>
         <source>JTTY Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 매크로</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="27"/>
         <source>New...</source>
-        <translation type="unfinished"></translation>
+        <translation>새로 만들기...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="28"/>
         <source>Make a new set, starting from a copy of the one shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>표시된 세트의 사본에서 시작하여 새 세트를 만듭니다.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="29"/>
         <source>Put back this built-in set&apos;s original macros.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 기본 제공 세트의 원래 매크로를 복원합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="32"/>
         <source>Macro set:</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로 세트:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>키</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>레이블</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Macro</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="47"/>
         <source>Run: F1 CQ, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>Run: F1 CQ, F2 교환, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="49"/>
         <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;P: F4 내 호출부호, F2 교환, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 보내기 (Tx 상자)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
@@ -4655,7 +4765,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
         <source>Enter sends:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter로 보내기:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
@@ -4665,7 +4775,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <source>New macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>새 매크로 세트</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4676,33 +4786,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
         <source>My set</source>
-        <translation type="unfinished"></translation>
+        <translation>내 세트</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="159"/>
         <source>Rename macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로 세트 이름 바꾸기</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="160"/>
         <source>That name is empty or already in use.</source>
-        <translation type="unfinished"></translation>
+        <translation>이름이 비어 있거나 이미 사용 중입니다.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="168"/>
         <source>Delete macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로 세트 삭제</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로 세트 "%1"을(를) 삭제할까요?</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1"의 모든 매크로를 원래 매크로로 바꿀까요?</translation>
     </message>
 </context>
 <context>
@@ -4733,7 +4843,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>180초 후 시간 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
@@ -4743,7 +4853,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 해제 중에 제출된 요청이 취소 전에 시작되었습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
@@ -4758,7 +4868,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>취소된 JTTY 작업이 완료 알림을 보냈습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
@@ -4788,7 +4898,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>합성 재생이 오래되었거나 유효하지 않은 추가 체크포인트를 전달했습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
@@ -4833,12 +4943,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>긴 메시지 픽스처가 수신 측 디코드 버퍼 폭을 초과합니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>긴 메시지 픽스처 세그먼트의 길이 또는 파형 범위가 유효하지 않습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
@@ -4848,12 +4958,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 송신 표시를 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>합성 JTTY 캡처 범위를 설정할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
@@ -4873,27 +4983,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>끊김 없는 추가가 첫 메시지 안에서 재생 간격을 놓쳤습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>필요한 JTTY 입력, 보내기 버튼 또는 송신 표시를 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>검증된 긴 JTTY 초안이 제출 과정에서 변경되었습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>보내기 버튼이 대기 중인 긴 메시지 텍스트를 노출하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중인 긴 메시지 텍스트가 오디오 시작 전에 송신된 것으로 표시되었습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
@@ -4908,37 +5018,37 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>더 새로운 미전송 초안이 취소 검사 전에 사라졌습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 해제 대기 중에는 새 긴 초안이 유지되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중인 JTTY 텍스트에 대해 Stop Tx를 호출할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 대기 중인 텍스트를 정확히 한 번 취소하지 않아 예상한 Tx 상자가 남았습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 취소된 텍스트를 보낸 것처럼 QSO Frequency 창에 남겼습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>지연된 텍스트를 취소하자 캡처된 오디오 스트림이 다시 시작되었습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>재생 중 송신 표시가 모든 세그먼트를 노출하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
@@ -4973,17 +5083,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중인 송신을 마치자 더 새로운 미전송 초안이 변경되었습니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>세션이 비워진 후에도 보내기 버튼이 대기 중인 텍스트를 보고합니다.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>송신 표시에서 완료된 세그먼트가 누락되었습니다: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
@@ -5030,6 +5140,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5041,7 +5155,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 오디오 또는 디코딩된 텍스트를 기다리다 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
@@ -5056,7 +5170,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링이 겹치거나 예상치 못한 주기를 시작했습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
@@ -5071,7 +5185,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링 완료 ID/횟수 불일치.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
@@ -5081,7 +5195,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링이 거부되었거나 간격이 있거나 주기가 잘못된 블록을 받았습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
@@ -5131,42 +5245,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링 지점 %1의 순서 또는 디코더 소유자가 예상과 다릅니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 하프 심볼 %1이(가) 스케줄링을 위반했습니다: available=%2 captured=%3 published=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 요청에 하프 심볼 %1의 예약된 트리거가 없습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 하프 심볼 %1 요청이 ID, 구성, 스케줄링 또는 오디오 검증에 실패했습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>활성 호출 없이 FT8 스케줄링 출력이 도착했습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 하프 심볼 %1 주기 %2 기준 %3이(가) %4에 없습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 단계 41이 원시 출력, GUI 처리 및 표시를 통해 기준 메시지를 전달하지 못했습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 하프 심볼 41이 뒤 단계의 기준 %1을(를) 예상치 않게 복구했습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
@@ -5211,12 +5325,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링에는 12 kHz 기준 픽스처가 필요합니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링 기준 PCM을 읽을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
@@ -5266,7 +5380,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 주파수 검사 완료를 기다리다 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
@@ -5282,7 +5396,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 스케줄링이 대상 호출당 정확히 한 주기를 완료하지 못했습니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
@@ -5338,7 +5452,7 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>표시된 JTTY 메시지를 찾을 수 없습니다: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
@@ -5373,7 +5487,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ALL.TXT의 SNR, 오디오 주파수 또는 메시지가 수신된 디코딩과 다릅니다.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
@@ -5807,7 +5921,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
@@ -5909,7 +6023,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
         <source>Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
@@ -5919,7 +6033,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
         <source>Sent:</source>
-        <translation type="unfinished"></translation>
+        <translation>보냄:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
@@ -5929,7 +6043,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
         <source>Rcvd:</source>
-        <translation type="unfinished"></translation>
+        <translation>받음:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
@@ -6393,12 +6507,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1673"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 보고하는 범위 밖의 보정 기준을 사용하려면 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation type="unfinished"></translation>
+        <translation>범위 무시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1687"/>
@@ -7376,22 +7490,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3961"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3968"/>
         <source>Shift+F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3975"/>
         <source>Shift+F5</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
@@ -7401,12 +7515,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3989"/>
         <source>Shift+F7</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Shift+F8</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4003"/>
@@ -7491,22 +7605,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4090"/>
         <source>Macro set </source>
-        <translation type="unfinished"></translation>
+        <translation>매크로 세트 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4100"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
-        <translation type="unfinished"></translation>
+        <translation>F1-F8 및 Shift+F1-F8용 매크로 세트를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로, 버튼 레이블 및 매크로 세트를 편집합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4116"/>
         <source>Edit macros...</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로 편집...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
@@ -7516,7 +7630,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
         <source>Enter sends message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter로 메시지 보내기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4177"/>
@@ -7542,7 +7656,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 전송된 프레임 / 현재 메시지에 필요한 전체 프레임.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4248"/>
@@ -8056,7 +8170,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Open the folder containing the ADIF log in use</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 중인 ADIF 로그가 있는 폴더를 엽니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5762"/>
@@ -8913,7 +9027,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="1670"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
         <source>Find CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 설정 찾기...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1746"/>
@@ -8930,33 +9044,33 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1757"/>
         <source>it is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 또는 PTT 포트이기도 합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1765"/>
         <source>Footswitch is closed: release it to arm it</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치가 닫혀 있습니다: 활성화하려면 놓으십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1768"/>
         <location filename="../widgets/mainwindow.cpp" line="14010"/>
         <source>Footswitch released: ready</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 해제됨: 준비됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1777"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 송신이 3분 후 중지되었습니다: 송신하려면 놓았다가 다시 누르십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1782"/>
         <source>Footswitch active again on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에서 풋스위치가 다시 활성화됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1792"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 해제됨: 해당 포트가 CAT 또는 PTT에 필요합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1818"/>
@@ -9011,17 +9125,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2132"/>
         <source>Hide free-text messages</source>
-        <translation type="unfinished"></translation>
+        <translation>자유 텍스트 메시지 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: 자유 텍스트 메시지(CQ 제외)를 숨깁니다. 내 호출부호가 있는 메시지는 항상 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Hide contest messages</source>
-        <translation type="unfinished"></translation>
+        <translation>콘테스트 메시지 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2136"/>
@@ -9031,12 +9145,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2138"/>
         <source>Hide telemetry messages</source>
-        <translation type="unfinished"></translation>
+        <translation>텔레메트리 메시지 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2139"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: 텔레메트리 메시지(16진수 단어 하나)를 숨깁니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2149"/>
@@ -9066,12 +9180,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2173"/>
         <source>Decoder adaptation to the PC on</source>
-        <translation type="unfinished"></translation>
+        <translation>PC에 대한 디코더 적응 켬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2173"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
-        <translation type="unfinished"></translation>
+        <translation>PC에 대한 디코더 적응 끔: 설정이 그대로 적용됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2179"/>
@@ -9096,12 +9210,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2199"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 (PC가 한계에 있을 때만)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2200"/>
         <source>Off: all candidates</source>
-        <translation type="unfinished"></translation>
+        <translation>끔: 모든 후보</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2227"/>
@@ -9121,27 +9235,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Automatic (GPU if suitable)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 (적합하면 GPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Always with the GPU</source>
-        <translation type="unfinished"></translation>
+        <translation>항상 GPU로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Always with the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>항상 CPU로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2274"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 표시에서 MSHV 디코더 및 생성기(LZ2HV)를 사용하는 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2288"/>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
-        <translation type="unfinished"></translation>
+        <translation>EME: Q65 및 JT65 모드 버튼만 표시, 항공기 산란 끔; 다시 클릭하면 되돌아갑니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9161,47 +9275,47 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2387"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 줄에 색상 적용 (CQ, 리포트, RRR, 73)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2389"/>
         <source>Green background</source>
-        <translation type="unfinished"></translation>
+        <translation>초록 배경</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2390"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>취소선</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2391"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>밑줄</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2395"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>노란 밑줄: 나를 복사함 (PSKReporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a thin yellow line</source>
-        <translation type="unfinished"></translation>
+        <translation>   가는 노란 선으로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a thick yellow line (3x)</source>
-        <translation type="unfinished"></translation>
+        <translation>   굵은 노란 선으로 (3배)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a yellow diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>   노란 마름모로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2414"/>
         <source>LoTW mark at the end of the line</source>
-        <translation type="unfinished"></translation>
+        <translation>줄 끝에 LoTW 표시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2652"/>
@@ -9248,7 +9362,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4422"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation type="unfinished"></translation>
+        <translation>설정이 곧 열립니다: 먼저 이번 주기의 디코딩이 시작됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4577"/>
@@ -9322,12 +9436,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5530"/>
         <source>WSPR band-hopping period</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 밴드 호핑 주기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5531"/>
         <source>SWR status</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR 상태</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5532"/>
@@ -9357,7 +9471,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5635"/>
         <source>Tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>튜닝</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5647"/>
@@ -9367,17 +9481,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5649"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 설정된 디지털 모드를 적용하기를 기다리는 중입니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5653"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 모드가 준비되지 않음; Enable Tx 꺼짐</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5653"/>
         <source>Preparing radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 모드 준비 중</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5692"/>
@@ -9392,7 +9506,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5766"/>
         <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
-        <translation type="unfinished"></translation>
+        <translation>보낼 로그의 ADIF 추출본을 원하십니까 (FT8 Activity)?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5913"/>
@@ -9468,14 +9582,14 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="6589"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4W 수동 디코딩은 WAV 파일에서만 사용할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6599"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
-        <translation type="unfinished"></translation>
+        <translation>다시 디코딩할 수 있는 완료된 %1 수신이 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7016"/>
@@ -9495,72 +9609,72 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7060"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>출력 오류 검사에는 유휴 상태의 합성 출력이 필요합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7104"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>오래된 출력 오류가 대화상자를 열었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7109"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>출력 오류 정리가 대화상자보다 먼저 일어나지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7111"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>시간 지정 출력 언더런으로 송신이 중지되었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7117"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>출력 오류를 전달하는 중 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7136"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>출력 오류 알림이 예상 경로를 따르지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7164"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>터미널 출력 오류가 소스 중지를 정확히 한 번 요청하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>중복된 출력 오류가 반복되었거나 PTT 해제를 방해했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7192"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>오래된 출력 오류가 현재 송신에 영향을 주었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7198"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>시간 지정 언더런이 소스 취소를 요청했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7220"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중인 비콘 소스 커밋을 준비할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7228"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>중지된 소스 커밋이 비콘 송신을 시작된 것으로 표시했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7241"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>합성 출력 중지 요청을 비우는 중 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7248"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>합성 PTT 해제 중 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7369"/>
@@ -9572,27 +9686,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7384"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 시작 핸드셰이크를 완료하기 전에 종료되었습니다 (코드 %1).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7388"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 5초 이내에 시작 핸드셰이크를 완료하지 못했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7391"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 호환되지 않거나 예상치 못한 시작 핸드셰이크를 보고했습니다 (버전 %1).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7395"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 공유 메모리 계약을 거부했습니다: %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7399"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 잘못되었거나 순서가 어긋난 시작 핸드셰이크를 보고했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7417"/>
@@ -9674,18 +9788,18 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9902"/>
         <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity: %1은(는) %2 MHz에서 허용되지 않는 모드입니다 (규칙: %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10240"/>
         <location filename="../widgets/mainwindow.cpp" line="10247"/>
         <source> Receiving, Filters On </source>
-        <translation type="unfinished"></translation>
+        <translation> 수신 중, 필터 켜짐 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10243"/>
         <source> Receiving, Filters bypassed </source>
-        <translation type="unfinished"></translation>
+        <translation> 수신 중, 필터 우회됨 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10263"/>
@@ -9709,7 +9823,7 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10589"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 송신이 취소되었습니다. 일부 텍스트는 이미 송신되었을 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10662"/>
@@ -9725,23 +9839,23 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10826"/>
         <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩을 마우스 오른쪽 버튼으로 클릭하면 해당 QSO에만 Tx1 또는 리포트를 선택할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
         <source>Now: QSOs start with Tx1 (locator).</source>
-        <translation type="unfinished"></translation>
+        <translation>현재: QSO는 Tx1(로케이터)로 시작합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10828"/>
         <source>Now: QSOs start with the report (Tx2).</source>
-        <translation type="unfinished"></translation>
+        <translation>현재: QSO는 리포트(Tx2)로 시작합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10837"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8471"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>클릭: 이 메시지를 지금 송신 · 오른쪽 클릭: 다음에 송신할 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10863"/>
@@ -9756,27 +9870,27 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10868"/>
         <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox/Hound 모드에서는 사용할 수 없습니다: 더블클릭이 메시지를 결정합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10870"/>
         <source>Multi Answer is on: the double-click queues the station.</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer 켜짐: 더블클릭하면 국이 대기열에 들어갑니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10875"/>
         <source>Not available in this contest mode: QSOs start with the report.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 콘테스트 모드에서는 사용할 수 없습니다: QSO는 리포트로 시작합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10877"/>
         <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호(복합 또는 비표준)가 있는 Tx1이 필요합니다: 건너뛸 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10879"/>
         <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF 콘테스트 모드에서는 사용할 수 없습니다: QSO는 Tx1로 시작합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11106"/>
@@ -9804,7 +9918,7 @@ checkbox, or choose another station.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11211"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1은(는) 안테나 로브 밖에 있습니다 (안테나 %2°, DX %3°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11629"/>
@@ -9827,12 +9941,12 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11680"/>
         <source>CQ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11680"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) CQ %2을(를) 호출 중: 호출이 내 대륙 대상이 아닙니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11815"/>
@@ -9858,7 +9972,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12701"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1"에 쓸 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12953"/>
@@ -10315,7 +10429,7 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13727"/>
         <source>Erase Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>지우기 실패</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13728"/>
@@ -10330,47 +10444,47 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13953"/>
         <source>Footswitch: no port selected</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치: 선택된 포트 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13959"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치가 시작되지 않음: %1은(는) CAT 또는 PTT 포트이기도 합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13964"/>
         <source>Footswitch active on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에서 풋스위치 활성</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13985"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X가 송신 중일 때는 풋스위치가 무시됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13994"/>
         <source>Foot TX</source>
-        <translation type="unfinished"></translation>
+        <translation>풋 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14190"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9591"/>
         <source>Pwr TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 출력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14190"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2328"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
         <source>Vol TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 볼륨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14204"/>
         <location filename="../widgets/mainwindow.cpp" line="14246"/>
         <source>SWR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14243"/>
@@ -10379,12 +10493,16 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; %1 !!!
+
+송신이 중지되었습니다
+
+안테나를 확인하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14355"/>
         <source>The audio backend stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 백엔드가 중지되었습니다: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14711"/>
@@ -10452,7 +10570,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15906"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 범위 안에 FreqCal 기준이 없습니다 (사용하려면 범위 무시를 선택하십시오).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
@@ -10536,7 +10654,7 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="18117"/>
         <location filename="../widgets/mainwindow.cpp" line="18124"/>
         <source>Hide stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 국 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18104"/>
@@ -10544,22 +10662,22 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="18118"/>
         <location filename="../widgets/mainwindow.cpp" line="18125"/>
         <source>Highlight stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 국 강조</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18133"/>
         <source>Hide stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>오늘 교신한 국 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18134"/>
         <source>Ignore stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>오늘 교신한 국 무시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18135"/>
         <source>Highlight callsigns worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>오늘 교신한 호출부호 강조</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18677"/>
@@ -10596,7 +10714,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19531"/>
         <source>Ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>무시 목록</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19533"/>
@@ -10612,163 +10730,163 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11671"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13913"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>취소</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19564"/>
         <source>Ignore list: %1 callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>무시 목록: 호출부호 %1개</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19579"/>
         <source>CALL3.TXT updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 업데이트됨: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19579"/>
         <source>CALL3.TXT not updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 업데이트되지 않음: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19582"/>
         <source>CALL3.TXT updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 업데이트됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19583"/>
         <source>CALL3.TXT not updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 업데이트되지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19594"/>
         <source>Updating CALL3.TXT...</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 업데이트 중...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19640"/>
         <source>cycles %1, sensitivity %2</source>
-        <translation type="unfinished"></translation>
+        <translation>주기 %1, 감도 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19641"/>
         <source>, candidates %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, 후보 %1%</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19646"/>
         <source>depth %1</source>
-        <translation type="unfinished"></translation>
+        <translation>깊이 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19650"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 사용자 설정으로 복귀 (마지막 디코드 %1 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19651"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 한계 도달 (사용 가능한 %2 s 중 디코드 %1 s): 디코더가 %3(으)로 축소됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19653"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>여유 있음 (디코드 %1 s): 디코더를 %2(으)로 상향</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19684"/>
         <source>enough memory again: everything as before</source>
-        <translation type="unfinished"></translation>
+        <translation>메모리가 다시 충분합니다: 모두 이전과 같습니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19685"/>
         <source>waterfall drawn by the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU로 그려진 워터폴</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19686"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU에서 워터폴 및 단일 스레드 FT8 디코더</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19687"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU에서 워터폴, 단일 스레드 FT8 디코더, G7VRD 일시 중지됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19688"/>
         <source>Free RAM %1 MB: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>여유 RAM %1 MB: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="58"/>
         <source>Not checked yet</source>
-        <translation type="unfinished"></translation>
+        <translation>아직 확인되지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="111"/>
         <source>Automatic updates are only available on Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 업데이트는 Windows에서만 사용할 수 있습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="129"/>
         <source>Test: release list %1 not readable</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트: 릴리스 목록 %1을(를) 읽을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="146"/>
         <source>Checking GitHub…</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub 확인 중…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="169"/>
         <source>The GitHub token is not valid or has expired</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub 토큰이 유효하지 않거나 만료되었습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="170"/>
         <source>GitHub not reachable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub에 연결할 수 없음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="192"/>
         <source>Up to date among public versions; test versions need the GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>공개 버전 중 최신입니다. 테스트 버전은 GitHub 토큰이 필요합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="193"/>
         <source>Up to date (%1), checked at %2</source>
-        <translation type="unfinished"></translation>
+        <translation>최신 상태 (%1), %2에 확인됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="199"/>
         <location filename="../widgets/NbmUpdater.cpp" line="273"/>
         <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>버전 %1 준비됨: 송신 중이 아닐 때 NBMODES가 자동으로 다시 시작됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="206"/>
         <source>Test: version %1 would be downloaded (channel %2)</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트: 버전 %1을(를) 다운로드하게 됩니다 (채널 %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
         <source>Downloading %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 다운로드 중…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="247"/>
         <source>Download of %1 failed: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 다운로드 실패: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="256"/>
         <source>Package %1 discarded: checksum does not match</source>
-        <translation type="unfinished"></translation>
+        <translation>패키지 %1 폐기됨: 체크섬이 일치하지 않습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="265"/>
         <source>Package %1 not valid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>패키지 %1이(가) 유효하지 않음: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
@@ -10778,32 +10896,32 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
         <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
-        <translation type="unfinished"></translation>
+        <translation>버전 %1 준비됨: 다른 NBMODES 창이 닫힐 때까지 대기 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="396"/>
         <source>Cannot write the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>업데이트 스크립트를 쓸 수 없습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="405"/>
         <source>Cannot start the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>업데이트 스크립트를 시작할 수 없습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="430"/>
         <source>Updated from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에서 %2(으)로 업데이트됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="447"/>
         <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(으)로의 업데이트가 두 번 실패했습니다: 다시 시도하지 않습니다 (상세 로그 참조)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="451"/>
         <source>Update to %1 did not complete: retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(으)로의 업데이트가 완료되지 않음: 다시 시도 중</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
@@ -10823,56 +10941,56 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="97"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩을 클릭하면 안테나가 그 방위각으로 향합니다 (Hamlib rotctld). 서버를 여기서 설정하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="102"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터 (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld 주소 (host:port), 로테이터를 끄려면 비워 두십시오:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="105"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터 끔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="112"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 업로드 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>확인</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>실패 — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="129"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>자격 증명 (시스템 키체인)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="134"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인이 없습니다: 자격 증명은 이 세션 동안만 유지됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="137"/>
@@ -10887,7 +11005,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ Logbook API 키:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="149"/>
@@ -10897,22 +11015,22 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 이메일:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="161"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 비밀번호:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="162"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 응용 프로그램 API 키:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="174"/>
@@ -10937,63 +11055,63 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="238"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) %3에서 %2° 방향으로 열림: %4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="253"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>누가 나를 수신하는가 (PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>국가</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>국</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>최대 거리</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>평균 SNR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>방위각</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="270"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="288"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC에 업데이트됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter 대기 중…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="299"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 CAT을 통한 송신(스플릿) 주파수 %1을(를) 받아들이지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="301"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 CAT을 통해 %1에 튜닝할 수 없다고 알려 왔습니다: 주파수가 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="303"/>
@@ -11008,33 +11126,33 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="307"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>또는 무전기가 마지막으로 받아들인 주파수 %1 MHz로 돌아가십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기가 밴드를 받아들이지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="327"/>
         <source>Back to %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz로 복귀</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Retry %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz 재시도</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="330"/>
         <source>Radio settings</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 설정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="63"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="66"/>
         <source>Crossband RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>크로스밴드 RX/TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
@@ -11062,17 +11180,17 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
         <source>Crossband: transmission refused</source>
-        <translation type="unfinished"></translation>
+        <translation>크로스밴드: 송신이 거부됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="197"/>
         <source>Custom pair</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 지정 쌍</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="198"/>
         <source>TX %1 MHz  (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX %1 MHz  (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="206"/>
@@ -11086,13 +11204,15 @@ TX dial sent to the rig: %3 MHz%4%5</source>
         <location filename="../widgets/mainwindow_crossband.cpp" line="210"/>
         <source>
 RX correction: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>
+RX 보정: %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
         <source>
 Split operation is off: transmission refused</source>
-        <translation type="unfinished"></translation>
+        <translation>
+스플릿 운용이 꺼져 있습니다: 송신이 거부되었습니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="366"/>
@@ -11127,7 +11247,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
         <source>Frames: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>프레임: %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
@@ -11137,17 +11257,17 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
         <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
-        <translation type="unfinished"></translation>
+        <translation>지원되지 않는 문자가 대체되었습니다. 보내기 위에 마우스를 올려 텍스트를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="579"/>
         <source>A JTTY segment exceeds the audio queue capacity.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 세그먼트가 오디오 큐 용량을 초과합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="853"/>
         <source>JTTY font size %1 pt</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 글꼴 크기 %1 pt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
@@ -11157,77 +11277,77 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (%1 left)</source>
-        <translation type="unfinished"></translation>
+        <translation>보내기 (%1 남음)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (finishing)</source>
-        <translation type="unfinished"></translation>
+        <translation>보내기 (마무리 중)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="875"/>
         <source>Pending text:</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중인 텍스트:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Diddle</source>
-        <translation type="unfinished"></translation>
+        <translation>Diddle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="909"/>
         <source>Tx → Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx → Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="912"/>
         <source>Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO가 이미 기록되었습니다. 새 DX Call을 입력하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation type="unfinished"></translation>
+        <translation>먼저 DX Call을 입력하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
         <source>JTTY transmission complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 송신 완료.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1145"/>
         <source>The audio backend rejected a JTTY segment.</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 백엔드가 JTTY 세그먼트를 거부했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1193"/>
         <source>The JTTY audio backend timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 오디오 백엔드 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 매크로를 보내기 전에 DX Call을 입력하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 매크로를 보내기 전에 Call next를 입력하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
         <source>%1: empty</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 비어 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
@@ -11282,12 +11402,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1493"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9579"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq · 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1495"/>
         <source>for me and QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>나에게 온 것과 진행 중인 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1514"/>
@@ -11297,17 +11417,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1540"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>제거</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1541"/>
         <source>Go back to the PC clock as it is (correction 0 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 시계를 그대로 사용합니다 (보정 0 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1544"/>
         <source>Hide this warning until the measure changes</source>
-        <translation type="unfinished"></translation>
+        <translation>측정값이 바뀔 때까지 이 경고 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1554"/>
@@ -11317,7 +11437,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1557"/>
         <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>시계가 0.5 s 넘게 어긋나면 제안된 보정을 즉시 적용합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1596"/>
@@ -11327,18 +11447,18 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1600"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity 창을 지웁니다 (디코딩은 ALL.TXT에 남음)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1601"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 주파수 창을 지웁니다 (디코딩은 ALL.TXT에 남음)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1615"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9581"/>
         <source>Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1690"/>
@@ -11349,18 +11469,18 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1767"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC · %2 · %3 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <source>2nd odd</source>
-        <translation type="unfinished"></translation>
+        <translation>2번째 홀수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1714"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC 시간과 T/R 주기: 빨강 = 송신 중, 초록 = 내 송신 주기, 회색 = 수신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
@@ -11371,54 +11491,54 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>UTC time of this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>이 PC의 UTC 시간</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <source>1st even</source>
-        <translation type="unfinished"></translation>
+        <translation>1번째 짝수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1792"/>
         <source>Radio profile</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 프로필</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1795"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
-        <translation type="unfinished"></translation>
+        <translation>저장된 구성 (구성 메뉴): 하나를 선택하면 활성화됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1805"/>
         <source>Instance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>인스턴스: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1822"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11079"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1902"/>
         <source>Enable TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 활성화</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1903"/>
         <source>Halt TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Halt TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1904"/>
         <source>Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>모니터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1942"/>
         <source>Tune duration</source>
-        <translation type="unfinished"></translation>
+        <translation>튜닝 시간</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1951"/>
@@ -11449,39 +11569,39 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2136"/>
         <source>button</source>
-        <translation type="unfinished"></translation>
+        <translation>버튼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2140"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+ 옵션</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2178"/>
         <source>Watchdog TX</source>
-        <translation type="unfinished"></translation>
+        <translation>워치독 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2182"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 분</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2183"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>끔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2185"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 워치독: 운용자 활동 없이 이 시간(분)이 지나면 송신을 중지합니다 (0 = 끔)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2257"/>
         <source>Vol RX</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 볼륨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2268"/>
@@ -11493,13 +11613,13 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2270"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 볼륨(dB): 값을 입력하거나 슬라이더를 사용하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2291"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12126"/>
         <source>AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2298"/>
@@ -11509,17 +11629,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2302"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 감쇠(dB): 값을 입력하거나 슬라이더를 사용하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2340"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 감쇠(dB): 값을 입력하거나 슬라이더를 사용하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation type="unfinished"></translation>
+        <translation>노이즈 블랭커 NB2 (사용 및 미사용)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2566"/>
@@ -11529,7 +11649,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2583"/>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>드리프트 복구 (144 MHz부터)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
@@ -11545,33 +11665,33 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
         <source>AP history</source>
-        <translation type="unfinished"></translation>
+        <translation>AP 이력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2623"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: 이미 수신한 호출부호를 이용한 사전 디코딩 (JTDX 힌트 디코딩).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2635"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>깊이</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2656"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10119"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity의 DXCC, 그리드 및 대륙 필터 (걸러진 줄은 ALL.TXT에 남습니다)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2663"/>
         <source>Filters…</source>
-        <translation type="unfinished"></translation>
+        <translation>필터…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2664"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>대륙, 교신 상태 및 목록별로 국을 숨기거나 무시하거나 강조합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2672"/>
@@ -11589,12 +11709,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2682"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10064"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
-        <translation type="unfinished"></translation>
+        <translation>이 밴드에서 이미 교신한 국을 숨깁니다 (필터 창의 같은 옵션).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2689"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation type="unfinished"></translation>
+        <translation>교신 = 전체 밴드 그룹 (HF / VHF 이상)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2691"/>
@@ -11611,7 +11731,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2713"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 및 교신한 로케이터와 DXCC 엔티티 지도</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
@@ -11621,139 +11741,139 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2759"/>
         <source>Decode ▾</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩 ▾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2760"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 중인 디코더와 CPU 부하; 실행할 디코더를 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2808"/>
         <source>Depth (only one)</source>
-        <translation type="unfinished"></translation>
+        <translation>깊이 (하나만)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2817"/>
         <source>quick decode</source>
-        <translation type="unfinished"></translation>
+        <translation>빠른 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2819"/>
         <source>more passes and AP</source>
-        <translation type="unfinished"></translation>
+        <translation>더 많은 패스와 AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
         <source>False decode filter</source>
-        <translation type="unfinished"></translation>
+        <translation>오디코딩 필터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX 규칙: 버려진 항목은 ALL.TXT에 표시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
         <source>callsigns heard recently</source>
-        <translation type="unfinished"></translation>
+        <translation>최근 수신한 호출부호</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2828"/>
         <source>coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 버전에서 제공됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
         <source>SD decoder (MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>SD 디코더 (MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
         <source>FT8, in the QSO with the DX · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, DX와의 QSO 중 · 항상 켜짐</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2832"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2834"/>
         <source>always on</source>
-        <translation type="unfinished"></translation>
+        <translation>항상 켜짐</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>superldpc + OSD (Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc + OSD (Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2, OSD 차수 0–3 · 항상 켜짐</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
         <source>Double noise blanker</source>
-        <translation type="unfinished"></translation>
+        <translation>이중 노이즈 블랭커</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
         <source>decode with and without NB, then merge</source>
-        <translation type="unfinished"></translation>
+        <translation>NB 사용 및 미사용으로 디코딩한 뒤 병합</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2836"/>
         <source>Drift recovery (MadModem)</source>
-        <translation type="unfinished"></translation>
+        <translation>드리프트 복구 (MadModem)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2842"/>
         <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz 이상 · 최대 ±%1 Hz/s · 2차 디처프</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
         <source>Multiple FTOL Q65</source>
-        <translation type="unfinished"></translation>
+        <translation>다중 FTOL Q65</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
         <source>narrow windows: 4 (1–8)</source>
-        <translation type="unfinished"></translation>
+        <translation>좁은 창: 4 (1–8)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
         <source>Dual listening SDR + radio</source>
-        <translation type="unfinished"></translation>
+        <translation>이중 청취 SDR + 무전기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
         <source>doubles the load</source>
-        <translation type="unfinished"></translation>
+        <translation>부하가 두 배가 됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2864"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ 켬 · ☐ 끔 · ▮ CPU 부하: 위쪽이 가장 가볍고 아래쪽이 가장 무겁습니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2885"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Q65 Pile-up</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2895"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer 옵션</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2905"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation type="unfinished"></translation>
+        <translation>#  Freq  Call    Loc   El  Age</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: QSO 중인 국(▶)과 대기열의 Hound를 순서대로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2936"/>
@@ -11763,7 +11883,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2984"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
-        <translation type="unfinished"></translation>
+        <translation>클릭: Tx3으로 응답 (R + 로케이터) · Ctrl+클릭: 목록에서 제거 · # = 나를 복사함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2992"/>
@@ -11774,7 +11894,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3007"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>상태</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3021"/>
@@ -11785,33 +11905,33 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3051"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11088"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3052"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3053"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9383"/>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>출력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
         <source>Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3055"/>
         <source>Last TX</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3056"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>도플러</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3057"/>
@@ -11821,7 +11941,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3058"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
@@ -11838,17 +11958,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>Activity 점수판을 지웁니다 (QSO 및 멀티플라이어)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 국 표시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 전용, 필터, 교신국 숨기기 필터를 꺼서 모든 국이 표시되고 집계되게 합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3181"/>
@@ -11858,7 +11978,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3183"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 및 모드 알약의 위치 선택: 위쪽 가장자리 또는 오른쪽 가장자리 (동시 불가)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3194"/>
@@ -11869,39 +11989,39 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3203"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>자동</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3204"/>
         <source>Band activity full height</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity 전체 높이</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3205"/>
         <source>Classic</source>
-        <translation type="unfinished"></translation>
+        <translation>클래식</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3253"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9479"/>
         <source>Legend:</source>
-        <translation type="unfinished"></translation>
+        <translation>범례:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3254"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9489"/>
         <source>● LoTW user</source>
-        <translation type="unfinished"></translation>
+        <translation>● LoTW 사용자</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3257"/>
         <source>calls you</source>
-        <translation type="unfinished"></translation>
+        <translation>나를 호출함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3258"/>
         <source>your QSO partner</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 상대</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3262"/>
@@ -11911,32 +12031,32 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3266"/>
         <source>d recovered with drift</source>
-        <translation type="unfinished"></translation>
+        <translation>드리프트로 복구된 d</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
         <source>S only from the SDR (dual listening)</source>
-        <translation type="unfinished"></translation>
+        <translation>S는 SDR에서만 (이중 청취)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3268"/>
         <source>AP2 = a priori</source>
-        <translation type="unfinished"></translation>
+        <translation>AP2 = 사전 정보</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3269"/>
         <source># = has copied you (Pile-up)</source>
-        <translation type="unfinished"></translation>
+        <translation># = 나를 복사함 (Pile-up)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3270"/>
         <source>L = late (3rd FT8 decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>L = 늦음 (세 번째 FT8 디코딩)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3302"/>
         <source>⚑ Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>⚑ 문제 신고</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3303"/>
@@ -11946,32 +12066,32 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3314"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 PC의 UTC 시간과 NTP 서버와의 오프셋 (오른쪽 클릭: 서버 선택)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
         <source>NTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP 서버</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
         <source>NTP server to compare the PC clock with:</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 시계와 비교할 NTP 서버:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3348"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 대비 PC 시계 오프셋: %2 s (양수 = PC가 빠름). FT8은 ±0.5 s 이내여야 합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
         <source>NTP server %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP 서버 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
         <source>waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3385"/>
@@ -12001,7 +12121,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3447"/>
         <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
-        <translation type="unfinished"></translation>
+        <translation>서로 다른 밴드로 수신 및 송신: QO-100, RS-44, 160 m 아시아 스플릿 또는 사용자 지정 쌍.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3461"/>
@@ -12023,12 +12143,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3509"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
-        <translation type="unfinished"></translation>
+        <translation>포트 %1은(는) 이미 사용 중입니다 (다른 rigctld가 실행 중입니까?)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
         <source>rigctld server</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld 서버</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3527"/>
@@ -12045,12 +12165,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3553"/>
         <source>Port %1 is already in use</source>
-        <translation type="unfinished"></translation>
+        <translation>포트 %1은(는) 이미 사용 중입니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
         <source>TCI server</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 서버</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3616"/>
@@ -12065,12 +12185,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3621"/>
         <source>Complete automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>전체 자동 테스트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3622"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트는 몇 분간 단독으로 실행되며 절대 송신하지 않습니다. Enable Tx가 꺼집니다. 시작할까요?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3627"/>
@@ -12138,22 +12258,22 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3877"/>
         <source>Automatic (WSJT-X + MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 (WSJT-X + MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
         <source>WSJT-X + MSHV (double decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X + MSHV (이중 디코딩)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3879"/>
         <source>WSJT-X only</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>MSHV only</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3896"/>
@@ -12188,7 +12308,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3959"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
-        <translation type="unfinished"></translation>
+        <translation>내 CQ 이후 나를 호출하는 국을 CQ 없이 차례로 응답합니다 (MSHV 프로토콜)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3962"/>
@@ -12213,7 +12333,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4061"/>
         <source>Wanted and DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted 및 DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
@@ -12223,12 +12343,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4071"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4076"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
@@ -12288,7 +12408,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
         <source>Log upload %1</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 업로드 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4172"/>
@@ -12330,82 +12450,82 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4433"/>
         <source>Message 1: his call, my call and my locator</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 1: 상대 호출부호, 내 호출부호, 내 로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4434"/>
         <source>Message 2: report</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 2: 리포트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4435"/>
         <source>Message 3: R plus report</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 3: R + 리포트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4436"/>
         <source>Message 4: RRR or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 4: RRR 또는 RR73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4437"/>
         <source>Message 6: CQ (click the text to edit it)</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 6: CQ (텍스트를 클릭하여 편집)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4438"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>노이즈 블랭커: 제거할 임펄스의 비율 (0 = 끔)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4439"/>
         <source>Serial number sent in contests</source>
-        <translation type="unfinished"></translation>
+        <translation>콘테스트에서 보내는 일련번호</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4440"/>
         <source>Lowest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 검색하는 가장 낮은 오디오 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
         <source>Highest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더가 검색하는 가장 높은 오디오 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4442"/>
         <source>Also answer stations already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>이미 교신한 국에도 응답</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4443"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>내 호출부호가 포함된 디코딩을 Band activity에 표시하지 않습니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4444"/>
         <source>Show or hide the menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>메뉴 표시줄 표시 또는 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4445"/>
         <source>Transmission sequence among the stations (round robin)</source>
-        <translation type="unfinished"></translation>
+        <translation>국 간 송신 순서 (라운드 로빈)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4446"/>
         <source>WSPR transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 송신 오디오 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4448"/>
         <source>Superfox: choose this slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Superfox: 이 슬롯 선택</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4578"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>메테오 스캐터 모드: AGC 끔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4579"/>
@@ -12417,22 +12537,22 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>Turn AGC off via CAT (also next times)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT으로 AGC 끄기 (다음에도)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>다시 표시하지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4605"/>
         <source>RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4606"/>
         <source>RX frequency · %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 주파수 · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4670"/>
@@ -12444,120 +12564,120 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4682"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation type="unfinished"></translation>
+        <translation>RX %1 · TX %2 MHz · 무전기에서 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>다중 FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Fox · Hounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox · Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Queues and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>대기열 및 목록</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
         <source>Fox: no Hound in the queue yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: 대기열에 아직 Hound 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
         <source>Q65 Pile-up: callers appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up: 호출하는 국이 여기에 표시됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결되지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4743"/>
         <source>reconnecting: attempt %1, next in %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>다시 연결 중: %1번째 시도, 다음은 %2 s 후</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4744"/>
         <source>reconnecting: attempt %1</source>
-        <translation type="unfinished"></translation>
+        <translation>다시 연결 중: %1번째 시도</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4745"/>
         <source>CAT lost %1 s ago: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT이 %1 s 전에 끊김: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4752"/>
         <source>delay %1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>지연 %1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4759"/>
         <source>PSK %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>켬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
         <source>%L1 users</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 %L1명</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
         <source>not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>불러오지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4768"/>
         <source>last OK %1</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막 정상 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4771"/>
         <source>Reconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>다시 연결</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4773"/>
         <source>PSK Reporter %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
         <source>updated (%1 users)</source>
-        <translation type="unfinished"></translation>
+        <translation>업데이트됨 (사용자 %1명)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4783"/>
         <source>Astro window open</source>
-        <translation type="unfinished"></translation>
+        <translation>천문 창 열림</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4796"/>
         <source>CAT: missing replies</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT: 응답 누락</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4798"/>
@@ -12572,22 +12692,22 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4821"/>
         <source>the SDR</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4822"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기의 TCI 오디오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4823"/>
         <source>sound card «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4824"/>
         <source>none chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 안 함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4829"/>
@@ -12598,19 +12718,19 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4830"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="19"/>
         <source>NBMODES restarts the sound card by itself every 5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES가 5 s마다 사운드 카드를 자동으로 다시 시작합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4831"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4838"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4926"/>
         <source>No receive audio</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 오디오 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4863"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES가 5 s마다 자동으로 다시 연결합니다. 다시 활성화할 때까지 송신은 꺼진 상태로 유지됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
@@ -12627,23 +12747,23 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4949"/>
         <source>restarting the sound card: attempt %1, next in %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드를 다시 시작하는 중: %1번째 시도, 다음은 %2 s 후</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4950"/>
         <source>restarting the sound card</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드를 다시 시작하는 중</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5177"/>
         <source>Network: %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크: %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5219"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7977"/>
         <source>close</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5314"/>
@@ -12787,127 +12907,127 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5905"/>
         <source>Spot</source>
-        <translation type="unfinished"></translation>
+        <translation>스팟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5907"/>
         <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩을 PSK Reporter로 보냅니다 (설정의 같은 상자)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5923"/>
         <source>Tx frequency = Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx 주파수 = Rx 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5924"/>
         <source>Rx frequency = Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx 주파수 = Tx 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
         <source>DT </source>
-        <translation type="unfinished"></translation>
+        <translation>DT </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5943"/>
         <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT와 TX 오디오 시작 사이의 지연 (설정과 같은 값)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5964"/>
         <source>Wanted</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6052"/>
         <source>Clr</source>
-        <translation type="unfinished"></translation>
+        <translation>지움</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6053"/>
         <source>Empty this list</source>
-        <translation type="unfinished"></translation>
+        <translation>이 목록 비우기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6062"/>
         <source>List switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>목록 켜짐</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
         <source>callsigns:</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
         <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 호출부호나 단어가 있는 메시지를 숨깁니다 (필터 › 키워드 › 숨기기)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
         <source>grids:</source>
-        <translation type="unfinished"></translation>
+        <translation>그리드:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
         <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 그리드를 숨깁니다. 예: JN*, KN05 (필터 › 그리드 › 숨기기, 필터 켬 상태)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
         <source>countries:</source>
-        <translation type="unfinished"></translation>
+        <translation>국가:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
         <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 국가들을 숨깁니다. 예: Italy, OH, SP (필터 › DXCC › 숨기기, 필터 켬 상태)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6127"/>
         <source>AGCc</source>
-        <translation type="unfinished"></translation>
+        <translation>AGCc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
         <source>Clear DX</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 지우기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
         <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 호출부호, 그리드, 리포트를 비웁니다: QSO가 처음부터 다시 시작됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6156"/>
         <source>SkipTx1</source>
-        <translation type="unfinished"></translation>
+        <translation>SkipTx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6158"/>
         <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx 1 없이 Tx 2에서 QSO를 시작합니다 (Tx 1 더블클릭과 동일)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6213"/>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>우회</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
         <source>1 QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 1개</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
         <source>Switch TX off after sending 73 (the same box as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>73을 보낸 후 TX를 끕니다 (설정의 같은 상자)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
         <source>Ans. B4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ans. B4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
@@ -13009,7 +13129,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7200"/>
         <source>Spectrum · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>스펙트럼 · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7340"/>
@@ -13045,27 +13165,27 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7916"/>
         <source>not available in WSPR</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR에서는 사용할 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7917"/>
         <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR에서는 명령 카드에 Tx 메시지가 없습니다: 기존 방식이 사용됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7933"/>
         <source>does not fit: %1 px of width and %2 px of height missing</source>
-        <translation type="unfinished"></translation>
+        <translation>맞지 않음: 너비 %1 px, 높이 %2 px 부족</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7934"/>
         <source>does not fit: %1 px of width missing</source>
-        <translation type="unfinished"></translation>
+        <translation>맞지 않음: 너비 %1 px 부족</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7935"/>
         <source>does not fit: %1 px of height missing</source>
-        <translation type="unfinished"></translation>
+        <translation>맞지 않음: 높이 %1 px 부족</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7941"/>
@@ -13133,17 +13253,17 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8446"/>
         <source>Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8488"/>
         <source>Generate standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>표준 메시지 생성</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8605"/>
         <source>Standard settings</source>
-        <translation type="unfinished"></translation>
+        <translation>표준 설정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8606"/>
@@ -13153,12 +13273,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8761"/>
         <source>too low: raise the receiver or sound card level</source>
-        <translation type="unfinished"></translation>
+        <translation>너무 낮음: 수신기 또는 사운드 카드 레벨을 올리십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8762"/>
         <source>low: a little more level would help</source>
-        <translation type="unfinished"></translation>
+        <translation>낮음: 레벨을 조금 올리면 도움이 됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8763"/>
@@ -13170,17 +13290,17 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8764"/>
         <source>high: lower it a little</source>
-        <translation type="unfinished"></translation>
+        <translation>높음: 조금 낮추십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8765"/>
         <source>too high: overload, lower the level</source>
-        <translation type="unfinished"></translation>
+        <translation>너무 높음: 과부하, 레벨을 낮추십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8792"/>
         <source>CALL3.TXT not found</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT를 찾을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8809"/>
@@ -13196,174 +13316,176 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8868"/>
         <source>Worked before since %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC 이후의 교신 이력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
         <source>LoTW user list: update started</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 사용자 목록: 업데이트 시작됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
         <source>LoTW user list: already up to date</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 사용자 목록: 이미 최신입니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8874"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: 업데이트 시작됨 (완료되면 별도 요약 표시)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8878"/>
         <source>G7VRD lookup of missing locators: on</source>
-        <translation type="unfinished"></translation>
+        <translation>G7VRD 누락 로케이터 조회: 켬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8880"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation type="unfinished"></translation>
+        <translation>클러스터의 정정: DX 클러스터 창(rc4)과 함께 제공됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8882"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
-        <translation type="unfinished"></translation>
+        <translation>이중 슬롯 및 SMSG: 끔 (Multi Answer, rc5와 함께 제공됨)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8930"/>
         <source>writable folder %1</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기 가능한 폴더 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8931"/>
         <source>folder not writable %1</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더에 쓸 수 없음 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8936"/>
         <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT가 없습니다 (File › Lists and databases에서 다운로드하십시오)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8947"/>
         <source>decoder present: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더 있음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8948"/>
         <source>decoder not found or not executable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더를 찾을 수 없거나 실행할 수 없음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8958"/>
         <source>%1: TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: TCI 오디오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8961"/>
         <source>%1: no sound card chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 선택된 사운드 카드 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8968"/>
         <source>%1: «%2» is not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2»이(가) 연결되어 있지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8969"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2»은(는) 48 kHz 16비트를 지원하지 않습니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8970"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» 48 kHz 16비트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8984"/>
         <source>no radio chosen (CAT)</source>
-        <translation type="unfinished"></translation>
+        <translation>선택된 무전기 없음 (CAT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8985"/>
         <source>radio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8991"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>인수 테스트: OK %1, 경고 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8998"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+자세한 내용은 상세 로그(COLLAUDO 줄)에 있습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9005"/>
         <source>network: %1 reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크: %1에 연결 가능</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9006"/>
         <source>network: %1 not resolved (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크: %1을(를) 확인할 수 없음 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9020"/>
         <source>QLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog 데이터베이스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9021"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 데이터베이스 (*.db *.sqlite);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9025"/>
         <source>Log4OM 2 database</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 2 데이터베이스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9026"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 데이터베이스 (*.SQLite *.sqlite *.db);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9030"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog 데이터베이스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9031"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog 데이터베이스 (*.dat *.db *.sqlite);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9035"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>PyQSO 데이터베이스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9036"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 데이터베이스 (*.db *.sqlite *.pyqso);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9040"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 로그북</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9041"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 데이터베이스 (*.db *.sqlite *.dat);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9049"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9050"/>
@@ -13373,25 +13495,26 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9058"/>
         <source>ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 파일</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9059"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9068"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9073"/>
         <source>QSO import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
         <source>Import failed:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>가져오기 실패:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9074"/>
@@ -13407,62 +13530,62 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9077"/>
         <source>already in the NBMODES log, not written again: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>이미 NBMODES 로그에 있어 다시 쓰지 않음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호 및 로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>일반 탭에서 호출부호와 Maidenhead 로케이터를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>입력 및 출력 사운드 카드와 샘플 레이트를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 및 CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 모델, CAT 포트 및 PTT 방식을 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 및 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>작업 주파수와 사용하는 밴드를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>고급 (선택 사항)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 사항: 고급 옵션 — 특수 운용 활동, 디코딩 및 워터폴.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>내 로그 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
@@ -13472,32 +13595,32 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9101"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>안내식 재구성 — %2단계 중 %1단계</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 열기…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 가져오기…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9105"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>뒤로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9106"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>마침</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9144"/>
         <source>Welcome to NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM에 오신 것을 환영합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9146"/>
@@ -13507,17 +13630,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9150"/>
         <source>Import from QLog</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog에서 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9151"/>
         <source>Import from Log4OM</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM에서 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9152"/>
         <source>Import from ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 파일에서 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9166"/>
@@ -13527,7 +13650,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9170"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHV에서 설정 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9186"/>
@@ -13537,27 +13660,27 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9191"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>그런 다음 일반 설정을 완료하십시오: 호출부호, 로케이터, 무전기(CAT) 및 오디오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9195"/>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 열기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9196"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>나중에</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9262"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>누가 나를 복사했는가 (WSPRnet) · 지난 2시간</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9265"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · 수신기 · 로케이터 · SNR · km · Az · Drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9274"/>
@@ -13567,28 +13690,28 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9282"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>  (아직 없음: 첫 송신 후에 목록이 도착합니다)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9292"/>
         <source>WSPR cycle · 2 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 주기 · 2분</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9323"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9352"/>
         <source>Transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>송신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9375"/>
         <source>TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9396"/>
         <source>Upload spots to WSPRnet</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPRnet에 스팟 업로드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9397"/>
@@ -13598,27 +13721,27 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9398"/>
         <source>Hide my own decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>내 디코딩 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9418"/>
         <source>UTC times</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC 시간</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9425"/>
         <source>Band hopping active</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 호핑 활성</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9447"/>
         <source>Transmit next cycle</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 주기에 송신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9457"/>
         <source>level</source>
-        <translation type="unfinished"></translation>
+        <translation>레벨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9485"/>
@@ -13626,7 +13749,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="179"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="307"/>
         <source>new grid</source>
-        <translation type="unfinished"></translation>
+        <translation>새 그리드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9486"/>
@@ -13635,18 +13758,18 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="177"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="305"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>새 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9487"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9818"/>
         <source>distance record</source>
-        <translation type="unfinished"></translation>
+        <translation>최장 거리 기록</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9488"/>
         <source>already received (struck)</source>
-        <translation type="unfinished"></translation>
+        <translation>이미 수신함 (취소선)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9499"/>
@@ -13656,167 +13779,167 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9578"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9589"/>
         <source>WSPR spots · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 스팟 · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
         <source>transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>송신 중</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
         <source>receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 중</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
         <source>decode at 1:54</source>
-        <translation type="unfinished"></translation>
+        <translation>1:54에 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9627"/>
         <source>next TX planned %1</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 TX 예정 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9630"/>
         <source>no transmission (0 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>송신 없음 (0 %)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9631"/>
         <source> · never two TX in a row</source>
-        <translation type="unfinished"></translation>
+        <translation> · 연속 두 번 TX 안 함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>유형 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>types 1 and 3</source>
-        <translation type="unfinished"></translation>
+        <translation>유형 1 및 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>유형 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9660"/>
         <source>in %1: at the radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에서: 무전기에서 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>night</source>
-        <translation type="unfinished"></translation>
+        <translation>밤</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>dawn</source>
-        <translation type="unfinished"></translation>
+        <translation>새벽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>day</source>
-        <translation type="unfinished"></translation>
+        <translation>일</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>dusk</source>
-        <translation type="unfinished"></translation>
+        <translation>황혼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9701"/>
         <source>%1 in the period: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>주기 내 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9717"/>
         <source>now: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>현재: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9743"/>
         <source>  nobody yet in the last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>  지난 2시간 동안 아무도 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
         <source>Receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>수신기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9758"/>
         <source>   farthest today</source>
-        <translation type="unfinished"></translation>
+        <translation>   오늘 가장 먼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9774"/>
         <source>%1 (your TX, %2 dBm)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (내 TX, %2 dBm)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9930"/>
         <source>Real frequency %1</source>
-        <translation type="unfinished"></translation>
+        <translation>실제 주파수 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9931"/>
         <source> (radio %1 + transverter)</source>
-        <translation type="unfinished"></translation>
+        <translation> (무전기 %1 + 트랜스버터)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9934"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9936"/>
         <source>Transmission outside the band limits</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 한계 밖의 송신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9940"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 한계 설정: %2 – %3 («한계 정정»으로 수정 가능)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9942"/>
         <source>It is only a warning: you decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>경고일 뿐입니다: 직접 결정하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9948"/>
         <source>Transmit anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>그래도 송신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9949"/>
         <source>Correct limits</source>
-        <translation type="unfinished"></translation>
+        <translation>한계 정정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9969"/>
         <source>TX limits for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 TX 한계</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Lower limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>하한 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9975"/>
         <source>Upper limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>상한 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10077"/>
@@ -13832,47 +13955,47 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10099"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10107"/>
         <source>Filters: DXCC, grids, continents</source>
-        <translation type="unfinished"></translation>
+        <translation>필터: DXCC, 그리드, 대륙</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10115"/>
         <source>Filters on</source>
-        <translation type="unfinished"></translation>
+        <translation>필터 켬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10134"/>
         <source>Applies to</source>
-        <translation type="unfinished"></translation>
+        <translation>적용 대상</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10145"/>
         <source>decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10146"/>
         <source>cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>클러스터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10147"/>
         <source>Wait and Pounce</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10148"/>
         <source>sound alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>알림음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10149"/>
         <source>only new (band)</source>
-        <translation type="unfinished"></translation>
+        <translation>새 항목만 (밴드)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10154"/>
         <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>W&amp;&amp;P 및 CQ에만 해당: First (모두 표시됨)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10156"/>
@@ -13882,17 +14005,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10165"/>
         <source>Worked:</source>
-        <translation type="unfinished"></translation>
+        <translation>교신:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10186"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>대륙</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10206"/>
         <source>hide my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>내 대륙 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10207"/>
@@ -13903,43 +14026,43 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10230"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10268"/>
         <source>show only</source>
-        <translation type="unfinished"></translation>
+        <translation>이것만 표시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10232"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10266"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>숨김</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>e.g. Italy, OH, SP</source>
-        <translation type="unfinished"></translation>
+        <translation>예: Italy, OH, SP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>그리드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>e.g. JN*, KN05, JO6*</source>
-        <translation type="unfinished"></translation>
+        <translation>예: JN*, KN05, JO6*</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10247"/>
         <source>Keywords (callsign or words of the message)</source>
-        <translation type="unfinished"></translation>
+        <translation>키워드 (호출부호 또는 메시지의 단어)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10258"/>
         <source>words separated by commas, e.g. TEST, /QRP</source>
-        <translation type="unfinished"></translation>
+        <translation>쉼표로 구분된 단어. 예: TEST, /QRP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10267"/>
@@ -13954,7 +14077,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10270"/>
         <source>always pass</source>
-        <translation type="unfinished"></translation>
+        <translation>항상 통과</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
@@ -13964,7 +14087,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10272"/>
         <source>look only at the callsign of the calling station</source>
-        <translation type="unfinished"></translation>
+        <translation>호출하는 국의 호출부호만 봅니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10274"/>
@@ -13974,89 +14097,89 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
         <source>Worked and ignored stations</source>
-        <translation type="unfinished"></translation>
+        <translation>교신 및 무시한 국</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10353"/>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
         <source>not on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW에 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10311"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10354"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>강조</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10312"/>
         <source>whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>허용 목록</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>오늘 교신</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>무시 목록</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10324"/>
         <source>Hide messages</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10325"/>
         <source>free text</source>
-        <translation type="unfinished"></translation>
+        <translation>자유 텍스트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10326"/>
         <source>contest</source>
-        <translation type="unfinished"></translation>
+        <translation>콘테스트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10327"/>
         <source>telemetry</source>
-        <translation type="unfinished"></translation>
+        <translation>텔레메트리</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10331"/>
         <source>worked today also counts for yesterday (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>오늘 교신은 어제(UTC)에도 해당됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10333"/>
         <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>«오늘 교신» 숨기기, 무시 및 강조는 오늘과 어제(UTC)에 교신한 국을 사용합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10340"/>
         <source>Territories</source>
-        <translation type="unfinished"></translation>
+        <translation>지역</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10362"/>
         <source>Territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>지역 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10366"/>
         <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC 목록의 국가 이름(또는 일부). 예: Italy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10375"/>
@@ -14086,119 +14209,119 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10605"/>
         <source>DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 클러스터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10609"/>
         <source>DX cluster (separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 클러스터 (별도 창)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 끊김</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10626"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10646"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13851"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>모드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10649"/>
         <source>only new grids/DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>새 그리드/DXCC만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10657"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>코멘트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10683"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>클릭 = QSY 및 DX 호출부호 · 더블클릭 = QSY 및 호출 · 줄 색상은 디코딩과 동일 (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10687"/>
         <source>Manual spot…</source>
-        <translation type="unfinished"></translation>
+        <translation>수동 스팟…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10688"/>
         <source>Cluster command…</source>
-        <translation type="unfinished"></translation>
+        <translation>클러스터 명령…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 해제</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>연결</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10691"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13816"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
         <source>Cluster command</source>
-        <translation type="unfinished"></translation>
+        <translation>클러스터 명령</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
         <source>Command (e.g. sh/dx 20):</source>
-        <translation type="unfinished"></translation>
+        <translation>명령 (예: sh/dx 20):</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10782"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10784"/>
         <source>DX cluster: settings</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 클러스터: 설정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10795"/>
         <source>host:port, e.g. dxspider.example:7300</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port, 예: dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10796"/>
         <source>Add server…</source>
-        <translation type="unfinished"></translation>
+        <translation>서버 추가…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
         <source>Add server</source>
-        <translation type="unfinished"></translation>
+        <translation>서버 추가</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10836"/>
         <source>host:port</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10802"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14213"/>
         <source>Server</source>
-        <translation type="unfinished"></translation>
+        <translation>서버</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10813"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인에만 저장되며 설정 파일에는 절대 저장되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10814"/>
@@ -14208,38 +14331,38 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
         <source>in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인에</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
         <source>this session only (not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 세션에서만 (저장되지 않음)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10821"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14217"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>비밀번호</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10826"/>
         <source>Startup commands</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 명령</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10829"/>
         <source>automatic reconnection</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 재연결</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10833"/>
         <source>backup server if the first does not answer</source>
-        <translation type="unfinished"></translation>
+        <translation>첫 서버가 응답하지 않을 때의 백업 서버</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10841"/>
         <source>Enable DXSummit spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit 스팟 사용</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10843"/>
@@ -14249,42 +14372,42 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10850"/>
         <source>Test connection</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 테스트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10862"/>
         <source>testing…</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트 중…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
         <source>✓ %1 answers</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ 응답 %1개</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
         <source>✗ %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
         <source>Spot to DXSummit</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit로 스팟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
         <source>Spot to DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 클러스터로 스팟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10946"/>
         <source>add the signal (%1 dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>신호 추가 (%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
         <source>dxsummit.fi · as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>dxsummit.fi · %1(으)로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
@@ -14293,210 +14416,210 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
         <source>not set</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 안 됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10956"/>
         <source>Cluster: %1 · as %2</source>
-        <translation type="unfinished"></translation>
+        <translation>클러스터: %1 · %2(으)로</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10971"/>
         <source>Send spot</source>
-        <translation type="unfinished"></translation>
+        <translation>스팟 보내기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10978"/>
         <source>Spot text preview: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>스팟 텍스트 미리보기: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10986"/>
         <source>Set your callsign in Settings › General</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 › 일반에서 호출부호를 설정하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10992"/>
         <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>클러스터는 Accessories › Chat &amp; Cluster › DX cluster settings…에서 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10993"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
-        <translation type="unfinished"></translation>
+        <translation>지금은 연결되어 있지 않습니다: 로그인 후 연결하여 스팟을 보냅니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
         <source>DXSummit: spot sent</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: 스팟 전송됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11019"/>
         <source>DXSummit: spot not sent (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: 스팟이 전송되지 않음 (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11041"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM 폴더 (settings/ms_settings가 있는 폴더)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11254"/>
         <source>Import from MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM에서 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에 MSHV-IC8TEM 설정이 없습니다 (settings/ms_settings를 찾을 수 없음)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
         <source>valid callsign: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>유효한 호출부호: 가져올 수 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
         <source>callsign not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호가 유효하지 않거나 비어 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
         <source>valid locator: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>유효한 로케이터: 가져올 수 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
         <source>locator not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>로케이터가 유효하지 않거나 비어 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation type="unfinished"></translation>
+        <translation>확인을 누르기 전에 설정 › 무전기에서 모델을 확인하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
         <source>no radio in MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM에 무전기 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11101"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 포트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11106"/>
         <source>%1 present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 있음: 가져올 수 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11107"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
-        <translation type="unfinished"></translation>
+        <translation>이 컴퓨터에서 %1을(를) 찾을 수 없습니다: 나중에 연결할 경우에만 가져오십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11113"/>
         <source>PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11116"/>
         <source>PTT method: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 방식: 가져올 수 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
         <source>sound card present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 있음: 가져올 수 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
         <source>sound card not found with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>이 이름의 사운드 카드를 찾을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11131"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 입력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11132"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 출력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11136"/>
         <source>FT8 decode depth</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 디코드 깊이</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <source>importable</source>
-        <translation type="unfinished"></translation>
+        <translation>가져올 수 있음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>Transverter offsets</source>
-        <translation type="unfinished"></translation>
+        <translation>트랜스버터 오프셋</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 › 주파수 › 스테이션 정보</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>nothing to import</source>
-        <translation type="unfinished"></translation>
+        <translation>가져올 것이 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation type="unfinished"></translation>
+        <translation>직접 입력해야 함 (TX 오프셋 열 포함)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11154"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크 무전기 서버 포트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
         <source>importable (rigctld server, Tools)</source>
-        <translation type="unfinished"></translation>
+        <translation>가져올 수 있음 (rigctld 서버, 도구)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11167"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11170"/>
         <source>Import from MSHV-IC8TEM item by item</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM에서 항목별로 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11193"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11194"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>건너뛰기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11195"/>
         <source>Import all the safe ones</source>
-        <translation type="unfinished"></translation>
+        <translation>안전한 항목 모두 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11206"/>
         <source>Item %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%2개 중 %1번째 항목</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11255"/>
@@ -14531,12 +14654,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 켬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 끔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11326"/>
@@ -14546,7 +14669,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11350"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity는 수요일 행사입니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11351"/>
@@ -14557,12 +14680,12 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11402"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Aircraft source not available</source>
-        <translation type="unfinished"></translation>
+        <translation>항공기 소스를 사용할 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11407"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>airplanes.live가 2분 동안 응답하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11408"/>
@@ -14572,98 +14695,98 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11415"/>
         <source>Enter OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky 자격 증명 입력</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11423"/>
         <source>OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky 자격 증명</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11428"/>
         <source>Client ID</source>
-        <translation type="unfinished"></translation>
+        <translation>클라이언트 ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11430"/>
         <source>Client secret</source>
-        <translation type="unfinished"></translation>
+        <translation>클라이언트 시크릿</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11432"/>
         <source>Saved only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인에만 저장됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11433"/>
         <source>No system keychain: used for this session only.</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인이 없습니다: 이 세션에서만 사용됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11579"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11581"/>
         <source>Aircraft scatter: window coming</source>
-        <translation type="unfinished"></translation>
+        <translation>항공기 스캐터: 창이 다가옴</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>large</source>
-        <translation type="unfinished"></translation>
+        <translation>큼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>small</source>
-        <translation type="unfinished"></translation>
+        <translation>작음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>medium</source>
-        <translation type="unfinished"></translation>
+        <translation>중간</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11586"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s 후 · %2 (%3, %4) · FL%5 (~%6 m)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11595"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>공통 영역 %1 – %2 통과 (%3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11597"/>
         <source>Start %1 duration ~%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 시작 소요 시간 ~%2 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11598"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation type="unfinished"></translation>
+        <translation>도플러 %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11600"/>
         <source>Rotator %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터 %1° 고도각 %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11602"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터 지정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11603"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>안테나를 항공기로 돌립니다 (방위각 및 고도각)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11608"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터: 방위각 %1° 고도각 %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11611"/>
         <source>Quiet 10 min</source>
-        <translation type="unfinished"></translation>
+        <translation>10분 조용히</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11638"/>
@@ -14674,78 +14797,78 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11643"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11646"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation type="unfinished"></translation>
+        <translation>항공기 스캐터: DX로 보내는 창</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11649"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation type="unfinished"></translation>
+        <translation>ON4KST 채팅 144 MHz에 보낼 메시지:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11653"/>
         <source>include the frequency and the period</source>
-        <translation type="unfinished"></translation>
+        <translation>주파수와 주기를 포함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11664"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>«Send»는 메시지를 복사합니다: KST 채팅에 붙여넣으십시오 (Ctrl+V).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11669"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>보내기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11670"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>편집</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11810"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Resources (RAM and CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>리소스 (RAM 및 CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>Process</source>
-        <translation type="unfinished"></translation>
+        <translation>프로세스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>RAM in use</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 중인 RAM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>RAM % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 대비 RAM %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>Committed</source>
-        <translation type="unfinished"></translation>
+        <translation>커밋됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU now (1 core)</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 CPU (코어 1개)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 대비 CPU %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU total</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 합계</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>스레드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11826"/>
@@ -14755,47 +14878,47 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11872"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>합계</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
         <source>SDR receive source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 수신 소스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12071"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 대신 SDR로 수신합니다 (TX는 무전기에서 유지)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12075"/>
         <source>I/Q WAV file (I left, Q right)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q WAV 파일 (I 왼쪽, Q 오른쪽)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ExtIO DLL, 64비트 전용 (HDSDR용 ExtIO 대부분은 32비트)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12077"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation type="unfinished"></translation>
+        <translation>IC-7610 직접, [USB 2] I/Q 포트 (Icom 패키지의 FTDI D3XX 드라이버)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12078"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>스테레오 사운드 카드의 I/Q (FUNcube, Softrock, FiFi-SDR; 사운드 카드 이름은 File 또는 DLL에)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12079"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP (SDRplay API 3.x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12080"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI I/Q (ExpertSDR, SunSDR; 주소는 File 또는 DLL에, 예: localhost:40001)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12081"/>
@@ -14815,72 +14938,72 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12088"/>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>찾아보기…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12092"/>
         <source>File or DLL</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 또는 DLL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
         <source>SDR source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 소스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>WAV (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV (*.wav)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>DLL (*.dll)</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL (*.dll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12103"/>
         <source>Center frequency (IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>중심 주파수 (IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
         <source>Sample rate (S/s)</source>
-        <translation type="unfinished"></translation>
+        <translation>샘플 레이트 (S/s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12113"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>트랜스버터 오프셋 (RF − IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12118"/>
         <source>Audio gain</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 게인</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12129"/>
         <source>LNA state</source>
-        <translation type="unfinished"></translation>
+        <translation>LNA 상태</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12131"/>
         <source>gain reduction</source>
-        <translation type="unfinished"></translation>
+        <translation>이득 감소</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12135"/>
         <source>SDRplay RSP</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12136"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
-        <translation type="unfinished"></translation>
+        <translation>두 번째 채널 (이중 청취; 무전기를 주 수신기로 사용할 때도)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12151"/>
         <source>Dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>이중 청취</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12152"/>
@@ -14890,78 +15013,79 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12292"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 표시, 두 번째 채널: %1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12334"/>
         <source>Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>이중 청취 가능</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12336"/>
         <source>🎧 Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 이중 청취 가능</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12339"/>
         <source>I/Q file</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q 파일</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12342"/>
         <source>the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12343"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>프로필은 &lt;b&gt;%1&lt;/b&gt;을(를) 사용하며 무전기 &lt;b&gt;%2&lt;/b&gt;도 있습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12344"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
-        <translation type="unfinished"></translation>
+        <translation>두 소스를 함께 디코딩하시겠습니까? 디코딩이 병합되어 S, R 또는 S+R로 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12347"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 부하가 약 두 배가 됩니다 (Raspberry Pi: Q65 Deep에서는 권장하지 않음).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12351"/>
         <source>Enable dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>이중 청취 사용</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12352"/>
         <source>One source only</source>
-        <translation type="unfinished"></translation>
+        <translation>소스 하나만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
         <source>HF wide listening</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 광대역 청취</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
-        <translation type="unfinished"></translation>
+        <translation>먼저 SDR을 선택하십시오: File › SDR receive source.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12562"/>
         <source>%1 decodes (%2 shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩 %1개 (%2개 표시)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12565"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · 평균 DT %4 s
+전달 %2 s (평균 %3 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12607"/>
         <source>avg DT</source>
-        <translation type="unfinished"></translation>
+        <translation>평균 DT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12608"/>
@@ -14971,12 +15095,12 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12609"/>
         <source>not measured</source>
-        <translation type="unfinished"></translation>
+        <translation>측정되지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12611"/>
         <source>not enough decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>디코딩이 부족함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12613"/>
@@ -14986,67 +15110,67 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12619"/>
         <source>⚠ Clock ahead %1 s (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ 시계가 %1 s 빠름 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12620"/>
         <source>⚠ Clock behind %1 s (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ 시계가 %1 s 느림 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12621"/>
         <source>Correct %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s 보정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12622"/>
         <source>NBMODES uses PC time %1 s from now on</source>
-        <translation type="unfinished"></translation>
+        <translation>지금부터 NBMODES는 PC 시간 %1 s를 사용합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12632"/>
         <source>⏱ corrected %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>⏱ %1 s 보정됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12663"/>
         <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>시계 보정 %1 s: NBMODES는 이제 PC 시간 %2 s를 사용합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12664"/>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
-        <translation type="unfinished"></translation>
+        <translation>시계 보정 제거됨: NBMODES가 PC 시간을 그대로 사용합니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12675"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · Mult %2 · 점수 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>멀티플라이어: —</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>멀티플라이어: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12696"/>
         <source>Removed from the Wanted list: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted 목록에서 제거됨: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12728"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>필터 끔: 모든 국 표시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12757"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 옵션</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12759"/>
@@ -15061,22 +15185,22 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12772"/>
         <source>Start (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12773"/>
         <source>End (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>종료 (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12774"/>
         <source>Recommended: Wednesday 17:00–21:00 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>권장: 수요일 17:00–21:00 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12781"/>
         <source>Stop FT8 Activity by itself at the end time</source>
-        <translation type="unfinished"></translation>
+        <translation>종료 시각에 FT8 Activity를 자동으로 중지</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12784"/>
@@ -15087,112 +15211,112 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12826"/>
         <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 종료 (%1–%2 UTC). 세션: QSO %3 · Mult %4 · 점수 %5.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12846"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 종료됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12847"/>
         <source>Do you want the ADIF extract of the log to send?</source>
-        <translation type="unfinished"></translation>
+        <translation>보낼 로그의 ADIF 추출본을 원하십니까?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12885"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
-        <translation type="unfinished"></translation>
+        <translation>로그에 FT8 Activity 저녁의 QSO가 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12894"/>
         <source>Save the ADIF extract to send (%1 QSO)</source>
-        <translation type="unfinished"></translation>
+        <translation>보낼 ADIF 추출본 저장 (QSO %1개)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12895"/>
         <source>ADIF files (*.adi *.adif)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 파일 (*.adi *.adif)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12901"/>
         <source>Cannot write &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1"에 쓸 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12916"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>항공기 스캐터 옵션</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12933"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>수평선 아래는 버림 (프로필, 없으면 ≤ 0°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12936"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>제한 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12941"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>최적 도래각 (최상의 스캐터)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12942"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>도래각이 다음보다 크면 버림 &gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12943"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>수평선 마스크</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12944"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>최대 항공기 고도</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12945"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>프레넬 회랑 (IC8TEM–DX 축 기준)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12946"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>창 선행 시간</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12952"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12953"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12959"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트 (DX 방위각)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12960"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>프로토콜</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12962"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>호스트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12963"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>포트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12965"/>
@@ -15202,128 +15326,128 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12969"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12979"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터 테스트: 방위각 %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
         <source>Where is jtdx.exe?</source>
-        <translation type="unfinished"></translation>
+        <translation>jtdx.exe는 어디에 있습니까?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
         <source>JTDX in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX 병렬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
         <source>JTDX could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX를 시작할 수 없습니다: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
         <source>MSHV in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 병렬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
         <source>Which MSHV?</source>
-        <translation type="unfinished"></translation>
+        <translation>어느 MSHV?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
         <source>Where is MSHV?</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV는 어디에 있습니까?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
         <source>MSHV (MSHV*.exe)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (MSHV*.exe)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
         <source>MSHV could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV를 시작할 수 없습니다: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13247"/>
         <source>no operator activity for %1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1분 동안 운용자 활동 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13253"/>
         <source>%1 QSOs reached</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1개 도달</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13476"/>
         <source>Hunt active</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt 활성</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13480"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>대상 &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (대기열 %3개 중 %2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13481"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>대상 &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13485"/>
         <source>new grid/band</source>
-        <translation type="unfinished"></translation>
+        <translation>새 그리드/밴드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13486"/>
         <source>farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>가장 먼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13487"/>
         <source>who calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>나를 호출하는 국</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
         <source>next criterion: %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 기준: %2의 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
         <source>priority queue only</source>
-        <translation type="unfinished"></translation>
+        <translation>우선순위 대기열만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13489"/>
         <source>QSOs in this session %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>이 세션의 QSO %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13490"/>
         <source>Auto CQ %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13491"/>
         <source>listening: %1 cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>청취 중: %1 주기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13492"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1분 동안 아무것도 누르지 않으면 자동으로 중지됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
@@ -15334,17 +15458,17 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13511"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13514"/>
         <source>%1 · SWR %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · SWR %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13531"/>
         <source>period %1/%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>주기 %1/%2 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13557"/>
@@ -15354,47 +15478,47 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13586"/>
         <source>Automatic updates</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 업데이트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13588"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동으로 업데이트하고 다시 시작 (송신 중이 아니고 Enable Tx가 꺼져 있을 때만)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13595"/>
         <source>Development builds only (releases tagged -dev)</source>
-        <translation type="unfinished"></translation>
+        <translation>개발 빌드만 (-dev 태그가 붙은 릴리스)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13598"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트 버전 (초안, 토큰 필요)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
         <source>Public versions only</source>
-        <translation type="unfinished"></translation>
+        <translation>공개 버전만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13602"/>
         <source>Versions:</source>
-        <translation type="unfinished"></translation>
+        <translation>버전:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13606"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인에 저장됨 (바꾸려면 새로 입력하십시오)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13607"/>
         <source>github_pat_…</source>
-        <translation type="unfinished"></translation>
+        <translation>github_pat_…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13608"/>
         <source>GitHub token:</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub 토큰:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13610"/>
@@ -15405,22 +15529,23 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13619"/>
         <source>Installed version: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>설치된 버전: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13625"/>
         <source>Check now</source>
-        <translation type="unfinished"></translation>
+        <translation>지금 확인</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
         <source>GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub 토큰</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인을 사용할 수 없습니다: 토큰이 저장되지 않았습니다.</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13703"/>
@@ -15432,53 +15557,53 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
         <source>today</source>
-        <translation type="unfinished"></translation>
+        <translation>오늘</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
         <source>yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>어제</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13709"/>
         <source>GFS: %1Z run of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>GFS: %2의 %1Z 실행</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13717"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13720"/>
         <source>LIVETROPOVHF data found</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF 데이터 발견됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13722"/>
         <source>permission</source>
-        <translation type="unfinished"></translation>
+        <translation>권한</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13732"/>
         <source>In %1 there are:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에 있는 항목:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13738"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>항공기 스캐터용으로 읽어도 될까요? &lt;b&gt;읽기 전용&lt;/b&gt;이며 아무것도 변경되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13743"/>
         <source>Yes, read</source>
-        <translation type="unfinished"></translation>
+        <translation>예, 읽기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13744"/>
         <source>Choose folder</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 선택</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13745"/>
         <source>No, I download</source>
-        <translation type="unfinished"></translation>
+        <translation>아니요, 직접 다운로드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13746"/>
@@ -15488,45 +15613,45 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13757"/>
         <source>LIVETROPOVHF Dati folder</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF Dati 폴더</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13762"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 폴더에 COP30 타일 또는 GFS 캐시가 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13793"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13796"/>
         <source>SDRangel: start failed</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: 시작 실패</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13798"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
-        <translation type="unfinished"></translation>
+        <translation>SDR 소스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13809"/>
         <source>Log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>로그: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13814"/>
         <source>Run the script again</source>
-        <translation type="unfinished"></translation>
+        <translation>스크립트 다시 실행</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13815"/>
         <source>Open log</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 열기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13838"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13841"/>
         <source>Mode and band buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>모드 및 밴드 버튼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13844"/>
@@ -15536,12 +15661,12 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
         <source>Bands HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
         <source>Bands VHF / UHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF / UHF 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13912"/>
@@ -15551,7 +15676,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13914"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>적용</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13989"/>
@@ -15566,7 +15691,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14115"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 채팅</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14116"/>
@@ -15578,12 +15703,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14173"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14191"/>
         <source>connecting…</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 중…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14178"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터: 도구 › 로테이터 (rotctld)…에서 설정하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14180"/>
@@ -15593,32 +15718,32 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14201"/>
         <source>KST chat settings</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 채팅 설정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14207"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz 이상에서 사용하는 룸입니다. 160 m와 80 m에서는 채팅이 자동으로 Low Band 룸으로 이동합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
         <source>saved in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 키체인에 저장됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
         <source>for this session only</source>
-        <translation type="unfinished"></translation>
+        <translation>이 세션에서만</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14214"/>
         <source>Chat group</source>
-        <translation type="unfinished"></translation>
+        <translation>채팅 그룹</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14215"/>
         <source>Users command</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 명령</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
@@ -15655,12 +15780,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14338"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14344"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge / WebView2 복구</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14328"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>복구 스크립트를 임시 폴더에 쓸 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14339"/>
@@ -15670,17 +15795,17 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14341"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>복구를 시작할 수 없습니다 (PowerShell을 사용할 수 없음).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14345"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>이 복구는 Windows용입니다 (Microsoft Edge / WebView2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14359"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 시스템 잡음 온도</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14361"/>
@@ -15690,47 +15815,47 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14458"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME는 50 MHz 이상용입니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14465"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – 공통 달 창</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14469"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드에서 관측된 국에 대한 달 창과 감쇠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>달</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14489"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 채팅 열기 (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14491"/>
@@ -15740,35 +15865,37 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14547"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>두 국 모두 지금 달이 보임</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel 실행 중 (API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: 5 s 동안 패킷 없음</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
         <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
 Send Claude the file:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 테스트 완료: OK %1, 경고 %2, 오류 %3.
+Claude에게 파일을 보내 주십시오:
+%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="440"/>
         <source>Automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 테스트</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
         <location filename="../widgets/mainwindow_autotest.cpp" line="557"/>
         <source>Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>문제 신고</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
@@ -15779,12 +15906,13 @@ Send Claude the file:
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
         <source>Ready. Send this file (nothing has been sent automatically):
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>준비되었습니다. 이 파일을 보내 주십시오 (자동으로 전송된 것은 없습니다):
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="559"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 열기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="35"/>
@@ -15799,27 +15927,27 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
         <source>ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="160"/>
         <source>Event log</source>
-        <translation type="unfinished"></translation>
+        <translation>이벤트 로그</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="165"/>
         <source>Log</source>
-        <translation type="unfinished"></translation>
+        <translation>로그</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="170"/>
         <source>Lists and databases</source>
-        <translation type="unfinished"></translation>
+        <translation>목록 및 데이터베이스</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="176"/>
         <source>Verbose log</source>
-        <translation type="unfinished"></translation>
+        <translation>상세 로그</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="180"/>
@@ -15844,7 +15972,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="213"/>
         <source>Writes every CAT poll of the radio: only to study a radio problem</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기의 모든 CAT 폴링을 기록합니다: 무전기 문제를 조사할 때만 사용</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="221"/>
@@ -15864,79 +15992,79 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="243"/>
         <source>QSY</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="245"/>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>모양</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="249"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>메테오 스캐터 표시</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="260"/>
         <source>AP and averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>AP 및 평균화</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="263"/>
         <source>PC power</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 전원</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="277"/>
         <source>TX power and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 출력 및 SWR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="279"/>
         <source>Servers for other programs</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 프로그램용 서버</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="281"/>
         <source>Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>보정</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="285"/>
         <source>Tests and comparisons</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트 및 비교</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="293"/>
         <source>Quick start guides</source>
-        <translation type="unfinished"></translation>
+        <translation>빠른 시작 안내서</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="296"/>
         <source>Downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>다운로드</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="52"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer 켬</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="178"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="306"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드의 새 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="180"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="308"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>교신함</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="647"/>
         <source>wait</source>
-        <translation type="unfinished"></translation>
+        <translation>대기</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="656"/>
@@ -15949,24 +16077,26 @@ Click: select · right click: close, repeat, back to queue</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>대기열 %1 · %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="691"/>
         <source>In queue, position %1: %2
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
-        <translation type="unfinished"></translation>
+        <translation>대기열 %1번째: %2
+%3 dB · %4 Hz%5%6
+클릭: 선택 · 오른쪽 클릭: 지금 응답, 제거</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="708"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ 슬롯 %1 %2 %3 · 시도 %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="717"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ %1  슬롯 1 · 시도 %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
@@ -15981,12 +16111,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation type="unfinished"></translation>
+        <translation>대기열 비어 있음: RR73 후에 CQ가 이어집니다 (Halt로 중지)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="761"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 중지됨 (Halt, 워치독 또는 오류): CQ부터 다시 시작하려면 Enable TX를 누르십시오</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1170"/>
@@ -16069,12 +16199,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="310"/>
         <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 일정: %1(으)로의 변경이 연기됨 (TX 또는 QSO 진행 중)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="343"/>
         <source>Band schedule: switched to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 일정: %1(으)로 전환됨</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="435"/>
@@ -16181,6 +16311,486 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_qso.cpp" line="269"/>
         <source>Warning:  DX Call field is empty.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Hunt W&amp;P+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
+        <source>Confine to a start/end time window</source>
+        <translation>시작/종료 시간대로 제한</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
+        <source>Start (local)</source>
+        <translation>시작 (현지)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
+        <source>End (local)</source>
+        <translation>종료 (현지)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
+        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
+At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
+        <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
+Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11904"/>
+        <source>Error sending log to N1MM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11905"/>
+        <source>Write returned &quot;%1&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="14430"/>
+        <source>Network Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="14431"/>
+        <source>Error: %1
+UDP server %2:%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and decode cards in a separate window</source>
+        <translation>별도 창의 상태 및 디코딩 카드</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Decode cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>NBMODES - Status and decoding</source>
+        <translation>NBMODES - 상태 및 디코딩</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
+        <source>Wednesday FT8 Activity</source>
+        <translation>수요일 FT8 Activity</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
+        <source>More radios or more kinds of station? You can run several instances of NBMODES at the same time, one for each radio or setup (for example HF, VHF/UHF, QO-100 with the SDR): each one has its own settings, log and colour. Start each one with --rig-name=NAME, for example from a second desktop shortcut.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
+        <source>the territories are set in Settings</source>
+        <translation>지역은 설정에서 지정합니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
+        <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
+        <translation>MSK144 이중 디코딩 (WSJT-X + MSHV) — 실험적</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
+        <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
+        <translation>내가 송신하는 분 내 초 (Tx even/1st가 설정함)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX period</source>
+        <translation>TX 주기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX %1 s</source>
+        <translation>TX %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>저녁의 ADIF 추출본 (QSO %1개): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>클릭: 필터 켜기/끄기 · 오른쪽 클릭: 필터 창 열기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>디코더가 30초 이내에 시작 핸드셰이크를 완료하지 못했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
+        <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, back to CQ</source>
+        <translation>Wanted 자동 호출: 응답 없음, CQ로 복귀</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, Tx off</source>
+        <translation>Wanted 자동 호출: 응답 없음, Tx 끔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: calling %1</source>
+        <translation>Wanted 자동 호출: %1 호출 중</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+거리</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Fox가 수신되면 자동으로 Hound</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
+        <translation>Fox %1 수신: 자동 Hound 모드. TX는 꺼진 상태로 유지됩니다: Fox를 더블클릭하여 호출하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>QSO with Fox %1 complete: back to normal FT8.</source>
+        <translation>Fox %1과(와)의 QSO 완료: 일반 FT8로 복귀.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 no longer heard: back to normal FT8.</source>
+        <translation>Fox %1이(가) 더 이상 수신되지 않음: 일반 FT8로 복귀.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1: %2 calling</source>
+        <translation>Fox %1: %2 호출 중</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1</source>
+        <translation>, 나는 ~#%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1 if I call now</source>
+        <translation>, 지금 호출하면 나는 ~#%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, %1 QSO/min</source>
+        <translation>, QSO %1개/분</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, wait ~%1 min</source>
+        <translation>, 약 %1분 대기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>Callsign info…</source>
+        <translation>호출부호 정보…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
+        <translation>DX 호출부호의 DXCC, 존, 거리, 로그의 QSO (새 항목은 굵게) 및 QRZ.com 데이터</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me under the TX box</source>
+        <translation>TX 상자 아래에서 나를 호출하는 국</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
+        <translation>«TX 00/30» 아래: 지난 주기에 나를 호출한 국의 줄, 클릭 = 응답</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: I/Q에서 짧은 임펄스 잡음을 제거합니다 (Linrad 방식)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>노이즈 블랭커</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>오디오 입력</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>오디오 출력</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>헤더</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>폴더 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>잘린 패키지</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>경로가 너무 김</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>허용되지 않는 경로: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>%1에 잘못된 데이터</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>%1을(를) 쓸 수 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>빈 패키지</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>bin/nbmodes.exe가 없음</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Aggancio spento: non attendo più %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>W&amp;&amp;P</source>
+        <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>DXCC…</source>
+        <translation>DXCC…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Largest drift searched</source>
+        <translation>검색하는 최대 드리프트</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: arm, and the station chosen by «CQ:» among those calling CQ is called (in WSJT-X: right click on Enable Tx)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: turn on «Enable Wait features» in Settings › General to use it</source>
+        <translation>Wait and Pounce: 사용하려면 설정 › 일반에서 «Enable Wait features»를 켜십시오</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>호출부호 잠금: %1 대기 중, 디코딩되는 즉시 Tx가 시작됩니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>호출부호 잠금: 먼저 DX Call 필드에 호출부호를 입력한 뒤 Enable Tx를 마우스 오른쪽 버튼으로 클릭하십시오</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>먼저 DX Call 필드에 호출부호를 입력하십시오</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>호출부호 잠금: %1 디코딩됨, 호출 중 (최대 %2회 송신)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>호출부호 잠금: %1의 응답 없음, Tx 끔, 다시 대기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>호출부호 잠금 해제: %1과(와)의 QSO가 기록됨</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>%1 대기 중</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>%1 호출 중 (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>%1과(와) QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: both periods</source>
+        <translation>RX: 두 주기 모두</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 1st (odd) only</source>
+        <translation>RX: 1번째(홀수)만</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 2nd (even) only</source>
+        <translation>RX: 2번째(짝수)만</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 광대역 보기</translation>
+    </message>
+    <message>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>split</source>
+        <translation>스플릿</translation>
+    </message>
+    <message>
+        <source>split off</source>
+        <translation>스플릿 끔</translation>
+    </message>
+    <message>
+        <source>Decoding:</source>
+        <translation>디코딩:</translation>
+    </message>
+    <message>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <source>FT8 only</source>
+        <translation>FT8만</translation>
+    </message>
+    <message>
+        <source>FT4 only</source>
+        <translation>FT4만</translation>
+    </message>
+    <message>
+        <source>TX engine:</source>
+        <translation>TX 엔진:</translation>
+    </message>
+    <message>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <source>TX here</source>
+        <translation>여기서 TX</translation>
+    </message>
+    <message>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>수신 전용 · %1에서 송신하려면 더블클릭</translation>
+    </message>
+    <message>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · 무전기 %2</translation>
+    </message>
+    <message>
+        <source> · beacon %1</source>
+        <translation> · 비콘 %1</translation>
     </message>
 </context>
 <context>
@@ -16300,7 +16910,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="69"/>
         <source>Crossband RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>크로스밴드 RX/TX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
@@ -16311,12 +16921,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="86"/>
         <source>Custom pair</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 지정 쌍</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
         <source>RX/TX pair:</source>
-        <translation type="unfinished"></translation>
+        <translation>RX/TX 쌍:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
@@ -16326,92 +16936,92 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
         <source>RX correction (LNB drift):</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 보정 (LNB 드리프트):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
         <source>Non-inverting: TX = RX + offset</source>
-        <translation type="unfinished"></translation>
+        <translation>비반전: TX = RX + 오프셋</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
         <source>Inverting: TX = sum − RX (transmit in LSB)</source>
-        <translation type="unfinished"></translation>
+        <translation>반전: TX = 합 − RX (LSB로 송신)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
         <source>Transponder:</source>
-        <translation type="unfinished"></translation>
+        <translation>트랜스폰더:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
         <source>RX dial:</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 다이얼:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
         <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 범위 밖에서는 송신이 거부됩니다. 검사를 건너뛰려면 0으로 두십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
         <source>Uplink from:</source>
-        <translation type="unfinished"></translation>
+        <translation>업링크 출처:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
         <source>Uplink to:</source>
-        <translation type="unfinished"></translation>
+        <translation>업링크 대상:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
         <source>e.g. AO-7 (empty: not a satellite)</source>
-        <translation type="unfinished"></translation>
+        <translation>예: AO-7 (비어 있음: 위성 아님)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
         <source>Satellite (log SAT_NAME):</source>
-        <translation type="unfinished"></translation>
+        <translation>위성 (로그 SAT_NAME):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
         <source>OK and go to RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>확인 후 RX 주파수로 이동</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
         <source>Sum uplink + downlink:</source>
-        <translation type="unfinished"></translation>
+        <translation>업링크 + 다운링크 합:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
         <source>TX offset from RX:</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 대비 TX 오프셋:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
         <source>Off: RX and TX work as usual.</source>
-        <translation type="unfinished"></translation>
+        <translation>끔: RX와 TX가 평소처럼 작동합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
         <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 지정 쌍: RX 다이얼과 TX 오프셋을 입력하십시오 (반전 트랜스폰더는 합계).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 다이얼 %1 MHz → 오디오 오프셋 1500 Hz에서 TX는 %2 MHz (%3).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
         <source>inverting: moving the audio up moves the uplink down</source>
-        <translation type="unfinished"></translation>
+        <translation>반전: 오디오를 올리면 업링크가 내려갑니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
         <source>non-inverting</source>
-        <translation type="unfinished"></translation>
+        <translation>비반전</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
@@ -16434,7 +17044,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="97"/>
         <source>No QSO table found in the database</source>
-        <translation type="unfinished"></translation>
+        <translation>데이터베이스에서 QSO 테이블을 찾을 수 없습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
@@ -16444,7 +17054,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(CQRLOG가 열려 있어야 합니다. 아니면 ADIF로 내보낸 뒤 .adi를 가져오십시오.)</translation>
     </message>
 </context>
 <context>
@@ -16452,12 +17062,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="234"/>
         <source>WSJT-X classic</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 클래식</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="235"/>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>밝음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
@@ -16467,22 +17077,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
         <source>Black</source>
-        <translation type="unfinished"></translation>
+        <translation>검정</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="238"/>
         <source>Pastel blue</source>
-        <translation type="unfinished"></translation>
+        <translation>파스텔 블루</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="239"/>
         <source>Mauve</source>
-        <translation type="unfinished"></translation>
+        <translation>연보라</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
-        <translation type="unfinished"></translation>
+        <translation>메테오 트레일</translation>
     </message>
 </context>
 <context>
@@ -16559,27 +17169,27 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW 사용자 CSV 파일을 읽지 못했습니다: '%1'</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: UDP 포트 %1 사용 중 (%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel 실행 중 (API %1%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel이 API %1에서 응답하지 않습니다 (실행하거나 File 또는 DLL에서 프로그램/스크립트를 설정하십시오)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
         <source>SDRangel not answering on API %1 after starting the script</source>
-        <translation type="unfinished"></translation>
+        <translation>스크립트 시작 후 SDRangel이 API %1에서 응답하지 않습니다</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
@@ -16589,117 +17199,117 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
         <source>%1: centre frequency not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 중심 주파수가 받아들여지지 않음</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="207"/>
         <source>device %1 not started</source>
-        <translation type="unfinished"></translation>
+        <translation>장치 %1이(가) 시작되지 않음</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="211"/>
         <source>device %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>장치 %1 시작됨</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="247"/>
         <source>UDP Sink channel not configured</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink 채널이 설정되지 않음</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink 채널, %1 MHz의 I/Q 48 kHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
         <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink 채널이 생성되지 않았습니다 (SDRangel에 플러그인이 없습니까?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="292"/>
         <source>I/Q over UDP arriving (port %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP로 I/Q 도착 중 (포트 %1)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="305"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: 5 s 동안 패킷 없음</translation>
     </message>
     <message>
         <location filename="../Audio/NbmRtlTcp.cpp" line="112"/>
         <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
-        <translation type="unfinished"></translation>
+        <translation>rtl_tcp: «%1»을(를) 읽을 수 없습니다 (예: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
         <source>RTL-SDR via network (rtl_tcp)</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크를 통한 RTL-SDR (rtl_tcp)</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="35"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="165"/>
         <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
-        <translation type="unfinished"></translation>
+        <translation>모니터 %1: %2×%3 픽셀, 시스템 배율 %4%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="189"/>
         <source>%1 adapts to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 이 컴퓨터에 맞게 조정됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="200"/>
         <source>%1 has adjusted itself to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 이 컴퓨터에 맞게 자체 조정되었습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="206"/>
         <source>Processor: %1, %2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>프로세서: %1, 스레드 %2개</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="207"/>
         <source>System: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="208"/>
         <source>Memory: %1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>메모리: %1 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="211"/>
         <source>not detected</source>
-        <translation type="unfinished"></translation>
+        <translation>감지되지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="212"/>
         <source>, %1 MB dedicated</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 MB 전용</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="213"/>
         <source>, %1 MB shared</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 MB 공유</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="215"/>
         <source>, current load %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, 현재 부하 %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>그래픽 카드: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
         <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 디코더: superldpc, 고속 AVX2 빌드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
@@ -16709,12 +17319,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
         <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
-        <translation type="unfinished"></translation>
+        <translation>멀티스레드 FT8 디코더: 메모리 과다 사용을 피하기 위해 스레드 %2개 중 %1개</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="224"/>
         <source>Multithread FT8 decoder: all %1 available threads</source>
-        <translation type="unfinished"></translation>
+        <translation>멀티스레드 FT8 디코더: 사용 가능한 스레드 %1개 모두</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
@@ -16724,12 +17334,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
         <source>Interface: operating system scale for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>인터페이스: 모니터별 운영 체제 배율</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>워터폴 및 스펙트럼: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
@@ -16739,17 +17349,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
         <source>On %1 some recent network functions may not be available</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에서는 일부 최신 네트워크 기능을 사용할 수 없을 수 있습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="246"/>
         <source>What I found</source>
-        <translation type="unfinished"></translation>
+        <translation>발견한 내용</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="247"/>
         <source>How I adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>조정한 방법</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
@@ -16764,132 +17374,132 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
         <source>Closing the program</source>
-        <translation type="unfinished"></translation>
+        <translation>프로그램 종료 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="274"/>
         <source>Do you want to close %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 닫으시겠습니까?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="277"/>
         <source>Thank you for using me: I hope I was useful.</source>
-        <translation type="unfinished"></translation>
+        <translation>저를 사용해 주셔서 감사합니다. 도움이 되었기를 바랍니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="295"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>예</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="296"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>아니요</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
         <source>drawn by the CPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU로 그려짐 (사용자 선택)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="233"/>
         <source>drawn by the CPU: OpenGL not available</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU로 그려짐: OpenGL을 사용할 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="234"/>
         <source>drawn by the GPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>GPU로 그려짐 (사용자 선택)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="235"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU로 그려짐: 소프트웨어 그래픽 드라이버만 있습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU로 그려짐: RAM 3 GB 미만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU로 그려짐: GPU가 이미 %1% 사용 중입니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="240"/>
         <source>drawn by the GPU (OpenGL)</source>
-        <translation type="unfinished"></translation>
+        <translation>GPU로 그려짐 (OpenGL)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="46"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>지금 공통 영역에 항공기 있음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="47"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>3분 이내 항공기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="48"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>항공기가 경로에 정렬되어 있지만 충분히 높지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="201"/>
         <source>met.</source>
-        <translation type="unfinished"></translation>
+        <translation>유성</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="201"/>
         <source>air.</source>
-        <translation type="unfinished"></translation>
+        <translation>항공</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="216"/>
         <source>no previous period yet</source>
-        <translation type="unfinished"></translation>
+        <translation>아직 이전 주기 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="217"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 대기 중 (MSK144, 모니터 켬)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
         <source>priority queue %1</source>
-        <translation type="unfinished"></translation>
+        <translation>우선순위 대기열 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>나를 호출, %1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>나를 호출</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="126"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>새 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드의 새 그리드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드에서 새로움</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>farthest, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>가장 먼 국, %1 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="287"/>
@@ -16899,7 +17509,25 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2788"/>
         <source>CPU load</source>
+        <translation>CPU 부하</translation>
+    </message>
+    <message>
+        <source>OOB</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>다음 버전에서 제공됩니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>RX 제외</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>click to decode anyway</source>
+        <translation>그래도 디코딩하려면 클릭</translation>
     </message>
 </context>
 <context>
@@ -17469,7 +18097,8 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL/TLS 지원이 설치되지 않아 가져올 수 없습니다:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
@@ -17688,12 +18317,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="35"/>
         <source>NBMODES-IC8TEM — Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM — 환영합니다</translation>
     </message>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM 시작 정보. Esc로 닫기.</translation>
     </message>
 </context>
 <context>
@@ -17734,7 +18363,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
         <source>= RX</source>
-        <translation type="unfinished"></translation>
+        <translation>= RX</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
@@ -17764,7 +18393,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 오프셋</translation>
     </message>
 </context>
 <context>
@@ -17772,72 +18401,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="34"/>
         <source>Show frequencies already in my list</source>
-        <translation type="unfinished"></translation>
+        <translation>내 목록에 이미 있는 주파수 표시</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="35"/>
         <source>New suggestions only</source>
-        <translation type="unfinished"></translation>
+        <translation>새 추천만</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="36"/>
         <source>Show selected only</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 것만 표시</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="40"/>
         <source>Add suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>추천 주파수 추가</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="44"/>
         <source>Select the frequencies to add to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>작업 목록에 추가할 주파수를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="47"/>
         <source>All bands</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="48"/>
         <source>All modes</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 모드</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="49"/>
         <source>Filter suggested frequencies by band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드별로 추천 주파수 필터</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="50"/>
         <source>Filter suggested frequencies by mode</source>
-        <translation type="unfinished"></translation>
+        <translation>모드별로 추천 주파수 필터</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="71"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="74"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>모드:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="83"/>
         <source>Suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>추천 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="84"/>
         <source>Check individual frequencies to add them to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>개별 주파수를 선택하여 작업 목록에 추가하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="94"/>
         <source>Add selected</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 항목 추가</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -17857,12 +18486,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Region</source>
-        <translation type="unfinished"></translation>
+        <translation>지역</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>다이얼 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -17872,17 +18501,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>상태</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz, %2, %3 추가</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
         <source>Add selected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 항목 추가 (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
@@ -17892,22 +18521,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
         <source>Already in your working list</source>
-        <translation type="unfinished"></translation>
+        <translation>이미 작업 목록에 있습니다</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="234"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>새</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="249"/>
         <source>No suggested frequencies match these filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 필터에 맞는 추천 주파수가 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="250"/>
         <source>Your working list already contains every shipped frequency suggestion.</source>
-        <translation type="unfinished"></translation>
+        <translation>작업 목록에 이미 제공된 주파수 추천이 모두 들어 있습니다.</translation>
     </message>
 </context>
 <context>
@@ -18045,7 +18674,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
         <source>TCI connection closed during startup</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 중 TCI 연결이 닫혔습니다</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
@@ -18088,12 +18717,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: SDR 프로그램이 시작되지 않았습니다 (ExpertSDR/Thetis에서 Start/Power를 누르십시오)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
         <source>TCI: the SDR program is not ready yet</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: SDR 프로그램이 아직 준비되지 않았습니다</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
@@ -18115,17 +18744,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
         <source>TCI failed to enable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 스플릿 활성화 실패</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
         <source>TCI failed set txfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI txfreq 설정 실패</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 스플릿 비활성화 실패</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1803"/>
@@ -18142,6 +18771,11 @@ Error(%2): %3</source>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
+        <source>TCI connection lost during transmission: transmission stopped</source>
+        <translation>송신 중 TCI 연결이 끊어졌습니다: 송신이 중지되었습니다</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -18156,7 +18790,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 WAV 디코딩을 기다리다 시간이 초과되었습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
@@ -18171,147 +18805,147 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더 재시작 후 %1 디코딩이 재개되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더 재시작 후 수동 디코딩이 시작되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>테스트 중 디코더 백엔드가 다시 시작되었습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 디코드 주기가 중단되었습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>예상치 못한 %1 디코드 주기 %2.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>짧은 무음 %1 WAV가 오래된 디코딩을 표시했습니다: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>표시된 줄의 %1 UTC가 올바르지 않음: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 메시지가 디코드 표시에 없었습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV 파일과 예상 메시지가 필요합니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>필요한 %1 GUI 컨트롤을 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>노이즈 블랭커 컨트롤을 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4 검색 컨트롤을 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4W 주파수 컨트롤을 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>일반 %1A 디코딩을 설정할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>짧은 WAV 픽스처 디렉터리를 만들 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>짧은 %1 WAV를 불러올 수 없습니다: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV 불러오기 컨트롤을 찾을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>짧은 %1 WAV가 수동 디코딩 준비 상태가 되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>짧은 %1 WAV의 수동 디코딩이 시작되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV 불러오기 후 %1 모니터링을 재개할 준비가 되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 모니터링이 실시간 디코드 컨트롤을 복원하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 실시간 모니터링 재개 후 오래된 수동 반복을 수락했습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>주기 %1에서 예상 메시지가 표시되지 않았습니다: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 디코딩이 유휴 디스크 데이터 상태로 돌아가지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 WAV 불러오기를 시작할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 호환되지 않는 수신 주기의 반복을 수락했습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더 재시작 전에 수동 디코딩이 시작되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더 재시작이 거부되었습니다.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더 재시작이 활성 %1 주기를 중단하지 않았습니다.</translation>
     </message>
 </context>
 <context>
@@ -18549,27 +19183,27 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.cpp" line="73"/>
         <location filename="../widgets/widegraph.cpp" line="97"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>스펙트럼</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="75"/>
         <source>separate window · moves to a second monitor · position saved</source>
-        <translation type="unfinished"></translation>
+        <translation>별도 창 · 두 번째 모니터로 이동 · 위치 저장됨</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="82"/>
         <source>Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>팔레트</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="84"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>속도</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="89"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>메인 창</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
@@ -18593,147 +19227,147 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="684"/>
         <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL 반복 (&lt;EOR&gt; 누락 가능). 이후 필드는 무시됩니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="692"/>
         <source>Unterminated ADIF descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>종결되지 않은 ADIF 설명자</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="707"/>
         <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 필드 길이를 읽을 수 없습니다. 다음 설명자에서 검색을 재개합니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="713"/>
         <source>Malformed datatype suffix; declared payload length retained</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 데이터 형식 접미사. 선언된 페이로드 길이를 유지합니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="719"/>
         <source>Conflicting duplicate field; first readable value retained</source>
-        <translation type="unfinished"></translation>
+        <translation>충돌하는 중복 필드. 처음 읽을 수 있는 값을 유지합니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="891"/>
         <source>Incomplete ADIF header or record</source>
-        <translation type="unfinished"></translation>
+        <translation>불완전한 ADIF 헤더 또는 레코드</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="892"/>
         <source>Unfinished tail not imported; end of file reached</source>
-        <translation type="unfinished"></translation>
+        <translation>미완성 끝부분을 가져오지 않음. 파일 끝에 도달했습니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="898"/>
         <source>Header read with warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>경고와 함께 헤더를 읽음</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="919"/>
         <source>Contact before the log reset time (FT8 Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 초기화 시각 이전의 교신 (FT8 Activity)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="930"/>
         <source>Contact made with another callsign (log filter)</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 호출부호로 이루어진 교신 (로그 필터)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="948"/>
         <source>Contact imported with unavailable fields</source>
-        <translation type="unfinished"></translation>
+        <translation>사용할 수 없는 필드와 함께 교신을 가져왔습니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="949"/>
         <source>Contact imported</source>
-        <translation type="unfinished"></translation>
+        <translation>교신을 가져옴</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="954"/>
         <source>Contact skipped: CALL is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>교신 건너뜀: CALL을 사용할 수 없음</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="956"/>
         <source>Missing or empty CALL</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL이 없거나 비어 있음</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="975"/>
         <source>Error reading ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 파일 읽기 오류: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="981"/>
         <source>Error opening ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 파일 열기 오류: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="994"/>
         <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
-        <translation type="unfinished"></translation>
+        <translation>레코드 %1개 가져옴, %2개 부분 가져옴, %3개 건너뜀, 미완성 끝부분 %4개. %5</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="996"/>
         <source>Scan stopped early.</source>
-        <translation type="unfinished"></translation>
+        <translation>검사가 일찍 중지되었습니다.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="997"/>
         <source>Scan reached end of file.</source>
-        <translation type="unfinished"></translation>
+        <translation>검사가 파일 끝에 도달했습니다.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="999"/>
         <source>Line %1: %2%3. %4 %5 %6</source>
-        <translation type="unfinished"></translation>
+        <translation>%1번째 줄: %2%3. %4 %5 %6</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1004"/>
         <source>%1 additional diagnostics omitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>추가 진단 %1개 생략됨.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1094"/>
         <source>Folder does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더가 없습니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1095"/>
         <source>Not a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더가 아닙니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1100"/>
         <source>Folder cannot be read or searched</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더를 읽거나 검색할 수 없습니다</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1139"/>
         <source>Folder — %1 — %2 — %3 matching files</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 — %1 — %2 — 일치하는 파일 %3개</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1142"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>하위 폴더 포함</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1143"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>이 폴더만</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1146"/>
         <source>; discovery incomplete (%1 directory failures)</source>
-        <translation type="unfinished"></translation>
+        <translation>; 탐색이 불완전합니다 (디렉터리 실패 %1건)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1519"/>
         <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>기록 불러옴: 교신 이력 고유 항목 %1개, 불러온 파일 %2개.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
@@ -18748,28 +19382,28 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
         <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>기록 불러오기 실패: 교신 이력 고유 항목 %1개, 불러온 파일 없음, 실패 %2개.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1538"/>
         <source> The primary log was absent when scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation> 검사 시 기본 로그가 없었습니다.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1541"/>
         <source> Directory discovery failures: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> 디렉터리 탐색 실패: %1.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1545"/>
         <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
-        <translation type="unfinished"></translation>
+        <translation>폴더 일치 항목은 겹칠 수 있습니다. 전체 불러온 수는 고유 파일 수입니다.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1558"/>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
-        <translation type="unfinished"></translation>
+        <translation>기록 불러오는 중… 불러오기가 끝날 때까지 이전 결과가 계속 사용됩니다.</translation>
     </message>
 </context>
 <context>
@@ -18837,22 +19471,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="125"/>
         <source>Latitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>위도:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>자택 스테이션의 위도(십진 도). 북쪽은 양수, 남쪽은 음수입니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="127"/>
         <source>Longitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>경도:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>자택 스테이션의 경도(십진 도). 동쪽은 양수, 서쪽은 음수입니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="137"/>
@@ -18887,17 +19521,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="196"/>
         <source>Language (requires restart):</source>
-        <translation type="unfinished"></translation>
+        <translation>언어 (다시 시작해야 함):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>인터페이스 언어를 선택합니다. --language 명령줄 옵션이 이 설정보다 우선합니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>인터페이스 언어</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
@@ -18907,7 +19541,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="231"/>
         <source>Changes take effect after restarting WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>변경 사항은 WSJT-X를 다시 시작한 후에 적용됩니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -19052,7 +19686,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>더블클릭하면 DX call이 클립보드에 복사됩니다</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="416"/>
@@ -19286,7 +19920,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>종료 시 DX Call과 DX Grid 지우기</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -19620,27 +20254,27 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치 사용</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치가 연결된 시리얼 포트.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>입력:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>풋스위치가 구동하는 시리얼 포트 상태선.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
@@ -19911,7 +20545,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 오디오 RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
@@ -19921,7 +20555,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 오디오 TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
@@ -20217,7 +20851,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
         <source>Distance to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>코멘트까지의 거리</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2557"/>
@@ -20275,7 +20909,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter 스팟</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
@@ -20300,18 +20934,18 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>응용 프로그램 연결 (WSJT-X UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>연동 응용 프로그램과 디코딩, 상태 및 기록된 교신을 교환합니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>응용 프로그램 주소:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
@@ -20387,7 +21021,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
         <source>Do not send low-confidence (?) decodes over UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>신뢰도가 낮은 (?) 디코딩을 UDP로 보내지 않습니다</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
@@ -20397,17 +21031,17 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
         <source>Send over UDP only CQ and messages to me</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP로 CQ와 내게 오는 메시지만 보냅니다</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 출력 (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>기록된 교신을 일반 ADIF 레코드를 수신하도록 설정된 응용 프로그램으로 보냅니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
@@ -20417,7 +21051,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 출력 사용</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
@@ -20587,7 +21221,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
-        <translation type="unfinished"></translation>
+        <translation>이력 소스...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
@@ -20602,7 +21236,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 교신 이력이 검사되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
@@ -20863,17 +21497,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>실시간 무전기 상태를 Cloudlog 또는 Wavelog에 보고</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>실시간 무전기 상태 보고</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 이름: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
@@ -20883,7 +21517,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
@@ -21714,22 +22348,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Only waiting and doubtful</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 및 의심스러운 것만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
         <source>Show selected in Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 항목을 Band Activity에 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
         <source>Always trust the sender (this session)</source>
-        <translation type="unfinished"></translation>
+        <translation>항상 발신자를 신뢰 (이 세션)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
         <source>A-priori benchmark</source>
-        <translation type="unfinished"></translation>
+        <translation>사전 디코딩 벤치마크</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="68"/>
@@ -21739,7 +22373,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
         <source>Hold only a-priori decodes weaker than</source>
-        <translation type="unfinished"></translation>
+        <translation>다음보다 약한 사전 디코딩만 보류</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="80"/>
@@ -21749,72 +22383,72 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="89"/>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz 이상도 해당 (6 m, 4 m, 2 m 및 그 이상)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
         <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>기본값은 꺼짐: 50 MHz 이상에서는 필터가 없을 때처럼 사전 디코딩이 즉시 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="94"/>
         <source>Statistics since start</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 이후 통계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Mode / AP</source>
-        <translation type="unfinished"></translation>
+        <translation>모드 / AP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>합계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>PSK at once</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK 즉시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>PSK later</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK 나중에</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Repeated</source>
-        <translation type="unfinished"></translation>
+        <translation>반복됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>대기 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Doubtful</source>
-        <translation type="unfinished"></translation>
+        <translation>의심스러움</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>By hand</source>
-        <translation type="unfinished"></translation>
+        <translation>수동</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="113"/>
         <source>Held and doubtful decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>보류 및 의심스러운 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
@@ -21829,7 +22463,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>AP</source>
-        <translation type="unfinished"></translation>
+        <translation>AP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
@@ -21839,17 +22473,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>Sender</source>
-        <translation type="unfinished"></translation>
+        <translation>발신자</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>State</source>
-        <translation type="unfinished"></translation>
+        <translation>주(State)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Reason</source>
-        <translation type="unfinished"></translation>
+        <translation>이유</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="128"/>
@@ -21864,67 +22498,67 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="132"/>
         <source>Clear statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>통계 지우기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="191"/>
         <source>A-priori decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>사전 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="192"/>
         <source>Confirmed by PSKReporter (at once + later)</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter가 확인함 (즉시 + 나중에)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="194"/>
         <source>Confirmed by repetition</source>
-        <translation type="unfinished"></translation>
+        <translation>반복으로 확인됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="195"/>
         <source>QSO in progress (not held)</source>
-        <translation type="unfinished"></translation>
+        <translation>진행 중인 QSO (보류되지 않음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="196"/>
         <source>Still waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>아직 대기 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="197"/>
         <source>Doubtful (never confirmed)</source>
-        <translation type="unfinished"></translation>
+        <translation>의심스러움 (확인된 적 없음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="198"/>
         <source>Shown by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>수동으로 표시됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="199"/>
         <source>Trusted calls</source>
-        <translation type="unfinished"></translation>
+        <translation>신뢰하는 호출부호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="200"/>
         <source>Shown at once (filter off or above the level)</source>
-        <translation type="unfinished"></translation>
+        <translation>즉시 표시됨 (필터 끔 또는 수준 이상)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="218"/>
         <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: 아직 조회하지 않았습니다 (사전 디코딩이 대기 중일 때만 조회가 시작됩니다).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="224"/>
         <source> (answer cut at 4 MB)</source>
-        <translation type="unfinished"></translation>
+        <translation> (응답이 4 MB에서 잘림)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="225"/>
         <source> (partial list: a missing call is not taken as inactive)</source>
-        <translation type="unfinished"></translation>
+        <translation> (부분 목록: 없는 호출부호는 비활성으로 간주하지 않음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="226"/>
@@ -21934,22 +22568,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="232"/>
         <source> · next query allowed from %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation> · 다음 조회는 %1 UTC부터 가능</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
         <source> · next query allowed now</source>
-        <translation type="unfinished"></translation>
+        <translation> · 다음 조회 지금 가능</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="235"/>
         <source> · query in progress</source>
-        <translation type="unfinished"></translation>
+        <translation> · 조회 진행 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="239"/>
         <source>Trusted for this session: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>이 세션에서 신뢰함: %1</translation>
     </message>
 </context>
 <context>
@@ -21957,12 +22591,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 밴드 일정</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="112"/>
         <source>Use band schedule (FT8)</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 일정 사용 (FT8)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
@@ -21972,12 +22606,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
         <source>No change</source>
-        <translation type="unfinished"></translation>
+        <translation>변경 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="144"/>
         <source>%1-%2 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>
@@ -21985,33 +22619,33 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="72"/>
         <source>no answer in %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s 내 응답 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="81"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>오류: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="115"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>서버 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="119"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에 연결 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="131"/>
         <location filename="../widgets/NbmCluster.cpp" line="154"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 끊김</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="142"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="165"/>
@@ -22022,13 +22656,13 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="214"/>
         <source>connected as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(으)로 연결됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="248"/>
         <location filename="../widgets/NbmCluster.cpp" line="249"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>서버가 %1 s 동안 로그인을 차단합니다: 나중에 다시 시도</translation>
     </message>
 </context>
 <context>
@@ -22036,7 +22670,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="87"/>
         <source>FT8 decoder benchmark</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 디코더 벤치마크</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
@@ -22051,12 +22685,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Date UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC 날짜</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Time UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC 시간</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22066,7 +22700,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22076,57 +22710,57 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>디코더</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>합계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 1</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 패스 1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 2</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 패스 2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 3</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 패스 3</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 total</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 합계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
-        <translation type="unfinished"></translation>
+        <translation>SD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>superldpc</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
-        <translation type="unfinished"></translation>
+        <translation>BP+OSD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>FT8S</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8S</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>기타</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
@@ -22136,17 +22770,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
         <source>Open CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>CSV 열기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="115"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="180"/>
         <source>%1 periods · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 주기 · %2</translation>
     </message>
 </context>
 <context>
@@ -22154,7 +22788,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
         <source>Locators and DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>로케이터 및 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
@@ -22164,33 +22798,33 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="112"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="223"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="114"/>
         <source>Cont.</source>
-        <translation type="unfinished"></translation>
+        <translation>대륙</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="116"/>
         <source>CQ zone</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ 존</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="118"/>
         <source>ITU zone</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU 존</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="127"/>
         <source>confirmed only (LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>확인된 것만 (LoTW)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
@@ -22205,53 +22839,53 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Others</source>
-        <translation type="unfinished"></translation>
+        <translation>기타</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="259"/>
         <source>Tot.</source>
-        <translation type="unfinished"></translation>
+        <translation>합계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="174"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드의 새 그리드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="175"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드의 새 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="179"/>
         <source>band in use</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 중인 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="222"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>그리드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="224"/>
         <source>Callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="225"/>
         <source>CQ zones</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ 존</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="226"/>
         <source>ITU zones</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU 존</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="227"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>대륙</translation>
     </message>
 </context>
 <context>
@@ -22260,37 +22894,37 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
         <source>opens with ⚙ next to the button</source>
-        <translation type="unfinished"></translation>
+        <translation>버튼 옆의 ⚙로 엽니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="211"/>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation>대상</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="212"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO가 끝날 때까지 호출부호에 고정 (Pounce)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Priority queue</source>
-        <translation type="unfinished"></translation>
+        <translation>우선순위 대기열</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="217"/>
         <source>Ctrl + double click = add</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl + 더블클릭 = 추가</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="227"/>
         <source>Who to call next (Auto Call Next)</source>
-        <translation type="unfinished"></translation>
+        <translation>다음에 호출할 국 (Auto Call Next)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="228"/>
@@ -22300,32 +22934,32 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="229"/>
         <source>New grid / new band</source>
-        <translation type="unfinished"></translation>
+        <translation>새 그리드 / 새 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="230"/>
         <source>Farthest first (distance from my locator)</source>
-        <translation type="unfinished"></translation>
+        <translation>먼 순서 (내 로케이터로부터의 거리)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
-        <translation type="unfinished"></translation>
+        <translation>나를 호출하는 국에 응답 (내 CQ에 대한 응답이 먼저)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>LoTW users only</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 사용자만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
-        <translation type="unfinished"></translation>
+        <translation>나를 먼저 수신한 국 (PSKReporter) 📶</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="236"/>
         <source>Minimum SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>최소 SNR</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="237"/>
@@ -22335,97 +22969,113 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="238"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>대륙</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>모두</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="242"/>
         <source>outside my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>내 대륙 밖</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="252"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="255"/>
         <source>Auto CQ: calls CQ by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ: 자동으로 CQ를 호출합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="256"/>
         <source> times</source>
-        <translation type="unfinished"></translation>
+        <translation> 회</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="260"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 응답: 필터링된 국에 자동으로 응답합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="261"/>
         <source>Alternate CQ and answers</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ와 응답을 번갈아</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source>Limits and safety</source>
-        <translation type="unfinished"></translation>
+        <translation>한계 및 안전</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="266"/>
         <source>QSOs per session</source>
-        <translation type="unfinished"></translation>
+        <translation>세션당 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>Listen without TX every</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 없이 청취, 매</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="274"/>
         <source> QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation> QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="275"/>
         <source>for</source>
-        <translation type="unfinished"></translation>
+        <translation>대상</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="276"/>
         <source> cycles</source>
-        <translation type="unfinished"></translation>
+        <translation> 주기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Quick RR73 (double click on Tx2)</source>
-        <translation type="unfinished"></translation>
+        <translation>빠른 RR73 (Tx2 더블클릭)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation type="unfinished"></translation>
+        <translation>운용자가 아무것도 건드리지 않으면 중지:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 분</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="288"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 워치독과 무활동 중지는 항상 사용할 수 있으며 끌 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="307"/>
         <source>Click to remove %1 from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>클릭하면 대기열에서 %1 제거</translation>
+    </message>
+    <message>
+        <source>priority queue %1</source>
+        <translation>우선순위 대기열 %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>새 DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>밴드의 새 그리드</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>밴드에서 새로움</translation>
     </message>
 </context>
 <context>
@@ -22433,7 +23083,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
         <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN 오디오에는 48 kHz 오디오 경로가 필요합니다 (다운샘플 계수 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
@@ -22443,7 +23093,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
         <source>Icom LAN audio: 48 kHz from the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN 오디오: 무전기에서 48 kHz</translation>
     </message>
 </context>
 <context>
@@ -22451,7 +23101,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
         <source>Icom LAN audio: no readable transmit source</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN 오디오: 읽을 수 있는 송신 소스가 없습니다</translation>
     </message>
 </context>
 <context>
@@ -22459,12 +23109,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
         <source>Icom LAN</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
         <source>RX and TX audio over the network (48 kHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크를 통한 RX 및 TX 오디오 (48 kHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
@@ -22477,17 +23127,17 @@ The model is recognised from the radio when connecting.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
         <source>UDP port of the CI-V stream (radio default 50002)</source>
-        <translation type="unfinished"></translation>
+        <translation>CI-V 스트림의 UDP 포트 (무전기 기본값 50002)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
         <source>UDP port of the audio stream (radio default 50003)</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 스트림의 UDP 포트 (무전기 기본값 50003)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
         <source>Network user name set on the radio (1-16 ASCII characters)</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기에 설정된 네트워크 사용자 이름 (ASCII 문자 1-16자)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
@@ -22504,17 +23154,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
         <source>CI-V port:</source>
-        <translation type="unfinished"></translation>
+        <translation>CI-V 포트:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
         <source>Audio port:</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 포트:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
         <source>User:</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
@@ -22524,17 +23174,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
         <source>Model: %1 (CI-V address %2h)</source>
-        <translation type="unfinished"></translation>
+        <translation>모델: %1 (CI-V 주소 %2h)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
         <source>Model: recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>모델: 연결 시 무전기에서 인식됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>(시스템 키체인에 저장됨)</translation>
     </message>
 </context>
 <context>
@@ -22542,17 +23192,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="74"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 만들 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="96"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 쓸 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="110"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX를 찾을 수 없음</translation>
     </message>
 </context>
 <context>
@@ -22560,38 +23210,38 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="97"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>오류: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="127"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>서버 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="129"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에 연결 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="139"/>
         <location filename="../widgets/NbmKstChat.cpp" line="157"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 끊김</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="146"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="210"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(으)로 로그인 중</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="221"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>채팅에서 %1(으)로</translation>
     </message>
 </context>
 <context>
@@ -22600,28 +23250,28 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="139"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 채팅</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="93"/>
         <source>ON4KST room</source>
-        <translation type="unfinished"></translation>
+        <translation>ON4KST 룸</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="98"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="335"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>연결되지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="101"/>
         <source>any distance</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 거리</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="102"/>
         <source>within %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 km 이내</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -22631,81 +23281,81 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All messages of the room</source>
-        <translation type="unfinished"></translation>
+        <translation>룸의 모든 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="112"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="377"/>
         <source>For me</source>
-        <translation type="unfinished"></translation>
+        <translation>나에게</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="112"/>
         <source>Only the messages addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>나에게 보낸 메시지만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="113"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="366"/>
         <source>Only QRV in this mode</source>
-        <translation type="unfinished"></translation>
+        <translation>이 모드의 QRV만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="113"/>
         <source>Only the messages that name the mode you are using</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 중인 모드를 명시한 메시지만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="114"/>
         <source>Hide worked</source>
-        <translation type="unfinished"></translation>
+        <translation>교신한 국 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="114"/>
         <source>Hide the stations already worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>이 밴드에서 이미 교신한 국을 숨깁니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="132"/>
         <source>Show the server text</source>
-        <translation type="unfinished"></translation>
+        <translation>서버 텍스트 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="134"/>
         <source>Refresh the user list</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 목록 새로 고침</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="135"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 채팅 설정…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>From</source>
-        <translation type="unfinished"></translation>
+        <translation>보낸 사람</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>To</source>
-        <translation type="unfinished"></translation>
+        <translation>받는 사람</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
@@ -22717,52 +23367,52 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="407"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="547"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>모두</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="171"/>
         <source>Click a callsign to open the conversation</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호를 클릭하면 대화가 열립니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="189"/>
         <source>Put in DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX call에 입력</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="189"/>
         <source>DX call and locator of this station in NBMODES</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES에서 이 국의 DX 호출부호와 로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="190"/>
         <source>Sked?</source>
-        <translation type="unfinished"></translation>
+        <translation>Sked?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="190"/>
         <source>Prepare a sked request on your frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>내 주파수와 모드로 sked 요청을 준비합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="191"/>
         <source>QRV here</source>
-        <translation type="unfinished"></translation>
+        <translation>여기서 QRV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="191"/>
         <source>Prepare a message with your frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>내 주파수와 모드가 담긴 메시지를 준비합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="192"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>로테이터 지정</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="192"/>
         <source>Turn the antenna to this station</source>
-        <translation type="unfinished"></translation>
+        <translation>안테나를 이 국으로 돌립니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -22772,33 +23422,33 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter windows towards this station</source>
-        <translation type="unfinished"></translation>
+        <translation>이 국을 향한 항공기 스캐터 창</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="194"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>교신함</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="194"/>
         <source>Mark this station as worked in this session</source>
-        <translation type="unfinished"></translation>
+        <translation>이 세션에서 이 국을 교신한 것으로 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="195"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>건너뛰기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="195"/>
         <source>Grey out this station for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>이 세션에서 이 국을 회색 처리</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="251"/>
         <source>search callsign or locator</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호 또는 로케이터 검색</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -22813,133 +23463,153 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>aircraft now</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 항공기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>within 3 min</source>
-        <translation type="unfinished"></translation>
+        <translation>3분 이내</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>hears you on PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter에서 나를 수신함</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="272"/>
         <source>red dot = away</source>
-        <translation type="unfinished"></translation>
+        <translation>빨간 점 = 자리 비움</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="294"/>
         <source>Directed message: click to send to everybody instead</source>
-        <translation type="unfinished"></translation>
+        <translation>지정 메시지: 클릭하면 대신 모든 국에게 보냅니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="298"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지 또는 /로 시작하는 명령</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="299"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>보내기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="301"/>
         <source>To all</source>
-        <translation type="unfinished"></translation>
+        <translation>모두에게</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="302"/>
         <source>Send to the whole room, without a recipient</source>
-        <translation type="unfinished"></translation>
+        <translation>수신자 없이 룸 전체에 보내기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="319"/>
         <source>Click a callsign = conversation · double click = DX call and locator in NBMODES</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호 클릭 = 대화 · 더블클릭 = NBMODES에서 DX 호출부호와 로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="366"/>
         <source>Only QRV in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 QRV만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="377"/>
         <source>For me (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>나에게 (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="491"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="505"/>
         <source>away</source>
-        <translation type="unfinished"></translation>
+        <translation>멀리</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="491"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>있음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="496"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter에서</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="502"/>
         <source>bands already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>이미 교신한 밴드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="504"/>
         <source>%1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1분</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="505"/>
         <source>%1 (away)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (자리 비움)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="520"/>
         <source>Connected users (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>접속 중인 사용자 (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="535"/>
         <source>Conversation with %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1과(와)의 대화</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="540"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>교신함</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="541"/>
         <source>skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>건너뜀</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="557"/>
         <source>To: %1 ✕</source>
+        <translation>받는 사람: %1 ✕</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
+        <source>Chat messages appear here</source>
+        <translation>채팅 메시지가 여기에 표시됩니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
+        <source>Call</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
+        <source>Air</source>
+        <translation>항공기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
+        <source>Users</source>
+        <translation>사용자</translation>
     </message>
 </context>
 <context>
@@ -22947,68 +23617,68 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="75"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>자격 증명 (시스템 키체인)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="84"/>
         <source>no QSO to send</source>
-        <translation type="unfinished"></translation>
+        <translation>보낼 QSO 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="98"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 이메일:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="99"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 비밀번호:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="100"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 응용 프로그램 API 키:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="101"/>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="169"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>자격 증명 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="133"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ Logbook API 키:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="134"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>API 키 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="158"/>
         <source>%1 QSOs added, %2 refused or already present</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1개 추가됨, %2개 거부되었거나 이미 있음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="167"/>
         <source>eQSL user (callsign):</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL 사용자 (호출부호):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="168"/>
         <source>eQSL password:</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL 비밀번호:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="215"/>
         <source>Where is TQSL (TrustedQSL)?</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL (TrustedQSL)은 어디에 있습니까?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="216"/>
         <source>TQSL not found</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL을 찾을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
@@ -23018,37 +23688,37 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
         <source>TQSL station location name:</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL 스테이션 위치 이름:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="224"/>
         <source>station location missing</source>
-        <translation type="unfinished"></translation>
+        <translation>스테이션 위치 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="228"/>
         <source>cannot write the temporary file</source>
-        <translation type="unfinished"></translation>
+        <translation>임시 파일을 쓸 수 없습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>all QSOs were already on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 QSO가 이미 LoTW에 있었습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>sent (some QSOs were already on LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>전송됨 (일부 QSO는 이미 LoTW에 있었음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>signed and sent</source>
-        <translation type="unfinished"></translation>
+        <translation>서명 후 전송됨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="244"/>
         <source>TQSL error %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL 오류 %1: %2</translation>
     </message>
 </context>
 <context>
@@ -23056,12 +23726,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>API 키 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>자격 증명 없음</translation>
     </message>
 </context>
 <context>
@@ -23069,7 +23739,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>날짜</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
@@ -23089,7 +23759,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
@@ -23115,12 +23785,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <source>Freq kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>주파수 kHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Prop</source>
-        <translation type="unfinished"></translation>
+        <translation>전파</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
@@ -23130,48 +23800,49 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>코멘트</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="64"/>
         <source>NBMODES-IC8TEM log</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM 로그</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="71"/>
         <source>☰ Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>☰ 메뉴</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="74"/>
         <source>Create new log (with a copy of the old one)</source>
-        <translation type="unfinished"></translation>
+        <translation>새 로그 만들기 (이전 로그 사본 포함)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="75"/>
         <source>Create a copy of the log</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 사본 만들기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="78"/>
         <source>Copy saved:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>사본 저장됨:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="81"/>
         <source>Add ADIF to the log (without duplicates)…</source>
-        <translation type="unfinished"></translation>
+        <translation>로그에 ADIF 추가 (중복 제외)…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="82"/>
         <source>Add ADIF to the log</source>
-        <translation type="unfinished"></translation>
+        <translation>로그에 ADIF 추가</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="82"/>
         <source>ADIF (*.adi *.adif)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="88"/>
@@ -23179,67 +23850,70 @@ The PTT goes through CAT.</source>
 added: %2
 already in the log: %3
 without callsign or date: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>읽은 QSO: %1
+추가됨: %2
+이미 로그에 있음: %3
+호출부호 또는 날짜 없음: %4</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="92"/>
         <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog / Log4OM / CQRLOG / KLog에서 추가…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="97"/>
         <source>Export selected in ADIF…</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 항목을 ADIF로 내보내기…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="98"/>
         <source>Export all in ADIF…</source>
-        <translation type="unfinished"></translation>
+        <translation>모두 ADIF로 내보내기…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="99"/>
         <source>Export in Cabrillo…</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo로 내보내기…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="100"/>
         <source>Export in EDI (VHF/UHF contests)…</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI로 내보내기 (VHF/UHF 콘테스트)…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="106"/>
         <source>Send selected QSOs to</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 QSO 보내기:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="116"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 QSO가 없습니다: 로그의 QSO %1개 모두를 %2(으)로 보낼까요?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="126"/>
         <source>Find and delete duplicate QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>중복 QSO 찾아서 삭제…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="127"/>
         <source>Log statistics by band and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드 및 모드별 로그 통계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="130"/>
         <source>Find:</source>
-        <translation type="unfinished"></translation>
+        <translation>찾기:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="132"/>
         <source>callsign, locator, comment…</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호, 로케이터, 코멘트…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="135"/>
         <source>Fictitious log reset (UTC):</source>
-        <translation type="unfinished"></translation>
+        <translation>가상 로그 초기화 (UTC):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
@@ -23255,70 +23929,70 @@ without callsign or date: %4</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="166"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
         <source>Edit QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 편집</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
         <source>Add QSO manually</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 수동 추가</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="168"/>
         <source>Delete selected</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 항목 삭제</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="169"/>
         <source>Default sort</source>
-        <translation type="unfinished"></translation>
+        <translation>기본 정렬</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="170"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>닫기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="177"/>
         <source>Select one QSO to edit.</source>
-        <translation type="unfinished"></translation>
+        <translation>편집할 QSO 하나를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
         <source>QSOs in the log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>로그의 QSO: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
         <source> (shown %1)</source>
-        <translation type="unfinished"></translation>
+        <translation> (%1 표시됨)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="305"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="484"/>
         <source>No QSO selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 QSO가 없습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
         <source>Export in ADIF</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF로 내보내기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
         <source>ADIF (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="312"/>
         <source>%1 QSOs exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1개 내보냄.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
         <source>Export in Cabrillo</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo로 내보내기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
@@ -23329,49 +24003,49 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
         <source>Cabrillo (*.log *.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo (*.log *.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="339"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
         <source>Export in EDI</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI로 내보내기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
         <source>EDI (*.edi)</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI (*.edi)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="362"/>
         <source>Duplicate QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>중복 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="364"/>
         <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
-        <translation type="unfinished"></translation>
+        <translation>중복은 호출부호, 밴드, 모드가 같고 다음 조건도 같은 QSO입니다:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="365"/>
         <source>the same start time (identical QSOs)</source>
-        <translation type="unfinished"></translation>
+        <translation>같은 시작 시각 (동일한 QSO)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="366"/>
         <source>start within (minutes):</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 시간 내 시작 (분):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="370"/>
         <source>the same UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>같은 UTC 날짜</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="379"/>
@@ -23381,45 +24055,59 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="391"/>
         <source>No duplicate QSOs found.</source>
-        <translation type="unfinished"></translation>
+        <translation>중복 QSO를 찾지 못했습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
         <source>%1 duplicate QSOs in %2 groups: delete them from the log?
 A copy of the log is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>%2개 그룹에 중복 QSO %1개: 로그에서 삭제하시겠습니까?
+로그 사본이 보관됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="406"/>
         <source>Log statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 통계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="431"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>합계</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="473"/>
         <source>Callsign and date (YYYYMMDD) are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>호출부호와 날짜(YYYYMMDD)가 필요합니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="487"/>
         <source>Delete %1 QSOs from the log?
 %2
 A copy of the log is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>로그에서 QSO %1개를 삭제할까요?
+%2
+로그 사본이 보관됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="497"/>
         <source>Start a new empty log? The current one is kept as a copy next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>새 빈 로그를 시작할까요? 현재 로그는 옆에 사본으로 보관됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="501"/>
         <source>Could not copy the old log: nothing changed.</source>
+        <translation>이전 로그를 복사할 수 없습니다: 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23428,27 +24116,27 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="56"/>
         <source>NBMODES manual</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 설명서</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="59"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>뒤로</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="61"/>
         <source>Contents</source>
-        <translation type="unfinished"></translation>
+        <translation>내용</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="62"/>
         <source>Find in the manual…</source>
-        <translation type="unfinished"></translation>
+        <translation>설명서에서 찾기…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="65"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>이전</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
@@ -23458,22 +24146,22 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
         <source>Open PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF 열기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="69"/>
         <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
-        <translation type="unfinished"></translation>
+        <translation>같은 설명서를 PDF 파일로 열어 인쇄하거나 PDF 리더로 읽습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="117"/>
         <source>Not found: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>찾을 수 없음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF 설명서를 열 수 없습니다: %1</translation>
     </message>
 </context>
 <context>
@@ -23481,27 +24169,27 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="92"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 만들 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="123"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 쓸 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="131"/>
         <source>cannot copy %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 복사할 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="156"/>
         <source>MSHV not found</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV를 찾을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="178"/>
         <source>the copy could still reach the radio (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>사본이 여전히 무전기에 도달할 수 있습니다 (%1)</translation>
     </message>
 </context>
 <context>
@@ -23510,87 +24198,87 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="56"/>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="60"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="63"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV(LZ2HV)의 Multi Answer Auto Seq 프로토콜과 MSHV-IC8TEM의 슬롯 잠금 해제</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="91"/>
         <source>TX slots at most</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 슬롯 최대</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="91"/>
         <source>(1-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>(1-5)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
-        <translation type="unfinished"></translation>
+        <translation>복합 메시지 SMSG (RR73 + 리포트, Fox처럼)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>빈 슬롯에서 CQ (MSHV처럼): QSO가 슬롯보다 적으면 빈 슬롯 하나가 CQ를 호출합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="96"/>
         <source>standard</source>
-        <translation type="unfinished"></translation>
+        <translation>표준</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="97"/>
         <source>non-standard</source>
-        <translation type="unfinished"></translation>
+        <translation>비표준</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="100"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>프로토콜</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="102"/>
         <source>new ones, then the farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>새 국 먼저, 그다음 먼 순서</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="103"/>
         <source>the strongest</source>
-        <translation type="unfinished"></translation>
+        <translation>가장 강한</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="104"/>
         <source>order of arrival</source>
-        <translation type="unfinished"></translation>
+        <translation>도착 순서</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="107"/>
         <source>Queue order</source>
-        <translation type="unfinished"></translation>
+        <translation>대기열 순서</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Tries per slot before leaving it</source>
-        <translation type="unfinished"></translation>
+        <translation>슬롯을 떠나기 전 시도 횟수</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="113"/>
         <source>Skip who is already worked on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드에서 이미 교신한 국 건너뛰기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="114"/>
         <source>Unlock the TX slots (MSHV-IC8TEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 슬롯 잠금 해제 (MSHV-IC8TEM)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="115"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 시퀀스는 호출을 바꾼 뒤 응답하는 국을 따릅니다 (JTDX처럼)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
@@ -23603,57 +24291,57 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="48"/>
         <source>Check and highlight new CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>새 CQZ 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="49"/>
         <source>Check and highlight new ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>새 ITUZ 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="50"/>
         <source>Check and highlight new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>새 DXCC 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="51"/>
         <source>Check and highlight new state</source>
-        <translation type="unfinished"></translation>
+        <translation>새 주(state) 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="52"/>
         <source>Check and highlight new grids</source>
-        <translation type="unfinished"></translation>
+        <translation>새 그리드 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="53"/>
         <source>Check and highlight new prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>새 프리픽스 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="54"/>
         <source>Check and highlight new calls</source>
-        <translation type="unfinished"></translation>
+        <translation>새 호출부호 확인 및 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="63"/>
         <source>New CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>새 CQZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="64"/>
         <source>New CQZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 CQZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="65"/>
         <source>New ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>새 ITUZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="66"/>
         <source>New ITUZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 ITUZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
@@ -23663,17 +24351,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
         <source>New DXCC on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="69"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>새 주(State)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="70"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 주(State)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
@@ -23683,17 +24371,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
         <source>New Grid on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 그리드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="73"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>새 프리픽스</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="74"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 프리픽스</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
@@ -23703,123 +24391,123 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
         <source>New Call on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드/모드의 새 호출부호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="100"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>'새로운 국' 및 '이전 교신' 상태 알림</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="106"/>
         <source>per band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드별</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="107"/>
         <source>per mode</source>
-        <translation type="unfinished"></translation>
+        <translation>모드별</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="107"/>
         <source>Beep as well</source>
-        <translation type="unfinished"></translation>
+        <translation>비프음도</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="124"/>
         <source>Highlight worked ones</source>
-        <translation type="unfinished"></translation>
+        <translation>교신한 국 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="125"/>
         <source>strike it</source>
-        <translation type="unfinished"></translation>
+        <translation>취소선 긋기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="126"/>
         <source>underline it</source>
-        <translation type="unfinished"></translation>
+        <translation>밑줄 긋기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="127"/>
         <source>don&apos;t show it</source>
-        <translation type="unfinished"></translation>
+        <translation>표시하지 않음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="136"/>
         <source>Beep on my call</source>
-        <translation type="unfinished"></translation>
+        <translation>내 호출부호에서 비프음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="137"/>
         <source>Beep on 1st decoded message</source>
-        <translation type="unfinished"></translation>
+        <translation>첫 디코딩 메시지에서 비프음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="139"/>
         <source>Show DX</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="140"/>
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지의 DX 국가 이름/프리픽스를 «메시지의 내 호출부호» 색상으로 표시합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="146"/>
         <source>Highlight other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>기타 표준 메시지 강조</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="147"/>
         <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
-        <translation type="unfinished"></translation>
+        <translation>새 DXCC/그리드/호출부호를 CQ와 내게 오는 호출뿐 아니라 리포트, RRR, 73에서도 확인합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="148"/>
         <source>Inverse text/background color</source>
-        <translation type="unfinished"></translation>
+        <translation>글자색/배경색 반전</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="149"/>
         <source>Swap text and background colour of received messages</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 메시지의 글자색과 배경색을 맞바꿉니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="155"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="173"/>
         <source>Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>마커</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>red / my call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>빨강 / 메시지의 내 호출부호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="157"/>
         <source>blue / my call at QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>파랑 / QSO 시 내 호출부호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="158"/>
         <source>Red marker at the end of the line when the message is addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지가 나에게 보내진 경우 줄 끝에 빨간 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="159"/>
         <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지가 진행 중인 QSO의 상대국에서 온 경우 빨간색 대신 파란색 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="160"/>
         <source>Hide hint char</source>
-        <translation type="unfinished"></translation>
+        <translation>힌트 문자 숨기기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="161"/>
         <source>Other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>기타 표준 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
@@ -23829,22 +24517,22 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation type="unfinished"></translation>
+        <translation>줄 끝에 사전 표시(a1...a9)를 표시하지 않습니다. '?'는 유지됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="189"/>
         <source>Colour set to edit:</source>
-        <translation type="unfinished"></translation>
+        <translation>편집할 색상 세트:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="190"/>
         <source>light theme</source>
-        <translation type="unfinished"></translation>
+        <translation>밝은 테마</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="191"/>
         <source>dark theme</source>
-        <translation type="unfinished"></translation>
+        <translation>어두운 테마</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="192"/>
@@ -23854,17 +24542,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="194"/>
         <source>Default colours</source>
-        <translation type="unfinished"></translation>
+        <translation>기본 색상</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="195"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 세트의 표준 색상으로 되돌립니다 (취소하면 버립니다)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="205"/>
         <source>Configuration tips: click a button to choose its colour</source>
-        <translation type="unfinished"></translation>
+        <translation>구성 팁: 버튼을 클릭하여 색상을 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="225"/>
@@ -23875,13 +24563,13 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="234"/>
         <source>RR73/73</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="238"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
         <source>CQ/73 in message</source>
-        <translation type="unfinished"></translation>
+        <translation>메시지의 CQ/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="239"/>
@@ -23893,7 +24581,7 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="248"/>
         <source>Other standard message</source>
-        <translation type="unfinished"></translation>
+        <translation>기타 표준 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
@@ -23904,6 +24592,26 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="277"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="285"/>
         <source>Worked one</source>
+        <translation>교신한 국</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>데스크톱 알림: 새 DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>데스크톱 알림: 밴드의 새 DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23912,12 +24620,12 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
-        <translation type="unfinished"></translation>
+        <translation>응답 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="54"/>
         <source>server not found</source>
-        <translation type="unfinished"></translation>
+        <translation>서버를 찾을 수 없음</translation>
     </message>
 </context>
 <context>
@@ -23926,7 +24634,7 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="264"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>메테오 스캐터 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="275"/>
@@ -23936,12 +24644,12 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="286"/>
         <source>same view for all MS modes, as in MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 MS 모드에 같은 보기, MSHV처럼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="290"/>
         <source>ZAP carriers</source>
-        <translation type="unfinished"></translation>
+        <translation>ZAP 캐리어</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="291"/>
@@ -23951,7 +24659,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>NB2 (spares the pings)</source>
-        <translation type="unfinished"></translation>
+        <translation>NB2 (핑을 보존)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="294"/>
@@ -23961,7 +24669,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
         <source>Auto (neural network)</source>
-        <translation type="unfinished"></translation>
+        <translation>자동 (신경망)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="302"/>
@@ -23972,17 +24680,17 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="309"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1039"/>
         <source>Previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 주기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="318"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>메인 창</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="357"/>
         <source>White line level</source>
-        <translation type="unfinished"></translation>
+        <translation>흰 선 레벨</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="358"/>
@@ -23992,84 +24700,84 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="380"/>
         <source>Back to 0 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>0 dB로 복귀</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
         <source>left click: narrow window</source>
-        <translation type="unfinished"></translation>
+        <translation>왼쪽 클릭: 좁은 창</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
         <source>right click: double window</source>
-        <translation type="unfinished"></translation>
+        <translation>오른쪽 클릭: 이중 창</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="416"/>
         <source>Tone · Contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>톤 · 대비</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="439"/>
         <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
-        <translation type="unfinished"></translation>
+        <translation>톤: 워터폴을 더 밝게 또는 어둡게 (그리기에만 영향, 디코딩은 변하지 않음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="441"/>
         <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
-        <translation type="unfinished"></translation>
+        <translation>대비: 약한 신호가 노랗게 변하는 속도 (그리기에만 영향, 디코딩은 변하지 않음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="461"/>
         <source>2D: current period and previous period one under the other</source>
-        <translation type="unfinished"></translation>
+        <translation>2D: 현재 주기와 이전 주기를 위아래로 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="462"/>
         <source>1D: one display only, twice as tall (D1 or D2)</source>
-        <translation type="unfinished"></translation>
+        <translation>1D: 표시 하나만, 두 배 높이 (D1 또는 D2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="463"/>
         <source>D1: with one display, show the current period</source>
-        <translation type="unfinished"></translation>
+        <translation>D1: 표시가 하나일 때 현재 주기를 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="464"/>
         <source>D2: with one display, show the previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>D2: 표시가 하나일 때 이전 주기를 표시</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="484"/>
         <source>Ping decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>핑 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="487"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="497"/>
         <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
-        <translation type="unfinished"></translation>
+        <translation>더블클릭: 이 핑을 디코딩 (좁은 창) · 오른쪽 클릭: 좁은 창 또는 이중 창</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="504"/>
         <source>Decode this ping (narrow window)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 핑 디코딩 (좁은 창)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="505"/>
         <source>Decode this ping (double window)</source>
-        <translation type="unfinished"></translation>
+        <translation>이 핑 디코딩 (이중 창)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="544"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>속도</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="545"/>
@@ -24084,47 +24792,47 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="551"/>
         <source>Lowest audio frequency shown on the display</source>
-        <translation type="unfinished"></translation>
+        <translation>표시되는 가장 낮은 오디오 주파수</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="552"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>너비</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="553"/>
         <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
-        <translation type="unfinished"></translation>
+        <translation>화면에 표시되는 오디오 대역폭 (최대 6000 Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
         <source>Save 1</source>
-        <translation type="unfinished"></translation>
+        <translation>저장 1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="567"/>
         <source>Save the current period (display 1) as a WAV file in the Save folder</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 주기(표시 1)를 저장 폴더에 WAV 파일로 저장합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
         <source>Save 2</source>
-        <translation type="unfinished"></translation>
+        <translation>저장 2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="569"/>
         <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 주기(표시 2)를 저장 폴더에 WAV 파일로 저장합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="588"/>
         <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
-        <translation type="unfinished"></translation>
+        <translation>수신용 메테오 스캐터 모드 (모드 알약으로 선택)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="599"/>
         <source>Decode all</source>
-        <translation type="unfinished"></translation>
+        <translation>모두 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="600"/>
@@ -24134,7 +24842,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="604"/>
         <source>Real time</source>
-        <translation type="unfinished"></translation>
+        <translation>실시간</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="605"/>
@@ -24144,58 +24852,58 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
         <source>Message being sent or about to be sent</source>
-        <translation type="unfinished"></translation>
+        <translation>송신 중이거나 곧 송신할 메시지</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="938"/>
         <source>Nothing to save yet: the display is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>아직 저장할 것이 없습니다: 표시가 비어 있습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
         <source>Saved: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>저장됨: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
         <source>Could not save: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>저장할 수 없음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1035"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
         <source>Selected ping</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 핑</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1036"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>아래에서 클릭한 영역 확대 (%1–%2 s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
         <source>click on a ping below</source>
-        <translation type="unfinished"></translation>
+        <translation>아래의 핑을 클릭하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1040"/>
         <source>Whole period</source>
-        <translation type="unfinished"></translation>
+        <translation>전체 주기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1041"/>
         <source>previous</source>
-        <translation type="unfinished"></translation>
+        <translation>이전</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1051"/>
         <source>click</source>
-        <translation type="unfinished"></translation>
+        <translation>클릭</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1058"/>
         <source>(not decoded) · double click to decode</source>
-        <translation type="unfinished"></translation>
+        <translation>(디코딩되지 않음) · 더블클릭하여 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1075"/>
@@ -24207,18 +24915,41 @@ A copy of the log is kept.</source>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>다음 버전에서 제공됩니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
+        <translation>Dec 번호는 스펙트럼의 빨간 선과 일치하며, ms 열은 핑의 길이입니다</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>오디오 대기 중 (MSK144, 모니터 켬)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
+        <source>waterfall · power curve · red lines = decodes</source>
+        <translation>워터폴 · 파워 곡선 · 빨간 선 = 디코딩</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>RX 제외</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="291"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 입력에는 48 kHz 오디오 경로가 필요합니다 (다운샘플 계수 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="305"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 소스 "%1"을(를) 이 컴퓨터에서 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="311"/>
@@ -24228,7 +24959,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="354"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 소스 "%1": %2</translation>
     </message>
 </context>
 <context>
@@ -24236,17 +24967,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="190"/>
         <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) %2(으)로 복사할 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="209"/>
         <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 읽을 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="244"/>
         <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) 쓸 수 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="280"/>
@@ -24264,7 +24995,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="289"/>
         <source>Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>하드웨어</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="293"/>
@@ -24284,17 +25015,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>Region %1</source>
-        <translation type="unfinished"></translation>
+        <translation>지역 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>켬</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>끔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="387"/>
@@ -24306,88 +25037,88 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="391"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="745"/>
         <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>유효한 호출부호가 아닙니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="398"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="752"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>로케이터</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="402"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="756"/>
         <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>유효한 로케이터가 아닙니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="413"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="764"/>
         <source>IARU region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU 지역</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="428"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>이 컴퓨터에 이 이름의 사운드 카드가 없습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="444"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 입력</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="445"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="786"/>
         <source>Input channel</source>
-        <translation type="unfinished"></translation>
+        <translation>입력 채널</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="446"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="782"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>사운드 카드 출력</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="447"/>
         <source>Output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>출력 채널</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="798"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>이 모델은 NBMODES 무전기 목록에 없습니다: 설정 › 무전기에서 직접 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="468"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>설정에서 확인을 누르면 무전기가 다시 연결됩니다: PTT를 확인하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="481"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="822"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 포트</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="488"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="560"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
+        <translation>이 컴퓨터에서 %1을(를) 찾을 수 없습니다: 연결할 경우에만 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="491"/>
         <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기 모델에 따라 다릅니다: 직접 확인하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="502"/>
@@ -24414,59 +25145,59 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="542"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="858"/>
         <source>PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 방식</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="862"/>
         <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>송신하기 전에 PTT 포트를 확인하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="555"/>
         <source>PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 포트</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="571"/>
         <source>Split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>스플릿 운용</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="585"/>
         <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 폴링 간격 (s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="595"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="894"/>
         <source>UDP server</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP 서버</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="599"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
+        <translation>JTAlert 또는 GridTracker를 가리킬 수 있습니다: NBMODES도 그곳으로 보내야 할 때만 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="608"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="909"/>
         <source>UDP server port</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP 서버 포트</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="613"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>not a valid port</source>
-        <translation type="unfinished"></translation>
+        <translation>유효한 포트가 아닙니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="630"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="883"/>
         <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter로 스팟</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="631"/>
@@ -24477,180 +25208,180 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
         <source>on, contests only</source>
-        <translation type="unfinished"></translation>
+        <translation>켬, 콘테스트만</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
         <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>켬, 모든 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="647"/>
         <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 자동 기록</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="660"/>
         <source>Frequency list</source>
-        <translation type="unfinished"></translation>
+        <translation>주파수 목록</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="661"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>있음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
         <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
+        <translation>가져오지 않음: NBMODES는 자체 밴드 플랜을 유지합니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="669"/>
         <source>Other configurations</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 구성</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="672"/>
         <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
+        <translation>읽지 않음: 사용 중인 구성만 가져옵니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="686"/>
         <source>Notifications: colours and choices</source>
-        <translation type="unfinished"></translation>
+        <translation>알림: 색상 및 선택</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="687"/>
         <source>NBMODES ones</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 항목</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
         <source>%1 colours, %2 choices (%3 set)</source>
-        <translation type="unfinished"></translation>
+        <translation>색상 %1개, 선택 %2개 (설정 %3개)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
         <source>dark</source>
-        <translation type="unfinished"></translation>
+        <translation>어두움</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
         <source>light</source>
-        <translation type="unfinished"></translation>
+        <translation>밝음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
         <source>Macros, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로, 로그 업로드, 비밀번호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="699"/>
         <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로, 색상, 로그 업로드, 비밀번호</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="701"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="944"/>
         <source>never imported</source>
-        <translation type="unfinished"></translation>
+        <translation>가져온 적 없음</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="716"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1120"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1에 MSHV 설정이 없습니다 (settings/ms_settings를 찾을 수 없음)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="767"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV는 지역 번호를 자체 방식으로 매깁니다: 직접 설정하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="789"/>
         <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>의미가 확인되지 않음: 직접 설정하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV에는 자체 무전기 목록이 있습니다: 설정 › 무전기에서 모델을 직접 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="809"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV에는 자체 무전기 목록이 있습니다: 정말 같은 모델일 때만 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="831"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 무전기는 시리얼 포트를 사용하지 않습니다: 먼저 무전기 모델을 직접 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="832"/>
         <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
+        <translation>올바르지 않으면 무전기 모델을 직접 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="887"/>
         <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
+        <translation>의미가 확인되지 않음: 확실할 때만 선택하십시오</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="926"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크 무전기 서버 포트</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="933"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld 서버, 도구 메뉴: 즉시 저장됨 (설정을 거치지 않음), 다음 시작부터 사용</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="942"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
+        <translation>매크로, 색상, 기타 MSHV 설정</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>%1 (%2 configurations)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (구성 %2개)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="993"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="995"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHV에서 설정 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1002"/>
         <source>Other .ini file…</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 .ini 파일…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1003"/>
         <source>MSHV folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 폴더…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>매개변수</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>NBMODES now</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 현재</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Imported</source>
-        <translation type="unfinished"></translation>
+        <translation>가져옴</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>메모</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1022"/>
@@ -24660,17 +25391,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
         <source>Import selected</source>
-        <translation type="unfinished"></translation>
+        <translation>선택 항목 가져오기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1057"/>
         <source>same value</source>
-        <translation type="unfinished"></translation>
+        <translation>같은 값</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1075"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 컴퓨터에서 WSJT-X, JTDX 또는 MSHV 설정을 찾을 수 없습니다: 파일이나 폴더를 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
@@ -24681,32 +25412,32 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1102"/>
         <source>WSJT-X or JTDX settings file</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 또는 JTDX 설정 파일</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1104"/>
         <source>Settings (*.ini)</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 (*.ini)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1109"/>
         <source>This is a settings file of NBMODES itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>이것은 NBMODES 자체의 설정 파일입니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 폴더 (settings/ms_settings가 있는 폴더)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1150"/>
         <source>Nothing selected: nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 항목이 없습니다: 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1161"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 설정 사본을 %1에 저장할 수 없습니다: 아무것도 가져오지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1224"/>
@@ -24723,22 +25454,22 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1228"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>가져오지 않음, NBMODES 무전기는 다른 종류의 포트를 사용합니다 (먼저 무전기 모델을 선택하십시오): %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1231"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>즉시 저장되며 NBMODES 다음 시작부터 사용됩니다: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1232"/>
         <source>Nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1233"/>
         <source>Copies: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>복사: %1</translation>
     </message>
 </context>
 <context>
@@ -24747,28 +25478,29 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>협대역 디지털 모드
+제작: Costantino IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>스펙트럼 열기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
         <location filename="../widgets/NbmStrips.cpp" line="313"/>
         <source>Open MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 표시 열기</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation type="unfinished"></translation>
+        <translation>광대역 스펙트럼 및 워터폴 창을 엽니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>메테오 스캐터 표시를 엽니다 (핑과 해당 디코딩)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
@@ -24783,7 +25515,7 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="181"/>
         <source>%1: coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 다음 버전에서 제공됩니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="220"/>
@@ -24801,27 +25533,27 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="313"/>
         <source>Spot map</source>
-        <translation type="unfinished"></translation>
+        <translation>스팟 지도</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="314"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>주황 밑줄 = 밴드 호핑 순환에 포함</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="321"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드: View › VHF / UHF Buttons · 주파수: File › Settings › Frequencies</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="329"/>
         <source>Choose modes and bands</source>
-        <translation type="unfinished"></translation>
+        <translation>모드와 밴드 선택</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="329"/>
         <source>Modes: View › Mode buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>모드: View › Mode buttons</translation>
     </message>
 </context>
 <context>
@@ -24829,12 +25561,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="39"/>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 광대역 청취 (SDR에서 FT8/FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="54"/>
         <source>Frequencies (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>주파수 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
@@ -24849,17 +25581,17 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>적용</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="73"/>
         <source>Whole segment</source>
-        <translation type="unfinished"></translation>
+        <translation>전체 구간</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="82"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>채움</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
@@ -24870,13 +25602,13 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
@@ -24887,7 +25619,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <source>Audio Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
@@ -24899,7 +25631,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="97"/>
@@ -24924,12 +25656,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>개수</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>새</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="101"/>
@@ -24939,17 +25671,17 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="126"/>
         <source>All decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 디코딩</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="127"/>
         <source>DX heard</source>
-        <translation type="unfinished"></translation>
+        <translation>수신된 DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="132"/>
         <source>Report these decodes to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>이 디코딩을 PSK Reporter에 보고</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="133"/>
@@ -24959,47 +25691,52 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="154"/>
         <source>not understood: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>이해할 수 없음: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="228"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) DX 클러스터에 스팟…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="230"/>
         <source>Spot %1 to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1을(를) DXSummit에 스팟…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="231"/>
         <source>Tune the radio there</source>
-        <translation type="unfinished"></translation>
+        <translation>무전기를 그 주파수로 튜닝</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
         <source>band</source>
-        <translation type="unfinished"></translation>
+        <translation>밴드</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="326"/>
         <source>%1 channels, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>채널 %1개, %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="361"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>채널 %1개, 주기 %2 - %3 건너뜀: 이 PC에 비해 채널이 너무 많습니다</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="529"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>채널 %1개, %2 · 디코딩 %3개 · 마지막 %4, %5 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="531"/>
         <source> · %1 periods skipped</source>
-        <translation type="unfinished"></translation>
+        <translation> · %1 주기 건너뜀</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
+        <translation>쉼표로 구분된 다이얼 주파수(MHz). 모두 SDR 대역 안에 있어야 합니다</translation>
     </message>
 </context>
 <context>
@@ -25013,6 +25750,804 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: 사용자와 비밀번호는 ASCII 문자 1-16자여야 합니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: 연결 끊김</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: 알 수 없는 주소 %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: UDP 소켓을 열 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: %1에 연결 중, 포트 %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - 다시 시도 중</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - 로그인</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>무전기가 스트림을 닫았습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>무전기가 사용자 또는 비밀번호를 거부했습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>토큰 갱신이 거부됨</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - CI-V 및 오디오 여는 중</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>무전기가 스트림을 해제했습니다 (다른 클라이언트?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>인증 실패</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>무전기가 세션을 종료했습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - 무전기 %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: %1에 연결됨</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: %1에 연결됨 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>무전기 응답 없음 (주소, 포트, Network Control ON?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>스트림 허가 없음 (무전기가 다른 클라이언트와 사용 중?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/오디오 스트림이 열리지 않았습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>무전기가 응답을 멈췄습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>세션 토큰 만료됨</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CallInfo</name>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Callsign info</source>
+        <translation>호출부호 정보</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>From cty.dat and the log (new in bold)</source>
+        <translation>cty.dat 및 로그에서 (새 항목은 굵게)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>No DX call</source>
+        <translation>DX call 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>설정되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>searching…</source>
+        <translation>검색 중…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new</source>
+        <translation>새</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>교신한 적 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>%1에서 새로움</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>cty.dat에 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>CQ zone</source>
+        <translation>CQ 존</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>ITU zone</source>
+        <translation>ITU 존</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Locator</source>
+        <translation>로케이터</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>거리, 방위각</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(DXCC 중심에서)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>로그의 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>마지막 QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Bands</source>
+        <translation>밴드</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>모드</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>이름 (로그)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>QRZ.com에 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>이메일</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com 접근…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML 구독의 사용자 및 비밀번호</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com 접근</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>QRZ.com의 내 호출부호</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>저장됨 – 유지하려면 비워 두십시오</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com 비밀번호</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>사용자:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>사용자를 비우고 저장: QRZ.com 접근이 제거됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>시스템 키체인을 사용할 수 없습니다: 비밀번호를 저장할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>접근 제거</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>출력</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>CAT을 통한 무전기 RF 출력. NBMODES는 이 슬라이더를 움직일 때만 변경합니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>무전기 RF 출력</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>알 수 없는 DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1: 교신한 적 없음 (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: %2에서 새로움 (%3에서 교신, LoTW 확인)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: %2에서 새로움 (%3에서 교신, 미확인)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: %2에 LoTW에서 확인됨</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: %2에 교신, 미확인</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC 교신 %1, LoTW 확인 %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: 새 DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Call3Updater</name>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: 다운로드 실패</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: 잘못된 파일</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (새 항목 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (새 항목 %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>소스에 접근할 수 없거나 너무 작음: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>이전 CALL3.TXT에서: %1 (+6자 호출부호 %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>방송으로 알게 된 로케이터: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>고정 로케이터: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT 쓰기 실패</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>호출부호 %1개 — %2. 이전 파일은 CALL3.bak에 있습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Page</name>
+    <message>
+        <source>Frequencies in use (updated while you change the dial or the LO)</source>
+        <translation>사용 중인 주파수 (다이얼 또는 LO를 바꾸면 갱신됨)</translation>
+    </message>
+    <message>
+        <source>Reception (downlink, dial)</source>
+        <translation>수신 (다운링크, 다이얼)</translation>
+    </message>
+    <message>
+        <source>At the SDR (feed)</source>
+        <translation>SDR에서 (피드)</translation>
+    </message>
+    <message>
+        <source>PSK beacon</source>
+        <translation>PSK 비콘</translation>
+    </message>
+    <message>
+        <source>Transmission (uplink)</source>
+        <translation>송신 (업링크)</translation>
+    </message>
+    <message>
+        <source>To the radio via CAT</source>
+        <translation>CAT으로 무전기에</translation>
+    </message>
+    <message>
+        <source>TX audio</source>
+        <translation>TX 오디오</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use QO-100 (narrowband transponder)</source>
+        <translation>QO-100 사용 (협대역 트랜스폰더)</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 · %1</source>
+        <translation>FT8 및 FT4 · %1</translation>
+    </message>
+    <message>
+        <source>FT8 only · %1</source>
+        <translation>FT8만 · %1</translation>
+    </message>
+    <message>
+        <source>FT4 only · %1</source>
+        <translation>FT4만 · %1</translation>
+    </message>
+    <message>
+        <source>Starting dial:</source>
+        <translation>시작 다이얼:</translation>
+    </message>
+    <message>
+        <source>downlink − 8089,500 MHz (fixed)</source>
+        <translation>다운링크 − 8089,500 MHz (고정)</translation>
+    </message>
+    <message>
+        <source>TX conversion:</source>
+        <translation>TX 변환:</translation>
+    </message>
+    <message>
+        <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LNB LO:</source>
+        <translation>LNB LO:</translation>
+    </message>
+    <message>
+        <source>external radio, via CAT (split)</source>
+        <translation>외부 무전기, CAT 경유 (스플릿)</translation>
+    </message>
+    <message>
+        <source>Transmission:</source>
+        <translation>송신:</translation>
+    </message>
+    <message>
+        <source>The 2.4 GHz transverter is set as today in Frequencies › Station (13cm band).</source>
+        <translation>2.4 GHz 트랜스버터가 Frequencies › Station (13cm 밴드)의 현재 설정으로 지정되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Beacon alignment</source>
+        <translation>비콘 정렬</translation>
+    </message>
+    <message>
+        <source>Continuous automatic lock to the PSK beacon %1</source>
+        <translation>PSK 비콘 %1에 연속 자동 고정</translation>
+    </message>
+    <message>
+        <source>Search within:</source>
+        <translation>검색 범위:</translation>
+    </message>
+    <message>
+        <source>Current correction:</source>
+        <translation>현재 보정:</translation>
+    </message>
+    <message>
+        <source>keep the last correction</source>
+        <translation>마지막 보정 유지</translation>
+    </message>
+    <message>
+        <source>go back to zero</source>
+        <translation>0으로 되돌리기</translation>
+    </message>
+    <message>
+        <source>Without beacon:</source>
+        <translation>비콘 없이:</translation>
+    </message>
+    <message>
+        <source>Open the wide view…</source>
+        <translation>광대역 보기 열기…</translation>
+    </message>
+    <message>
+        <source>Reset the correction</source>
+        <translation>보정 초기화</translation>
+    </message>
+    <message>
+        <source>Reception with the SDR (the same options as «SDR receive source…»)</source>
+        <translation>SDR로 수신 («SDR receive source…»와 같은 옵션)</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>켬</translation>
+    </message>
+    <message>
+        <source>Receive from the SDR:</source>
+        <translation>SDR에서 수신:</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>네트워크를 통한 RTL-SDR (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>TCI I/Q</source>
+        <translation>TCI I/Q</translation>
+    </message>
+    <message>
+        <source>I/Q sound card</source>
+        <translation>I/Q 사운드 카드</translation>
+    </message>
+    <message>
+        <source>IC-7610 I/Q</source>
+        <translation>IC-7610 I/Q</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV 파일</translation>
+    </message>
+    <message>
+        <source>Engine:</source>
+        <translation>엔진:</translation>
+    </message>
+    <message>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <source>Device / file:</source>
+        <translation>장치 / 파일:</translation>
+    </message>
+    <message>
+        <source>SDR source</source>
+        <translation>SDR 소스</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll)</source>
+        <translation>DLL (*.dll)</translation>
+    </message>
+    <message>
+        <source>Sample rate:</source>
+        <translation>샘플 레이트:</translation>
+    </message>
+    <message>
+        <source>Audio gain:</source>
+        <translation>오디오 게인:</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>SDRplay LNA / GR:</source>
+        <translation>SDRplay LNA / GR:</translation>
+    </message>
+    <message>
+        <source>NB-smart (short pulses on the I/Q)</source>
+        <translation>NB-smart (I/Q의 짧은 펄스)</translation>
+    </message>
+    <message>
+        <source>Noise blanker:</source>
+        <translation>노이즈 블랭커:</translation>
+    </message>
+    <message>
+        <source>SDR center:</source>
+        <translation>SDR 중심:</translation>
+    </message>
+    <message>
+        <source>QO-100 band · %1 list</source>
+        <translation>QO-100 밴드 · %1 목록</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> 및 </translation>
+    </message>
+    <message>
+        <source>− LNB LO
+%1
+− drift %2
+→</source>
+        <translation>− LNB LO
+%1
+− 드리프트 %2
+→</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>끔</translation>
+    </message>
+    <message>
+        <source>waiting for the SDR</source>
+        <translation>SDR 대기 중</translation>
+    </message>
+    <message>
+        <source>outside the SDR band</source>
+        <translation>SDR 대역 밖</translation>
+    </message>
+    <message>
+        <source>locked</source>
+        <translation>잠김</translation>
+    </message>
+    <message>
+        <source>searching</source>
+        <translation>검색 중</translation>
+    </message>
+    <message>
+        <source>%1 · offset %2 · S/N %3 dB</source>
+        <translation>%1 · 오프셋 %2 · S/N %3 dB</translation>
+    </message>
+    <message>
+        <source>= reception − 8089,500 MHz</source>
+        <translation>= 수신 − 8089,500 MHz</translation>
+    </message>
+    <message>
+        <source>13cm offset
+(Frequencies › Station)
+%1
+→</source>
+        <translation>13cm 오프셋
+(Frequencies › Station)
+%1
+→</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>real TX %1</source>
+        <translation>실제 TX %1</translation>
+    </message>
+    <message>
+        <source>%1 (on the SDR)</source>
+        <translation>%1 (SDR에서)</translation>
+    </message>
+    <message>
+        <source>follows the dial (%1 MHz)</source>
+        <translation>다이얼을 따라감 (%1 MHz)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100View</name>
+    <message>
+        <source>QO-100 wide view (from the SDR)</source>
+        <translation>QO-100 광대역 보기 (SDR에서)</translation>
+    </message>
+    <message>
+        <source>Whole transponder</source>
+        <translation>전체 트랜스폰더</translation>
+    </message>
+    <message>
+        <source>Digital segment</source>
+        <translation>디지털 구간</translation>
+    </message>
+    <message>
+        <source>Around the beacon</source>
+        <translation>비콘 주변</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset the LNB correction</source>
+        <translation>LNB 보정 초기화</translation>
+    </message>
+    <message>
+        <source>Click in the spectrum = move the RX dial there (only in the digital segment) · wheel = zoom · drag = scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automatic lock to the beacon</source>
+        <translation>비콘에 자동 고정</translation>
+    </message>
+    <message>
+        <source>Beacon locked</source>
+        <translation>비콘에 고정됨</translation>
+    </message>
+    <message>
+        <source>Waiting for the SDR</source>
+        <translation>SDR 대기 중</translation>
+    </message>
+    <message>
+        <source>Beacon outside the SDR band</source>
+        <translation>SDR 대역 밖의 비콘</translation>
+    </message>
+    <message>
+        <source>Searching for the beacon</source>
+        <translation>비콘 검색 중</translation>
+    </message>
+    <message>
+        <source>LNB offset %1</source>
+        <translation>LNB 오프셋 %1</translation>
+    </message>
+    <message>
+        <source>S/N %1 dB</source>
+        <translation>S/N %1 dB</translation>
+    </message>
+    <message>
+        <source>S/N —</source>
+        <translation>S/N —</translation>
+    </message>
+    <message>
+        <source>updated %1</source>
+        <translation>업데이트됨 %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Plot</name>
+    <message>
+        <source>digital segment</source>
+        <translation>디지털 구간</translation>
+    </message>
+    <message>
+        <source>CW beacon %1</source>
+        <translation>CW 비콘 %1</translation>
+    </message>
+    <message>
+        <source>beacon %1</source>
+        <translation>비콘 %1</translation>
+    </message>
+    <message>
+        <source>PSK beacon %1</source>
+        <translation>PSK 비콘 %1</translation>
+    </message>
+    <message>
+        <source>measured %1 → %2</source>
+        <translation>측정 %1 → %2</translation>
+    </message>
+    <message>
+        <source>RX dial %1</source>
+        <translation>RX 다이얼 %1</translation>
+    </message>
+    <message>
+        <source>waterfall · last 60 s</source>
+        <translation>워터폴 · 최근 60 s</translation>
     </message>
 </context>
 </TS>

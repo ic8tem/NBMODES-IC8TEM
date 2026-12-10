@@ -113,7 +113,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
         <source>on days</source>
-        <translation type="unfinished"></translation>
+        <translation>दिनों पर</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
@@ -124,7 +124,7 @@
         <location filename="../widgets/activeStations.ui" line="214"/>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>चुनें…</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
@@ -149,22 +149,22 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 दिन</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 दिन</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="274"/>
         <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
-        <translation type="unfinished"></translation>
+        <translation>वे दिन (UTC) जिनके QSO संपर्क गिने जाते हैं: %1। बदलने को क्लिक करें।</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="286"/>
         <source>No days chosen: every QSO counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई दिन नहीं चुना: हर QSO गिना जाता है।</translation>
     </message>
 </context>
 <context>
@@ -378,7 +378,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -455,42 +455,42 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation type="unfinished"></translation>
+        <translation>हैंडशेक कोई नहीं</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>हैंडशेक XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>हैंडशेक हार्डवेयर</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation type="unfinished"></translation>
+        <translation>हैंडशेक डिफ़ॉल्ट</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation type="unfinished"></translation>
+        <translation>, RTS को High पर बाध्य</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation type="unfinished"></translation>
+        <translation>, RTS को Low पर बाध्य</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
         <source>, 2 stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>, 2 स्टॉप बिट</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="144"/>
         <source>, 1 stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>, 1 स्टॉप बिट</translation>
     </message>
 </context>
 <context>
@@ -532,23 +532,23 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO Wavelog को नहीं भेजा जा सका।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog ने अप्रत्याशित API v2 अपलोड उत्तर दिया।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO अपलोड Wavelog ने अस्वीकार किया।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP स्थिति %1 में मान्य ADIF आयात सारांश नहीं था।</translation>
     </message>
 </context>
 <context>
@@ -566,51 +566,51 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>लाइव रेडियो स्थिति Wavelog को नहीं भेजी जा सकी।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP स्थिति %1 में मान्य रेडियो स्थिति उत्तर नहीं था।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>wl2_ टोकन के लिए Wavelog 3.1.0 या बाद का चाहिए।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 टोकन अमान्य है।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>टोकन अस्वीकृत हुआ।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 टोकन उत्तर उपयोग योग्य नहीं था।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 टोकन में आवश्यक स्कोप नहीं हैं।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>आवश्यक स्कोप: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="916"/>
@@ -624,37 +624,37 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 टोकन में आवश्यक लाइव रेडियो रिपोर्टिंग स्कोप है।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 स्टेशन उत्तर उपयोग योग्य नहीं था।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 टोकन, स्टेशन प्रोफ़ाइल और ड्राई-रन QSO अपलोड प्रमाणित हुए।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>API v2 QSO ड्राई रन अस्वीकृत हुआ।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉन्फ़िगर स्टेशन प्रोफ़ाइल API टोकन को उपलब्ध नहीं थी।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 ड्राई-रन अपलोड अस्वीकृत हुआ।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 ड्राई-रन उत्तर उपयोग योग्य नहीं था।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
@@ -669,7 +669,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>API कुंजी लाइव रेडियो रिपोर्टिंग के लिए लिखने योग्य है।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
@@ -679,7 +679,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>अपलोड सक्षम करने से पहले पढ़ने/लिखने की API कुंजी बनाएँ।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
@@ -760,7 +760,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> HTTPS अनुपलब्ध था; HTTP पर जुड़ा।</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
@@ -881,6 +881,54 @@
     <message>
         <location filename="../Configuration.cpp" line="1625"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>पूर्ण स्कैन रिपोर्ट और निदान विवरण के लिए इतिहास स्रोत खोलें।</translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>अक्षांश:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>देशांतर:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>भाषा (पुनः आरंभ आवश्यक):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>बदलाव WSJT-X पुनः आरंभ के बाद लागू होंगे।</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>YYYYMMDDHHMMSS</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>लॉगबुक फ़िल्टरिंग</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>वर्तमान कॉलसाइन उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>केवल इस UTC तिथि/समय से संपर्क पहले-संपर्क गिने जाते हैं (खाली = पूरा लॉग)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>लॉगबुक को तिथि/समय से फ़िल्टर करें (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -903,7 +951,7 @@
         <location filename="../Configuration.cpp" line="2773"/>
         <location filename="../Configuration.cpp" line="5611"/>
         <source>Find CAT settings</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT सेटिंग्स खोजें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2774"/>
@@ -913,12 +961,12 @@
     <message>
         <location filename="../Configuration.cpp" line="2801"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम डिफ़ॉल्ट</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>अंग्रेज़ी</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2881"/>
@@ -1083,22 +1131,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2953"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच उपयोग करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2955"/>
         <source>Footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच पोर्ट</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2956"/>
         <source>Footswitch input line</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच इनपुट लाइन</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2957"/>
@@ -1118,12 +1166,12 @@
     <message>
         <location filename="../Configuration.cpp" line="2965"/>
         <source>Browse suggestions...</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाव ब्राउज़ करें...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2966"/>
         <source>Dismiss</source>
-        <translation type="unfinished"></translation>
+        <translation>खारिज करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2976"/>
@@ -1203,17 +1251,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2992"/>
         <source>Manage worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले-संपर्क इतिहास स्रोत प्रबंधित करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2993"/>
         <source>Worked-before history loading status</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले-संपर्क इतिहास लोडिंग स्थिति</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2994"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतिम स्कैन परिणाम। स्रोत पथ और त्रुटि विवरण के लिए इतिहास स्रोत खोलें।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3332"/>
@@ -1238,7 +1286,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3596"/>
         <source>Add suggested frequencies ...</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाई आवृत्तियाँ जोड़ें ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3601"/>
@@ -1263,7 +1311,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3634"/>
         <source>Bands shown</source>
-        <translation type="unfinished"></translation>
+        <translation>दिखाए गए बैंड</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3636"/>
@@ -1278,22 +1326,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3658"/>
         <source>Show all the bands</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी बैंड दिखाएँ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3697"/>
         <source>Automatic (small below 1600x900)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित (1600x900 से नीचे छोटा)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3698"/>
         <source>Small screen (e.g. 1440x900, 1366x768)</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटी स्क्रीन (जैसे 1440x900, 1366x768)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3699"/>
         <source>Normal screen</source>
-        <translation type="unfinished"></translation>
+        <translation>सामान्य स्क्रीन</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3700"/>
@@ -1303,13 +1351,13 @@
     <message>
         <location filename="../Configuration.cpp" line="3701"/>
         <source>Screen (at next start):</source>
-        <translation type="unfinished"></translation>
+        <translation>स्क्रीन (अगले प्रारंभ पर):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3712"/>
         <location filename="../Configuration.cpp" line="3732"/>
         <source>never</source>
-        <translation type="unfinished"></translation>
+        <translation>कभी नहीं</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3713"/>
@@ -1319,12 +1367,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3714"/>
         <source>Repeats without answer:</source>
-        <translation type="unfinished"></translation>
+        <translation>बिना उत्तर के दोहराव:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3721"/>
         <source>then CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3722"/>
@@ -1334,7 +1382,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3731"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> मिनट</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3733"/>
@@ -1344,12 +1392,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3734"/>
         <source>MS: give up after:</source>
-        <translation type="unfinished"></translation>
+        <translation>MS: इसके बाद छोड़ें:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3753"/>
         <source>or since</source>
-        <translation type="unfinished"></translation>
+        <translation>या तब से</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3754"/>
@@ -1359,12 +1407,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3768"/>
         <source>Logbook filtering</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉगबुक फ़िल्टरिंग</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3770"/>
         <source>Use current callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान कॉलसाइन उपयोग करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3771"/>
@@ -1374,47 +1422,47 @@
     <message>
         <location filename="../Configuration.cpp" line="3774"/>
         <source>YYYYMMDDHHMMSS</source>
-        <translation type="unfinished"></translation>
+        <translation>YYYYMMDDHHMMSS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3777"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल इस UTC तिथि/समय से संपर्क पहले-संपर्क गिने जाते हैं (खाली = पूरा लॉग)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3781"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉगबुक को तिथि/समय से फ़िल्टर करें (YYYYMMDDHHMMSS)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3826"/>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>सूचनाएँ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3828"/>
         <source>Alert sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>अलर्ट ध्वनियाँ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3829"/>
         <source>Log and LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग और LoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3835"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3840"/>
         <source>Rescan the ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF लॉग फिर से स्कैन करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3841"/>
         <source>LoTW user if uploaded within:</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW उपयोगकर्ता यदि इतने में अपलोड किया:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3882"/>
@@ -1429,12 +1477,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3891"/>
         <source>NBMODES colors (light themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES रंग (हल्की थीम)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3894"/>
         <source>NBMODES colors (dark themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES रंग (गहरी थीम)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3898"/>
@@ -1499,7 +1547,7 @@
     <message>
         <location filename="../Configuration.cpp" line="5094"/>
         <source>TCI server:</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI सर्वर:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5095"/>
@@ -1541,22 +1589,22 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5348"/>
         <source>Invalid station coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य स्टेशन निर्देशांक</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5349"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>अक्षांश -90 और +90 अंश के बीच, और देशांतर -180 और +180 अंश के बीच होना चाहिए।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5371"/>
         <source>Inconsistent station location</source>
-        <translation type="unfinished"></translation>
+        <translation>असंगत स्टेशन स्थान</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5372"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation type="unfinished"></translation>
+        <translation>अक्षांश और देशांतर My Grid लोकेटर के भीतर होने चाहिए।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5381"/>
@@ -1582,12 +1630,12 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5418"/>
         <source>Invalid footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य फ़ुटस्विच पोर्ट</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5419"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच के लिए ऐसा सीरियल पोर्ट चुनें जो CAT या PTT के लिए उपयोग में न हो।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5428"/>
@@ -1613,29 +1661,31 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5506"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित खोज केवल उन रेडियो के लिए काम करती है जो Hamlib से सीरियल (COM) पोर्ट द्वारा नियंत्रित हैं।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5550"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
-        <translation type="unfinished"></translation>
+        <translation>आज़माने को कोई सीरियल पोर्ट नहीं: रेडियो जोड़ें और उसका CAT पोर्ट चुनें।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5556"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+PTT पोर्ट %1 आज़माया नहीं गया, इसलिए रेडियो प्रसारित नहीं कर सकता।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5563"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने %1 पर उत्तर नहीं दिया। अन्य सीरियल पोर्ट आज़माएँ?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5564"/>
         <source>Try the serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>सीरियल पोर्ट आज़माएँ?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
@@ -1647,7 +1697,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5580"/>
         <source>Search the CAT settings automatically?</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT सेटिंग्स स्वतः खोजें?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5581"/>
@@ -1657,29 +1707,30 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5610"/>
         <source>Searching the CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT सेटिंग्स खोज रहा है...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5610"/>
         <location filename="../Configuration.cpp" line="5619"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>रोकें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5629"/>
         <source>Stopping after the current try...</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान प्रयास के बाद रुक रहा है...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5652"/>
         <source>Try %1 of %2:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रयास %1 / %2:
+%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5682"/>
         <source>The radio answered.</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने उत्तर दिया।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5683"/>
@@ -1689,7 +1740,12 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
 Frequency read from the radio: %2 MHz
 
 Apply them?</source>
-        <translation type="unfinished"></translation>
+        <translation>कार्य सेटिंग्स:
+%1
+
+रेडियो से पढ़ी आवृत्ति: %2 MHz
+
+इन्हें लागू करें?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5715"/>
@@ -1706,7 +1762,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="5721"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
-        <translation type="unfinished"></translation>
+        <translation>आज़माई %1 सेटिंग्स में से किसी पर रेडियो ने उत्तर नहीं दिया।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6411"/>
@@ -1726,7 +1782,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6440"/>
         <source>Worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले-संपर्क इतिहास स्रोत</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6449"/>
@@ -1736,43 +1792,43 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6456"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X लॉग (नए QSO यहाँ सहेजे जाते हैं):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6461"/>
         <location filename="../Configuration.cpp" line="6719"/>
         <source>Writable WSJT-X ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>लिखने योग्य WSJT-X ADIF लॉग</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6465"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर खोलें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6468"/>
         <source>Open writable log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>लिखने योग्य लॉग फ़ोल्डर खोलें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6475"/>
         <source>Change &amp;log...</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग बदलें...(&amp;L)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6476"/>
         <source>Default log</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट लॉग</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6479"/>
         <source>Choose a different writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>अलग लिखने योग्य ADIF लॉग फ़ाइल चुनें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6480"/>
         <source>Use the default writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट लिखने योग्य ADIF लॉग फ़ाइल उपयोग करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6491"/>
@@ -1782,27 +1838,27 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6493"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग डायरेक्टरी में nbmodes_log.adi पर लौटें।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6497"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation type="unfinished"></translation>
+        <translation>अतिरिक्त ADIF इतिहास स्रोत(&amp;H) (केवल-पठन):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6502"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>अतिरिक्त केवल-पठन ADIF इतिहास स्रोत</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6503"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
-        <translation type="unfinished"></translation>
+        <translation>स्रोत प्रकार, पूर्ण पथ और फ़ोल्डर दायरा। स्रोत हटाने से उसकी फ़ाइलें नहीं मिटतीं।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6513"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6513"/>
@@ -1812,32 +1868,32 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6516"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>उप-फ़ोल्डर शामिल हैं</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6516"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल यह फ़ोल्डर</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6527"/>
         <source>Same file as primary log</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राथमिक लॉग वाली ही फ़ाइल</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6562"/>
         <source>Include &amp;subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>उप-फ़ोल्डर शामिल करें(&amp;S)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6564"/>
         <source>Include subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>उप-फ़ोल्डर शामिल करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6565"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित फ़ोल्डर के नीचे के फ़ोल्डरों की ADIF फ़ाइलें भी शामिल करें।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6569"/>
@@ -1847,94 +1903,94 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6573"/>
         <source>Add &amp;files...</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ाइलें जोड़ें...(&amp;F)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6574"/>
         <source>Add f&amp;older...</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर जोड़ें...(&amp;O)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6575"/>
         <source>&amp;Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>हटाएँ(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6576"/>
         <source>Open fol&amp;der</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर खोलें(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6581"/>
         <source>Add read-only ADIF history files</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल-पठन ADIF इतिहास फ़ाइलें जोड़ें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6582"/>
         <location filename="../Configuration.cpp" line="6639"/>
         <source>Add read-only ADIF history folder</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल-पठन ADIF इतिहास फ़ोल्डर जोड़ें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6583"/>
         <source>Remove selected history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित इतिहास स्रोत हटाएँ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6584"/>
         <source>Open selected history source folder</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित इतिहास स्रोत फ़ोल्डर खोलें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
         <source>Add read-only ADIF history</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल-पठन ADIF इतिहास जोड़ें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6625"/>
         <location filename="../Configuration.cpp" line="6721"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ाइलें (*.adi *.adif);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6633"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले से चयनित फ़ाइलें और लिखने योग्य WSJT-X लॉग छोड़े गए।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6666"/>
         <source>This folder is already selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>यह फ़ोल्डर पहले से चयनित है।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6671"/>
         <source>Removed from this selection. The files have not been deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस चयन से हटाया गया। फ़ाइलें मिटाई नहीं गई हैं।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6685"/>
         <source>Last scan of saved sources:</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजे स्रोतों का अंतिम स्कैन:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6692"/>
         <source>Worked-before scan result and source errors</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले-संपर्क स्कैन परिणाम और स्रोत त्रुटियाँ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6695"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले-संपर्क इतिहास स्कैन नहीं हुआ है।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6701"/>
         <source>Rescan saved sources</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजे स्रोत फिर स्कैन करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6705"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान में सहेजे स्रोत स्कैन करें। इस डायलॉग के स्रोत बदलाव सेटिंग्स ठीक है के बाद लागू होंगे।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6712"/>
@@ -1999,7 +2055,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7237"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो मोड तैयार हो रहा है। रद्द करने के लिए PTT परीक्षण रद्द करें दबाएँ।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7240"/>
@@ -2009,7 +2065,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7253"/>
         <source>Cancel PTT test</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT परीक्षण रद्द करें</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7253"/>
@@ -2024,12 +2080,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7284"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT परीक्षण रद्द: रेडियो अब प्रसारण के लिए तैयार नहीं है।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7391"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोगकर्ता द्वारा दर्ज सटीक निर्देशांक; खगोलीय गणनाओं में उपयोग।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7392"/>
@@ -2039,12 +2095,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7393"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>होम-स्टेशन का अक्षांश दशमलव अंशों में। उत्तर धनात्मक; दक्षिण ऋणात्मक।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7394"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>होम-स्टेशन का देशांतर दशमलव अंशों में। पूर्व धनात्मक; पश्चिम ऋणात्मक।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7647"/>
@@ -2086,38 +2142,39 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7744"/>
         <source>Invalid frequency: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य आवृत्ति: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7746"/>
         <source>Unknown region: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अज्ञात क्षेत्र: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7755"/>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7757"/>
         <source>Unknown mode: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>अज्ञात मोड: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7760"/>
         <source>Invalid dates: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य तिथियाँ: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7761"/>
         <source>Some working frequencies were skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>कुछ कार्य आवृत्तियाँ छोड़ी गईं</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7762"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 में से %1 प्रविष्टियाँ आयात हुईं। छोड़ी गईं %3:
+%4</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7769"/>
@@ -2179,7 +2236,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7896"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाई आवृत्तियाँ उपलब्ध हैं। अपनी सूची रीसेट किए बिना जो चाहें जोड़ने के लिए चुनें।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7965"/>
@@ -2204,7 +2261,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8642"/>
         <source>PTT test canceled because TX inhibit is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT परीक्षण रद्द: TX inhibit सक्रिय है।</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8710"/>
@@ -2231,6 +2288,58 @@ Reverted Hamlib will be used after restart</source>
         <source>Not found</source>
         <comment>audio device missing</comment>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2793"/>
+        <source>Allow NBMODES to adjust AGC</source>
+        <translation>NBMODES को AGC समायोजित करने दें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="2795"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>अक्षांश:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>देशांतर:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>भाषा (पुनः आरंभ आवश्यक):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>बदलाव WSJT-X पुनः आरंभ के बाद लागू होंगे।</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>सभी बैंड</translation>
+    </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>पूर्ण स्कैन रिपोर्ट और निदान विवरण के लिए इतिहास स्रोत खोलें।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>दोहराव, फिर CQ:</translation>
+    </message>
+    <message>
+        <source>QO-100</source>
+        <translation>QO-100</translation>
     </message>
 </context>
 <context>
@@ -2332,7 +2441,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
 </context>
 <context>
@@ -2458,52 +2567,52 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>नया उपसर्ग</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="449"/>
         <source>New DXCC in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड समूह में नया DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="450"/>
         <source>New Grid in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड समूह में नया ग्रिड</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="451"/>
         <source>New Call in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड समूह में नई कॉल</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>वांछित (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="454"/>
         <source>Uncertain decode</source>
-        <translation type="unfinished"></translation>
+        <translation>अनिश्चित डिकोड</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>नया राज्य</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया राज्य</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया उपसर्ग</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
@@ -2621,7 +2730,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य सामग्री प्रविष्टियाँ अनदेखी: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2752,12 +2861,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="56"/>
         <source>Cabrillo log for the ARRL EME contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL EME कॉन्टेस्ट के लिए Cabrillo लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="71"/>
         <source>Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
@@ -2767,42 +2876,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
         <source>Add file…</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ाइल जोड़ें…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="79"/>
         <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य ADIF लॉग जोड़ें, जैसे स्टेशन के दूसरे PC का। यह केवल पढ़ा जाता है।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="82"/>
         <source>Add WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X का लॉग जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="83"/>
         <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X का अपना ADIF लॉग जोड़ें (%1)।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="86"/>
         <source>Only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल पढ़ें।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="92"/>
         <source>Contest days</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉन्टेस्ट दिन</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="100"/>
         <source>No days chosen: nothing to export.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई दिन नहीं चुना: निर्यात को कुछ नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="115"/>
         <source>Leave out QSOs made on the other band group&apos;s weekend</source>
-        <translation type="unfinished"></translation>
+        <translation>दूसरे बैंड समूह के सप्ताहांत के QSO छोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
@@ -2812,7 +2921,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
         <source>Missing grids</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुपस्थित ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
@@ -2822,32 +2931,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
         <source>Entry</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रविष्टि</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="132"/>
         <source>Single operator</source>
-        <translation type="unfinished"></translation>
+        <translation>एकल ऑपरेटर</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="133"/>
         <source>Multioperator</source>
-        <translation type="unfinished"></translation>
+        <translation>Multioperator</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="137"/>
         <source>Operators</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑपरेटर</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थान</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>ARRL section (US and Canada), else DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL सेक्शन (US और Canada), अन्यथा DX</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
@@ -2857,192 +2966,192 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>पता</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="151"/>
         <source>City</source>
-        <translation type="unfinished"></translation>
+        <translation>शहर</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="152"/>
         <source>State/Province</source>
-        <translation type="unfinished"></translation>
+        <translation>राज्य/प्रांत</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="153"/>
         <source>Postcode</source>
-        <translation type="unfinished"></translation>
+        <translation>पिन कोड</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="154"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>देश</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation type="unfinished"></translation>
+        <translation>ईमेल</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>For ARRL&apos;s replies</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL के उत्तरों के लिए</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="171"/>
         <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
-        <translation type="unfinished"></translation>
+        <translation>contests.arrl.org/arrlemescoresubmission.php पर अपलोड करें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="174"/>
         <source>Save…</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजें…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="177"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="277"/>
         <source>ADIF log for the Cabrillo entry (only read)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo प्रविष्टि के लिए ADIF लॉग (केवल पठन)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="278"/>
         <source>ADIF log (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF लॉग (*.adi *.adif);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="321"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 नहीं पढ़ा जा सकता: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="351"/>
         <source>no QSOs logged yet</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी तक कोई QSO लॉग नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="356"/>
         <source>cannot read it</source>
-        <translation type="unfinished"></translation>
+        <translation>पढ़ा नहीं जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="365"/>
         <source>%1 QSOs, %2 on the days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO, %2 इन दिनों में</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="367"/>
         <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 बिना उपयोगी तिथि के (कभी नहीं गिने गए)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="382"/>
         <source>No log chosen - add one.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई लॉग नहीं चुना - एक जोड़ें।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="391"/>
         <source>WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X का लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="392"/>
         <source>in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 में</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="400"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>हटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>चुनें…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 दिन</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 दिन</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="440"/>
         <source>(choose the contest days)</source>
-        <translation type="unfinished"></translation>
+        <translation>(कॉन्टेस्ट के दिन चुनें)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="469"/>
         <source>No log chosen - add one above.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई लॉग नहीं चुना - ऊपर एक जोड़ें।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call खाली है (सेटिंग्स, सामान्य)।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>My Grid खाली है या ग्रिड नहीं है (सेटिंग्स, सामान्य)।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
         <source>Choose the contest days first.</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले कॉन्टेस्ट के दिन चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="477"/>
         <source>Not a Saturday or Sunday: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>शनिवार या रविवार नहीं: %1।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="479"/>
         <source>No EME QSOs on these days, bands and modes.</source>
-        <translation type="unfinished"></translation>
+        <translation>इन दिनों, बैंड और मोड में कोई EME QSO नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="485"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>दूसरे बैंड समूह के सप्ताहांत के %1 QSO छोड़े गए: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="486"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>दूसरे बैंड समूह के सप्ताहांत पर %1 QSO - जाँचें: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="494"/>
         <source>%1 QSO(s) need a grid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO को ग्रिड चाहिए: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="498"/>
         <source>%1 QSO(s) without a time left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>बिना समय के %1 QSO छोड़े गए: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के रूप में लॉग हुआ, My Call %2 नहीं - जाँचें।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 से लॉग हुआ, My Grid %2 नहीं - जाँचें।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
         <source>Some QSOs have no own grid: cannot be saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>कुछ QSO में अपना ग्रिड नहीं: सहेजे नहीं जा सकते।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
@@ -3052,129 +3161,129 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="541"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="543"/>
         <source>Claimed score %1 x %2 = %3</source>
-        <translation type="unfinished"></translation>
+        <translation>दावा किया स्कोर %1 x %2 = %3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="559"/>
         <source>both groups equally</source>
-        <translation type="unfinished"></translation>
+        <translation>दोनों समूह बराबर</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="560"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>no QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई QSO नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>Weekend %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>सप्ताहांत %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="563"/>
         <source>Weekends: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>सप्ताहांत: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="567"/>
         <source>%1 dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 दोहराव</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="568"/>
         <source>%1 in two logs</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 दो लॉग में</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="569"/>
         <source>%1 satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 उपग्रह</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="570"/>
         <source>%1 not EME (PROP_MODE)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 EME नहीं (PROP_MODE)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="571"/>
         <source>%1 in unticked modes</source>
-        <translation type="unfinished"></translation>
+        <translation>बिना चयन वाले मोड में %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="572"/>
         <source>Left out: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>छोड़ा गया: %1।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="577"/>
         <source>Dupes (worked before on the band from the same grid): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Dupes (बैंड पर उसी ग्रिड से पहले संपर्क हुआ): %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="586"/>
         <source>Also in the logs as operator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग में ऑपरेटर के रूप में भी: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="604"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="617"/>
         <source>untick any that weren&apos;t EME</source>
-        <translation type="unfinished"></translation>
+        <translation>जो EME नहीं थे उनका चयन हटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="635"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="665"/>
         <source>logs disagree: %1 or %2</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग असहमत: %1 या %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="670"/>
         <source>%1: already counted - retype if it was another grid</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: पहले ही गिना गया - यदि दूसरा ग्रिड था तो फिर लिखें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="675"/>
         <source>entered</source>
-        <translation type="unfinished"></translation>
+        <translation>दर्ज किया</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="680"/>
         <source>%1 from another QSO - check</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 दूसरे QSO से - जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="683"/>
         <source>needed</source>
-        <translation type="unfinished"></translation>
+        <translation>आवश्यक</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="781"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
@@ -3184,33 +3293,34 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" नहीं लिखा जा सकता: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
         <source>Save Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo लॉग सहेजें</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="811"/>
         <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo लॉग (*.log *.cbr);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="814"/>
         <source>Saved %1 QSOs (claimed score %2) to
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO सहेजे (दावा किया स्कोर %2) यहाँ
+%3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="819"/>
         <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>आपके द्वारा लिखे %1 ग्रिड केवल Cabrillo फ़ाइल में हैं: ADIF लॉग नहीं बदले गए।</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="821"/>
         <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
-        <translation type="unfinished"></translation>
+        <translation>इसे contests.arrl.org/arrlemescoresubmission.php पर अपलोड करें।</translation>
     </message>
 </context>
 <context>
@@ -3635,12 +3745,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य सिंथेटिक JTTY कैप्चर कॉन्फ़िगरेशन।</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>त्वरित JTTY कैप्चर को अपेक्षित ऑडियो विस्तार चाहिए।</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
@@ -3709,17 +3819,17 @@ Error: %2 - %3</source>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच: %1 नहीं खुल सका: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच: पोर्ट त्रुटि: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच: %1 अपनी इनपुट लाइनें नहीं पढ़ सकता: %2</translation>
     </message>
 </context>
 <context>
@@ -4418,118 +4528,118 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
         <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: उपयोगकर्ता और पासवर्ड 1-16 ASCII वर्ण होने चाहिए</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
         <source>Icom LAN: disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: डिस्कनेक्ट</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
         <source>Icom LAN: unknown address %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: अज्ञात पता %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
         <source>Icom LAN: cannot open UDP sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: UDP सॉकेट नहीं खुल सकते</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
         <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 से कनेक्ट हो रहा है, पोर्ट %2/%3/%4</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
         <source>Icom LAN: %1 - retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - पुनः प्रयास</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="472"/>
         <source>Icom LAN: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
         <source>Icom LAN: %1 - login</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - लॉगिन</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
         <source>stream closed by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने स्ट्रीम बंद की</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
         <source>the radio rejected user or password</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने उपयोगकर्ता या पासवर्ड अस्वीकार किया</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
         <source>token renewal rejected</source>
-        <translation type="unfinished"></translation>
+        <translation>टोकन नवीनीकरण अस्वीकृत</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
         <source>Icom LAN: %1 - opening CI-V and audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - CI-V और ऑडियो खुल रहे हैं</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
         <source>the radio released the streams (another client?)</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने स्ट्रीम छोड़ दीं (कोई अन्य क्लाइंट?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
         <source>authentication failed</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रमाणीकरण विफल</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
         <source>the radio ended the session</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने सत्र समाप्त किया</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
         <source>Icom LAN: %1 - radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 - रेडियो %2</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
         <source>Icom LAN: connected to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 से जुड़ा</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
         <source>Icom LAN: connected to %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 (%2) से जुड़ा</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
         <location filename="../Audio/NbmIcomLan.cpp" line="975"/>
         <source>no answer from the radio (address, port, Network Control ON?)</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो से कोई उत्तर नहीं (पता, पोर्ट, Network Control ON?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
         <source>no stream grant (radio busy with another client?)</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई स्ट्रीम अनुमति नहीं (रेडियो किसी अन्य क्लाइंट में व्यस्त?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
         <source>CI-V/audio streams did not open</source>
-        <translation type="unfinished"></translation>
+        <translation>CI-V/ऑडियो स्ट्रीम नहीं खुलीं</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
         <source>the radio stopped answering</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने उत्तर देना बंद किया</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
         <source>session token expired</source>
-        <translation type="unfinished"></translation>
+        <translation>सत्र टोकन समाप्त</translation>
     </message>
 </context>
 <context>
@@ -4537,7 +4647,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="95"/>
         <source>Icom LAN: write the address of the radio in Settings &gt; Radio &gt; Network Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: सेटिंग्स &gt; रेडियो &gt; Network Server में रेडियो का पता लिखें</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
@@ -4547,32 +4657,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
         <source>Icom LAN: no connection to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 से कनेक्शन नहीं</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="141"/>
         <source>Icom LAN: the radio is not connected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: रेडियो कनेक्ट नहीं है (%1)</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="182"/>
         <source>Icom LAN: the radio did not answer the CI-V command %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: रेडियो ने CI-V कमांड %1 का उत्तर नहीं दिया</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="189"/>
         <source>Icom LAN: unexpected frequency reply %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: अप्रत्याशित आवृत्ति उत्तर %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: रेडियो ने आवृत्ति %1 Hz अस्वीकार की</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: रेडियो ने प्रसारण से मना किया</translation>
     </message>
 </context>
 <context>
@@ -4580,73 +4690,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>नाम बदलें...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="21"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>मिटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="22"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="177"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट बहाल करें</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="25"/>
         <source>JTTY Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY मैक्रो</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="27"/>
         <source>New...</source>
-        <translation type="unfinished"></translation>
+        <translation>नया...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="28"/>
         <source>Make a new set, starting from a copy of the one shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>दिखाए गए सेट की प्रति से शुरू करके नया सेट बनाएँ।</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="29"/>
         <source>Put back this built-in set&apos;s original macros.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस अंतर्निहित सेट के मूल मैक्रो वापस रखें।</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="32"/>
         <source>Macro set:</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो सेट:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>कुंजी</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>लेबल</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Macro</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="47"/>
         <source>Run: F1 CQ, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>Run: F1 CQ, F2 एक्सचेंज, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="49"/>
         <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;P: F4 मेरी कॉल, F2 एक्सचेंज, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश भेजें (Tx बॉक्स)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
@@ -4656,7 +4766,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
         <source>Enter sends:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter भेजता है:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
@@ -4666,7 +4776,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <source>New macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>नया मैक्रो सेट</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4677,33 +4787,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
         <source>My set</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरा सेट</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="159"/>
         <source>Rename macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो सेट का नाम बदलें</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="160"/>
         <source>That name is empty or already in use.</source>
-        <translation type="unfinished"></translation>
+        <translation>वह नाम खाली है या पहले से उपयोग में है।</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="168"/>
         <source>Delete macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो सेट मिटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो सेट "%1" मिटाएँ?</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" के सभी मैक्रो मूल से बदलें?</translation>
     </message>
 </context>
 <context>
@@ -4734,7 +4844,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>180 सेकंड के बाद समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
@@ -4744,7 +4854,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT रिलीज़ के दौरान जमा अनुरोध रद्दीकरण से पहले शुरू हो गया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
@@ -4759,7 +4869,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>रद्द JTTY कार्य ने समापन सूचना भेजी।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
@@ -4789,7 +4899,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>सिंथेटिक प्लेबैक ने पुराना या अमान्य एपेंड चेकपॉइंट दिया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
@@ -4834,12 +4944,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>लंबे-संदेश फ़िक्स्चर की चौड़ाई रिसीव-साइड डिकोड बफ़र से अधिक है।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>लंबे-संदेश फ़िक्स्चर खंड की लंबाई या तरंगरूप विस्तार अमान्य है।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
@@ -4849,12 +4959,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY प्रसारण डिस्प्ले नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>सिंथेटिक JTTY कैप्चर विस्तार कॉन्फ़िगर नहीं हो सका।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
@@ -4874,27 +4984,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>गैपलेस एपेंड पहले संदेश में अपना प्लेबैक अंतराल चूक गया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>आवश्यक JTTY इनपुट, भेजें बटन या प्रसारण डिस्प्ले नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रमाणित लंबा JTTY ड्राफ़्ट जमा करने से बदल गया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजें बटन ने लंबित लंबे-संदेश का पाठ नहीं दिखाया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>कतारबद्ध लंबा-संदेश पाठ ऑडियो शुरू होने से पहले प्रसारित दिखा।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
@@ -4909,37 +5019,37 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>नया अप्रेषित ड्राफ़्ट रद्दीकरण जाँच से पहले खो गया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT रिलीज़ लंबित रहते नया लंबा ड्राफ़्ट नहीं रखा गया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>लंबित JTTY पाठ के लिए Stop Tx नहीं चलाया जा सका।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ने लंबित पाठ ठीक एक बार रद्द नहीं किया, अपेक्षित Tx बॉक्स छोड़कर।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ने रद्द पाठ को QSO Frequency पेन में ऐसे छोड़ा जैसे भेजा गया हो।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थगित पाठ रद्द करने से कैप्चर ऑडियो स्ट्रीम पुनः शुरू हुई।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>प्लेबैक के दौरान प्रसारण डिस्प्ले ने हर खंड नहीं दिखाया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
@@ -4974,17 +5084,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>कतारबद्ध प्रसारण पूर्ण करने से नया अप्रेषित ड्राफ़्ट बदल गया।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>सत्र खाली होने के बाद भी भेजें बटन लंबित पाठ बताता है।</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रसारण डिस्प्ले ने पूर्ण खंड छोड़ दिया: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
@@ -5031,6 +5141,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5042,7 +5156,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ऑडियो या डिकोड पाठ की प्रतीक्षा में समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
@@ -5057,7 +5171,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग ने अतिव्यापी या अप्रत्याशित चक्र शुरू किया।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
@@ -5072,7 +5186,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग समापन पहचान/गिनती में असंगति।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
@@ -5082,7 +5196,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग को अस्वीकृत, अंतराल वाला या गलत-अवधि का ब्लॉक मिला।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
@@ -5132,42 +5246,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग बिंदु %1 का क्रम या डिकोडर स्वामी अप्रत्याशित है।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 आधा-सिंबल %1 ने शेड्यूलिंग का उल्लंघन किया: उपलब्ध=%2 कैप्चर=%3 प्रकाशित=%4।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 अनुरोध का आधे-सिंबल %1 पर कोई निर्धारित ट्रिगर नहीं।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 आधा-सिंबल %1 अनुरोध पहचान, कॉन्फ़िगरेशन, शेड्यूलिंग या ऑडियो सत्यापन में विफल रहा।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग आउटपुट बिना सक्रिय आह्वान के आया।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 आधा-सिंबल %1 चक्र %2 संदर्भ %3 %4 में अनुपस्थित।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 चरण 41 ने रॉ आउटपुट, GUI प्रोसेसिंग और डिस्प्ले के माध्यम से कोई संदर्भ संदेश नहीं दिया।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 आधा-सिंबल 41 ने अप्रत्याशित रूप से बाद-चरण संदर्भ %1 पुनर्प्राप्त किया।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
@@ -5212,12 +5326,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग को 12 kHz संदर्भ फ़िक्स्चर चाहिए।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग संदर्भ PCM नहीं पढ़ा जा सकता।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
@@ -5267,7 +5381,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY आवृत्ति जाँच पूरी होने की प्रतीक्षा में समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
@@ -5283,7 +5397,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 शेड्यूलिंग ने प्रत्येक योग्य आह्वान पर ठीक एक चक्र पूरा नहीं किया।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
@@ -5339,7 +5453,7 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>दिखाया गया JTTY संदेश नहीं मिल सका: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
@@ -5374,7 +5488,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ALL.TXT SNR, ऑडियो आवृत्ति या संदेश प्राप्त डिकोड से भिन्न है।</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
@@ -5808,7 +5922,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
@@ -5910,7 +6024,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
         <source>Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉल:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
@@ -5920,7 +6034,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
         <source>Sent:</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजा:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
@@ -5930,7 +6044,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
         <source>Rcvd:</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राप्त:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
@@ -6394,12 +6508,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1673"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
-        <translation type="unfinished"></translation>
+        <translation>रिग द्वारा बताई सीमा के बाहर के अंशांकन संदर्भ उपयोग करने के लिए यह चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation type="unfinished"></translation>
+        <translation>अनदेखा सीमा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1687"/>
@@ -7377,22 +7491,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3961"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3968"/>
         <source>Shift+F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3975"/>
         <source>Shift+F5</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
@@ -7402,12 +7516,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3989"/>
         <source>Shift+F7</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Shift+F8</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4003"/>
@@ -7492,22 +7606,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4090"/>
         <source>Macro set </source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो सेट </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4100"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
-        <translation type="unfinished"></translation>
+        <translation>F1-F8 और Shift+F1-F8 के लिए मैक्रो सेट चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो, उनके बटन लेबल और मैक्रो सेट संपादित करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4116"/>
         <source>Edit macros...</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो संपादित करें...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
@@ -7517,7 +7631,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
         <source>Enter sends message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter संदेश भेजता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4177"/>
@@ -7543,7 +7657,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजे गए JTTY फ़्रेम / वर्तमान संदेश के लिए आवश्यक कुल फ़्रेम।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4248"/>
@@ -8057,7 +8171,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Open the folder containing the ADIF log in use</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग में ADIF लॉग वाला फ़ोल्डर खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5762"/>
@@ -8914,7 +9028,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="1670"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
         <source>Find CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT सेटिंग्स खोजें...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1746"/>
@@ -8931,33 +9045,33 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1757"/>
         <source>it is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>यह CAT या PTT पोर्ट भी है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1765"/>
         <source>Footswitch is closed: release it to arm it</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच बंद है: सक्रिय करने के लिए छोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1768"/>
         <location filename="../widgets/mainwindow.cpp" line="14010"/>
         <source>Footswitch released: ready</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच छोड़ा गया: तैयार</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1777"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>3 मिनट बाद फ़ुटस्विच प्रसारण रुका: प्रसारित करने के लिए छोड़ें और फिर दबाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1782"/>
         <source>Footswitch active again on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पर फ़ुटस्विच फिर सक्रिय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1792"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच छोड़ा गया: इसका पोर्ट CAT या PTT को चाहिए</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1818"/>
@@ -9012,17 +9126,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2132"/>
         <source>Hide free-text messages</source>
-        <translation type="unfinished"></translation>
+        <translation>मुक्त-पाठ संदेश छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: मुक्त-पाठ संदेश छिपाता है (CQ नहीं)। आपकी कॉलसाइन वाले संदेश हमेशा दिखते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Hide contest messages</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉन्टेस्ट संदेश छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2136"/>
@@ -9032,12 +9146,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2138"/>
         <source>Hide telemetry messages</source>
-        <translation type="unfinished"></translation>
+        <translation>टेलीमेट्री संदेश छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2139"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: टेलीमेट्री संदेश छिपाता है (एकल हेक्साडेसिमल शब्द)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2149"/>
@@ -9067,12 +9181,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2173"/>
         <source>Decoder adaptation to the PC on</source>
-        <translation type="unfinished"></translation>
+        <translation>PC के अनुसार डिकोडर अनुकूलन चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2173"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
-        <translation type="unfinished"></translation>
+        <translation>PC के अनुसार डिकोडर अनुकूलन बंद: आपकी सेटिंग्स लागू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2179"/>
@@ -9097,12 +9211,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2199"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित (केवल जब PC अपनी सीमा पर हो)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2200"/>
         <source>Off: all candidates</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद: सभी उम्मीदवार</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2227"/>
@@ -9122,27 +9236,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Automatic (GPU if suitable)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित (उपयुक्त हो तो GPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Always with the GPU</source>
-        <translation type="unfinished"></translation>
+        <translation>हमेशा GPU से</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Always with the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>हमेशा CPU से</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2274"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MSHV डिकोडर और जनरेटर (LZ2HV) के साथ, MS डिस्प्ले में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2288"/>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
-        <translation type="unfinished"></translation>
+        <translation>EME: केवल Q65 और JT65 मोड बटन, विमान स्कैटर बंद; वापस जाने के लिए फिर क्लिक करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9162,47 +9276,47 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2387"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
-        <translation type="unfinished"></translation>
+        <translation>हर पंक्ति को रंगें (CQ, रिपोर्ट, RRR, 73)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2389"/>
         <source>Green background</source>
-        <translation type="unfinished"></translation>
+        <translation>हरी पृष्ठभूमि</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2390"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>स्ट्राइकथ्रू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2391"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>रेखांकित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2395"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>पीला रेखांकन: मुझे कॉपी किया (PSKReporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a thin yellow line</source>
-        <translation type="unfinished"></translation>
+        <translation>   पतली पीली रेखा के रूप में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a thick yellow line (3x)</source>
-        <translation type="unfinished"></translation>
+        <translation>   मोटी पीली रेखा के रूप में (3x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2401"/>
         <source>   as a yellow diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>   पीले हीरे के रूप में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2414"/>
         <source>LoTW mark at the end of the line</source>
-        <translation type="unfinished"></translation>
+        <translation>पंक्ति के अंत में LoTW चिह्न</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2652"/>
@@ -9249,7 +9363,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4422"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स थोड़ी देर में खुलेंगी: पहले इस अवधि का डिकोड शुरू होता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4577"/>
@@ -9323,12 +9437,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5530"/>
         <source>WSPR band-hopping period</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR बैंड-हॉपिंग अवधि</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5531"/>
         <source>SWR status</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR स्थिति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5532"/>
@@ -9358,7 +9472,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5635"/>
         <source>Tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>ट्यूनिंग</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5647"/>
@@ -9368,17 +9482,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5649"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो द्वारा कॉन्फ़िगर किया डिजिटल मोड लागू करने की प्रतीक्षा।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5653"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो मोड तैयार नहीं; Enable Tx बंद है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5653"/>
         <source>Preparing radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो मोड तैयार हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5692"/>
@@ -9393,7 +9507,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5766"/>
         <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
-        <translation type="unfinished"></translation>
+        <translation>क्या आप भेजने के लिए लॉग का ADIF अंश चाहते हैं (FT8 गतिविधि)?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5913"/>
@@ -9469,14 +9583,14 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="6589"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4W मैन्युअल डिकोडिंग केवल WAV फ़ाइलों के लिए उपलब्ध है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6599"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर से डिकोड करने के लिए कोई पूर्ण %1 रिसेप्शन उपलब्ध नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7016"/>
@@ -9496,72 +9610,72 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7060"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>आउटपुट दोष जाँच के लिए निष्क्रिय सिंथेटिक आउटपुट चाहिए।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7104"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>पुराने आउटपुट दोष ने डायलॉग खोला।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7109"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>आउटपुट दोष की सफ़ाई डायलॉग से पहले नहीं हुई।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7111"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>समयबद्ध आउटपुट अंडररन ने प्रसारण रोका।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7117"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>आउटपुट दोष पहुँचाते समय समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7136"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>आउटपुट दोष सूचना अपेक्षित मार्ग पर नहीं गई।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7164"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>टर्मिनल आउटपुट दोष ने ठीक एक स्रोत स्टॉप का अनुरोध नहीं किया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>डुप्लिकेट आउटपुट दोष दोहराया या PTT रिलीज़ रोका।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7192"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>पुराने आउटपुट दोष ने वर्तमान प्रसारण को प्रभावित किया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7198"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>समयबद्ध अंडररन ने स्रोत रद्द करने का अनुरोध किया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7220"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>लंबित बीकन स्रोत कमिट तैयार नहीं हो सका।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7228"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>रुके स्रोत कमिट ने बीकन प्रसारण को शुरू हुआ चिह्नित किया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7241"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>सिंथेटिक आउटपुट स्टॉप अनुरोध खाली करते समय समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7248"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>सिंथेटिक PTT छोड़ने में समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7369"/>
@@ -9573,27 +9687,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7384"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर स्टार्टअप हैंडशेक पूरा करने से पहले बाहर निकला (कोड %1)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7388"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर ने पाँच सेकंड में स्टार्टअप हैंडशेक पूरा नहीं किया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7391"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर ने असंगत या अप्रत्याशित स्टार्टअप हैंडशेक की सूचना दी (संस्करण %1)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7395"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर ने शेयर्ड-मेमोरी अनुबंध अस्वीकार किया: %1।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7399"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर ने विकृत या क्रम-बाह्य स्टार्टअप हैंडशेक की सूचना दी।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7417"/>
@@ -9675,18 +9789,18 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9902"/>
         <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि: %1, %2 MHz पर अनुमत मोड नहीं है (नियम: %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10240"/>
         <location filename="../widgets/mainwindow.cpp" line="10247"/>
         <source> Receiving, Filters On </source>
-        <translation type="unfinished"></translation>
+        <translation> रिसीव, फ़िल्टर चालू </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10243"/>
         <source> Receiving, Filters bypassed </source>
-        <translation type="unfinished"></translation>
+        <translation> रिसीव, फ़िल्टर बाईपास </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10263"/>
@@ -9710,7 +9824,7 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10589"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY प्रसारण रद्द; कुछ पाठ पहले ही प्रसारित हो चुका हो सकता है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10662"/>
@@ -9726,23 +9840,23 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10826"/>
         <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल उस QSO के लिए Tx1 या रिपोर्ट चुनने हेतु डिकोड पर राइट-क्लिक करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
         <source>Now: QSOs start with Tx1 (locator).</source>
-        <translation type="unfinished"></translation>
+        <translation>अब: QSO Tx1 (लोकेटर) से शुरू होते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10828"/>
         <source>Now: QSOs start with the report (Tx2).</source>
-        <translation type="unfinished"></translation>
+        <translation>अब: QSO रिपोर्ट (Tx2) से शुरू होते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10837"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8471"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लिक: यह संदेश अभी प्रसारित करें · राइट-क्लिक: प्रसारित करने का अगला संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10863"/>
@@ -9757,27 +9871,27 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10868"/>
         <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox/Hound मोड में उपलब्ध नहीं: डबल-क्लिक संदेश तय करता है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10870"/>
         <source>Multi Answer is on: the double-click queues the station.</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer चालू है: डबल-क्लिक स्टेशन को कतार में डालता है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10875"/>
         <source>Not available in this contest mode: QSOs start with the report.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस कॉन्टेस्ट मोड में उपलब्ध नहीं: QSO रिपोर्ट से शुरू होते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10877"/>
         <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>आपकी कॉलसाइन (यौगिक या गैर-मानक) के साथ Tx1 आवश्यक है: इसे छोड़ा नहीं जा सकता।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10879"/>
         <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF कॉन्टेस्ट मोड में उपलब्ध नहीं: QSO Tx1 से शुरू होते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11106"/>
@@ -9805,7 +9919,7 @@ checkbox, or choose another station.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11211"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 एंटीना लोब के बाहर है (एंटीना %2°, DX %3°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11629"/>
@@ -9828,12 +9942,12 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11680"/>
         <source>CQ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11680"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 CQ %2 बुला रहा है: कॉल आपके महाद्वीप के लिए नहीं है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11815"/>
@@ -9859,7 +9973,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12701"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" में नहीं लिखा जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12953"/>
@@ -10316,7 +10430,7 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13727"/>
         <source>Erase Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>विफल मिटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13728"/>
@@ -10331,47 +10445,47 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13953"/>
         <source>Footswitch: no port selected</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच: कोई पोर्ट नहीं चुना</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13959"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच शुरू नहीं हुआ: %1 CAT या PTT पोर्ट भी है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13964"/>
         <source>Footswitch active on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पर फ़ुटस्विच सक्रिय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13985"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X के प्रसारण के दौरान फ़ुटस्विच अनदेखा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13994"/>
         <source>Foot TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Foot TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14190"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9591"/>
         <source>Pwr TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Pwr TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14190"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2328"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
         <source>Vol TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14204"/>
         <location filename="../widgets/mainwindow.cpp" line="14246"/>
         <source>SWR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14243"/>
@@ -10380,12 +10494,16 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; %1 !!!
+
+प्रसारण रोक दिया गया
+
+अपना एंटीना जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14355"/>
         <source>The audio backend stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो बैकएंड रुक गया: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14711"/>
@@ -10453,7 +10571,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15906"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो की सीमा में कोई FreqCal संदर्भ नहीं (उन्हें उपयोग करने हेतु Ignore range जाँचें)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
@@ -10537,7 +10655,7 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="18117"/>
         <location filename="../widgets/mainwindow.cpp" line="18124"/>
         <source>Hide stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के स्टेशन छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18104"/>
@@ -10545,22 +10663,22 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="18118"/>
         <location filename="../widgets/mainwindow.cpp" line="18125"/>
         <source>Highlight stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के स्टेशन हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18133"/>
         <source>Hide stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>आज संपर्क हुए स्टेशन छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18134"/>
         <source>Ignore stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>आज संपर्क हुए स्टेशन अनदेखा करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18135"/>
         <source>Highlight callsigns worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>आज संपर्क हुई कॉलसाइन हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18677"/>
@@ -10597,7 +10715,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19531"/>
         <source>Ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>अनदेखा सूची</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19533"/>
@@ -10613,163 +10731,163 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11671"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13913"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>रद्द करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19564"/>
         <source>Ignore list: %1 callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>अनदेखा सूची: %1 कॉलसाइन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19579"/>
         <source>CALL3.TXT updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT अद्यतन हुआ: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19579"/>
         <source>CALL3.TXT not updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT अद्यतन नहीं हुआ: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19582"/>
         <source>CALL3.TXT updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT अद्यतन हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19583"/>
         <source>CALL3.TXT not updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT अद्यतन नहीं हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19594"/>
         <source>Updating CALL3.TXT...</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT अद्यतन हो रहा है...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19640"/>
         <source>cycles %1, sensitivity %2</source>
-        <translation type="unfinished"></translation>
+        <translation>चक्र %1, संवेदनशीलता %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19641"/>
         <source>, candidates %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, उम्मीदवार %1%</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19646"/>
         <source>depth %1</source>
-        <translation type="unfinished"></translation>
+        <translation>गहराई %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19650"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर आपकी सेटिंग्स पर लौटा (अंतिम डिकोड %1 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19651"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
-        <translation type="unfinished"></translation>
+        <translation>PC अपनी सीमा पर (उपलब्ध %2 s में डिकोड %1 s): डिकोडर घटाकर %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19653"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>हेडरूम उपलब्ध (डिकोड %1 s): डिकोडर बढ़ाकर %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19684"/>
         <source>enough memory again: everything as before</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर पर्याप्त मेमोरी: सब पहले जैसा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19685"/>
         <source>waterfall drawn by the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा खींचा वॉटरफ़ॉल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19686"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा वॉटरफ़ॉल और सिंगल-थ्रेड FT8 डिकोडर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19687"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा वॉटरफ़ॉल, सिंगल-थ्रेड FT8 डिकोडर, G7VRD रुका</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19688"/>
         <source>Free RAM %1 MB: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>मुक्त RAM %1 MB: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="58"/>
         <source>Not checked yet</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी जाँचा नहीं गया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="111"/>
         <source>Automatic updates are only available on Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित अद्यतन केवल Windows पर उपलब्ध हैं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="129"/>
         <source>Test: release list %1 not readable</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण: रिलीज़ सूची %1 पठनीय नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="146"/>
         <source>Checking GitHub…</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub जाँच रहा है…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="169"/>
         <source>The GitHub token is not valid or has expired</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub टोकन अमान्य है या समाप्त हो गया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="170"/>
         <source>GitHub not reachable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub पहुँच से बाहर: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="192"/>
         <source>Up to date among public versions; test versions need the GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>सार्वजनिक संस्करणों में अद्यतित; परीक्षण संस्करणों को GitHub टोकन चाहिए</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="193"/>
         <source>Up to date (%1), checked at %2</source>
-        <translation type="unfinished"></translation>
+        <translation>अद्यतित (%1), %2 पर जाँचा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="199"/>
         <location filename="../widgets/NbmUpdater.cpp" line="273"/>
         <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>संस्करण %1 तैयार: जब आप प्रसारण नहीं कर रहे होते NBMODES खुद पुनः आरंभ होता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="206"/>
         <source>Test: version %1 would be downloaded (channel %2)</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण: संस्करण %1 डाउनलोड होता (चैनल %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
         <source>Downloading %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 डाउनलोड हो रहा है…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="247"/>
         <source>Download of %1 failed: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 का डाउनलोड विफल: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="256"/>
         <source>Package %1 discarded: checksum does not match</source>
-        <translation type="unfinished"></translation>
+        <translation>पैकेज %1 त्यागा गया: चेकसम मेल नहीं खाता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="265"/>
         <source>Package %1 not valid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>पैकेज %1 मान्य नहीं: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
@@ -10779,32 +10897,32 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
         <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
-        <translation type="unfinished"></translation>
+        <translation>संस्करण %1 तैयार: अन्य NBMODES विंडो बंद होने की प्रतीक्षा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="396"/>
         <source>Cannot write the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>अद्यतन स्क्रिप्ट नहीं लिखी जा सकती</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="405"/>
         <source>Cannot start the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>अद्यतन स्क्रिप्ट शुरू नहीं हो सकती</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="430"/>
         <source>Updated from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 से %2 में अद्यतन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="447"/>
         <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पर अद्यतन दो बार विफल: पुनः प्रयास नहीं होगा (वर्बोस लॉग देखें)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="451"/>
         <source>Update to %1 did not complete: retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पर अद्यतन पूर्ण नहीं हुआ: पुनः प्रयास</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
@@ -10824,56 +10942,56 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="97"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>एंटीना को उसके दिगंश की ओर घुमाने के लिए डिकोड पर क्लिक करें (Hamlib rotctld)। सर्वर यहाँ सेट करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="102"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld पता (host:port), रोटेटर बंद करने को खाली:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="105"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर बंद</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="112"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग अपलोड %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>ठीक है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>विफल — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="129"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रेडेंशियल (सिस्टम कीचेन)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="134"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई सिस्टम कीचेन नहीं: क्रेडेंशियल केवल इस सत्र तक रहता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="137"/>
@@ -10888,7 +11006,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ Logbook API कुंजी:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="149"/>
@@ -10898,22 +11016,22 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log ई-मेल:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="161"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log पासवर्ड:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="162"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log एप्लिकेशन API कुंजी:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="174"/>
@@ -10938,63 +11056,63 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="238"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %3 पर %2° की ओर खुल रहा: %4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="253"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>मुझे कौन सुनता है (PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>देश</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टेशन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>अधिकतम दूरी</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>औसत SNR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>दिगंश</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="270"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="288"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>अद्यतन %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter की प्रतीक्षा में…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="299"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने CAT द्वारा प्रसारण (स्प्लिट) आवृत्ति %1 स्वीकार नहीं की।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="301"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो CAT से बताता है कि वह %1 पर ट्यून नहीं कर सकता: आवृत्ति नहीं बदली गई।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="303"/>
@@ -11009,33 +11127,33 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="307"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>या %1 MHz पर लौटें, रेडियो द्वारा स्वीकृत अंतिम आवृत्ति।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो ने बैंड स्वीकार नहीं किया</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="327"/>
         <source>Back to %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz पर वापस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Retry %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz पुनः प्रयास</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="330"/>
         <source>Radio settings</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो सेटिंग्स</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="63"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="66"/>
         <source>Crossband RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रॉसबैंड RX/TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
@@ -11063,17 +11181,17 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
         <source>Crossband: transmission refused</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रॉसबैंड: प्रसारण अस्वीकृत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="197"/>
         <source>Custom pair</source>
-        <translation type="unfinished"></translation>
+        <translation>कस्टम जोड़ी</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="198"/>
         <source>TX %1 MHz  (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX %1 MHz  (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="206"/>
@@ -11087,13 +11205,15 @@ TX dial sent to the rig: %3 MHz%4%5</source>
         <location filename="../widgets/mainwindow_crossband.cpp" line="210"/>
         <source>
 RX correction: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>
+RX सुधार: %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
         <source>
 Split operation is off: transmission refused</source>
-        <translation type="unfinished"></translation>
+        <translation>
+स्प्लिट ऑपरेशन बंद है: प्रसारण अस्वीकृत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="366"/>
@@ -11128,7 +11248,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
         <source>Frames: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़्रेम: %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
@@ -11138,17 +11258,17 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
         <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
-        <translation type="unfinished"></translation>
+        <translation>असमर्थित वर्ण बदल दिए गए। पाठ देखने के लिए भेजें पर होवर करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="579"/>
         <source>A JTTY segment exceeds the audio queue capacity.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY खंड ऑडियो कतार की क्षमता से अधिक है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="853"/>
         <source>JTTY font size %1 pt</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY फ़ॉन्ट आकार %1 pt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
@@ -11158,77 +11278,77 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (%1 left)</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजें (%1 शेष)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (finishing)</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजें (समाप्त हो रहा)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="875"/>
         <source>Pending text:</source>
-        <translation type="unfinished"></translation>
+        <translation>लंबित पाठ:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Diddle</source>
-        <translation type="unfinished"></translation>
+        <translation>Diddle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="909"/>
         <source>Tx → Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx → Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="912"/>
         <source>Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO पहले ही लॉग है। नया DX Call दर्ज करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले DX Call दर्ज करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
         <source>JTTY transmission complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY प्रसारण पूर्ण।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1145"/>
         <source>The audio backend rejected a JTTY segment.</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो बैकएंड ने JTTY खंड अस्वीकार किया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1193"/>
         <source>The JTTY audio backend timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ऑडियो बैकएंड का समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>यह मैक्रो भेजने से पहले DX Call दर्ज करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>यह मैक्रो भेजने से पहले Call next दर्ज करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
         <source>%1: empty</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: खाली</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
@@ -11283,12 +11403,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1493"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9579"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq · संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1495"/>
         <source>for me and QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरे लिए और जारी QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1514"/>
@@ -11298,17 +11418,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1540"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>हटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1541"/>
         <source>Go back to the PC clock as it is (correction 0 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>PC घड़ी जैसी है वैसी पर लौटें (सुधार 0 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1544"/>
         <source>Hide this warning until the measure changes</source>
-        <translation type="unfinished"></translation>
+        <translation>माप बदलने तक यह चेतावनी छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1554"/>
@@ -11318,7 +11438,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1557"/>
         <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>घड़ी 0,5 s से अधिक गलत होते ही प्रस्तावित सुधार लागू करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1596"/>
@@ -11328,18 +11448,18 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1600"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity विंडो साफ़ करें (डिकोड ALL.TXT में रहते हैं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1601"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>RX आवृत्ति विंडो साफ़ करें (डिकोड ALL.TXT में रहते हैं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1615"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9581"/>
         <source>Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड गतिविधि</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1690"/>
@@ -11350,18 +11470,18 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1767"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC · %2 · %3 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <source>2nd odd</source>
-        <translation type="unfinished"></translation>
+        <translation>दूसरा विषम</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1714"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC समय और T/R अवधि: लाल = प्रसारण, हरा = मेरी प्रसारण अवधि, धूसर = रिसीव</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
@@ -11372,54 +11492,54 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>UTC time of this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>इस PC का UTC समय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <source>1st even</source>
-        <translation type="unfinished"></translation>
+        <translation>पहला सम</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1792"/>
         <source>Radio profile</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो प्रोफ़ाइल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1795"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजे कॉन्फ़िगरेशन (कॉन्फ़िगरेशन मेन्यू): एक चुनने पर सक्रिय होता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1805"/>
         <source>Instance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टेंस: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1822"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11079"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1902"/>
         <source>Enable TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX सक्षम करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1903"/>
         <source>Halt TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX रोकें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1904"/>
         <source>Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>मॉनिटर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1942"/>
         <source>Tune duration</source>
-        <translation type="unfinished"></translation>
+        <translation>ट्यून अवधि</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1951"/>
@@ -11450,39 +11570,39 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2136"/>
         <source>button</source>
-        <translation type="unfinished"></translation>
+        <translation>बटन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2140"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+ विकल्प</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2178"/>
         <source>Watchdog TX</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉचडॉग TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2182"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> मिनट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2183"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2185"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX वॉचडॉग: ऑपरेटर गतिविधि के बिना इतने मिनट बाद प्रसारण रोकता है (0 = बंद)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2257"/>
         <source>Vol RX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2268"/>
@@ -11494,13 +11614,13 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2270"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>dB में रिसीव वॉल्यूम: मान लिखें या स्लाइडर उपयोग करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2291"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12126"/>
         <source>AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2298"/>
@@ -11510,17 +11630,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2302"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>dB में RX क्षीणन: मान लिखें या स्लाइडर उपयोग करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2340"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>dB में TX क्षीणन: मान लिखें या स्लाइडर उपयोग करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation type="unfinished"></translation>
+        <translation>नॉइज़ ब्लैंकर NB2 (साथ और बिना)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2566"/>
@@ -11530,7 +11650,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2583"/>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>बहाव पुनर्प्राप्ति (144 MHz से)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
@@ -11546,33 +11666,33 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
         <source>AP history</source>
-        <translation type="unfinished"></translation>
+        <translation>AP इतिहास</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2623"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: पहले सुनी कॉलसाइन के साथ a priori डिकोडिंग (JTDX hint डिकोडिंग)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2635"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>गहराई</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2656"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10119"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity पर DXCC, ग्रिड और महाद्वीप फ़िल्टर (फ़िल्टर की गई पंक्तियाँ ALL.TXT में रहती हैं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2663"/>
         <source>Filters…</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़िल्टर…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2664"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>महाद्वीप, संपर्क स्थिति और सूचियों के आधार पर स्टेशन छिपाएँ, अनदेखा या हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2672"/>
@@ -11590,12 +11710,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2682"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10064"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
-        <translation type="unfinished"></translation>
+        <translation>इस बैंड पर पहले संपर्क हुए स्टेशन छिपाता है (फ़िल्टर विंडो वाला ही विकल्प)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2689"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क = पूरा बैंड समूह (HF / VHF-ऊपर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2691"/>
@@ -11612,7 +11732,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2713"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
-        <translation type="unfinished"></translation>
+        <translation>सुने और संपर्क किए लोकेटर और DXCC इकाइयों का मानचित्र</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
@@ -11622,139 +11742,139 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2759"/>
         <source>Decode ▾</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोड ▾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2760"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग में डिकोडर और उनका CPU लोड; चुनें कौन से चलाने हैं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2808"/>
         <source>Depth (only one)</source>
-        <translation type="unfinished"></translation>
+        <translation>गहराई (केवल एक)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2817"/>
         <source>quick decode</source>
-        <translation type="unfinished"></translation>
+        <translation>त्वरित डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2819"/>
         <source>more passes and AP</source>
-        <translation type="unfinished"></translation>
+        <translation>अधिक पास और AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
         <source>False decode filter</source>
-        <translation type="unfinished"></translation>
+        <translation>झूठे डिकोड का फ़िल्टर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX नियम: त्यागे गए ALL.TXT में चिह्नित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
         <source>callsigns heard recently</source>
-        <translation type="unfinished"></translation>
+        <translation>हाल में सुनी गई कॉलसाइन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2828"/>
         <source>coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>अगले संस्करणों में आ रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
         <source>SD decoder (MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>SD डिकोडर (MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
         <source>FT8, in the QSO with the DX · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, DX के साथ QSO में · हमेशा चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2832"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2834"/>
         <source>always on</source>
-        <translation type="unfinished"></translation>
+        <translation>हमेशा चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>superldpc + OSD (Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc + OSD (Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2, OSD क्रम 0–3 · हमेशा चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
         <source>Double noise blanker</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहरा नॉइज़ ब्लैंकर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
         <source>decode with and without NB, then merge</source>
-        <translation type="unfinished"></translation>
+        <translation>NB के साथ और बिना डिकोड करें, फिर मिलाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2836"/>
         <source>Drift recovery (MadModem)</source>
-        <translation type="unfinished"></translation>
+        <translation>बहाव पुनर्प्राप्ति (MadModem)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2842"/>
         <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz से ऊपर · अधिकतम ±%1 Hz/s · द्विघात dechirp</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
         <source>Multiple FTOL Q65</source>
-        <translation type="unfinished"></translation>
+        <translation>एकाधिक FTOL Q65</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
         <source>narrow windows: 4 (1–8)</source>
-        <translation type="unfinished"></translation>
+        <translation>संकीर्ण विंडो: 4 (1–8)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
         <source>Dual listening SDR + radio</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहरा श्रवण SDR + रेडियो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
         <source>doubles the load</source>
-        <translation type="unfinished"></translation>
+        <translation>लोड दोगुना करता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2864"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ चालू · ☐ बंद · ▮ CPU लोड: सबसे हल्का ऊपर, सबसे भारी नीचे</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2885"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Q65 Pile-up</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2895"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer विकल्प</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2905"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation type="unfinished"></translation>
+        <translation>#  Freq  Call    Loc   El  Age</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: QSO में स्टेशन (▶) और कतार में Hound, क्रम से</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2936"/>
@@ -11764,7 +11884,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2984"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लिक: Tx3 (R + लोकेटर) से उत्तर दें · Ctrl+क्लिक: सूची से हटाएँ · # = ने आपको कॉपी किया</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2992"/>
@@ -11775,7 +11895,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3007"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थिति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3021"/>
@@ -11786,33 +11906,33 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3051"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11088"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3052"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3053"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9383"/>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>शक्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
         <source>Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>गतिविधि</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3055"/>
         <source>Last TX</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतिम TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3056"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>डॉप्लर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3057"/>
@@ -11822,7 +11942,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3058"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
@@ -11839,17 +11959,17 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>Activity स्कोरबोर्ड साफ़ करें (QSO और गुणक)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी स्टेशन दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW-only, फ़िल्टर और संपर्क-छिपाएँ फ़िल्टर बंद करें ताकि हर स्टेशन दिखे और गिना जाए।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3181"/>
@@ -11859,7 +11979,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3183"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड और मोड पिल्स कहाँ जाएँ चुनें: ऊपर की ओर, या दाईं ओर नीचे (दोनों नहीं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3194"/>
@@ -11870,39 +11990,39 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3203"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3204"/>
         <source>Band activity full height</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड गतिविधि पूरी ऊँचाई</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3205"/>
         <source>Classic</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लासिक</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3253"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9479"/>
         <source>Legend:</source>
-        <translation type="unfinished"></translation>
+        <translation>संकेत-सूची:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3254"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9489"/>
         <source>● LoTW user</source>
-        <translation type="unfinished"></translation>
+        <translation>● LoTW उपयोगकर्ता</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3257"/>
         <source>calls you</source>
-        <translation type="unfinished"></translation>
+        <translation>आपको बुलाते हैं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3258"/>
         <source>your QSO partner</source>
-        <translation type="unfinished"></translation>
+        <translation>आपका QSO साथी</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3262"/>
@@ -11912,32 +12032,32 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3266"/>
         <source>d recovered with drift</source>
-        <translation type="unfinished"></translation>
+        <translation>d बहाव के साथ पुनः प्राप्त</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
         <source>S only from the SDR (dual listening)</source>
-        <translation type="unfinished"></translation>
+        <translation>S केवल SDR से (दोहरा श्रवण)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3268"/>
         <source>AP2 = a priori</source>
-        <translation type="unfinished"></translation>
+        <translation>AP2 = a priori</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3269"/>
         <source># = has copied you (Pile-up)</source>
-        <translation type="unfinished"></translation>
+        <translation># = ने आपको कॉपी किया (Pile-up)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3270"/>
         <source>L = late (3rd FT8 decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>L = देर से (तीसरा FT8 डिकोड)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3302"/>
         <source>⚑ Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>⚑ समस्या रिपोर्ट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3303"/>
@@ -11947,32 +12067,32 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3314"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
-        <translation type="unfinished"></translation>
+        <translation>इस PC का UTC समय और NTP सर्वर से इसका अंतर (राइट क्लिक: सर्वर चुनें)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
         <source>NTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
         <source>NTP server to compare the PC clock with:</source>
-        <translation type="unfinished"></translation>
+        <translation>PC घड़ी की तुलना के लिए NTP सर्वर:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3348"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 से PC घड़ी का अंतर: %2 s (धनात्मक = PC आगे)। FT8 को ±0,5 s के भीतर चाहिए।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
         <source>NTP server %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP सर्वर %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
         <source>waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतीक्षा में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3385"/>
@@ -12002,7 +12122,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3447"/>
         <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
-        <translation type="unfinished"></translation>
+        <translation>अलग बैंड पर रिसीव और प्रसारण: QO-100, RS-44, 160 m Asia स्प्लिट या कस्टम जोड़ी।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3461"/>
@@ -12024,12 +12144,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3509"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
-        <translation type="unfinished"></translation>
+        <translation>पोर्ट %1 पहले से उपयोग में है (क्या कोई अन्य rigctld चल रहा है?)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
         <source>rigctld server</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3527"/>
@@ -12046,12 +12166,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3553"/>
         <source>Port %1 is already in use</source>
-        <translation type="unfinished"></translation>
+        <translation>पोर्ट %1 पहले से उपयोग में है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
         <source>TCI server</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3616"/>
@@ -12066,12 +12186,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3621"/>
         <source>Complete automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>पूर्ण स्वचालित परीक्षण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3622"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण कुछ मिनट अकेला चलता है और कभी प्रसारित नहीं करता। Enable Tx बंद रहता है। शुरू करें?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3627"/>
@@ -12139,22 +12259,22 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3877"/>
         <source>Automatic (WSJT-X + MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित (WSJT-X + MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
         <source>WSJT-X + MSHV (double decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X + MSHV (दोहरा डिकोड)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3879"/>
         <source>WSJT-X only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>MSHV only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3896"/>
@@ -12189,7 +12309,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3959"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरे CQ के बाद जो भी बुलाए उसे बारी-बारी से उत्तर देता है, बीच में CQ के बिना (MSHV प्रोटोकॉल)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3962"/>
@@ -12214,7 +12334,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4061"/>
         <source>Wanted and DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>वांछित और DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
@@ -12224,12 +12344,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4071"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>वांछित (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4076"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
@@ -12289,7 +12409,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
         <source>Log upload %1</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग अपलोड %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4172"/>
@@ -12331,82 +12451,82 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4433"/>
         <source>Message 1: his call, my call and my locator</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश 1: उसकी कॉल, मेरी कॉल और मेरा लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4434"/>
         <source>Message 2: report</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश 2: रिपोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4435"/>
         <source>Message 3: R plus report</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश 3: R और रिपोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4436"/>
         <source>Message 4: RRR or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश 4: RRR या RR73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4437"/>
         <source>Message 6: CQ (click the text to edit it)</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश 6: CQ (संपादन हेतु पाठ पर क्लिक करें)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4438"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>नॉइज़ ब्लैंकर: हटाने के आवेगों का प्रतिशत (0 = बंद)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4439"/>
         <source>Serial number sent in contests</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉन्टेस्ट में भेजा क्रमांक</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4440"/>
         <source>Lowest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर द्वारा खोजी सबसे निचली ऑडियो आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
         <source>Highest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर द्वारा खोजी सबसे ऊँची ऑडियो आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4442"/>
         <source>Also answer stations already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले संपर्क हो चुके स्टेशनों को भी उत्तर दें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4443"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Band activity में मेरी कॉल वाले डिकोड न दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4444"/>
         <source>Show or hide the menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>मेन्यू बार दिखाएँ या छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4445"/>
         <source>Transmission sequence among the stations (round robin)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टेशनों के बीच प्रसारण क्रम (round robin)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4446"/>
         <source>WSPR transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR प्रसारण ऑडियो आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4448"/>
         <source>Superfox: choose this slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Superfox: यह स्लॉट चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4578"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>मीटियोर स्कैटर मोड: AGC बंद</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4579"/>
@@ -12418,22 +12538,22 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>Turn AGC off via CAT (also next times)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT से AGC बंद करें (अगली बार भी)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर न दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4605"/>
         <source>RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4606"/>
         <source>RX frequency · %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX आवृत्ति · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4670"/>
@@ -12445,120 +12565,120 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4682"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation type="unfinished"></translation>
+        <translation>RX %1 · TX %2 MHz · रेडियो पर %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>एकाधिक FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Fox · Hounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox · Hounds</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
         <source>Queues and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>कतारें और सूचियाँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
         <source>Fox: no Hound in the queue yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: कतार में अभी कोई Hound नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
         <source>Q65 Pile-up: callers appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up: कॉलर यहाँ दिखते हैं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>जुड़ा हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>कनेक्ट नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4743"/>
         <source>reconnecting: attempt %1, next in %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः कनेक्ट हो रहा है: प्रयास %1, अगला %2 s में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4744"/>
         <source>reconnecting: attempt %1</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः कनेक्ट हो रहा है: प्रयास %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4745"/>
         <source>CAT lost %1 s ago: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT %1 s पहले खोया: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4752"/>
         <source>delay %1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>विलंब %1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4759"/>
         <source>PSK %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
         <source>%L1 users</source>
-        <translation type="unfinished"></translation>
+        <translation>%L1 उपयोगकर्ता</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
         <source>not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>लोड नहीं हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4768"/>
         <source>last OK %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतिम ठीक %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4771"/>
         <source>Reconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः कनेक्ट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4773"/>
         <source>PSK Reporter %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
         <source>updated (%1 users)</source>
-        <translation type="unfinished"></translation>
+        <translation>अद्यतन हुआ (%1 उपयोगकर्ता)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4783"/>
         <source>Astro window open</source>
-        <translation type="unfinished"></translation>
+        <translation>खगोल विंडो खुली</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4796"/>
         <source>CAT: missing replies</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT: उत्तर अनुपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4798"/>
@@ -12573,22 +12693,22 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4821"/>
         <source>the SDR</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4822"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो का TCI ऑडियो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4823"/>
         <source>sound card «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4824"/>
         <source>none chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई चयन नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4829"/>
@@ -12599,19 +12719,19 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4830"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="19"/>
         <source>NBMODES restarts the sound card by itself every 5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES हर 5 s में साउंड कार्ड खुद पुनः आरंभ करता है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4831"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4838"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4926"/>
         <source>No receive audio</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई रिसीव ऑडियो नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4863"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES हर 5 s में खुद पुनः कनेक्ट होता है; प्रसारण तब तक बंद रहता है जब तक आप फिर सक्षम न करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
@@ -12628,23 +12748,23 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4949"/>
         <source>restarting the sound card: attempt %1, next in %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड पुनः आरंभ: प्रयास %1, अगला %2 s में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4950"/>
         <source>restarting the sound card</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड पुनः आरंभ हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5177"/>
         <source>Network: %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क: %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5219"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7977"/>
         <source>close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5314"/>
@@ -12788,127 +12908,127 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5905"/>
         <source>Spot</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पॉट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5907"/>
         <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोड PSK Reporter को भेजें (सेटिंग्स वाला ही बॉक्स)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5923"/>
         <source>Tx frequency = Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx आवृत्ति = Rx आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5924"/>
         <source>Rx frequency = Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx आवृत्ति = Tx आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
         <source>DT </source>
-        <translation type="unfinished"></translation>
+        <translation>DT </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5943"/>
         <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT और TX ऑडियो शुरू होने के बीच विलंब (सेटिंग्स वाला ही मान)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5964"/>
         <source>Wanted</source>
-        <translation type="unfinished"></translation>
+        <translation>वांछित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6052"/>
         <source>Clr</source>
-        <translation type="unfinished"></translation>
+        <translation>साफ़</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6053"/>
         <source>Empty this list</source>
-        <translation type="unfinished"></translation>
+        <translation>यह सूची खाली करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6062"/>
         <source>List switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>सूची चालू की गई</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
         <source>callsigns:</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
         <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
-        <translation type="unfinished"></translation>
+        <translation>इन कॉलसाइन या शब्दों वाले संदेश छिपाएँ (फ़िल्टर › कीवर्ड › छिपाएँ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
         <source>grids:</source>
-        <translation type="unfinished"></translation>
+        <translation>ग्रिड:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
         <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
-        <translation type="unfinished"></translation>
+        <translation>ये ग्रिड छिपाएँ, जैसे JN*, KN05 (फ़िल्टर › ग्रिड › छिपाएँ; फ़िल्टर चालू होने पर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
         <source>countries:</source>
-        <translation type="unfinished"></translation>
+        <translation>देश:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
         <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
-        <translation type="unfinished"></translation>
+        <translation>ये देश छिपाएँ, जैसे Italy, OH, SP (फ़िल्टर › DXCC › छिपाएँ; फ़िल्टर चालू होने पर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6127"/>
         <source>AGCc</source>
-        <translation type="unfinished"></translation>
+        <translation>AGCc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
         <source>Clear DX</source>
-        <translation type="unfinished"></translation>
+        <translation>DX साफ़ करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
         <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
-        <translation type="unfinished"></translation>
+        <translation>DX कॉलसाइन, ग्रिड और रिपोर्ट खाली करें: QSO फिर से शुरू होता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6156"/>
         <source>SkipTx1</source>
-        <translation type="unfinished"></translation>
+        <translation>SkipTx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6158"/>
         <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO Tx 2 से शुरू करें, Tx 1 के बिना (Tx 1 पर डबल क्लिक जैसा)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6213"/>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>बाईपास</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
         <source>1 QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>1 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
         <source>Switch TX off after sending 73 (the same box as in Settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>73 भेजने के बाद TX बंद करें (सेटिंग्स वाला ही बॉक्स)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
         <source>Ans. B4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ans. B4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
@@ -13010,7 +13130,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7200"/>
         <source>Spectrum · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पेक्ट्रम · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7340"/>
@@ -13046,27 +13166,27 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7916"/>
         <source>not available in WSPR</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR में उपलब्ध नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7917"/>
         <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR में कमांड कार्ड में कोई Tx संदेश नहीं: क्लासिक व्यवस्था उपयोग होती है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7933"/>
         <source>does not fit: %1 px of width and %2 px of height missing</source>
-        <translation type="unfinished"></translation>
+        <translation>फिट नहीं: चौड़ाई के %1 px और ऊँचाई के %2 px कम</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7934"/>
         <source>does not fit: %1 px of width missing</source>
-        <translation type="unfinished"></translation>
+        <translation>फिट नहीं: चौड़ाई के %1 px कम</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7935"/>
         <source>does not fit: %1 px of height missing</source>
-        <translation type="unfinished"></translation>
+        <translation>फिट नहीं: ऊँचाई के %1 px कम</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7941"/>
@@ -13134,17 +13254,17 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8446"/>
         <source>Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8488"/>
         <source>Generate standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>मानक संदेश बनाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8605"/>
         <source>Standard settings</source>
-        <translation type="unfinished"></translation>
+        <translation>मानक सेटिंग्स</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8606"/>
@@ -13154,12 +13274,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8761"/>
         <source>too low: raise the receiver or sound card level</source>
-        <translation type="unfinished"></translation>
+        <translation>बहुत कम: रिसीवर या साउंड कार्ड स्तर बढ़ाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8762"/>
         <source>low: a little more level would help</source>
-        <translation type="unfinished"></translation>
+        <translation>कम: थोड़ा और स्तर मदद करेगा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8763"/>
@@ -13171,17 +13291,17 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8764"/>
         <source>high: lower it a little</source>
-        <translation type="unfinished"></translation>
+        <translation>अधिक: थोड़ा घटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8765"/>
         <source>too high: overload, lower the level</source>
-        <translation type="unfinished"></translation>
+        <translation>बहुत अधिक: ओवरलोड, स्तर घटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8792"/>
         <source>CALL3.TXT not found</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT नहीं मिला</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8809"/>
@@ -13197,174 +13317,176 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8868"/>
         <source>Worked before since %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC से पहले संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
         <source>LoTW user list: update started</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW उपयोगकर्ता सूची: अद्यतन शुरू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
         <source>LoTW user list: already up to date</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW उपयोगकर्ता सूची: पहले से अद्यतित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8874"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: अद्यतन शुरू (समाप्त होने पर अलग सारांश)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8878"/>
         <source>G7VRD lookup of missing locators: on</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुपस्थित लोकेटरों की G7VRD खोज: चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8880"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लस्टर से सुधार: DX क्लस्टर विंडो के साथ आएँगे (rc4)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8882"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
-        <translation type="unfinished"></translation>
+        <translation>डबल स्लॉट और SMSG: बंद (ये Multi Answer के साथ आते हैं, rc5)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8930"/>
         <source>writable folder %1</source>
-        <translation type="unfinished"></translation>
+        <translation>लिखने योग्य फ़ोल्डर %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8931"/>
         <source>folder not writable %1</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर लिखने योग्य नहीं %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8936"/>
         <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT अनुपस्थित (फ़ाइल › सूचियाँ और डेटाबेस से डाउनलोड करें)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8947"/>
         <source>decoder present: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर मौजूद: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8948"/>
         <source>decoder not found or not executable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर नहीं मिला या चलाने योग्य नहीं: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8958"/>
         <source>%1: TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: TCI ऑडियो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8961"/>
         <source>%1: no sound card chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: कोई साउंड कार्ड नहीं चुना</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8968"/>
         <source>%1: «%2» is not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» कनेक्ट नहीं है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8969"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» 48 kHz 16 bit स्वीकार नहीं करता</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8970"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» 48 kHz 16 bit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8984"/>
         <source>no radio chosen (CAT)</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई रेडियो नहीं चुना (CAT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8985"/>
         <source>radio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8991"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वीकृति परीक्षण: %1 ठीक, %2 चेतावनियाँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8998"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+विवरण वर्बोस लॉग में हैं (COLLAUDO पंक्तियाँ)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9005"/>
         <source>network: %1 reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क: %1 पहुँच योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9006"/>
         <source>network: %1 not resolved (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क: %1 हल नहीं हुआ (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9020"/>
         <source>QLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog डेटाबेस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9021"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite डेटाबेस (*.db *.sqlite);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9025"/>
         <source>Log4OM 2 database</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 2 डेटाबेस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9026"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM डेटाबेस (*.SQLite *.sqlite *.db);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9030"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog डेटाबेस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9031"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog डेटाबेस (*.dat *.db *.sqlite);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9035"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>PyQSO डेटाबेस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9036"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite डेटाबेस (*.db *.sqlite *.pyqso);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9040"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite लॉगबुक</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9041"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite डेटाबेस (*.db *.sqlite *.dat);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9049"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9050"/>
@@ -13374,25 +13496,26 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9058"/>
         <source>ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ाइल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9059"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9068"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9073"/>
         <source>QSO import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO आयात</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
         <source>Import failed:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात विफल:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9074"/>
@@ -13408,62 +13531,62 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9077"/>
         <source>already in the NBMODES log, not written again: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES लॉग में पहले से है, दोबारा नहीं लिखा: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन और लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>सामान्य टैब में अपनी कॉलसाइन और Maidenhead लोकेटर जाँचें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>इनपुट और आउटपुट साउंड कार्ड और सैंपल दर जाँचें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो और CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो मॉडल, CAT पोर्ट और PTT विधि जाँचें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड और आवृत्तियाँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>कार्य आवृत्तियाँ और आपके उपयोग के बैंड जाँचें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>उन्नत (वैकल्पिक)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>वैकल्पिक: उन्नत विकल्प — विशेष ऑपरेटिंग गतिविधियाँ, डिकोडिंग और वॉटरफ़ॉल।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>अपना लॉग आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
@@ -13473,32 +13596,32 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9101"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>निर्देशित पुनः कॉन्फ़िगरेशन — चरण %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स खोलें…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO आयात करें…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9105"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>पीछे</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9106"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>समाप्त करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9144"/>
         <source>Welcome to NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM में आपका स्वागत है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9146"/>
@@ -13508,17 +13631,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9150"/>
         <source>Import from QLog</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog से आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9151"/>
         <source>Import from Log4OM</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM से आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9152"/>
         <source>Import from ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ाइल से आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9166"/>
@@ -13528,7 +13651,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9170"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHV से सेटिंग्स आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9186"/>
@@ -13538,27 +13661,27 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9191"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर सामान्य सेटिंग्स पूरी करें: कॉलसाइन, लोकेटर, रेडियो (CAT) और ऑडियो।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9195"/>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9196"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>बाद में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9262"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>किसने आपको कॉपी किया (WSPRnet) · अंतिम 2 घंटे</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9265"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · रिसीवर · लोकेटर · SNR · km · Az · बहाव</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9274"/>
@@ -13568,28 +13691,28 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9282"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>  (अभी कुछ नहीं: सूची आपके पहले प्रसारण के बाद आती है)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9292"/>
         <source>WSPR cycle · 2 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR चक्र · 2 मिनट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9323"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9352"/>
         <source>Transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रसारण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9375"/>
         <source>TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TX आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9396"/>
         <source>Upload spots to WSPRnet</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPRnet पर स्पॉट अपलोड करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9397"/>
@@ -13599,27 +13722,27 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9398"/>
         <source>Hide my own decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरे अपने डिकोड छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9418"/>
         <source>UTC times</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC समय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9425"/>
         <source>Band hopping active</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड हॉपिंग सक्रिय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9447"/>
         <source>Transmit next cycle</source>
-        <translation type="unfinished"></translation>
+        <translation>अगले चक्र में प्रसारित करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9457"/>
         <source>level</source>
-        <translation type="unfinished"></translation>
+        <translation>स्तर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9485"/>
@@ -13627,7 +13750,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="179"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="307"/>
         <source>new grid</source>
-        <translation type="unfinished"></translation>
+        <translation>नया ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9486"/>
@@ -13636,18 +13759,18 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="177"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="305"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>नया DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9487"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9818"/>
         <source>distance record</source>
-        <translation type="unfinished"></translation>
+        <translation>दूरी रिकॉर्ड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9488"/>
         <source>already received (struck)</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले ही प्राप्त (कटा हुआ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9499"/>
@@ -13657,167 +13780,167 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9578"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq MHz · बहाव · Call · लोकेटर · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9589"/>
         <source>WSPR spots · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR स्पॉट · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
         <source>transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रसारित हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
         <source>receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राप्त हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
         <source>decode at 1:54</source>
-        <translation type="unfinished"></translation>
+        <translation>1:54 पर डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9627"/>
         <source>next TX planned %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अगला TX नियोजित %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9630"/>
         <source>no transmission (0 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई प्रसारण नहीं (0 %)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9631"/>
         <source> · never two TX in a row</source>
-        <translation type="unfinished"></translation>
+        <translation> · लगातार दो TX कभी नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रकार 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>types 1 and 3</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रकार 1 और 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
         <source>type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रकार 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9660"/>
         <source>in %1: at the radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 में: रेडियो पर %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>night</source>
-        <translation type="unfinished"></translation>
+        <translation>रात</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>dawn</source>
-        <translation type="unfinished"></translation>
+        <translation>भोर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>day</source>
-        <translation type="unfinished"></translation>
+        <translation>दिन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
         <source>dusk</source>
-        <translation type="unfinished"></translation>
+        <translation>गोधूलि</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9701"/>
         <source>%1 in the period: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>अवधि में %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9717"/>
         <source>now: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9743"/>
         <source>  nobody yet in the last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>  पिछले 2 घंटे में अभी कोई नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
         <source>Receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>रिसीवर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9758"/>
         <source>   farthest today</source>
-        <translation type="unfinished"></translation>
+        <translation>   आज सबसे दूर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9774"/>
         <source>%1 (your TX, %2 dBm)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (आपका TX, %2 dBm)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9930"/>
         <source>Real frequency %1</source>
-        <translation type="unfinished"></translation>
+        <translation>वास्तविक आवृत्ति %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9931"/>
         <source> (radio %1 + transverter)</source>
-        <translation type="unfinished"></translation>
+        <translation> (रेडियो %1 + ट्रांसवर्टर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9934"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9936"/>
         <source>Transmission outside the band limits</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड सीमाओं के बाहर प्रसारण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9940"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के लिए सीमाएँ: %2 – %3 («सीमाएँ सुधारें» से सुधारी जा सकती हैं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9942"/>
         <source>It is only a warning: you decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>यह केवल चेतावनी है: निर्णय आपका।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9948"/>
         <source>Transmit anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर भी प्रसारित करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9949"/>
         <source>Correct limits</source>
-        <translation type="unfinished"></translation>
+        <translation>सीमाएँ सुधारें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9969"/>
         <source>TX limits for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के लिए TX सीमाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Lower limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>निचली सीमा (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9975"/>
         <source>Upper limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>ऊपरी सीमा (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10077"/>
@@ -13833,47 +13956,47 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10099"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10107"/>
         <source>Filters: DXCC, grids, continents</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़िल्टर: DXCC, ग्रिड, महाद्वीप</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10115"/>
         <source>Filters on</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़िल्टर चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10134"/>
         <source>Applies to</source>
-        <translation type="unfinished"></translation>
+        <translation>इन पर लागू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10145"/>
         <source>decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10146"/>
         <source>cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लस्टर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10147"/>
         <source>Wait and Pounce</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10148"/>
         <source>sound alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>ध्वनि अलर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10149"/>
         <source>only new (band)</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल नए (बैंड)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10154"/>
         <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल W&amp;&amp;P और CQ के लिए: पहले (सब दिखता है)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10156"/>
@@ -13883,17 +14006,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10165"/>
         <source>Worked:</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हुआ:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10186"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>महाद्वीप</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10206"/>
         <source>hide my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरा महाद्वीप छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10207"/>
@@ -13904,43 +14027,43 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10230"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10268"/>
         <source>show only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10232"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10266"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>e.g. Italy, OH, SP</source>
-        <translation type="unfinished"></translation>
+        <translation>जैसे Italy, OH, SP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>e.g. JN*, KN05, JO6*</source>
-        <translation type="unfinished"></translation>
+        <translation>जैसे JN*, KN05, JO6*</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10247"/>
         <source>Keywords (callsign or words of the message)</source>
-        <translation type="unfinished"></translation>
+        <translation>कीवर्ड (कॉलसाइन या संदेश के शब्द)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10258"/>
         <source>words separated by commas, e.g. TEST, /QRP</source>
-        <translation type="unfinished"></translation>
+        <translation>अल्पविराम से अलग शब्द, जैसे TEST, /QRP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10267"/>
@@ -13955,7 +14078,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10270"/>
         <source>always pass</source>
-        <translation type="unfinished"></translation>
+        <translation>हमेशा पास</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
@@ -13965,7 +14088,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10272"/>
         <source>look only at the callsign of the calling station</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल कॉल करने वाले स्टेशन की कॉलसाइन देखें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10274"/>
@@ -13975,89 +14098,89 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
         <source>Worked and ignored stations</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हुए और अनदेखे स्टेशन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10353"/>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
         <source>not on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW पर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10311"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10354"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10312"/>
         <source>whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>श्वेतसूची</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>आज संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
         <source>ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>अनदेखा सूची</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10324"/>
         <source>Hide messages</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10325"/>
         <source>free text</source>
-        <translation type="unfinished"></translation>
+        <translation>मुक्त पाठ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10326"/>
         <source>contest</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉन्टेस्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10327"/>
         <source>telemetry</source>
-        <translation type="unfinished"></translation>
+        <translation>टेलीमेट्री</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10331"/>
         <source>worked today also counts for yesterday (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>आज का संपर्क कल के लिए भी गिना जाता है (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10333"/>
         <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>«आज संपर्क हुआ» को छिपाना, अनदेखा करना और हाइलाइट करना आज और कल (UTC) के संपर्क स्टेशन उपयोग करता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10340"/>
         <source>Territories</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षेत्र</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10362"/>
         <source>Territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षेत्र %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10366"/>
         <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC सूची के अनुसार देश का नाम (या उसका भाग), जैसे Italy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10375"/>
@@ -14087,119 +14210,119 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10605"/>
         <source>DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX क्लस्टर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10609"/>
         <source>DX cluster (separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>DX क्लस्टर (अलग विंडो)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्कनेक्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10626"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10646"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13851"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10649"/>
         <source>only new grids/DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल नए ग्रिड/DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10657"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>टिप्पणी</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10683"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लिक = QSY और DX कॉल · डबल क्लिक = QSY और कॉल · पंक्ति रंग डिकोड जैसे (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10687"/>
         <source>Manual spot…</source>
-        <translation type="unfinished"></translation>
+        <translation>मैन्युअल स्पॉट…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10688"/>
         <source>Cluster command…</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लस्टर कमांड…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्कनेक्ट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>कनेक्ट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10691"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13816"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
         <source>Cluster command</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लस्टर कमांड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
         <source>Command (e.g. sh/dx 20):</source>
-        <translation type="unfinished"></translation>
+        <translation>कमांड (जैसे sh/dx 20):</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10782"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10784"/>
         <source>DX cluster: settings</source>
-        <translation type="unfinished"></translation>
+        <translation>DX क्लस्टर: सेटिंग्स</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10795"/>
         <source>host:port, e.g. dxspider.example:7300</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port, जैसे dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10796"/>
         <source>Add server…</source>
-        <translation type="unfinished"></translation>
+        <translation>सर्वर जोड़ें…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
         <source>Add server</source>
-        <translation type="unfinished"></translation>
+        <translation>सर्वर जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10836"/>
         <source>host:port</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10802"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14213"/>
         <source>Server</source>
-        <translation type="unfinished"></translation>
+        <translation>सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10813"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल सिस्टम कीचेन में सहेजा गया, सेटिंग्स फ़ाइल में कभी नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10814"/>
@@ -14209,38 +14332,38 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
         <source>in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम कीचेन में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
         <source>this session only (not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल इस सत्र के लिए (सहेजा नहीं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10821"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14217"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>पासवर्ड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10826"/>
         <source>Startup commands</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टार्टअप कमांड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10829"/>
         <source>automatic reconnection</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित पुनः कनेक्शन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10833"/>
         <source>backup server if the first does not answer</source>
-        <translation type="unfinished"></translation>
+        <translation>पहला उत्तर न दे तो बैकअप सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10841"/>
         <source>Enable DXSummit spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit स्पॉटिंग सक्षम करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10843"/>
@@ -14250,42 +14373,42 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10850"/>
         <source>Test connection</source>
-        <translation type="unfinished"></translation>
+        <translation>कनेक्शन परखें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10862"/>
         <source>testing…</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
         <source>✓ %1 answers</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ %1 उत्तर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
         <source>✗ %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
         <source>Spot to DXSummit</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit पर स्पॉट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
         <source>Spot to DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX क्लस्टर पर स्पॉट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10946"/>
         <source>add the signal (%1 dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>सिग्नल जोड़ें (%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
         <source>dxsummit.fi · as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>dxsummit.fi · %1 के रूप में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
@@ -14294,210 +14417,210 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
         <source>not set</source>
-        <translation type="unfinished"></translation>
+        <translation>सेट नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10956"/>
         <source>Cluster: %1 · as %2</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लस्टर: %1 · %2 के रूप में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10971"/>
         <source>Send spot</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पॉट भेजें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10978"/>
         <source>Spot text preview: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पॉट पाठ पूर्वावलोकन: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10986"/>
         <source>Set your callsign in Settings › General</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स › सामान्य में अपनी कॉलसाइन सेट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10992"/>
         <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लस्टर चुनें: सहायक › चैट और क्लस्टर › DX क्लस्टर सेटिंग्स…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10993"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी कनेक्ट नहीं: लॉगिन के बाद कनेक्ट होकर स्पॉट भेजता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
         <source>DXSummit: spot sent</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: स्पॉट भेजा गया</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11019"/>
         <source>DXSummit: spot not sent (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: स्पॉट नहीं भेजा (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11041"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM फ़ोल्डर (जिसमें settings/ms_settings है)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11254"/>
         <source>Import from MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM से आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 में कोई MSHV-IC8TEM सेटिंग्स नहीं (settings/ms_settings नहीं मिला)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
         <source>valid callsign: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>मान्य कॉलसाइन: आयात योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
         <source>callsign not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन अमान्य या खाली</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
         <source>valid locator: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>मान्य लोकेटर: आयात योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
         <source>locator not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>लोकेटर अमान्य या खाली</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ठीक है से पहले सेटिंग्स › रेडियो में मॉडल जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
         <source>no radio in MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM में कोई रेडियो नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11101"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11106"/>
         <source>%1 present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 मौजूद: आयात योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11107"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इस कंप्यूटर पर नहीं मिला: बाद में जोड़ने पर ही आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11113"/>
         <source>PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11116"/>
         <source>PTT method: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT विधि: आयात योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
         <source>sound card present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड मौजूद: आयात योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
         <source>sound card not found with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>इस नाम का साउंड कार्ड नहीं मिला</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11131"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड इनपुट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11132"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड आउटपुट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11136"/>
         <source>FT8 decode depth</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 डिकोड गहराई</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <source>importable</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात योग्य</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>Transverter offsets</source>
-        <translation type="unfinished"></translation>
+        <translation>ट्रांसवर्टर ऑफ़सेट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स › आवृत्तियाँ › स्टेशन जानकारी</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>nothing to import</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात करने को कुछ नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation type="unfinished"></translation>
+        <translation>हाथ से दर्ज करना (TX ऑफ़सेट स्तंभ के साथ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11154"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क रिग सर्वर पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
         <source>importable (rigctld server, Tools)</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात योग्य (rigctld सर्वर, टूल्स)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11167"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11170"/>
         <source>Import from MSHV-IC8TEM item by item</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM से एक-एक करके आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11193"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11194"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>छोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11195"/>
         <source>Import all the safe ones</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी सुरक्षित वाले आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11206"/>
         <source>Item %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>आइटम %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11255"/>
@@ -14532,12 +14655,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि बंद</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11326"/>
@@ -14547,7 +14670,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11350"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि बुधवार का आयोजन है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11351"/>
@@ -14558,12 +14681,12 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11402"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Aircraft source not available</source>
-        <translation type="unfinished"></translation>
+        <translation>विमान स्रोत उपलब्ध नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11407"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>airplanes.live ने 2 मिनट से उत्तर नहीं दिया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11408"/>
@@ -14573,98 +14696,98 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11415"/>
         <source>Enter OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky क्रेडेंशियल दर्ज करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11423"/>
         <source>OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky क्रेडेंशियल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11428"/>
         <source>Client ID</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लाइंट ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11430"/>
         <source>Client secret</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लाइंट सीक्रेट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11432"/>
         <source>Saved only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल सिस्टम कीचेन में सहेजा गया।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11433"/>
         <source>No system keychain: used for this session only.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई सिस्टम कीचेन नहीं: केवल इस सत्र के लिए उपयोग।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11579"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11581"/>
         <source>Aircraft scatter: window coming</source>
-        <translation type="unfinished"></translation>
+        <translation>विमान स्कैटर: विंडो आ रही है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>large</source>
-        <translation type="unfinished"></translation>
+        <translation>बड़ा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>small</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>medium</source>
-        <translation type="unfinished"></translation>
+        <translation>मध्यम</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11586"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s में · %2 (%3, %4) · FL%5 (~%6 m)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11595"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>साझा आयतन %1 – %2 (%3) पार करता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11597"/>
         <source>Start %1 duration ~%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ %1 अवधि ~%2 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11598"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation type="unfinished"></translation>
+        <translation>डॉप्लर %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11600"/>
         <source>Rotator %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर %1° el %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11602"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर को घुमाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11603"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>एंटीना को विमान की ओर घुमाएँ (दिगंश और उन्नयन)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11608"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर: az %1° el %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11611"/>
         <source>Quiet 10 min</source>
-        <translation type="unfinished"></translation>
+        <translation>10 मिनट शांत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11638"/>
@@ -14675,78 +14798,78 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11643"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11646"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation type="unfinished"></translation>
+        <translation>विमान स्कैटर: DX को विंडो भेजें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11649"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation type="unfinished"></translation>
+        <translation>ON4KST के लिए संदेश, चैट 144 MHz:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11653"/>
         <source>include the frequency and the period</source>
-        <translation type="unfinished"></translation>
+        <translation>आवृत्ति और अवधि शामिल करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11664"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>«भेजें» संदेश कॉपी करता है: इसे KST चैट में चिपकाएँ (Ctrl+V)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11669"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11670"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>संपादित करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11810"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Resources (RAM and CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>संसाधन (RAM और CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>Process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रोसेस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>RAM in use</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग में RAM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>RAM % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>PC का RAM %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
         <source>Committed</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतिबद्ध</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU now (1 core)</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी CPU (1 कोर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>PC का CPU %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>CPU total</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल CPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>थ्रेड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11826"/>
@@ -14756,47 +14879,47 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11872"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
         <source>SDR receive source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR रिसीव स्रोत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12071"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड के बजाय SDR से प्राप्त करें (TX रेडियो पर रहता है)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12075"/>
         <source>I/Q WAV file (I left, Q right)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q WAV फ़ाइल (I बायाँ, Q दायाँ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ExtIO DLL, केवल 64-bit (HDSDR के अधिकांश ExtIO 32-bit हैं)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12077"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation type="unfinished"></translation>
+        <translation>IC-7610 सीधा, [USB 2] I/Q पोर्ट (Icom पैकेज से FTDI D3XX ड्राइवर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12078"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टीरियो साउंड कार्ड से I/Q (FUNcube, Softrock, FiFi-SDR; साउंड कार्ड का नाम फ़ाइल या DLL में)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12079"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP (SDRplay API 3.x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12080"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI I/Q (ExpertSDR, SunSDR; पता फ़ाइल या DLL में, जैसे localhost:40001)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12081"/>
@@ -14816,72 +14939,72 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12088"/>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>ब्राउज़…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12092"/>
         <source>File or DLL</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ाइल या DLL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
         <source>SDR source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR स्रोत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>WAV (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV (*.wav)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>DLL (*.dll)</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL (*.dll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12103"/>
         <source>Center frequency (IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>केंद्र आवृत्ति (IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
         <source>Sample rate (S/s)</source>
-        <translation type="unfinished"></translation>
+        <translation>सैंपल दर (S/s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12113"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>ट्रांसवर्टर ऑफ़सेट (RF − IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12118"/>
         <source>Audio gain</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो गेन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12129"/>
         <source>LNA state</source>
-        <translation type="unfinished"></translation>
+        <translation>LNA स्थिति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12131"/>
         <source>gain reduction</source>
-        <translation type="unfinished"></translation>
+        <translation>गेन कटौती</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12135"/>
         <source>SDRplay RSP</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12136"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
-        <translation type="unfinished"></translation>
+        <translation>दूसरा चैनल (दोहरा श्रवण; रेडियो मुख्य रिसीवर होने पर भी)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12151"/>
         <source>Dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहरा श्रवण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12152"/>
@@ -14891,78 +15014,79 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12292"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation type="unfinished"></translation>
+        <translation>MS डिस्प्ले, दूसरा चैनल: %1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12334"/>
         <source>Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहरा श्रवण उपलब्ध</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12336"/>
         <source>🎧 Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 दोहरा श्रवण उपलब्ध</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12339"/>
         <source>I/Q file</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q फ़ाइल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12342"/>
         <source>the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12343"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रोफ़ाइल &lt;b&gt;%1&lt;/b&gt; उपयोग करती है और रेडियो &lt;b&gt;%2&lt;/b&gt; भी है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12344"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
-        <translation type="unfinished"></translation>
+        <translation>क्या आप दोनों स्रोत साथ डिकोड करना चाहते हैं? डिकोड मिलाए जाते हैं और S, R या S+R दिखाते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12347"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU लोड लगभग दोगुना (Raspberry Pi: Q65 Deep में अनुशंसित नहीं)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12351"/>
         <source>Enable dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहरा श्रवण सक्षम करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12352"/>
         <source>One source only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल एक स्रोत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
         <source>HF wide listening</source>
-        <translation type="unfinished"></translation>
+        <translation>HF विस्तृत श्रवण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले SDR चुनें: फ़ाइल › SDR रिसीव स्रोत।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12562"/>
         <source>%1 decodes (%2 shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 डिकोड (%2 दिखाए गए)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12565"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · औसत DT %4 s
+पहुँचाया %2 s (औसत %3 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12607"/>
         <source>avg DT</source>
-        <translation type="unfinished"></translation>
+        <translation>औसत DT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12608"/>
@@ -14972,12 +15096,12 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12609"/>
         <source>not measured</source>
-        <translation type="unfinished"></translation>
+        <translation>मापा नहीं गया</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12611"/>
         <source>not enough decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>पर्याप्त डिकोड नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12613"/>
@@ -14987,67 +15111,67 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12619"/>
         <source>⚠ Clock ahead %1 s (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ घड़ी %1 s आगे (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12620"/>
         <source>⚠ Clock behind %1 s (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ घड़ी %1 s पीछे (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12621"/>
         <source>Correct %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s सुधारें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12622"/>
         <source>NBMODES uses PC time %1 s from now on</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES अब से PC समय %1 s उपयोग करता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12632"/>
         <source>⏱ corrected %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>⏱ %1 s सुधारा गया</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12663"/>
         <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>घड़ी सुधार %1 s: NBMODES अब PC समय %2 s उपयोग करता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12664"/>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
-        <translation type="unfinished"></translation>
+        <translation>घड़ी सुधार हटाया: NBMODES PC समय जैसा है वैसा उपयोग करता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12675"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · गुणक %2 · स्कोर %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>गुणक: —</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>गुणक: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12696"/>
         <source>Removed from the Wanted list: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>वांछित सूची से हटाया: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12728"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़िल्टर बंद: हर स्टेशन दिखता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12757"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि विकल्प</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12759"/>
@@ -15062,22 +15186,22 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12772"/>
         <source>Start (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>आरंभ (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12773"/>
         <source>End (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>समाप्ति (UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12774"/>
         <source>Recommended: Wednesday 17:00–21:00 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुशंसित: बुधवार 17:00–21:00 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12781"/>
         <source>Stop FT8 Activity by itself at the end time</source>
-        <translation type="unfinished"></translation>
+        <translation>समाप्ति समय पर FT8 गतिविधि स्वतः रोकें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12784"/>
@@ -15088,112 +15212,112 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12826"/>
         <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि समाप्त (%1–%2 UTC)। सत्र: QSO %3 · गुणक %4 · स्कोर %5।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12846"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 गतिविधि समाप्त</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12847"/>
         <source>Do you want the ADIF extract of the log to send?</source>
-        <translation type="unfinished"></translation>
+        <translation>क्या आप भेजने के लिए लॉग का ADIF अंश चाहते हैं?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12885"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग में FT8 गतिविधि की शाम का कोई QSO नहीं है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12894"/>
         <source>Save the ADIF extract to send (%1 QSO)</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजने के लिए ADIF अंश सहेजें (%1 QSO)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12895"/>
         <source>ADIF files (*.adi *.adif)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ाइलें (*.adi *.adif)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12901"/>
         <source>Cannot write &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" नहीं लिखा जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12916"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>विमान स्कैटर विकल्प</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12933"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षितिज से नीचे वाले त्यागें (प्रोफ़ाइल, या अनुपस्थित हो तो ≤ 0°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12936"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>असीमित</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12941"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>इष्टतम आगमन कोण (सर्वोत्तम स्कैटर)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12942"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>आगमन कोण &gt; होने पर त्यागें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12943"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षितिज मास्क</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12944"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>अधिकतम विमान ऊँचाई</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12945"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>फ्रेस्नेल गलियारा (IC8TEM–DX अक्ष से)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12946"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>विंडो पूर्व-समय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12952"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12953"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12959"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण (DX की दिशा)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12960"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रोटोकॉल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12962"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>होस्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12963"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12965"/>
@@ -15203,128 +15327,128 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12969"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12979"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर परीक्षण: az %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
         <source>Where is jtdx.exe?</source>
-        <translation type="unfinished"></translation>
+        <translation>jtdx.exe कहाँ है?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
         <source>JTDX in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX समानांतर में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
         <source>JTDX could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX शुरू नहीं हो सका: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
         <source>MSHV in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV समानांतर में</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
         <source>Which MSHV?</source>
-        <translation type="unfinished"></translation>
+        <translation>कौन सा MSHV?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
         <source>Where is MSHV?</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV कहाँ है?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
         <source>MSHV (MSHV*.exe)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (MSHV*.exe)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
         <source>MSHV could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV शुरू नहीं हो सका: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13247"/>
         <source>no operator activity for %1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 मिनट से कोई ऑपरेटर गतिविधि नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13253"/>
         <source>%1 QSOs reached</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO पूरे हुए</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13476"/>
         <source>Hunt active</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt सक्रिय</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13480"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>लक्ष्य &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (कतार %2 / %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13481"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>लक्ष्य &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13485"/>
         <source>new grid/band</source>
-        <translation type="unfinished"></translation>
+        <translation>नया ग्रिड/बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13486"/>
         <source>farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>सबसे दूर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13487"/>
         <source>who calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>मुझे कौन बुलाता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
         <source>next criterion: %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>अगला मानदंड: %2 पर %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
         <source>priority queue only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल प्राथमिकता कतार</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13489"/>
         <source>QSOs in this session %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>इस सत्र में QSO %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13490"/>
         <source>Auto CQ %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वतः CQ %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13491"/>
         <source>listening: %1 cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>सुन रहा है: %1 चक्र</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13492"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>यदि आप %1 मिनट कुछ न दबाएँ तो अपने आप रुक जाता है</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
@@ -15335,17 +15459,17 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13511"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13514"/>
         <source>%1 · SWR %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · SWR %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13531"/>
         <source>period %1/%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>अवधि %1/%2 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13557"/>
@@ -15355,47 +15479,47 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13586"/>
         <source>Automatic updates</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित अद्यतन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13588"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation type="unfinished"></translation>
+        <translation>खुद अद्यतन करें और पुनः आरंभ करें (केवल जब प्रसारण न हो और Enable Tx बंद हो)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13595"/>
         <source>Development builds only (releases tagged -dev)</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल डेवलपमेंट बिल्ड (-dev टैग वाले रिलीज़)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13598"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण संस्करण (ड्राफ़्ट, टोकन चाहिए)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
         <source>Public versions only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल सार्वजनिक संस्करण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13602"/>
         <source>Versions:</source>
-        <translation type="unfinished"></translation>
+        <translation>संस्करण:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13606"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम कीचेन में सहेजा गया (बदलने को नया लिखें)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13607"/>
         <source>github_pat_…</source>
-        <translation type="unfinished"></translation>
+        <translation>github_pat_…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13608"/>
         <source>GitHub token:</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub टोकन:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13610"/>
@@ -15406,22 +15530,23 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13619"/>
         <source>Installed version: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थापित संस्करण: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13625"/>
         <source>Check now</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
         <source>GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub टोकन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम कीचेन उपलब्ध नहीं: टोकन सहेजा नहीं गया।</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13703"/>
@@ -15434,53 +15559,53 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
         <source>today</source>
-        <translation type="unfinished"></translation>
+        <translation>आज</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
         <source>yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>कल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13709"/>
         <source>GFS: %1Z run of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>GFS: %2 का %1Z रन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13717"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13720"/>
         <source>LIVETROPOVHF data found</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF डेटा मिला</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13722"/>
         <source>permission</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुमति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13732"/>
         <source>In %1 there are:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 में हैं:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13738"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>क्या मैं विमान स्कैटर के लिए इन्हें पढ़ूँ? &lt;b&gt;केवल पठन&lt;/b&gt;, कुछ नहीं बदला जाता।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13743"/>
         <source>Yes, read</source>
-        <translation type="unfinished"></translation>
+        <translation>हाँ, पढ़ा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13744"/>
         <source>Choose folder</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13745"/>
         <source>No, I download</source>
-        <translation type="unfinished"></translation>
+        <translation>नहीं, मैं डाउनलोड करता हूँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13746"/>
@@ -15490,45 +15615,45 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13757"/>
         <source>LIVETROPOVHF Dati folder</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF Dati फ़ोल्डर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13762"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस फ़ोल्डर में कोई COP30 टाइल या GFS कैश नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13793"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13796"/>
         <source>SDRangel: start failed</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: शुरू विफल</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13798"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
-        <translation type="unfinished"></translation>
+        <translation>SDR स्रोत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13809"/>
         <source>Log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13814"/>
         <source>Run the script again</source>
-        <translation type="unfinished"></translation>
+        <translation>स्क्रिप्ट फिर चलाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13815"/>
         <source>Open log</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13838"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13841"/>
         <source>Mode and band buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड और बैंड बटन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13844"/>
@@ -15538,12 +15663,12 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
         <source>Bands HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
         <source>Bands VHF / UHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF / UHF बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13912"/>
@@ -15553,7 +15678,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13914"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>लागू करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13989"/>
@@ -15568,7 +15693,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14115"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST चैट</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14116"/>
@@ -15580,12 +15705,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14173"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14191"/>
         <source>connecting…</source>
-        <translation type="unfinished"></translation>
+        <translation>कनेक्ट हो रहा है…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14178"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर: टूल्स › रोटेटर (rotctld)… में सेट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14180"/>
@@ -15595,32 +15720,32 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14201"/>
         <source>KST chat settings</source>
-        <translation type="unfinished"></translation>
+        <translation>KST चैट सेटिंग्स</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14207"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>कक्ष 50 MHz से ऊपर उपयोग होता है। 160 और 80 m पर चैट अपने आप Low Band कक्ष में जाती है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
         <source>saved in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम कीचेन में सहेजा गया</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
         <source>for this session only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल इस सत्र के लिए</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14214"/>
         <source>Chat group</source>
-        <translation type="unfinished"></translation>
+        <translation>चैट समूह</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14215"/>
         <source>Users command</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोगकर्ता कमांड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
@@ -15657,12 +15782,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14338"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14344"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge / WebView2 सुधारें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14328"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>मरम्मत स्क्रिप्ट अस्थायी फ़ोल्डर में नहीं लिखी जा सकी।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14339"/>
@@ -15672,17 +15797,17 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14341"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>मरम्मत शुरू नहीं हो सकी (PowerShell उपलब्ध नहीं)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14345"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>यह मरम्मत Windows के लिए है (Microsoft Edge / WebView2)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14359"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>EME सिस्टम नॉइज़ तापमान</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14361"/>
@@ -15692,47 +15817,47 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14458"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 50 MHz और ऊपर के लिए है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14465"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – साझा चंद्रमा विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14469"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर दिखे स्टेशनों पर चंद्रमा विंडो और क्षीणता</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>चंद्रमा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14489"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME चैट खोलें (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14491"/>
@@ -15742,35 +15867,37 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14547"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>दोनों स्टेशन अभी चंद्रमा देखते हैं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel चल रहा है (API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: 5 s से कोई पैकेट नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
         <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
 Send Claude the file:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित परीक्षण समाप्त: %1 ठीक, %2 चेतावनियाँ, %3 त्रुटियाँ।
+Claude को फ़ाइल भेजें:
+%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="440"/>
         <source>Automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित परीक्षण</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
         <location filename="../widgets/mainwindow_autotest.cpp" line="557"/>
         <source>Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>समस्या रिपोर्ट करें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
@@ -15781,12 +15908,13 @@ Send Claude the file:
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
         <source>Ready. Send this file (nothing has been sent automatically):
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>तैयार। यह फ़ाइल भेजें (अपने आप कुछ नहीं भेजा गया):
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="559"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="35"/>
@@ -15801,27 +15929,27 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
         <source>ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="160"/>
         <source>Event log</source>
-        <translation type="unfinished"></translation>
+        <translation>घटना लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="165"/>
         <source>Log</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="170"/>
         <source>Lists and databases</source>
-        <translation type="unfinished"></translation>
+        <translation>सूचियाँ और डेटाबेस</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="176"/>
         <source>Verbose log</source>
-        <translation type="unfinished"></translation>
+        <translation>विस्तृत लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="180"/>
@@ -15846,7 +15974,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="213"/>
         <source>Writes every CAT poll of the radio: only to study a radio problem</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो का हर CAT पोल लिखता है: केवल रेडियो समस्या के अध्ययन के लिए</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="221"/>
@@ -15866,79 +15994,79 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="243"/>
         <source>QSY</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="245"/>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>रूप-रंग</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="249"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>मीटियोर स्कैटर डिस्प्ले</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="260"/>
         <source>AP and averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>AP और औसत</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="263"/>
         <source>PC power</source>
-        <translation type="unfinished"></translation>
+        <translation>PC शक्ति</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="277"/>
         <source>TX power and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>TX शक्ति और SWR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="279"/>
         <source>Servers for other programs</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य प्रोग्रामों के लिए सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="281"/>
         <source>Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>अंशांकन</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="285"/>
         <source>Tests and comparisons</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण और तुलनाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="293"/>
         <source>Quick start guides</source>
-        <translation type="unfinished"></translation>
+        <translation>त्वरित प्रारंभ गाइड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="296"/>
         <source>Downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>डाउनलोड</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="52"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer चालू</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="178"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="306"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर नया DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="180"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="308"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="647"/>
         <source>wait</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतीक्षा</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="656"/>
@@ -15951,24 +16079,26 @@ Click: select · right click: close, repeat, back to queue</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>कतार %1 · %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="691"/>
         <source>In queue, position %1: %2
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
-        <translation type="unfinished"></translation>
+        <translation>कतार में, स्थान %1: %2
+%3 dB · %4 Hz%5%6
+क्लिक: चुनें · राइट क्लिक: अभी उत्तर दें, हटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="708"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ स्लॉट %1 %2 %3 · प्रयास %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="717"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ %1  स्लॉट 1 · प्रयास %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
@@ -15983,12 +16113,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation type="unfinished"></translation>
+        <translation>कतार खाली: RR73 के बाद CQ आता है (रोकने को Halt)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="761"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TX रुका (Halt, वॉचडॉग या त्रुटि): CQ से फिर शुरू करने को Enable TX दबाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1170"/>
@@ -16071,12 +16201,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="310"/>
         <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड समय-सारणी: %1 पर बदलाव स्थगित (TX या QSO जारी)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="343"/>
         <source>Band schedule: switched to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड समय-सारणी: %1 पर बदला</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="435"/>
@@ -16183,6 +16313,486 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_qso.cpp" line="269"/>
         <source>Warning:  DX Call field is empty.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Hunt W&amp;P+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
+        <source>Confine to a start/end time window</source>
+        <translation>प्रारंभ/समाप्ति समय विंडो तक सीमित करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
+        <source>Start (local)</source>
+        <translation>आरंभ (स्थानीय)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
+        <source>End (local)</source>
+        <translation>समाप्ति (स्थानीय)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
+        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
+At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
+        <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
+Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11904"/>
+        <source>Error sending log to N1MM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11905"/>
+        <source>Write returned &quot;%1&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="14430"/>
+        <source>Network Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="14431"/>
+        <source>Error: %1
+UDP server %2:%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and decode cards in a separate window</source>
+        <translation>स्थिति और डिकोड कार्ड अलग विंडो में</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Decode cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>NBMODES - Status and decoding</source>
+        <translation>NBMODES - स्थिति और डिकोडिंग</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
+        <source>Wednesday FT8 Activity</source>
+        <translation>बुधवार FT8 गतिविधि</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
+        <source>More radios or more kinds of station? You can run several instances of NBMODES at the same time, one for each radio or setup (for example HF, VHF/UHF, QO-100 with the SDR): each one has its own settings, log and colour. Start each one with --rig-name=NAME, for example from a second desktop shortcut.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
+        <source>the territories are set in Settings</source>
+        <translation>क्षेत्र सेटिंग्स में तय होते हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
+        <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
+        <translation>MSK144 दोहरा डिकोड (WSJT-X + MSHV) — प्रायोगिक</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
+        <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
+        <translation>मिनट के वे सेकंड जिन पर मैं प्रसारित करता हूँ (Tx even/1st इन्हें सेट करते हैं)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX period</source>
+        <translation>TX अवधि</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX %1 s</source>
+        <translation>TX %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>शाम का ADIF अंश (%1 QSO): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Click: turn the filters on or off · Right click: open the filters window</source>
+        <translation>क्लिक: फ़िल्टर चालू/बंद करें · राइट-क्लिक: फ़िल्टर विंडो खोलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <source>The decoder did not complete its startup handshake within thirty seconds.</source>
+        <translation>डिकोडर ने तीस सेकंड में स्टार्टअप हैंडशेक पूरा नहीं किया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
+        <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, back to CQ</source>
+        <translation>वांछित स्वतः-कॉल: कोई उत्तर नहीं, CQ पर वापस</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: no answer, Tx off</source>
+        <translation>वांछित स्वतः-कॉल: कोई उत्तर नहीं, Tx बंद</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <source>Wanted auto-call: calling %1</source>
+        <translation>वांछित स्वतः-कॉल: %1 को बुला रहे हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <source>CQ: DXCC+Dist</source>
+        <translation>CQ: DXCC+दूरी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Fox सुनाई देने पर स्वचालित Hound</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
+        <translation>Fox %1 सुना गया: स्वचालित Hound मोड। TX बंद रहता है: उसे बुलाने के लिए Fox पर डबल-क्लिक करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>QSO with Fox %1 complete: back to normal FT8.</source>
+        <translation>Fox %1 के साथ QSO पूर्ण: सामान्य FT8 पर वापस।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1 no longer heard: back to normal FT8.</source>
+        <translation>Fox %1 अब नहीं सुनाई देता: सामान्य FT8 पर वापस।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>Fox %1: %2 calling</source>
+        <translation>Fox %1: %2 बुला रहे हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1</source>
+        <translation>, मैं ~#%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, me ~#%1 if I call now</source>
+        <translation>, यदि अभी बुलाऊँ तो मैं ~#%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, %1 QSO/min</source>
+        <translation>, %1 QSO/मिनट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <source>, wait ~%1 min</source>
+        <translation>, ~%1 मिनट प्रतीक्षा करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>Callsign info…</source>
+        <translation>कॉलसाइन जानकारी…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
+        <translation>DX कॉल का DXCC, ज़ोन, दूरी और लॉग में QSO (नए बोल्ड में), और QRZ.com डेटा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations calling me under the TX box</source>
+        <translation>मुझे बुलाने वाले स्टेशन TX बॉक्स के नीचे</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
+        <translation>«TX 00/30» के नीचे: पिछली अवधि में मुझे बुलाने वाले स्टेशनों की पंक्तियाँ, क्लिक = उत्तर दें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
+        <translation>NB-smart: I/Q से छोटा आवेग शोर हटाएँ (Linrad शैली)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <source>Noise blanker</source>
+        <translation>नॉइज़ ब्लैंकर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <source>audio input</source>
+        <translation>ऑडियो इनपुट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <source>audio output</source>
+        <translation>ऑडियो आउटपुट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>header</source>
+        <translation>हेडर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="286"/>
+        <source>folder %1</source>
+        <translation>फ़ोल्डर %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="292"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="296"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="300"/>
+        <source>truncated package</source>
+        <translation>कटा हुआ पैकेज</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="294"/>
+        <source>path too long</source>
+        <translation>पथ बहुत लंबा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="303"/>
+        <source>path not allowed: %1</source>
+        <translation>पथ अनुमत नहीं: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="308"/>
+        <source>invalid data in %1</source>
+        <translation>%1 में अमान्य डेटा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="309"/>
+        <source>cannot write %1</source>
+        <translation>%1 नहीं लिखा जा सकता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="312"/>
+        <source>empty package</source>
+        <translation>खाली पैकेज</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="313"/>
+        <source>bin/nbmodes.exe missing</source>
+        <translation>bin/nbmodes.exe अनुपस्थित</translation>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: no longer waiting for %1</source>
+        <translation>Aggancio spento: non attendo più %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>W&amp;&amp;P</source>
+        <translation>W&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>DXCC…</source>
+        <translation>DXCC…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Largest drift searched</source>
+        <translation>खोजा गया सबसे बड़ा बहाव</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: arm, and the station chosen by «CQ:» among those calling CQ is called (in WSJT-X: right click on Enable Tx)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <source>Wait and Pounce: turn on «Enable Wait features» in Settings › General to use it</source>
+        <translation>Wait and Pounce: उपयोग के लिए सेटिंग्स › सामान्य में «Enable Wait features» चालू करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
+        <translation>कॉल लॉक: %1 की प्रतीक्षा, डिकोड होते ही Tx शुरू होगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
+        <translation>कॉल लॉक: पहले DX Call फ़ील्ड में कॉलसाइन लिखें, फिर Enable Tx पर राइट-क्लिक करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Type a callsign in the DX Call field first</source>
+        <translation>पहले DX Call फ़ील्ड में कॉलसाइन लिखें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
+        <translation>कॉल लॉक: %1 डिकोड हुआ, बुला रहे हैं (%2 प्रसारण तक)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: no answer from %1, Tx off, waiting again</source>
+        <translation>कॉल लॉक: %1 से कोई उत्तर नहीं, Tx बंद, फिर प्रतीक्षा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock off: QSO with %1 logged</source>
+        <translation>कॉल लॉक बंद: %1 के साथ QSO लॉग हुआ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Waiting for %1</source>
+        <translation>%1 की प्रतीक्षा में</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Calling %1 (%2/%3)</source>
+        <translation>%1 को बुला रहे हैं (%2/%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>QSO with %1</source>
+        <translation>%1 के साथ QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: both periods</source>
+        <translation>RX: दोनों अवधियाँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 1st (odd) only</source>
+        <translation>RX: केवल पहली (विषम)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>RX: 2nd (even) only</source>
+        <translation>RX: केवल दूसरी (सम)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 विस्तृत दृश्य</translation>
+    </message>
+    <message>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>split</source>
+        <translation>स्प्लिट</translation>
+    </message>
+    <message>
+        <source>split off</source>
+        <translation>स्प्लिट बंद</translation>
+    </message>
+    <message>
+        <source>Decoding:</source>
+        <translation>डिकोडिंग:</translation>
+    </message>
+    <message>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <source>FT8 only</source>
+        <translation>केवल FT8</translation>
+    </message>
+    <message>
+        <source>FT4 only</source>
+        <translation>केवल FT4</translation>
+    </message>
+    <message>
+        <source>TX engine:</source>
+        <translation>TX इंजन:</translation>
+    </message>
+    <message>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <source>TX here</source>
+        <translation>TX यहाँ</translation>
+    </message>
+    <message>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>केवल सुनें · %1 में प्रसारण के लिए डबल-क्लिक</translation>
+    </message>
+    <message>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · रेडियो %2</translation>
+    </message>
+    <message>
+        <source> · beacon %1</source>
+        <translation> · बीकन %1</translation>
     </message>
 </context>
 <context>
@@ -16302,7 +16912,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="69"/>
         <source>Crossband RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रॉसबैंड RX/TX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
@@ -16313,12 +16923,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="86"/>
         <source>Custom pair</source>
-        <translation type="unfinished"></translation>
+        <translation>कस्टम जोड़ी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
         <source>RX/TX pair:</source>
-        <translation type="unfinished"></translation>
+        <translation>RX/TX जोड़ी:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
@@ -16328,92 +16938,92 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
         <source>RX correction (LNB drift):</source>
-        <translation type="unfinished"></translation>
+        <translation>RX सुधार (LNB बहाव):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
         <source>Non-inverting: TX = RX + offset</source>
-        <translation type="unfinished"></translation>
+        <translation>गैर-उलटा: TX = RX + ऑफ़सेट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
         <source>Inverting: TX = sum − RX (transmit in LSB)</source>
-        <translation type="unfinished"></translation>
+        <translation>उलटा: TX = योग − RX (LSB में प्रसारण)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
         <source>Transponder:</source>
-        <translation type="unfinished"></translation>
+        <translation>ट्रांसपोंडर:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
         <source>RX dial:</source>
-        <translation type="unfinished"></translation>
+        <translation>RX डायल:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
         <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस सीमा के बाहर प्रसारण अस्वीकृत; जाँच छोड़ने को 0 रखें।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
         <source>Uplink from:</source>
-        <translation type="unfinished"></translation>
+        <translation>अपलिंक से:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
         <source>Uplink to:</source>
-        <translation type="unfinished"></translation>
+        <translation>अपलिंक:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
         <source>e.g. AO-7 (empty: not a satellite)</source>
-        <translation type="unfinished"></translation>
+        <translation>जैसे AO-7 (खाली: उपग्रह नहीं)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
         <source>Satellite (log SAT_NAME):</source>
-        <translation type="unfinished"></translation>
+        <translation>उपग्रह (लॉग SAT_NAME):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
         <source>OK and go to RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ठीक है और RX आवृत्ति पर जाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
         <source>Sum uplink + downlink:</source>
-        <translation type="unfinished"></translation>
+        <translation>अपलिंक + डाउनलिंक का योग:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
         <source>TX offset from RX:</source>
-        <translation type="unfinished"></translation>
+        <translation>RX से TX ऑफ़सेट:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
         <source>Off: RX and TX work as usual.</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद: RX और TX सामान्य रूप से चलते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
         <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
-        <translation type="unfinished"></translation>
+        <translation>कस्टम जोड़ी: RX डायल और TX ऑफ़सेट दर्ज करें (या उलटे ट्रांसपोंडर के लिए योग)।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>RX डायल %1 MHz → 1500 Hz ऑडियो ऑफ़सेट के लिए %2 MHz पर TX (%3)।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
         <source>inverting: moving the audio up moves the uplink down</source>
-        <translation type="unfinished"></translation>
+        <translation>उलटा: ऑडियो ऊपर करने से अपलिंक नीचे जाता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
         <source>non-inverting</source>
-        <translation type="unfinished"></translation>
+        <translation>गैर-उलटा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
@@ -16436,7 +17046,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="97"/>
         <source>No QSO table found in the database</source>
-        <translation type="unfinished"></translation>
+        <translation>डेटाबेस में कोई QSO तालिका नहीं मिली</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
@@ -16446,7 +17056,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(CQRLOG खुला होना चाहिए, या ADIF में निर्यात करके .adi आयात करें।)</translation>
     </message>
 </context>
 <context>
@@ -16454,12 +17064,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="234"/>
         <source>WSJT-X classic</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X क्लासिक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="235"/>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>हल्का</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
@@ -16469,22 +17079,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
         <source>Black</source>
-        <translation type="unfinished"></translation>
+        <translation>काला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="238"/>
         <source>Pastel blue</source>
-        <translation type="unfinished"></translation>
+        <translation>पेस्टल नीला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="239"/>
         <source>Mauve</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंगनी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="240"/>
         <source>Meteor trail</source>
-        <translation type="unfinished"></translation>
+        <translation>उल्का पथ</translation>
     </message>
 </context>
 <context>
@@ -16561,27 +17171,27 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW उपयोगकर्ता CSV फ़ाइल पढ़ने में विफल: '%1'</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: UDP पोर्ट %1 व्यस्त (%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel चल रहा है (API %1%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel API %1 पर उत्तर नहीं दे रहा (इसे शुरू करें, या फ़ाइल या DLL में प्रोग्राम/स्क्रिप्ट सेट करें)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
         <source>SDRangel not answering on API %1 after starting the script</source>
-        <translation type="unfinished"></translation>
+        <translation>स्क्रिप्ट शुरू करने के बाद SDRangel API %1 पर उत्तर नहीं दे रहा</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
@@ -16591,117 +17201,117 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
         <source>%1: centre frequency not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: केंद्र आवृत्ति स्वीकृत नहीं</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="207"/>
         <source>device %1 not started</source>
-        <translation type="unfinished"></translation>
+        <translation>डिवाइस %1 शुरू नहीं हुआ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="211"/>
         <source>device %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>डिवाइस %1 शुरू हुआ</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="247"/>
         <source>UDP Sink channel not configured</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink चैनल कॉन्फ़िगर नहीं</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink चैनल, %1 MHz पर I/Q 48 kHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
         <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink चैनल नहीं बना (SDRangel में प्लगइन अनुपस्थित?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="292"/>
         <source>I/Q over UDP arriving (port %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP पर I/Q आ रहा है (पोर्ट %1)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="305"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: 5 s से कोई पैकेट नहीं</translation>
     </message>
     <message>
         <location filename="../Audio/NbmRtlTcp.cpp" line="112"/>
         <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
-        <translation type="unfinished"></translation>
+        <translation>rtl_tcp: «%1» पढ़ा नहीं जा सकता (उदाहरण: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
         <source>RTL-SDR via network (rtl_tcp)</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क पर RTL-SDR (rtl_tcp)</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="35"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="165"/>
         <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
-        <translation type="unfinished"></translation>
+        <translation>मॉनिटर %1: %2×%3 पिक्सेल, सिस्टम स्केल %4%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="189"/>
         <source>%1 adapts to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इस कंप्यूटर के अनुसार ढलता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="200"/>
         <source>%1 has adjusted itself to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ने खुद को इस कंप्यूटर के अनुसार ढाल लिया है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="206"/>
         <source>Processor: %1, %2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रोसेसर: %1, %2 थ्रेड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="207"/>
         <source>System: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="208"/>
         <source>Memory: %1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>मेमोरी: %1 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="211"/>
         <source>not detected</source>
-        <translation type="unfinished"></translation>
+        <translation>नहीं मिला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="212"/>
         <source>, %1 MB dedicated</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 MB समर्पित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="213"/>
         <source>, %1 MB shared</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 MB साझा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="215"/>
         <source>, current load %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, वर्तमान लोड %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ग्राफ़िक्स कार्ड: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
         <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 डिकोडर: superldpc, तेज़ AVX2 बिल्ड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
@@ -16711,12 +17321,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
         <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
-        <translation type="unfinished"></translation>
+        <translation>मल्टीथ्रेड FT8 डिकोडर: %2 में से %1 थ्रेड, अधिक मेमोरी से बचने के लिए</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="224"/>
         <source>Multithread FT8 decoder: all %1 available threads</source>
-        <translation type="unfinished"></translation>
+        <translation>मल्टीथ्रेड FT8 डिकोडर: सभी %1 उपलब्ध थ्रेड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
@@ -16726,12 +17336,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
         <source>Interface: operating system scale for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>इंटरफ़ेस: प्रत्येक मॉनिटर के लिए ऑपरेटिंग सिस्टम स्केल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉटरफ़ॉल और स्पेक्ट्रम: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
@@ -16741,17 +17351,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
         <source>On %1 some recent network functions may not be available</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पर कुछ हाल के नेटवर्क फ़ंक्शन उपलब्ध नहीं हो सकते</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="246"/>
         <source>What I found</source>
-        <translation type="unfinished"></translation>
+        <translation>मुझे क्या मिला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="247"/>
         <source>How I adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>मैंने कैसे समायोजित किया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
@@ -16766,132 +17376,132 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
         <source>Closing the program</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रोग्राम बंद हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="274"/>
         <source>Do you want to close %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>क्या आप %1 बंद करना चाहते हैं?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="277"/>
         <source>Thank you for using me: I hope I was useful.</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरा उपयोग करने के लिए धन्यवाद: आशा है मैं उपयोगी रहा।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="295"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>हाँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="296"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
         <source>drawn by the CPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा खींचा (आपकी पसंद)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="233"/>
         <source>drawn by the CPU: OpenGL not available</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा खींचा: OpenGL उपलब्ध नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="234"/>
         <source>drawn by the GPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>GPU द्वारा खींचा (आपकी पसंद)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="235"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा खींचा: केवल सॉफ़्टवेयर ग्राफ़िक्स ड्राइवर मौजूद है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा खींचा: 3 GB से कम RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU द्वारा खींचा: GPU पहले से %1% व्यस्त</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="240"/>
         <source>drawn by the GPU (OpenGL)</source>
-        <translation type="unfinished"></translation>
+        <translation>GPU (OpenGL) द्वारा खींचा गया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="46"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>साझा आयतन में अभी विमान</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="47"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>3 मिनट के भीतर विमान</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="48"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>विमान पथ से संरेखित पर पर्याप्त ऊँचा नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="201"/>
         <source>met.</source>
-        <translation type="unfinished"></translation>
+        <translation>मौसम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="201"/>
         <source>air.</source>
-        <translation type="unfinished"></translation>
+        <translation>वायु</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="216"/>
         <source>no previous period yet</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी कोई पिछली अवधि नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="217"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो की प्रतीक्षा (MSK144, मॉनिटर चालू)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
         <source>priority queue %1</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राथमिकता कतार %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>मुझे बुलाता है, %1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>मुझे बुलाते हैं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="126"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>नया DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर नया ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर नया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>farthest, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>सबसे दूर, %1 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="287"/>
@@ -16901,7 +17511,25 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2788"/>
         <source>CPU load</source>
+        <translation>CPU लोड</translation>
+    </message>
+    <message>
+        <source>OOB</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>अगले संस्करणों में आ रहा है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>RX बहिष्कृत</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>click to decode anyway</source>
+        <translation>फिर भी डिकोड करने के लिए क्लिक करें</translation>
     </message>
 </context>
 <context>
@@ -17471,7 +18099,8 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL/TLS समर्थन स्थापित नहीं, प्राप्त नहीं हो सकता:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
@@ -17690,12 +18319,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="35"/>
         <source>NBMODES-IC8TEM — Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM — स्वागत</translation>
     </message>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM स्टार्टअप जानकारी। बंद करने को Esc।</translation>
     </message>
 </context>
 <context>
@@ -17736,7 +18365,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
         <source>= RX</source>
-        <translation type="unfinished"></translation>
+        <translation>= RX</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
@@ -17766,7 +18395,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ऑफ़सेट</translation>
     </message>
 </context>
 <context>
@@ -17774,72 +18403,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="34"/>
         <source>Show frequencies already in my list</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरी सूची में पहले से मौजूद आवृत्तियाँ दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="35"/>
         <source>New suggestions only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल नए सुझाव</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="36"/>
         <source>Show selected only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल चयनित दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="40"/>
         <source>Add suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाई आवृत्तियाँ जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="44"/>
         <source>Select the frequencies to add to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>अपनी कार्य सूची में जोड़ने के लिए आवृत्तियाँ चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="47"/>
         <source>All bands</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="48"/>
         <source>All modes</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी मोड</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="49"/>
         <source>Filter suggested frequencies by band</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाई आवृत्तियाँ बैंड से फ़िल्टर करें</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="50"/>
         <source>Filter suggested frequencies by mode</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाई आवृत्तियाँ मोड से फ़िल्टर करें</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="71"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="74"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="83"/>
         <source>Suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>सुझाई गई आवृत्तियाँ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="84"/>
         <source>Check individual frequencies to add them to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>अपनी कार्य सूची में जोड़ने के लिए अलग-अलग आवृत्तियाँ चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="94"/>
         <source>Add selected</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -17859,12 +18488,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Region</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षेत्र</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>डायल आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -17874,17 +18503,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थिति</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz जोड़ें, %2, %3</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
         <source>Add selected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित जोड़ें (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
@@ -17894,22 +18523,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
         <source>Already in your working list</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले से आपकी कार्य सूची में</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="234"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>नया</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="249"/>
         <source>No suggested frequencies match these filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>इन फ़िल्टरों से कोई सुझाई आवृत्ति मेल नहीं खाती।</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="250"/>
         <source>Your working list already contains every shipped frequency suggestion.</source>
-        <translation type="unfinished"></translation>
+        <translation>आपकी कार्य सूची में पहले से हर शिप की गई आवृत्ति सुझाव मौजूद है।</translation>
     </message>
 </context>
 <context>
@@ -18047,7 +18676,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
         <source>TCI connection closed during startup</source>
-        <translation type="unfinished"></translation>
+        <translation>शुरू होते समय TCI कनेक्शन बंद हुआ</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
@@ -18090,12 +18719,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: SDR प्रोग्राम शुरू नहीं है (ExpertSDR/Thetis में Start/Power दबाएँ)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
         <source>TCI: the SDR program is not ready yet</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: SDR प्रोग्राम अभी तैयार नहीं</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
@@ -18117,17 +18746,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
         <source>TCI failed to enable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI स्प्लिट सक्षम करने में विफल</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
         <source>TCI failed set txfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI txfreq सेट विफल</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI स्प्लिट बंद करने में विफल</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1803"/>
@@ -18144,6 +18773,11 @@ Error(%2): %3</source>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
+        <source>TCI connection lost during transmission: transmission stopped</source>
+        <translation>प्रसारण के दौरान TCI कनेक्शन खो गया: प्रसारण रुका</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -18158,7 +18792,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 WAV डिकोडिंग की प्रतीक्षा में समय समाप्त।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
@@ -18173,147 +18807,147 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर पुनः आरंभ के बाद %1 डिकोडिंग फिर शुरू नहीं हुई।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर पुनः आरंभ के बाद मैन्युअल डिकोडिंग शुरू नहीं हुई।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>परीक्षण के दौरान डिकोडर बैकएंड पुनः शुरू हुआ।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 डिकोड चक्र रोक दिया गया।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>अप्रत्याशित %1 डिकोड चक्र %2।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटी मौन %1 WAV ने पुराना डिकोड दिखाया: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>दिखाई पंक्ति में गलत %1 UTC: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 संदेश डिकोड डिस्प्ले में अनुपस्थित था।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV फ़ाइल और अपेक्षित संदेश आवश्यक हैं।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>आवश्यक %1 GUI नियंत्रक नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>नॉइज़ ब्लैंकर नियंत्रक नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4 खोज नियंत्रक नहीं मिले।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4W आवृत्ति नियंत्रक नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>सामान्य %1A डिकोडिंग कॉन्फ़िगर नहीं हो सकी।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटी WAV फ़िक्स्चर डायरेक्टरी नहीं बनाई जा सकी।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटा %1 WAV लोड नहीं हो सका: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV लोड नियंत्रक नहीं मिले।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटा %1 WAV मैन्युअल डिकोडिंग के लिए तैयार नहीं हुआ।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>छोटे %1 WAV के लिए मैन्युअल डिकोडिंग शुरू नहीं हुई।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV लोडिंग के बाद %1 मॉनिटरिंग फिर शुरू होने को तैयार नहीं थी।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 मॉनिटरिंग ने लाइव डिकोड नियंत्रक बहाल नहीं किए।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ने लाइव मॉनिटरिंग फिर शुरू करने के बाद पुराना मैन्युअल दोहराव स्वीकार किया।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>चक्र %1 ने अपेक्षित संदेश नहीं दिखाया: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 डिकोडिंग निष्क्रिय डिस्क-डेटा स्थिति में नहीं लौटी।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 WAV लोड शुरू नहीं हो सका।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ने असंगत रिसेप्शन अवधि के साथ दोहराव स्वीकार किया।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर पुनः आरंभ से पहले मैन्युअल डिकोडिंग शुरू नहीं हुई।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर पुनः आरंभ अस्वीकृत हुआ।</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर पुनः आरंभ ने सक्रिय %1 चक्र नहीं रोका।</translation>
     </message>
 </context>
 <context>
@@ -18551,27 +19185,27 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.cpp" line="73"/>
         <location filename="../widgets/widegraph.cpp" line="97"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पेक्ट्रम</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="75"/>
         <source>separate window · moves to a second monitor · position saved</source>
-        <translation type="unfinished"></translation>
+        <translation>अलग विंडो · दूसरे मॉनिटर पर जाती है · स्थिति सहेजी जाती है</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="82"/>
         <source>Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>पैलेट</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="84"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>गति</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="89"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>मुख्य विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
@@ -18595,147 +19229,147 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="684"/>
         <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहराई CALL (संभवतः &lt;EOR&gt; अनुपस्थित); बाद के फ़ील्ड अनदेखे</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="692"/>
         <source>Unterminated ADIF descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>अधूरा ADIF डिस्क्रिप्टर</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="707"/>
         <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ील्ड की लंबाई अपठनीय; स्कैन अगले डिस्क्रिप्टर से जारी</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="713"/>
         <source>Malformed datatype suffix; declared payload length retained</source>
-        <translation type="unfinished"></translation>
+        <translation>विकृत डेटाटाइप प्रत्यय; घोषित पेलोड लंबाई रखी गई</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="719"/>
         <source>Conflicting duplicate field; first readable value retained</source>
-        <translation type="unfinished"></translation>
+        <translation>परस्पर विरोधी डुप्लिकेट फ़ील्ड; पहला पठनीय मान रखा गया</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="891"/>
         <source>Incomplete ADIF header or record</source>
-        <translation type="unfinished"></translation>
+        <translation>अधूरा ADIF हेडर या रिकॉर्ड</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="892"/>
         <source>Unfinished tail not imported; end of file reached</source>
-        <translation type="unfinished"></translation>
+        <translation>अधूरी पूँछ आयात नहीं हुई; फ़ाइल का अंत आ गया</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="898"/>
         <source>Header read with warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>हेडर चेतावनियों के साथ पढ़ा गया</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="919"/>
         <source>Contact before the log reset time (FT8 Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग रीसेट समय से पहले का संपर्क (FT8 गतिविधि)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="930"/>
         <source>Contact made with another callsign (log filter)</source>
-        <translation type="unfinished"></translation>
+        <translation>दूसरी कॉलसाइन से संपर्क हुआ (लॉग फ़िल्टर)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="948"/>
         <source>Contact imported with unavailable fields</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क अनुपलब्ध फ़ील्ड के साथ आयात हुआ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="949"/>
         <source>Contact imported</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क आयात हुआ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="954"/>
         <source>Contact skipped: CALL is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क छोड़ा गया: CALL उपलब्ध नहीं</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="956"/>
         <source>Missing or empty CALL</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL अनुपस्थित या खाली</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="975"/>
         <source>Error reading ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ाइल पढ़ने में त्रुटि: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="981"/>
         <source>Error opening ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF फ़ाइल खोलने में त्रुटि: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="994"/>
         <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 रिकॉर्ड आयात हुए; %2 आंशिक रूप से आयात; %3 रिकॉर्ड छोड़े गए; %4 अधूरी पूँछें। %5</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="996"/>
         <source>Scan stopped early.</source>
-        <translation type="unfinished"></translation>
+        <translation>स्कैन जल्दी रुक गया।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="997"/>
         <source>Scan reached end of file.</source>
-        <translation type="unfinished"></translation>
+        <translation>स्कैन फ़ाइल के अंत तक पहुँचा।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="999"/>
         <source>Line %1: %2%3. %4 %5 %6</source>
-        <translation type="unfinished"></translation>
+        <translation>पंक्ति %1: %2%3। %4 %5 %6</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1004"/>
         <source>%1 additional diagnostics omitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 अतिरिक्त निदान छोड़े गए।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1094"/>
         <source>Folder does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर मौजूद नहीं है</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1095"/>
         <source>Not a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर नहीं है</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1100"/>
         <source>Folder cannot be read or searched</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर पढ़ा या खोजा नहीं जा सकता</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1139"/>
         <source>Folder — %1 — %2 — %3 matching files</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर — %1 — %2 — %3 मेल खाती फ़ाइलें</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1142"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>उप-फ़ोल्डर शामिल हैं</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1143"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल यह फ़ोल्डर</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1146"/>
         <source>; discovery incomplete (%1 directory failures)</source>
-        <translation type="unfinished"></translation>
+        <translation>; खोज अधूरी (%1 डायरेक्टरी विफलताएँ)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1519"/>
         <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>इतिहास लोड हुआ: %1 अद्वितीय पहले-संपर्क प्रविष्टियाँ; %2 फ़ाइलें लोड हुईं।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
@@ -18750,28 +19384,28 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
         <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>इतिहास लोड विफल: %1 अद्वितीय पहले-संपर्क प्रविष्टियाँ; कोई फ़ाइल लोड नहीं; %2 विफल।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1538"/>
         <source> The primary log was absent when scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation> स्कैन के समय प्राथमिक लॉग अनुपस्थित था।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1541"/>
         <source> Directory discovery failures: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> डायरेक्टरी खोज विफलताएँ: %1।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1545"/>
         <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर मेल अतिव्यापी हो सकते हैं; कुल लोड गिनती अद्वितीय फ़ाइलें दर्शाती है।</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1558"/>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
-        <translation type="unfinished"></translation>
+        <translation>इतिहास लोड हो रहा है… लोडिंग पूरी होने तक पिछले परिणाम उपयोग में रहते हैं।</translation>
     </message>
 </context>
 <context>
@@ -18839,22 +19473,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="125"/>
         <source>Latitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>अक्षांश:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>होम-स्टेशन का अक्षांश दशमलव अंशों में। उत्तर धनात्मक; दक्षिण ऋणात्मक।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="127"/>
         <source>Longitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>देशांतर:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>होम-स्टेशन का देशांतर दशमलव अंशों में। पूर्व धनात्मक; पश्चिम ऋणात्मक।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="137"/>
@@ -18889,17 +19523,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="196"/>
         <source>Language (requires restart):</source>
-        <translation type="unfinished"></translation>
+        <translation>भाषा (पुनः आरंभ आवश्यक):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>इंटरफ़ेस भाषा चुनें। --language कमांड-लाइन विकल्प इस सेटिंग को ओवरराइड करता है।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>इंटरफ़ेस भाषा</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
@@ -18909,7 +19543,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="231"/>
         <source>Changes take effect after restarting WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>बदलाव WSJT-X पुनः आरंभ के बाद लागू होंगे।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -19054,7 +19688,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>डबल-क्लिक DX कॉल को क्लिपबोर्ड में कॉपी करता है</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="416"/>
@@ -19288,7 +19922,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>बाहर निकलते समय DX Call और DX Grid साफ़ करें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -19622,27 +20256,27 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ुटस्विच उपयोग करें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>वह सीरियल पोर्ट जिससे फ़ुटस्विच जुड़ा है।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>इनपुट:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>सीरियल पोर्ट की वह स्थिति लाइन जो फ़ुटस्विच चलाता है।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
@@ -19913,7 +20547,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ऑडियो RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
@@ -19923,7 +20557,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ऑडियो TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
@@ -20219,7 +20853,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
         <source>Distance to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>दूरी टिप्पणियों में</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2557"/>
@@ -20277,7 +20911,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter स्पॉटिंग</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
@@ -20302,18 +20936,18 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>एप्लिकेशन कनेक्शन (WSJT-X UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>सहायक एप्लिकेशनों के साथ डिकोड, स्थिति और लॉग किए संपर्क आदान-प्रदान करें।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>एप्लिकेशन पता:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
@@ -20389,7 +21023,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
         <source>Do not send low-confidence (?) decodes over UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>कम-विश्वास (?) डिकोड UDP पर न भेजें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
@@ -20399,17 +21033,17 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
         <source>Send over UDP only CQ and messages to me</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP पर केवल CQ और मेरे संदेश भेजें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF आउटपुट (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग किए संपर्क ऐसे एप्लिकेशन को भेजें जो सादे ADIF रिकॉर्ड प्राप्त करने हेतु कॉन्फ़िगर है।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
@@ -20419,7 +21053,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF आउटपुट सक्षम करें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
@@ -20589,7 +21223,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
-        <translation type="unfinished"></translation>
+        <translation>इतिहास स्रोत...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
@@ -20604,7 +21238,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले-संपर्क इतिहास स्कैन नहीं हुआ है।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
@@ -20865,17 +21499,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog या Wavelog को लाइव रेडियो स्थिति रिपोर्ट करें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो की लाइव स्थिति रिपोर्ट करें</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो का नाम: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
@@ -20885,7 +21519,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
@@ -21716,22 +22350,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Only waiting and doubtful</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल प्रतीक्षित और संदिग्ध</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
         <source>Show selected in Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित को बैंड गतिविधि में दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
         <source>Always trust the sender (this session)</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रेषक पर हमेशा भरोसा करें (यह सत्र)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
         <source>A-priori benchmark</source>
-        <translation type="unfinished"></translation>
+        <translation>A-priori बेंचमार्क</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="68"/>
@@ -21741,7 +22375,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
         <source>Hold only a-priori decodes weaker than</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल इससे कमज़ोर a-priori डिकोड रोकें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="80"/>
@@ -21751,72 +22385,72 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="89"/>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz से ऊपर भी (6 m, 4 m, 2 m और ऊपर)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
         <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट रूप से बंद: 50 MHz से ऊपर a-priori डिकोड फ़िल्टर के बिना की तरह तुरंत दिखते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="94"/>
         <source>Statistics since start</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ से आँकड़े</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Mode / AP</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड / AP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>PSK at once</source>
-        <translation type="unfinished"></translation>
+        <translation>एक साथ PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>PSK later</source>
-        <translation type="unfinished"></translation>
+        <translation>बाद में PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
         <source>Repeated</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहराया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतीक्षा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Doubtful</source>
-        <translation type="unfinished"></translation>
+        <translation>संदिग्ध</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>By hand</source>
-        <translation type="unfinished"></translation>
+        <translation>हाथ से</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="113"/>
         <source>Held and doubtful decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>रोके गए और संदिग्ध डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
@@ -21831,7 +22465,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>AP</source>
-        <translation type="unfinished"></translation>
+        <translation>AP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
@@ -21841,17 +22475,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
         <source>Sender</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रेषक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>State</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थिति</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Reason</source>
-        <translation type="unfinished"></translation>
+        <translation>कारण</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="128"/>
@@ -21866,67 +22500,67 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="132"/>
         <source>Clear statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>आँकड़े साफ़ करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="191"/>
         <source>A-priori decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>A-priori डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="192"/>
         <source>Confirmed by PSKReporter (at once + later)</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter से पुष्ट (तुरंत + बाद में)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="194"/>
         <source>Confirmed by repetition</source>
-        <translation type="unfinished"></translation>
+        <translation>दोहराव से पुष्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="195"/>
         <source>QSO in progress (not held)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO जारी (रोका नहीं गया)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="196"/>
         <source>Still waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी भी प्रतीक्षा में</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="197"/>
         <source>Doubtful (never confirmed)</source>
-        <translation type="unfinished"></translation>
+        <translation>संदिग्ध (कभी पुष्ट नहीं)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="198"/>
         <source>Shown by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>हाथ से दिखाया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="199"/>
         <source>Trusted calls</source>
-        <translation type="unfinished"></translation>
+        <translation>विश्वसनीय कॉल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="200"/>
         <source>Shown at once (filter off or above the level)</source>
-        <translation type="unfinished"></translation>
+        <translation>तुरंत दिखाया गया (फ़िल्टर बंद या स्तर से ऊपर)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="218"/>
         <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: अभी क्वेरी नहीं की गई (क्वेरी तभी शुरू होती है जब a-priori डिकोड प्रतीक्षा में हो)।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="224"/>
         <source> (answer cut at 4 MB)</source>
-        <translation type="unfinished"></translation>
+        <translation> (उत्तर 4 MB पर कटा)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="225"/>
         <source> (partial list: a missing call is not taken as inactive)</source>
-        <translation type="unfinished"></translation>
+        <translation> (आंशिक सूची: अनुपस्थित कॉल को निष्क्रिय नहीं माना जाता)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="226"/>
@@ -21936,22 +22570,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="232"/>
         <source> · next query allowed from %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation> · अगली क्वेरी %1 UTC से अनुमत</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
         <source> · next query allowed now</source>
-        <translation type="unfinished"></translation>
+        <translation> · अगली क्वेरी अब अनुमत</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="235"/>
         <source> · query in progress</source>
-        <translation type="unfinished"></translation>
+        <translation> · क्वेरी जारी है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="239"/>
         <source>Trusted for this session: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>इस सत्र के लिए विश्वसनीय: %1</translation>
     </message>
 </context>
 <context>
@@ -21959,12 +22593,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 बैंड समय-सारणी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="112"/>
         <source>Use band schedule (FT8)</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड समय-सारणी उपयोग करें (FT8)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
@@ -21974,12 +22608,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
         <source>No change</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई बदलाव नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="144"/>
         <source>%1-%2 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>
@@ -21987,33 +22621,33 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="72"/>
         <source>no answer in %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s में कोई उत्तर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="81"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>त्रुटि: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="115"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई सर्वर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="119"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 से कनेक्ट हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="131"/>
         <location filename="../widgets/NbmCluster.cpp" line="154"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्कनेक्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="142"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>जुड़ा हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="165"/>
@@ -22024,13 +22658,13 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="214"/>
         <source>connected as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के रूप में जुड़ा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="248"/>
         <location filename="../widgets/NbmCluster.cpp" line="249"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>सर्वर %1 s के लिए लॉगिन रोकता है: बाद में पुनः प्रयास</translation>
     </message>
 </context>
 <context>
@@ -22038,7 +22672,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="87"/>
         <source>FT8 decoder benchmark</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 डिकोडर बेंचमार्क</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
@@ -22053,12 +22687,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Date UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>तिथि UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Time UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>समय UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22068,7 +22702,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22078,57 +22712,57 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>डिकोडर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 1</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 पास 1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 2</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 पास 2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 pass 3</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 पास 3</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="105"/>
         <source>b8 total</source>
-        <translation type="unfinished"></translation>
+        <translation>b8 कुल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
-        <translation type="unfinished"></translation>
+        <translation>SD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>superldpc</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
-        <translation type="unfinished"></translation>
+        <translation>BP+OSD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>FT8S</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8S</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
@@ -22138,17 +22772,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
         <source>Open CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>CSV खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="115"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="180"/>
         <source>%1 periods · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 अवधियाँ · %2</translation>
     </message>
 </context>
 <context>
@@ -22156,7 +22790,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
         <source>Locators and DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>लोकेटर और DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
@@ -22166,33 +22800,33 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="112"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="223"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="114"/>
         <source>Cont.</source>
-        <translation type="unfinished"></translation>
+        <translation>महा.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="116"/>
         <source>CQ zone</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ज़ोन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="118"/>
         <source>ITU zone</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU ज़ोन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="127"/>
         <source>confirmed only (LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल पुष्टि किए गए (LoTW)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
@@ -22207,53 +22841,53 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Others</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="259"/>
         <source>Tot.</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="174"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर नया ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="175"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर नया DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="179"/>
         <source>band in use</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड उपयोग में</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="222"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="224"/>
         <source>Callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="225"/>
         <source>CQ zones</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ज़ोन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="226"/>
         <source>ITU zones</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU ज़ोन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="227"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>महाद्वीप</translation>
     </message>
 </context>
 <context>
@@ -22262,37 +22896,37 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
         <source>opens with ⚙ next to the button</source>
-        <translation type="unfinished"></translation>
+        <translation>बटन के बगल ⚙ से खुलता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="211"/>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation>लक्ष्य</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="212"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO समाप्त होने तक कॉलसाइन पर लॉक (Pounce)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Priority queue</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राथमिकता कतार</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="217"/>
         <source>Ctrl + double click = add</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl + डबल क्लिक = जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="227"/>
         <source>Who to call next (Auto Call Next)</source>
-        <translation type="unfinished"></translation>
+        <translation>आगे किसे बुलाना है (Auto Call Next)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="228"/>
@@ -22302,32 +22936,32 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="229"/>
         <source>New grid / new band</source>
-        <translation type="unfinished"></translation>
+        <translation>नया ग्रिड / नया बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="230"/>
         <source>Farthest first (distance from my locator)</source>
-        <translation type="unfinished"></translation>
+        <translation>सबसे दूर पहले (मेरे लोकेटर से दूरी)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
-        <translation type="unfinished"></translation>
+        <translation>जो मुझे बुलाता है उसे उत्तर दें (मेरे CQ के उत्तर पहले)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>LoTW users only</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल LoTW उपयोगकर्ता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
-        <translation type="unfinished"></translation>
+        <translation>जो स्टेशन मुझे पहले सुनते हैं (PSKReporter) 📶</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="236"/>
         <source>Minimum SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>न्यूनतम SNR</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="237"/>
@@ -22337,97 +22971,113 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="238"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>महाद्वीप</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="242"/>
         <source>outside my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरे महाद्वीप के बाहर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="252"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="255"/>
         <source>Auto CQ: calls CQ by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वतः CQ: खुद CQ बुलाता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="256"/>
         <source> times</source>
-        <translation type="unfinished"></translation>
+        <translation> बार</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="260"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Answer: फ़िल्टर किए स्टेशनों को खुद उत्तर देता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="261"/>
         <source>Alternate CQ and answers</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ और उत्तर बारी-बारी से</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source>Limits and safety</source>
-        <translation type="unfinished"></translation>
+        <translation>सीमाएँ और सुरक्षा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="266"/>
         <source>QSOs per session</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रति सत्र QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>Listen without TX every</source>
-        <translation type="unfinished"></translation>
+        <translation>बिना TX के सुनें, हर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="274"/>
         <source> QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation> QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="275"/>
         <source>for</source>
-        <translation type="unfinished"></translation>
+        <translation>के लिए</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="276"/>
         <source> cycles</source>
-        <translation type="unfinished"></translation>
+        <translation> चक्र</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Quick RR73 (double click on Tx2)</source>
-        <translation type="unfinished"></translation>
+        <translation>त्वरित RR73 (Tx2 पर डबल क्लिक)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation type="unfinished"></translation>
+        <translation>रुकें यदि ऑपरेटर इतने समय कुछ न छुए</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> मिनट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="288"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX वॉचडॉग और निष्क्रियता रोक हमेशा हाथ में रहते हैं; इन्हें बंद किया जा सकता है।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="307"/>
         <source>Click to remove %1 from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 को कतार से हटाने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <source>priority queue %1</source>
+        <translation>प्राथमिकता कतार %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>नया DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>बैंड पर नया ग्रिड</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>बैंड पर नया</translation>
     </message>
 </context>
 <context>
@@ -22435,7 +23085,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
         <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN ऑडियो को 48 kHz ऑडियो पथ चाहिए (डाउनसैंपल गुणक 4)।</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
@@ -22445,7 +23095,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
         <source>Icom LAN audio: 48 kHz from the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN ऑडियो: रेडियो से 48 kHz</translation>
     </message>
 </context>
 <context>
@@ -22453,7 +23103,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="176"/>
         <source>Icom LAN audio: no readable transmit source</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN ऑडियो: कोई पठनीय प्रसारण स्रोत नहीं</translation>
     </message>
 </context>
 <context>
@@ -22461,12 +23111,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="19"/>
         <source>Icom LAN</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
         <source>RX and TX audio over the network (48 kHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क पर RX और TX ऑडियो (48 kHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
@@ -22479,17 +23129,17 @@ The model is recognised from the radio when connecting.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
         <source>UDP port of the CI-V stream (radio default 50002)</source>
-        <translation type="unfinished"></translation>
+        <translation>CI-V स्ट्रीम का UDP पोर्ट (रेडियो डिफ़ॉल्ट 50002)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="40"/>
         <source>UDP port of the audio stream (radio default 50003)</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो स्ट्रीम का UDP पोर्ट (रेडियो डिफ़ॉल्ट 50003)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="44"/>
         <source>Network user name set on the radio (1-16 ASCII characters)</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो पर सेट नेटवर्क उपयोगकर्ता नाम (1-16 ASCII वर्ण)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
@@ -22506,17 +23156,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
         <source>CI-V port:</source>
-        <translation type="unfinished"></translation>
+        <translation>CI-V पोर्ट:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="54"/>
         <source>Audio port:</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो पोर्ट:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="55"/>
         <source>User:</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोगकर्ता:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
@@ -22526,17 +23176,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
         <source>Model: %1 (CI-V address %2h)</source>
-        <translation type="unfinished"></translation>
+        <translation>मॉडल: %1 (CI-V पता %2h)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="136"/>
         <source>Model: recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>मॉडल: कनेक्ट करते समय रेडियो से पहचाना जाता है।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>(सिस्टम कीचेन में सहेजा गया)</translation>
     </message>
 </context>
 <context>
@@ -22544,17 +23194,17 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="74"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 नहीं बनाया जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="96"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 नहीं लिखा जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="110"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX नहीं मिला</translation>
     </message>
 </context>
 <context>
@@ -22562,38 +23212,38 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="97"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>त्रुटि: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="127"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई सर्वर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="129"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 से कनेक्ट हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="139"/>
         <location filename="../widgets/NbmKstChat.cpp" line="157"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्कनेक्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="146"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>जुड़ा हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="210"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के रूप में लॉग इन हो रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="221"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>चैट में %1 के रूप में</translation>
     </message>
 </context>
 <context>
@@ -22602,28 +23252,28 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="139"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST चैट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="93"/>
         <source>ON4KST room</source>
-        <translation type="unfinished"></translation>
+        <translation>ON4KST कक्ष</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="98"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="335"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>कनेक्ट नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="101"/>
         <source>any distance</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई भी दूरी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="102"/>
         <source>within %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 km के भीतर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -22633,81 +23283,81 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All messages of the room</source>
-        <translation type="unfinished"></translation>
+        <translation>कक्ष के सभी संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="112"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="377"/>
         <source>For me</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरे लिए</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="112"/>
         <source>Only the messages addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल आपको संबोधित संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="113"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="366"/>
         <source>Only QRV in this mode</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल इस मोड में QRV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="113"/>
         <source>Only the messages that name the mode you are using</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल वे संदेश जिनमें आपका उपयोग किया जा रहा मोड नामित है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="114"/>
         <source>Hide worked</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हुए छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="114"/>
         <source>Hide the stations already worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>इस बैंड पर पहले संपर्क हुए स्टेशन छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="132"/>
         <source>Show the server text</source>
-        <translation type="unfinished"></translation>
+        <translation>सर्वर का पाठ दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="134"/>
         <source>Refresh the user list</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोगकर्ता सूची ताज़ा करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="135"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST चैट सेटिंग्स…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>From</source>
-        <translation type="unfinished"></translation>
+        <translation>से</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>To</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रति</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
@@ -22719,52 +23369,52 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmKstDialog.cpp" line="407"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="547"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="171"/>
         <source>Click a callsign to open the conversation</source>
-        <translation type="unfinished"></translation>
+        <translation>बातचीत खोलने के लिए कॉलसाइन पर क्लिक करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="189"/>
         <source>Put in DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX कॉल में डालें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="189"/>
         <source>DX call and locator of this station in NBMODES</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES में इस स्टेशन की DX कॉल और लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="190"/>
         <source>Sked?</source>
-        <translation type="unfinished"></translation>
+        <translation>Sked?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="190"/>
         <source>Prepare a sked request on your frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>अपनी आवृत्ति और मोड पर sked अनुरोध तैयार करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="191"/>
         <source>QRV here</source>
-        <translation type="unfinished"></translation>
+        <translation>यहाँ QRV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="191"/>
         <source>Prepare a message with your frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>अपनी आवृत्ति और मोड के साथ संदेश तैयार करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="192"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>रोटेटर को घुमाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="192"/>
         <source>Turn the antenna to this station</source>
-        <translation type="unfinished"></translation>
+        <translation>एंटीना को इस स्टेशन की ओर घुमाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -22774,33 +23424,33 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter windows towards this station</source>
-        <translation type="unfinished"></translation>
+        <translation>इस स्टेशन की ओर विमान स्कैटर विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="194"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="194"/>
         <source>Mark this station as worked in this session</source>
-        <translation type="unfinished"></translation>
+        <translation>इस सत्र में इस स्टेशन को संपर्क हुआ चिह्नित करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="195"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>छोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="195"/>
         <source>Grey out this station for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>इस सत्र के लिए यह स्टेशन धूसर करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="251"/>
         <source>search callsign or locator</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन या लोकेटर खोजें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -22815,133 +23465,153 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="256"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतिम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>aircraft now</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी विमान</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>within 3 min</source>
-        <translation type="unfinished"></translation>
+        <translation>3 मिनट के भीतर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="271"/>
         <source>hears you on PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter पर आपको सुनता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="272"/>
         <source>red dot = away</source>
-        <translation type="unfinished"></translation>
+        <translation>लाल बिंदु = दूर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="294"/>
         <source>Directed message: click to send to everybody instead</source>
-        <translation type="unfinished"></translation>
+        <translation>निर्देशित संदेश: इसके बजाय सबको भेजने के लिए क्लिक करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="298"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश, या / से शुरू होने वाला कमांड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="299"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="301"/>
         <source>To all</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी को</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="302"/>
         <source>Send to the whole room, without a recipient</source>
-        <translation type="unfinished"></translation>
+        <translation>पूरे कक्ष को भेजें, बिना प्राप्तकर्ता के</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="319"/>
         <source>Click a callsign = conversation · double click = DX call and locator in NBMODES</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन पर क्लिक = बातचीत · डबल क्लिक = NBMODES में DX कॉल और लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="366"/>
         <source>Only QRV in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>केवल %1 में QRV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="377"/>
         <source>For me (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरे लिए (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="491"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="505"/>
         <source>away</source>
-        <translation type="unfinished"></translation>
+        <translation>दूर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="491"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>उपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="496"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter पर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="502"/>
         <source>bands already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड जिन पर संपर्क हो चुका</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="504"/>
         <source>%1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 मिनट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="505"/>
         <source>%1 (away)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (दूर)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="520"/>
         <source>Connected users (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>जुड़े उपयोगकर्ता (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="535"/>
         <source>Conversation with %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 के साथ बातचीत</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="540"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हुआ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="541"/>
         <source>skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>छोड़ा गया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="557"/>
         <source>To: %1 ✕</source>
+        <translation>को: %1 ✕</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
+        <source>Chat messages appear here</source>
+        <translation>चैट संदेश यहाँ दिखते हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
+        <source>Call</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
+        <source>Air</source>
+        <translation>वायु</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
+        <source>Users</source>
+        <translation>उपयोगकर्ता</translation>
     </message>
 </context>
 <context>
@@ -22949,68 +23619,68 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="75"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रेडेंशियल (सिस्टम कीचेन)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="84"/>
         <source>no QSO to send</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजने के लिए कोई QSO नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="98"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log ई-मेल:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="99"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log पासवर्ड:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="100"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log एप्लिकेशन API कुंजी:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="101"/>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="169"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रेडेंशियल अनुपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="133"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ Logbook API कुंजी:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="134"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>API कुंजी अनुपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="158"/>
         <source>%1 QSOs added, %2 refused or already present</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO जोड़े गए, %2 अस्वीकृत या पहले से मौजूद</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="167"/>
         <source>eQSL user (callsign):</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL उपयोगकर्ता (कॉलसाइन):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="168"/>
         <source>eQSL password:</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL पासवर्ड:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="215"/>
         <source>Where is TQSL (TrustedQSL)?</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL (TrustedQSL) कहाँ है?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="216"/>
         <source>TQSL not found</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL नहीं मिला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
@@ -23020,37 +23690,37 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
         <source>TQSL station location name:</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL स्टेशन स्थान का नाम:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="224"/>
         <source>station location missing</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टेशन स्थान अनुपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="228"/>
         <source>cannot write the temporary file</source>
-        <translation type="unfinished"></translation>
+        <translation>अस्थायी फ़ाइल नहीं लिखी जा सकती</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>all QSOs were already on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी QSO पहले से LoTW पर थे</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>sent (some QSOs were already on LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजा गया (कुछ QSO पहले से LoTW पर थे)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="243"/>
         <source>signed and sent</source>
-        <translation type="unfinished"></translation>
+        <translation>हस्ताक्षरित और भेजा गया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="244"/>
         <source>TQSL error %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>TQSL त्रुटि %1: %2</translation>
     </message>
 </context>
 <context>
@@ -23058,12 +23728,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>API कुंजी अनुपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रेडेंशियल अनुपस्थित</translation>
     </message>
 </context>
 <context>
@@ -23071,7 +23741,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>तिथि</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
@@ -23091,7 +23761,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
@@ -23117,12 +23787,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <source>Freq kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>आवृत्ति kHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Prop</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रसार</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
@@ -23132,48 +23802,49 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>टिप्पणी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="64"/>
         <source>NBMODES-IC8TEM log</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM लॉग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="71"/>
         <source>☰ Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>☰ मेन्यू</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="74"/>
         <source>Create new log (with a copy of the old one)</source>
-        <translation type="unfinished"></translation>
+        <translation>नया लॉग बनाएँ (पुराने की प्रति के साथ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="75"/>
         <source>Create a copy of the log</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग की प्रतिलिपि बनाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="78"/>
         <source>Copy saved:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतिलिपि सहेजी गई:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="81"/>
         <source>Add ADIF to the log (without duplicates)…</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग में ADIF जोड़ें (डुप्लिकेट के बिना)…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="82"/>
         <source>Add ADIF to the log</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग में ADIF जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="82"/>
         <source>ADIF (*.adi *.adif)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="88"/>
@@ -23181,67 +23852,70 @@ The PTT goes through CAT.</source>
 added: %2
 already in the log: %3
 without callsign or date: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>पढ़े गए QSO: %1
+जोड़े गए: %2
+लॉग में पहले से: %3
+बिना कॉलसाइन या तिथि के: %4</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="92"/>
         <source>Add from QLog / Log4OM / CQRLOG / KLog…</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog / Log4OM / CQRLOG / KLog से जोड़ें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="97"/>
         <source>Export selected in ADIF…</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित को ADIF में निर्यात करें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="98"/>
         <source>Export all in ADIF…</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी ADIF में निर्यात करें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="99"/>
         <source>Export in Cabrillo…</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo में निर्यात करें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="100"/>
         <source>Export in EDI (VHF/UHF contests)…</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI में निर्यात करें (VHF/UHF कॉन्टेस्ट)…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="106"/>
         <source>Send selected QSOs to</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित QSO भेजें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="116"/>
         <source>No QSO selected: send all %1 QSOs of the log to %2?</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई QSO चयनित नहीं: लॉग के सभी %1 QSO %2 को भेजें?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="126"/>
         <source>Find and delete duplicate QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>डुप्लिकेट QSO खोजें और मिटाएँ…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="127"/>
         <source>Log statistics by band and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड और मोड अनुसार लॉग आँकड़े</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="130"/>
         <source>Find:</source>
-        <translation type="unfinished"></translation>
+        <translation>खोजें:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="132"/>
         <source>callsign, locator, comment…</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन, लोकेटर, टिप्पणी…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="135"/>
         <source>Fictitious log reset (UTC):</source>
-        <translation type="unfinished"></translation>
+        <translation>काल्पनिक लॉग रीसेट (UTC):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
@@ -23257,70 +23931,70 @@ without callsign or date: %4</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="166"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
         <source>Edit QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO संपादित करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
         <source>Add QSO manually</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO मैन्युअल जोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="168"/>
         <source>Delete selected</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित मिटाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="169"/>
         <source>Default sort</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट क्रम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="170"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="177"/>
         <source>Select one QSO to edit.</source>
-        <translation type="unfinished"></translation>
+        <translation>संपादन हेतु एक QSO चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
         <source>QSOs in the log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग में QSO: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
         <source> (shown %1)</source>
-        <translation type="unfinished"></translation>
+        <translation> (दिखाए गए %1)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="305"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="484"/>
         <source>No QSO selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई QSO चयनित नहीं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
         <source>Export in ADIF</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF में निर्यात करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
         <source>ADIF (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="312"/>
         <source>%1 QSOs exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO निर्यात किए गए।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
         <source>Export in Cabrillo</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo में निर्यात करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
@@ -23331,49 +24005,49 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
         <source>Cabrillo (*.log *.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo (*.log *.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="339"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
         <source>Export in EDI</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI में निर्यात करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
         <source>EDI (*.edi)</source>
-        <translation type="unfinished"></translation>
+        <translation>EDI (*.edi)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="362"/>
         <source>Duplicate QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>डुप्लिकेट QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="364"/>
         <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
-        <translation type="unfinished"></translation>
+        <translation>डुप्लिकेट वे QSO हैं जिनकी कॉलसाइन, बैंड और मोड समान हों, और:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="365"/>
         <source>the same start time (identical QSOs)</source>
-        <translation type="unfinished"></translation>
+        <translation>वही प्रारंभ समय (समान QSO)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="366"/>
         <source>start within (minutes):</source>
-        <translation type="unfinished"></translation>
+        <translation>के भीतर शुरू करें (मिनट):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="370"/>
         <source>the same UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>उसी UTC दिन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="379"/>
@@ -23383,45 +24057,59 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="391"/>
         <source>No duplicate QSOs found.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई डुप्लिकेट QSO नहीं मिला।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
         <source>%1 duplicate QSOs in %2 groups: delete them from the log?
 A copy of the log is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 समूहों में %1 डुप्लिकेट QSO: उन्हें लॉग से मिटाएँ?
+लॉग की एक प्रति रखी जाती है।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="406"/>
         <source>Log statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग आँकड़े</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="431"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="473"/>
         <source>Callsign and date (YYYYMMDD) are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉलसाइन और तिथि (YYYYMMDD) आवश्यक हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="487"/>
         <source>Delete %1 QSOs from the log?
 %2
 A copy of the log is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग से %1 QSO मिटाएँ?
+%2
+लॉग की एक प्रति रखी जाती है।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="497"/>
         <source>Start a new empty log? The current one is kept as a copy next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>नया खाली लॉग शुरू करें? वर्तमान लॉग उसके बगल में प्रति के रूप में रखा जाता है।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="501"/>
         <source>Could not copy the old log: nothing changed.</source>
+        <translation>पुराना लॉग कॉपी नहीं हो सका: कुछ नहीं बदला।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
+Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23430,27 +24118,27 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="56"/>
         <source>NBMODES manual</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES मैनुअल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="59"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>पीछे</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="61"/>
         <source>Contents</source>
-        <translation type="unfinished"></translation>
+        <translation>विषय-सूची</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="62"/>
         <source>Find in the manual…</source>
-        <translation type="unfinished"></translation>
+        <translation>मैनुअल में खोजें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="65"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
@@ -23460,22 +24148,22 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
         <source>Open PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="69"/>
         <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
-        <translation type="unfinished"></translation>
+        <translation>वही मैनुअल PDF फ़ाइल के रूप में खोलें, प्रिंट करने या अपने PDF रीडर में पढ़ने के लिए</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="117"/>
         <source>Not found: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>नहीं मिला: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF मैनुअल नहीं खुल सका: %1</translation>
     </message>
 </context>
 <context>
@@ -23483,27 +24171,27 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="92"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 नहीं बनाया जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="123"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 नहीं लिखा जा सकता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="131"/>
         <source>cannot copy %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 कॉपी नहीं हो सकता</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="156"/>
         <source>MSHV not found</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV नहीं मिला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMshv.cpp" line="178"/>
         <source>the copy could still reach the radio (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतिलिपि फिर भी रेडियो तक पहुँच सकती थी (%1)</translation>
     </message>
 </context>
 <context>
@@ -23512,87 +24200,87 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="56"/>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="60"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="63"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (LZ2HV) का Multi Answer Auto Seq प्रोटोकॉल, MSHV-IC8TEM के स्लॉट अनलॉक के साथ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="91"/>
         <source>TX slots at most</source>
-        <translation type="unfinished"></translation>
+        <translation>अधिकतम TX स्लॉट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="91"/>
         <source>(1-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>(1-5)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
-        <translation type="unfinished"></translation>
+        <translation>संयुक्त संदेश SMSG (RR73 + रिपोर्ट, Fox की तरह)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>मुक्त स्लॉट में CQ (MSHV जैसा): स्लॉट से कम QSO हों तो एक मुक्त स्लॉट CQ बुलाता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="96"/>
         <source>standard</source>
-        <translation type="unfinished"></translation>
+        <translation>मानक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="97"/>
         <source>non-standard</source>
-        <translation type="unfinished"></translation>
+        <translation>गैर-मानक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="100"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रोटोकॉल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="102"/>
         <source>new ones, then the farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले नए, फिर सबसे दूर वाले</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="103"/>
         <source>the strongest</source>
-        <translation type="unfinished"></translation>
+        <translation>सबसे प्रबल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="104"/>
         <source>order of arrival</source>
-        <translation type="unfinished"></translation>
+        <translation>आगमन क्रम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="107"/>
         <source>Queue order</source>
-        <translation type="unfinished"></translation>
+        <translation>कतार क्रम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Tries per slot before leaving it</source>
-        <translation type="unfinished"></translation>
+        <translation>छोड़ने से पहले प्रति स्लॉट प्रयास</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="113"/>
         <source>Skip who is already worked on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड पर पहले से संपर्क हुए को छोड़ें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="114"/>
         <source>Unlock the TX slots (MSHV-IC8TEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX स्लॉट अनलॉक करें (MSHV-IC8TEM)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="115"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto-sequence उसे अपनाता है जो मेरे कॉल बदलने के बाद उत्तर दे (JTDX जैसा)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
@@ -23605,57 +24293,57 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="48"/>
         <source>Check and highlight new CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>नए CQZ जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="49"/>
         <source>Check and highlight new ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>नए ITUZ जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="50"/>
         <source>Check and highlight new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>नए DXCC जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="51"/>
         <source>Check and highlight new state</source>
-        <translation type="unfinished"></translation>
+        <translation>नया राज्य जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="52"/>
         <source>Check and highlight new grids</source>
-        <translation type="unfinished"></translation>
+        <translation>नए ग्रिड जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="53"/>
         <source>Check and highlight new prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>नए उपसर्ग जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="54"/>
         <source>Check and highlight new calls</source>
-        <translation type="unfinished"></translation>
+        <translation>नई कॉल जाँचें और हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="63"/>
         <source>New CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>नया CQZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="64"/>
         <source>New CQZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया CQZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="65"/>
         <source>New ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>नया ITUZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="66"/>
         <source>New ITUZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया ITUZ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
@@ -23665,17 +24353,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
         <source>New DXCC on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="69"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>नया राज्य</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="70"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया राज्य</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
@@ -23685,17 +24373,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
         <source>New Grid on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया ग्रिड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="73"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>नया उपसर्ग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="74"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नया उपसर्ग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
@@ -23705,123 +24393,123 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
         <source>New Call on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड/मोड पर नई कॉल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="100"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>'नया' और 'पहले संपर्क हुआ' स्थिति सूचनाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="106"/>
         <source>per band</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रति बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="107"/>
         <source>per mode</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रति मोड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="107"/>
         <source>Beep as well</source>
-        <translation type="unfinished"></translation>
+        <translation>बीप भी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="124"/>
         <source>Highlight worked ones</source>
-        <translation type="unfinished"></translation>
+        <translation>संपर्क हो चुके हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="125"/>
         <source>strike it</source>
-        <translation type="unfinished"></translation>
+        <translation>काट दें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="126"/>
         <source>underline it</source>
-        <translation type="unfinished"></translation>
+        <translation>रेखांकित करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="127"/>
         <source>don&apos;t show it</source>
-        <translation type="unfinished"></translation>
+        <translation>न दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="136"/>
         <source>Beep on my call</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरी कॉल पर बीप</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="137"/>
         <source>Beep on 1st decoded message</source>
-        <translation type="unfinished"></translation>
+        <translation>पहले डिकोड संदेश पर बीप</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="139"/>
         <source>Show DX</source>
-        <translation type="unfinished"></translation>
+        <translation>DX दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="140"/>
         <source>Show the DX country name/prefix in the message with the colour of «My Call in message»</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश में DX देश का नाम/उपसर्ग «संदेश में My Call» वाले रंग में दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="146"/>
         <source>Highlight other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य मानक संदेश हाइलाइट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="147"/>
         <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
-        <translation type="unfinished"></translation>
+        <translation>नया DXCC/ग्रिड/कॉल रिपोर्ट, RRR और 73 पर भी जाँचें, केवल CQ और मुझे कॉल पर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="148"/>
         <source>Inverse text/background color</source>
-        <translation type="unfinished"></translation>
+        <translation>उलटा पाठ/पृष्ठभूमि रंग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="149"/>
         <source>Swap text and background colour of received messages</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राप्त संदेशों के पाठ और पृष्ठभूमि रंग बदलें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="155"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="173"/>
         <source>Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>मार्कर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>red / my call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>लाल / संदेश में मेरी कॉल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="157"/>
         <source>blue / my call at QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>नीला / QSO में मेरी कॉल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="158"/>
         <source>Red marker at the end of the line when the message is addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश आपको संबोधित होने पर पंक्ति के अंत में लाल चिह्न</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="159"/>
         <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश जारी QSO वाले स्टेशन से आए तो लाल के बजाय नीला चिह्न</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="160"/>
         <source>Hide hint char</source>
-        <translation type="unfinished"></translation>
+        <translation>संकेत वर्ण छिपाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="161"/>
         <source>Other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य मानक संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
@@ -23831,22 +24519,22 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation type="unfinished"></translation>
+        <translation>पंक्ति के अंत में a priori टैग (a1...a9) न दिखाएँ; '?' रहता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="189"/>
         <source>Colour set to edit:</source>
-        <translation type="unfinished"></translation>
+        <translation>संपादन हेतु रंग सेट:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="190"/>
         <source>light theme</source>
-        <translation type="unfinished"></translation>
+        <translation>हल्की थीम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="191"/>
         <source>dark theme</source>
-        <translation type="unfinished"></translation>
+        <translation>गहरी थीम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="192"/>
@@ -23856,17 +24544,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="194"/>
         <source>Default colours</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट रंग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="195"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
-        <translation type="unfinished"></translation>
+        <translation>चुने सेट के मानक रंगों पर लौटें (रद्द करने पर त्यागा जाता है)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="205"/>
         <source>Configuration tips: click a button to choose its colour</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉन्फ़िगरेशन सुझाव: रंग चुनने के लिए बटन पर क्लिक करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="225"/>
@@ -23877,13 +24565,13 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="234"/>
         <source>RR73/73</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="238"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
         <source>CQ/73 in message</source>
-        <translation type="unfinished"></translation>
+        <translation>संदेश में CQ/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="239"/>
@@ -23895,7 +24583,7 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="248"/>
         <source>Other standard message</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य मानक संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
@@ -23906,6 +24594,26 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="277"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="285"/>
         <source>Worked one</source>
+        <translation>एक बार संपर्क हुआ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="182"/>
+        <source>Desktop notification: new DXCC (ATNO)</source>
+        <translation>डेस्कटॉप सूचना: नया DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
+        <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
+        <source>Desktop notification: DXCC new on the band</source>
+        <translation>डेस्कटॉप सूचना: बैंड पर नया DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
+        <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23914,12 +24622,12 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई उत्तर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="54"/>
         <source>server not found</source>
-        <translation type="unfinished"></translation>
+        <translation>सर्वर नहीं मिला</translation>
     </message>
 </context>
 <context>
@@ -23928,7 +24636,7 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="264"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>मीटियोर स्कैटर डिस्प्ले</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="275"/>
@@ -23938,12 +24646,12 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="286"/>
         <source>same view for all MS modes, as in MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी MS मोड के लिए वही दृश्य, जैसे MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="290"/>
         <source>ZAP carriers</source>
-        <translation type="unfinished"></translation>
+        <translation>ZAP carriers</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="291"/>
@@ -23953,7 +24661,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>NB2 (spares the pings)</source>
-        <translation type="unfinished"></translation>
+        <translation>NB2 (पिंग बचाता है)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="294"/>
@@ -23963,7 +24671,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
         <source>Auto (neural network)</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वतः (न्यूरल नेटवर्क)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="302"/>
@@ -23974,17 +24682,17 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="309"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1039"/>
         <source>Previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछली अवधि</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="318"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>मुख्य विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="357"/>
         <source>White line level</source>
-        <translation type="unfinished"></translation>
+        <translation>सफ़ेद रेखा स्तर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="358"/>
@@ -23994,84 +24702,84 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="380"/>
         <source>Back to 0 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>0 dB पर वापस</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
         <source>left click: narrow window</source>
-        <translation type="unfinished"></translation>
+        <translation>बायाँ क्लिक: संकीर्ण विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
         <source>right click: double window</source>
-        <translation type="unfinished"></translation>
+        <translation>दायाँ क्लिक: दोहरी विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="416"/>
         <source>Tone · Contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>टोन · कंट्रास्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="439"/>
         <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
-        <translation type="unfinished"></translation>
+        <translation>टोन: वॉटरफ़ॉल को चमकीला या गहरा करें (केवल चित्रण, डिकोडिंग नहीं बदलती)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="441"/>
         <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
-        <translation type="unfinished"></translation>
+        <translation>कंट्रास्ट: कमज़ोर सिग्नल कितनी जल्दी पीले होते हैं (केवल चित्रण, डिकोडिंग नहीं बदलती)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="461"/>
         <source>2D: current period and previous period one under the other</source>
-        <translation type="unfinished"></translation>
+        <translation>2D: वर्तमान अवधि और पिछली अवधि एक के नीचे एक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="462"/>
         <source>1D: one display only, twice as tall (D1 or D2)</source>
-        <translation type="unfinished"></translation>
+        <translation>1D: केवल एक डिस्प्ले, दोगुना ऊँचा (D1 या D2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="463"/>
         <source>D1: with one display, show the current period</source>
-        <translation type="unfinished"></translation>
+        <translation>D1: एक डिस्प्ले के साथ, वर्तमान अवधि दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="464"/>
         <source>D2: with one display, show the previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>D2: एक डिस्प्ले के साथ, पिछली अवधि दिखाएँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="484"/>
         <source>Ping decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ping डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="487"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="497"/>
         <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
-        <translation type="unfinished"></translation>
+        <translation>डबल क्लिक: यह पिंग डिकोड करें (संकीर्ण विंडो) · राइट क्लिक: संकीर्ण या दोहरी विंडो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="504"/>
         <source>Decode this ping (narrow window)</source>
-        <translation type="unfinished"></translation>
+        <translation>इस पिंग को डिकोड करें (संकीर्ण विंडो)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="505"/>
         <source>Decode this ping (double window)</source>
-        <translation type="unfinished"></translation>
+        <translation>इस पिंग को डिकोड करें (दोहरी विंडो)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="544"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>गति</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="545"/>
@@ -24086,47 +24794,47 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="551"/>
         <source>Lowest audio frequency shown on the display</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्प्ले पर दिखाई सबसे निचली ऑडियो आवृत्ति</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="552"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>चौड़ाई</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="553"/>
         <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्प्ले पर दिखाई ऑडियो बैंडविड्थ (कुल 6000 Hz तक)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
         <source>Save 1</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजें 1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="567"/>
         <source>Save the current period (display 1) as a WAV file in the Save folder</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान अवधि (डिस्प्ले 1) को Save फ़ोल्डर में WAV फ़ाइल के रूप में सहेजें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
         <source>Save 2</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजें 2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="569"/>
         <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछली अवधि (डिस्प्ले 2) को Save फ़ोल्डर में WAV फ़ाइल के रूप में सहेजें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="588"/>
         <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
-        <translation type="unfinished"></translation>
+        <translation>रिसेप्शन में मीटियोर स्कैटर मोड (इसे मोड पिल्स से चुनें)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="599"/>
         <source>Decode all</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी डिकोड करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="600"/>
@@ -24136,7 +24844,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="604"/>
         <source>Real time</source>
-        <translation type="unfinished"></translation>
+        <translation>रीयल टाइम</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="605"/>
@@ -24146,58 +24854,58 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
         <source>Message being sent or about to be sent</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजा जा रहा या भेजा जाने वाला संदेश</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="938"/>
         <source>Nothing to save yet: the display is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी सहेजने को कुछ नहीं: डिस्प्ले खाली है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
         <source>Saved: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजा गया: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
         <source>Could not save: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजा नहीं जा सका: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1035"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
         <source>Selected ping</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित पिंग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1036"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>नीचे क्लिक किए क्षेत्र का ज़ूम (%1–%2 s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
         <source>click on a ping below</source>
-        <translation type="unfinished"></translation>
+        <translation>नीचे किसी पिंग पर क्लिक करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1040"/>
         <source>Whole period</source>
-        <translation type="unfinished"></translation>
+        <translation>पूरी अवधि</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1041"/>
         <source>previous</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछला</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1051"/>
         <source>click</source>
-        <translation type="unfinished"></translation>
+        <translation>क्लिक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1058"/>
         <source>(not decoded) · double click to decode</source>
-        <translation type="unfinished"></translation>
+        <translation>(डिकोड नहीं हुआ) · डिकोड करने को डबल क्लिक</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1075"/>
@@ -24209,18 +24917,41 @@ A copy of the log is kept.</source>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>अगले संस्करणों में आ रहा है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
+        <translation>Dec संख्या स्पेक्ट्रम की लाल रेखा से मेल खाती है; ms स्तंभ पिंग की लंबाई है</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>ऑडियो की प्रतीक्षा (MSK144, मॉनिटर चालू)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
+        <source>waterfall · power curve · red lines = decodes</source>
+        <translation>वॉटरफ़ॉल · शक्ति वक्र · लाल रेखाएँ = डिकोड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>RX excluded</source>
+        <translation>RX बहिष्कृत</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="291"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR इनपुट को 48 kHz ऑडियो पथ चाहिए (डाउनसैंपल गुणक 4)।</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="305"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR स्रोत "%1" इस कंप्यूटर पर उपलब्ध नहीं है।</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="311"/>
@@ -24230,7 +24961,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="354"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR स्रोत "%1": %2</translation>
     </message>
 </context>
 <context>
@@ -24238,17 +24969,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="190"/>
         <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 को %2 में कॉपी नहीं किया जा सका</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="209"/>
         <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पढ़ा नहीं जा सका</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="244"/>
         <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 लिखा नहीं जा सका</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="280"/>
@@ -24266,7 +24997,7 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="289"/>
         <source>Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>हार्डवेयर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="293"/>
@@ -24286,17 +25017,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>Region %1</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षेत्र %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>चालू</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="387"/>
@@ -24308,88 +25039,88 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="391"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="745"/>
         <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>मान्य कॉलसाइन नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="398"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="752"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>लोकेटर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="402"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="756"/>
         <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>मान्य लोकेटर नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="413"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="764"/>
         <source>IARU region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU क्षेत्र</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="428"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>इस कंप्यूटर पर इस नाम का कोई साउंड कार्ड नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="444"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड इनपुट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="445"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="786"/>
         <source>Input channel</source>
-        <translation type="unfinished"></translation>
+        <translation>इनपुट चैनल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="446"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="782"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>साउंड कार्ड आउटपुट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="447"/>
         <source>Output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>आउटपुट चैनल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="798"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>यह मॉडल NBMODES रेडियो सूची में नहीं है: सेटिंग्स › रेडियो में हाथ से चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="468"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स में ठीक है दबाने पर रेडियो पुनः कनेक्ट होता है: PTT जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="481"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="822"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="488"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="560"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इस कंप्यूटर पर नहीं मिला: केवल तभी चुनें जब आप इसे जोड़ेंगे</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="491"/>
         <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>रेडियो मॉडल के साथ जाता है: हाथ से जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="502"/>
@@ -24416,59 +25147,59 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="542"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="858"/>
         <source>PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT विधि</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="862"/>
         <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रसारण से पहले PTT पोर्ट जाँचें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="555"/>
         <source>PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="571"/>
         <source>Split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लिट ऑपरेशन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="585"/>
         <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT पोल अंतराल (s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="595"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="894"/>
         <source>UDP server</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP सर्वर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="599"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
+        <translation>यह JTAlert या GridTracker की ओर इंगित कर सकता है: केवल तभी चुनें जब NBMODES वहाँ भी भेजे</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="608"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="909"/>
         <source>UDP server port</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP सर्वर पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="613"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>not a valid port</source>
-        <translation type="unfinished"></translation>
+        <translation>मान्य पोर्ट नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="630"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="883"/>
         <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter पर स्पॉट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="631"/>
@@ -24479,180 +25210,180 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
         <source>on, contests only</source>
-        <translation type="unfinished"></translation>
+        <translation>चालू, केवल कॉन्टेस्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
         <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>चालू, हर QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="647"/>
         <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO स्वतः लॉग करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="660"/>
         <source>Frequency list</source>
-        <translation type="unfinished"></translation>
+        <translation>आवृत्ति सूची</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="661"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>उपस्थित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
         <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात नहीं: NBMODES अपनी बैंड योजना रखता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="669"/>
         <source>Other configurations</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य कॉन्फ़िगरेशन</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="672"/>
         <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
+        <translation>पढ़ा नहीं: केवल उपयोग में कॉन्फ़िगरेशन आयात होता है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="686"/>
         <source>Notifications: colours and choices</source>
-        <translation type="unfinished"></translation>
+        <translation>सूचनाएँ: रंग और विकल्प</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="687"/>
         <source>NBMODES ones</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES वाले</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
         <source>%1 colours, %2 choices (%3 set)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 रंग, %2 विकल्प (%3 सेट)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
         <source>dark</source>
-        <translation type="unfinished"></translation>
+        <translation>गहरा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
         <source>light</source>
-        <translation type="unfinished"></translation>
+        <translation>हल्का</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
         <source>Macros, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो, लॉग अपलोड, पासवर्ड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="699"/>
         <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो, रंग, लॉग अपलोड, पासवर्ड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="701"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="944"/>
         <source>never imported</source>
-        <translation type="unfinished"></translation>
+        <translation>कभी आयात नहीं किया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="716"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1120"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 में कोई MSHV सेटिंग्स नहीं (settings/ms_settings नहीं मिला)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="767"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV क्षेत्रों को अपने ढंग से क्रमांकित करता है: हाथ से सेट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="789"/>
         <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>अर्थ सत्यापित नहीं: हाथ से सेट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV की अपनी रेडियो सूची है: सेटिंग्स › रेडियो में मॉडल हाथ से चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="809"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV की अपनी रेडियो सूची है: केवल तभी चुनें जब वास्तव में वही मॉडल हो</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="831"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES रेडियो सीरियल पोर्ट उपयोग नहीं करता: पहले रेडियो मॉडल हाथ से चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="832"/>
         <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
+        <translation>यदि सही नहीं है तो रेडियो मॉडल हाथ से चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="887"/>
         <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
+        <translation>अर्थ सत्यापित नहीं: केवल तभी चुनें जब आप निश्चित हों</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="926"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क रिग सर्वर पोर्ट</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="933"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld सर्वर, टूल्स मेन्यू: तुरंत सहेजा गया (सेटिंग्स से नहीं), अगले प्रारंभ से उपयोग</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="942"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
+        <translation>मैक्रो, रंग, अन्य MSHV सेटिंग्स</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>%1 (%2 configurations)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 कॉन्फ़िगरेशन)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="993"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="995"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHV से सेटिंग्स आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1002"/>
         <source>Other .ini file…</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य .ini फ़ाइल…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1003"/>
         <source>MSHV folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV फ़ोल्डर…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>पैरामीटर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>NBMODES now</source>
-        <translation type="unfinished"></translation>
+        <translation>अभी NBMODES</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Imported</source>
-        <translation type="unfinished"></translation>
+        <translation>आयातित</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>टिप्पणी</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1022"/>
@@ -24662,17 +25393,17 @@ A copy of the log is kept.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
         <source>Import selected</source>
-        <translation type="unfinished"></translation>
+        <translation>चयनित आयात करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1057"/>
         <source>same value</source>
-        <translation type="unfinished"></translation>
+        <translation>वही मान</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1075"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस कंप्यूटर पर कोई WSJT-X, JTDX या MSHV सेटिंग्स नहीं मिलीं: फ़ाइल या फ़ोल्डर चुनें।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
@@ -24683,32 +25414,32 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1102"/>
         <source>WSJT-X or JTDX settings file</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X या JTDX सेटिंग्स फ़ाइल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1104"/>
         <source>Settings (*.ini)</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स (*.ini)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1109"/>
         <source>This is a settings file of NBMODES itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>यह NBMODES की अपनी सेटिंग्स फ़ाइल है।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV फ़ोल्डर (जिसमें settings/ms_settings है)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1150"/>
         <source>Nothing selected: nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>कुछ चयनित नहीं: कुछ नहीं बदला गया।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1161"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES सेटिंग्स की प्रति %1 में सहेजी नहीं जा सकी: कुछ आयात नहीं हुआ।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1224"/>
@@ -24725,22 +25456,22 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1228"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>आयात नहीं हुआ, NBMODES रेडियो दूसरे प्रकार का पोर्ट उपयोग करता है (पहले रेडियो मॉडल चुनें): %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1231"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>तुरंत सहेजा गया, NBMODES के अगले प्रारंभ से उपयोग: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1232"/>
         <source>Nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>कुछ भी नहीं बदला गया।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1233"/>
         <source>Copies: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रतियाँ: %1</translation>
     </message>
 </context>
 <context>
@@ -24749,28 +25480,29 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>नैरोबैंड डिजिटल मोड
+Costantino IC8TEM द्वारा</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पेक्ट्रम खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
         <location filename="../widgets/NbmStrips.cpp" line="313"/>
         <source>Open MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>MS डिस्प्ले खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation type="unfinished"></translation>
+        <translation>विस्तृत स्पेक्ट्रम और वॉटरफ़ॉल विंडो खोलें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>मीटियोर स्कैटर डिस्प्ले खोलें (पिंग और उनके डिकोड)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
@@ -24785,7 +25517,7 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="181"/>
         <source>%1: coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: अगले संस्करणों में आ रहा है</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="220"/>
@@ -24803,27 +25535,27 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="313"/>
         <source>Spot map</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पॉट मानचित्र</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="314"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>नारंगी रेखांकन = बैंड हॉपिंग चक्र में</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="321"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड: दृश्य › VHF / UHF बटन · आवृत्तियाँ: फ़ाइल › सेटिंग्स › आवृत्तियाँ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="329"/>
         <source>Choose modes and bands</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड और बैंड चुनें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="329"/>
         <source>Modes: View › Mode buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>मोड: दृश्य › मोड बटन</translation>
     </message>
 </context>
 <context>
@@ -24831,12 +25563,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="39"/>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
-        <translation type="unfinished"></translation>
+        <translation>HF विस्तृत श्रवण (SDR से FT8/FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="54"/>
         <source>Frequencies (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>आवृत्तियाँ (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
@@ -24851,17 +25583,17 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>लागू करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="73"/>
         <source>Whole segment</source>
-        <translation type="unfinished"></translation>
+        <translation>पूरा खंड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="82"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>भरें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
@@ -24872,13 +25604,13 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
@@ -24889,7 +25621,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <source>Audio Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑडियो Hz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
@@ -24901,7 +25633,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="97"/>
@@ -24926,12 +25658,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>गिनती</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>नया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="101"/>
@@ -24941,17 +25673,17 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="126"/>
         <source>All decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी डिकोड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="127"/>
         <source>DX heard</source>
-        <translation type="unfinished"></translation>
+        <translation>DX सुना गया</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="132"/>
         <source>Report these decodes to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>ये डिकोड PSK Reporter को रिपोर्ट करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="133"/>
@@ -24961,47 +25693,52 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="154"/>
         <source>not understood: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>समझ नहीं आया: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="228"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 को DX क्लस्टर पर स्पॉट करें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="230"/>
         <source>Spot %1 to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 को DXSummit पर स्पॉट करें…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="231"/>
         <source>Tune the radio there</source>
-        <translation type="unfinished"></translation>
+        <translation>वहाँ रेडियो ट्यून करें</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
         <source>band</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंड</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="326"/>
         <source>%1 channels, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 चैनल, %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="361"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 चैनल, %2 - %3 अवधियाँ छूटीं: इस PC के लिए बहुत अधिक चैनल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="529"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 चैनल, %2 · %3 डिकोड · अंतिम %4, %5 MHz पर</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="531"/>
         <source> · %1 periods skipped</source>
-        <translation type="unfinished"></translation>
+        <translation> · %1 अवधियाँ छूटीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
+        <translation>अल्पविराम से अलग डायल आवृत्तियाँ MHz में; सभी SDR बैंड के भीतर होनी चाहिए</translation>
     </message>
 </context>
 <context>
@@ -25015,6 +25752,804 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: उपयोगकर्ता और पासवर्ड 1-16 ASCII वर्ण होने चाहिए</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: डिस्कनेक्ट</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: अज्ञात पता %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: UDP सॉकेट नहीं खुल सकते</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: %1 से कनेक्ट हो रहा है, पोर्ट %2/%3/%4</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - पुनः प्रयास</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - लॉगिन</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
+        <source>stream closed by the radio</source>
+        <translation>रेडियो ने स्ट्रीम बंद की</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
+        <source>the radio rejected user or password</source>
+        <translation>रेडियो ने उपयोगकर्ता या पासवर्ड अस्वीकार किया</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
+        <source>token renewal rejected</source>
+        <translation>टोकन नवीनीकरण अस्वीकृत</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - CI-V और ऑडियो खुल रहे हैं</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
+        <source>the radio released the streams (another client?)</source>
+        <translation>रेडियो ने स्ट्रीम छोड़ दीं (कोई अन्य क्लाइंट?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
+        <source>authentication failed</source>
+        <translation>प्रमाणीकरण विफल</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
+        <source>the radio ended the session</source>
+        <translation>रेडियो ने सत्र समाप्त किया</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - रेडियो %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: %1 से जुड़ा</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: %1 (%2) से जुड़ा</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>रेडियो से कोई उत्तर नहीं (पता, पोर्ट, Network Control ON?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>कोई स्ट्रीम अनुमति नहीं (रेडियो किसी अन्य क्लाइंट में व्यस्त?)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/ऑडियो स्ट्रीम नहीं खुलीं</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
+        <source>the radio stopped answering</source>
+        <translation>रेडियो ने उत्तर देना बंद किया</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
+        <source>session token expired</source>
+        <translation>सत्र टोकन समाप्त</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CallInfo</name>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Callsign info</source>
+        <translation>कॉलसाइन जानकारी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>From cty.dat and the log (new in bold)</source>
+        <translation>cty.dat और लॉग से (नए बोल्ड में)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>No DX call</source>
+        <translation>कोई DX कॉल नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>कॉन्फ़िगर नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>searching…</source>
+        <translation>खोज रहा है…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new</source>
+        <translation>नया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>कभी संपर्क नहीं हुआ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>%1 पर नया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>cty.dat में नहीं मिला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>CQ zone</source>
+        <translation>CQ ज़ोन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>ITU zone</source>
+        <translation>ITU ज़ोन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Locator</source>
+        <translation>लोकेटर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>दूरी, दिगंश</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(DXCC केंद्र से)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>लॉग में QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>अंतिम QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Bands</source>
+        <translation>बैंड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>नाम (लॉग)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>QRZ.com पर नहीं मिला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>पता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>ई-मेल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com पहुँच…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML सदस्यता का उपयोगकर्ता और पासवर्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com पहुँच</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>QRZ.com पर आपकी कॉलसाइन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>सहेजा गया – रखने के लिए खाली छोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com पासवर्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>उपयोगकर्ता:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>उपयोगकर्ता खाली और सहेजें: QRZ.com पहुँच हटा दी जाती है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>सिस्टम कीचेन उपलब्ध नहीं: पासवर्ड सहेजा नहीं जा सकता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>पहुँच हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Power</source>
+        <translation>शक्ति</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>CAT द्वारा रेडियो RF शक्ति। NBMODES इसे केवल तब बदलता है जब आप यह स्लाइडर हिलाते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
+        <source>Radio RF power</source>
+        <translation>रेडियो RF शक्ति</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
+        <source>unknown DXCC</source>
+        <translation>अज्ञात DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
+        <source>%1: never worked (ATNO)</source>
+        <translation>%1: कभी संपर्क नहीं हुआ (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: %2 पर नया (%3 को संपर्क हुआ, LoTW पर पुष्ट)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: %2 पर नया (%3 को संपर्क हुआ, पुष्ट नहीं)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: %2 को LoTW पर पुष्ट</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: %2 को संपर्क हुआ, पुष्ट नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC संपर्क %1, LoTW पर पुष्ट %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: नया DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Call3Updater</name>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: डाउनलोड विफल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: अमान्य फ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 नए)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 नए)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>स्रोत पहुँच से बाहर या बहुत छोटे: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>पिछली CALL3.TXT से: %1 (+%2, 6 वर्णों के साथ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>प्रसारण में सीखे लोकेटर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>निश्चित लोकेटर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT लिखना विफल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 कॉलसाइन — %2। पिछली CALL3.bak में है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Page</name>
+    <message>
+        <source>Frequencies in use (updated while you change the dial or the LO)</source>
+        <translation>उपयोग में आवृत्तियाँ (डायल या LO बदलते समय अद्यतन)</translation>
+    </message>
+    <message>
+        <source>Reception (downlink, dial)</source>
+        <translation>रिसेप्शन (डाउनलिंक, डायल)</translation>
+    </message>
+    <message>
+        <source>At the SDR (feed)</source>
+        <translation>SDR पर (फ़ीड)</translation>
+    </message>
+    <message>
+        <source>PSK beacon</source>
+        <translation>PSK बीकन</translation>
+    </message>
+    <message>
+        <source>Transmission (uplink)</source>
+        <translation>प्रसारण (अपलिंक)</translation>
+    </message>
+    <message>
+        <source>To the radio via CAT</source>
+        <translation>CAT द्वारा रेडियो को</translation>
+    </message>
+    <message>
+        <source>TX audio</source>
+        <translation>TX ऑडियो</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use QO-100 (narrowband transponder)</source>
+        <translation>QO-100 (नैरोबैंड ट्रांसपोंडर) उपयोग करें</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 · %1</source>
+        <translation>FT8 और FT4 · %1</translation>
+    </message>
+    <message>
+        <source>FT8 only · %1</source>
+        <translation>केवल FT8 · %1</translation>
+    </message>
+    <message>
+        <source>FT4 only · %1</source>
+        <translation>केवल FT4 · %1</translation>
+    </message>
+    <message>
+        <source>Starting dial:</source>
+        <translation>आरंभिक डायल:</translation>
+    </message>
+    <message>
+        <source>downlink − 8089,500 MHz (fixed)</source>
+        <translation>डाउनलिंक − 8089,500 MHz (स्थिर)</translation>
+    </message>
+    <message>
+        <source>TX conversion:</source>
+        <translation>TX रूपांतरण:</translation>
+    </message>
+    <message>
+        <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LNB LO:</source>
+        <translation>LNB LO:</translation>
+    </message>
+    <message>
+        <source>external radio, via CAT (split)</source>
+        <translation>बाहरी रेडियो, CAT द्वारा (स्प्लिट)</translation>
+    </message>
+    <message>
+        <source>Transmission:</source>
+        <translation>प्रसारण:</translation>
+    </message>
+    <message>
+        <source>The 2.4 GHz transverter is set as today in Frequencies › Station (13cm band).</source>
+        <translation>2,4 GHz ट्रांसवर्टर आवृत्तियाँ › स्टेशन (13cm बैंड) में आज की तरह सेट है।</translation>
+    </message>
+    <message>
+        <source>Beacon alignment</source>
+        <translation>बीकन संरेखण</translation>
+    </message>
+    <message>
+        <source>Continuous automatic lock to the PSK beacon %1</source>
+        <translation>PSK बीकन %1 पर सतत स्वचालित लॉक</translation>
+    </message>
+    <message>
+        <source>Search within:</source>
+        <translation>इसमें खोजें:</translation>
+    </message>
+    <message>
+        <source>Current correction:</source>
+        <translation>वर्तमान सुधार:</translation>
+    </message>
+    <message>
+        <source>keep the last correction</source>
+        <translation>अंतिम सुधार रखें</translation>
+    </message>
+    <message>
+        <source>go back to zero</source>
+        <translation>शून्य पर लौटें</translation>
+    </message>
+    <message>
+        <source>Without beacon:</source>
+        <translation>बीकन के बिना:</translation>
+    </message>
+    <message>
+        <source>Open the wide view…</source>
+        <translation>विस्तृत दृश्य खोलें…</translation>
+    </message>
+    <message>
+        <source>Reset the correction</source>
+        <translation>सुधार रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Reception with the SDR (the same options as «SDR receive source…»)</source>
+        <translation>SDR से रिसेप्शन («SDR रिसीव स्रोत…» जैसे ही विकल्प)</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>Receive from the SDR:</source>
+        <translation>SDR से प्राप्त करें:</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>नेटवर्क पर RTL-SDR (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>TCI I/Q</source>
+        <translation>TCI I/Q</translation>
+    </message>
+    <message>
+        <source>I/Q sound card</source>
+        <translation>I/Q साउंड कार्ड</translation>
+    </message>
+    <message>
+        <source>IC-7610 I/Q</source>
+        <translation>IC-7610 I/Q</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Engine:</source>
+        <translation>इंजन:</translation>
+    </message>
+    <message>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <source>Device / file:</source>
+        <translation>डिवाइस / फ़ाइल:</translation>
+    </message>
+    <message>
+        <source>SDR source</source>
+        <translation>SDR स्रोत</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll)</source>
+        <translation>DLL (*.dll)</translation>
+    </message>
+    <message>
+        <source>Sample rate:</source>
+        <translation>सैंपल दर:</translation>
+    </message>
+    <message>
+        <source>Audio gain:</source>
+        <translation>ऑडियो गेन:</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>SDRplay LNA / GR:</source>
+        <translation>SDRplay LNA / GR:</translation>
+    </message>
+    <message>
+        <source>NB-smart (short pulses on the I/Q)</source>
+        <translation>NB-smart (I/Q पर छोटे पल्स)</translation>
+    </message>
+    <message>
+        <source>Noise blanker:</source>
+        <translation>नॉइज़ ब्लैंकर:</translation>
+    </message>
+    <message>
+        <source>SDR center:</source>
+        <translation>SDR केंद्र:</translation>
+    </message>
+    <message>
+        <source>QO-100 band · %1 list</source>
+        <translation>QO-100 बैंड · %1 सूची</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> और </translation>
+    </message>
+    <message>
+        <source>− LNB LO
+%1
+− drift %2
+→</source>
+        <translation>− LNB LO
+%1
+− बहाव %2
+→</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>waiting for the SDR</source>
+        <translation>SDR की प्रतीक्षा में</translation>
+    </message>
+    <message>
+        <source>outside the SDR band</source>
+        <translation>SDR बैंड के बाहर</translation>
+    </message>
+    <message>
+        <source>locked</source>
+        <translation>लॉक</translation>
+    </message>
+    <message>
+        <source>searching</source>
+        <translation>खोज रहा है</translation>
+    </message>
+    <message>
+        <source>%1 · offset %2 · S/N %3 dB</source>
+        <translation>%1 · ऑफ़सेट %2 · S/N %3 dB</translation>
+    </message>
+    <message>
+        <source>= reception − 8089,500 MHz</source>
+        <translation>= रिसेप्शन − 8089,500 MHz</translation>
+    </message>
+    <message>
+        <source>13cm offset
+(Frequencies › Station)
+%1
+→</source>
+        <translation>13cm ऑफ़सेट
+(आवृत्तियाँ › स्टेशन)
+%1
+→</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>कोई नहीं</translation>
+    </message>
+    <message>
+        <source>real TX %1</source>
+        <translation>वास्तविक TX %1</translation>
+    </message>
+    <message>
+        <source>%1 (on the SDR)</source>
+        <translation>%1 (SDR पर)</translation>
+    </message>
+    <message>
+        <source>follows the dial (%1 MHz)</source>
+        <translation>डायल का अनुसरण करता है (%1 MHz)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100View</name>
+    <message>
+        <source>QO-100 wide view (from the SDR)</source>
+        <translation>QO-100 विस्तृत दृश्य (SDR से)</translation>
+    </message>
+    <message>
+        <source>Whole transponder</source>
+        <translation>पूरा ट्रांसपोंडर</translation>
+    </message>
+    <message>
+        <source>Digital segment</source>
+        <translation>डिजिटल खंड</translation>
+    </message>
+    <message>
+        <source>Around the beacon</source>
+        <translation>बीकन के आसपास</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset the LNB correction</source>
+        <translation>LNB सुधार रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Click in the spectrum = move the RX dial there (only in the digital segment) · wheel = zoom · drag = scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automatic lock to the beacon</source>
+        <translation>बीकन पर स्वचालित लॉक</translation>
+    </message>
+    <message>
+        <source>Beacon locked</source>
+        <translation>बीकन लॉक</translation>
+    </message>
+    <message>
+        <source>Waiting for the SDR</source>
+        <translation>SDR की प्रतीक्षा में</translation>
+    </message>
+    <message>
+        <source>Beacon outside the SDR band</source>
+        <translation>बीकन SDR बैंड के बाहर</translation>
+    </message>
+    <message>
+        <source>Searching for the beacon</source>
+        <translation>बीकन खोज रहा है</translation>
+    </message>
+    <message>
+        <source>LNB offset %1</source>
+        <translation>LNB ऑफ़सेट %1</translation>
+    </message>
+    <message>
+        <source>S/N %1 dB</source>
+        <translation>S/N %1 dB</translation>
+    </message>
+    <message>
+        <source>S/N —</source>
+        <translation>S/N —</translation>
+    </message>
+    <message>
+        <source>updated %1</source>
+        <translation>अद्यतन %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Plot</name>
+    <message>
+        <source>digital segment</source>
+        <translation>डिजिटल खंड</translation>
+    </message>
+    <message>
+        <source>CW beacon %1</source>
+        <translation>CW बीकन %1</translation>
+    </message>
+    <message>
+        <source>beacon %1</source>
+        <translation>बीकन %1</translation>
+    </message>
+    <message>
+        <source>PSK beacon %1</source>
+        <translation>PSK बीकन %1</translation>
+    </message>
+    <message>
+        <source>measured %1 → %2</source>
+        <translation>मापा गया %1 → %2</translation>
+    </message>
+    <message>
+        <source>RX dial %1</source>
+        <translation>RX डायल %1</translation>
+    </message>
+    <message>
+        <source>waterfall · last 60 s</source>
+        <translation>वॉटरफ़ॉल · अंतिम 60 s</translation>
     </message>
 </context>
 </TS>

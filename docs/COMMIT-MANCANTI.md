@@ -10,6 +10,7 @@
 - `v92-qo100-offset` 31a03069f: frequenza decodificata sotto zero = non nota (non si avvolge). Il caso IU8RYQ era l offset +1967 con il segno sbagliato.
 - `v94-primo-avvio-istanze` 00ecb0167: promemoria multi-istanza nel benvenuto (non visto a schermo).
 - `v45-lingue` 155a35db6: 37 lingue, destra-sinistra, «160 m» in arabo.
+- `v108-lingue-nuove`: le 15 lingue nuove (cs el ko lt nb nl ro sk ar he hi id is th ur) dal 6,3% al 90,0% delle 2676 stringhe NBMODES (catalogo intero dal 7,1% al 51,5%); aggiunte le 318 voci che mancavano rispetto a wsjtx_it.ts; lrelease senza errori. Script node in `tools/traduzioni-v108/`. Traduzioni automatiche: da far rileggere a un madrelingua.
 - `v66-info` 00502e7a6: maschera Accesso QRZ.com (da provare con accesso vero).
 - `v39-impostazioni` 83e95c7e4: NbmTheme nella libreria (già fatto anche in lavoro-locale).
 - `v100-schede-finestra` a0cead085: voce 100, schede Stato / Code e liste / Decodifica in una finestra separata (Vista › Disposizione finestra e ☰, spenta di serie, NBM/Layout/AsideWindow). Foto in `v100-shots/dopo`.
