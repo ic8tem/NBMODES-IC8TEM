@@ -60,7 +60,7 @@ private:
   void handle_update (TransceiverState const&, unsigned seqeunce_number);
   void handle_frequency_result (RigFrequency::Result const&);
   void handle_frequency_observation (RigFrequency::Evidence const&);
-  void check_rx_restored (Frequency read_back);
+  void check_rx_restored (TransceiverState const&);
   void restore_rx ();
 
   std::unique_ptr<Transceiver> wrapped_;
