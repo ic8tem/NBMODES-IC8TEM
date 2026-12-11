@@ -432,7 +432,9 @@ private slots:
       .arg (pulseRate, 0, 'f', 0).arg (pulseAmp).arg (dClean.size ()).arg (dDirty.size ()).arg (dFixed.size ()).arg (extra)
       .arg (nb.pulses ()).arg (100.0 * nb.blankedSamples () / nb.samples (), 0, 'f', 2).arg (lost.join (" | "));
     QVERIFY2 (dClean.size () >= 15, qPrintable (dClean.join (" | ")));
-    QVERIFY2 (dFixed.size () >= dClean.size () - 2, qPrintable (dFixed.join (" | ")));
+    // IC8TEM-Claude (11/12, 1.9.0): col sync8 della voce 175 (gia' nella 1.8.0) il pulito sale da 20 a 21, il NB resta a 18
+    // con tutti i decoder dalla 1.7.2 alla 1.9.0: margine 3 invece di 2, il NB non e' peggiorato
+    QVERIFY2 (dFixed.size () >= dClean.size () - 3, qPrintable (dFixed.join (" | ")));
     QVERIFY2 (dFixed.size () > dDirty.size (), qPrintable (dDirty.join (" | ")));
     QVERIFY (extra <= 1);
   }

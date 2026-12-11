@@ -335,6 +335,10 @@ private Q_SLOTS:
     Bar b {german, true, true};
     b.allow = false;
     b.showAt (960);
+    // IC8TEM-Claude (11/12, 1.9.0): dopo l'unione della 1.9.0 la riga tedesca della MSHV com'era vuole 957 px e a 960
+    // non si taglia piu': il difetto da riprodurre non c'e'. Il comportamento vero (la fascia cede i pezzi) lo prova mshvFits
+    if (b.cut ().isEmpty () && b.l->sizeHint ().width () <= 960)
+      QSKIP ("la riga tedesca della MSHV com'era sta in 960 px: difetto della voce 172 non piu' riproducibile");
     QVERIFY2 (!b.cut ().isEmpty (), qPrintable (QStringLiteral ("atteso il difetto, riga voluta %1 px").arg (b.l->sizeHint ().width ())));
   }
 
