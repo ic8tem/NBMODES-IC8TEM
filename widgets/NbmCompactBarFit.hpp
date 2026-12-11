@@ -12,6 +12,9 @@
 // finestra e Qt schiacciava le etichette sotto il loro minimo: la frequenza veniva tagliata e l'orologio le finiva sopra.
 // La scelta parte sempre dalla larghezza «con tutto visibile e grande», quindi non dipende dallo stato di prima:
 // nascondere o rimostrare un pezzo non fa ripartire il calcolo in un altro modo (niente ciclo di ridisegno, voce 89).
+// IC8TEM-Claude (11/12, voce 172): gli stessi scalini anche nella vista MSHV, che usa la stessa fascia. Prima li' cedevano
+// solo spazi e scritta e in tedesco a 960 px la frequenza restava tagliata («144,174» invece di «144,174 000»). Nella
+// MSHV il livello (scalino 4) e' la scritta «● NN dB» e non la barretta: Parts::inView dice quali pezzi ci sono.
 #pragma once
 
 #include <algorithm>
@@ -125,8 +128,12 @@ namespace nbm
       QWidget * wp {nullptr};             // W&P
       QByteArray wpHiddenProperty;        // proprieta' con cui chi sincronizza W&P lo lascia nascosto (nbm::wp::viewHiddenProperty);
                                           // se c'e', a rimostrarlo e' changed (che risincronizza), non il Fitter
-      std::function<bool ()> allow;       // falso (disposizione MSHV): cedono solo spazi e scritta
+      std::function<bool ()> allow;       // falso (fascia fuori dalle viste compatta e MSHV): cedono solo spazi e scritta
       std::function<void ()> changed;     // dopo che un pezzo e' stato nascosto o rimesso
+      // IC8TEM-Claude (11/12, voce 172): falso se il pezzo non fa parte della fascia nella vista di adesso (nella MSHV il
+      // livello e' «● NN dB», nella compatta la barretta): non conta nella riga e, se aveva ceduto, perde il segno senza
+      // essere rimostrato (lo mostra o nasconde chi aggiorna la fascia). Vuoto = tutti i pezzi ci sono sempre
+      std::function<bool (QWidget const *)> inView;
     };
 
     class Fitter final : public QObject
@@ -135,7 +142,7 @@ namespace nbm
       Fitter (QWidget * bar, QHBoxLayout * layout, Parts parts)
         : QObject {bar}, bar_ {bar}, layout_ {layout}, grid_ {parts.grid}, full_ {parts.gridFull}, short_ {parts.gridShort},
           cat_ {parts.cat}, wp_ {parts.wp}, wpProp_ {parts.wpHiddenProperty}, bigPt_ {parts.bigPt}, smallPt_ {parts.smallPt}, setSmall_ {std::move (parts.setSmall)},
-          allow_ {std::move (parts.allow)}, changed_ {std::move (parts.changed)}
+          allow_ {std::move (parts.allow)}, changed_ {std::move (parts.changed)}, inView_ {std::move (parts.inView)}
       {
         for (auto * l : parts.level) level_ << QPointer<QWidget> {l};
         for (auto * d : parts.digits) digits_ << QPointer<QLabel> {d};
@@ -166,14 +173,19 @@ namespace nbm
           if (auto * it = layout_->itemAt (i)) if (!it->isEmpty ()) ++nonEmpty;
         Widths w;
         w.full = layout_->sizeHint ().width ();
-        // i pezzi fatti cedere da noi tornano nel conto, come se fossero visibili
-        auto hiddenByUs = [] (QWidget * x) {return x && x->isHidden () && yielded (x);};
-        auto shownOrOurs = [] (QWidget * x) {return x && (!x->isHidden () || yielded (x));};
+        // i pezzi fatti cedere da noi tornano nel conto, come se fossero visibili (solo quelli della vista di adesso)
+        auto here = [this] (QWidget * x) {return x && (!inView_ || inView_ (x));};
+        auto hiddenByUs = [&here] (QWidget * x) {return here (x) && x->isHidden () && yielded (x);};
+        auto shownOrOurs = [&here] (QWidget * x) {return here (x) && (!x->isHidden () || yielded (x));};
         auto addBack = [&] (QWidget * x) {
             if (hiddenByUs (x)) {w.full += itemWidth (x) + sp; ++nonEmpty;}
           };
+        // IC8TEM-Claude (11/12, voce 172, revisione): il livello non lo rimostriamo noi ma chi aggiorna la fascia, subito
+        // dopo questo fit: se e' della vista conta come visibile anche se ora e' nascosto senza segno (segno appena tolto,
+        // vista appena cambiata). Prima la scelta scendeva di uno scalino e risaliva al giro dopo (lampo, lavoro in piu')
         addBack (cat_);
-        for (auto const& l : level_) addBack (l);
+        for (auto const& l : level_)
+          if (here (l) && l->isHidden ()) {w.full += itemWidth (l) + sp; ++nonEmpty;}
         addBack (grid_);
         addBack (wp_);
         w.gaps = std::max (0, nonEmpty - 1);
@@ -201,7 +213,7 @@ namespace nbm
           {
             if (shownOrOurs (cat_)) w.cat = itemWidth (cat_);
             for (auto const& l : level_)
-              if (shownOrOurs (l)) w.level << itemWidth (l);
+              if (here (l)) w.level << itemWidth (l);
             if (shownOrOurs (grid_)) w.grid = itemWidth (grid_) - (grid_->text () == short_ ? 0 : fullText - shortText);
             if (shownOrOurs (wp_)) w.wp = itemWidth (wp_);
             if (!setSmall_) w.digitsSave = 0;
@@ -215,8 +227,17 @@ namespace nbm
         if (layout_->spacing () != p.spacing) layout_->setSpacing (p.spacing);
         QString const& t = p.shortText ? short_ : full_;
         if (grid_->text () != t) grid_->setText (t);
-        auto yieldTo = [&changed] (QWidget * x, bool hide, bool reshow) {
+        auto yieldTo = [&changed, &here] (QWidget * x, bool hide, bool reshow) {
             if (!x) return;
+            if (!here (x))   // voce 172: fuori dalla vista non cede; il segno vecchio si toglie, la visibilita' non si tocca
+              {
+                if (yielded (x))
+                  {
+                    x->setProperty (yieldProperty (), false);
+                    changed = true;
+                  }
+                return;
+              }
             if (hide && !yielded (x))
               {
                 x->setProperty (yieldProperty (), true);
@@ -226,7 +247,7 @@ namespace nbm
             else if (!hide && yielded (x))
               {
                 x->setProperty (yieldProperty (), false);
-                if (reshow) x->show ();   // il livello lo rimostra chi lo aggiorna (c'e' solo nella vista compatta)
+                if (reshow) x->show ();   // il livello lo rimostra chi lo aggiorna (barretta nella compatta, «● NN dB» nella MSHV)
                 changed = true;
               }
           };
@@ -269,6 +290,7 @@ namespace nbm
       std::function<void (bool)> setSmall_;
       std::function<bool ()> allow_;
       std::function<void ()> changed_;
+      std::function<bool (QWidget const *)> inView_;
       int wide_ {10}, narrow_ {4};
       bool small_ {false};
       Plan last_;

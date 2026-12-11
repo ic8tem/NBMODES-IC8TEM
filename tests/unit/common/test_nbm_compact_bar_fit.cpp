@@ -9,6 +9,10 @@
 //    lingue; cedono prima «nessuna radio», poi il livello; a 1366 px non cede niente;
 //  - allargando la finestra i pezzi tornano; con allow falso (disposizione MSHV) non cede niente oltre a spazi e scritta;
 //  - il calcolo non dipende dallo stato di prima (due giri danno la stessa scelta).
+// IC8TEM-Claude (11/12, voce 172): anche la fascia della vista MSHV (livello come «● NN dB», barretta nascosta):
+//  - con i soli spazi e scritta (com'era la MSHV fino alla 1.7.2) in tedesco a 960 px la frequenza e' tagliata;
+//  - con gli scalini la frequenza resta intera a 960 px in it, de, en, fr, ru; «● NN dB» cede dopo «nessuna radio»;
+//  - passando fra compatta e MSHV la barretta e «● NN dB» non restano segnati come ceduti nella vista sbagliata.
 #include <QtTest>
 #include <QApplication>
 #include <QComboBox>
@@ -32,6 +36,10 @@ namespace
   };
   Lang const italian {"it", "Filtri", "Locatori e DXCC…", "DXCC…", "nessuna radio"};
   Lang const german {"de", "Filter", "Locatoren und DXCC…", "DXCC…", "kein Funkgerät"};
+  // voce 172: le altre lingue chieste per la vista MSHV (testi di translations/wsjtx_*.ts)
+  Lang const english {"en", "Filters", "Locators and DXCC…", "DXCC…", "no radio"};
+  Lang const french {"fr", "Filtres", "Locators et DXCC…", "DXCC…", "aucune radio"};
+  Lang const russian {"ru", "Фильтры", "Локаторы и DXCC…", "DXCC…", "нет радио"};
 
   struct Bar
   {
@@ -42,6 +50,7 @@ namespace
     QLabel * cat {nullptr};
     QProgressBar * level {nullptr};
     QLabel * db {nullptr};
+    QLabel * audio {nullptr};
     QPushButton * grid {nullptr};
     QToolButton * wp {nullptr};
     QString const freqCss {QStringLiteral ("QLabel {font-family: \"Courier New\"; font-size: %1; font-weight: 700;"
@@ -50,9 +59,11 @@ namespace
                                             " border: 2px solid #6f6f1f; border-radius: 5px; padding: 0px 8px;}")};
     nbm::compactbar::Fitter * fit {nullptr};
     bool allow {true};
+    bool mshv {false};   // voce 172: fascia della vista MSHV
 
     // withFitter falso: solo spazi e scritta corta, come prima della voce 104
-    Bar (Lang const& lang, bool withFitter)
+    Bar (Lang const& lang, bool withFitter, bool mshvView = false)
+      : mshv {mshvView}
     {
       w.setObjectName ("nbmCompactBar");
       // come nella finestra vera: il minimo lo decide la finestra, non la riga (che puo' restare piu' larga)
@@ -100,9 +111,11 @@ namespace
       grid->setStyleSheet (QStringLiteral ("QPushButton {padding: 4px 8px;}"));
       l->addWidget (grid);
       l->addStretch (1);
-      auto * audio = new QLabel {&w};   // «● NN dB» della disposizione MSHV: nascosto nella compatta
-      audio->hide ();
+      audio = new QLabel {QStringLiteral ("<b style='color:#139650'>● 45 dB</b>"), &w};   // «● NN dB» della MSHV: nascosto nella compatta
+      audio->setObjectName ("audio");
+      audio->setTextFormat (Qt::RichText);
       l->addWidget (audio);
+      showView ();
       cat = new QLabel {QString::fromUtf8 (lang.noRadio), &w};
       cat->setObjectName ("cat");
       l->addWidget (cat);
@@ -114,7 +127,7 @@ namespace
           parts.gridFull = grid->text ();
           parts.gridShort = QString::fromUtf8 (lang.gridShort);
           parts.cat = cat;
-          parts.level = {level, db};
+          parts.level = {level, db, audio};
           parts.digits = {freq, clock};
           parts.setSmall = [this] (bool small) {
               QString const pt = small ? QStringLiteral ("14pt") : QStringLiteral ("18pt");
@@ -123,6 +136,8 @@ namespace
             };
           parts.wp = wp;
           parts.allow = [this] {return allow;};
+          // come in mainwindow_nbmlayout.cpp: nella MSHV il livello e' «● NN dB», nella compatta la barretta
+          parts.inView = [this] (QWidget const * x) {return mshv ? x != level && x != db : x != audio;};
           fit = new nbm::compactbar::Fitter {&w, l, parts};
         }
       else
@@ -142,6 +157,16 @@ namespace
       int const sp = hint (10, full) > width ? 4 : 10;
       l->setSpacing (sp);
       grid->setText (hint (sp, full) > width ? shortText : full);
+    }
+
+    // quello che fa nbmRefreshCompactBar: nella MSHV barretta e dB nascosti e «● NN dB» visibile (se non ha ceduto),
+    // nella compatta il contrario
+    void showView ()
+    {
+      using F = nbm::compactbar::Fitter;
+      level->setVisible (!mshv && !F::yielded (level));
+      db->setVisible (!mshv && !F::yielded (db));
+      audio->setVisible (mshv && !F::yielded (audio));
     }
 
     void showAt (int width)
@@ -282,6 +307,7 @@ private Q_SLOTS:
     b.showAt (750);
     QVERIFY (b.cat->isHidden ());
     b.showAt (1366);
+    b.showView ();
     QCOMPARE (b.fit->last ().step, 0);
     QVERIFY (!b.cat->isHidden ());
     QVERIFY (!nbm::compactbar::Fitter::yielded (b.level));
@@ -290,7 +316,9 @@ private Q_SLOTS:
     QVERIFY (!b.grid->isHidden () && !b.wp->isHidden ());
   }
 
-  void mshvKeepsEverything ()
+  // allow falso (fascia fuori dalle viste compatta e MSHV; fino alla 1.7.2 anche nella MSHV): niente cede oltre a
+  // spazi e scritta
+  void notAllowedKeepsEverything ()
   {
     Bar b {german, true};
     b.allow = false;
@@ -299,6 +327,126 @@ private Q_SLOTS:
     QVERIFY (!nbm::compactbar::Fitter::yielded (b.level));
     QVERIFY (b.fit->last ().shortText);
     QVERIFY (!b.fit->small () && !b.grid->isHidden () && !b.wp->isHidden ());
+  }
+
+  // voce 172: la MSHV com'era (allow falso) in tedesco a 960 px taglia la frequenza
+  void mshvOldCutsFrequency ()
+  {
+    Bar b {german, true, true};
+    b.allow = false;
+    b.showAt (960);
+    QVERIFY2 (!b.cut ().isEmpty (), qPrintable (QStringLiteral ("atteso il difetto, riga voluta %1 px").arg (b.l->sizeHint ().width ())));
+  }
+
+  void mshvFits_data ()
+  {
+    QTest::addColumn<QString> ("lang");
+    QTest::addColumn<int> ("width");
+    for (auto const* lang : {"it", "de", "en", "fr", "ru"})
+      for (int width : {960, 1366})
+        QTest::newRow (qPrintable (QStringLiteral ("%1-%2").arg (QLatin1String (lang)).arg (width))) << QString::fromLatin1 (lang) << width;
+  }
+  void mshvFits ()
+  {
+    QFETCH (QString, lang);
+    QFETCH (int, width);
+    Lang const& lg = lang == QLatin1String ("de") ? german : lang == QLatin1String ("en") ? english
+        : lang == QLatin1String ("fr") ? french : lang == QLatin1String ("ru") ? russian : italian;
+    Bar b {lg, true, true};
+    b.showAt (width);
+    b.showView ();
+    b.showAt (width);
+    auto const p = b.fit->last ();
+    qInfo ("MSHV %s %d px: scalino %d, voluta %d px, frequenza %d/%d px", qPrintable (lang), width, p.step, p.need,
+           b.freq->width (), b.freq->sizeHint ().width ());
+    QVERIFY2 (b.cut ().isEmpty (), qPrintable (QStringLiteral ("scalino %1, voluta %2 px su %3: %4").arg (p.step).arg (p.need).arg (b.w.width ())
+                                               .arg (b.cut ().join (QStringLiteral (", ")))));
+    QVERIFY (b.freq->width () >= b.freq->sizeHint ().width ());
+    QVERIFY (b.level->isHidden () && b.db->isHidden ());
+    QVERIFY (!nbm::compactbar::Fitter::yielded (b.level));   // la barretta non c'e' nella MSHV: non cede e non conta
+    if (width >= 1366)
+      {
+        QCOMPARE (p.step, 0);
+        QVERIFY (!b.cat->isHidden () && !b.audio->isHidden ());
+      }
+    QVERIFY (!b.audio->isHidden () || b.cat->isHidden ());   // «● NN dB» non cede prima di «nessuna radio»
+    QCOMPARE (nbm::compactbar::Fitter::yielded (b.audio), b.audio->isHidden ());
+    b.fit->fit ();
+    QCOMPARE (b.fit->last ().step, p.step);
+  }
+
+  // voce 172: compatta stretta (barretta ceduta) -> MSHV larga -> compatta: i segni non restano nella vista sbagliata
+  void switchViews ()
+  {
+    Bar b {german, true};
+    b.showAt (750);
+    QVERIFY (nbm::compactbar::Fitter::yielded (b.level));
+    b.mshv = true;
+    b.showView ();
+    b.showAt (1366);
+    b.showView ();
+    QCOMPARE (b.fit->last ().step, 0);
+    QVERIFY (!nbm::compactbar::Fitter::yielded (b.level) && !nbm::compactbar::Fitter::yielded (b.db));
+    QVERIFY (b.level->isHidden () && !b.audio->isHidden () && !b.cat->isHidden ());
+    b.showAt (750);
+    b.showView ();
+    QVERIFY (b.audio->isHidden () && nbm::compactbar::Fitter::yielded (b.audio));
+    QVERIFY (b.cut ().isEmpty ());
+    b.mshv = false;
+    b.showView ();
+    b.showAt (1366);
+    b.showView ();
+    QVERIFY (!nbm::compactbar::Fitter::yielded (b.audio));
+    QVERIFY (b.audio->isHidden () && !b.level->isHidden () && !b.db->isHidden ());
+  }
+
+  // voce 172 (revisione): compatta a 750 (barretta e dB ceduti) -> MSHV a 960 senza passare dal largo, e MSHV a 750
+  // («● NN dB» ceduto) -> compatta a 750: stessa scelta di una fascia fresca con la stessa storia di larghezze. Senza
+  // Parts::inView i segni dell'altra vista gonfiavano il conto e cedeva un pezzo in piu'
+  void switchNarrow_data ()
+  {
+    QTest::addColumn<QString> ("lang");
+    QTest::newRow ("it") << QStringLiteral ("it");
+    QTest::newRow ("de") << QStringLiteral ("de");
+  }
+  void switchNarrow ()
+  {
+    QFETCH (QString, lang);
+    Lang const& lg = langOf (lang);
+    using F = nbm::compactbar::Fitter;
+    auto settle = [] (Bar& x, int width) {x.showAt (width); x.showView (); x.showAt (width);};
+    // compatta -> MSHV
+    Bar fresh {lg, true, true};
+    settle (fresh, 750);
+    settle (fresh, 960);
+    Bar b {lg, true};
+    settle (b, 750);
+    if (lang == QLatin1String ("de")) QVERIFY (F::yielded (b.level));   // in tedesco a 750 la barretta cede (switchViews)
+    b.mshv = true;
+    b.fit->fit ();      // come nbmRefreshCompactBar: il fit gira prima che la vista sistemi chi si vede
+    b.showView ();
+    settle (b, 960);
+    qInfo ("compatta 750 -> MSHV 960 %s: scalino %d (fresca %d)", qPrintable (lang), b.fit->last ().step, fresh.fit->last ().step);
+    QCOMPARE (b.fit->last ().step, fresh.fit->last ().step);
+    QCOMPARE (b.audio->isHidden (), fresh.audio->isHidden ());
+    QCOMPARE (b.cat->isHidden (), fresh.cat->isHidden ());
+    QVERIFY (!F::yielded (b.level) && !F::yielded (b.db));
+    QVERIFY (b.cut ().isEmpty ());
+    // MSHV -> compatta
+    Bar m {lg, true, true};
+    settle (m, 750);
+    qInfo ("MSHV 750 %s: «● NN dB» ceduto %d", qPrintable (lang), int (F::yielded (m.audio)));
+    Bar c {lg, true};
+    settle (c, 750);
+    m.mshv = false;
+    m.fit->fit ();
+    m.showView ();
+    settle (m, 750);
+    qInfo ("MSHV 750 -> compatta 750 %s: scalino %d (fresca %d)", qPrintable (lang), m.fit->last ().step, c.fit->last ().step);
+    QCOMPARE (m.fit->last ().step, c.fit->last ().step);
+    QCOMPARE (m.level->isHidden (), c.level->isHidden ());
+    QCOMPARE (m.cat->isHidden (), c.cat->isHidden ());
+    QVERIFY (!F::yielded (m.audio) && m.audio->isHidden ());
   }
 
 private:
