@@ -32,7 +32,7 @@ namespace nbm
       priority_->setToolTip (tr ("<html><head/><body><p>NBMODES and the decoder run at «above normal» priority, the late "
                                  "decoding phase at «below normal». On an old PC an antivirus scan or a browser no "
                                  "longer makes the decodes arrive late.</p><p>Off: everything at normal priority, as "
-                                 "before.</p></body></html>"));
+                                 "before.</p><p>On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.</p></body></html>"));
       l->addWidget (priority_);
       v->addWidget (g);
     }

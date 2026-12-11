@@ -33346,8 +33346,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES e il decoder girano a priorità «superiore al normale», la fase tardiva a «inferiore al normale». Su un PC vecchio una scansione dell&apos;antivirus o il browser non fanno più arrivare tardi le decodifiche.&lt;/p&gt;&lt;p&gt;Spento: tutto a priorità normale, come prima.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES e il decoder girano a priorità «superiore al normale», la fase tardiva a «inferiore al normale». Su un PC vecchio una scansione dell&apos;antivirus o il browser non fanno più arrivare tardi le decodifiche.&lt;/p&gt;&lt;p&gt;Spento: tutto a priorità normale, come prima.&lt;/p&gt;&lt;p&gt;Su un PC con 2 core o meno sale solo NBMODES: i decoder restano a priorità normale, così i programmi CAT non restano senza CPU.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>

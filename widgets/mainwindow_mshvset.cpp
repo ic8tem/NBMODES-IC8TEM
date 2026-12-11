@@ -71,7 +71,24 @@ namespace
           }
         auto const tmp = dest.absoluteFilePath (fi.fileName () + ".tmp");
         QFile::remove (tmp);
-        if (!QFile::copy (src, tmp)) continue;   // CopyFile tiene l'ora del file: serve a copyDecision
+        // IC8TEM-Claude (11/12, revisione 1.9.0): copia a blocchi con QFile e non QFile::copy: su Windows CopyFile apre
+        // l'ADIF senza lasciare scrivere gli altri, e un QSO registrato durante la copia (ora in un altro thread) non
+        // entrerebbe nel log. QFile apre in condivisione; l'ora del file si rimette a mano per copyDecision
+        {
+          QFile in {src};
+          QFile out {tmp};
+          if (!in.open (QIODevice::ReadOnly) || !out.open (QIODevice::WriteOnly)) continue;
+          bool ok = true;
+          while (ok && !in.atEnd ())
+            {
+              auto const chunk = in.read (1 << 20);
+              ok = !chunk.isEmpty () && out.write (chunk) == chunk.size ();
+            }
+          out.close ();
+          if (!ok) {QFile::remove (tmp); continue;}
+          QFile t {tmp};
+          if (t.open (QIODevice::ReadWrite)) t.setFileTime (fi.lastModified (), QFileDevice::FileModificationTime);
+        }
         QFile::remove (out);
         if (QFile::rename (tmp, out)) ++r.copied;
       }
@@ -211,6 +228,11 @@ void MainWindow::nbmMshvSetSetup ()
       });
     insertAfter (logMenu, open, crash);
   }
+  // IC8TEM-Claude (11/12, revisione 1.9.0): al cambio di configurazione MainWindow si ricrea: niente copia o rinvio
+  // rimasti «in corso» dalla finestra vecchia, e le macro MS della configurazione nuova si rileggono
+  nbmLogCopyBusy = false;
+  nbmLogCopyRetry = false;
+  nbm::fsk441::invalidateMacrosCache ();
   m_nbmLogCopyTimer = new QTimer {this};
   m_nbmLogCopyTimer->setInterval (3600 * 1000);
   connect (m_nbmLogCopyTimer, &QTimer::timeout, this, &MainWindow::nbmLogDailyCopy);
