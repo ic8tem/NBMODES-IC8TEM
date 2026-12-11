@@ -252,12 +252,15 @@ namespace nbm
     // Se l'aggancio e' gia' armato su un ALTRO nominativo resta il solo stop: non si toglie all'operatore la sua attesa.
     // Revisione 11/12: resta il solo stop anche con Caccia W&P+, Multi Answer o Fox/Hound (blocked): li' l'aggancio non
     // scatta mai e l'attesa sarebbe rimasta armata per ore, pronta a chiamare un DX vecchio a Caccia spenta.
-    enum class NotHeardAction {Stop, Wait};
+    // Revisione di rel1100: se l'aggancio e' gia' armato sullo STESSO nominativo (KeepArm) non lo si riarma: un aggancio
+    // messo a mano dall'operatore (tasto destro) sarebbe diventato un'attesa automatica, con i limiti qui sotto (3
+    // richiami, chiusa se cambia nominativo), e un riarmo azzererebbe anche il conto dei richiami. Resta com'e'.
+    enum class NotHeardAction {Stop, Wait, KeepArm};
 
     inline NotHeardAction notHeardAction (bool thenWait, bool blocked, bool callArmArmed, bool callArmSameCall)
     {
       if (!thenWait || blocked) return NotHeardAction::Stop;
-      if (callArmArmed && !callArmSameCall) return NotHeardAction::Stop;
+      if (callArmArmed) return callArmSameCall ? NotHeardAction::KeepArm : NotHeardAction::Stop;
       return NotHeardAction::Wait;
     }
 

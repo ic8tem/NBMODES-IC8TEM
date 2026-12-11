@@ -9286,6 +9286,43 @@ void MainWindow::readFromStdout()                             //readFromStdout
             // voce 89: la classificazione di sopra vale anche per «CQ: DXCC+Dist» se riga, modo e banda coincidono
             bool const same = decodeContext.mode == m_mode && decodeContext.band == nominalRxBand ()
               && decodedtext0.string () == decodedtext.string ();
+            // IC8TEM-Claude (11/12, revisione del manuale W&P, voce 340): le righe «Ignora» della finestra Filtri
+            // (lavorate prima sulla banda = contrario di Risp. B4, lavorate oggi, ignorati) valgono anche qui, come in
+            // MSK144: prima «ignored» restava falso e il W&P chiamava i gia' lavorati. Regola in nbm::wp::ignoredForAutoAnswer.
+            // revisione: solo per le righe che la risposta automatica puo' scegliere (CQ o dirette a me) e con W&P
+            // armato o TX accesa, cosi' sui PC lenti niente ricerche in wsjtx.log per ogni riga del periodo
+            if ((ui->actionIgnoreB4->isChecked () || ui->actionIgnoreToday->isChecked () || ui->actionIgnoreIgnored->isChecked ())
+                && (pounce || m_auto)
+                && (text.contains (" CQ ") || isDirectAutoRespondCandidate (decodedtext0, m_config.my_callsign ())))
+              {
+                QString deCall, deGrid;
+                decodedtext0.deCallAndGrid (/*out*/deCall, deGrid);
+                nbm::wp::IgnoreFacts ig;
+                ig.ignoreIgnored = ui->actionIgnoreIgnored->isChecked ();
+                ig.inIgnoreList = ig.ignoreIgnored && !deCall.isEmpty () && nbm_ignore_has (ignoreList, deCall);
+                ig.ignoreToday = ui->actionIgnoreToday->isChecked ();
+                if (ig.ignoreToday && !deCall.isEmpty ())
+                  {
+                    auto const workedOn = [&] (QDate const& date) {
+                      return txLog.contains (QRegularExpression {date.toString ("yyyy-MM-dd")
+                                                                  + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9],"
+                                                                  + QRegularExpression::escape (deCall) + ","});
+                    };
+                    auto const today = QDateTime::currentDateTimeUtc ().date ();
+                    ig.workedToday = workedOn (today) || (m_config.twoDays () && workedOn (today.addDays (-1)));
+                  }
+                ig.ignoreB4 = ui->actionIgnoreB4->isChecked ();
+                ig.workedOnBand = same && classification.workedOnBand && classification.workedOnBand->call;
+                if (ig.ignoreB4 && !same && !deCall.isEmpty ())
+                  {
+                    auto const facts = classifyDecode (decodedtext0, m_mode, nominalRxBand (), m_logBook);
+                    ig.workedOnBand = facts.workedOnBand && facts.workedOnBand->call;
+                  }
+                ig.armedOrTx = pounce || m_auto;
+                ig.answerAll = nbmAnswerAllCaller (decodedtext0);
+                ig.bypass = ui->cbBypass->isChecked ();
+                ignored = nbm::wp::ignoredForAutoAnswer (ig);
+              }
             updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
                                 decodeContext.diskData, same ? &classification : nullptr);
           }
@@ -10489,12 +10526,23 @@ void MainWindow::guiUpdate()
                                                               armBlocked, m_nbmCallArm.armed (),
                                                               nbm::CallArm::sameCall (dxField, m_nbmCallArm.call ()));
             bool const wait = action == nbm::jtdxseq::NotHeardAction::Wait;
+            bool const keep = action == nbm::jtdxseq::NotHeardAction::KeepArm;
             LOG_INFO ("TX: " << hc.dx.toStdString () << " non decodificato per " << hc.maxPeriods
                       << " periodi di fila: TX fermata (voce 250, DX non decodificato)");
-            QTimer::singleShot (0, this, [this, wait, dxField] {
+            QTimer::singleShot (0, this, [this, wait, keep, dxField] {
                 requestTxStop (TxEvidence::TxStopReason::Watchdog);
                 if (m_auto) auto_tx_mode (false);
-                if (!wait) return;
+                if (!wait && !keep) return;
+                // revisione di rel1100: aggancio gia' armato su di lui (a mano o dalla voce 250): resta com'e', senza
+                // riarmo (niente limiti della voce 250 su un aggancio dell'operatore, conto dei richiami intatto)
+                if (m_nbmCallArm.armed () && nbm::CallArm::sameCall (dxField, m_nbmCallArm.call ()))
+                  {
+                    LOG_INFO ("AGGANCIO: gia' armato su " << m_nbmCallArm.call ().toStdString ()
+                              << (m_nbmCallArmAuto ? " (dalla voce 250)" : " (dall'operatore)") << ", resta com'e'");
+                    nbmCallArmDecorate ();
+                    return;
+                  }
+                if (keep) return;   // nel frattempo disarmato (Halt, tasto destro): niente attesa nuova
                 if (m_nbmCallArm.arm (dxField))
                   {
                     m_nbmCallArmAuto = true;

@@ -159,5 +159,32 @@ namespace nbm
       for (auto * a : actions)
         if (a && !menu->actions ().contains (a)) menu->addAction (a);
     }
+
+    // IC8TEM-Claude (11/12, revisione del manuale W&P, voce 340, girata da IK0NHT/IC8TEM): in FT8/FT4 (e negli altri
+    // modi a periodi) le righe «Ignora» della finestra Filtri non toccavano la risposta automatica: «ignored» si
+    // azzerava a ogni riga e solo il percorso MSK144 lo rimetteva vero. Cosi' «Ignora le stazioni lavorate prima sulla
+    // banda» (e il pulsante Risp. B4 della vista JTDX, il suo contrario) in FT8 non cambiava nulla e il W&P chiamava
+    // i gia' lavorati. Qui la stessa regola del percorso MSK144 (e della Best S+P), scritta una volta per provarla.
+    struct IgnoreFacts
+    {
+      bool ignoreIgnored {false};   // Ignora gli ignorati (actionIgnoreIgnored)
+      bool inIgnoreList {false};    // il mittente e' nell'elenco degli ignorati
+      bool ignoreToday {false};     // Ignora i lavorati oggi (actionIgnoreToday)
+      bool workedToday {false};     // a log oggi (o ieri, con «due giorni»)
+      bool ignoreB4 {false};        // Ignora le stazioni lavorate prima sulla banda (actionIgnoreB4)
+      bool workedOnBand {false};    // nominativo gia' lavorato su questa banda (e modo)
+      bool armedOrTx {false};       // W&P armato o Abilita TX accesa (come in WSJT-X: solo allora vale «B4»)
+      bool answerAll {false};       // voce 133: «rispondi a tutti» per chi risponde al mio CQ
+      bool bypass {false};          // casella «Bypass» dei filtri
+    };
+
+    // vero = la riga non va scelta dalla risposta automatica (W&P, «CQ:» quando chiamo CQ)
+    inline bool ignoredForAutoAnswer (IgnoreFacts const& f)
+    {
+      if (f.ignoreIgnored && f.inIgnoreList) return true;
+      if (f.answerAll) return false;
+      if (f.ignoreToday && f.workedToday) return true;
+      return f.ignoreB4 && f.armedOrTx && !f.bypass && f.workedOnBand;
+    }
   }
 }
