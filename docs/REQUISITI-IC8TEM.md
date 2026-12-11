@@ -1041,3 +1041,8 @@ Brevi, FATTE il 11/12 (voce 174 = ex 143, ramo `v174-airscatter-thread`), resto 
 - aerei nuovi durante il calcolo: il lotto vecchio si scarta; KST chiusa o Airscatter spento: il calcolo si ferma; chiusura del programma col calcolo in corso: niente chiamate dopo;
 - finestre identiche a prima (stessa funzione, stessi dati).
 Prova: test_nbm_aircraft_async (sameAsInline, guiDoesNotCompute, oneBatchAtATime, newRoundDuringBatch, cancelWhileRunning, destroyWhileRunning, destroyBeforeStart), solo dati finti; collaudo con la KST vera a 144 MHz: IC8TEM.
+Brevi, FATTE l'11/12 (voce 182 = voce 139 del piano, ramo `v182-ms-etichetta-periodo`), dalla voce 93 («in tratti senza TX il WAV prende il nome del periodo DOPO: l'audio del periodo 161630 del log è nel file 161700»):
+- il nome del WAV MSK144 è giusto: l'ora di scrittura nei WAV (ICRD) è la fine del periodo del nome, i confini dei file coincidono con le TX di IK8IUQ, `nbm_msk144_bench` lo trova in tutti i WAV :00 (161700-162300) e in nessun :30, e le sue decodifiche dal vivo nel registro cadono solo nei secondi :00-:29;
+- sbagliata era l'etichetta delle righe della decodifica automatica di fine periodo del display MS (righe del periodo nuovo con l'ora del vecchio): è il guasto già corretto dalla voce 96 (`40963d21f`, `mskrtd` con lock comune fra clic e tempo reale), che non era nella 1.6.0 del tester;
+- ritocco: il nome del WAV si calcola con l'orologio corretto (voce 2) come i periodi del Detector, non con quello grezzo del PC (con T/R 5 s e PC indietro di oltre ~1,6 s il nome era del periodo prima; T/R 10-30 s erano giusti).
+Prova: test_nbm_ping_wav (wav_name_*), test_mskrtd_threads (ctest -R 'ping_wav|msk').

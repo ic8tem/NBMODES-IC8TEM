@@ -3840,11 +3840,9 @@ void MainWindow::fastSink(qint64 frames)
 
   if(decodeNow or m_bFastDone) {
     if(!m_diskData and (m_saveAll or m_saveDecoded)) {
-      QDateTime now {QDateTime::currentDateTimeUtc()};
-      int n=fmod(double(now.time().second()),m_TRperiod);
-      if(n<(m_TRperiod/2)) n=n+m_TRperiod;
-      auto const& period_start = now.addSecs (-n);
-      m_fnameWE = m_config.save_directory ().absoluteFilePath (period_start.toString ("yyMMdd_hhmmss"));
+      // IC8TEM-Claude (11/12, voce 182): nome dall'orologio corretto (voce 2), lo stesso del Detector e di nutc0;
+      // prima era QDateTime::currentDateTimeUtc () e con T/R 5 s e PC indietro di oltre ~1,6 s il nome era del periodo prima
+      m_fnameWE = m_config.save_directory ().absoluteFilePath (nbm::wavPeriodName (nbm::clockfix::nowMs (), m_TRperiod));
       // IC8TEM-Claude (6/12, voce 9a, IC8TEM: «solo i ping decodificati, uno spezzone corto per decodifica»):
       // in MSK144 con «Salva le decodificate» un WAV breve per ogni ping decodificato, non l'intero periodo.
       // «Salva tutto» e Alt+V salvano ancora il periodo intero.
