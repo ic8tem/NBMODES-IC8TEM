@@ -4762,6 +4762,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                         << " (con tutto " << (fit ? fit->widths ().full : -1) << "), scalino " << (fit ? fit->last ().step : -1)
                         << ", nessuna radio " << (m_nbmMock->compactCat && !m_nbmMock->compactCat->isHidden () ? "si'" : "no")
                         << ", livello " << (m_nbmMock->compactLevel && !m_nbmMock->compactLevel->isHidden () ? "si'" : "no")
+                        << (m_nbmMock->mshvView ? (m_nbmMock->compactAudio && !m_nbmMock->compactAudio->isHidden () ? " (MSHV dB si')" : " (MSHV dB no)") : "")
                         << ", frequenza " << (m_nbmMock->compactFreq ? m_nbmMock->compactFreq->width () : -1) << "/"
                         << (m_nbmMock->compactFreq ? m_nbmMock->compactFreq->sizeHint ().width () : -1)
                         << ", finestra " << width () << " (minimo " << minimumWidth () << "/" << minimumSizeHint ().width ()
@@ -6198,8 +6199,8 @@ void MainWindow::nbmBuildCompact ()
   mk.compactAudio = info (tr ("Audio level"));
   mk.compactCat = info (tr ("CAT"));
   // IC8TEM-Claude (10/12, voce 104: G19 in 750 px, in tedesco la frequenza tagliata a 960 px): se la riga non ci sta
-  // cedono, in quest'ordine, gli spazi, la scritta di Locatori e DXCC, «nessuna radio» e il livello. Gli ultimi due
-  // solo nella vista compatta: la disposizione MSHV usa la stessa fascia ma resta com'era (voce 95)
+  // cedono, in quest'ordine, gli spazi, la scritta di Locatori e DXCC, «nessuna radio» e il livello. Dalla voce 172
+  // anche nella vista MSHV (prima li' cedevano solo spazi e scritta)
   if (mk.compactGrid)
     {
       nbm::compactbar::Parts parts;
@@ -6207,7 +6208,7 @@ void MainWindow::nbmBuildCompact ()
       parts.gridFull = mk.compactGrid->text ();
       parts.gridShort = tr ("DXCC…");
       parts.cat = mk.compactCat;
-      parts.level = {mk.compactLevel.data (), mk.compactLevelDb.data ()};
+      parts.level = {mk.compactLevel.data (), mk.compactLevelDb.data (), mk.compactAudio.data ()};
       parts.digits = {mk.compactFreq.data (), mk.compactClock.data ()};
       parts.bigPt = 18;
       parts.smallPt = 14;
@@ -6218,7 +6219,17 @@ void MainWindow::nbmBuildCompact ()
         };
       parts.wp = mk.compactWp;
       parts.wpHiddenProperty = nbm::wp::viewHiddenProperty;   // voce 99: la sincronizzazione di W&P non lo rimette
-      parts.allow = [this] {return m_nbmMock && m_nbmMock->compactView;};
+      // IC8TEM-Claude (11/12, voce 172: vista MSHV in tedesco a 960 px, frequenza tagliata «144,174»): gli scalini
+      // valgono anche nella MSHV, che usa questa fascia. Li' il livello e' «● NN dB» (compactAudio), nella compatta la
+      // barretta con i dB: inView dice al Fitter quale dei due c'e', cosi' non conta ne' lascia segnato quello dell'altra vista
+      parts.allow = [this] {return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->mshvView);};
+      parts.inView = [this] (QWidget const * x) {
+          if (!m_nbmMock) return true;
+          bool const mshv = m_nbmMock->mshvView && !m_nbmMock->compactView;
+          if (x == m_nbmMock->compactAudio.data ()) return mshv;
+          if (x == m_nbmMock->compactLevel.data () || x == m_nbmMock->compactLevelDb.data ()) return !mshv;
+          return true;
+        };
       parts.changed = [this] {QTimer::singleShot (0, this, [this] {nbmWaitPounceSync (); nbmRefreshCompactBar ();});};
       mk.compactBarFit = new nbm::compactbar::Fitter {bar, l, parts};
     }
@@ -8272,7 +8283,13 @@ void MainWindow::nbmRefreshCompactBar ()
       set (mk.compactAudio, end > 0 ? t.left (end + 4) : t);
       if (mk.compactAudio) mk.compactAudio->setToolTip (tr ("Audio level") + QStringLiteral (": ") + QTextDocumentFragment::fromHtml (t).toPlainText ());
     }
-  if (mk.statusCat && !mk.compactView) set (mk.compactCat, mk.statusCat->text ());   // voce 60: nella compatta «● CAT <porta>» (sotto)
+  // voce 60: nella compatta «● CAT <porta>» (sotto). IC8TEM-Claude (11/12, voce 172, revisione): nella MSHV la scritta
+  // puo' cedere il posto alla frequenza: lo stato della radio resta nel suggerimento, come nella compatta
+  if (mk.statusCat && !mk.compactView && mk.compactCat && mk.compactCat->text () != mk.statusCat->text ())
+    {
+      mk.compactCat->setText (mk.statusCat->text ());
+      mk.compactCat->setToolTip (QTextDocumentFragment::fromHtml (mk.statusCat->text ()).toPlainText ());
+    }
   nbmFillCompactCombos (false);
   // IC8TEM-Claude (8/12, voce 60, G19): nella vista compatta titolo con istanza, banda e modo; nome dell'istanza solo nel
   // titolo; livello a barretta accanto a Filtri; «● CAT <porta>»; prossimo Tx evidenziato; fascia in basso
@@ -8363,7 +8380,9 @@ void MainWindow::nbmRefreshCompactBar ()
   else if (mk.mshvView)
     {
       if (mk.compactInst && mk.compactInst->isHidden ()) mk.compactInst->show ();
-      if (mk.compactAudio && mk.compactAudio->isHidden ()) mk.compactAudio->show ();
+      // voce 172: «● NN dB» puo' aver ceduto il posto alla frequenza (scalino 4 di NbmCompactBarFit)
+      bool const audioYield = nbm::compactbar::Fitter::yielded (mk.compactAudio);
+      if (mk.compactAudio && mk.compactAudio->isHidden () != audioYield) mk.compactAudio->setVisible (!audioYield);
       if (mk.compactLevel && !mk.compactLevel->isHidden ()) mk.compactLevel->hide ();
       if (mk.compactLevelDb && !mk.compactLevelDb->isHidden ()) mk.compactLevelDb->hide ();
       if (mk.statusCat) set (mk.compactCat, mk.statusCat->text ());
