@@ -107,6 +107,7 @@
 #include "PerformanceTrace.hpp"
 #include "revision_utils.hpp"
 #include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
+#include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmRotator.hpp"
@@ -2207,8 +2208,21 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_nbmHideTelemetry = make (tr ("Hide telemetry messages"),
                                  tr ("FT8: hides telemetry messages (a single hexadecimal word)."),
                                  "NBM/HideTelemetry");
+      // IC8TEM-Claude (11/12, voce 252, IC8TEM: «da 250 a 255»): altri tre filtri di JTDX 2.2.160 rc9, tutti i modi
+      m_nbmHideHashCall = make (tr ("Hide messages with unknown callsign <...>"),
+                                tr ("Hides messages with a callsign that could not be resolved (<...>): you cannot answer them. Messages with your callsign always stay visible."),
+                                "NBM/HideHashCall");
+      m_nbmHideUnknownDxcc = make (tr ("Hide unknown DXCC"),
+                                   tr ("Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible."),
+                                   "NBM/HideUnknownDxcc");
+      m_nbmOnlyCqEnds = make (tr ("Show only CQ, RR73 and 73"),
+                              tr ("Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything."),
+                              "NBM/OnlyCqEnds");
       if (auto * m = menu_of (m_nbmHideNonLotw))
         {
+          insert_after (m, m_nbmHideNonLotw, m_nbmOnlyCqEnds);
+          insert_after (m, m_nbmHideNonLotw, m_nbmHideUnknownDxcc);
+          insert_after (m, m_nbmHideNonLotw, m_nbmHideHashCall);
           insert_after (m, m_nbmHideNonLotw, m_nbmHideTelemetry);
           insert_after (m, m_nbmHideNonLotw, m_nbmHideContest);
           insert_after (m, m_nbmHideNonLotw, m_nbmHideFreeText);
@@ -4434,6 +4448,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
       if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
       if (lateForMyQso) nbmRepeatNoteDecode (decodedtext.message ());   // risposta del DX: ripetizioni da capo
+      nbmJtdxSeqNoteDecode (decodedtext.message ());   // voci 250-251: anche le righe tardive dicono che il DX e' vivo
       // IC8TEM-Claude (4/12, IC8TEM: «ok», passare alla MA quello che trova la fase tardiva). La riga del periodo che la
       // MA ha appena elaborato vale in pieno; 6/12 (IC8TEM: «le decodifiche lente puoi inserirle in coda sempre»): quella
       // di un periodo gia' superato (fonte lenta) va solo in coda, senza cambiare il periodo della MA (prima si scartava)
@@ -4845,6 +4860,39 @@ void MainWindow::nbmRepeatNoteDecode (QString const& message)
   if (w.size () > 1 && Radio::base_callsign (QString {w.value (0)}.remove ('<').remove ('>')) == Radio::base_callsign (m_config.my_callsign ())
       && Radio::base_callsign (QString {w.value (1)}.remove ('<').remove ('>')) == dx)
     nbmRepeatReset ();
+}
+
+// IC8TEM-Claude (11/12, voci 250-251): ogni riga decodificata (normale o tardiva) aggiorna «DX vivo» e «DX occupato»
+void MainWindow::nbmJtdxSeqNoteDecode (QString const& message)
+{
+  auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+  qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  nbm::jtdxseq::noteDecode (m_nbmDxHeard, message, dx, +baseOf, nowMs);
+  bool const wasBusy = !m_nbmDxBusy.dx.isEmpty ();
+  nbm::jtdxseq::noteBusy (m_nbmDxBusy, message, dx, Radio::base_callsign (m_config.my_callsign ()), +baseOf, nowMs);
+  if (wasBusy && m_nbmDxBusy.dx.isEmpty () && m_auto && (m_ntx == 1 || m_ntx == 2)
+      && m_settings->value ("NBM/HoldWhenDxBusy", true).toBool () && !m_nbmMaOn)
+    LOG_INFO ("TX: " << dx.toStdString () << " ha finito con l'altra stazione o mi ha risposto: riprendo (voce 251)");
+}
+
+// IC8TEM-Claude (11/12, voce 251, JTDX StrictDirectionalCQ): CQ direzionale non per me? (NBM/StrictDirectedCq, acceso)
+bool MainWindow::nbmDirectedCqNotForMe (QString const& message)
+{
+  if (!m_settings->value ("NBM/StrictDirectedCq", true).toBool ()) return false;
+  auto const w = message.simplified ().split (' ', Qt::SkipEmptyParts);
+  if (w.size () < 3 || w[0] != QLatin1String ("CQ")) return false;
+  auto const& cty = *m_logBook.countries ();
+  auto const known = [] (AD1CCty::Continent c) {   // «UN» = non si sa: la regola non blocca
+      return c == AD1CCty::Continent::UN ? QString {} : QString {AD1CCty::continent (c)};
+    };
+  QString const mine = known (cty.lookup (m_config.my_callsign ()).continent);
+  auto const from = nbm::jtdxseq::sender (message);
+  QString const his = from.isEmpty () ? QString {} : known (cty.lookup (from).continent);
+  bool const skip = nbm::jtdxseq::directedCqNotForMe (message, mine, his);
+  if (skip) LOG_INFO ("W&P: \"" << message.simplified ().toStdString () << "\" e' un CQ direzionale non per me ("
+                      << mine.toStdString () << "): non rispondo (voce 251)");
+  return skip;
 }
 
 void MainWindow::auto_tx_mode (bool state)
@@ -6821,6 +6869,27 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !ui->cbRxAll->isChecked() and
      !m_config.superFox()) dec_data.params.nfb=1000;
   if(m_mode=="FT8" and SpecOp::FOX == m_specOp ) dec_data.params.nfqso=200;
+  // IC8TEM-Claude (11/12, voce 253, JTDX «Use Rig Rx bw info»): FT8/FT4 solo dentro il filtro RX letto dal CAT
+  if ((m_mode == "FT8" || m_mode == "FT4") && SpecOp::NONE == m_specOp && !m_diskData
+      && m_settings->value ("NBM/UseRigRxBw", false).toBool ())
+    {
+      int nfa = dec_data.params.nfa;
+      int nfb = dec_data.params.nfb;
+      int const low = nbm::rigpassband::lowHz;
+      int const high = nbm::rigpassband::highHz;
+      nbm::rigpassband::clamp (nfa, nfb, low, high);
+      if (nfa != dec_data.params.nfa || nfb != dec_data.params.nfb)
+        {
+          static int lastLow {-1}, lastHigh {-1};
+          if (low != lastLow || high != lastHigh)
+            LOG_INFO ("Decodifica dentro il filtro RX della radio " << low << "-" << high << " Hz: " << nfa << "-" << nfb
+                      << " Hz invece di " << dec_data.params.nfa << "-" << dec_data.params.nfb << " (voce 253)");
+          lastLow = low;
+          lastHigh = high;
+          dec_data.params.nfa = nfa;
+          dec_data.params.nfb = nfb;
+        }
+    }
   dec_data.params.b_even_seq=(dec_data.params.nutc%10)==0;
   dec_data.params.b_superfox=(m_config.superFox() and (SpecOp::FOX == m_specOp or SpecOp::HOUND == m_specOp));
   if(dec_data.params.b_superfox and dec_data.params.b_even_seq and m_ihsym<50) return;
@@ -8981,6 +9050,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       bool const bDisplayRight = routingDecision.displayRight;
       bool const for_us = routingDecision.forUs;
       nbmRepeatNoteDecode (decodedtext.message ());   // il DX mi ha risposto: le ripetizioni ripartono da capo
+      nbmJtdxSeqNoteDecode (decodedtext.message ());  // voci 250-251: il DX e' vivo? sta lavorando un altro?
 
       // Reply also to averaged messages that are only displayed in the right window
       if(m_bCallingCQ && !m_bAutoReply && for_us && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
@@ -9384,6 +9454,26 @@ void MainWindow::guiUpdate()
     }
   }
   if(m_tune) m_bTxTime=true;                 //"Tune" takes precedence
+  // IC8TEM-Claude (11/12, voce 251, IC8TEM: «da 250 a 255», JTDX rc4 «Halt/Resume TX»): mentre chiamo il DX (Tx1/Tx2)
+  // e lui sta lavorando un'altra stazione, questo periodo non trasmetto; Abilita TX resta acceso e riprendo quando lui
+  // chiude (RR73/73/CQ) o dopo 4 periodi senza sentirlo con l'altro. Acceso di serie (NBM/HoldWhenDxBusy).
+  if (!m_tune && g_iptt == 0 && m_bTxTime && m_auto)
+    {
+      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+      bool const autoSeqOn = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
+      if (nbm::jtdxseq::holdTx (m_nbmDxBusy, m_settings->value ("NBM/HoldWhenDxBusy", true).toBool (),
+                                Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ()), m_ntx, m_auto,
+                                autoSeqOn, m_nbmMaOn, SpecOp::NONE != m_specOp, m_mode, nowMs, m_TRperiod))
+        {
+          m_bTxTime = false;
+          if (nowMs - m_nbmDxBusyLoggedMs > qint64 (1000.0 * m_TRperiod))
+            {
+              m_nbmDxBusyLoggedMs = nowMs;
+              LOG_INFO ("TX: pausa, " << m_nbmDxBusy.dx.toStdString () << " sta lavorando "
+                        << m_nbmDxBusy.other.toStdString () << " (voce 251, riprendo quando chiude)");
+            }
+        }
+    }
 
   bool const nominalTransmitPeriod = m_txFirst ? t2p < m_TRperiod : t2p >= m_TRperiod;
   auto const periodStart = qt_truncate_date_time_to(nowUtc, qRound(m_TRperiod * 1000.0));
@@ -10026,6 +10116,34 @@ void MainWindow::guiUpdate()
           nbmBackToCq = true;
         }
     }
+    // IC8TEM-Claude (11/12, voce 250, IC8TEM: «da 250 a 255», JTDX rc4 «Disable Tx if station not decoded N periods in
+    // row»): se il DX non e' stato decodificato in N periodi di ricezione di fila (nessuna riga che parte da lui) la TX si
+    // ferma come col watchdog. Spento di serie (NBM/DxNotDecodedPeriods = 0). Regola in widgets/NbmJtdxSeq.hpp.
+    if (!nbmBackToCq && !nbmRepeatStop)
+      {
+        nbm::jtdxseq::HeardContext hc;
+        hc.maxPeriods = m_settings->value ("NBM/DxNotDecodedPeriods", 0).toInt ();
+        hc.txEnabled = m_auto;
+        hc.autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
+        hc.tune = m_tune;
+        hc.multiAnswer = m_nbmMaOn;
+        hc.specialOperation = SpecOp::NONE != m_specOp;
+        hc.callArmCalling = m_nbmCallArm.state () == nbm::CallArmState::Calling
+          && nbm::CallArm::sameCall (m_hisCall, m_nbmCallArm.call ());
+        hc.mode = m_mode;
+        hc.ntx = m_ntx;
+        hc.dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+        if (nbm::jtdxseq::onTxStartHeard (hc, current_message, QDateTime::currentMSecsSinceEpoch (), m_TRperiod, m_nbmDxHeard))
+          {
+            LOG_INFO ("TX: " << hc.dx.toStdString () << " non decodificato per " << hc.maxPeriods
+                      << " periodi di fila: TX fermata (voce 250, DX non decodificato)");
+            QTimer::singleShot (0, this, [this] {
+                requestTxStop (TxEvidence::TxStopReason::Watchdog);
+                if (m_auto) auto_tx_mode (false);
+              });
+            nbmRepeatStop = true;
+          }
+      }
     // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
     // 10 minuti di serie»): QSO random nei modi MS (MSK144, FSK441, JTMS, ISCAT, JT6M, MSKMS). Se dalla prima TX
     // verso il DX, o dal suo ultimo ping, passano N minuti (NBM/MsGiveUpMin, 0 = mai) senza che lo si senta, si
@@ -19243,6 +19361,16 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
       visibilityContext.hideContest = m_nbmHideContest && m_nbmHideContest->isChecked ();
       visibilityContext.hideTelemetry = m_nbmHideTelemetry && m_nbmHideTelemetry->isChecked ();
     }
+  visibilityContext.hideHashCall = m_nbmHideHashCall && m_nbmHideHashCall->isChecked ();
+  visibilityContext.hideUnknownDxcc = m_nbmHideUnknownDxcc && m_nbmHideUnknownDxcc->isChecked ();
+  visibilityContext.onlyCqAndEnds = m_nbmOnlyCqEnds && m_nbmOnlyCqEnds->isChecked ();
+  if (visibilityContext.hideHashCall || visibilityContext.hideUnknownDxcc || visibilityContext.onlyCqAndEnds)
+    {
+      auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+      visibilityContext.involvesCurrentDx = nbm::involvesCurrentDx (
+          decodedtext.message (), {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()),
+                                   Radio::base_callsign (m_hisCall)}, +baseOf);
+    }
   visibilityContext.myCall = m_config.my_callsign ();
   visibilityContext.isLotwUser = [this] (QString const& call) { return nbmIsLotwUser (call); };
   visibilityContext.hideWorkedToday = ui->actionHideToday->isChecked() && !nbmAnswerAll;
@@ -19535,7 +19663,8 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   auto const pouncePolicy = nbm::respond::effectivePolicy (autoRespondPolicy (), m_nbmMaOn);
   bool const pounceCq = pounce
     && text.contains(" CQ ")
-    && m_config.Wait_features_enabled();
+    && m_config.Wait_features_enabled()
+    && !nbmDirectedCqNotForMe (decodedtext.message ());   // voce 251: «CQ NA», «CQ DX» dal mio continente, «CQ 145»
 
   bool const selectPounceFirst = pounceCq
     && !filtered

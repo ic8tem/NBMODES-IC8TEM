@@ -29522,6 +29522,46 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>valore dell&apos;SDR</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>Tempo di buffer dell&apos;audio TX TCI mandato al programma SDR (tx_stream_audio_buffering). 0 = non si manda, resta il valore del programma SDR. Non usarlo per correggere il ritardo in RX: il DT del tuo segnale in TX diventerebbe sbagliato.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>Buffer audio TX:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>Sequenza automatica FT8/FT4/FT2: smette di trasmettere (Abilita TX spento, il nominativo del DX resta) quando la stazione che chiami non viene decodificata per niente, nemmeno verso altre stazioni, per questo numero di periodi di ricezione di fila (0 = mai). Diverso da &quot;Ripetizioni senza risposta&quot;: questo si accorge di un DX sparito nel QSB o andato QRT.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Ferma la TX se il DX non è decodificato per:</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Pausa mentre il DX lavora un&apos;altra stazione</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Mentre chiami il DX (Tx1/Tx2) e lui sta lavorando un&apos;altra stazione, NBMODES non trasmette (Abilita TX resta acceso) e riprende da solo quando quel QSO finisce (RR73/73/CQ), o dopo 4 periodi senza sentirlo.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>CQ direzionali solo se per me</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Le risposte automatiche ai CQ (Wait and Pounce, CQ: First/Max Dist...) saltano i CQ direzionali non per te: un altro continente (CQ NA dall&apos;Europa), CQ DX dal tuo stesso continente, CQ con una frequenza (CQ 145). Il doppio clic resta sempre libero.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -29669,6 +29709,78 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
         <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
         <translation>TX in attesa: è il turno dell&apos;istanza %1 del gruppo di blocco «%2», questa ha trasmesso per ultima.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Nascondi i messaggi con nominativo sconosciuto &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Nasconde i messaggi con un nominativo non risolto (&lt;...&gt;): non puoi rispondere. I messaggi con il tuo nominativo restano sempre visibili.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Nascondi DXCC sconosciuti</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Nasconde i messaggi di un nominativo che non appartiene a nessuna entità DXCC di cty.dat (spesso una falsa decodifica). I messaggi con il tuo nominativo e il DX in corso restano sempre visibili.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Mostra solo CQ, RR73 e 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Mostra solo CQ/QRZ e i messaggi che chiudono un QSO (RR73, 73): chi è libero adesso o fra poco. I messaggi con il tuo nominativo e il DX in corso restano sempre visibili; «Bypass» mostra tutto.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>Messaggio QSY...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Compone un messaggio libero di QSY (per esempio QSY 14080 FT4) e lo mette in Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>Messaggio QSY</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(troppo lungo)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Nuova frequenza:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modo:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: decodifica solo dentro il filtro RX della radio</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 cercano i segnali solo dentro il filtro RX comunicato dalla radio (radio TCI: SunSDR, ExpertSDR...): niente candidati dove la radio non fa passare nulla, meno CPU sui PC lenti. Spento di serie: con un filtro stretto le stazioni fuori non vengono decodificate. Se la radio non comunica il filtro (il CAT Hamlib dà solo la larghezza, non dove si trova) decodifica come prima.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>nominativi &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>DXCC sconosciuti</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>solo CQ/RR73/73</translation>
     </message>
 </context>
 <context>

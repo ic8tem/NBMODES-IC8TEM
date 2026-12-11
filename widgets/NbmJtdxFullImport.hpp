@@ -154,6 +154,14 @@ namespace nbm
         {"Common/QRG5", "Common/QRG5", Conv::Same, Operating, 1, 99999999}, {"Common/QRG6", "Common/QRG6", Conv::Same, Operating, 1, 99999999},
         {"Common/QRG7", "Common/QRG7", Conv::Same, Operating, 1, 99999999}, {"Common/QRG8", "Common/QRG8", Conv::Same, Operating, 1, 99999999},
         // ---- filtri
+        // IC8TEM-Claude (11/12, voci 251-252): impostazioni di JTDX 2.2.160 che ora hanno un equivalente
+        {"Configuration/HideMsgsWith2ndCallAsHash", "NBM/HideHashCall", Conv::Same, Filters},
+        {"Configuration/HideMsgsWithUnknownDXCC", "NBM/HideUnknownDxcc", Conv::Same, Filters},
+        {"Configuration/ShowCQRRR73MsgsOnly", "NBM/OnlyCqEnds", Conv::Same, Filters},
+        {"Configuration/SeqHaltTxReplyOther", "NBM/HoldWhenDxBusy", Conv::Same, Station},
+        {"Configuration/StrictDirectionalCQ", "NBM/StrictDirectedCq", Conv::Same, Station},
+        {"Configuration/TCI_Audio_buffering", "NBM/TciTxBufferMs", Conv::Same, Radio, 0, 500},   // voce 254
+        {"Common/UseRigRXbwInfo", "NBM/UseRigRxBw", Conv::Same, Decoder},                       // voce 253
         {"Configuration/hideAfrica", "Common/HideAF", Conv::Same, Filters},
         {"Configuration/hideAntarctica", "Common/HideAN", Conv::Same, Filters},
         {"Configuration/hideAsia", "Common/HideAS", Conv::Same, Filters},

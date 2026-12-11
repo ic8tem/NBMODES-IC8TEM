@@ -513,7 +513,8 @@ public:
   Q_SLOT void transceiver_receive_stop_reason (JttyReceiveReason);
   Q_SLOT void transceiver_agc_off ();   // NBMODES (G11)
   Q_SLOT void transceiver_rf_power (int percent);   // NBMODES (voce 47): potenza RF 0-100 % via CAT
-  Q_SLOT void transceiver_rx_gain_step (int step_db);   // NBMODES (voce 91): un passo del guadagno RX via TCI
+  Q_SLOT void transceiver_rx_gain_step (int step_db);
+  Q_SLOT void transceiver_rx_gain_band (QString const& band);   // IC8TEM-Claude (11/12, voce 256): guadagno per banda   // NBMODES (voce 91): un passo del guadagno RX via TCI
   Q_SLOT void transceiver_rx_gain_restore ();           // voce 91: guadagno RX com'era all'avvio
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);

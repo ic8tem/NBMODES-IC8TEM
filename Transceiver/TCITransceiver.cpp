@@ -1,5 +1,7 @@
 #include "Transceiver/TCITransceiver.hpp"
 #include "Transceiver/TCIProtocol.hpp"
+#include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
+#include "Transceiver/NbmTciOptions.hpp"   // IC8TEM-Claude (11/12, voce 254)
 
 #include <QRegularExpression>
 #include <QElapsedTimer>
@@ -611,6 +613,7 @@ int TCITransceiver::do_start ()
 
 void TCITransceiver::do_stop ()
 {
+  nbm::rigpassband::clear ();   // IC8TEM-Claude (11/12, voce 253, revisione): radio chiusa, niente limite vecchio
   bool const endingContinuous = m_receivePolicy == ReceivePolicy::ContinuousJtty;
   if (m_receivePolicy == ReceivePolicy::ContinuousJtty) audio_ = false;
   receive_discontinuity (JttyReceiveReason::SourceChanged);
@@ -784,6 +787,11 @@ void TCITransceiver::processMessage(const QString &str)
       case Cmd_Smeter:
         if (!has_required_args (args, 3)) break;
         if(args.at(0)==rx_ && args.at(1) == "0") level_ = args.at(2).toInt() + 73;
+        break;
+      case Cmd_FilterBand:
+        // IC8TEM-Claude (11/12, voce 253, JTDX «Use Rig Rx bw info»): rx_filter_band:trx,basso,alto in Hz
+        if (!has_required_args (args, 3)) break;
+        if (args.at (0) == rx_) nbm::rigpassband::set (args.at (1).toInt (), args.at (2).toInt ());
         break;
       case Cmd_RxSensors:
         if (!has_required_args (args, 2)) break;
@@ -1437,6 +1445,9 @@ void TCITransceiver::stream_audio (bool on)
   if (on != stream_audio_ && tci_Ready) {
     requested_stream_audio_ = on;
     if (on) {
+      // IC8TEM-Claude (11/12, voce 254, JTDX rc4): ritardo dell'audio TX, solo se scelto nelle Impostazioni
+      if (int const buf = nbm::tciopt::txBufferMs; buf > 0)
+        sendTextMessage (QStringLiteral ("tx_stream_audio_buffering") + SmDP + QString::number (buf) + SmTZ);
       const QString cmd = CmdAudioStart + SmDP + rx_ + SmTZ;
       sendTextMessage(cmd);
     } else {
@@ -2350,8 +2361,26 @@ void TCITransceiver::rx_gain_step (int step_db)
   sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (v) + SmTZ);
 }
 
+// IC8TEM-Claude (11/12, voce 256, JTDX rc4): al cambio di banda il guadagno lasciato su quella banda (se gia' visitata)
+void TCITransceiver::rx_gain_band (QString const& band)
+{
+  int const range = nbm::tciagc::Params {}.rangeDb;
+  bool const ready = commander_ && inConnected && tci_Ready && _power_ && !PTT_ && !requested_PTT_;
+  auto const v = nbm::tciagc::switchBand (agc_band_memory_, band.toStdString (), agc_gain_known_ && ready,
+                                          agc_gain_manual_, agc_gain_, agc_gain_base_ - range, agc_gain_base_ + range);
+  if (!v) return;
+  CAT_INFO ("TCI (voce 256): banda " << band << ", agc_gain " << agc_gain_ << " -> " << *v << " dB (ultimo usato qui)");
+  agc_gain_ = *v;
+  agc_gain_changed_ = true;
+  agc_gain_await_echo_ = true;
+  sendTextMessage (CmdAgcGain + SmDP + rx_ + SmCM + QString::number (*v) + SmTZ);
+}
+
 void TCITransceiver::rx_gain_restore ()
 {
+  // IC8TEM-Claude (11/12, voce 256, revisione): regolazione spenta -> la memoria per banda riparte da capo (con la
+  // regolazione spenta i cambi di banda non arrivano qui e la banda ricordata sarebbe vecchia)
+  agc_band_memory_ = nbm::tciagc::BandMemory {};
   agc_gain_pending_ = 0;
   agc_gain_manual_ = false;       // spunta spenta o radio chiusa: alla prossima accensione si riparte
   if (!agc_gain_known_ || !agc_gain_changed_ || !commander_ || !inConnected) return;

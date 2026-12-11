@@ -1,4 +1,5 @@
 #include "logbook.h"
+#include "logbook/NbmAdifState.hpp"   // IC8TEM-Claude (11/12, voce 255)
 #include "BandGroups.hpp"
 
 #include <QDateTime>
@@ -230,9 +231,14 @@ QByteArray LogBook::QSOToADIF (QString const& hisCall, QString const& hisGrid, Q
     default:
       break;
     }
-  return AdifQso::to_adif (hisCall, hisGrid, mode, rptSent, rptRcvd, dateTimeOn, dateTimeOff,
-                           band, comments, name, strDialFreq, myCall, myGrid, txPower, operator_call,
-                           xSent, xRcvd, propmode, satellite, satmode, freqRx, contest, bandRx);
+  auto record = AdifQso::to_adif (hisCall, hisGrid, mode, rptSent, rptRcvd, dateTimeOn, dateTimeOff,
+                                  band, comments, name, strDialFreq, myCall, myGrid, txPower, operator_call,
+                                  xSent, xRcvd, propmode, satellite, satmode, freqRx, contest, bandRx);
+  // IC8TEM-Claude (11/12, voce 255, JTDX rc4): stato USA dal locatore nel campo STATE
+  if (hisGrid.size () >= 4 && countries ())
+    record = nbm::adifWithUsState (record, countries ()->lookup (hisCall).dxcc.primary_prefix,
+                                   countries ()->findState (hisGrid.toUpper ()));
+  return record;
 }
 
 CabrilloLog * LogBook::contest_log ()
