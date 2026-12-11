@@ -1260,3 +1260,17 @@ target_include_directories (test_nbm_rxhop PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_S
 target_link_libraries (test_nbm_rxhop Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_rxhop COMMAND test_nbm_rxhop)
 set_tests_properties (test_nbm_rxhop PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (10/12, voce 211): Controllo della stazione (idea da Shack-Doctor di KF0OZX), decisioni pure
+add_executable (test_nbm_station_check test_nbm_station_check.cpp)
+target_include_directories (test_nbm_station_check PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_station_check Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_station_check COMMAND test_nbm_station_check)
+set_tests_properties (test_nbm_station_check PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (10/12, voce 212): blocco della TX fra istanze (idea da WS-Hub di WA1HCO), logica e memoria condivisa
+add_executable (test_nbm_tx_lock test_nbm_tx_lock.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTxLockShared.cpp)
+target_include_directories (test_nbm_tx_lock PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tx_lock Qt5::Test)
+add_test (NAME test_nbm_tx_lock COMMAND test_nbm_tx_lock)
+set_tests_properties (test_nbm_tx_lock PROPERTIES TIMEOUT 30)
