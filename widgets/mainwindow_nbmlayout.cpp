@@ -589,6 +589,11 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> volW;                  // Vol RX / AGC / Vol TX (contenitore di volRow)
   QHBoxLayout * volRow2 {nullptr};         // IC8TEM-Claude (4/12, layout 1.3.13): seconda riga dei volumi (Vol TX)
   QHBoxLayout * volTxGrp {nullptr};        // Vol TX: etichetta, cursore, valore
+  // IC8TEM-Claude (11/12, IZ7NLJ: schermata della 1.9.0 in MSK144, vista MSHV a 1280 px; IC8TEM: «devi togliere tutti gli
+  // spazi vuoti»): etichetta e valore dei volumi (Vol RX / 0 dB, AGC, Vol TX), uno sotto l'altro; nella MSHV, con i volumi
+  // in colonna a destra di Tx1-Tx6, la colonna (strumento + 3 volumi su due righe) era piu' alta del blocco DX e di
+  // Tx1-Tx6 e sotto di loro restavano ~60 px vuoti. Li' vanno su una riga: «Vol RX 0 dB ━━━»
+  QList<QPointer<QBoxLayout>> volLabelCols;
   QBoxLayout * modePanelLayout {nullptr};  // Tx pari/1o e Blocca la Freq Tx accanto (o sopra) ai parametri del modo
   QBoxLayout * seqLayout {nullptr};        // Auto Seq accanto (o sopra) alla risposta al CQ
   int loggedW {-1};                        // larghezza della colonna nell'ultima riga di registro
@@ -2588,9 +2593,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     rxGrp->setSpacing (8);
     auto * rxLabel = label (tr ("Vol RX"), "nbmMuted", qso);
     // O4 (9/12): etichetta e valore uno sopra l'altro, a sinistra del cursore
-    auto labelOver = [] (QHBoxLayout * grp, QLabel * l, QLabel * v) {
+    auto labelOver = [&mk] (QHBoxLayout * grp, QLabel * l, QLabel * v) {
         auto * col = new QVBoxLayout;
         col->setSpacing (0);
+        mk.volLabelCols << QPointer<QBoxLayout> {col};   // IZ7NLJ (11/12): su una riga nella MSHV (nbmSetCardCompact)
         col->addWidget (l);
         col->addWidget (v);
         grp->addLayout (col);
@@ -6379,7 +6385,11 @@ void MainWindow::nbmApplyLayout ()
         }
       bars->setSide (side);        // una pillola per riga, larghezza dalla pillola più larga
       // IC8TEM-Claude (6/12, vista compatta): niente pillole, bande e modi sono tendine nella riga dei comandi
-      bars->setVisible (!compact);
+      // IC8TEM-Claude (11/12, IZ7NLJ: schermata della 1.9.0 in MSK144, vista MSHV; IC8TEM: «devi togliere tutti gli spazi
+      // vuoti»): nella MSHV le due righe di pillole Modo e Banda erano un doppione delle tendine «2 m» e «MSK144» della
+      // fascia in alto (che hanno le stesse bande e gli stessi modi, anche quelli MS) e lasciavano mezza riga vuota a
+      // destra: via anche li', come nella compatta. Circa 35 px in piu' all'Attivita' di banda
+      bars->setVisible (!compact && !mshv);
     }
   if (m_nbmPillStrip)
     {
@@ -6935,7 +6945,11 @@ void MainWindow::nbmApplyMshvLayout (bool on)
             {
               if (m.qsoRight) return;   // classica non entra: resta la disposizione che entra
               int const tot = std::max (sp->width () - sp->handleWidth (), 2);
-              sp->setSizes ({tot / 2, tot - tot / 2});
+              // IC8TEM-Claude (11/12, IZ7NLJ, schermata 1.9.0 MSK144 a 1280 px): a meta' l'Attivita' di banda tagliava il
+              // paese («Netherlands (…») e Messaggi Tx restava quasi sempre vuoto: 65% alle decodifiche, 35% a Messaggi Tx
+              // (a 1024 px Messaggi Tx resta sui 350 px, quanto una riga MSK144 tipica)
+              int const band = tot * 65 / 100;
+              sp->setSizes ({band, tot - band});
             }
           else if (m.mshvSplit.size () == 2 && m.mshvSplit[0] > 0 && m.mshvSplit[1] > 0)
             {
@@ -7826,7 +7840,13 @@ void MainWindow::nbmMshvTighten (QWidget * root, bool on)
           ++n;
         }
       auto tighter = [] (int s) {return s < 0 ? 2 : std::min (s, 2);};
-      if (l->contentsMargins () != QMargins {}) l->setContentsMargins (0, 0, 0, 0);
+      // IC8TEM-Claude (11/12, IZ7NLJ: schermata della 1.9.0 in MSK144, vista MSHV a 1280 px, «● 60 dB Yaesu FT-991
+      // ● collegata» tagliato a destra): la fascia in alto ha un riempitivo prima del livello e della radio, che quindi
+      // stanno sempre attaccati al bordo destro; con i margini a zero l'ultima lettera usciva dalla finestra. Alla fascia
+      // restano 6 px a destra (il Fitter li conta nella misura della riga: NbmCompactBarFit.hpp)
+      bool const isBar = mk.compactBar && l == mk.compactBar->layout ();
+      QMargins const want = isBar ? QMargins {0, 0, 6, 0} : QMargins {};
+      if (l->contentsMargins () != want) l->setContentsMargins (want);
       if (auto * g = qobject_cast<QGridLayout *> (l))
         {
           g->setHorizontalSpacing (tighter (g->horizontalSpacing ()));
@@ -9472,7 +9492,17 @@ void MainWindow::nbmFitMainArrangement ()
         }
     }
   if (!chosenBand)
-    for (int i : collect (1, 0)) order.push_back ({i, false});
+    {
+      auto v = collect (1, 0);
+      // IC8TEM-Claude (11/12, IZ7NLJ: schermata della 1.9.0 in MSK144, vista MSHV a 1280 px; IC8TEM: «devi togliere tutti
+      // gli spazi vuoti»): nella classica vinceva la prima forma che entra nell'ordine bozzetto -> scheda bassa, cioe' la
+      // scheda piu' alta (Tx1-Tx6 in colonna, volumi a destra): sotto il blocco DX e a destra dei comandi restavano
+      // ~100 px vuoti e l'Attivita' di banda aveva 9 righe. Nella MSHV (sempre classica, decodifiche sopra la scheda)
+      // vince la scheda piu' bassa che entra (Tx1-Tx6 in griglia 2x3, volumi accanto ai pulsanti grandi se c'e' posto):
+      // l'altezza avanzata va alle decodifiche. A pari altezza resta l'ordine di prima
+      if (mk.mshvView) std::stable_sort (v.begin (), v.end (), lowerFirst);
+      for (int i : v) order.push_back ({i, false});
+    }
   auto okE = [&] (Entry const& e, int m) {
       return nW (e.i) + m <= W && nH (e.i) + m <= aH (e.i) + (e.tol ? heightTol : 0);
     };
@@ -9978,6 +10008,21 @@ void MainWindow::nbmSetCardCompact (int level)
   // riga info + Tx1-Tx6 sempre visibile, tranne in WSPR (niente QSO)
   bool const rowShown = !mk.wspr;
   if (mk.infoRowW->isHidden () == rowShown) mk.infoRowW->setVisible (rowShown);
+  // IC8TEM-Claude (11/12, IZ7NLJ): nella MSHV, volumi in colonna a destra di Tx1-Tx6 con etichetta e valore sulla stessa
+  // riga (colonna piu' bassa, niente vuoto sotto il blocco DX); altrove come prima, uno sotto l'altro
+  {
+    bool const oneLine = want == 2 && mk.mshvView && !mk.compactView;
+    auto const d = oneLine ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom;
+    for (auto const& c : mk.volLabelCols)
+      if (c && c->direction () != d)
+        {
+          c->setDirection (d);
+          c->setSpacing (oneLine ? 6 : 0);
+          // nella MSHV le spaziature scendono a 2 px (nbmMshvTighten): lo stacco fra «Vol RX» e «0 dB» e' il rientro
+          if (auto * it = c->count () > 1 ? c->itemAt (1) : nullptr)
+            if (auto * v = qobject_cast<QLabel *> (it->widget ())) v->setIndent (oneLine ? 6 : -1);
+        }
+  }
   mk.compact = level;
   nbmPlaceSideExtra (mk, want == 2);   // voce 111
   mk.qsoCard->updateGeometry ();

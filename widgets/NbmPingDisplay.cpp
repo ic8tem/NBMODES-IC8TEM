@@ -4,6 +4,7 @@
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
 #include "NbmNetLearn.hpp"
 #include "NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 220)
+#include "NbmBoldToggle.hpp"   // IC8TEM-Claude (11/12, IZ7NLJ): «Tempo reale» premuto non piu' tagliato
 
 #include <algorithm>
 #include <cmath>
@@ -168,6 +169,10 @@ namespace nbm
     // ridisegna solo la loro striscia. Margine in pixel (non in colonne: una colonna e' meno di mezzo pixel) che copre la
     // fine della curva bianca e del riempimento del giro prima e l'arrotondamento della cascata.
     static constexpr int kStripMargin = 3;
+    // IC8TEM-Claude (11/12, IZ7NLJ: schermata della 1.9.0 in MSK144, vista MSHV; IC8TEM: «devi togliere tutti gli spazi
+    // vuoti»): sotto la cascata la fascia nera della curva bianca prendeva il 42% dell'altezza, quasi tutta vuota (la
+    // curva sta in basso, i ping sono righe sottili). Ora la cascata prende il 75% e la fascia della curva il 25%
+    static constexpr double kWaterfallShare = 0.75;
     QRect stripRect (int fromCol, int toCol) const
     {
       auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
@@ -182,7 +187,7 @@ namespace nbm
     // cascata no. 3 pixel sopra per il tratto della curva (largo 1,2) e l'arrotondamento.
     QRect curveRect () const
     {
-      int const wfTop = 20, pwTop = wfTop + int ((height () - wfTop) * 0.58);
+      int const wfTop = 20, pwTop = wfTop + int ((height () - wfTop) * kWaterfallShare);
       return QRect {0, pwTop - 3, width (), height () - pwTop + 3};
     }
 
@@ -206,7 +211,7 @@ namespace nbm
             }
         }
       int const left = 44, right = width () - 14, axisH = 18, wfTop = axisH + 2;
-      int const wfH = int ((height () - wfTop) * 0.58), pwTop = wfTop + wfH, pwH = height () - pwTop - 4;
+      int const wfH = int ((height () - wfTop) * kWaterfallShare), pwTop = wfTop + wfH, pwH = height () - pwTop - 4;
       auto X = [&] (double t) {return left + (t - a) / (b - a) * (right - left);};
       // asse dei tempi
       p.setPen (QColor {0xc8, 0xd0, 0xe0});
@@ -428,7 +433,9 @@ namespace nbm
     head->addWidget (title);
     for (auto const m : {"MSK144", "MSKMS", "FSK441", "JTMS", "ISCAT", "JT6M"})
       {
-        auto * b = new QPushButton {m, this};
+        // IC8TEM-Claude (11/12, IZ7NLJ, revisione): tutti i pulsanti premibili del display MS sono BoldToggle (il tema li
+        // mette in grassetto da premuti: NbmBoldToggle.hpp)
+        auto * b = new BoldToggle {m, this};
         b->setObjectName (QString {"nbmPingMode_"} + m);
         b->setCheckable (true);
         b->setChecked (QString {m} == "MSK144");
@@ -470,7 +477,7 @@ namespace nbm
         if (decodeAll_ && decodeAll_->isChecked () != on) {QSignalBlocker b {decodeAll_}; decodeAll_->setChecked (on);}
         Q_EMIT autoChanged (on);
       });
-    periodBtn_ = new QPushButton {tr ("Previous period"), this};
+    periodBtn_ = new BoldToggle {tr ("Previous period"), this};
     periodBtn_->setCheckable (true);
     connect (periodBtn_, &QPushButton::toggled, this, [this] (bool on) {
         showPrevious_ = on;
@@ -610,8 +617,8 @@ namespace nbm
       auto pair = [this, sv] (QString const& a, QString const& b, QPushButton *& outA, QPushButton *& outB) {
           auto * h = new QHBoxLayout;
           h->setSpacing (4);
-          outA = new QPushButton {a, side_};
-          outB = new QPushButton {b, side_};
+          outA = new BoldToggle {a, side_};
+          outB = new BoldToggle {b, side_};
           for (auto * x : {outA, outB})
             {
               x->setCheckable (true);
@@ -659,7 +666,7 @@ namespace nbm
             if (zoom_) zoom_->update ();
           });
         sv->addWidget (pal);
-        auto * lines = new QPushButton {tr ("Rx"), side_};
+        auto * lines = new BoldToggle {tr ("Rx"), side_};
         lines->setObjectName ("nbmPingSideBtn");
         lines->setCheckable (true);
         lines->setChecked (rxTxLines_);
@@ -804,7 +811,7 @@ namespace nbm
                              "(shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines");
         fskThreshold_->setToolTip (tip);
         l->setToolTip (tip);
-        fskPartial_ = new QPushButton {tr ("Partial"), fskBox_};
+        fskPartial_ = new BoldToggle {tr ("Partial"), fskBox_};
         fskPartial_->setObjectName ("nbmPingToggle");
         fskPartial_->setCheckable (true);
         fskPartial_->setChecked (true);
@@ -829,7 +836,7 @@ namespace nbm
         fh->addWidget (fskEngineN_);
         connect (fskEngineN_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
         // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «Sked: 1st/2nd fissati per tutto lo sked; fine sked a tempo»)
-        skedBtn_ = new QPushButton {tr ("Sked"), fskBox_};
+        skedBtn_ = new BoldToggle {tr ("Sked"), fskBox_};
         skedBtn_->setObjectName ("nbmPingToggle");
         skedBtn_->setCheckable (true);
         skedBtn_->setMinimumWidth (QFontMetrics {skedBtn_->font ()}.horizontalAdvance (tr ("Sked %1'").arg (240)) + 24);
@@ -847,7 +854,7 @@ namespace nbm
         connect (skedBtn_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT skedChanged (on, skedMin_->value ());});
         // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
         // larga banda (termostato del vicino, guida RTL-SDR di M1GEO) nei due motori FSK441
-        fskNoClicks_ = new QPushButton {tr ("No clicks"), fskBox_};
+        fskNoClicks_ = new BoldToggle {tr ("No clicks"), fskBox_};
         fskNoClicks_->setObjectName ("nbmPingToggle");
         fskNoClicks_->setCheckable (true);
         fskNoClicks_->setMinimumWidth (QFontMetrics {fskNoClicks_->font ()}.horizontalAdvance (fskNoClicks_->text ()) + 24);
@@ -903,7 +910,9 @@ namespace nbm
       h->addWidget (mskAlso_);
       updateMskAlso ();
       auto toggle = [this, h] (QString const& text, QString const& tip, bool on) {
-          auto * b = new QPushButton {text, status_};
+          // IC8TEM-Claude (11/12, IZ7NLJ, schermata 1.9.0 MSK144: «empo reale»): premuto il tema lo mette in grassetto,
+          // e il QPushButton normale restava largo quanto il testo normale (NbmBoldToggle.hpp)
+          auto * b = new BoldToggle {text, status_};
           b->setCheckable (true);
           b->setChecked (on);
           b->setToolTip (tip);

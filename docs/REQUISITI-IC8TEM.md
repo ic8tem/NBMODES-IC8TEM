@@ -1181,3 +1181,14 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE l'11/12 sera (voce 335, ramo `v335-grafica-iz7nlj` da `rel190`, per la 1.10.0), schermata di IZ7NLJ della 1.9.0 in MSK144, vista MSHV, schermo 1280x1024 al 100%. IC8TEM: «iz7nlj problemi grafica», «molti vuoti nella schermata», alla foto annotata con i vuoti A-D: «devi togliere tutti gli spazi vuoti»:
+- «Tempo reale» premuto si leggeva «empo reale»: il tema mette in grassetto (600) i pulsanti premuti del display MS e QPushButton misura col carattere normale (Segoe UI 9, MS Shell Dlg 2/Tahoma: mancano fino a 11 px). Tutti i pulsanti premibili del display MS sono ora `nbm::BoldToggle` (NbmBoldToggle.hpp), larghi quanto il testo in grassetto, premuti o no;
+- fascia in alto della MSHV: «● 60 dB Yaesu FT-991 ● collegata» usciva dal bordo destro perche' la MSHV azzera i margini (O9) e livello e radio stanno dopo il riempitivo, attaccati al bordo. Alla sola fascia restano 6 px a destra;
+- A: nella MSHV (classica) vince la scheda dei comandi piu' bassa che entra (Tx1-Tx6 in griglia 2x3, volumi accanto ai pulsanti grandi se c'e' posto) invece della piu' alta (Tx1-Tx6 in colonna): niente vuoto sotto il blocco DX e a destra dei comandi, l'altezza va alle decodifiche;
+- A bis: nella MSHV, con i volumi in colonna a destra di Tx1-Tx6, etichetta e valore sulla stessa riga («Vol RX 0 dB ━━━») invece che uno sotto l'altro: colonna piu' bassa;
+- B: nella MSHV via le righe di pillole Modo e Banda (doppione delle tendine «2 m» e «MSK144» della fascia; cambia la voce 67 del bozzetto MSHV approvato, su richiesta di IC8TEM);
+- C: nei pannelli MS la cascata prende il 75% dell'altezza e la fascia nera della curva il 25% (prima 58/42);
+- D: entrando nella MSHV Attivita' di banda 65%, Messaggi Tx 35% (prima meta' e meta': il paese finiva in «(…»).
+Restano (da decidere con IC8TEM, in comune con la sessione «stringi-finestra» che lavora sulle stesse righe dei comandi): spazio libero a destra delle righe dei comandi (Sh/Auto Seq, BP/Menu'/Watchdog, pulsanti grandi) e della riga «MSK144 / Decodifica tutto / Tempo reale / TX:». Registro verboso di IZ7NLJ: schermo 1280x1024 scala 1, finestra 1256x944, carattere Arial 10, decodifiche Courier New 12, «comandi a destra di Tx1-Tx6 non entrano (servono 1287 px, ci sono 1262 px)».
+Prova: test_nbm_compact_bar_fit (boldToggleFitsBoldText, in Tahoma 9); foto in --test-mode NBM_GRAB_VIEW=mshv a 1024x740, 1280x945, 1366x728 e 1920x1050 con Segoe UI 9 e MS Shell Dlg 2 8,25 (`v335-shots/prima` e `dopo`).
