@@ -627,15 +627,47 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
 
 bool DisplayText::viewportEvent (QEvent * e)
 {
-  // voce 109: sopra una riga tagliata il fumetto mostra la riga intera
-  if (m_nbmElide && e->type () == QEvent::ToolTip)
+  if (e->type () == QEvent::ToolTip)
     {
       auto * he = static_cast<QHelpEvent *> (e);
       auto const b = cursorForPosition (he->pos ()).block ();
-      if (nbmRowFit (b).elided)
+      // IC8TEM-Claude (11/12, IC8TEM: «puoi far comparire un fumetto quando metti questo simbolo nelle decodifiche?»,
+      // segnalazione di IK0NHT con «CQ EO35UARL  UR ⚠» grigia): il triangolo delle reti N2 (FT8/FT4) e N5 (modi MS a
+      // testo) non diceva cosa vuol dire. Il segno della riga (bit 64 = N2, 128 = N5 nello stato del blocco, scritto in
+      // displayDecodedText) sceglie il fumetto; compare con il mouse sopra il ⚠ (o a destra, fino al bordo)
+      int const st = b.userState ();
+      int const warnAt = b.text ().lastIndexOf (QChar (0x26A0));
+      QString warn;
+      if (st > 0 && warnAt >= 0)
         {
-          QToolTip::showText (he->globalPos (), b.text ().simplified (), viewport ());
+          if (st & 64)
+            warn = tr ("⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false "
+                       "(signal, time offset, callsign, country or locator do not add up). It is only marked, never "
+                       "removed: check it before answering. If the station is heard again, the check learns it was real.");
+          else if (st & 128)
+            warn = tr ("⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two "
+                       "callsigns is often noise. It is only marked, never removed: check it before answering.");
+        }
+      // voce 109: sopra una riga tagliata il fumetto mostra la riga intera (e la spiegazione del ⚠, che puo' essere
+      // fuori dal taglio)
+      if (m_nbmElide && nbmRowFit (b).elided)
+        {
+          QToolTip::showText (he->globalPos (), warn.isEmpty () ? b.text ().simplified ()
+                              : "<qt>" + b.text ().simplified ().toHtmlEscaped () + "<br><br>" + warn.toHtmlEscaped () + "</qt>", viewport ());
           return true;
+        }
+      if (!warn.isEmpty ())
+        {
+          QTextCursor c {b};
+          c.setPosition (b.position () + warnAt);
+          QRect const r = cursorRect (c);
+          QRect const area {QPoint {r.left () - 8, r.top ()}, QPoint {viewport ()->width (), r.bottom ()}};
+          if (area.contains (he->pos ()))
+            {
+              // <qt>: testo ricco, cosi' il fumetto va a capo invece di essere una riga lunghissima
+              QToolTip::showText (he->globalPos (), "<qt>" + warn.toHtmlEscaped () + "</qt>", viewport (), area);
+              return true;
+            }
         }
     }
   return QTextEdit::viewportEvent (e);
@@ -1742,6 +1774,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
               bg = QColor {};
               m_nbmBold = false;
               message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+              nbmMark |= 64;   // fumetto N2 sopra il ⚠ (viewportEvent)
             }
         }
       }
@@ -1761,6 +1794,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         bg = QColor {};
         m_nbmBold = false;
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+        nbmMark |= 128;   // fumetto N5 sopra il ⚠ (viewportEvent)
       }
   }
   // IC8TEM-Claude (7/12, IC8TEM: «la stampa delle decodifiche … secondo lo stile di jtdx»): il pallino LoTW sta

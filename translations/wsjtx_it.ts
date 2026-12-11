@@ -3324,6 +3324,16 @@ Errore: %2 - %3</translation>
         <translation>Torna alla posizione dell&apos;attività in tempo reale</translation>
     </message>
     <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Decodifica dubbia: il controllo delle decodifiche false (N2) giudica questa riga probabilmente falsa (segnale, scarto di tempo, nominativo, paese o locatore non tornano). Viene solo segnata, mai tolta: controllala prima di rispondere. Se la stazione si risente, il controllo impara che era vera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Riga sospetta: nei modi meteor scatter a testo (senza controllo d&apos;errore) una riga con meno di due nominativi spesso è rumore. Viene solo segnata, mai tolta: controllala prima di rispondere.</translation>
+    </message>
+    <message>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
         <translation>L&apos;attività in tempo reale è in pausa mentre sono visibili le voci precedenti.</translation>

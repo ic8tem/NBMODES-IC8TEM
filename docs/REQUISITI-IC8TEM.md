@@ -1183,3 +1183,5 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE il 12/12 (ramo `ik0nht-110`), IC8TEM su segnalazione di IK0NHT («CQ EO35UARL  UR ⚠» grigia): «puoi far comparire un fumetto quando metti questo simbolo nelle decodifiche?». Col mouse sopra il ⚠ (o a destra fino al bordo) un fumetto spiega il segno: N2 (FT8/FT4) «decodifica dubbia, solo segnata, controllala prima di rispondere», N5 (modi MS a testo) «riga sospetta, meno di due nominativi». Nelle righe tagliate il fumetto della riga intera aggiunge la spiegazione. Prova: controllo di compilazione di displaytext.cpp (niente test automatico: solo interfaccia).
