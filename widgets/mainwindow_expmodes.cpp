@@ -7,7 +7,7 @@
 // guardia nbmExpModeAllowed decide (widgets/NbmExperimentalModes.hpp). Clic dell'operatore -> popup con «Abilita
 // comunque (sperimentale)» / «Annulla»; richieste di programmi o automatismi (UDP, pillola EME all'avvio, Q65 Pile-up
 // rimasto nelle impostazioni) -> niente popup, solo la barra di stato. Lo sblocco resta nel .ini
-// (NBM/ModiSperimentali/Q65 e /JT65) e si toglie o rimette anche in Impostazioni › Generale.
+// (MultiSettings/NbmModoSperimentaleQ65 e JT65) e si toglie o rimette anche in Impostazioni › Generale.
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
@@ -92,8 +92,12 @@ bool MainWindow::nbmExpModeAllowed (QString const& mode)
   u.q65 = m_nbmExpQ65;
   u.jt65 = m_nbmExpJT65;
   // prove automatiche (NBM autotest, che fotografa anche la finestra in Q65, e le prove dei WAV --q65-wav-test e
-  // --jt65-wav-test di ctest, m_automated_test): nessun blocco e niente popup che le fermerebbe
-  bool const bypass = bool (m_nbmAuto) || m_automated_test;
+  // --jt65-wav-test di ctest, m_automated_test): nessun blocco e niente popup che le fermerebbe.
+  // Revisione 11/12: per il collaudo automatico (menu Aiuto, dura minuti) il bypass vale solo attorno al suo
+  // a->trigger () (m_nbmExpBypass), non per tutta la durata: prima passavano senza blocco anche i clic
+  // dell'operatore, le richieste UDP Configure (JTAlert, GridTracker) e la pillola EME, e se un passo si fermava
+  // (m_nbmAuto mai azzerato) il bypass durava fino alla chiusura del programma.
+  bool const bypass = m_nbmExpBypass > 0 || m_automated_test;
   auto const verdict = nbm::expmodes::change (mode, m_mode, u, m_nbmExpQuiet == 0, bypass);
   if (verdict == Change::Allow) return true;
   nbmExpRecheckCurrentMode ();
@@ -114,7 +118,7 @@ bool MainWindow::nbmExpModeAllowed (QString const& mode)
 
 bool MainWindow::nbmExpEnsureUnlocked (QString const& mode)
 {
-  if (!nbmExpLocked (mode) || m_nbmAuto || m_automated_test || mode == m_mode) return true;
+  if (!nbmExpLocked (mode) || m_nbmExpBypass > 0 || m_automated_test || mode == m_mode) return true;
   return nbmExpAskUnlock (mode);
 }
 
@@ -143,7 +147,7 @@ bool MainWindow::nbmExpAskUnlock (QString const& mode)
       return false;
     }
   m_settings->setValue (nbm::expmodes::settingsKey (mode), true);
-  LOG_INFO ("Modo sperimentale " << mode.toStdString () << " sbloccato dall'operatore (NBM/ModiSperimentali/"
+  LOG_INFO ("Modo sperimentale " << mode.toStdString () << " sbloccato dall'operatore (MultiSettings/NbmModoSperimentale"
             << mode.toStdString () << " = vero)");
   nbmExpRefresh (false);
   return true;
@@ -167,6 +171,9 @@ void MainWindow::nbmExpRefresh (bool leaveLocked)
       if (!it.button->property ("nbmExpTip").isValid ()) it.button->setProperty ("nbmExpTip", it.button->toolTip ());
       auto const actionTip = it.action->property ("nbmExpTip").toString ();
       it.action->setIcon (locked ? lock : QIcon {});
+      // revisione 11/12: su macOS Qt 5 nasconde di serie le icone nei menu (Qt::AA_DontShowIconsInMenus) e la barra
+      // dei menu nativa non mostra i fumetti; iconVisibleInMenu esplicito vince sull'attributo, cosi' il lucchetto si vede
+      it.action->setIconVisibleInMenu (true);
       it.action->setToolTip (locked ? tip : actionTip);
       it.button->setToolTip (locked ? tip : it.button->property ("nbmExpTip").toString ());
       // nei menu i fumetti delle voci non si vedono se non si accendono

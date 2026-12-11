@@ -27,8 +27,11 @@ private Q_SLOTS:
   void keys_are_separate ()
   {
     using namespace nbm::expmodes;
-    QCOMPARE (settingsKey ("Q65"), QString {"NBM/ModiSperimentali/Q65"});
-    QCOMPARE (settingsKey ("JT65"), QString {"NBM/ModiSperimentali/JT65"});
+    // dentro [MultiSettings] e senza sottogruppi: vale per tutte le configurazioni (revisione 11/12)
+    QCOMPARE (settingsKey ("Q65"), QString {"MultiSettings/NbmModoSperimentaleQ65"});
+    QCOMPARE (settingsKey ("JT65"), QString {"MultiSettings/NbmModoSperimentaleJT65"});
+    QVERIFY (settingsKey ("Q65").startsWith ("MultiSettings/"));
+    QCOMPARE (settingsKey ("Q65").count ('/'), 1);
     auto const q65 = withUnlocked ({}, "Q65");     // sblocco di Q65: JT65 resta bloccato
     QVERIFY (!isLocked ("Q65", q65));
     QVERIFY (isLocked ("JT65", q65));

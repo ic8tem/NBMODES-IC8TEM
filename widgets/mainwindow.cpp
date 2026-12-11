@@ -5364,6 +5364,20 @@ void MainWindow::statusChanged()
     ++m_nbmExpQuiet;
     on_actionQ65_triggered();
     --m_nbmExpQuiet;
+    // Revisione 11/12: Q65 rifiutato perche' bloccato (es. aggiornamento dalla 1.8.x con Q65 Pile-up salvato): si
+    // spegne l'attivita' speciale come fa switch_mode. Prima restava Q65_PILEUP in FT8 (etichetta «Q65 Pileup», Tx2
+    // = Tx1 con il locatore al posto del rapporto in genStdMsgs: il QSO FT8 non si chiudeva).
+    if (m_mode != "Q65" && nbmExpLocked (QStringLiteral ("Q65")) && !m_automated_test && m_nbmExpBypass == 0) {
+      LOG_INFO ("Q65 Pile-up nelle impostazioni ma Q65 non ancora collaudato e bloccato: attivita' speciale spenta, "
+                "si resta in " << m_mode.toStdString ());
+      m_config.setSpecial_None();
+      m_specOp=m_config.special_op_id();
+      m_q65PileupCopiedLastRxCall.clear();
+      m_q65PileupCopiedCallers.clear();
+      ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
+      ui->txb1->setEnabled(true);
+      ui->labDXped->setVisible(false);
+    }
   }
   QTimer::singleShot (50, this, &MainWindow::refreshWaitFeatureControls);
   statusUpdate ();
@@ -18621,32 +18635,26 @@ void MainWindow::check_button_color()
              set_style_sheet_if_changed(ui->msk144Button, g_nbmIdle);
           }
       }
-      // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 bloccati, pulsanti grigi e tratteggiati (vedi sotto)
-      if (m_mode=="Q65") {
-          set_style_sheet_if_changed(ui->q65Button, g_nbmSel);
-      } else {
-          if (m_useDarkStyle) {
-             set_style_sheet_if_changed(ui->q65Button, g_nbmIdleDark);
-          } else {
-             set_style_sheet_if_changed(ui->q65Button, g_nbmIdle);
-          }
-      }
-      if (m_mode=="JT65") {
-          set_style_sheet_if_changed(ui->jt65Button, g_nbmSel);
-      } else {
-          if (m_useDarkStyle) {
-             set_style_sheet_if_changed(ui->jt65Button, g_nbmIdleDark);
-          } else {
-             set_style_sheet_if_changed(ui->jt65Button, g_nbmIdle);
-          }
-      }
       // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti, e si avvisa con fumetto»):
-      // bloccati = scritta grigia e bordo tratteggiato sopra lo stile a riposo; il clic resta (porta al popup)
-      for (auto const& lockedButton : {qMakePair (QStringLiteral ("Q65"), ui->q65Button),
-                                       qMakePair (QStringLiteral ("JT65"), ui->jt65Button)})
-        if (m_mode != lockedButton.first && nbmExpLocked (lockedButton.first))
-          set_style_sheet_if_changed (lockedButton.second, (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle)
-                                      + QStringLiteral (" QPushButton {color: #8c8c8c; border-style: dashed;}"));
+      // bloccati = scritta grigia e bordo tratteggiato sopra lo stile a riposo; il clic resta (porta al popup).
+      // Revisione 11/12: un solo setStyleSheet per pulsante. Prima si metteva lo stile a riposo e subito dopo
+      // quello bloccato: stringhe diverse, quindi 4 setStyleSheet (analisi CSS + polish) a ogni guiUpdate,
+      // 40 al secondo di serie, un carico fisso nel thread dell'interfaccia sui PC Win7 a 2 core.
+      {
+        QString const& idle = m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle;
+        static QString lockedCss[2];            // [0] chiaro, [1] scuro: rifatti solo se cambia il tema
+        static QString lockedBase[2];
+        int const t = m_useDarkStyle ? 1 : 0;
+        if (lockedBase[t] != idle)
+          {
+            lockedBase[t] = idle;
+            lockedCss[t] = idle + QStringLiteral (" QPushButton {color: #8c8c8c; border-style: dashed;}");
+          }
+        for (auto const& b : {qMakePair (QStringLiteral ("Q65"), ui->q65Button),
+                              qMakePair (QStringLiteral ("JT65"), ui->jt65Button)})
+          set_style_sheet_if_changed (b.second, m_mode == b.first ? g_nbmSel
+                                      : nbmExpLocked (b.first) ? lockedCss[t] : idle);
+      }
       if (m_mode=="Echo" && nbm::shown (ui->echoButton)) {
           set_style_sheet_if_changed(ui->echoButton, g_nbmSel);
       } else {

@@ -364,7 +364,7 @@ void MainWindow::readSettings()
   if (!QStandardPaths::isTestModeEnabled () && (m_mode == "FST4" || m_mode == "FST4W" || m_mode == "JTTY" || m_mode == "JT4" || m_mode == "JT9")) m_mode = "FT8";
   m_settings->endGroup();
   // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti»): Q65 o JT65 salvati come modo
-  // corrente ma non sbloccati (NBM/ModiSperimentali/*) -> si parte in FT8, niente popup all'avvio, solo una riga nel
+  // corrente ma non sbloccati (MultiSettings/NbmModoSperimentale*) -> si parte in FT8, niente popup all'avvio, solo una riga nel
   // registro e un messaggio nella barra di stato a finestra aperta
   nbmExpLoad ();
   {

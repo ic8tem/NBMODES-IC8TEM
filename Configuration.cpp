@@ -1178,7 +1178,7 @@ private:
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
-  // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 sbloccati (NBM/ModiSperimentali/Q65 e /JT65), spenti di serie
+  // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 sbloccati (MultiSettings/NbmModoSperimentaleQ65 e JT65), spenti di serie
   QCheckBox * nbm_exp_q65_ {nullptr};
   QCheckBox * nbm_exp_jt65_ {nullptr};
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi

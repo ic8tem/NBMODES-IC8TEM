@@ -3,7 +3,7 @@
 // IC8TEM-Claude (11/12, voce 270, IC8TEM: «dato che non è mai avvenuto un collaudo in q65 jt65, questi modi restano
 // spenti, e si avvisa con fumetto e popup se l'operatore li vuole abilitare»): prima release ufficiale 1.9.0. Q65 e
 // JT65 si vedono ma sono bloccati finche' l'operatore non li sblocca (popup o Impostazioni); lo sblocco resta nel .ini
-// in NBM/ModiSperimentali/Q65 e NBM/ModiSperimentali/JT65, separati. Namespace nbm::expmodes (non nbm::exp: dentro
+// in MultiSettings/NbmModoSperimentaleQ65 e MultiSettings/NbmModoSperimentaleJT65, separati (vedi settingsKey). Namespace nbm::expmodes (non nbm::exp: dentro
 // namespace nbm nasconderebbe la funzione exp () della libreria matematica). Qui solo le decisioni, senza Qt Widgets, cosi'
 // si provano in tests/unit/common/test_nbm_experimental_modes.cpp.
 #include <QString>
@@ -21,8 +21,14 @@ namespace nbm
       return mode == QLatin1String ("Q65") || mode == QLatin1String ("JT65");
     }
 
-    // chiave del .ini (radice, fuori dai gruppi): vera = sbloccato dall'operatore
-    inline QString settingsKey (QString const& mode) {return QStringLiteral ("NBM/ModiSperimentali/") + mode;}
+    // chiave del .ini: vera = sbloccato dall'operatore.
+    // IC8TEM-Claude (11/12, voce 270, revisione): prima era NBM/ModiSperimentali/<modo> alla radice, ma MultiSettings,
+    // al cambio di configurazione (tendina Profilo, menu Configurazioni, UDP SwitchConfiguration), salva le chiavi
+    // della radice nella configurazione vecchia e carica quelle della nuova: lo sblocco valeva per un solo profilo,
+    // mentre il popup promette «It stays enabled». Una chiave semplice dentro [MultiSettings] (come UiLanguage) resta
+    // per tutto il programma: reposition non la tocca (contiene «MultiSettings») e non e' un sottogruppo, quindi non
+    // compare tra le configurazioni.
+    inline QString settingsKey (QString const& mode) {return QStringLiteral ("MultiSettings/NbmModoSperimentale") + mode;}
 
     // modo di ripiego (all'avvio o quando l'operatore rimette il blocco sul modo in uso)
     inline QString fallbackMode () {return QStringLiteral ("FT8");}

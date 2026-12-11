@@ -431,13 +431,14 @@ private:
   bool nbmExpEnsureUnlocked (QString const& mode);       // popup se bloccato; vero = si puo' passare al modo
   bool nbmExpAskUnlock (QString const& mode);            // popup «Abilita comunque (sperimentale)» / «Annulla»
   void nbmExpRefresh (bool leaveLocked);                 // lucchetti, fumetti, pillole; leaveLocked: torna a FT8
-  void nbmExpLoad ();                                    // rilegge NBM/ModiSperimentali/* dal .ini
+  void nbmExpLoad ();                                    // rilegge MultiSettings/NbmModoSperimentale* dal .ini
   bool nbmExpLocked (QString const& mode) const;
   QString nbmExpLockedTip (QString const& mode) const;
   void nbmExpRecheckCurrentMode ();
-  bool m_nbmExpQ65 {false};                              // sbloccato (copia di NBM/ModiSperimentali/Q65)
-  bool m_nbmExpJT65 {false};                             // sbloccato (copia di NBM/ModiSperimentali/JT65)
+  bool m_nbmExpQ65 {false};                              // sbloccato (copia di MultiSettings/NbmModoSperimentaleQ65)
+  bool m_nbmExpJT65 {false};                             // sbloccato (copia di MultiSettings/NbmModoSperimentaleJT65)
   int m_nbmExpQuiet {0};                                 // >0: richieste di programmi/automatismi, niente popup
+  int m_nbmExpBypass {0};                                // >0: cambio di modo fatto dal collaudo automatico, senza blocco
   QString m_nbmExpStartupNote;                           // avvio in FT8 al posto di un modo bloccato
   void scheduleModeRefresh (int, QString const&, std::function<void()>);
   void configureHound (bool, ModeEntry::RetunePolicy);

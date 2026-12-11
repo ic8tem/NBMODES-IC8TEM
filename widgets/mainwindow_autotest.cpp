@@ -361,7 +361,12 @@ void MainWindow::nbmAutoTestScreens (std::function<void ()> next)
   QString const startMode = m_mode;
   for (auto const& pair : QList<QPair<QString, QAction *>> {{"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"Q65", ui->actionQ65},
                                                             {"MSK144", ui->actionMSK144}, {"WSPR", ui->actionWSPR}})
-    if (pair.second) shots->append ({"principale_" + pair.first, [a = pair.second] {a->trigger ();}, true});
+    if (pair.second) shots->append ({"principale_" + pair.first, [this, a = pair.second] {
+        // IC8TEM-Claude (11/12, voce 270, revisione): Q65 bloccato di serie; il bypass vale solo per questo trigger
+        ++m_nbmExpBypass;
+        a->trigger ();
+        --m_nbmExpBypass;
+      }, true});
   shots->append ({"principale_FT8_ritorno", [this] {ui->actionFT8->trigger ();}, true});
   shots->append ({"impostazioni", [this] {QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));}, false});
   shots->append ({"risorse", [this] {nbmResourcesWindow ();}, false});

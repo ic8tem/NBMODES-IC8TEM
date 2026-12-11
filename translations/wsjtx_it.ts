@@ -6576,6 +6576,10 @@ Errore (%2):%3</translation>
         <translation>%1 non è ancora collaudato in aria ed è spento: puoi abilitarlo dal menu Modo o in Impostazioni › Generale</translation>
     </message>
     <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>Vista EME spenta: Q65 e JT65 non sono ancora collaudati in aria e sono spenti. Puoi abilitarli dal menu Modo o in Impostazioni › Generale.</translation>
+    </message>
+    <message>
         <source>%1 not yet tested on the air</source>
         <translation>%1 non ancora collaudato in aria</translation>
     </message>

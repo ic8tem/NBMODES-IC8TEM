@@ -228,6 +228,7 @@
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
+extern bool m_muted;
 
 // IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): fascia in alto della vista compatta che si adatta alla larghezza
 // (spazi, scritta corta, poi «nessuna radio» e livello che cedono): widgets/NbmCompactBarFit.hpp
@@ -8512,11 +8513,36 @@ void MainWindow::nbmSetEmeView (bool on, bool byOperator)
       if (as && as->isChecked ()) as->setChecked (false);   // -> NBM/AS/On falso, timer fermo
       // IC8TEM-Claude (11/12, voce 270): Q65 bloccato -> popup solo se la pillola l'ha accesa l'operatore; all'avvio
       // (byOperator falso) solo la barra di stato
-      if (m_mode != "Q65" && m_mode != "JT65" && ui->actionQ65->isEnabled ())
+      // Revisione 11/12: con Q65 bloccato e JT65 sbloccato si va su JT65 senza popup; se si resta fuori da Q65 e
+      // JT65 (Annulla nel popup, o all'avvio dopo l'aggiornamento dalla 1.8.x con NBM/EmeView/On vero) la vista EME
+      // si spegne: prima restava accesa con il modo in uso (FT8) nascosto e solo due pillole bloccate.
+      if (m_mode != "Q65" && m_mode != "JT65")
         {
-          if (!byOperator) ++m_nbmExpQuiet;
-          ui->actionQ65->trigger ();
-          if (!byOperator) --m_nbmExpQuiet;
+          if (nbmExpLocked (QStringLiteral ("Q65")) && !nbmExpLocked (QStringLiteral ("JT65")) && ui->actionJT65->isEnabled ())
+            {
+              if (!byOperator) ++m_nbmExpQuiet;
+              ui->actionJT65->trigger ();
+              if (!byOperator) --m_nbmExpQuiet;
+            }
+          else if (ui->actionQ65->isEnabled ())
+            {
+              if (!byOperator) ++m_nbmExpQuiet;
+              ui->actionQ65->trigger ();
+              if (!byOperator) --m_nbmExpQuiet;
+            }
+          if (m_mode != "Q65" && m_mode != "JT65" && nbmExpLocked (QStringLiteral ("Q65")))
+            {
+              LOG_INFO ("Pillola EME: Q65 e JT65 non ancora collaudati e bloccati, si resta in " << m_mode.toStdString ()
+                        << " e la vista EME si spegne");
+              statusBar ()->showMessage (tr ("EME view off: Q65 and JT65 are not yet tested on the air and are off. "
+                                             "You can enable them from the Mode menu or in Settings > General."), 15000);
+              // spenta dopo, fuori dal segnale toggled in corso: cosi' la pillola EME segue l'azione e
+              // nbmSetEmeView (false, …) rimette le pillole dei modi e l'aircraft scatter di prima
+              QTimer::singleShot (0, this, [this] {
+                  if (m_nbmEmeAct && m_nbmEmeAct->isChecked () && m_mode != "Q65" && m_mode != "JT65")
+                    m_nbmEmeAct->setChecked (false);
+                });
+            }
         }
     }
   else
