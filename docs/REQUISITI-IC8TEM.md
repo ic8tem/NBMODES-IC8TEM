@@ -1181,3 +1181,5 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE il 11/12 sera (ramo `v330-crediti-superldpc`), richiesta di IU8LMC tramite IC8TEM: la dicitura «con assistenza di Claude (Anthropic)» accanto a superldpc lo faceva sembrare opera di Anthropic, il credito spetta a IU8LMC. Tolta da Informazioni (`widgets/about.cpp`, `translations/wsjtx_it.ts`), `README.md`, `docs/PROVENIENZA.md` e `lib/superldpc/ORIGINE.txt` (anche «commit di Claude»); restano Martino Merola IU8LMC, la sua versione SSE2 e i rilasci di Salvatore Raccampo 9H1SR. Le frasi «scritto con l'aiuto di Claude» sul codice di IC8TEM restano. Prova: lrelease it 5859 finite, 0 non finite; lupdate su about.cpp 0 stringhe nuove.

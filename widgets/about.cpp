@@ -76,8 +76,10 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + QCoreApplication::translate ("CAboutDlg", "MSHV &mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT,"
          " JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.") + br
     + QCoreApplication::translate ("CAboutDlg", "MSHV-IC8TEM &mdash; IC8TEM, GPLv3.") + br
-    + QCoreApplication::translate ("CAboutDlg", "Decodium 4.0 Core Shannon &mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass; with assistance"
-         " of Claude (Anthropic), SSE2 version, releases by Salvatore Raccampo, 9H1SR) and the jt9 program of the late"
+    // IC8TEM-Claude (11/12, IU8LMC contesta la dicitura): superldpc e' opera di IU8LMC; tolto «with assistance of Claude
+    // (Anthropic)», che lo faceva sembrare di Anthropic. Restano l'autore e i collaboratori umani.
+    + QCoreApplication::translate ("CAboutDlg", "Decodium 4.0 Core Shannon &mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass,"
+         " SSE2 version; releases by Salvatore Raccampo, 9H1SR) and the jt9 program of the late"
          " FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).") + br
     + QCoreApplication::translate ("CAboutDlg", "Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.")
     + br
