@@ -82,6 +82,31 @@ namespace
     QColor color;
     explicit NbmMarkData (QColor c) : color {c} {}
   };
+  // IC8TEM-Claude (12/12, revisione del fumetto sul ⚠): togliendo una riga insieme all'a capo davanti, Qt unisce i
+  // blocchi e la riga sopra prende stato e dati della riga tolta (provato con Qt 5.15: 64 -> -1). Spariva cosi' il
+  // fumetto del ⚠ della riga sopra, e con lui i segni JTDX (rosso/blu, «altri messaggi», rombo PSK, tratteggio Fox).
+  // Si salvano prima e si rimettono dopo
+  struct NbmBlockMarks
+  {
+    bool valid {false};
+    int state {-1};
+    QColor color;
+  };
+  NbmBlockMarks nbmSaveMarks (QTextBlock const& b)
+  {
+    NbmBlockMarks m;
+    if (!b.isValid ()) return m;
+    m.valid = true;
+    m.state = b.userState ();
+    if (auto * d = dynamic_cast<NbmMarkData *> (b.userData ())) m.color = d->color;
+    return m;
+  }
+  void nbmRestoreMarks (QTextBlock b, NbmBlockMarks const& m)
+  {
+    if (!m.valid || !b.isValid ()) return;
+    b.setUserState (m.state);
+    b.setUserData (m.color.isValid () ? new NbmMarkData {m.color} : nullptr);
+  }
   // IC8TEM-Claude (9/12, voce 8): riga della striscia «chi mi chiama» nel documento (dal fondo, ultime 600)
   QTextBlock nbmFindLine (QTextDocument const * doc, QString const& text)
   {
@@ -653,7 +678,7 @@ bool DisplayText::viewportEvent (QEvent * e)
       if (m_nbmElide && nbmRowFit (b).elided)
         {
           QToolTip::showText (he->globalPos (), warn.isEmpty () ? b.text ().simplified ()
-                              : "<qt>" + b.text ().simplified ().toHtmlEscaped () + "<br><br>" + warn.toHtmlEscaped () + "</qt>", viewport ());
+                              : "<qt><nobr>" + b.text ().simplified ().toHtmlEscaped () + "</nobr><br><br>" + warn.toHtmlEscaped () + "</qt>", viewport ());
           return true;
         }
       if (!warn.isEmpty ())
@@ -884,9 +909,11 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       auto const last = document ()->lastBlock ();
       if (last.text ().startsWith (QLatin1String ("---")))
         {
+          auto const above = nbmSaveMarks (last.previous ());
           QTextCursor c {last};
           c.select (QTextCursor::BlockUnderCursor);   // con il ritorno a capo prima, se c'e'
           c.removeSelectedText ();
+          if (above.valid) nbmRestoreMarks (document ()->lastBlock (), above);
         }
     }
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
@@ -1819,10 +1846,15 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           && it->at.block ().text ().contains (facts.sender))
         {
           auto c = it->at;
+          auto const above = nbmSaveMarks (c.block ().previous ());
           c.movePosition (QTextCursor::StartOfBlock);
           c.movePosition (QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
           c.removeSelectedText ();
-          if (!c.atStart ()) c.deletePreviousChar ();   // toglie anche l'a capo
+          if (!c.atStart ())
+            {
+              c.deletePreviousChar ();   // toglie anche l'a capo
+              nbmRestoreMarks (c.block (), above);
+            }
           else c.deleteChar ();
           LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << facts.sender.toStdString ());
         }
