@@ -58,6 +58,7 @@ namespace nbm
       bool failed {false};
     };
     void start (Job const& job);
+    void enqueue (Job const& job);
     void done ();
 
     bool on_ {false};
@@ -65,7 +66,9 @@ namespace nbm
     bool collecting_ {false};
     bool running_ {false};
     bool queued_ {false};
-    Job cur_;
+    Job cur_;            // periodo che MSHV sta decodificando (ne raccoglie le righe)
+    Job wait_;           // periodo arrivato mentre MSHV lavorava ancora: come in MSHV, il piu' nuovo sostituisce
+    bool waiting_ {false};
     Job next_;
     QFutureWatcher<Result> * watcher_ {nullptr};
   };

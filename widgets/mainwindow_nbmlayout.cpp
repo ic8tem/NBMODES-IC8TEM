@@ -5622,11 +5622,14 @@ void MainWindow::nbmEnsurePingDisplay ()
         // l'audio del periodo arriva (periodStart) dal collegamento di periodCompleted piu' sotto, dopo il controllo dei
         // periodi esclusi (voce 97) e subito prima di decodePeriod; righe e fine di MSHV arrivano in coda, dopo
         connect (m_nbmMshv, &nbm::MshvEngine::decoded, fskN,
-                 [fskN] (QString const& utc, double t, int ms, int, int df, QString const& msg, bool, QString const&) {
-            fskN->mainLine (utc, t, ms, df, msg);
+                 [fskN] (QString const& utc, double t, int ms, int, int, QString const& msg, bool, QString const&) {
+            // 11/12, prova a vista: per FSK441 il «df» del segnale e' f0 (frequenza del ping), non il DF: non si usa
+            fskN->mainLine (utc, t, ms, nbm::fsk441n::kUnknownDf, msg);
           });
         connect (m_nbmMshv, &nbm::MshvEngine::finished, fskN, [this, fskN] {
             // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
+            // 11/12, prova a vista: la fine di un clic sul display (decodePick) non chiude il periodo di N
+            if (m_nbmMshv->picking ()) return;
             if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (); else fskN->cancel ();
           });
         // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a

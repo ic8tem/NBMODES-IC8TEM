@@ -207,7 +207,7 @@ namespace nbm
         {
           bool const near = std::fabs (n.t - m.t) <= 0.5
             || (n.t <= m.t + m.ms / 1000.0 + 0.1 && m.t <= n.t + n.ms / 1000.0 + 0.1);
-          if (!near || std::abs (n.df - m.df) > 100) continue;
+          if (!near || (m.df != kUnknownDf && std::abs (n.df - m.df) > 100)) continue;
           if (sameText (n.text, m.text)) return true;
           // tutte le parole della riga N gia' nella riga di MSHV
           auto const w = words (cleanText (n.text));

@@ -23,7 +23,9 @@ namespace nbm
     on_ = on;
     collecting_ = false;
     queued_ = false;
+    waiting_ = false;
     cur_ = Job {};
+    wait_ = Job {};
     next_ = Job {};
     LOG_INFO ("FSK441-N: secondo motore FSK441 " << (on ? "acceso" : "spento"));
   }
@@ -31,7 +33,19 @@ namespace nbm
   void Fsk441NRunner::periodStart (QString const& utc, QVector<short> const& samples)
   {
     if (!on_) return;
-    cur_ = Job {utc, samples, {}, impulseReject_};   // QVector condiviso: nessuna copia finche' nessuno lo cambia
+    // IC8TEM-Claude (11/12, voce 210, prova a vista con 3 WAV di fila): MSHV ancora sul periodo prima. Prima il periodo
+    // nuovo prendeva il posto di quello in corso e alla fine di MSHV N partiva sull'audio nuovo senza le sue righe (i
+    // doppioni sarebbero usciti come «(N)»). Ora si fa come MshvEngine: uno in decodifica, uno solo in attesa
+    // (il piu' nuovo sostituisce), e le righe vanno al periodo con lo stesso orario
+    Job j {utc, samples, {}, impulseReject_};   // QVector condiviso: nessuna copia finche' nessuno lo cambia
+    if (collecting_)
+      {
+        if (waiting_) LOG_INFO ("FSK441-N: periodo " << wait_.utc << " saltato (MSHV ancora occupato)");
+        wait_ = j;
+        waiting_ = true;
+        return;
+      }
+    cur_ = j;
     collecting_ = true;
   }
 
@@ -39,29 +53,43 @@ namespace nbm
   {
     // IC8TEM-Claude (11/12, voce 210, revisione): MSHV lento consegna righe del periodo prima dopo l'inizio del nuovo, e
     // un clic sul display (decodePick) marca come «picked» anche le righe del periodo ancora in viaggio: si guarda il periodo
-    if (!on_ || !collecting_ || utc.left (6) != cur_.utc.left (6)) return;
-    cur_.main.push_back ({t, ms, df, msg.trimmed ().toStdString ()});
+    if (!on_ || !collecting_) return;
+    fsk441n::MainLine const m {t, ms, df, msg.trimmed ().toStdString ()};
+    if (utc.left (6) == cur_.utc.left (6)) cur_.main.push_back (m);
+    else if (waiting_ && utc.left (6) == wait_.utc.left (6)) wait_.main.push_back (m);
   }
 
   void Fsk441NRunner::mainFinished ()
   {
     if (!on_ || !collecting_) return;
+    // MshvEngine da' una sola fine quando un periodo nuovo arriva mentre decodifica quello prima (la fine vecchia non
+    // vale): a quel punto le righe di tutti e due sono arrivate, e partono tutti e due
     collecting_ = false;
+    enqueue (cur_);
+    cur_ = Job {};
+    if (waiting_) enqueue (wait_);
+    waiting_ = false;
+    wait_ = Job {};
+  }
+
+  void Fsk441NRunner::enqueue (Job const& job)
+  {
     if (running_)
       {
         // PC lento: il periodo prima e' ancora in corso; si tiene solo l'ultimo in attesa
         if (queued_) LOG_INFO ("FSK441-N: periodo " << next_.utc << " saltato (motore N ancora occupato)");
-        next_ = cur_;
+        next_ = job;
         queued_ = true;
       }
-    else start (cur_);
-    cur_ = Job {};
+    else start (job);
   }
 
   void Fsk441NRunner::cancel ()
   {
     collecting_ = false;
+    waiting_ = false;
     cur_ = Job {};
+    wait_ = Job {};
   }
 
   void Fsk441NRunner::start (Job const& job)

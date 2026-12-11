@@ -234,6 +234,10 @@ private Q_SLOTS:
     QVERIFY (!duplicateOf (n, {{5.02, 300, 45, "IC8TEM"}}));
     n.text = "IC8TEM";
     QVERIFY (duplicateOf (n, {{5.02, 300, 45, "IC8TEM IK0ABC 26"}}));
+    // 11/12, prova a vista (periodo 120300): nel programma il DF di MSHV non e' noto, contano tempo e testo
+    n.t = 27.1; n.ms = 520; n.df = 0; n.text = "RR RRR RRR RRR RRR RRR RRR RRR RRR RRR RRR RRR";
+    QVERIFY (duplicateOf (n, {{27.1, 1140, kUnknownDf, "YHVJA #RR RRR RRR RRR RRR RRR RRR RRR RRR RRR"}}));
+    QVERIFY (!duplicateOf (n, {{12.0, 1140, kUnknownDf, "YHVJA #RR RRR RRR RRR RRR RRR RRR RRR RRR RRR"}}));
   }
 
   void strongPing ()

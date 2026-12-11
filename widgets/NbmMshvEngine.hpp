@@ -87,6 +87,8 @@ namespace nbm
                            QString const& apTag);
     Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)
     bool busy () const {return busy_;}
+    // IC8TEM-Claude (11/12, voce 210): l'ultima richiesta e' un clic sul display (decodePick), non un periodo intero
+    bool picking () const {return picking_;}
 
   private:
     void ensure ();

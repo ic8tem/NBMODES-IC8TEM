@@ -102,9 +102,14 @@ namespace nbm
     {
       double t {0};
       int ms {0};
-      int df {0};
+      int df {0};             // kUnknownDf: DF non noto, il doppione si giudica da tempo e testo
       std::string text;
     };
+
+    // IC8TEM-Claude (11/12, voce 210, prova a vista): nel programma la riga di MSHV arriva col segnale
+    // MshvEngine::decoded, che per FSK441 porta la colonna 7 (f0, la frequenza del ping, es. 1765 Hz) e non il DF
+    // (colonna 5): confrontata col DF di N faceva passare per «nuova (N)» ogni doppione (periodo 120300, RRR)
+    int constexpr kUnknownDf = -100000;
     // la riga N e' gia' stata data dal motore principale: stesso ping (tempo entro 0,5 s o durate che si sovrappongono,
     // DF entro 100 Hz) e stesso testo (uguale, o un pezzo comune lungo almeno il 70% della riga N, o tutte le sue parole
     // nella riga di MSHV). Revisione: col solo «pezzo di 4 caratteri» il mio nominativo, che c'e' quasi sempre in tutte e
