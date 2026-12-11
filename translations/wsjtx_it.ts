@@ -30043,6 +30043,34 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 </context>
 <context>
     <name>Configuration::impl</name>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Ferma la TX se il ROS resta sopra</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Serve «Leggere e visualizzare PWR e SWR» (Hamlib) o una radio TCI. Durante una trasmissione, se il ROS resta sopra la soglia per i secondi indicati, NBMODES ferma la TX, avvisa e scrive il motivo nel log verboso. Spenta sulle bande con transverter. Spenta di serie.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>Soglia del ROS (lo stesso valore di Strumenti › Potenza TX e ROS › Ferma la TX oltre il ROS)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 letture</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Per quanto il ROS deve restare sopra la soglia (0 = due letture alte di fila, come prima)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>per</translation>
+    </message>
 </context>
 <context>
     <name>nbm::MissedCqWindow</name>

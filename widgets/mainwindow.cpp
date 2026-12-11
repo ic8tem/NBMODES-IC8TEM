@@ -14357,23 +14357,26 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
                         : QString {});
 }
 
-bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s)
+bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fresh)
 {
   // NBMODES (R4): soglia scelta dall'utente (Strumenti › ROS), controllo spento con il
   // transverter: il ROS letto dalla radio e' quello dell'uscita verso il transverter
   auto const limit = m_settings->value ("NBM/SwrLimit", 250).toUInt ();
-  // (30/11) una sola lettura alta all'inizio della TX e' un transitorio (ROS 3,65 e poi 0 nel registro):
-  // si ferma solo con due letture alte di fila
-  static int highReads = 0;
-  if (s.swr () <= limit) highReads = 0;
-  else if (s.ptt ()) ++highReads;
-  if (!m_config.PWR_and_SWR () || !m_config.check_SWR () || !s.online ()
-      || s.swr () <= limit || highReads < 2
-      || !(s.ptt () || g_iptt == 1 || m_transmitting || m_tune
-           || m_tx_when_ready || ptt1Timer.isActive ()))
-    {
-      return false;
-    }
+  // (30/11) una sola lettura alta all'inizio della TX e' un transitorio (ROS 3,65 e poi 0 nel registro).
+  // IC8TEM-Claude (10/12, voce 184, idea di VU3EXH dal firmware sBITX): la TX si ferma se il ROS resta sopra la
+  // soglia per NBM/SwrHoldS secondi (Impostazioni › Radio, 2 s di serie; 0 = due letture alte di fila come prima).
+  // Decisione in nbm::SwrGuard (NbmSwrGuard.hpp, test_nbm_sbitx_ideas). Hamlib manda solo i cambiamenti: un ROS
+  // fermo arriva una volta sola, quindi un timer ricontrolla allo scadere del tempo (nbmSwrGuardRecheck).
+  // IC8TEM-Claude (11/12, voce 184, revisione): con il polling CAT lento (2 s o piu') una lettura alta isolata non
+  // veniva smentita prima dello scadere del tempo: il tempo vale almeno un polling e mezzo secondo
+  int const holdMs = nbm::SwrGuard::effectiveHoldMs (qBound (0, m_settings->value ("NBM/SwrHoldS", 2).toInt (), 10) * 1000,
+                                                     m_settings->value ("Polling", 0).toInt () & 0x7fff);
+  bool const txOn = s.ptt () || g_iptt == 1 || m_transmitting || m_tune || m_tx_when_ready || ptt1Timer.isActive ();
+  bool const guardOn = m_config.PWR_and_SWR () && m_config.check_SWR () && s.online ();
+  // in RX la lettura non conta (la radio puo' ridare l'ultimo valore letto in TX)
+  bool const stop = m_nbmSwrGuard.feed (nbm::SwrGuard::monoMs (), guardOn ? s.swr () : 0u, txOn && s.ptt (), limit, holdMs, fresh);
+  nbmSwrGuardArm (holdMs);
+  if (!stop) return false;
   if (m_config.stations () && m_config.stations ()->tx_offset (m_operatingFrequency.rx ()) != 0)
     {
       static bool told {false};
@@ -14382,7 +14385,8 @@ bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s)
       return false;
     }
 
-  LOG_WARN ("TX fermata per ROS " << s.swr () / 100. << " oltre il limite " << limit / 100.);
+  LOG_WARN ("TX fermata per ROS " << s.swr () / 100. << " oltre il limite " << limit / 100.
+            << (holdMs > 0 ? " per " + std::to_string (holdMs / 1000) + " s di fila" : std::string {" (due letture di fila)"}));
   requestTxStop (TxEvidence::TxStopReason::Error);
   return true;
 }

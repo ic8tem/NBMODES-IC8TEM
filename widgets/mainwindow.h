@@ -76,6 +76,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
+#include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -1622,6 +1623,9 @@ private:
   void nbmTxGapNote (DecodedText const&);
   void nbmTxGapUpdateButton ();
   void nbmTxGapApply ();
+  nbm::SwrGuard m_nbmSwrGuard;               // voce 184: SWR sopra soglia per N secondi -> TX fermata
+  QTimer * m_nbmSwrTimer {nullptr};
+  void nbmSwrGuardArm (int holdMs);
   QMap<QString, int> m_nbmStatBy;
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};
@@ -2537,7 +2541,7 @@ private:
                               quint32 expiries, quint32 invalid);
   void startTxAudioAfterPttDelay ();
   void updateRigMeters (Transceiver::TransceiverState const&);
-  bool stopForHighSWR (Transceiver::TransceiverState const&);
+  bool stopForHighSWR (Transceiver::TransceiverState const&, bool fresh = true);   // fresh: voce 184
   void showHighSWRWarning (unsigned swr);
   void updateStatusBar();
   void updateMainWindowAccessibility();

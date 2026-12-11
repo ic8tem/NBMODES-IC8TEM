@@ -132,6 +132,30 @@ void MainWindow::nbmMissedCqLogged (QString const& call, QString const& band)
 }
 
 // ---------------------------------------------------------------------------------------------
+// voce 184: protezione SWR. La decisione e' in stopForHighSWR (mainwindow.cpp) con nbm::SwrGuard; qui il timer che
+// ricontrolla allo scadere dei secondi quando la radio non manda letture nuove (Hamlib manda solo i cambiamenti).
+
+void MainWindow::nbmSwrGuardArm (int holdMs)
+{
+  if (!m_nbmSwrGuard.high () || holdMs <= 0)
+    {
+      if (m_nbmSwrTimer) m_nbmSwrTimer->stop ();
+      return;
+    }
+  if (!m_nbmSwrTimer)
+    {
+      m_nbmSwrTimer = new QTimer {this};
+      m_nbmSwrTimer->setSingleShot (true);
+      connect (m_nbmSwrTimer, &QTimer::timeout, this, [this] {
+          // stesso controllo con l'ultimo stato della radio; non e' una lettura nuova
+          if (stopForHighSWR (m_rigState, false)) showHighSWRWarning (m_rigState.swr ());
+        });
+    }
+  if (m_nbmSwrTimer->isActive ()) return;   // gia' in attesa: il tempo conta dalla prima lettura alta
+  auto const wait = m_nbmSwrGuard.pendingMs (nbm::SwrGuard::monoMs (), holdMs);
+  m_nbmSwrTimer->start (int (qBound<qint64> (0, wait, 10000)) + 20);
+}
+
 // ---------------------------------------------------------------------------------------------
 // voce 181: TX nel buco libero. Solo a richiesta dell'operatore (pulsante ◀▶ accanto a ▲▼, Strumenti, Ctrl+Maiusc+T):
 // mai da sola, e mai cambia altro che la casella della frequenza TX (come ▲).
@@ -232,5 +256,13 @@ void MainWindow::nbmSbitxSetup ()
     if (m_nbmWinMenu) m_nbmWinMenu->addAction (a);
     else ui->menuView->addAction (a);
   }
+
+  // voce 184: il menu Strumenti › Ferma la TX sopra ROS segue la soglia scelta anche nelle Impostazioni
+  if (auto * swr = findChild<QMenu *> (QStringLiteral ("nbmMenuSwr")))
+    connect (swr, &QMenu::aboutToShow, this, [this, swr] {
+        auto const cur = QString::number (m_settings->value ("NBM/SwrLimit", 250).toUInt () / 100., 'f', 1);
+        for (auto * a : swr->actions ())
+          if (a->isCheckable ()) a->setChecked (a->text () == cur);
+      });
 
 }

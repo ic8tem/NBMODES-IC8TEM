@@ -201,6 +201,7 @@
 #include <QFontDialog>
 #include <QComboBox>
 #include <QSpinBox>
+#include <QDoubleSpinBox>
 #include <QScopedValueRollback>
 #include <QScopedPointer>
 #include <QSignalBlocker>
@@ -1097,6 +1098,8 @@ private:
   nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
+  QDoubleSpinBox * nbm_swr_limit_ {nullptr};   // IC8TEM-Claude (10/12, voce 184): soglia SWR (NBM/SwrLimit x100, anche in Strumenti)
+  QSpinBox * nbm_swr_hold_ {nullptr};          // IC8TEM-Claude (10/12, voce 184): secondi sopra soglia (NBM/SwrHoldS)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
@@ -3868,6 +3871,41 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->TxWatchdog_Layout->addWidget (lbl);
     ui_->TxWatchdog_Layout->addWidget (nbm_ms_giveup_);
   }
+  // IC8TEM-Claude (10/12, voce 184, IC8TEM: «ok apri sessione e compila»): protezione SWR come l'idea di VU3EXH
+  // (firmware sBITX: SWR sopra soglia per 2 s di fila -> TX fermata). La casella «Ferma la TX» c'era gia' (spenta
+  // di serie); accanto ora la soglia (la stessa di Strumenti › Potenza TX e ROS) e i secondi sopra la soglia.
+  {
+    ui_->check_SWR_check_box->setText (tr ("Halt Tx when SWR stays above"));
+    ui_->check_SWR_check_box->setToolTip (tr ("Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, "
+                                              "if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning "
+                                              "and writes the reason in the verbose log. Off on bands with a transverter. Off by default."));
+    nbm_swr_limit_ = new QDoubleSpinBox;
+    nbm_swr_limit_->setRange (1.2, 5.0);
+    nbm_swr_limit_->setDecimals (1);
+    nbm_swr_limit_->setSingleStep (0.1);
+    nbm_swr_limit_->setToolTip (tr ("SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)"));
+    nbm_swr_hold_ = new QSpinBox;
+    nbm_swr_hold_->setRange (0, 10);
+    nbm_swr_hold_->setSuffix (tr (" s"));
+    nbm_swr_hold_->setSpecialValueText (tr ("2 readings"));
+    nbm_swr_hold_->setToolTip (tr ("How long the SWR must stay above the threshold (0 = two high readings in a row, as before)"));
+    auto * w = new QWidget;
+    w->setObjectName (QStringLiteral ("nbmSwrGuardRow"));
+    auto * h = new QHBoxLayout {w};
+    h->setContentsMargins (0, 0, 0, 0);
+    h->addWidget (nbm_swr_limit_);
+    h->addWidget (new QLabel {tr ("for")});
+    h->addWidget (nbm_swr_hold_);
+    h->addStretch (1);
+    ui_->gridLayout_25->addWidget (w, 0, 4);
+    auto const follow = [this] {
+        bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked ();
+        nbm_swr_limit_->setEnabled (on);
+        nbm_swr_hold_->setEnabled (on);
+      };
+    connect (ui_->check_SWR_check_box, &QCheckBox::toggled, this, follow);
+    connect (ui_->PWR_and_SWR_check_box, &QCheckBox::toggled, this, follow);
+  }
 
   //
   // colours and highlighting setup
@@ -4380,6 +4418,9 @@ void Configuration::impl::initialize_models ()
       nbm_autoseq_repeats_cq_->setEnabled (!nbm_autoseq_repeats_ || nbm_autoseq_repeats_->value () > 0);
     }
   if (nbm_ms_giveup_) nbm_ms_giveup_->setValue (qBound (0, settings_->value ("NBM/MsGiveUpMin", 10).toInt (), 60));
+  if (nbm_swr_limit_) nbm_swr_limit_->setValue (qBound (120u, settings_->value ("NBM/SwrLimit", 250).toUInt (), 500u) / 100.);   // voce 184
+  if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
+  if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (lotw_since_on_)
     {
@@ -6442,6 +6483,8 @@ void Configuration::impl::accept ()
   if (nbm_autoseq_repeats_) settings_->setValue ("NBM/AutoSeqRepeats", nbm_autoseq_repeats_->value ());
   if (nbm_autoseq_repeats_cq_) settings_->setValue ("NBM/AutoSeqRepeatsCq", nbm_autoseq_repeats_cq_->isChecked ());
   if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
+  if (nbm_swr_limit_) settings_->setValue ("NBM/SwrLimit", unsigned (nbm_swr_limit_->value () * 100. + 0.5));   // voce 184
+  if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (lotw_since_on_)
     {

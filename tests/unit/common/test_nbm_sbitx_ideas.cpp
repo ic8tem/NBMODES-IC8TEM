@@ -11,6 +11,7 @@
 
 #include "widgets/NbmTxGap.hpp"
 #include "widgets/NbmMissedCq.hpp"
+#include "widgets/NbmSwrGuard.hpp"
 
 namespace
 {
@@ -135,6 +136,71 @@ private slots:
     QCOMPARE (nbm::missedcq::ago (45000), QString {"45 s"});
     QCOMPARE (nbm::missedcq::ago (185000), QString {"3 min"});
     QCOMPARE (nbm::missedcq::ago (4800000), QString {"1 h 20 min"});
+  }
+
+  // --- voce 184: protezione SWR (valori finti, mai la radio) ---------------------------------------
+
+  void swrGuardStopsAfterHold ()
+  {
+    nbm::SwrGuard g;
+    // SWR 3,0 in TX con soglia 2,0 e 2 s: alle letture di 0, 1, 1,9 s niente; a 2 s si ferma
+    QVERIFY (!g.feed (0, 300, true, 200, 2000));
+    QCOMPARE (g.pendingMs (0, 2000), qint64 (2000));
+    QVERIFY (!g.feed (1000, 310, true, 200, 2000));
+    QVERIFY (!g.feed (1900, 300, true, 200, 2000));
+    QVERIFY (g.feed (2000, 300, true, 200, 2000));
+    QVERIFY (!g.high ());                                      // dopo lo stop il conto riparte
+    // Hamlib manda solo i cambiamenti: una lettura sola e poi il ricontrollo a tempo (fresh = false)
+    QVERIFY (!g.feed (10000, 300, true, 200, 2000));
+    QVERIFY (!g.feed (11000, 300, true, 200, 2000, false));
+    QVERIFY (g.feed (12000, 300, true, 200, 2000, false));
+  }
+
+  void swrGuardResets ()
+  {
+    nbm::SwrGuard g;
+    // un picco breve: 3,65 e poi 1,3 -> niente stop
+    QVERIFY (!g.feed (0, 365, true, 200, 2000));
+    QVERIFY (!g.feed (500, 130, true, 200, 2000));
+    QVERIFY (!g.feed (2500, 130, true, 200, 2000));
+    QCOMPARE (g.pendingMs (2500, 2000), qint64 (-1));
+    // in RX non si ferma niente (la radio ridà l'ultimo valore letto in TX)
+    QVERIFY (!g.feed (3000, 400, false, 200, 2000));
+    QVERIFY (!g.feed (6000, 400, false, 200, 2000));
+    // una lettura 0 (TCI fra due TX, radio che non lo dice) azzera: niente stop su dati vecchi
+    QVERIFY (!g.feed (7000, 300, true, 200, 2000));
+    QVERIFY (!g.feed (8000, 0, true, 200, 2000));
+    QVERIFY (!g.feed (9500, 300, true, 200, 2000));
+    QVERIFY (!g.feed (11000, 300, true, 200, 2000));
+    QVERIFY (g.feed (11500, 300, true, 200, 2000));
+    // uguale alla soglia non e' sopra
+    QVERIFY (!g.feed (20000, 200, true, 200, 0));
+    QVERIFY (!g.feed (21000, 200, true, 200, 0));
+  }
+
+  void swrGuardSlowPolling ()
+  {
+    // 11/12, revisione: polling CAT a 5 s, tempo scelto 2 s -> almeno 5,5 s, cosi' la lettura bassa successiva
+    // smentisce un picco isolato prima dello stop
+    QCOMPARE (nbm::SwrGuard::effectiveHoldMs (2000, 1), 2000);
+    QCOMPARE (nbm::SwrGuard::effectiveHoldMs (2000, 5), 5500);
+    QCOMPARE (nbm::SwrGuard::effectiveHoldMs (0, 5), 0);        // due letture: invariato
+    nbm::SwrGuard g;
+    int const hold = nbm::SwrGuard::effectiveHoldMs (2000, 5);
+    QVERIFY (!g.feed (0, 365, true, 250, hold));
+    QVERIFY (!g.feed (2100, 365, true, 250, hold, false));      // ricontrollo a tempo: non basta
+    QVERIFY (!g.feed (5000, 0, true, 250, hold));                // la lettura dopo: 0, il picco era un transitorio
+    QVERIFY (!g.high ());
+    QVERIFY (g.monoMs () >= 0);
+  }
+
+  void swrGuardZeroHoldIsTwoReadings ()
+  {
+    // 0 s: come prima (R4 del 30/11), due letture alte di fila, subito
+    nbm::SwrGuard g;
+    QVERIFY (!g.feed (0, 300, true, 250, 0));
+    QVERIFY (!g.feed (0, 300, true, 250, 0, false));           // il ricontrollo non e' una lettura
+    QVERIFY (g.feed (100, 300, true, 250, 0));
   }
 
 };
