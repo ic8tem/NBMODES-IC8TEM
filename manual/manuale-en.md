@@ -401,7 +401,7 @@ For the **ft8activity.it** evening: **Accessories › FT8/FT4 › Wednesday FT8 
 
 - **T/R period per band**: 30 s on 2 m, 15 s on 6 and 4 m (adjustable). **Sh** short messages are off by default. **F Tol** is at maximum by default (500 Hz).
 - **All pings**: every ping with its own SNR, as in MSHV.
-- **MSK144 decoders** (*Decode › MSK144 decoders*): **Automatic** (the default) uses WSJT-X and MSHV together on fast PCs and MSHV only on slow ones (2 cores or fewer, or the WSJT-X decoder above 35% of the time: «Decoder MSK144» line in the log); you can also choose WSJT-X + MSHV, WSJT-X only or MSHV only. With both, lines are marked **(W)**, **(M)** or **(WM)** if both find them. MSHV dB values are converted to the WSJT-X scale.
+- **MSK144 decoders** (*Decode › MSK144 decoders*): **Automatic** (the default) always uses WSJT-X and MSHV together, on slow PCs too (the «Decoder MSK144» line in the log only says whether the PC is judged slow); you can also choose WSJT-X + MSHV, WSJT-X only or MSHV only. With both, lines are marked **(W)**, **(M)** or **(WM)** if both find them. MSHV dB values are converted to the WSJT-X scale.
 - **WAV files**: with «Save decoded», one short WAV per decoded ping (0.5 s before and 1.5 s after), not the whole period.
 - **ZAP and NB2**: they remove steady carriers and short impulses without touching pings.
 - In MS modes the **AGC must be off**: NBMODES asks with a popup and switches it off via CAT when it can.
