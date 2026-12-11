@@ -8851,6 +8851,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
         nbmSnrTrendNote (decodedtext);   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (solo con MA o Caccia accese)
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
+        if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
 
@@ -12833,6 +12834,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
   nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
   nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
+  nbmMissedCqLogged (call, m_config.bands ()->find (dial_freq));   // IC8TEM-Claude (10/12, voce 183): non piu' «perso»
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
   // IC8TEM-Claude (9/12, V11): ogni QSO nel log (a mano o in automatico) blocca per 10 minuti le registrazioni

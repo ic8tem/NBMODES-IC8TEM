@@ -284,6 +284,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmResizeBorder.cpp
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
+  widgets/NbmMissedCqWindow.cpp
   widgets/NbmBandSchedule.cpp
   widgets/NbmCollaudo.cpp
   widgets/NbmAirCheckupWindow.cpp

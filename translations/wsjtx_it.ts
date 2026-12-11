@@ -29971,6 +29971,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ persi: quel CQ è stato sentito in %1, ora il modo è %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ persi: quel CQ è stato sentito in %1, ora la banda è %2</translation>
+    </message>
+    <message>
         <source>TX in the free gap: not while transmitting</source>
         <translation>TX nel buco libero: non durante la trasmissione</translation>
     </message>
@@ -30006,6 +30014,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Tx in the widest free gap</source>
         <translation>TX nel buco libero più largo</translation>
     </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ persi…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Chi ha chiamato CQ e non è nel log su quella banda: nominativo, banda, ultimo SNR, quante volte sentito, da quanto tempo. Raccoglie solo mentre la finestra è aperta.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::MultiAnswerDialog</name>
@@ -30031,6 +30047,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>nbm::MissedCqWindow</name>
     <message>
+        <source>Missed CQs</source>
+        <translation>CQ persi</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Chi ha chiamato CQ e non è nel log su quella banda (raccolti solo mentre questa finestra è aperta, al massimo %1). Doppio clic: lo chiami, come con il doppio clic sulla riga decodificata.</translation>
+    </message>
+    <message>
         <source>Call</source>
         <translation>Nominativo</translation>
     </message>
@@ -30041,6 +30065,25 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>SNR</source>
         <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Sentito</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Ultima volta</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Svuota</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n stazione</numerusform>
+            <numerusform>%n stazioni</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

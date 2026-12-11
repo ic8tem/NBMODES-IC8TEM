@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "widgets/NbmTxGap.hpp"
+#include "widgets/NbmMissedCq.hpp"
 
 namespace
 {
@@ -98,6 +99,42 @@ private slots:
     QVERIFY (int (h.offsets ().size ()) <= 4 * nbm::txgap::kPerPeriod);
     h.clear ();
     QCOMPARE (h.periods (), 0);
+  }
+
+  // --- voce 183: CQ persi ------------------------------------------------------------------------
+
+  void missedCqCountsAndWorked ()
+  {
+    nbm::missedcq::Store s;
+    s.note ("K1ABC", "20m", "FT8", -12, 1000, "l1", false);
+    s.note ("K1ABC", "20m", "FT8", -8, 16000, "l2", false);
+    s.note ("K1ABC", "40m", "FT8", -20, 17000, "l3", false);   // altra banda: voce a parte
+    s.note ("JA1XYZ", "20m", "FT8", -18, 2000, "l4", true);    // gia' lavorato: non e' perso
+    QCOMPARE (s.size (), 2);
+    auto l = s.sorted ();
+    QCOMPARE (l[0].band, QString {"40m"});                     // il piu' recente prima
+    QCOMPARE (l[1].count, 2);
+    QCOMPARE (l[1].snr, -8);
+    QCOMPARE (l[1].line, QString {"l2"});
+    QCOMPARE (l[1].firstMs, qint64 (1000));
+    // lavorato sulla banda (lo dice la riga dopo il QSO, o il log): esce solo da quella banda
+    s.worked ("K1ABC", "20m");
+    QCOMPARE (s.size (), 1);
+    s.note ("K1ABC", "40m", "FT8", -20, 18000, "l5", true);
+    QCOMPARE (s.size (), 0);
+  }
+
+  void missedCqCapOldestOut ()
+  {
+    nbm::missedcq::Store s {500};
+    for (int i = 0; i < 600; ++i) s.note (QStringLiteral ("C%1").arg (i), "20m", "FT8", -10, 1000 + i, {}, false);
+    QCOMPARE (s.size (), 500);
+    auto const l = s.sorted ();
+    QCOMPARE (l.first ().call, QString {"C599"});
+    QCOMPARE (l.last ().call, QString {"C100"});               // i primi 100 (i piu' vecchi) sono usciti
+    QCOMPARE (nbm::missedcq::ago (45000), QString {"45 s"});
+    QCOMPARE (nbm::missedcq::ago (185000), QString {"3 min"});
+    QCOMPARE (nbm::missedcq::ago (4800000), QString {"1 h 20 min"});
   }
 
 };

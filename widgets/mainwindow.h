@@ -151,6 +151,7 @@ namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12,
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
+namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace Ui {
 class MainWindow;
 }
@@ -1609,6 +1610,10 @@ private:
   void nbmSnrTrendNote (DecodedText const&);
   int nbmMaTrendAdj (QString const& call) const;
   void nbmMaTrendRefresh ();
+  QPointer<nbm::MissedCqWindow> m_nbmMissedCq;   // voce 183: «CQ persi», creata al primo uso
+  void nbmMissedCqOpen ();
+  void nbmMissedCqNote (DecodedText const&);
+  void nbmMissedCqLogged (QString const& call, QString const& band);
   void nbmSbitxSetup ();
   nbm::txgap::History m_nbmTxGap;            // voce 181: frequenze delle decodifiche degli ultimi 4 periodi
   QString m_nbmTxGapBand;

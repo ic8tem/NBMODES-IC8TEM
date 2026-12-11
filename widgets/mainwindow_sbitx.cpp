@@ -21,6 +21,7 @@
 #include "DecodeClassification.hpp"
 #include "DecodedMessageReaction.hpp"
 #include "Decoder/decodedtext.h"
+#include "widgets/NbmMissedCqWindow.hpp"
 
 // ---------------------------------------------------------------------------------------------
 // voce 182: andamento dell'SNR nella coda di Multi Answer e Caccia
@@ -78,6 +79,58 @@ void MainWindow::nbmMaTrendRefresh ()
 }
 
 // ---------------------------------------------------------------------------------------------
+// voce 183: «CQ persi» (Accessori › Finestre). La finestra si crea al primo uso e raccoglie solo mentre e' aperta.
+
+void MainWindow::nbmMissedCqOpen ()
+{
+  if (!m_nbmMissedCq)
+    {
+      m_nbmMissedCq = new nbm::MissedCqWindow {this};
+      connect (m_nbmMissedCq.data (), &nbm::MissedCqWindow::callRequested, this, [this] (QString const& line, QString const& mode, QString const& band) {
+          // stesso modo della riga, come il doppio clic su una riga vecchia dell'Attivita' di banda
+          if (mode != m_mode)
+            {
+              statusBar ()->showMessage (tr ("Missed CQs: that CQ was heard in %1, now the mode is %2").arg (mode, m_mode), 5000);
+              return;
+            }
+          // IC8TEM-Claude (11/12, voce 183, revisione): anche la banda (la finestra la mostra; il DX e il messaggio
+          // verrebbero preparati come se la stazione fosse sulla banda di adesso)
+          if (band != m_currentBandPeriod)
+            {
+              statusBar ()->showMessage (tr ("Missed CQs: that CQ was heard on %1, now the band is %2").arg (band, m_currentBandPeriod), 5000);
+              return;
+            }
+          DecodedText const d {line};
+          QString call, grid;
+          d.deCallAndGrid (call, grid);
+          LOG_INFO ("CQ PERSI: doppio clic dell'operatore su " << call.toStdString () << ", lo chiamo come dalla riga decodificata");
+          nbmRepeatReset ();
+          handleDecodeSelection (line, Qt::NoModifier, DecodedMessageReaction::SelectionOrigin::ManualLeftPane, call);
+        });
+      LOG_INFO ("CQ PERSI: finestra aperta (raccoglie solo mentre e' aperta, al massimo " << nbm::missedcq::kMaxEntries << " voci)");
+    }
+  m_nbmMissedCq->show ();
+  m_nbmMissedCq->raise ();
+  m_nbmMissedCq->activateWindow ();
+}
+
+void MainWindow::nbmMissedCqNote (DecodedText const& d)
+{
+  // solo a finestra aperta (qui e non in mainwindow.cpp, dove la classe della finestra non e' completa)
+  if (!m_nbmMissedCq || !m_nbmMissedCq->isVisible () || d.isLowConfidence ()) return;
+  auto const msg = d.message ().trimmed ();
+  if (!msg.startsWith (QStringLiteral ("CQ "))) return;
+  auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
+  if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) return;
+  bool const worked = facts.workedOnBand && facts.workedOnBand->call;
+  m_nbmMissedCq->noteCq (facts.sender, m_currentBandPeriod, m_mode, d.snr (), d.string (), worked);
+}
+
+void MainWindow::nbmMissedCqLogged (QString const& call, QString const& band)
+{
+  if (m_nbmMissedCq) m_nbmMissedCq->noteWorked (call, band);
+}
+
 // ---------------------------------------------------------------------------------------------
 // ---------------------------------------------------------------------------------------------
 // voce 181: TX nel buco libero. Solo a richiesta dell'operatore (pulsante ◀▶ accanto a ▲▼, Strumenti, Ctrl+Maiusc+T):
@@ -168,5 +221,16 @@ void MainWindow::nbmSbitxSetup ()
   connect (m_nbmTxGapBtn, &QPushButton::clicked, this, &MainWindow::nbmTxGapApply);
   ui->horizontalLayout_4->addWidget (m_nbmTxGapBtn);
   nbmTxGapUpdateButton ();
+
+  // voce 183: CQ persi (Accessori › Finestre)
+  {
+    auto * a = new QAction {tr ("Missed CQs…"), this};
+    a->setObjectName (QStringLiteral ("nbmActMissedCq"));
+    a->setToolTip (tr ("Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. "
+                       "Collects only while the window is open."));
+    connect (a, &QAction::triggered, this, &MainWindow::nbmMissedCqOpen);
+    if (m_nbmWinMenu) m_nbmWinMenu->addAction (a);
+    else ui->menuView->addAction (a);
+  }
 
 }
