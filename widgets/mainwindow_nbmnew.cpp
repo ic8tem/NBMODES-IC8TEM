@@ -25,6 +25,7 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QMenuBar>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
@@ -125,6 +126,18 @@ void MainWindow::nbmSetupNewFeatures ()
     connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, this, [this] (QString s, bool ok, QString d) {
         showStatusMessage (tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d)));
       });
+    // IC8TEM-Claude (10/12, voce 152, idea di IK2JUB): credenziali rifiutate o servizio che chiede di fermarsi:
+    // un solo avviso, non modale (si puo' essere in aria), e nessun altro tentativo fino a credenziali nuove
+    connect (m_nbmLogUpload.data (), &nbm::LogUpload::stopped, this, [this] (QString s, QString d) {
+        auto const text = tr ("Automatic upload to %1 stopped: %2.\n\nThe QSOs stay in the queue and are sent when the "
+                              "credentials change (turn the upload option off and on again to enter them) or at the next start.")
+                            .arg (s, d);
+        showStatusWarning (tr ("Log upload %1 stopped: %2").arg (s, d));
+        auto * box = new QMessageBox {QMessageBox::Warning, tr ("Log upload"), text, QMessageBox::Ok, this};
+        box->setAttribute (Qt::WA_DeleteOnClose);
+        box->setModal (false);
+        box->show ();
+      });
     auto askKey = [this] (QString const& service, QString const& account, QString const& prompt) {
         bool ok = false;
         auto const v = QInputDialog::getText (this, tr ("Credentials (system keychain)"), prompt,
@@ -142,9 +155,12 @@ void MainWindow::nbmSetupNewFeatures ()
     qrz->setChecked (m_settings->value ("NBM/Upload/Qrz", false).toBool ());
     connect (qrz, &QAction::toggled, this, [this, askKey] (bool on) {
         m_settings->setValue ("NBM/Upload/Qrz", on);
-        m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, on);
-        if (on && nbm::keychain::load (nbm::LogUpload::service (nbm::LogUpload::Service::Qrz), "api-key").isEmpty ())
+        // IC8TEM-Claude (10/12, voce 152): la chiave si chiede anche quando QRZ l'ha rifiutata, e prima di accendere
+        // (accendere fa partire la coda: senza chiave sarebbe subito un avviso «credenziali mancanti»)
+        if (on && (m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::Qrz)
+                   || nbm::keychain::load (nbm::LogUpload::service (nbm::LogUpload::Service::Qrz), "api-key").isEmpty ()))
           askKey (nbm::LogUpload::service (nbm::LogUpload::Service::Qrz), "api-key", tr ("QRZ Logbook API key:"));
+        m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, on);
       });
     sub->addAction (qrz);
     auto * club = new QAction {tr ("Upload each QSO to Club Log"), this};
@@ -152,16 +168,20 @@ void MainWindow::nbmSetupNewFeatures ()
     club->setChecked (m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
     connect (club, &QAction::toggled, this, [this, askKey] (bool on) {
         m_settings->setValue ("NBM/Upload/ClubLog", on);
-        m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, on);
         auto const svc = nbm::LogUpload::service (nbm::LogUpload::Service::ClubLog);
-        if (on && nbm::keychain::load (svc, "email").isEmpty ())
+        // IC8TEM-Claude (10/12, voce 152): credenziali richieste anche dopo un rifiuto di Club Log (403), prima di
+        // accendere; l'e-mail gia' salvata si ripropone
+        if (on && (m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::ClubLog)
+                   || nbm::keychain::load (svc, "email").isEmpty ()))
           {
             bool ok = false;
-            auto const email = QInputDialog::getText (this, tr ("Club Log"), tr ("Club Log e-mail:"), QLineEdit::Normal, QString {}, &ok);
+            auto const email = QInputDialog::getText (this, tr ("Club Log"), tr ("Club Log e-mail:"), QLineEdit::Normal,
+                                                      nbm::keychain::load (svc, "email"), &ok);
             if (ok && !email.isEmpty () && nbm::keychain::available ()) nbm::keychain::store (svc, "email", email);
             askKey (svc, "password", tr ("Club Log password:"));
             askKey (svc, "api-key", tr ("Club Log application API key:"));
           }
+        m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, on);
       });
     sub->addAction (club);
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addMenu (sub);
