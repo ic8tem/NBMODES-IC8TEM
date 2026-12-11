@@ -2837,7 +2837,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // AP storico e Profondita' erano doppioni di «Decodifica ▾» e del menu Decodifica. Restano qui in un contenitore
     // nascosto perche' sono loro a tenere l'impostazione: il menu e la tendina li comandano con findChild e toggle.
     // IC8TEM-Claude (11/12, IK0NHT: «la card decodifica che poi ha un bottone che si chiama decodifiche e' un qualcosa
-    // che non funziona», IC8TEM: «propongo opzioni ascolto»): la scheda si chiama Opzioni ascolto e il bottone Decoder ▾,
+    // che non funziona», IC8TEM: «propongo opzioni ascolto»): la scheda si chiama Opzioni ascolto e il bottone Decoder,
     // cosi' nessuno dei due si confonde con il pulsante grande «Decodifica» e con il menu «Decodifica». L'.ini non
     // tiene il titolo (solo NBM/Collapsed/decode): chi aggiorna non perde nulla.
     auto * decodeTitle = label (tr ("Receive options"), "nbmCardTitle", c);
@@ -3055,7 +3055,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // G4 popup 12: opzioni di decodifica a tendina, dalla piu' leggera alla piu' pesante,
       // con il carico CPU di ognuna (bozzetto Popup approvato il 29/11)
       auto * btn = new QToolButton {c};
-      btn->setText (tr ("Decoders ▾"));
+      // 11/12 IC8TEM: niente «▾» nel testo, la freccia la mette gia' Qt (InstantPopup): prima se ne vedevano due
+      btn->setText (tr ("Decoders"));
       btn->setToolTip (tr ("Decoders in use and their CPU load; choose which ones to run"));
       btn->setPopupMode (QToolButton::InstantPopup);
       btn->setToolButtonStyle (Qt::ToolButtonTextOnly);

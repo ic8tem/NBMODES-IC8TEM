@@ -15948,8 +15948,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
-        <source>Decoders ▾</source>
-        <translation>Decoder ▾</translation>
+        <source>Decoders</source>
+        <translation>Decoder</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>

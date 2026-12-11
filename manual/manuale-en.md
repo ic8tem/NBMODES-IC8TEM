@@ -131,7 +131,7 @@ If you use several radios or stations, each WSJT-X configuration is a **profile*
 - **Band Activity** (left): all decodes of the period.
 - **Rx Frequency**: the lines on your receive frequency and of the QSO in progress.
 - **Command card**: Tx1–Tx6 messages, frequency, clock, big buttons (Enable Tx, Halt Tx, Monitor, Tune), RX and TX volumes. With **View › Stations calling me under the TX box** (off by default; also with a right click on «TX 00/30») the lines of the stations calling you in the last decoded period appear under the clock, at most 3, red (blue if it is the DX of the QSO in progress): one click on a line = answer, like a double click on that line in Band Activity. They stay until the next period arrives, or at most 2 periods.
-- **Right column**: the collapsible cards **Status**, **Queues and lists**, **Receive options** (filters and the **Decoders ▾** drop-down with the decoders and their CPU load) and FT8 Activity. Drag the strip on the edge to widen or narrow it; double-click to return to the automatic width.
+- **Right column**: the collapsible cards **Status**, **Queues and lists**, **Receive options** (filters and the **Decoders** drop-down with the decoders and their CPU load) and FT8 Activity. Drag the strip on the edge to widen or narrow it; double-click to return to the automatic width.
 - **Mode and band pills**: at the top or on the right in a column (**View › Bands and modes on the right**). With **View › Mode and band buttons…** you choose which pills to show.
 
 ## Automatic arrangement and small screens
