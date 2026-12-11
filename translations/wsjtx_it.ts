@@ -451,8 +451,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>FT8 and FT4 protocols: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
-        <translation>Protocolli FT8 e FT4: Steve Franke, K9AN, Bill Somerville, G4WJS, e Joe Taylor, K1JT (QEX, luglio/agosto 2020).</translation>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>Protocolli FT8 e FT4, con il codice LDPC(174,91), la CRC-14 e il decoder BP+OSD: Steve Franke, K9AN, Bill Somerville, G4WJS, e Joe Taylor, K1JT (QEX, luglio/agosto 2020).</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -481,8 +481,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass, AVX2 and SSE2 versions) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (passaggio LDPC in piu&apos;, versioni AVX2 e SSE2) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, e Salvatore Raccampo, 9H1SR, GPLv3: superldpc (passaggio LDPC in piu&apos; scritto da IU8LMC, anche nella versione SSE2; unita&apos; AVX2 separata, versione NEON e correzione per le CPU senza AVX2 di 9H1SR) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
