@@ -121,6 +121,9 @@ namespace nbm
     segColumns = -1;
     // voce 160: assegnazione e non clear (): dopo previous_ = current_ i dati sono condivisi e clear () li copierebbe
     pingCols = QVector<PingColumn> {};
+    // IC8TEM-Claude (11/12, voce 160, revisione): le zone della rete N1 restavano del periodo prima: con «Auto» il pannello
+    // del periodo nuovo le mostrava finche' runAuto di fine periodo non le rifaceva
+    autoZones = QList<Auto> {};
   }
 
   // ---------------------------------------------------------------- pannello (ingrandimento o periodo intero)
