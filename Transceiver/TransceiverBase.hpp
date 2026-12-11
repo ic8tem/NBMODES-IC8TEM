@@ -68,6 +68,9 @@ class TransceiverBase
 
 protected:
   static constexpr unsigned polls_to_stabilize = 3;
+  // IC8TEM-Claude (12/12): volte in piu' che si rimanda una frequenza non confermata dalle letture prima di darla
+  // per rifiutata (frequency_poll_complete)
+  static constexpr unsigned frequency_resends = 2;
   TransceiverBase (logger_type * logger, QObject * parent)
     : Transceiver {logger, parent}
     , last_sequence_number_ {0}
@@ -201,6 +204,8 @@ private:
   RigFrequency::Result frequency_results_[2];
   RigFrequency::Basis frequency_basis_[2] {RigFrequency::Basis::Retained, RigFrequency::Basis::Retained};
   unsigned frequency_polls_remaining_[2] {0, 0};
+  unsigned frequency_resends_remaining_[2] {0, 0};
+  void resend_frequency (RigFrequency::Path);
   quint64 frequency_generation_ {0};
   quint64 frequency_serial_ {0};
   Frequency frequency_resolution_ {1};
