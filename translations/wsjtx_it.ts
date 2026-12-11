@@ -19529,6 +19529,11 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Più risposte al mio CQ: prima un DXCC nuovo, poi un DXCC nuovo su questa banda, poi un nominativo non ancora lavorato su questa banda; a parità la stazione più lontana. Con il Multi Answer acceso vale come «il primo».</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Queste voci valgono per le risposte al &lt;b&gt;tuo&lt;/b&gt; CQ. Per chiamare una stazione appena viene decodificata (anche senza operatore): scrivi il nominativo in &lt;b&gt;Nominativo DX&lt;/b&gt; e fai &lt;b&gt;clic destro su Abilita TX&lt;/b&gt;. Per restare in attesa del DX quando non è decodificato: Impostazioni › Generale, «poi attendi il DX e richiamalo appena è decodificato».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
         <source>Automatic Hound when a Fox is heard</source>
         <translation>Hound automatico quando si sente un Fox</translation>
