@@ -1,4 +1,4 @@
-// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC), GPL-3.0,
 // commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // osd_fast.hpp — OsdFast: lo stesso OSD di decoder.hpp, riscritto, piu' l'ordine 3.
 // Il risultato e' identico parola per parola (cpp/verify.cpp lo confronta con
