@@ -25,6 +25,7 @@
 #include <QInputDialog>
 #include <QLineEdit>
 #include "Network/MessageClient.hpp"
+#include "NbmCardNarrow.hpp"   // IC8TEM-Claude 11/12, voce 320: scheda dei comandi stretta (compattazione 4)
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
 #include "revision_utils.hpp"
 #include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
@@ -595,15 +596,15 @@ struct MainWindow::NbmMockup
   qint64 loggedMs {0};
   int fitCount {0};                        // passaggi senza riga di registro perche' non entra nulla (finestra non ancora misurata)
   QSpacerItem * volGap {nullptr};          // spazio fra i pulsanti grandi e i volumi sulla stessa riga
-  int compact {0};                         // 0..3, vedi nbmSetCardCompact
-  int needs[4] {};                         // larghezza minima della scheda (riquadro) per compattazione
+  int compact {0};                         // 0..4, vedi nbmSetCardCompact (4 = stretta, voce 320)
+  int needs[5] {};                         // larghezza minima della scheda (riquadro) per compattazione
   int rowInfo {0}, rowCmd {0}, rowCmdNarrow {0}, rowBig {0}, rowVol {0}, rowVolNarrow {0};
   // IC8TEM-Claude (4/12, layout 1.3.13): la scheda si accorcia anche in altezza (nbmSetCardTall):
   //   0 bozzetto (frequenza, orologio e DX uno sotto l'altro), 1 frequenza/orologio accanto a DX,
   //   2 come 1 e Tx1-Tx6 in griglia 2x3. Misure per compattazione (larghezza) e variante (altezza).
   int tall {0};
-  int needW[4][3] {};                      // larghezza minima della scheda
-  int needH[4][3] {};                      // altezza preferita della scheda (tutto visibile, niente scorrimento)
+  int needW[5][3] {};                      // larghezza minima della scheda
+  int needH[5][3] {};                      // altezza preferita della scheda (tutto visibile, niente scorrimento)
   QVBoxLayout * infoV {nullptr};           // blocco frequenza/orologio/DX (una colonna)
   QHBoxLayout * infoH {nullptr};           // ... oppure due colonne affiancate
   QVBoxLayout * infoColA {nullptr};
@@ -682,6 +683,18 @@ struct MainWindow::NbmMockup
   QString msSideBase;                      // chiave delle misure (modo, pagina, carattere...) per cui vale msSideNeed
   QBoxLayout * cmdRow2 {nullptr};          // riga Auto Seq, Genera messaggi standard, Log QSO...
   QBoxLayout * cmdRow3 {nullptr};          // riga CQ/73, BP, Menu', Watchdog
+  // IC8TEM-Claude (11/12, voce 320, IC8TEM: «mi serve stringere!»): compattazione 4 della scheda (finestra stretta).
+  // Seconda riga dei comandi (Macro, Log QSO, Cancella, Ignora... sotto Genera messaggi standard) e griglia dei
+  // parametri del modo, che va su due righe (NbmCardNarrow.hpp)
+  QBoxLayout * cmdRow2b {nullptr};
+  QGridLayout * modeForm {nullptr};
+  // La compattazione 4 vale solo nella vista normale: nella compatta, nella MSHV e nella JTDX la scheda ha le sue regole
+  // (voce 60, 95, 98) e in WSPR non ci sono Tx1-Tx6. Altrove nbmSetCardCompact la riporta alla 3.
+  bool cardNarrowOk () const
+  {
+    return !compactView && !jtdxView && !mshvView && !g19 && !wspr && !msCard.side
+        && upperV && infoRowW && infoRowLayout && cmdRow2 && cmdRow2b;
+  }
   // IC8TEM-Claude (10/12, voce 111, IC8TEM: «puoi spostare qualcosa dove ho messo il riquadro rosso?»): nella vista
   // normale, con i volumi in colonna a destra di Tx1-Tx6, sotto di loro restava vuoto. Ci vanno W&P, Caccia W&P+ e ⚙
   // (dalla riga 3), Locatori e DXCC (dalla colonna Decodifica, dove finiva tagliato) e Watchdog TX (dalla riga 3).
@@ -2375,6 +2388,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               int col = 0;
               for (auto * it : fi) g->addItem (it, 0, col++, 1, 1, Qt::AlignLeft | Qt::AlignVCenter);
               g->setHorizontalSpacing (12);
+              g->setVerticalSpacing (6);
+              mk.modeForm = g;   // voce 320: su due righe nella compattazione 4
             }
       }
     QList<QLayoutItem *> items;
@@ -2533,6 +2548,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     detach (ui->QSO_controls_widget);
     moreV->addWidget (ui->QSO_controls_widget);
     moreV->addLayout (row2);
+    {
+      // IC8TEM-Claude (11/12, voce 320): seconda riga dei comandi, vuota (e senza altezza) fuori dalla compattazione 4
+      auto * row2b = new QHBoxLayout;
+      row2b->setSpacing (8);
+      row2b->addStretch (1);
+      moreV->addLayout (row2b);
+      mk.cmdRow2b = row2b;
+    }
     m_nbmHuntStatus = new QLabel {more};
     m_nbmHuntStatus->setWordWrap (true);
     m_nbmHuntStatus->setTextFormat (Qt::RichText);
@@ -4302,8 +4325,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
             nbmSyncGridColors ();
           }
+        // voce 320: anche con i volumi sotto Tx1-Tx6 (scheda stretta) restano sotto i volumi: prima questo controllo
+        // li rimetteva nella riga 3 ogni mezzo secondo e la riga tornava larga 685 px
         if (m_nbmMock && m_nbmMock->volW && m_nbmMock->infoRowLayout)   // voce 111
-          nbmPlaceSideExtra (*m_nbmMock, m_nbmMock->infoRowLayout->indexOf (m_nbmMock->volW) >= 0);
+          nbmPlaceSideExtra (*m_nbmMock, m_nbmMock->infoRowLayout->indexOf (m_nbmMock->volW) >= 0
+                                         || (m_nbmMock->upperV && m_nbmMock->upperV->indexOf (m_nbmMock->volW) >= 0));
         if (m_nbmWatchdogSpin && !m_nbmWatchdogSpin->hasFocus () && m_nbmWatchdogSpin->value () != m_config.watchdog ())
           {
             QSignalBlocker b {m_nbmWatchdogSpin};
@@ -5040,8 +5066,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (m_nbmMock->leftCol && m_nbmMock->qsoCard)
           LOG_INFO ("LAYOUTDBG larghezze: colonna sinistra " << m_nbmMock->leftCol->width () << ", scheda "
                     << m_nbmMock->qsoCard->width () << " (min " << m_nbmMock->needs[0] << "/" << m_nbmMock->needs[1] << "/"
-                    << m_nbmMock->needs[2] << "/" << m_nbmMock->needs[3] << "), disposizione " << m_nbmMock->tier << " compattazione " << m_nbmMock->compact
+                    << m_nbmMock->needs[2] << "/" << m_nbmMock->needs[3] << "/" << m_nbmMock->needs[4] << "), disposizione " << m_nbmMock->tier << " compattazione " << m_nbmMock->compact
                     << " variante " << m_nbmMock->tall << (m_nbmMock->overflow ? " (scorre anche in orizzontale)" : ""));
+        // IC8TEM-Claude (11/12, voce 320): testi e pulsanti della scheda piu' stretti del loro minimo o fuori dalla parte
+        // visibile (riquadro che scorre di lato); alla larghezza minima della finestra deve restare «nessuno»
+        if (m_nbmMock->qsoCard && m_nbmMock->qsoCard->isVisible ())
+          {
+            auto const cut = nbm::card::clipped (m_nbmMock->qsoCard);
+            LOG_INFO ("LAYOUTDBG scheda dei comandi larga " << m_nbmMock->qsoCard->width () << " px, finestra " << width ()
+                      << " (minimo " << minimumWidth () << "/" << minimumSizeHint ().width () << "), tagliati: "
+                      << (cut.isEmpty () ? QStringLiteral ("nessuno") : cut.join (' ')));
+          }
         // IC8TEM-Claude (5/12, colonna destra): larghezza della colonna Stato/Code/Decodifica
         if (auto * bs = dynamic_cast<NbmBodySplitter *> (m_nbmMock->bodySplit.data ()))
           LOG_INFO ("LAYOUTDBG colonna destra " << bs->sizes ().value (1) << " px (scelta " << bs->userWidth () << ", minimo "
@@ -6898,6 +6933,10 @@ void MainWindow::nbmApplyMshvLayout (bool on)
       m_settings->setValue ("NBM/Layout/Jtdx", false);
       nbmApplyJtdxLayout (false);
     }
+  // IC8TEM-Claude (11/12, voce 320, dopo le foto prima/dopo): la scheda stretta (compattazione 4) esiste solo nella vista
+  // normale. Prima di entrare in questa vista torna alla 3, com'era nella 1.9.0: la vista prende in prestito i widget della
+  // scheda dai loro posti di sempre (nella JTDX W&P e DXCC finivano in fondo ai pulsanti e la finestra si alzava di 140 px)
+  if (on && mk.compact >= 4) nbmSetCardCompact (3);
   bool const changed = mk.mshvView != on;
   mk.mshvView = on;
   if (on)
@@ -7008,6 +7047,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
   QWidget * const tb[] {ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6};
   QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
 
+  // IC8TEM-Claude (11/12, voce 320, dopo le foto prima/dopo): la scheda stretta (compattazione 4) esiste solo nella vista
+  // normale. Prima di entrare in questa vista torna alla 3, com'era nella 1.9.0: la vista prende in prestito i widget della
+  // scheda dai loro posti di sempre (nella JTDX W&P e DXCC finivano in fondo ai pulsanti e la finestra si alzava di 140 px)
+  if (on && mk.compact >= 4) nbmSetCardCompact (3);
   if (on)
     {
       mk.jtdxView = true;
@@ -7709,6 +7752,10 @@ void MainWindow::nbmApplyCompact (bool on)
 {
   if (!m_nbmMock || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
+  // IC8TEM-Claude (11/12, voce 320, dopo le foto prima/dopo): la scheda stretta (compattazione 4) esiste solo nella vista
+  // normale. Prima di entrare in questa vista torna alla 3, com'era nella 1.9.0: la vista prende in prestito i widget della
+  // scheda dai loro posti di sempre (nella JTDX W&P e DXCC finivano in fondo ai pulsanti e la finestra si alzava di 140 px)
+  if (on && mk.compact >= 4) nbmSetCardCompact (3);
   bool const changed = mk.compactView != on;
   mk.compactView = on;
   if (!mk.mshvView) nbmMshvTighten (ui->centralWidget, false);   // O9: prima le misure di prima, poi quelle della vista
@@ -7966,6 +8013,9 @@ void MainWindow::nbmMshvMsSide (bool on)
   if (!c.row || !c.commands || !c.upper) return;
   if (mk.leftCol) mk.leftCol->setUpdatesEnabled (false);
   int const w = on ? nbm::mshvMsTxFieldWidth (ui->tx1) : 0;
+  // IC8TEM-Claude (11/12, voce 320): passando dalla vista normale stretta alla MSHV, prima i volumi escono dalla parte
+  // alta della scheda: setMshvMsSide ricorda il posto dei comandi in quella colonna e ce li rimette allo stesso indice
+  if (on && mk.compact >= 4) nbmSetCardCompact (3);
   nbm::setMshvMsSide (c, on, w);
   nbmSetCardCompact (mk.compact);   // volumi accanto ai pulsanti grandi (la riga di Tx1-Tx6 e' piena)
   if (!on) nbmPlaceTxRows (mk.txColumn);   // minimo dei campi come prima
@@ -8150,6 +8200,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
   QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
   int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
 
+  if (on && mk.compact >= 4) nbmSetCardCompact (3);   // voce 320 (vedi nbmApplyCompact)
   if (on)
     {
       mk.g19 = true;
@@ -9316,7 +9367,7 @@ void MainWindow::nbmFitMainArrangement ()
         {
           if (mk.setTall) mk.setTall (h);
           nbmPlaceTxRows (colOk && h < 2 && !mk.msCard.side);
-          for (int c = 0; c < 4; ++c)
+          for (int c = 0; c < 5; ++c)   // voce 320: anche la 4 (scheda stretta); fuori dalla vista normale vale la 3
             {
               nbmSetCardCompact (c);
               mk.needW[c][h] = nbmMeasureMinWidth (qso);   // comprende la barra del riquadro che scorre
@@ -9354,7 +9405,7 @@ void MainWindow::nbmFitMainArrangement ()
   if (mk.msCard.side)
     {
       int mn = huge;
-      for (int c = 0; c < 4; ++c)
+      for (int c = 0; c < 5; ++c)
         for (int h = 0; h < 3; ++h) mn = std::min (mn, std::max (mk.needW[c][h], classicBand));
       mk.msSideNeed = mn;
       if (mn > W)
@@ -9421,9 +9472,30 @@ void MainWindow::nbmFitMainArrangement ()
         for (int h = 0; h < 3; ++h)
           {
             if (h > 0 && mk.wspr) continue;   // in WSPR il blocco frequenza/DX non c'e'
-            for (int c = 0; c < 4; ++c) all.push_back ({t, c, h, r});
+            // IC8TEM-Claude (11/12, voce 320): la compattazione 4 (scheda stretta) e' l'ultima di ogni gruppo, cosi'
+            // si sceglie solo quando la 3 non entra in larghezza; fuori dalla vista normale non c'e'
+            for (int c = 0; c < (mk.cardNarrowOk () ? 5 : 4); ++c) all.push_back ({t, c, h, r});
           }
     }
+  // IC8TEM-Claude (11/12, voce 320, dopo la prima foto): la scheda stretta (compattazione 4) solo se nessuna delle altre
+  // entra in larghezza nella famiglia scelta. Senza questo a 1630 px vinceva la banda a tutta altezza con la scheda
+  // stretta e Tx1-Tx6 in griglia 2x3 (campi Tx di 90 px), al posto della disposizione di sempre. Per lasciarla, se e'
+  // quella in uso, la compattazione 3 deve entrare con 24 px di margine (niente avanti e indietro).
+  // Dalla revisione: il filtro vale solo per la scelta. I minimi (colonna sinistra, massimo della colonna Stato
+  // trascinata) si calcolano su allFull, con la scheda stretta: prima, a finestra larga, restavano quelli della
+  // compattazione 3 (858 px), e cambiavano a seconda della larghezza attuale.
+  QVector<Cand> allFull = all;
+  {
+    auto famOk = [&] (int t) {
+        return mk.arrangement == QLatin1String ("band") ? t == 0 : mk.arrangement == QLatin1String ("classic") ? t == 1 : true;
+      };
+    bool const rOk = mk.arrangement != QLatin1String ("classic");
+    int const m = mk.compact == 4 ? 24 : 0;
+    bool wideFits = false;
+    for (auto const& a : all)
+      if (a.c < 4 && famOk (a.t) && (a.r == 0 || rOk) && needW (a.t, a.c, a.h, a.r) + m <= W) wideFits = true;
+    if (wideFits) all.erase (std::remove_if (all.begin (), all.end (), [] (Cand const& a) {return a.c == 4;}), all.end ());
+  }
   auto nW = [&] (int i) {return needW (all[i].t, all[i].c, all[i].h, all[i].r);};
   auto nH = [&] (int i) {return needH (all[i].t, all[i].c, all[i].h);};
   auto aH = [&] (int i) {return avail (all[i].t);};
@@ -9500,8 +9572,10 @@ void MainWindow::nbmFitMainArrangement ()
       if (chosenBand || autoNarrowOk)
         {
           auto n = collect (0, 1);
+          // voce 320: la 4 (volumi sotto Tx1-Tx6, scheda piu' alta) dopo tutte le altre, non prima della 3
+          auto rank = [&] (int i) {return all[i].c == 4 ? -1 : all[i].c;};
           std::stable_sort (n.begin (), n.end (), [&] (int a, int b) {
-              return all[a].c != all[b].c ? all[a].c > all[b].c : all[a].h < all[b].h;
+              return rank (a) != rank (b) ? rank (a) > rank (b) : all[a].h < all[b].h;
             });
           for (int i : n) order.push_back ({i, false});
           std::stable_sort (n.begin (), n.end (), lowerFirst);
@@ -9557,6 +9631,7 @@ void MainWindow::nbmFitMainArrangement ()
           return H - oth - vsp * (all[i].t == 0 ? nOthers : nOthers + 1);
         };
       auto usable = [&] (int i) {return all[i].r == 0 || chosenBand || chosenAuto;};
+      std::swap (all, allFull);   // voce 320: con la scheda stretta (vedi sopra); pick e cur non si usano qui dentro
       int need = -1;
       for (int pass = 0; pass < 2 && need < 0; ++pass)
         for (int i = 0; i < all.size (); ++i)
@@ -9572,6 +9647,7 @@ void MainWindow::nbmFitMainArrangement ()
               }
           need = best >= 0 ? nW (best) : 0;
         }
+      std::swap (all, allFull);
       bs->setLeftNeed (need);
     }
   bool const overflow = nW (pick) > W;
@@ -9675,8 +9751,8 @@ void MainWindow::nbmFitMainArrangement ()
   // minimo suggerito della colonna sinistra = la disposizione piu' stretta, piu' le altre righe
   // (IC8TEM-Claude 5/12, scelta disposizione: senza il pannello stretto, che e' solo un ripiego)
   int minNeed = huge;
-  for (int i = 0; i < all.size (); ++i)
-    if (all[i].r == 0) minNeed = std::min (minNeed, nW (i));
+  for (auto const& a : allFull)   // voce 320: anche la scheda stretta, qualunque sia la larghezza attuale
+    if (a.r == 0) minNeed = std::min (minNeed, needW (a.t, a.c, a.h, a.r));
   for (int i = 0; i < mk.leftLayout->count (); ++i)
     if (auto * it = mk.leftLayout->itemAt (i))
       if (it->widget () != box && it->widget () != sp) minNeed = std::max (minNeed, it->minimumSize ().width ());
@@ -9787,7 +9863,8 @@ void MainWindow::nbmFitMainArrangement ()
         "classica: scheda dei comandi sotto i due pannelli"};
       static char const * const how[] {
         "volumi accanto ai pulsanti grandi", "volumi su una riga propria", "volumi su due righe",
-        "volumi su due righe e comandi stretti"};
+        "volumi su due righe e comandi stretti",
+        "scheda stretta: volumi sotto Tx1-Tx6, comandi e parametri su due righe"};
       static char const * const tallHow[] {
         "frequenza, orologio e DX uno sotto l'altro (bozzetto)",
         "scheda bassa: frequenza/orologio accanto a DX",
@@ -9838,7 +9915,7 @@ void MainWindow::nbmFitMainArrangement ()
                 << "; larghezza " << W << " px, servono " << n << " px; altezza " << ah << " px, servono " << nh
                 << " px" << better
                 << "; scheda min " << num (mk.needW[0][0]) << "/" << num (mk.needW[1][0]) << "/" << num (mk.needW[2][0])
-                << "/" << num (mk.needW[3][0]) << " (compattazione 0/1/2/3), alta " << num (mk.needH[1][0])
+                << "/" << num (mk.needW[3][0]) << "/" << num (mk.needW[4][0]) << " (compattazione 0/1/2/3/4), alta " << num (mk.needH[1][0])
                 << "/" << num (mk.needH[1][1]) << "/" << num (mk.needH[1][2]) << " (variante 0/1/2, compattazione 1)"
                 << "; righe min: info e Tx " << mk.rowInfo
                 << ", comandi " << mk.rowCmd << " (stretti " << mk.rowCmdNarrow << "), pulsanti grandi " << mk.rowBig
@@ -9930,12 +10007,15 @@ void MainWindow::nbmSetCardCompact (int level)
   //   2  come 1, con Vol TX su una seconda riga
   //   3  come 2, e comandi piu' stretti: Tx pari/1o e Blocca la Freq Tx sopra i parametri del modo,
   //      Auto Seq sopra la risposta al CQ
+  //   4  (voce 320, solo vista normale) come 3, e scheda stretta: i volumi (con W&P, Caccia, Locatori e Watchdog)
+  //      sotto Tx1-Tx6 invece che accanto, Macro/Log QSO/Cancella/Ignora sotto Genera messaggi standard, i
+  //      parametri del modo su due righe (Tx e frecce sopra, Rx e Rapporto sotto). Da 858 px a circa 600.
   // Si spostano solo i widget e i gruppi fra i layout: segnali, nomi e valori restano quelli di prima.
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
   // IC8TEM-Claude (4/12, layout 1.3.13): i volumi stanno nel widget dei pulsanti grandi (mk.bottomV)
   if (!mk.qsoCard || !mk.bottomV || !mk.bigRow || !mk.volW || !mk.infoRowW) return;
-  level = std::max (0, std::min (3, level));
+  level = std::max (0, std::min (mk.cardNarrowOk () ? 4 : 3, level));
   auto * vol = mk.volW.data ();
   // IC8TEM-Claude (8/12, IC8TEM: «correggi alla lettera», schermata con la riga dei volumi spostata nel riquadro
   // rosso): quando i volumi non stanno accanto ai pulsanti grandi vanno in colonna a destra di Tx1-Tx6 (riga
@@ -9944,14 +10024,18 @@ void MainWindow::nbmSetCardCompact (int level)
   //   0 = accanto ai pulsanti grandi, 1 = sotto i pulsanti (solo WSPR), 2 = a destra di Tx1-Tx6
   // IC8TEM-Claude (8/12, bozzetto approvato v4): nella vista compatta sempre in colonna a destra di Tx1-Tx6
   // voce 95: con i comandi a destra di Tx1-Tx6 la riga e' piena: i volumi restano accanto ai pulsanti grandi
-  int const want = mk.msCard.side ? 0 : (level < 1 && !mk.compactView) ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
+  //   3 = sotto la riga di Tx1-Tx6, su una riga propria nel riquadro che scorre (compattazione 4, voce 320: nella parte
+  //       fissa sotto i pulsanti grandi avrebbe tolto altezza a Tx1-Tx6 negli schermi bassi)
+  int const want = mk.msCard.side ? 0 : level >= 4 ? 3 : (level < 1 && !mk.compactView) ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
   int const now = mk.bigRow->indexOf (vol) >= 0 ? 0
-                : (mk.infoRowLayout && mk.infoRowLayout->indexOf (vol) >= 0) ? 2 : 1;
+                : (mk.infoRowLayout && mk.infoRowLayout->indexOf (vol) >= 0) ? 2
+                : (mk.upperV && mk.upperV->indexOf (vol) >= 0) ? 3 : 1;
   if (want != now)
     {
       bool const hidden = vol->isHidden ();
       if (now == 0) mk.bigRow->removeWidget (vol);
       else if (now == 1) mk.bottomV->removeWidget (vol);
+      else if (now == 3) mk.upperV->removeWidget (vol);
       else mk.infoRowLayout->removeWidget (vol);
       if (want == 0)
         {
@@ -9968,6 +10052,11 @@ void MainWindow::nbmSetCardCompact (int level)
                 if (mk.bottomV->itemAt (i)->layout () == mk.bigRow) at = i + 1;
               mk.bottomV->insertWidget (at, vol, 0);
             }
+          else if (want == 3)
+            {
+              int const at = mk.upperV->indexOf (mk.infoRowW);
+              mk.upperV->insertWidget (at < 0 ? mk.upperV->count () : at + 1, vol, 0);
+            }
           else
             {
               int at = mk.infoRowLayout->indexOf (ui->controls_stack_widget);
@@ -9979,13 +10068,15 @@ void MainWindow::nbmSetCardCompact (int level)
       vol->setVisible (!hidden);
       mk.bigRow->invalidate ();
       if (mk.infoRowLayout) mk.infoRowLayout->invalidate ();
+      if (mk.upperV) mk.upperV->invalidate ();
     }
   // vista compatta: i campi Tx1-Tx6 sono stretti, la larghezza che avanza va ai cursori dei volumi
   if (want == 2 && mk.infoRowLayout) mk.infoRowLayout->setStretchFactor (vol, mk.compactView ? 1 : 0);
   // Vol TX sulla seconda riga dei volumi
   if (mk.volRow && mk.volRow2 && mk.volTxGrp)
     {
-      bool const split = level >= 2 && want == 1;   // in colonna ogni volume ha gia' la sua riga
+      // voce 320: anche sotto Tx1-Tx6 (scheda stretta): in fila i quattro volumi chiedevano 594 px
+      bool const split = level >= 2 && (want == 1 || want == 3);   // in colonna ogni volume ha gia' la sua riga
       bool const inRow2 = mk.volRow2->indexOf (mk.volTxGrp) >= 0;
       if (split != inRow2)
         {
@@ -10013,11 +10104,18 @@ void MainWindow::nbmSetCardCompact (int level)
   auto const dir = level >= (mk.msCard.side ? 1 : 3) ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
   if (mk.modePanelLayout && mk.modePanelLayout->direction () != dir) mk.modePanelLayout->setDirection (dir);
   if (mk.seqLayout && mk.seqLayout->direction () != dir) mk.seqLayout->setDirection (dir);
+  // IC8TEM-Claude (11/12, voce 320): scheda stretta, le due righe dei comandi piu' larghe vanno a capo. Si chiama
+  // anche per gli altri livelli: rimette tutto com'era (e l'ordine dei pulsanti, se una vista li aveva prestati)
+  bool const narrow = level >= 4;
+  nbm::card::splitRow (mk.cmdRow2, mk.cmdRow2b, ui->genStdMsgsPushButton,
+                       {mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")), ui->logQSOButton, ui->EraseButton,
+                        ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg}, narrow);
+  nbm::card::regridForm (mk.modeForm, narrow, 5);   // Tx, sottomodo, frecce, F Tol, deriva | Rx, Rapporto, opzioni, T/R, sync
   // riga info + Tx1-Tx6 sempre visibile, tranne in WSPR (niente QSO)
   bool const rowShown = !mk.wspr;
   if (mk.infoRowW->isHidden () == rowShown) mk.infoRowW->setVisible (rowShown);
   mk.compact = level;
-  nbmPlaceSideExtra (mk, want == 2);   // voce 111
+  nbmPlaceSideExtra (mk, want == 2 || want == 3);   // voce 111; voce 320: restano sotto i volumi anche sotto Tx1-Tx6
   mk.qsoCard->updateGeometry ();
 }
 
@@ -11422,6 +11520,7 @@ void MainWindow::nbmRefreshWspr ()
   bool const wspr = m_mode == "WSPR";
   if (wspr != mk.wspr)
     {
+      if (wspr && mk.compact >= 4) nbmSetCardCompact (3);   // voce 320: in WSPR la scheda stretta non c'e' (vedi nbmApplyCompact)
       mk.wspr = wspr;
       for (auto const& w : mk.normalAside) if (w) w->setVisible (!wspr);
       for (QWidget * w : std::initializer_list<QWidget *> {mk.cycleCard, mk.txCard, mk.hopCard, ui->pbTxNext})

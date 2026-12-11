@@ -1,0 +1,224 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#ifndef NBM_CARD_NARROW_HPP
+#define NBM_CARD_NARROW_HPP
+
+// IC8TEM-Claude (11/12, voce 320, IC8TEM: «vedi la linea rossa? mi serve stringere!», schermata della 1.9.0 a tutto
+// schermo, 1630 px, vista normale; risposta alla domanda: «(a) finestra piu' stretta»). La scheda dei comandi della
+// vista normale chiedeva almeno 858 px (877 in inglese): frequenza/orologio, Tx1-Tx6 e la colonna dei volumi su una
+// riga sola (811 px), e sotto la riga Auto Seq / Genera messaggi standard / Macro / Log QSO / Cancella / Ignora
+// (688 px anche «stretta») e quella dei parametri Tx Hz / frecce / Rx Hz / Rapporto (circa 600 px). Con la colonna
+// Stato a destra, sotto circa 1220 px di finestra la scheda scorreva di lato e i pulsanti finivano fuori vista.
+// La compattazione 4 della scheda (nbmSetCardCompact) sposta i volumi sotto Tx1-Tx6 e manda a capo queste due righe;
+// qui ci sono i pezzi che non dipendono da MainWindow, cosi' si provano da soli (test_nbm_card_narrow):
+//  - splitRow: i pulsanti dopo «Genera messaggi standard» su una seconda riga e ritorno, sempre nello stesso ordine;
+//  - regridForm: la griglia dei parametri del modo (una riga sola) su due righe e ritorno;
+//  - clipped: elenco dei testi e pulsanti visibili piu' stretti del loro minimo o fuori dalla parte visibile.
+// Si spostano soltanto i widget fra i layout: segnali, nomi, valori e visibilita' restano quelli di prima.
+
+#include <QAbstractButton>
+#include <QAbstractSpinBox>
+#include <QBoxLayout>
+#include <QComboBox>
+#include <QGridLayout>
+#include <QLabel>
+#include <QLayoutItem>
+#include <QLineEdit>
+#include <QList>
+#include <QRect>
+#include <QStringList>
+#include <QVariant>
+#include <QVariantList>
+#include <QWidget>
+
+#include <algorithm>
+#include <tuple>
+#include <vector>
+
+namespace nbm
+{
+  namespace card
+  {
+    // posto prima del riempitivo finale della riga (le righe dei comandi finiscono con addStretch)
+    inline int beforeTrailingStretch (QBoxLayout * row)
+    {
+      if (!row) return 0;
+      int at = row->count ();
+      while (at > 0 && row->itemAt (at - 1)->spacerItem ()) --at;
+      return at;
+    }
+
+    // Pulsanti della riga dei comandi (order: nell'ordine della riga) su una seconda riga (on) o di nuovo nella
+    // prima, subito dopo anchor («Genera messaggi standard»). Si muovono solo i widget che stanno gia' in una delle
+    // due righe: quelli prestati ad altre viste (vista compatta, JTDX) restano dove sono. L'ordine e' sempre quello
+    // di order, anche se una vista ha rimesso un widget nella riga sbagliata o al posto sbagliato.
+    // Ritorna vero se ha spostato qualcosa.
+    inline bool splitRow (QBoxLayout * row, QBoxLayout * row2, QWidget * anchor, QList<QWidget *> const& order, bool on)
+    {
+      if (!row || !row2) return false;
+      QList<QWidget *> mine;
+      for (auto * w : order)
+        if (w && (row->indexOf (w) >= 0 || row2->indexOf (w) >= 0)) mine << w;
+      if (mine.isEmpty ()) return false;
+      // gia' a posto? (niente invalidate a vuoto: nbmFitMainArrangement passa di qui molte volte)
+      auto inPlace = [&] {
+          QBoxLayout * const dst = on ? row2 : row;
+          // senza anchor nella riga (prestato alla vista JTDX o alla scheda MS di lato) basta l'ordine di seguito,
+          // come li rimette il ritorno qui sotto: altrimenti ogni misura li toglierebbe e rimetterebbe a vuoto
+          int at = on || !anchor ? -1 : dst->indexOf (anchor);
+          for (auto * w : mine)
+            {
+              int const i = dst->indexOf (w);
+              if (i < 0 || (at >= 0 && i != at + 1)) return false;
+              at = i;
+            }
+          return true;
+        };
+      if (inPlace ()) return false;
+      for (auto * w : mine)
+        {
+          row->removeWidget (w);
+          row2->removeWidget (w);
+        }
+      if (on)
+        {
+          int at = beforeTrailingStretch (row2);
+          for (auto * w : mine) row2->insertWidget (at++, w);
+        }
+      else
+        {
+          int const a = anchor ? row->indexOf (anchor) : -1;
+          int at = a >= 0 ? a + 1 : beforeTrailingStretch (row);
+          for (auto * w : mine) row->insertWidget (at++, w);
+        }
+      row->invalidate ();
+      row2->invalidate ();
+      return true;
+    }
+
+    // Griglia dei parametri del modo (Tx, sottomodo, frecce/F Tol, F Tol, deriva, Rx, Rapporto, opzioni, T/R, sync):
+    // NBMODES la mette su una riga sola (colonne 0..n-1). twoRows: le prime splitAt voci sulla riga 0, le altre sulla
+    // riga 1 (in FT8: «Tx 1500 Hz» e le frecce sopra, «Rx 1500 Hz» e «Rapporto» sotto). L'ordine di partenza si
+    // salva nella griglia alla prima chiamata, quindi andata e ritorno lo conservano. Ritorna vero se ha spostato qualcosa.
+    // Su due righe le voci nascoste (in FT8 sottomodo, F Tol, deriva...) vanno in fondo alla loro riga: le colonne
+    // sono comuni alle due righe, e il sottomodo nascosto in colonna 1 lasciava fra «Tx» e le frecce un buco largo
+    // quanto «Rapporto» (revisione, circa 100 px). Su una riga sola ogni voce torna nella sua colonna di prima.
+    inline bool regridForm (QGridLayout * g, bool twoRows, int splitAt)
+    {
+      if (!g || g->count () == 0) return false;
+      struct Cell {int r; int c; Qt::Alignment a; QLayoutItem * it;};
+      std::vector<Cell> cells;
+      for (int i = 0; i < g->count (); ++i)
+        {
+          int r = 0, c = 0, rs = 1, cs = 1;
+          g->getItemPosition (i, &r, &c, &rs, &cs);
+          cells.push_back ({r, c, g->itemAt (i)->alignment (), g->itemAt (i)});
+        }
+      // ordine di partenza: salvato nella griglia alla prima chiamata (le voci nascoste spostate in fondo alla riga
+      // non si ritroverebbero dalle posizioni); se le voci sono cambiate, dalle posizioni (riga, colonna)
+      QVariantList const saved = g->property ("nbmCardOrder").toList ();
+      bool useSaved = saved.size () == int (cells.size ());
+      for (int k = 0; useSaved && k < int (cells.size ()); ++k)
+        useSaved = std::any_of (cells.begin (), cells.end (), [&] (Cell const& x) {
+            return reinterpret_cast<quintptr> (x.it) == saved[k].value<quintptr> ();
+          });
+      if (useSaved)
+        {
+          std::vector<Cell> ordered;
+          for (auto const& v : saved)
+            for (auto const& x : cells)
+              if (reinterpret_cast<quintptr> (x.it) == v.value<quintptr> ()) ordered.push_back (x);
+          cells.swap (ordered);
+        }
+      else
+        {
+          std::stable_sort (cells.begin (), cells.end (), [] (Cell const& x, Cell const& y) {
+              return std::tie (x.r, x.c) < std::tie (y.r, y.c);
+            });
+          QVariantList ord;
+          for (auto const& x : cells) ord << QVariant::fromValue (reinterpret_cast<quintptr> (x.it));
+          g->setProperty ("nbmCardOrder", ord);
+        }
+      int const n = int (cells.size ());
+      std::vector<int> row (n, 0), col (n, 0);
+      if (!twoRows)
+        for (int k = 0; k < n; ++k) col[k] = k;
+      else
+        for (int r = 0; r < 2; ++r)
+          {
+            int next = 0;
+            for (int pass = 0; pass < 2; ++pass)   // prima le visibili, poi le nascoste
+              for (int k = r ? splitAt : 0; k < (r ? n : std::min (splitAt, n)); ++k)
+                if (cells[k].it->isEmpty () == (pass == 1)) {row[k] = r; col[k] = next++;}
+          }
+      bool already = true;
+      for (int k = 0; k < n; ++k)
+        if (cells[k].r != row[k] || cells[k].c != col[k]) already = false;
+      if (already) return false;
+      while (g->count ()) g->takeAt (0);
+      for (int k = 0; k < n; ++k) g->addItem (cells[k].it, row[k], col[k], 1, 1, cells[k].a);
+      g->invalidate ();
+      return true;
+    }
+
+    // Testi e pulsanti visibili dentro root che sono piu' stretti del loro minimo (scritta tagliata, Qt li ha
+    // schiacciati) o che escono dalla parte visibile di un riquadro che scorre (pulsante fuori vista). Per il
+    // registro (LAYOUTDBG) e per la prova: alla larghezza minima della finestra deve restare vuoto.
+    inline QStringList clipped (QWidget * root)
+    {
+      QStringList out;
+      if (!root) return out;
+      for (auto * w : root->findChildren<QWidget *> ())
+        {
+          if (!w->isVisibleTo (root)) continue;
+          bool const text = qobject_cast<QAbstractButton *> (w) || qobject_cast<QLabel *> (w) || qobject_cast<QComboBox *> (w)
+              || qobject_cast<QAbstractSpinBox *> (w) || qobject_cast<QLineEdit *> (w);
+          if (!text) continue;
+          // dentro un'altra casella (frecce di una QSpinBox, campo di una QComboBox): conta la casella
+          if (auto * p = w->parentWidget ())
+            if (qobject_cast<QComboBox *> (p) || qobject_cast<QAbstractSpinBox *> (p)) continue;
+          // nome del widget; senza nome la scritta del pulsante o dell'etichetta (si riconosce nel registro)
+          QString name = w->objectName ();
+          if (name.isEmpty ())
+            if (auto * b = qobject_cast<QAbstractButton *> (w)) name = b->text ();
+          if (name.isEmpty ())
+            if (auto * t = qobject_cast<QLabel *> (w)) name = t->text ().left (24);
+          if (name.isEmpty ()) name = QString::fromLatin1 (w->metaObject ()->className ());
+          auto const * lb = qobject_cast<QLabel *> (w);
+          // etichette che vanno a capo o che si stringono di proposito (minimo 0), e widget con larghezza Ignored
+          // (la riga «chi mi chiama» sotto la TX si taglia di proposito, revisione): niente minimo da rispettare
+          // come i layout di Qt: un minimo esplicito (es. la scritta + 20 px dei pulsanti grandi) vale al posto di
+          // quello suggerito dallo stile (80 px per ogni pulsante); per i pulsanti con scritta, almeno la scritta intera
+          int minW = (lb && (lb->wordWrap () || lb->minimumSizeHint ().width () <= 0))
+                     || w->sizePolicy ().horizontalPolicy () == QSizePolicy::Ignored ? 0
+                   : w->minimumWidth () > 0 ? w->minimumWidth () : w->minimumSizeHint ().width ();
+          if (auto * b = qobject_cast<QAbstractButton *> (w))
+            if (!b->text ().isEmpty () && minW > 0)
+              minW = std::max (minW, b->fontMetrics ().horizontalAdvance (QString {b->text ()}.replace (QStringLiteral ("&&"), QStringLiteral ("\x01"))
+                                                                         .remove (QLatin1Char ('&')).replace (QLatin1Char ('\x01'), QLatin1Char ('&'))) + 8
+                                     + (b->icon ().isNull () ? 0 : b->iconSize ().width () + 4));
+          if (w->width () < minW)
+            {
+              out << QStringLiteral ("%1(%2<%3)").arg (name).arg (w->width ()).arg (minW);
+              continue;
+            }
+          // fuori dalla vista di un riquadro che scorre di lato (o dalla scheda): solo in orizzontale. In verticale la
+          // parte alta della scheda scorre di proposito quando la finestra e' bassa (NbmVScroll), non e' «tagliato»
+          int x0 = 0, x1 = w->width ();
+          for (QWidget * a = w; a && a != root; )
+            {
+              QWidget * const par = a->parentWidget ();
+              if (!par) break;
+              x0 = std::max (0, x0 + a->x ());
+              x1 = std::min (par->width (), x1 + a->x ());
+              a = par;
+            }
+          int const seen = std::max (0, x1 - x0);
+          if (seen + 1 < w->width ())
+            out << QStringLiteral ("%1(vede %2 di %3)").arg (name).arg (seen).arg (w->width ());
+        }
+      return out;
+    }
+  }
+}
+
+#endif

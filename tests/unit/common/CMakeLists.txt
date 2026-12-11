@@ -642,6 +642,13 @@ add_test (NAME test_nbm_compact_bar_fit COMMAND test_nbm_compact_bar_fit)
 set_tests_properties (test_nbm_compact_bar_fit PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
+# IC8TEM-Claude (11/12, voce 320, IC8TEM: «mi serve stringere!»): scheda dei comandi stretta, niente tagliato in it/en/de
+add_executable (test_nbm_card_narrow test_nbm_card_narrow.cpp)
+target_link_libraries (test_nbm_card_narrow Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_card_narrow COMMAND test_nbm_card_narrow)
+set_tests_properties (test_nbm_card_narrow PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
 # IC8TEM-Claude (10/12, voce 109, foto IU1TKT/IW1DQS): righe di Attivita' di banda tagliate con «…» e pallino sempre in vista
 add_executable (test_nbm_band_line_fit
   test_nbm_band_line_fit.cpp
