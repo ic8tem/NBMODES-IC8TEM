@@ -224,24 +224,64 @@ namespace nbm
       me_ = GeoPoint {};
     }
 
+    bool GridWindowsCache::matches (GeoPoint const& me, quint64 generation, double corridorKm) const
+    {
+      return generation == generation_ && corridorKm == corridorKm_ && me.valid == me_.valid
+        && me.lat == me_.lat && me.lon == me_.lon;
+    }
+
+    void GridWindowsCache::reset (GeoPoint const& me, quint64 generation, double corridorKm)
+    {
+      if (matches (me, generation, corridorKm)) return;
+      byGrid_.clear ();
+      generation_ = generation;
+      corridorKm_ = corridorKm;
+      me_ = me;
+    }
+
     QList<AsWindow> GridWindowsCache::windows (GeoPoint const& me, QString const& grid, QList<Aircraft> const& planes,
                                                quint64 generation, QDateTime const& now, double corridorKm)
     {
-      if (generation != generation_ || corridorKm != corridorKm_ || me.valid != me_.valid
-          || me.lat != me_.lat || me.lon != me_.lon)
-        {
-          byGrid_.clear ();
-          generation_ = generation;
-          corridorKm_ = corridorKm;
-          me_ = me;
-        }
-      auto const key = grid.trimmed ().toUpper ();
-      auto const it = byGrid_.constFind (key);
+      reset (me, generation, corridorKm);
+      auto const k = key (grid);
+      auto const it = byGrid_.constFind (k);
       if (it != byGrid_.constEnd ()) return it.value ();
       ++computed_;
-      auto const w = aircraft::windows (me, GeoPoint::fromLocator (key), planes, now, 900, corridorKm);
-      byGrid_.insert (key, w);
+      auto const w = aircraft::windows (me, GeoPoint::fromLocator (k), planes, now, 900, corridorKm);
+      byGrid_.insert (k, w);
       return w;
+    }
+
+    bool GridWindowsCache::lookup (GeoPoint const& me, QString const& grid, quint64 generation, double corridorKm,
+                                   QList<AsWindow> * out)
+    {
+      reset (me, generation, corridorKm);
+      auto const it = byGrid_.constFind (key (grid));
+      if (it == byGrid_.constEnd ()) return false;
+      if (out) *out = it.value ();
+      return true;
+    }
+
+    bool GridWindowsCache::insert (GeoPoint const& me, quint64 generation, double corridorKm,
+                                   QHash<QString, QList<AsWindow>> const& byGrid)
+    {
+      if (!matches (me, generation, corridorKm)) return false;   // lotto di un giro vecchio: scartato
+      for (auto it = byGrid.constBegin (); it != byGrid.constEnd (); ++it) byGrid_.insert (it.key (), it.value ());
+      computed_ += byGrid.size ();
+      return true;
+    }
+
+    QHash<QString, QList<AsWindow>> gridWindowsBatch (GeoPoint const& me, QStringList const& grids,
+                                                      QList<Aircraft> const& planes, QDateTime const& now,
+                                                      double corridorKm, std::atomic_bool const* cancel)
+    {
+      QHash<QString, QList<AsWindow>> out;
+      for (auto const& g : grids)
+        {
+          if (cancel && cancel->load (std::memory_order_relaxed)) break;
+          out.insert (g, aircraft::windows (me, GeoPoint::fromLocator (g), planes, now, 900, corridorKm));
+        }
+      return out;
     }
 
     QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
