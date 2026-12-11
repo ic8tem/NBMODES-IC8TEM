@@ -58,7 +58,7 @@ namespace
                              double carrierHz = 0, double carrierSnr = 0)
   {
     int const fs = 12000, N = int (secs * fs);
-    std::vector<double> x (size_t (N));
+    std::vector<double> x (static_cast<size_t> (N));
     std::mt19937 rng (seed);
     std::normal_distribution<double> g (0, 1);
     for (auto& v : x) v = kSigma * g (rng);
@@ -86,7 +86,7 @@ namespace
       }
     if (carrierHz > 0)
       for (int i = 0; i < N; ++i) x[size_t (i)] += ampForSnr (carrierSnr) * std::sin (2 * M_PI * carrierHz * i / fs);
-    std::vector<short> out (size_t (N));
+    std::vector<short> out (static_cast<size_t> (N));
     for (int i = 0; i < N; ++i) out[size_t (i)] = short (std::max (-32767.0, std::min (32767.0, x[size_t (i)])));
     return out;
   }

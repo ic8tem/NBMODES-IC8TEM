@@ -5,6 +5,7 @@
 #include <QElapsedTimer>
 #include <QtConcurrent/QtConcurrentRun>
 #include "Logger.hpp"
+#include "qt_helpers.hpp"   // operator<< di QString per LOG_INFO
 
 namespace nbm
 {
