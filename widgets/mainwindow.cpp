@@ -3796,6 +3796,22 @@ void MainWindow::fastSink(qint64 frames)
   // IC8TEM-Claude (6/12, voce 9c): con «solo MSHV» il decoder in tempo reale di WSJT-X (mskrtd dentro hspec) non
   // gira; lo spettro si calcola lo stesso. MSHV decodifica il periodo dal display MS.
   bool bmskRt = bmsk144 && !m_nbmMsk144MshvOnly;
+  // IC8TEM-Claude (11/12, voce 160, IC8TEM: «in JT6M mi serve solo JT6M. in FSK441 mi metti opzionale con tickbox sulla
+  // GUI il decoder MSK144», «anche per JTMS ISCAT»): col display MS in un modo di MSHV la radio resta in MSK144 (D5) e
+  // mskrtd girava a ogni blocco audio (in JT6M circa 85 dei 110 punti di CPU, misura del 10/12). Ora in JT6M mai, in
+  // FSK441/FSK315, JTMS e ISCAT solo con la casella «Anche MSK144» del display MS
+  if (bmsk144 && m_nbmPing)
+    {
+      bool const also = m_nbmPing->msk144Also ();
+      static QString lastMs;
+      QString const ms = m_nbmPing->msMode () + (also ? QStringLiteral (" +MSK144") : QString {});
+      if (ms != lastMs)
+        {
+          lastMs = ms;
+          LOG_INFO ("Display MS " << m_nbmPing->msMode () << ": decoder MSK144 in tempo reale " << (also ? "acceso" : "spento"));
+        }
+      if (!also) bmskRt = false;
+    }
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
   hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,

@@ -78,6 +78,9 @@ namespace nbm
     void addDecodeLine (QString const& line, bool picked = false);
     void addDecode (PingDecode d);
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
+    // IC8TEM-Claude (11/12, voce 160): il decoder MSK144 di WSJT-X (mskrtd) gira anche nel modo MS scelto? MSK144 e
+    // MSKMS si'; JT6M mai; FSK441/FSK315, JTMS e ISCAT solo con la casella «Anche MSK144» (salvata per modo, di serie no)
+    bool msk144Also () const;
     Q_SIGNAL void msModeChanged (QString const& mode);
     // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglia dei ping (dB, come «S dB» di MSHV) e testo parziale dei ping
     // corti. I comandi stanno nella riga del modo e si vedono solo nei modi FSK
@@ -190,6 +193,8 @@ namespace nbm
     QPushButton * live_ {nullptr};
     QLabel * modeLab_ {nullptr};
     QWidget * fskBox_ {nullptr};   // voce 110: soglia e parziali (solo FSK441/FSK315)
+    QCheckBox * mskAlso_ {nullptr};   // voce 160: «Anche MSK144» (FSK441/FSK315, JTMS, ISCAT)
+    void updateMskAlso ();
     QSpinBox * fskThreshold_ {nullptr};
     QPushButton * fskPartial_ {nullptr};
     void updateFskBox ();

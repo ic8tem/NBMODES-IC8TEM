@@ -27493,6 +27493,14 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>Parziali</translation>
     </message>
     <message>
+        <source>Also MSK144</source>
+        <translation>Anche MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Fa girare anche il decoder MSK144 di WSJT-X sullo stesso audio mentre si riceve questo modo (righe MSK144 in Attività di banda). Spenta: meno CPU, si decodifica solo questo modo. Salvata per ogni modo; in JT6M non gira mai</translation>
+    </message>
+    <message>
         <source>FSK441: short pings (up to 120 ms) also show the piece of message they carry, instead of being discarded</source>
         <translation>FSK441: anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano, invece di essere scartati</translation>
     </message>
