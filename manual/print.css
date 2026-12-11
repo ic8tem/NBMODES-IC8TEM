@@ -18,3 +18,7 @@ table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside
 th, td { border: 1px solid #c8d4e3; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 th { background: #e3eaf3; }
 span.header-section-number { color: #8aa0bd; margin-right: 6pt; }
+/* IC8TEM-Claude (11/12, voce 340): schermate del manuale W&P entro la larghezza della pagina */
+img { max-width: 100%; height: auto; }
+figure { margin: 8pt 0; page-break-inside: avoid; }
+figcaption, p.caption { font-size: 9pt; color: #555; }

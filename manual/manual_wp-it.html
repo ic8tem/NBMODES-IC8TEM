@@ -1,0 +1,924 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES-IC8TEM — Wait and Pounce</p>
+<p class="sottotitolo">Manuale dedicato · versione 1.9.0 · dicembre
+2026</p>
+<div class="indice">
+<ul>
+<li><a href="#che-cose-il-wait-and-pounce"
+id="toc-che-cose-il-wait-and-pounce"><span
+class="toc-section-number">1</span> Che cos’è il Wait and
+Pounce</a></li>
+<li><a href="#prima-di-cominciare" id="toc-prima-di-cominciare"><span
+class="toc-section-number">2</span> Prima di cominciare</a></li>
+<li><a href="#il-pulsante-wp" id="toc-il-pulsante-wp"><span
+class="toc-section-number">3</span> Il pulsante W&amp;P</a>
+<ul>
+<li><a href="#dove-si-trova" id="toc-dove-si-trova"><span
+class="toc-section-number">3.1</span> Dove si trova</a></li>
+<li><a href="#come-si-usa-passo-per-passo"
+id="toc-come-si-usa-passo-per-passo"><span
+class="toc-section-number">3.2</span> Come si usa, passo per
+passo</a></li>
+<li><a href="#che-cosa-fa-il-clic-caso-per-caso"
+id="toc-che-cosa-fa-il-clic-caso-per-caso"><span
+class="toc-section-number">3.3</span> Che cosa fa il clic, caso per
+caso</a></li>
+<li><a href="#che-cosa-spegne-il-wp"
+id="toc-che-cosa-spegne-il-wp"><span
+class="toc-section-number">3.4</span> Che cosa spegne il
+W&amp;P</a></li>
+</ul></li>
+<li><a href="#la-scelta-la-tendina-cq"
+id="toc-la-scelta-la-tendina-cq"><span
+class="toc-section-number">4</span> La scelta: la tendina «CQ:»</a>
+<ul>
+<li><a href="#righe-che-il-wp-non-prende-mai"
+id="toc-righe-che-il-wp-non-prende-mai"><span
+class="toc-section-number">4.1</span> Righe che il W&amp;P non prende
+mai</a></li>
+</ul></li>
+<li><a href="#opzioni-che-lavorano-con-il-wp"
+id="toc-opzioni-che-lavorano-con-il-wp"><span
+class="toc-section-number">5</span> Opzioni che lavorano con il
+W&amp;P</a>
+<ul>
+<li><a href="#funzioni-di-attesa-wait"
+id="toc-funzioni-di-attesa-wait"><span
+class="toc-section-number">5.1</span> Funzioni di attesa (Wait)</a></li>
+<li><a href="#cq-direzionali-solo-se-per-me"
+id="toc-cq-direzionali-solo-se-per-me"><span
+class="toc-section-number">5.2</span> CQ direzionali solo se per
+me</a></li>
+<li><a href="#pausa-mentre-il-dx-lavora-unaltra-stazione"
+id="toc-pausa-mentre-il-dx-lavora-unaltra-stazione"><span
+class="toc-section-number">5.3</span> Pausa mentre il DX lavora un’altra
+stazione</a></li>
+<li><a href="#ferma-la-tx-se-il-dx-non-e-decodificato-per"
+id="toc-ferma-la-tx-se-il-dx-non-e-decodificato-per"><span
+class="toc-section-number">5.4</span> Ferma la TX se il DX non è
+decodificato per</a></li>
+<li><a href="#ripetizioni-senza-risposta"
+id="toc-ripetizioni-senza-risposta"><span
+class="toc-section-number">5.5</span> Ripetizioni senza
+risposta</a></li>
+<li><a href="#watchdog-tx" id="toc-watchdog-tx"><span
+class="toc-section-number">5.6</span> Watchdog TX</a></li>
+<li><a href="#disabilita-tx-dopo-linvio-73"
+id="toc-disabilita-tx-dopo-linvio-73"><span
+class="toc-section-number">5.7</span> Disabilita Tx dopo l’invio
+73</a></li>
+</ul></li>
+<li><a href="#gli-altri-comandi-wait-and-pounce"
+id="toc-gli-altri-comandi-wait-and-pounce"><span
+class="toc-section-number">6</span> Gli altri comandi «Wait and
+Pounce»</a>
+<ul>
+<li><a href="#aggancio-tasto-destro-su-abilita-tx"
+id="toc-aggancio-tasto-destro-su-abilita-tx"><span
+class="toc-section-number">6.1</span> Aggancio: tasto destro su Abilita
+TX</a></li>
+<li><a href="#ricercati-chiamata-automatica"
+id="toc-ricercati-chiamata-automatica"><span
+class="toc-section-number">6.2</span> Ricercati: chiamata
+automatica</a></li>
+<li><a href="#caccia-wp" id="toc-caccia-wp"><span
+class="toc-section-number">6.3</span> Caccia W&amp;P+</a></li>
+<li><a href="#vista-jtdx-i-nomi-dei-comandi"
+id="toc-vista-jtdx-i-nomi-dei-comandi"><span
+class="toc-section-number">6.4</span> Vista JTDX: i nomi dei
+comandi</a></li>
+</ul></li>
+<li><a href="#esempi-di-qso" id="toc-esempi-di-qso"><span
+class="toc-section-number">7</span> Esempi di QSO</a>
+<ul>
+<li><a href="#wp-con-cq-il-primo-in-ft8"
+id="toc-wp-con-cq-il-primo-in-ft8"><span
+class="toc-section-number">7.1</span> 1. W&amp;P con «CQ: il primo», in
+FT8</a></li>
+<li><a href="#cq-distanza-massima-con-piu-cq-nello-stesso-periodo"
+id="toc-cq-distanza-massima-con-piu-cq-nello-stesso-periodo"><span
+class="toc-section-number">7.2</span> 2. «CQ: distanza massima» con più
+CQ nello stesso periodo</a></li>
+<li><a href="#cq-direzionali" id="toc-cq-direzionali"><span
+class="toc-section-number">7.3</span> 3. CQ direzionali</a></li>
+<li><a href="#il-dx-lavora-unaltra-stazione-pausa-accesa"
+id="toc-il-dx-lavora-unaltra-stazione-pausa-accesa"><span
+class="toc-section-number">7.4</span> 4. Il DX lavora un’altra stazione
+(pausa accesa)</a></li>
+<li><a href="#nessuna-risposta" id="toc-nessuna-risposta"><span
+class="toc-section-number">7.5</span> 5. Nessuna risposta</a></li>
+</ul></li>
+<li><a href="#errori-comuni-e-domande-frequenti"
+id="toc-errori-comuni-e-domande-frequenti"><span
+class="toc-section-number">8</span> Errori comuni e domande
+frequenti</a></li>
+</ul>
+</div>
+<h1 id="che-cose-il-wait-and-pounce"><a name="che-cose-il-wait-and-pounce"></a><span
+class="header-section-number">1</span> Che cos’è il Wait and Pounce</h1>
+<p><strong>Wait and Pounce</strong> (W&amp;P, «aspetta e salta addosso»)
+vuol dire: ascolti la banda, aspetti che una stazione interessante
+chiami <strong>CQ</strong> e le rispondi subito. È il modo di lavorare
+di chi caccia DX e nuovi paesi invece di chiamare CQ.</p>
+<p>In NBMODES-IC8TEM 1.9.0 ci sono quattro comandi che lavorano in
+questo modo. Somigliano, ma non sono la stessa cosa:</p>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Che cosa aspetta</th>
+<th>Abilita TX</th>
+<th>Modi</th>
+<th>Quante volte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W&amp;P</strong> (pulsante)</td>
+<td>il primo CQ adatto, scelto secondo <strong>«CQ:»</strong></td>
+<td>deve essere <strong>spento</strong></td>
+<td>FT8, FT4, FST4, Q65, MSK144 (e i modi MS di MSHV), JT65, JT9</td>
+<td><strong>una</strong>: dopo la scelta si spegne</td>
+</tr>
+<tr>
+<td><strong>Aggancio</strong> (tasto destro su Abilita TX)</td>
+<td><strong>un</strong> nominativo preciso, quello scritto in Nominativo
+DX</td>
+<td>si accende da sola allo scatto</td>
+<td>quelli in cui funziona il doppio clic</td>
+<td>resta armato fino al QSO nel log</td>
+</tr>
+<tr>
+<td><strong>Ricercati</strong> (chiamata automatica)</td>
+<td>il CQ di una stazione dei tuoi elenchi Ricercati</td>
+<td>deve essere <strong>già acceso</strong></td>
+<td>FT8, FT4</td>
+<td>ogni volta che un Ricercato chiama CQ</td>
+</tr>
+<tr>
+<td><strong>Caccia W&amp;P+</strong></td>
+<td>i CQ che valgono di più (DXCC, quadrato, banda…), più chi risponde
+al tuo CQ</td>
+<td>la accende e la spegne lei</td>
+<td>FT8, FT4</td>
+<td>di continuo, fino al limite di QSO</td>
+</tr>
+</tbody>
+</table>
+<p>Questo manuale spiega soprattutto il <strong>pulsante
+W&amp;P</strong>, poi le opzioni che lo accompagnano, e alla fine gli
+altri tre comandi.</p>
+<blockquote>
+<p><strong>Non confondere W&amp;P e Multi Answer.</strong> Il
+<strong>Multi Answer</strong> serve quando <strong>chiami tu CQ</strong>
+e rispondono in tanti: li mette in coda e li lavora uno dopo l’altro (o
+insieme, a slot). Il W&amp;P è il contrario: è <strong>l’altro</strong>
+che chiama CQ e tu rispondi. La Caccia W&amp;P+ e il Multi Answer non
+possono stare accesi insieme: accendere uno spegne l’altro.</p>
+</blockquote>
+<blockquote>
+<p><strong>Nota sui nomi.</strong> I comandi sono scritti come appaiono
+in italiano: <em>Menu › Sottomenu › Voce</em>. In un’altra lingua i nomi
+cambiano ma la posizione resta la stessa. Il manuale generale è in
+<strong>Aiuto › Manuale NBMODES…</strong>.</p>
+</blockquote>
+<h1 id="prima-di-cominciare"><a name="prima-di-cominciare"></a><span
+class="header-section-number">2</span> Prima di cominciare</h1>
+<p>Controlla queste impostazioni una volta sola. Tra parentesi il valore
+di serie.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Nominativo e locatore</strong> della stazione nelle
+Impostazioni. Senza nominativo i messaggi Tx1–Tx6 non si possono
+comporre; senza locatore le distanze («CQ: distanza massima»,
+«DXCC+Dist») non si calcolano.</li>
+<li><strong>Impostazioni › Generale › Funzioni di attesa (Wait)</strong>
+(<em>acceso</em>). Spenta, il pulsante W&amp;P diventa grigio e non si
+accende; se era acceso si spegne.</li>
+<li><strong>Auto Seq</strong> acceso (nella vista JTDX si chiama
+<strong>AutoTX</strong>). Senza Auto Seq la tendina
+<strong>«CQ:»</strong> sparisce e il W&amp;P non sceglie nessuno.</li>
+<li><strong>«CQ:»</strong> diverso da <em>CQ: nessuno</em> (<em>CQ:
+nessuno</em>). È la regola con cui il W&amp;P sceglie chi chiamare: vedi
+il capitolo «La scelta: la tendina CQ:».</li>
+<li><strong>Watchdog TX</strong> (<em>6 minuti</em>), in
+<strong>Impostazioni › Generale</strong> e, nella vista normale, nella
+riga dei comandi in basso. Ferma la trasmissione se non tocchi niente
+per quel tempo.</li>
+<li>Facoltative, sempre in <strong>Impostazioni › Generale</strong>,
+nella riga sotto il watchdog: <strong>CQ direzionali solo se per
+me</strong> (<em>acceso</em>), <strong>Pausa mentre il DX lavora
+un’altra stazione</strong> (<em>spento</em>), <strong>Ferma la TX se il
+DX non è decodificato per</strong> (<em>mai</em>). Sono spiegate nel
+capitolo «Opzioni che lavorano con il W&amp;P».</li>
+</ol>
+<p>In 1.9.0 <strong>Q65 e JT65 sono spenti di serie</strong> (non ancora
+collaudati in aria): per usarli, anche col W&amp;P, vanno sbloccati in
+<em>Impostazioni › Generale › Modi non ancora collaudati in
+aria</em>.</p>
+<h1 id="il-pulsante-wp"><a name="il-pulsante-wp"></a><span class="header-section-number">3</span> Il
+pulsante W&amp;P</h1>
+<h2 id="dove-si-trova"><a name="dove-si-trova"></a><span class="header-section-number">3.1</span>
+Dove si trova</h2>
+<p>È un solo comando: il pulsante è lo stesso in tutte le viste e la
+voce di menu ha la stessa spunta. Acceso in una vista, è acceso
+dappertutto.</p>
+<ul>
+<li><strong>Vista normale</strong>: in basso a destra, nella riga dei
+comandi, subito prima di <strong>Caccia W&amp;P+</strong> e del suo
+⚙.</li>
+<li><strong>Vista compatta</strong> e <strong>vista MSHV</strong>: nella
+fascia in alto.</li>
+<li><strong>Vista JTDX</strong>: a destra di <strong>SkipTx1</strong>,
+insieme a <strong>DXCC…</strong>; se la finestra è stretta i due
+pulsanti scendono sotto la griglia dei pulsanti.</li>
+<li><strong>Menu</strong>: in cima al menu <strong>☰</strong> e in
+<strong>Accessori › FT8/FT4 › Wait and Pounce</strong>. Accanto c’è la
+scelta <strong>Risposta ai CQ (CQ:)</strong>, utile nelle viste
+compatta, MSHV e JTDX, dove la tendina «CQ:» non si vede.</li>
+</ul>
+<p>Il pulsante c’è solo nei modi con la risposta automatica al CQ:
+<strong>FT8, FT4, FST4, Q65, MSK144</strong> (anche i modi MS di MSHV:
+MSKMS, FSK441, JTMS, ISCAT, JT6M), <strong>JT65, JT9</strong>. In WSPR,
+FST4W, Echo e JT4 è nascosto.</p>
+<div class="float">
+<img src="wp-img/wp-scelto-normale.png" width="640"
+alt="Vista normale, subito dopo la scelta: W&amp;P (verde) accanto a Caccia W&amp;P+ e al suo ⚙; il W&amp;P ha preso il CQ di F5RXL dal file di esempio di WSJT-X, Tx1 è pronto e Abilita TX è rossa. Prova in modalità di prova, senza trasmettere." />
+<div class="figcaption">Vista normale, subito dopo la scelta: W&amp;P
+(verde) accanto a Caccia W&amp;P+ e al suo ⚙; il W&amp;P ha preso il CQ
+di F5RXL dal file di esempio di WSJT-X, Tx1 è pronto e Abilita TX è
+rossa. Prova in modalità di prova, senza trasmettere.</div>
+</div>
+<div class="float">
+<img src="wp-img/wp-menu.png" width="420"
+alt="Il menu ☰: in alto Multi Answer, Caccia W&amp;P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e Locatori e DXCC…." />
+<div class="figcaption">Il menu ☰: in alto Multi Answer, Caccia
+W&amp;P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e
+Locatori e DXCC….</div>
+</div>
+<div class="float">
+<img src="wp-img/wp-vista-jtdx.png" width="640"
+alt="Vista JTDX: W&amp;P e DXCC… a destra di SkipTx1; più su la casella Ricercati (Caccia W&amp;P+) e AutoTX; a sinistra 1 QSO e Risp. B4." />
+<div class="figcaption">Vista JTDX: W&amp;P e DXCC… a destra di SkipTx1;
+più su la casella Ricercati (Caccia W&amp;P+) e AutoTX; a sinistra 1 QSO
+e Risp. B4.</div>
+</div>
+<h2 id="come-si-usa-passo-per-passo"><a name="come-si-usa-passo-per-passo"></a><span
+class="header-section-number">3.2</span> Come si usa, passo per
+passo</h2>
+<ol style="list-style-type: decimal">
+<li><strong>Spegni Abilita TX.</strong> Il W&amp;P si arma solo a TX
+spenta.</li>
+<li>Scegli <strong>«CQ:»</strong> (per esempio <em>CQ: il
+primo</em>).</li>
+<li>Premi <strong>W&amp;P</strong>. Il pulsante diventa
+<strong>verde</strong> e <strong>Abilita TX</strong> diventa
+<strong>arancione</strong>: il W&amp;P è armato e aspetta.</li>
+<li>Appena si decodifica un CQ adatto (secondo «CQ:» e i filtri),
+NBMODES fa quello che faresti col doppio clic sulla riga: mette il
+nominativo in <strong>Nominativo DX</strong>, prepara i messaggi, porta
+la frequenza Rx su quella stazione e <strong>accende Abilita TX</strong>
+(rosso). Si trasmette al periodo giusto, come col doppio clic.</li>
+<li>Circa <strong>3 secondi</strong> dopo la scelta il W&amp;P
+<strong>si spegne da solo</strong>. In quei 3 secondi, con le regole
+«distanza massima», «dB massimi», «dB minimi» e «DXCC+Dist», un CQ
+migliore dello stesso giro di decodifica può ancora prendere il posto
+del primo.</li>
+<li>Se il DX <strong>ti risponde</strong>, il QSO va avanti con
+l’auto-sequenza normale, fino al log.</li>
+<li>Se il DX <strong>non ti risponde</strong>, dopo circa <strong>6,2
+periodi</strong> (in FT8 circa 93 secondi, cioè 3 chiamate) Abilita TX
+si spegne da sola. Prima può fermarla il watchdog, o le
+<strong>Ripetizioni senza risposta</strong> se sono più brevi.</li>
+</ol>
+<div class="float">
+<img src="wp-img/wp-armato-compatta.png" width="520"
+alt="Vista compatta con il W&amp;P armato: pulsante W&amp;P verde in alto a destra, Abilita TX arancione." />
+<div class="figcaption">Vista compatta con il W&amp;P armato: pulsante
+W&amp;P verde in alto a destra, Abilita TX arancione.</div>
+</div>
+<p>Il W&amp;P è <strong>a colpo singolo</strong>: risponde a un CQ e poi
+si spegne. Per aspettare il prossimo, premi di nuovo
+<strong>W&amp;P</strong> (con Abilita TX spenta).</p>
+<h2 id="che-cosa-fa-il-clic-caso-per-caso"><a name="che-cosa-fa-il-clic-caso-per-caso"></a><span
+class="header-section-number">3.3</span> Che cosa fa il clic, caso per
+caso</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Situazione al clic</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«CQ: nessuno»</td>
+<td>resta spento; un fumetto dice di scegliere un’altra voce di «CQ:».
+Nelle viste dove la tendina non si vede, l’avviso compare sul pulsante
+W&amp;P e nella barra di stato, con la strada del menu (<strong>☰ ›
+Risposta ai CQ (CQ:)</strong>)</td>
+</tr>
+<tr>
+<td>Abilita TX accesa</td>
+<td>resta spento; avviso «Wait &amp; Pounce: prima spegni Abilita
+TX.»</td>
+</tr>
+<tr>
+<td>Funzioni di attesa (Wait) spente, oppure modo Fox</td>
+<td>pulsante grigio, non si accende</td>
+</tr>
+<tr>
+<td>W&amp;P già acceso</td>
+<td>si spegne</td>
+</tr>
+<tr>
+<td>Tutto in regola</td>
+<td>si accende (verde); se era armato <strong>Best S+P</strong> (FT4),
+si annulla</td>
+</tr>
+</tbody>
+</table>
+<h2 id="che-cosa-spegne-il-wp"><a name="che-cosa-spegne-il-wp"></a><span
+class="header-section-number">3.4</span> Che cosa spegne il W&amp;P</h2>
+<ul>
+<li>un secondo clic sul pulsante o sulla voce di menu;</li>
+<li>la scelta di una stazione (3 secondi dopo, vedi sopra);</li>
+<li><strong>Ferma TX</strong> / <strong>Halt</strong>, o lo spegnimento
+di Abilita TX;</li>
+<li>l’accensione a mano di <strong>Abilita TX</strong> (anche qui dopo 3
+secondi);</li>
+<li>un <strong>doppio clic</strong> su una riga: vale la tua scelta, non
+quella del W&amp;P;</li>
+<li>scrivere a mano nella casella <strong>Nominativo DX</strong>;</li>
+<li>lo spegnimento delle <strong>Funzioni di attesa
+(Wait)</strong>.</li>
+</ul>
+<p>Il <strong>tasto destro su Abilita TX</strong>, che in WSJT-X 3.3
+armava il W&amp;P, in NBMODES è l’<strong>aggancio</strong> di un
+nominativo (vedi più avanti). Il W&amp;P si accende solo col suo
+pulsante o dal menu.</p>
+<h1 id="la-scelta-la-tendina-cq"><a name="la-scelta-la-tendina-cq"></a><span
+class="header-section-number">4</span> La scelta: la tendina «CQ:»</h1>
+<p>La tendina <strong>«CQ:»</strong> (nella vista normale accanto ad
+Auto Seq; nelle altre viste in <strong>☰ › Risposta ai CQ
+(CQ:)</strong> e <strong>Accessori › FT8/FT4 › Risposta ai CQ
+(CQ:)</strong>) dice al W&amp;P <strong>quale</strong> CQ prendere. Si
+cambia anche con <strong>Alt+C</strong>, che passa alla voce
+seguente.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Voce</th>
+<th>Chi sceglie il W&amp;P</th>
+<th>Chi salta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CQ: nessuno</strong></td>
+<td>nessuno: il W&amp;P non si accende</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>CQ: il primo</strong></td>
+<td>il primo CQ decodificato che passa i filtri</td>
+<td>solo chi è nascosto o ignorato dai filtri (il già lavorato
+<strong>non</strong> viene saltato)</td>
+</tr>
+<tr>
+<td><strong>CQ: distanza massima</strong></td>
+<td>fra i CQ con il locatore, il più lontano</td>
+<td>chi è già nel log; chi chiama CQ senza locatore</td>
+</tr>
+<tr>
+<td><strong>CQ: dB massimi</strong></td>
+<td>il segnale più forte</td>
+<td>chi è già nel log</td>
+</tr>
+<tr>
+<td><strong>CQ: dB minimi</strong></td>
+<td>il segnale più debole</td>
+<td>chi è già nel log</td>
+</tr>
+<tr>
+<td><strong>CQ: DXCC+Dist</strong></td>
+<td>prima un DXCC nuovo, poi un DXCC nuovo sulla banda, poi un
+nominativo nuovo sulla banda; a parità il più lontano</td>
+<td>chi è già nel log</td>
+</tr>
+</tbody>
+</table>
+<p>«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO
+del programma (<code>wsjtx.log</code>), su qualunque banda. Con il
+<strong>Multi Answer</strong> acceso «DXCC+Dist» vale come «il
+primo».</p>
+<p>La stessa tendina vale anche quando <strong>chiami tu CQ</strong> con
+Auto Seq: se nello stesso periodo rispondono in più stazioni, sceglie
+con la stessa regola a chi rispondere.</p>
+<h2 id="righe-che-il-wp-non-prende-mai"><a name="righe-che-il-wp-non-prende-mai"></a><span
+class="header-section-number">4.1</span> Righe che il W&amp;P non prende
+mai</h2>
+<ul>
+<li>le righe <strong>nascoste</strong> o <strong>ignorate</strong> dai
+filtri (finestra <strong>Filtri</strong>, righe <em>Nascondi</em> e
+<em>Ignora</em>). In particolare <strong>Ignora le stazioni lavorate
+prima sulla banda</strong> vale proprio quando il W&amp;P è armato o
+Abilita TX è accesa: chi è già lavorato sulla banda non viene chiamato.
+Nella vista JTDX il pulsante <strong>Risp. B4</strong> è il contrario di
+questa casella (acceso = rispondi anche ai già lavorati);</li>
+<li>i <strong>CQ direzionali non per te</strong>, se è accesa <em>CQ
+direzionali solo se per me</em> (di serie sì);</li>
+<li>le righe della <strong>fase tardiva</strong> (con
+<strong>(L)</strong> nella colonna delle annotazioni): arrivano a
+periodo già iniziato e guidano solo il QSO in corso;</li>
+<li>le righe meteor scatter dubbie (con <strong>?</strong> o
+<strong>*</strong>) e i messaggi FSK441 a testo libero;</li>
+<li>in <strong>modo SWL</strong> (solo ascolto) il W&amp;P resta
+addormentato;</li>
+<li>in <strong>Full Duplex</strong>, mentre stai trasmettendo.</li>
+</ul>
+<h1 id="opzioni-che-lavorano-con-il-wp"><a name="opzioni-che-lavorano-con-il-wp"></a><span
+class="header-section-number">5</span> Opzioni che lavorano con il
+W&amp;P</h1>
+<p>Tutte in <strong>Impostazioni › Generale</strong>, salvo dove è
+scritto altrimenti.</p>
+<h2 id="funzioni-di-attesa-wait"><a name="funzioni-di-attesa-wait"></a><span
+class="header-section-number">5.1</span> Funzioni di attesa (Wait)</h2>
+<p><em>Acceso di serie.</em> È l’interruttore generale delle funzioni
+«Wait» di WSJT-X (Wait &amp; Pounce, Wait &amp; Call, Wait &amp; Reply).
+Spento: il W&amp;P non si accende e, se era acceso, si spegne.</p>
+<h2 id="cq-direzionali-solo-se-per-me"><a name="cq-direzionali-solo-se-per-me"></a><span
+class="header-section-number">5.2</span> CQ direzionali solo se per
+me</h2>
+<p><em>Acceso di serie</em> (dalla 1.9.0, idea di JTDX). Il W&amp;P, la
+Caccia W&amp;P+ e la risposta automatica ai CQ saltano i CQ che non sono
+per te:</p>
+<ul>
+<li><strong>CQ di un continente diverso dal tuo</strong>: «CQ NA …» se
+sei in Europa;</li>
+<li><strong>CQ DX dal tuo stesso continente</strong>: «CQ DX …» di un
+europeo, se sei europeo;</li>
+<li><strong>CQ con una frequenza</strong>: «CQ 145 …» (l’altro ascolta
+altrove).</li>
+</ul>
+<p>Se il continente non si conosce, la regola non blocca. Altre parole
+dopo CQ (POTA, TEST, sigle di paese…) non bloccano. Il <strong>doppio
+clic</strong> resta sempre libero: puoi chiamare chi vuoi. Nel registro
+dettagliato: «W&amp;P: “CQ NA …” e’ un CQ direzionale non per me».</p>
+<h2 id="pausa-mentre-il-dx-lavora-unaltra-stazione"><a name="pausa-mentre-il-dx-lavora-unaltra-stazione"></a><span
+class="header-section-number">5.3</span> Pausa mentre il DX lavora
+un’altra stazione</h2>
+<p><em>Spenta di serie</em> (dalla 1.9.0, idea di JTDX). Accesa: mentre
+chiami il DX (Tx1 o Tx2, lui non ti ha ancora risposto) e lui manda un
+messaggio a un’altra stazione, quel periodo <strong>non
+trasmetti</strong>; <strong>Abilita TX resta accesa</strong> e riprendi
+da solo quando lui chiude quel QSO (RR73, 73 o un nuovo CQ) oppure dopo
+4 periodi senza sentirlo con l’altro.</p>
+<ul>
+<li>Vale solo in <strong>FT8, FT4 e FT2</strong>, con Auto Seq acceso,
+senza Multi Answer e fuori dalle attività speciali (Fox/Hound,
+contest…).</li>
+<li>Con un DX che lavora <strong>a slot multipli</strong> (Multi Answer
+di MSHV, messaggi «A RR73; B <DX> -nn», o due stazioni diverse nello
+stesso periodo) la pausa non scatta per 9 periodi: altrimenti non
+trasmetteresti quasi mai.</li>
+<li>Con il W&amp;P, ogni periodo saltato <strong>allunga</strong> di due
+periodi il tempo d’attesa della risposta, così la pausa non ti toglie
+chiamate. Anche la Caccia e i Ricercati non contano il periodo saltato
+come una chiamata.</li>
+</ul>
+<h2 id="ferma-la-tx-se-il-dx-non-e-decodificato-per"><a name="ferma-la-tx-se-il-dx-non-e-decodificato-per"></a><span
+class="header-section-number">5.4</span> Ferma la TX se il DX non è
+decodificato per</h2>
+<p><em>Di serie «mai».</em> In FT8/FT4/FT2 con Auto Seq: se il DX che
+chiami non si decodifica proprio (nemmeno verso altri) per quel numero
+di periodi di ricezione di fila, Abilita TX si spegne e il nominativo
+resta. Il valore minimo utile è 2 (le frecce saltano da «mai» a 2). È
+diverso dalle <em>Ripetizioni senza risposta</em>: questa nota un DX
+sparito (QSB, QSY, QRT).</p>
+<h2 id="ripetizioni-senza-risposta"><a name="ripetizioni-senza-risposta"></a><span
+class="header-section-number">5.5</span> Ripetizioni senza risposta</h2>
+<p><em>4 di serie; «poi CQ» spento.</em> Dopo quel numero di ripetizioni
+dello stesso messaggio senza risposta la TX si ferma (con <strong>poi
+CQ</strong> acceso: via il DX e si torna al CQ). 0 = mai.</p>
+<h2 id="watchdog-tx"><a name="watchdog-tx"></a><span class="header-section-number">5.6</span>
+Watchdog TX</h2>
+<p><em>6 minuti di serie.</em> Ferma la trasmissione se non tocchi
+niente per quel tempo; 0 = spento. Si regola anche nella riga dei
+comandi della vista normale.</p>
+<h2 id="disabilita-tx-dopo-linvio-73"><a name="disabilita-tx-dopo-linvio-73"></a><span
+class="header-section-number">5.7</span> Disabilita Tx dopo l’invio
+73</h2>
+<p>Accesa, dopo il 73 (o un testo libero) la TX si spegne. Nella vista
+JTDX è il pulsante <strong>1 QSO</strong>.</p>
+<h1 id="gli-altri-comandi-wait-and-pounce"><a name="gli-altri-comandi-wait-and-pounce"></a><span
+class="header-section-number">6</span> Gli altri comandi «Wait and
+Pounce»</h1>
+<h2 id="aggancio-tasto-destro-su-abilita-tx"><a name="aggancio-tasto-destro-su-abilita-tx"></a><span
+class="header-section-number">6.1</span> Aggancio: tasto destro su
+Abilita TX</h2>
+<p>Per aspettare <strong>una</strong> stazione precisa (per esempio una
+DXpedition che ancora non si sente):</p>
+<ol style="list-style-type: decimal">
+<li>scrivi il nominativo in <strong>Nominativo DX</strong>;</li>
+<li>fai <strong>tasto destro su Abilita TX</strong> (in tutte le viste).
+Il pulsante prende un <strong>bordo arancione</strong> e in basso
+compare «In attesa di …». Con la casella vuota un fumetto chiede prima
+il nominativo.</li>
+<li>Appena quel nominativo si decodifica <strong>come mittente</strong>
+(anche se i filtri lo nascondono), la chiamata si prepara come col
+doppio clic e la TX parte.</li>
+<li>Se non risponde, chiama al massimo per il tempo del
+<strong>watchdog</strong> (con 6 minuti in FT8: 12 trasmissioni), poi
+spegne la TX e <strong>torna in attesa</strong>: resta armato. Mentre
+l’aggancio chiama, le <em>Ripetizioni senza risposta</em> non
+contano.</li>
+<li>Se risponde, il QSO prosegue con l’auto-sequenza.</li>
+</ol>
+<p>Si spegne con il QSO nel log con quel nominativo, con <strong>Ferma
+TX</strong> o con un altro tasto destro. Con Fox/Hound, Multi Answer o
+Caccia W&amp;P+ accesi lo scatto non tocca la loro TX: resta in
+attesa.</p>
+<h2 id="ricercati-chiamata-automatica"><a name="ricercati-chiamata-automatica"></a><span
+class="header-section-number">6.2</span> Ricercati: chiamata
+automatica</h2>
+<p><strong>Accessori › FT8/FT4 › Elenchi Ricercati (W&amp;P) e
+DXpedition…</strong>: elenchi di nominativi, prefissi (con
+<code>*</code>), entità DXCC e locatori; le righe che corrispondono si
+colorano. La casella <strong>Chiama da solo un Ricercato quando fa CQ
+(solo con Abilita TX già acceso e nessun QSO in corso)</strong>
+(<em>spenta di serie</em>) fa rispondere NBMODES al CQ di un ricercato,
+come l’autocall di JTDX:</p>
+<ul>
+<li>solo in <strong>FT8/FT4</strong>, solo con <strong>Abilita TX già
+accesa</strong> (non la accende mai: è il contrario del pulsante
+W&amp;P), senza QSO in corso, mentre fai CQ o non chiami nessuno;</li>
+<li>mai con Caccia W&amp;P+ o Multi Answer accesi;</li>
+<li>fra più ricercati che fanno CQ nello stesso periodo sceglie il più
+forte; chi è già lavorato sulla banda non si chiama; i CQ diretti si
+rispettano (CQ DX solo da un altro continente, CQ con un continente solo
+dal tuo; POTA, SOTA, WWFF, IOTA e QRP vanno bene);</li>
+<li>al massimo 3 chiamate (meno se il watchdog è più corto); se non
+risponde, o risponde a un altro, lo lascia, torna al CQ (o spegne la TX)
+e non lo richiama per 10 minuti.</li>
+</ul>
+<p>Con la casella <strong>Togli una voce dai Ricercati quando il suo QSO
+viene registrato nel log</strong> (<em>accesa di serie</em>) un
+ricercato lavorato si toglie da solo (i prefissi con <code>*</code>
+restano).</p>
+<h2 id="caccia-wp"><a name="caccia-wp"></a><span class="header-section-number">6.3</span> Caccia
+W&amp;P+</h2>
+<p>La <strong>Caccia W&amp;P+</strong> (idee dei fork di WSJT-Z,
+riscritte) è il W&amp;P «sempre acceso»: sceglie da sola chi chiamare
+fra i CQ, lo chiama, risponde a chi chiama te, fa CQ quando non c’è
+nessuno, conta i QSO. Funziona <strong>solo in FT8 e FT4</strong>.</p>
+<ul>
+<li>Si accende col pulsante <strong>Caccia W&amp;P+</strong> (vista
+normale, accanto a W&amp;P; pallino verde = accesa), da <strong>☰ ›
+Caccia W&amp;P+</strong>, e nella vista JTDX con la casella
+<strong>Ricercati</strong>.</li>
+<li>Le opzioni: pulsante <strong>⚙</strong> accanto, oppure <strong>☰ ›
+Opzioni Caccia W&amp;P+…</strong>.</li>
+<li>Mentre è accesa, una riga di stato dice il bersaglio, il criterio, i
+QSO della sessione, l’Auto CQ e l’ascolto.</li>
+</ul>
+<div class="float">
+<img src="wp-img/caccia-opzioni.png" width="420"
+alt="Le opzioni della Caccia W&amp;P+ (⚙). Nella foto «Quando chiamo CQ, rispondi a tutti» è accesa per la prova: di serie è spenta." />
+<div class="figcaption">Le opzioni della Caccia W&amp;P+ (⚙). Nella foto
+«Quando chiamo CQ, rispondi a tutti» è accesa per la prova: di serie è
+spenta.</div>
+</div>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Opzione</th>
+<th>Di serie</th>
+<th>Che cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aggancia un nominativo fino a fine QSO
+(Pounce)</strong></td>
+<td>acceso</td>
+<td>resta sul bersaglio fino a 8 chiamate senza risposta (spento: 3),
+comunque una chiamata prima che scatti il watchdog; poi passa oltre e
+non lo richiama per 10 minuti</td>
+</tr>
+<tr>
+<td><strong>Coda di priorità</strong></td>
+<td>acceso</td>
+<td>Ctrl+doppio clic su una riga la mette in coda (▶ n a fine riga); la
+coda viene prima di tutto. Clic sul nominativo nella finestra ⚙ per
+toglierlo</td>
+</tr>
+<tr>
+<td><strong>Nuovo DXCC</strong></td>
+<td>acceso</td>
+<td>chiama i DXCC nuovi</td>
+</tr>
+<tr>
+<td><strong>Nuovo quadrato / nuova banda</strong></td>
+<td>acceso</td>
+<td>chiama i quadrati nuovi sulla banda e i nominativi nuovi sulla
+banda</td>
+</tr>
+<tr>
+<td><strong>Prima il più lontano</strong></td>
+<td>spento</td>
+<td>ordina per distanza invece che per segnale; da solo fa chiamare
+anche chi non è una novità</td>
+</tr>
+<tr>
+<td><strong>A parità di punteggio: prima la tratta più aperta
+adesso</strong></td>
+<td>acceso</td>
+<td>solo spareggio (ora UTC, banda, distanza, giorno/notte ai due
+capi)</td>
+</tr>
+<tr>
+<td><strong>Rispondi a chi mi chiama</strong></td>
+<td>acceso</td>
+<td>chi risponde al tuo CQ viene subito dopo la coda, senza i filtri di
+continente e novità</td>
+</tr>
+<tr>
+<td><strong>Quando chiamo CQ, rispondi a tutti (anche già a log, su
+questa o altre bande)</strong></td>
+<td>spento</td>
+<td>chi risponde al tuo CQ viene servito anche se è già nel log; i
+filtri «già lavorati» e «lavorati oggi» non scartano la sua risposta. La
+caccia ai CQ degli altri non cambia. Stessa voce in <strong>☰</strong>
+e in <strong>Accessori › FT8/FT4</strong></td>
+</tr>
+<tr>
+<td><strong>Solo utenti LoTW</strong></td>
+<td>spento</td>
+<td>chiama solo chi usa LoTW</td>
+</tr>
+<tr>
+<td><strong>Solo DXCC non confermati su LoTW</strong></td>
+<td>spento</td>
+<td>conferme lette dal log; se il log non ne ha, il filtro non vale</td>
+</tr>
+<tr>
+<td><strong>Prima chi mi riceve (PSKReporter) 📶</strong></td>
+<td>acceso</td>
+<td>chi ti ha sentito su PSK Reporter passa avanti</td>
+</tr>
+<tr>
+<td><strong>Piccolo bonus a chi sta salendo, malus a chi sta
+calando</strong></td>
+<td>acceso</td>
+<td>solo fra pari: +3 dB a chi sale, −5 a chi cala</td>
+</tr>
+<tr>
+<td><strong>SNR minimo</strong></td>
+<td>−18 dB</td>
+<td>sotto non chiama (chi ti chiama non è filtrato)</td>
+</tr>
+<tr>
+<td><strong>Continenti</strong></td>
+<td>tutti</td>
+<td>un continente, tutti o «fuori dal mio continente»</td>
+</tr>
+<tr>
+<td><strong>Auto CQ: chiama CQ da solo</strong></td>
+<td>acceso, 10 volte</td>
+<td>senza bersagli fa CQ; dopo 10 CQ senza risposta spegne la TX</td>
+</tr>
+<tr>
+<td><strong>Auto Answer: risponde da solo ai filtrati</strong></td>
+<td>acceso</td>
+<td>chiama i CQ degli altri che passano i filtri</td>
+</tr>
+<tr>
+<td><strong>Alterna CQ e risposte</strong></td>
+<td>spento</td>
+<td>un giro CQ, un giro risposte</td>
+</tr>
+<tr>
+<td><strong>QSO per sessione</strong></td>
+<td>20</td>
+<td>raggiunto il limite la Caccia si spegne</td>
+</tr>
+<tr>
+<td><strong>Ascolto senza TX ogni … QSO per … cicli</strong></td>
+<td>10 QSO, 2 cicli</td>
+<td>pause di solo ascolto</td>
+</tr>
+<tr>
+<td><strong>RR73 rapido (doppio clic su Tx2)</strong></td>
+<td>acceso</td>
+<td>con la Caccia accesa, il doppio clic su Tx2 manda subito l’RR73
+(scambio senza rapporto)</td>
+</tr>
+<tr>
+<td><strong>Fermati se l’operatore non tocca nulla per</strong></td>
+<td>acceso, 10 min</td>
+<td>la Caccia si spegne e la TX si ferma</td>
+</tr>
+</tbody>
+</table>
+<p>Regole fisse della Caccia: mai due volte la stessa stazione sulla
+banda (salvo «rispondi a tutti» per chi ti chiama); non riaccende mai
+una TX fermata da Halt, watchdog o errore; se stai chiamando tu una
+stazione di tua scelta non interviene; i CQ direzionali non per te li
+salta. Ogni scelta è nel registro dettagliato (righe
+<code>CACCIA</code>). Caccia e Multi Answer non stanno accesi insieme, e
+FT8 Activity spegne la Caccia.</p>
+<h2 id="vista-jtdx-i-nomi-dei-comandi"><a name="vista-jtdx-i-nomi-dei-comandi"></a><span
+class="header-section-number">6.4</span> Vista JTDX: i nomi dei
+comandi</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nella vista JTDX</th>
+<th>Che cos’è</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W&amp;P</strong></td>
+<td>il pulsante W&amp;P</td>
+</tr>
+<tr>
+<td><strong>DXCC…</strong></td>
+<td>la finestra <strong>Locatori e DXCC</strong> (quadrati e paesi
+lavorati e confermati sulla mappa)</td>
+</tr>
+<tr>
+<td><strong>Ricercati</strong> (casella)</td>
+<td>accende e spegne la <strong>Caccia W&amp;P+</strong></td>
+</tr>
+<tr>
+<td><strong>AutoTX</strong></td>
+<td><strong>Auto Seq</strong></td>
+</tr>
+<tr>
+<td><strong>SkipTx1</strong></td>
+<td>si parte da Tx2, senza Tx1 (come il doppio clic su Tx1)</td>
+</tr>
+<tr>
+<td><strong>1 QSO</strong></td>
+<td><em>Disabilita Tx dopo l’invio 73</em></td>
+</tr>
+<tr>
+<td><strong>Risp. B4</strong></td>
+<td>contrario di <em>Ignora le stazioni lavorate prima sulla
+banda</em></td>
+</tr>
+</tbody>
+</table>
+<h1 id="esempi-di-qso"><a name="esempi-di-qso"></a><span class="header-section-number">7</span>
+Esempi di QSO</h1>
+<p>Negli esempi la tua stazione è <strong>IZ0TST</strong> in
+<strong>JN61</strong>; i nominativi sono di fantasia. «←» è ciò che
+ricevi, «→» ciò che trasmetti.</p>
+<h2 id="wp-con-cq-il-primo-in-ft8"><a name="wp-con-cq-il-primo-in-ft8"></a><span
+class="header-section-number">7.1</span> 1. W&amp;P con «CQ: il primo»,
+in FT8</h2>
+<p>Abilita TX spenta, «CQ: il primo», premi <strong>W&amp;P</strong>
+(verde; Abilita TX arancione).</p>
+<pre><code>150000 ← CQ DL1ABC JO62          il W&amp;P sceglie DL1ABC, Abilita TX si accende
+150015 → DL1ABC IZ0TST JN61      Tx1; 3 s dopo la scelta il W&amp;P si spegne
+150030 ← IZ0TST DL1ABC -12       risponde: l&#39;attesa della risposta si annulla
+150045 → DL1ABC IZ0TST R-08      Tx3
+150100 ← IZ0TST DL1ABC RR73
+150115 → DL1ABC IZ0TST 73        Tx5, il QSO va nel log come al solito</code></pre>
+<p>Con <strong>SkipTx1</strong> (o il doppio clic su Tx1) la prima
+trasmissione è già il rapporto (Tx2: «DL1ABC IZ0TST -10»).</p>
+<h2 id="cq-distanza-massima-con-piu-cq-nello-stesso-periodo"><a name="cq-distanza-massima-con-piu-cq-nello-stesso-periodo"></a><span
+class="header-section-number">7.2</span> 2. «CQ: distanza massima» con
+più CQ nello stesso periodo</h2>
+<pre><code>150000 ← CQ EA1XYZ IN73          1500 km circa
+150000 ← CQ JA1ABC PM95          9600 km circa
+150000 ← CQ W1AW                 senza locatore: saltato
+150000 ← CQ LZ1ABC KN22          già nel log: saltato</code></pre>
+<p>Il W&amp;P prende prima EA1XYZ, poi nello stesso giro di decodifica
+JA1ABC lo sostituisce perché è più lontano: si chiama
+<strong>JA1ABC</strong>.</p>
+<h2 id="cq-direzionali"><a name="cq-direzionali"></a><span class="header-section-number">7.3</span>
+3. CQ direzionali</h2>
+<p>Sei in Europa, <em>CQ direzionali solo se per me</em> acceso:</p>
+<pre><code>150000 ← CQ NA K1ABC FN42        CQ per il Nord America: saltato
+150000 ← CQ DX F1ABC JN18        CQ DX da un europeo: saltato
+150000 ← CQ DX JA1ABC PM95       CQ DX da un altro continente: si chiama</code></pre>
+<h2 id="il-dx-lavora-unaltra-stazione-pausa-accesa"><a name="il-dx-lavora-unaltra-stazione-pausa-accesa"></a><span
+class="header-section-number">7.4</span> 4. Il DX lavora un’altra
+stazione (pausa accesa)</h2>
+<pre><code>150015 → JA1ABC IZ0TST JN61      Tx1
+150030 ← OH1XYZ JA1ABC -15       il DX risponde a un altro
+150045   (non trasmetti: Abilita TX resta accesa, l&#39;attesa si allunga)
+150100 ← OH1XYZ JA1ABC RR73      ha chiuso con l&#39;altro
+150115 → JA1ABC IZ0TST JN61      riprendi a chiamare</code></pre>
+<h2 id="nessuna-risposta"><a name="nessuna-risposta"></a><span class="header-section-number">7.5</span>
+5. Nessuna risposta</h2>
+<pre><code>150015 → DL1ABC IZ0TST JN61
+150045 → DL1ABC IZ0TST JN61
+150115 → DL1ABC IZ0TST JN61
+         dopo circa 93 s senza risposta Abilita TX si spegne</code></pre>
+<p>Il W&amp;P era già spento (si spegne dopo la scelta): per aspettare
+un altro CQ premi di nuovo <strong>W&amp;P</strong>.</p>
+<h1 id="errori-comuni-e-domande-frequenti"><a name="errori-comuni-e-domande-frequenti"></a><span
+class="header-section-number">8</span> Errori comuni e domande
+frequenti</h1>
+<p><strong>Premo W&amp;P e resta spento.</strong> Controlla,
+nell’ordine: «CQ:» non deve essere <em>CQ: nessuno</em>; <strong>Abilita
+TX</strong> deve essere spenta; <strong>Funzioni di attesa
+(Wait)</strong> accesa; non devi essere in modo <strong>Fox</strong>. Il
+fumetto e la barra di stato dicono quale manca.</p>
+<p><strong>Non vedo il pulsante W&amp;P.</strong> Sei in un modo senza
+risposta automatica al CQ (WSPR, FST4W, Echo, JT4): lì è nascosto. Il
+comando c’è comunque nel menu <strong>☰</strong> quando torni in
+FT8/FT4.</p>
+<p><strong>Il W&amp;P è verde ma non chiama nessuno.</strong> -
+<strong>Auto Seq</strong> spento: la tendina «CQ:» sparisce e la scelta
+non avviene. - I CQ che senti sono <strong>nascosti o ignorati</strong>
+dai filtri, o sono <strong>già nel log</strong> (con le regole diverse
+da «il primo»). - Con «distanza massima» i CQ <strong>senza
+locatore</strong> non contano. - Sono <strong>CQ direzionali</strong>
+non per te. - Sei in <strong>modo SWL</strong>.</p>
+<p><strong>Il W&amp;P si è spento da solo.</strong> È normale: dopo aver
+scelto una stazione si spegne (circa 3 secondi dopo). Si spegne anche
+con Ferma TX, con un doppio clic su una riga o se scrivi a mano nel
+Nominativo DX.</p>
+<p><strong>Ha chiamato una stazione che avevo già lavorato.</strong> Con
+«CQ: il primo» il già lavorato non viene saltato. Usa un’altra voce di
+«CQ:» oppure accendi <strong>Ignora le stazioni lavorate prima sulla
+banda</strong> (finestra Filtri; nella vista JTDX spegni <strong>Risp.
+B4</strong>).</p>
+<p><strong>Abilita TX è arancione.</strong> Vuol dire che il W&amp;P è
+armato e aspetta. Diventa rossa quando sceglie una stazione e
+trasmette.</p>
+<p><strong>Il tasto destro su Abilita TX non arma più il
+W&amp;P.</strong> È voluto: il tasto destro è
+l’<strong>aggancio</strong> del nominativo scritto in Nominativo DX. Il
+W&amp;P ha il suo pulsante.</p>
+<p><strong>Voglio rispondere sempre allo stesso DX, anche dopo un
+po’.</strong> Usa l’<strong>aggancio</strong> (tasto destro su Abilita
+TX): resta armato anche dopo il watchdog. Il W&amp;P invece prende un CQ
+qualsiasi, una volta sola.</p>
+<p><strong>Voglio che NBMODES cacci da solo per un’ora.</strong> Usa la
+<strong>Caccia W&amp;P+</strong> (solo FT8/FT4), con il limite di QSO e
+lo stop per inattività accesi. Restare davanti alla radio è comunque
+responsabilità dell’operatore.</p>
+<p><strong>Posso tenere accesi W&amp;P e Caccia insieme?</strong> Sono
+due comandi separati e la Caccia non tocca il W&amp;P. Conviene
+accenderne uno solo, per sapere chi sta decidendo la chiamata.</p>
+<p><strong>Il W&amp;P chiama CQ?</strong> No. Il W&amp;P risponde ai CQ
+degli altri. Chi fa CQ da solo è la <strong>Caccia W&amp;P+</strong>
+(Auto CQ). Quando chiami CQ tu, a chi ti risponde pensa l’auto-sequenza
+con «CQ:», oppure il <strong>Multi Answer</strong>.</p>
+<p><strong>Dove vedo che cosa ha deciso il programma?</strong> Nel
+registro dettagliato <code>NBMODES-verbose.log</code> (cartella dati
+<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>, orari UTC): righe «Wait and
+Pounce…», «W&amp;P: …», «TX: …», «CACCIA …» e «CQ DXCC+Dist: scelto …».
+È la prima cosa da mandare quando qualcosa non va.</p>
+</body>
+</html>
