@@ -29986,4 +29986,98 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Collaudo guidato IC-7300 (HF)…</translation>
     </message>
 </context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m ionoscatter QRP (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m e 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1,25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo e rain scatter (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>Il segnale TX arriva a %1 Hz: oltre ~%2 Hz il filtro SSB della radio taglia i toni alti, abbassa Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 con 15 s sopra i 5 GHz: il Doppler dell&apos;aircraft scatter vuole Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>In EME i periodi da 15 s sono sconsigliati: usa 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz è larga per questo PC: la decodifica dura di più, di solito bastano 100-200 Hz</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Preimpostazioni Q65 per uso</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, sottomodo %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. La frequenza della radio non cambia.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, decodifica dopo il ritardo EME</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Preimpostazione Q65: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · la media richiede «Abilita le funzioni VHF e sottomodalità» in Impostazioni &gt; Generale</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Preimpostazione Q65 non applicata: modo bloccato o in trasmissione</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 per aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+</context>
 </TS>

@@ -1168,3 +1168,10 @@ target_include_directories (test_nbm_eme_dt PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_eme_dt Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_eme_dt COMMAND test_nbm_eme_dt)
 set_tests_properties (test_nbm_eme_dt PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso e avvisi
+add_executable (test_nbm_q65_presets test_nbm_q65_presets.cpp)
+target_include_directories (test_nbm_q65_presets PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_q65_presets Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_q65_presets COMMAND test_nbm_q65_presets)
+set_tests_properties (test_nbm_q65_presets PROPERTIES TIMEOUT 30)

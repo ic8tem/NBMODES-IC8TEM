@@ -1635,6 +1635,8 @@ private:
   bool nbmAdaptActive () const;
   bool nbmUsesFt8Mtd () const;
   void nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod);
+  void nbmApplyQ65Preset (QString const& id);       // IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso
+  void nbmQ65CheckSettings (bool always, QString const& head = {});   // voce 193: avvisi su TX, Max Drift, EME e F Tol
   QTimer * m_nbmRamWatch {nullptr};          // NBMODES-IC8TEM: controllo della RAM libera
   int m_nbmLowRam {0};                        // 0 normale ... 3 massima riduzione
   qint64 m_nbmLowRamChanged {0};
