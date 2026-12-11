@@ -34,7 +34,7 @@ namespace nbm
     bool pskUnderline {true};        // sottolineatura gialla: mi ha ricevuto (PSKReporter)
     bool lotwMark {false};           // segno ● a fine riga per gli utenti LoTW
     int pskMark {0};                 // segno «mi ha ricevuto»: 0 linea gialla, 1 linea spessa (3x), 2 rombo
-    int n2Mode {1};                  // N2 decodifiche dubbie: 0 spento, 1 segna, 2 nasconde
+    int n2Mode {1};                  // N2 decodifiche dubbie: 0 solo registro, 1 segna (11/12, voce 11: mai nascoste)
     bool huntOn {false};             // Caccia W&P+: segni ▶ n (coda) e 📶 (mi riceve) a fine riga
     bool huntPsk {false};
     QStringList huntQueue;

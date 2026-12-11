@@ -2,11 +2,17 @@
 #include "NbmFalseDecode.hpp"
 #include "NbmFalseDecodeWeights.hpp"
 
+// IC8TEM-Claude (11/12, voce 11, revisione): la soglia deve venire dallo stesso addestramento dei pesi
+static_assert (nbm::kN2Threshold == nbm::n2::kThreshold, "kN2Threshold diversa dalla soglia dei pesi della N2: vedi tools/n2/LEGGIMI.md");
+
 #include <QRegularExpression>
 #include <QStringList>
 #include <cmath>
 
 #include "logbook/AD1CCty.hpp"
+#include "NbmNetLearn.hpp"
+
+#include <QHash>
 
 namespace nbm
 {
@@ -84,8 +90,21 @@ namespace nbm
             float (last == QLatin1String ("R")), float (entity && hasgrid && gd > 0.15f)};
   }
 
+  namespace
+  {
+    float n2Eval (QString const& line, AD1CCty const * cty, QString const& myCall, bool * byNet);
+  }
+
   float n2TrueProbability (QString const& line, AD1CCty const * cty, QString const& myCall)
   {
+    return n2Eval (line, cty, myCall, nullptr);
+  }
+
+  namespace
+  {
+  float n2Eval (QString const& line, AD1CCty const * cty, QString const& myCall, bool * byNet)
+  {
+    if (byNet) *byNet = false;
     // casi che la rete non ha visto in addestramento: non si giudicano
     auto const m = lineRe.match (line);
     if (!m.hasMatch ()) return 1.f;
@@ -116,6 +135,7 @@ namespace nbm
       }
     auto const x = n2Features (line, cty);
     if (int (x.size ()) != n2::kIn) return 1.f;          // riga non riconosciuta: non si giudica
+    if (byNet) *byNet = true;
     float z = n2::B2;
     for (int j = 0; j < n2::kHid; ++j)
       {
@@ -124,6 +144,130 @@ namespace nbm
         z += std::tanh (a) * n2::W2[j];
       }
     return 1.f / (1.f + std::exp (-z));
+  }
+  }
+
+  // IC8TEM-Claude (11/12, voce 11): apprendimento locale della N2
+  namespace
+  {
+    // known: stazione gia' lavorata, utente LoTW o in CALL3.TXT: se non torna non e' una prova di decodifica falsa
+    // (revisione: QSB o «solo CQ» facevano contare come false righe vere)
+    struct N2Pending {QString period; double z; qint64 t; bool known;};
+    // ultimo e penultimo periodo in cui si e' sentito un mittente: una riga e' vera anche se il mittente era gia' stato
+    // sentito in un periodo PRIMA (revisione: altrimenti l'ultima riga di ogni stazione contava sempre come falsa)
+    // learnedT: ultimo esito imparato da questo mittente; uno solo ogni 30 minuti, se no le stazioni che trasmettono
+    // tanto pesano piu' delle altre (revisione)
+    struct N2Heard {QString period; qint64 t {0}; QString prevPeriod; qint64 prevT {0}; qint64 learnedT {-1};};
+    struct N2Learner
+    {
+      // limiti: la correzione non puo' ribaltare la rete (a fra 0,5 e 2, b fra -2 e +2) e serve a qualcosa solo dopo
+      // 300 esiti (qualche ora di FT8)
+      LearnedCalib calib {LearnedCalib::Limits {0.5, 2.0, -2.0, 2.0, 300, 0.01, 0.002}};
+      QHash<QString, N2Pending> pending;
+      QHash<QString, N2Heard> heard;
+      QString context;
+      qint64 lastLine {0};
+      qint64 lastExpire {0};
+      void expire (qint64 now)
+      {
+        if (now >= lastExpire && now - lastExpire < 10000 && pending.size () < 4000) return;
+        lastExpire = now;
+        for (auto it = heard.begin (); it != heard.end ();)
+          if (now < it->t || now - it->t > kN2OutcomeMs) it = heard.erase (it); else ++it;
+        while (heard.size () > 20000) heard.erase (heard.begin ());
+        for (auto it = pending.begin (); it != pending.end ();)
+          {
+            // orologio tornato indietro (cambio d'ora del PC): l'attesa si chiude senza imparare
+            if (now < it->t) {it = pending.erase (it); continue;}
+            if (now - it->t > kN2OutcomeMs) {if (!it->known) calib.learn (it->z, 0); it = pending.erase (it);}
+            else ++it;
+          }
+        // al massimo 3000 righe in attesa: si scartano le piu' vecchie senza imparare
+        while (pending.size () > 3000)
+          {
+            auto oldest = pending.begin ();
+            for (auto it = pending.begin (); it != pending.end (); ++it) if (it->t < oldest->t) oldest = it;
+            pending.erase (oldest);
+          }
+      }
+    };
+    N2Learner& learner () {static N2Learner l; return l;}
+    QString senderKey (QString const& s) {return bare (s).section ('/', 0, 0).toUpper ();}
+  }
+
+  bool n2TrainedOnReal () {return n2::kTrainedOnReal;}
+  LearnedCalib& n2Calib () {return learner ().calib;}
+  int n2Pending () {return learner ().pending.size ();}
+  void n2ResetLearning () {n2DropPending (); learner ().calib.reset (); learner ().context.clear ();}
+  void n2DropPending ()
+  {
+    auto& l = learner ();
+    if (!l.pending.isEmpty ()) l.pending.clear ();
+    if (!l.heard.isEmpty ()) l.heard.clear ();
+    l.lastLine = 0;
+  }
+
+  void n2Seen (QString const& sender, QString const& period, qint64 nowMs, QString const& context)
+  {
+    auto& l = learner ();
+    // banda o modo cambiati, oppure righe ferme da piu' di 3 minuti (Monitor spento, sospensione): i mittenti in
+    // attesa non possono tornare, si scartano senza imparare (revisione: diventavano tutti «falsi» in un colpo solo)
+    if ((!context.isEmpty () && context != l.context) || (l.lastLine && (nowMs < l.lastLine || nowMs - l.lastLine > kN2SilenceMs)))
+      n2DropPending ();
+    if (!context.isEmpty ()) l.context = context;
+    l.lastLine = nowMs;
+    if (!sender.isEmpty ())
+      {
+        auto& h = l.heard[senderKey (sender)];
+        if (h.period != period)
+          {
+            h.prevPeriod = h.period;
+            h.prevT = h.t;
+            h.period = period;
+          }
+        h.t = nowMs;
+      }
+    if (!sender.isEmpty () && !l.pending.isEmpty ())
+      {
+        auto it = l.pending.find (senderKey (sender));
+        if (it != l.pending.end () && it->period != period)
+          {
+            l.calib.learn (it->z, 1);
+            l.pending.erase (it);
+            l.heard[senderKey (sender)].learnedT = nowMs;
+          }
+      }
+    l.expire (nowMs);
+  }
+
+  N2Verdict n2Judge (QString const& line, AD1CCty const * cty, QString const& myCall, QString const& sender,
+                     QString const& period, qint64 nowMs, bool known)
+  {
+    N2Verdict v;
+    bool byNet = false;
+    v.pBase = n2Eval (line, cty, myCall, &byNet);
+    v.p = v.pBase;
+    v.judged = byNet;
+    if (byNet)
+      {
+        auto& l = learner ();
+        double const z = logit (v.pBase);
+        v.p = l.calib.pInUse (z);
+        QString const key = senderKey (sender);
+        auto const h = l.heard.find (key);
+        bool const recent = h != l.heard.end () && h->learnedT >= 0 && nowMs >= h->learnedT && nowMs - h->learnedT <= kN2OutcomeMs;
+        if (key.isEmpty () || recent || l.pending.contains (key))
+          ;                                         // un esito per stazione ogni 30 minuti
+        else if (h != l.heard.end () && !h->prevPeriod.isEmpty () && h->prevPeriod != period
+                 && nowMs >= h->prevT && nowMs - h->prevT <= kN2OutcomeMs)
+          {
+            l.calib.learn (z, 1);                   // gia' sentito in un altro periodo poco fa: vera
+            h->learnedT = nowMs;
+          }
+        else l.pending.insert (key, {period, z, nowMs, known});
+      }
+    v.doubtful = v.p < kN2Threshold;
+    return v;
   }
 
   // N5 (8/12, voce 24): misure in docs/COMMIT-MANCANTI.md, voce 24

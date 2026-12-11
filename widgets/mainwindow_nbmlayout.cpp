@@ -216,6 +216,7 @@
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
+#include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
 
 // IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): fascia in alto della vista compatta che si adatta alla larghezza
 // (spazi, scritta corta, poi «nessuna radio» e livello che cedono): widgets/NbmCompactBarFit.hpp
@@ -9797,7 +9798,10 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.markOther = m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
   // N2 (30/11 sera, IC8TEM): in aria le righe segnate dubbie erano troppe e, controllate, buone:
   // la regola e' tolta. La rete resta solo nel registro (righe «N2 DUBBIA») per riaddestrarla sui dati veri.
-  st.n2Mode = 0;
+  // IC8TEM-Claude (11/12, voce 11, IC8TEM: «Decodifica giudicata falsa (N2/N5): SEGNARLA, NON TOGLIERLA»): il modo
+  // «nasconde» non c'e' piu'. Si segna (grigio con ⚠) solo quando i pesi vengono dal riaddestramento sui WAV veri
+  // (tools/n2/LEGGIMI.md, n2::kTrainedOnReal); con i pesi delle simulazioni resta solo il registro (revisione)
+  st.n2Mode = nbm::n2TrainedOnReal () ? 1 : 0;
   if (m_nbmPsk)
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());
