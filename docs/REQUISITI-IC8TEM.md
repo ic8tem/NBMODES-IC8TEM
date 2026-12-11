@@ -1181,3 +1181,10 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE il 11/12 (voce 320, ramo `v320-stringere-normale`), IC8TEM: «vedi la linea rossa? mi serve stringere!» (schermata della 1.9.0 a 1630 px, vista normale; risposta alla domanda: «(a) finestra più stretta»):
+- nuova compattazione 4 della scheda dei comandi («scheda stretta», solo vista normale): volumi, W&P, Caccia e Watchdog sotto Tx1-Tx6; Macro/Log QSO/Cancella/Ignora su una seconda riga sotto «Genera messaggi std»; parametri del modo su due righe (le voci nascoste in fondo alla riga, niente buchi). Si sceglie solo quando la compattazione 3 non entra (24 px di margine per lasciarla): a 1630 e 1280 px la finestra resta come nella 1.9.0.
+- misure nell'app vera: scheda da 858 px (877 in inglese) a 602 px in italiano, 549 in inglese, 667 in tedesco. A 1024x768 con la colonna Stato accanto non si taglia nulla (nella 1.9.0 la scheda scorreva di lato); con la colonna Stato in una finestra a parte (menu Vista) si scende a 750 px. Il tedesco con la colonna accanto chiede circa 1060 px.
+- vista compatta, MSHV, JTDX, G19 e WSPR: prima di entrarci la scheda torna alla compattazione 3, foto uguali alla 1.9.0. I minimi della colonna sinistra si calcolano con la scheda stretta (revisione).
+- registro: con NBM_LAYOUT_DEBUG la riga «LAYOUTDBG scheda dei comandi larga X px, finestra W, tagliati: …» elenca testi o pulsanti tagliati o fuori vista.
+Prova: test_nbm_card_narrow (nuova), foto prova-v320 it/en/de a 1630/1280/1024/750 px prima e dopo (`NBMODES-build/v320-shots`).
