@@ -103,15 +103,15 @@ jobs:
           w="mxe/usr/$MXE_TARGET/bin/libwinpthread-1.dll"
           if [ ! -f "$w" ]; then
             echo "::warning::$w non trovata"
-          elif "mxe/usr/bin/$MXE_TARGET-objdump" -p "$w" | grep -qi 'api-ms-win-core-synch-l1-2-0'; then
+          elif "mxe/usr/bin/$MXE_TARGET-objdump" -p "$w" | grep -i 'api-ms-win-core-synch-l1-2-0' >/dev/null; then
             echo "::error::libwinpthread-1.dll di MXE $(cat mxe/NBM-MXE-COMMIT.txt) importa api-ms-win-core-synch-l1-2-0 (Windows 8+): scegliere un mxe_ref piu' vecchio"
             exit 1
           fi
       - name: Pulizia per la cache parziale (passo 1)
-        if: always() && steps.cache.outputs.cache-hit != 'true' && steps.clone.outcome == 'success'
+        if: (failure() || cancelled()) && steps.cache.outputs.cache-hit != 'true' && steps.clone.outcome == 'success'
         run: rm -rf mxe/pkg mxe/.ccache mxe/log mxe/tmp-*
       - name: Salva la cache parziale (passo 1, anche se fallito o scaduto)
-        if: always() && steps.cache.outputs.cache-hit != 'true' && steps.clone.outcome == 'success'
+        if: (failure() || cancelled()) && steps.cache.outputs.cache-hit != 'true' && steps.clone.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: mxe
