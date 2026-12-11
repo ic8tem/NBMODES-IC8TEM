@@ -394,6 +394,32 @@ private:
     return s;
   }
 
+  // lettura vera della radio: l'update del trasmettitore avvolto e la frequenza letta (base Readback, senza operazione)
+  static void radioReads (FakeTransceiver * fake, Transceiver::Frequency f)
+  {
+    static quint64 serial = 100;
+    fake->send_update (rigReads (f), 0);
+    fake->send_observation ({1, ++serial, RigFrequency::Path::Rx, f, RigFrequency::Basis::Readback, {}});
+  }
+
+  // revisione: una frequenza «scritta in anticipo» (base BackendOperation o con un'operazione in attesa) non conta
+  Q_SLOT void fakeItIgnoresNonReadbackEvidence ()
+  {
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    transceiver.set (fakeItState (true), 1);
+    transceiver.set (fakeItState (false), 2);
+    fake->send_update (rigReads (3573000), 2);   // update con la RX voluta, non letta
+    fake->send_observation ({1, 1, RigFrequency::Path::Rx, 3573000, RigFrequency::Basis::BackendOperation, {}});
+    radioReads (fake, 3571500);                   // la lettura vera dice TX: si rimette
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 3);
+    RigFrequency::Request const pending {1, 7, RigFrequency::Path::Rx, 3573000};
+    fake->send_observation ({1, 2, RigFrequency::Path::Rx, 3571500, RigFrequency::Basis::Readback, pending});
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 3);                     // con una richiesta in attesa ci pensa TransceiverBase
+  }
+
   Q_SLOT void fakeItRestoresRxWhenRigStaysOnTx ()
   {
     auto * fake = new FakeTransceiver;
@@ -407,7 +433,7 @@ private:
     // comando perso: la radio resta sulla TX
     for (int i = 1; i <= EmulateSplitTransceiver::restore_max_tries; ++i)
       {
-        fake->send_update (rigReads (3571500), 2);
+        radioReads (fake, 3571500);
         QCoreApplication::processEvents ();
         QCOMPARE (fake->sets, 2 + i);
         QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {3573000});
@@ -418,7 +444,7 @@ private:
         QCOMPARE (published.frequency (), Transceiver::Frequency {3573000});
       }
     // dopo 3 tentativi si lascia stare
-    fake->send_update (rigReads (3571500), 2);
+    radioReads (fake, 3571500);
     QCoreApplication::processEvents ();
     QCOMPARE (fake->sets, 2 + EmulateSplitTransceiver::restore_max_tries);
   }
@@ -429,19 +455,19 @@ private:
     EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
     transceiver.set (fakeItState (true), 1);
     transceiver.set (fakeItState (false), 2);
-    fake->send_update (rigReads (3573000), 2);   // tornata in RX
+    radioReads (fake, 3573000);   // tornata in RX
     QCoreApplication::processEvents ();
-    fake->send_update (rigReads (3571500), 2);   // poi l'operatore gira la manopola proprio li'
+    radioReads (fake, 3571500);   // poi l'operatore gira la manopola proprio li'
     QCoreApplication::processEvents ();
     QCOMPARE (fake->sets, 2);
     // una nuova TX e la sua fine riarmano il controllo
     transceiver.set (fakeItState (true), 3);
     transceiver.set (fakeItState (false), 4);
-    fake->send_update (rigReads (3571500), 4);
+    radioReads (fake, 3571500);
     QCoreApplication::processEvents ();
     QCOMPARE (fake->sets, 5);
     // durante una nuova TX niente ripristino in coda
-    fake->send_update (rigReads (3571500), 4);
+    radioReads (fake, 3571500);
     transceiver.set (fakeItState (true), 5);
     QCoreApplication::processEvents ();
     QCOMPARE (fake->sets, 6);
@@ -458,7 +484,7 @@ private:
     off.ptt (false);
     transceiver.set (on, 1);
     transceiver.set (off, 2);
-    fake->send_update (rigReads (3573000), 2);
+    radioReads (fake, 3573000);
     QCoreApplication::processEvents ();
     QCOMPARE (fake->sets, 2);
   }

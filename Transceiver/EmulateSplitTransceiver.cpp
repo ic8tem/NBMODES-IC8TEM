@@ -1,5 +1,7 @@
 #include "EmulateSplitTransceiver.hpp"
 
+#include <utility>
+
 #include <QMetaObject>
 
 #include "Logger.hpp"
@@ -102,20 +104,24 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
           restore_clock_.start ();
         }
     }
-  in_wrapped_set_ = true;
+  // revisione: salvato e rimesso, perche' il TCI puo' far girare un ciclo di eventi annidato dentro set
+  auto const was_in_set = std::exchange (in_wrapped_set_, true);
   wrapped_->set (emulated_state, sequence_number);
-  in_wrapped_set_ = false;
+  in_wrapped_set_ = was_in_set;
 }
 
-void EmulateSplitTransceiver::check_rx_restored (TransceiverState const& state)
+// IC8TEM-Claude (12/12, revisione avversaria): si guardano solo le letture vere della radio (base Readback, fuori dal
+// comando appena mandato e senza un'operazione di frequenza in attesa). Un update del trasmettitore avvolto puo'
+// portare la frequenza voluta scritta in anticipo da do_frequency (Hamlib, nativo, Icom LAN) e disarmava il controllo;
+// una richiesta RX in attesa la segue gia' TransceiverBase (rinvio del comando, poi rifiuto): una regola sola
+void EmulateSplitTransceiver::check_rx_restored (Frequency f)
 {
   if (!restore_armed_ || in_wrapped_set_) return;
-  if (tx_requested_ || state.ptt () || !split_ || restore_clock_.elapsed () > restore_window_ms)
+  if (tx_requested_ || !split_ || restore_clock_.elapsed () > restore_window_ms)
     {
       restore_armed_ = false;
       return;
     }
-  auto const f = state.frequency ();
   if (!f) return;
   // tornata sulla RX, oppure mossa dall'operatore su un'altra frequenza: niente da rimettere
   if (!RigFrequency::within_resolution (f, tx_frequency_, frequency_resolution_)
@@ -147,6 +153,12 @@ void EmulateSplitTransceiver::restore_rx ()
 {
   restore_queued_ = false;
   if (!restore_armed_ || tx_requested_ || !split_) return;
+  if (in_wrapped_set_)   // dentro un set (ciclo di eventi annidato del TCI): al giro dopo
+    {
+      restore_queued_ = true;
+      QMetaObject::invokeMethod (this, [this] {restore_rx ();}, Qt::QueuedConnection);
+      return;
+    }
   // senza richieste di frequenza: il trasmettitore avvolto confronta la RX voluta con l'ultima lettura (la TX) e
   // rimanda il comando; una richiesta gia' chiusa (anche fallita) verrebbe invece solo ripetuta come esito
   auto s = last_rx_state_;
@@ -168,6 +180,8 @@ void EmulateSplitTransceiver::handle_frequency_result (RigFrequency::Result cons
 
 void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Evidence const& report)
 {
+  if (report.path == RigFrequency::Path::Rx && report.basis == RigFrequency::Basis::Readback && !report.operation)
+    check_rx_restored (report.value);
   auto logical = report;
   if (!logical.operation && logical.path == RigFrequency::Path::Rx)
     {
@@ -208,7 +222,6 @@ void EmulateSplitTransceiver::handle_update (TransceiverState const& state,
     }
   else
     {
-      check_rx_restored (state);
       TransceiverState new_state {state};
       // Fake split QSYs the rig to the TX dial before the PTT echo may
       // arrive. Keep that transient from being adopted as the RX dial.
