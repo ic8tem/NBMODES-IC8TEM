@@ -206,6 +206,13 @@ namespace nbm
     void rebuildImage (PingPeriod & p) const;
     void applyPanels ();
     void savePeriod (PingPeriod const& p, QPushButton * button);
+    // IC8TEM-Claude (10/12, voce 160): durante il periodo si ridisegna solo la striscia delle colonne nuove del pannello
+    // del periodo corrente. Stato all'ultimo update () chiesto: colonne, rumore (scala della curva), velo «RX escluso»
+    void updateCurrentPanel ();
+    int stripCols_ {-1};
+    float stripNoise_ {0.f};
+    bool stripExcluded_ {false};
+    QString stripUtc_;
     friend class PingPanel;
   };
 }

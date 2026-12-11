@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <complex>
+#include <vector>
 #include <QCheckBox>
 #include <QDataStream>
 #include <QDir>
@@ -123,11 +124,39 @@ namespace nbm
       setMinimumHeight (zoom ? 190 : 190);
       setMouseTracking (true);
       setCursor (zoom ? Qt::ArrowCursor : Qt::CrossCursor);
+      // IC8TEM-Claude (10/12, voce 160): paintEvent riempie sempre tutto il rettangolo: Qt non ridisegna il fondo sotto
+      setAttribute (Qt::WA_OpaquePaintEvent);
+      setObjectName (zoom ? QStringLiteral ("nbmPingZoom") : prev ? QStringLiteral ("nbmPingPrev") : QStringLiteral ("nbmPingFull"));
+    }
+
+    // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): il pannello del periodo
+    // corrente si ridisegnava tutto a ogni blocco audio (Velocita' 9: circa 7 volte al secondo), testo compreso: nella
+    // misura del 10/12 PingPanel::paintEvent era il 37% della CPU di MSK144 a riposo. Quando arrivano colonne nuove si
+    // ridisegna solo la loro striscia. Margine in pixel (non in colonne: una colonna e' meno di mezzo pixel) che copre la
+    // fine della curva bianca e del riempimento del giro prima e l'arrotondamento della cascata.
+    static constexpr int kStripMargin = 3;
+    QRect stripRect (int fromCol, int toCol) const
+    {
+      auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
+      double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
+      int const left = 44, right = width () - 14, wfTop = 20;
+      auto X = [&] (double t) {return left + t / T * (right - left);};
+      int const x0 = int (std::floor (X ((fromCol - 1) / 100.0))) - kStripMargin;
+      int const x1 = int (std::ceil (X (toCol / 100.0))) + kStripMargin;
+      return QRect {x0, wfTop, x1 - x0 + 1, height () - wfTop};
+    }
+    // fascia della curva bianca, su tutta la larghezza: la sua scala dipende dal rumore (aggiornato ogni secondo), la
+    // cascata no. 3 pixel sopra per il tratto della curva (largo 1,2) e l'arrotondamento.
+    QRect curveRect () const
+    {
+      int const wfTop = 20, pwTop = wfTop + int ((height () - wfTop) * 0.58);
+      return QRect {0, pwTop - 3, width (), height () - pwTop + 3};
     }
 
   protected:
-    void paintEvent (QPaintEvent *) override
+    void paintEvent (QPaintEvent * e) override
     {
+      QRect const er = e->rect ();
       QPainter p {this};
       p.fillRect (rect (), QColor {0x0c, 0x10, 0x1c});
       auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
@@ -156,7 +185,8 @@ namespace nbm
         {
           int const x = int (X (t));
           p.drawLine (x, axisH - 5, x, axisH);
-          if (zoom_ || std::fabs (t - std::round (t)) < 1e-6)
+          // voce 160: le scritte fuori dalla zona da ridisegnare non si preparano nemmeno (testo GDI costoso)
+          if ((zoom_ || std::fabs (t - std::round (t)) < 1e-6) && er.intersects (QRect {x - 40, 0, 80, axisH}))
             p.drawText (QRect {x - 20, 0, 40, axisH - 5}, Qt::AlignCenter, QString::number (t, 'g', 3));
         }
       QRect const wf {left, wfTop, right - left, wfH};
@@ -164,16 +194,51 @@ namespace nbm
       if (per.columns > 0 && !per.waterfall.isNull ())
         {
           int const c0 = std::max (0, int (a * 100)), c1 = std::min (per.columns, int (b * 100));
-          if (c1 > c0)
+          // voce 160: l'immagine si disegna sempre per tutto l'intervallo, anche le colonne non ancora arrivate (gia' del
+          // colore del fondo): la scala resta la stessa a ogni giro e i pixel gia' disegnati non cambiano, cosi' la striscia
+          // nuova combacia con il resto
+          int const c1img = std::min (per.waterfall.width (), int (b * 100));
+          if (c1 > c0 && c1img > c0)
             {
               // voce 67: righe della banda scelta (Inizio, Banda); di serie 0-3000 Hz come prima
               double const binHz = 12000.0 / PingDisplay::kFft;
               int const rows = per.waterfall.height ();
               int const lo = std::max (0, std::min (rows - 1, int (owner_->startHz_ / binHz)));
               int const hi = std::max (lo + 1, std::min (rows, int (std::ceil ((owner_->startHz_ + owner_->bandHz_) / binHz))));
-              QRect src {c0, rows - hi, c1 - c0, hi - lo};
-              QRectF dst {X (c0 / 100.0), double (wfTop), X (c1 / 100.0) - X (c0 / 100.0), double (wfH)};
-              p.drawImage (dst, per.waterfall, src);
+              // voce 160: ingrandimento «al pixel piu' vicino» fatto qui: ogni pixel del dispositivo prende la colonna e la
+              // riga sorgente dalla sua sola posizione. drawImage scalato e ritagliato a una striscia partiva dal bordo del
+              // ritaglio e sbagliava di una colonna l'1-2% dei pixel rispetto al disegno completo (test_nbm_ping_display).
+              // Si fa per ciascun rettangolo della zona da ridisegnare (striscia nuova e fascia della curva).
+              double const dpr = devicePixelRatioF ();
+              double const dx0 = X (c0 / 100.0), dx1 = X (c1img / 100.0);
+              for (QRect const& rr : e->region ())
+                {
+                  // 2 pixel in piu' per lato: il ritaglio di Qt in pixel del dispositivo (scala 1,75) arrotonda verso
+                  // l'esterno; i pixel in piu' sono uguali a quelli del disegno completo e fuori dal ritaglio non si vedono
+                  int const ix0 = std::max (int (std::ceil (dx0 * dpr - 0.5)), int (std::floor (rr.left () * dpr)) - 2);
+                  int const ix1 = std::min (int (std::ceil (dx1 * dpr - 0.5)), int (std::ceil ((rr.right () + 1) * dpr)) + 2);
+                  int const iy0 = std::max (int (std::ceil (wfTop * dpr - 0.5)), int (std::floor (rr.top () * dpr)) - 2);
+                  int const iy1 = std::min (int (std::ceil ((wfTop + wfH) * dpr - 0.5)), int (std::ceil ((rr.bottom () + 1) * dpr)) + 2);
+                  if (ix1 <= ix0 || iy1 <= iy0 || dx1 <= dx0) continue;
+                  int const nc = c1img - c0, nr = hi - lo;
+                  std::vector<int> col (ix1 - ix0);
+                  for (int ix = ix0; ix < ix1; ++ix)
+                    col[ix - ix0] = c0 + std::min (nc - 1, std::max (0, int (std::floor (((ix + 0.5) / dpr - dx0) / (dx1 - dx0) * nc))));
+                  QImage strip {ix1 - ix0, iy1 - iy0, QImage::Format_RGB32};
+                  for (int iy = iy0; iy < iy1; ++iy)
+                    {
+                      int const r = rows - hi + std::min (nr - 1, std::max (0, int (std::floor (((iy + 0.5) / dpr - wfTop) / wfH * nr))));
+                      auto const * s = reinterpret_cast<QRgb const *> (per.waterfall.constScanLine (r));
+                      auto * d = reinterpret_cast<QRgb *> (strip.scanLine (iy - iy0));
+                      for (int i = 0; i < ix1 - ix0; ++i) d[i] = s[col[i]];
+                    }
+                  // in pixel del dispositivo: la trasformazione 1/dpr annulla la scala HiDPI e Qt copia la striscia pixel per
+                  // pixel. Con l'immagine a dpr frazionario (1,5; 1,75) la metteva un pixel prima o la ricampionava.
+                  p.save ();
+                  p.setWorldTransform (QTransform::fromScale (1.0 / dpr, 1.0 / dpr));
+                  p.drawImage (QPoint {ix0, iy0}, strip);
+                  p.restore ();
+                }
             }
           // curva di potenza
           QRect const pw {left, pwTop, right - left, pwH};
@@ -182,7 +247,16 @@ namespace nbm
           QPainterPath fill;
           float const lo = per.noiseDb - 2.f - float (owner_->curveLevelDb_), hi = per.noiseDb + 24.f - float (owner_->curveLevelDb_);
           bool first = true;
-          for (int c = c0; c < c1; ++c)
+          // voce 160: la curva si costruisce solo per le colonne della zona da ridisegnare, piu' un margine: i suoi bordi
+          // (estremi del tratto e chiusura del riempimento) restano fuori dalla zona
+          int ca = c0, cb = c1;
+          if (right > left)
+            {
+              double const perPx = (b - a) * 100.0 / (right - left);
+              ca = std::max (c0, int (std::floor (a * 100 + (er.left () - 2 - left) * perPx)) - 1);
+              cb = std::min (c1, int (std::ceil (a * 100 + (er.right () + 3 - left) * perPx)) + 2);
+            }
+          for (int c = ca; c < cb; ++c)
             {
               double const y = pwTop + pwH - (std::max (lo, std::min (hi, per.power[c])) - lo) / (hi - lo) * (pwH - 4);
               double const x = X (c / 100.0);
@@ -192,7 +266,7 @@ namespace nbm
             }
           if (!first)
             {
-              fill.lineTo (X ((c1 - 1) / 100.0), pwTop + pwH);
+              fill.lineTo (X ((cb - 1) / 100.0), pwTop + pwH);
               fill.closeSubpath ();
               p.fillPath (fill, QColor {0x1e, 0x3a, 0x8a, 200});
               p.setPen (QPen {Qt::white, 1.2});
@@ -348,6 +422,7 @@ namespace nbm
     periodBtn_->setCheckable (true);
     connect (periodBtn_, &QPushButton::toggled, this, [this] (bool on) {
         showPrevious_ = on;
+        stripCols_ = -1;   // voce 160
         selT0_ = selT1_ = -1;
         refreshList ();
         update ();
@@ -796,7 +871,7 @@ namespace nbm
   {
     if (current_.columns <= 0 || completedSent_) return;
     completedSent_ = true;
-    if (auto_->isChecked ()) runAuto (current_);
+    if (auto_->isChecked ()) {runAuto (current_); full_->update ();}   // voce 160: zone della rete, senza aspettare feed
     Q_EMIT periodCompleted (current_);
   }
 
@@ -822,6 +897,7 @@ namespace nbm
             refreshList ();
           }
         current_.clear ();
+        stripCols_ = -1;   // voce 160: periodo nuovo, ridisegno completo
         completedSent_ = false;
         liveTried_.clear ();
         liveCols_ = 0;
@@ -839,12 +915,37 @@ namespace nbm
     lastK_ = k;
     compute (current_, n);
     // voce 67: Velocita' 9 = ridisegno a ogni blocco audio (come prima), 1 = ogni 9 blocchi
-    if (!showPrevious_ && isVisible () && ++feedN_ % std::max (1, 10 - speed_) == 0) {zoom_->update (); full_->update ();}
+    // voce 160: solo la striscia delle colonne nuove (updateCurrentPanel); con Velocita' < 9 la striscia va dall'ultimo
+    // ridisegno chiesto, non dall'ultimo blocco
+    if (!showPrevious_ && isVisible () && ++feedN_ % std::max (1, 10 - speed_) == 0) {zoom_->update (); updateCurrentPanel ();}
     // IC8TEM-Claude (6/12, voce 9d): i ping nuovi del periodo compaiono nell'elenco (al piu' una volta al secondo)
     if (isVisible () && current_.columns - current_.segColumns >= 100) refreshList ();
     // IC8TEM-Claude (7/12): ogni secondo, i ping appena finiti si decodificano subito come col clic
     // voce 67: «Tempo reale» spento = niente decodifica del ping appena finito (resta quella di fine periodo e del clic)
     if (current_.columns - liveCols_ >= 100) {liveCols_ = current_.columns; if (liveOn_) runLive ();}
+  }
+
+  // IC8TEM-Claude (10/12, voce 160): ridisegno del pannello del periodo corrente. Tutto quando cambia qualcosa che non e'
+  // solo la fine del periodo: periodo nuovo, velo «RX escluso» (la scelta RX solo 1o/2o e la sequenza possono cambiarlo
+  // in qualsiasi momento), prima colonna (sparisce «in attesa dell'audio»). Se no solo la striscia delle colonne arrivate
+  // dall'ultimo ridisegno chiesto, piu' la fascia della curva bianca quando cambia il rumore (la sua scala). Gli altri cambiamenti (clic, decodifiche, Tono,
+  // Contrasto, Inizio, Banda, livello della riga bianca) chiamano gia' update () su tutto il pannello.
+  void PingDisplay::updateCurrentPanel ()
+  {
+    auto const& p = current_;
+    bool const excluded = p.columns > 0 && rxExcluded && rxExcluded (p.utc);
+    if (stripCols_ <= 0 || p.columns < stripCols_ || p.utc != stripUtc_ || excluded != stripExcluded_)
+      full_->update ();
+    else
+      {
+        // il rumore (una volta al secondo) cambia solo la scala della curva: fascia della curva intera, piu' la striscia
+        if (p.noiseDb != stripNoise_) full_->update (full_->curveRect ());
+        if (p.columns > stripCols_) full_->update (full_->stripRect (stripCols_, p.columns));
+      }
+    stripCols_ = p.columns;
+    stripNoise_ = p.noiseDb;
+    stripExcluded_ = excluded;
+    stripUtc_ = p.utc;
   }
 
   // IC8TEM-Claude (7/12, IC8TEM: «in msk144 i ping che rilevi col metodo wsjt-x li voglio vedere subito»; dal registro
