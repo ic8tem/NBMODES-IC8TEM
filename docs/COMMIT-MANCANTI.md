@@ -1,5 +1,20 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 210 (11/12): secondo motore FSK441 «N» e scarto degli impulsi
+
+Ramo `v210-fsk441-n`, 5 commit (con questi documenti), non uniti; le unioni le decide IC8TEM.
+- Cosa fa: secondo decoder FSK441 sullo stesso audio di MSHV. Le righe nuove escono con «(N)»; il pulsante «N» e' spento di serie. Lo scarto dei clic corti a larga banda vale per MSHV e N; il pulsante «No impulsi» e' acceso di serie.
+- Confronto delle righe:
+  - WAV collaudo-v10-fsk441 (5 periodi): MSHV 23, N 11 (tutte doppioni), nuove 0, impulsi scartati 0, ping persi 0;
+  - sintetici, 300 periodi: N trova 148 ping contro 93 di MSHV (insieme 174), 6 righe (N) false su 123;
+  - impulsi: righe false di MSHV da 12 a 7, nessuna vera persa.
+- CPU: N 21 ms per periodo (i7).
+- Incroci:
+  - v150 tocca decoderms.cpp/.h, NbmMshvEngine e mainwindow_nbmlayout.cpp;
+  - v177/178 tocca NbmPingDisplay.*, displaytext.cpp, mainwindow_nbmlayout.cpp e wsjtx_it.ts.
+- Da provare in aria: FSK441 con N acceso. Righe (N) in piu' e nessun doppione; registro `FSK441-N periodo ...: righe MSHV x, righe N y (nuove z ...)`. In presenza di disturbi impulsivi, righe `IMPULSO SCARTATO` e nessun ping vero sparito.
+- Aperto: le righe (N) non fanno avanzare la sequenza ne' contano come «DX sentito» (scelta di IC8TEM).
+
 ## 1.7.2 consegnata (10/12 sera)
 
 - **Release v1.7.2** su GitHub: https://github.com/ic8tem/NBMODES-IC8TEM/releases/tag/v1.7.2, dall etichetta `v1.7.2` (1ec27ba4d, ramo `rel172`).
