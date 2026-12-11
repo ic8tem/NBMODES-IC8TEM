@@ -2836,7 +2836,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // «di label decodifica ce ne sono 4 ... decisamente troppi»): la scheda si chiama Filtri; NB2, recupero del drift,
     // AP storico e Profondita' erano doppioni di «Decodifica ▾» e del menu Decodifica. Restano qui in un contenitore
     // nascosto perche' sono loro a tenere l'impostazione: il menu e la tendina li comandano con findChild e toggle.
-    auto * decodeTitle = label (tr ("Filters"), "nbmCardTitle", c);
+    // IC8TEM-Claude (11/12, IK0NHT: «la card decodifica che poi ha un bottone che si chiama decodifiche e' un qualcosa
+    // che non funziona», IC8TEM: «propongo opzioni ascolto»): la scheda si chiama Opzioni ascolto e il bottone Decoder ▾,
+    // cosi' nessuno dei due si confonde con il pulsante grande «Decodifica» e con il menu «Decodifica». L'.ini non
+    // tiene il titolo (solo NBM/Collapsed/decode): chi aggiorna non perde nulla.
+    auto * decodeTitle = label (tr ("Receive options"), "nbmCardTitle", c);
     decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
     l->addLayout (decodeHead);
@@ -3051,7 +3055,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // G4 popup 12: opzioni di decodifica a tendina, dalla piu' leggera alla piu' pesante,
       // con il carico CPU di ognuna (bozzetto Popup approvato il 29/11)
       auto * btn = new QToolButton {c};
-      btn->setText (tr ("Decode ▾"));
+      btn->setText (tr ("Decoders ▾"));
       btn->setToolTip (tr ("Decoders in use and their CPU load; choose which ones to run"));
       btn->setPopupMode (QToolButton::InstantPopup);
       btn->setToolButtonStyle (Qt::ToolButtonTextOnly);
@@ -3485,10 +3489,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     ui->menuView->addAction (m_nbmLayoutSideAct);
     // IC8TEM-Claude (9/12, voce 100): schede della colonna in una finestra separata, spenta di serie
-    m_nbmAsideWindowAct = new QAction {tr ("Status and decode cards in a separate window"), this};
+    m_nbmAsideWindowAct = new QAction {tr ("Status and receive options cards in a separate window"), this};
     m_nbmAsideWindowAct->setObjectName (QStringLiteral ("nbmActAsideWindow"));
     m_nbmAsideWindowAct->setCheckable (true);
-    m_nbmAsideWindowAct->setToolTip (tr ("Show the Status, Queues and lists and Decode cards in a window of their own, "
+    m_nbmAsideWindowAct->setToolTip (tr ("Show the Status, Queues and lists and Receive options cards in a window of their own, "
                                          "which you can move anywhere (also in the compact, MSHV and JTDX views)"));
     connect (m_nbmAsideWindowAct, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/Layout/AsideWindow", on);
