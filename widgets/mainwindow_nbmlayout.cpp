@@ -7148,16 +7148,26 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         g->addWidget (dt, 3, 3);
       }
       // riga 4: Ricercati = Caccia W&P+ (lista Ricercati, menu Strumenti)
+      // IC8TEM-Claude (11/12, voce 291, IC8TEM: «mi metti un tickbox che faccia scomparire le righe del wanted», con la
+      // foto della vista JTDX e il segno accanto a «Ricercati»): nella stessa cella, a destra di Ricercati, la casella
+      // «Nascondi» che toglie le tre righe nominativi/locatori/paesi sopra Frequenza RX (piu' spazio alle
+      // decodifiche). I filtri restano accesi: si nasconde solo la riga per scriverli
+      auto * wantedCell = own (new QWidget {mk.jtdxTop});
+      wantedCell->setObjectName ("nbmJtdxWantedCell");
+      auto * wantedRow = new QHBoxLayout {wantedCell};
+      wantedRow->setContentsMargins (0, 0, 0, 0);
+      wantedRow->setSpacing (6);
       if (m_nbmHuntBtn)
         {
-          auto * w = new QCheckBox {tr ("Wanted"), mk.jtdxTop};
+          auto * w = new QCheckBox {tr ("Wanted"), wantedCell};
           w->setObjectName ("nbmJtdxWanted");
           w->setToolTip (m_nbmHuntBtn->toolTip ());
           own (w);
           mirror (w, [this] {return m_nbmHuntBtn && m_nbmHuntBtn->isChecked ();},
                   [this] (bool v) {if (m_nbmHuntBtn) m_nbmHuntBtn->setChecked (v);});
-          g->addWidget (w, 4, 3);
+          wantedRow->addWidget (w);
         }
+      g->addWidget (wantedCell, 4, 3);
       // IC8TEM-Claude (9/12, IC8TEM: «CL è la percentuale di candidate list thinning ... Autotx è uguale al comando AutoSeq
       // ... TX/RX split è la copia del comando "blocca la freq tx". Per opportunità puoi scegliere anche le formulazioni
       // da JTDX che non necessitano di traduzioni»): scritte di JTDX, suggerimenti gia' tradotti dei comandi che copiano
@@ -7285,6 +7295,22 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                     QStringLiteral ("NBM/Filter/GridNo"));
         settingRow (2, tr ("countries:"), tr ("Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)"),
                     QStringLiteral ("NBM/Filter/DxccNo"));
+      }
+      // voce 291: casella accanto a Ricercati; la scelta resta fra un avvio e l'altro (NBM/Jtdx/HideFilterRows)
+      {
+        auto * hide = new QCheckBox {tr ("Hide"), wantedCell};
+        own (hide);
+        hide->setObjectName ("nbmJtdxHideFilters");
+        hide->setToolTip (tr ("Hide the callsigns, grids and countries rows above RX Frequency to give more room to the "
+                              "decodes. The filters keep working; untick to edit them again"));
+        hide->setChecked (m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ());
+        connect (hide, &QCheckBox::toggled, this, [this, f = QPointer<QWidget> {filt}] (bool on) {
+            m_settings->setValue ("NBM/Jtdx/HideFilterRows", on);
+            if (f) f->setVisible (!on);
+            LOG_INFO ("Vista JTDX: righe dei filtri " << (on ? "nascoste" : "mostrate") << " dall'operatore");
+          });
+        wantedRow->addWidget (hide);
+        wantedRow->addStretch (1);
       }
       for (QWidget * w : std::initializer_list<QWidget *> {ui->readFreq, ui->bandComboBox, ui->TxFreqSpinBox, ui->rptSpinBox,
                                                           ui->dxCallEntry, ui->dxGridEntry, ui->RxFreqSpinBox, ui->lookupButton,
@@ -7547,7 +7573,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           st->setMinimumHeight (std::max (st->minimumHeight (), ui->gridLayout_6->sizeHint ().height ()));
         });
       mk.jtdxTop->show ();
-      filt->show ();
+      filt->setVisible (!m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ());   // voce 291
       mk.jtdxBottom->show ();
 
       // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)

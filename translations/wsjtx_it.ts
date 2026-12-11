@@ -17994,6 +17994,11 @@ Controlla l&apos;antenna</translation>
         <translation>Nascondi</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Nasconde le righe nominativi, locatori e paesi sopra Frequenza RX per dare piu&apos; spazio alle decodifiche. I filtri restano attivi; togli la spunta per modificarli di nuovo</translation>
+    </message>
+    <message>
         <source>Hide by territory</source>
         <translation type="vanished">Nascondi per territorio</translation>
     </message>

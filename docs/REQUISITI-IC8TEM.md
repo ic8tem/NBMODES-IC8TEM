@@ -1181,3 +1181,7 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE l'11/12 sera (voce 291, ramo `v291-nascondi-filtri`, da rel190), IC8TEM con la foto della vista JTDX: «mi metti un tickbox che faccia scomparire le righe del wanted»:
+- vista JTDX: casella «Nascondi» accanto a «Ricercati» che toglie le tre righe nominativi/locatori/paesi sopra Frequenza RX; i filtri restano attivi, la scelta resta fra un avvio e l'altro (`NBM/Jtdx/HideFilterRows`, spenta di serie).
+- Prova: foto in --test-mode (`NBMODES-build/foto-v291.sh`, `v291-shots/`) a 1440x900, 1366x768 e 1024x768, righe visibili e nascoste; confronto con la 1.9.0 a 1024x768: colonna destra invariata.
