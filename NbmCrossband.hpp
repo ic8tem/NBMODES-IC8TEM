@@ -82,16 +82,26 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 300, IT9FTP: «una funzione sat con split libero in modo che l'rtx sia visto
     // solo come porta COM cui mandare il segnale di trasmissione e la qrg quella corretta dello split o del
     // transponder»): freeSplit = il programma non comanda la frequenza di TX (Radio «Nessuna» col PTT
-    // DTR/RTS o VOX, oppure VFO di TX regolato a mano). Niente split richiesto e niente confronto col dial TX
+    // DTR/RTS o VOX). Niente split richiesto e niente confronto col dial TX
     // (non e' nostro: rifiutare la TX per uno scarto di lettura faceva perdere il QSO a meta'); resta il
     // controllo della salita dentro il trasponder.
+    // catRig: radio comandata via CAT (non «None»). Revisione di rel1100 (11/12): in split libero con una radio
+    // CAT il programma comanda comunque lo split: spegnendo Monitor applyMonitorEffects -> sync_transceiver
+    // (..., false) -> transceiver_tx_frequency (0) -> HamlibTransceiver::do_tx_frequency (0) manda
+    // rig_set_split_vfo (RIG_SPLIT_OFF), annulla lo split fatto a mano sulla radio e la TX va sul VFO A (la
+    // frequenza di RX), fuori trasponder e senza avviso. IT9FTP vuole la radio «solo come porta COM»: si chiede
+    // Radio «None» (PTT DTR/RTS o VOX) invece di confrontare la frequenza letta dalla radio con la salita (quel
+    // confronto riporterebbe i rifiuti per scarti di lettura che lo split libero toglie).
     inline QString txRefusal (Profile const& p, bool splitMode, qint64 rxDial, qint64 xit,
                               qint64 txNominal, int txAudio, qint64 tolerance = 0,
-                              bool rigModeControlled = false, bool freeSplit = false)
+                              bool rigModeControlled = false, bool freeSplit = false,
+                              bool catRig = false)
     {
       if (!engaged (p, rxDial)) return {};
       if (freeSplit)
         {
+          if (catRig)
+            return QStringLiteral ("split libero con una radio via CAT: serve Radio \"None\" in Impostazioni > Radio (PTT DTR/RTS o VOX)");
           // revisione 11/12: con lo split acceso (Rig o Fake It) il programma manderebbe comunque un dial TX
           // (RX + XIT, senza la coppia): con Fake It e una radio CAT la TX andrebbe sulla media frequenza di
           // discesa (es. 432,540 invece di 432,040), fuori trasponder, e col Rig il VFO B regolato a mano verrebbe

@@ -176,6 +176,25 @@ private:
       QCOMPARE (uplink (p, rx, audio), 2400040000LL + audio);
   }
 
+  // revisione di rel1100 (11/12): split libero con una radio via CAT (non «None»). Il programma spegne lo split
+  // della radio (sync_transceiver -> do_tx_frequency (0) -> RIG_SPLIT_OFF) e la TX andrebbe sul VFO di RX, fuori
+  // trasponder: rifiutata sempre, anche con split spento, salita giusta e qualunque dial TX
+  Q_SLOT void free_split_cat_rig ()
+  {
+    auto const p = byId ("qo100-ft8");
+    qint64 const rx = 10489540000LL;
+    QVERIFY (txRefusal (p, false, rx, 0, rx, 1500, 0, false, true, false).isEmpty ());    // radio «None»: va
+    auto const why = txRefusal (p, false, rx, 0, rx, 1500, 0, false, true, true);
+    QVERIFY (!why.isEmpty ());
+    QVERIFY2 (why.contains ("None"), qPrintable (why));
+    QVERIFY (!txRefusal (p, false, rx, 0, 2400041500LL, 1500, 0, false, true, true).isEmpty ());
+    QVERIFY (!txRefusal (p, true, rx, 0, txDial (p, rx, 0), 1500, 0, false, true, true).isEmpty ());
+    // senza split libero la radio CAT resta quella della coppia comandata (split Rig/Fake It): nulla cambia
+    QVERIFY (txRefusal (p, true, rx, 0, txDial (p, rx, 0), 1500, 0, false, false, true).isEmpty ());
+    // fuori finestra (es. 20 m): normale anche con la radio CAT
+    QVERIFY (txRefusal (p, false, 14074000LL, 0, 14074000LL, 1500, 0, false, true, true).isEmpty ());
+  }
+
   // voce 300 (IT9FTP: «mi manda a log un collegamento a 70cm piuttosto che a 13cm dei 2400»): frequenze del log
   Q_SLOT void log_frequencies ()
   {

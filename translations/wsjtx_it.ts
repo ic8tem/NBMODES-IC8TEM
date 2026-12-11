@@ -16261,6 +16261,11 @@ Operazione in Split spenta: trasmissione rifiutata</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Split libero: metti Impostazioni › Radio › Rig su «None» con il PTT DTR o RTS sulla porta COM della radio (o il VOX), altrimenti la trasmissione è rifiutata (via CAT il programma spegnerebbe lo split della radio e trasmetterebbe sulla frequenza di RX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
         <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
         <translation>Split libero: metti Impostazioni › Radio › Operazione in Split su «Nessuno», altrimenti la trasmissione è rifiutata (il programma sposterebbe ancora la frequenza di TX).</translation>
     </message>

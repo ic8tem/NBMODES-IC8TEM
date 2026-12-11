@@ -63,7 +63,12 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
                 << (m_nbmXbandFree ? ", SPLIT LIBERO (la radio solo per il PTT, nessuna frequenza di TX inviata)" : "")
                 << (m_config.is_dummy_rig () ? ", radio Nessuna" : ""));
       // avviso solo quando la coppia e' appena stata scelta, non a ogni avvio
-      if (fromDialog && m_nbmXbandFree && m_config.split_mode ())   // revisione 11/12: split libero vuole lo split spento
+      // revisione di rel1100 (11/12): split libero vuole la radio «None»; con una radio via CAT il programma
+      // spegne lo split della radio (sync_transceiver) e la TX andrebbe sul VFO di RX, fuori trasponder
+      if (fromDialog && m_nbmXbandFree && !m_config.is_dummy_rig ())
+        nbmShowError (tr ("Crossband RX/TX"),
+                      tr ("Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig's COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig's split off and transmit on the RX frequency)."));
+      else if (fromDialog && m_nbmXbandFree && m_config.split_mode ())   // revisione 11/12: split libero vuole lo split spento
         nbmShowError (tr ("Crossband RX/TX"),
                       tr ("Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency)."));
       if (fromDialog && !m_config.split_mode () && !m_nbmXbandFree)
@@ -103,7 +108,8 @@ QString MainWindow::nbmCrossbandRefusal (qint64 tolerance) const
                                         qint64 (m_operatingFrequency.audioOffset ()),
                                         qint64 (m_operatingFrequency.tx ()),
                                         ui->TxFreqSpinBox->value (), tolerance,
-                                        nbmCrossbandRigModeControlled (), m_nbmXbandFree);
+                                        nbmCrossbandRigModeControlled (), m_nbmXbandFree,
+                                        !m_config.is_dummy_rig ());
   // la radio ha rifiutato (o non ha confermato) una frequenza: il dial TX chiesto non e' detto
   // che sia quello vero (in split libero il dial TX non e' nostro: voce 300)
   // revisione 11/12: si salta solo con la radio «None»; con una radio via CAT che rifiuta la frequenza la TX
@@ -151,7 +157,9 @@ bool MainWindow::nbmCrossbandTxOk (bool starting)
       auto const want = nbm::crossband::txDial (m_nbmXband, qint64 (m_operatingFrequency.rx ()),
                                                 qint64 (m_operatingFrequency.audioOffset ()));
       QString text;
-      if (!m_config.split_mode () && !m_nbmXbandFree)
+      if (m_nbmXbandFree && !m_config.is_dummy_rig ())   // revisione di rel1100 (11/12)
+        text = tr ("Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig's COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig's split off and transmit on the RX frequency).");
+      else if (!m_config.split_mode () && !m_nbmXbandFree)
         text = tr ("Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.");
       else if (m_config.split_mode () && m_nbmXbandFree)
         text = tr ("Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).");
