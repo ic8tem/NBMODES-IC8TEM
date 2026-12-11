@@ -1340,6 +1340,12 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   con le colonne FT8/FT4/altri di `WorkedBefore::counts`); (3) Telegram: token del bot e chat id nel portachiavi, invio
   con `QNetworkAccessManager` dello stesso testo della notifica, col freno già scritto; (4) risposte Club Log e Telegram
   finte nel banco QtTest.
+  — 11/12 (ramo locale `v34b-clublog-dxcc`), **parte online fatta**: (1) stato DXCC da Club Log all'avvio e ogni 6
+  ore, cache `clublog-dxcc.txt`, unito al log locale per gli avvisi (`logbook/NbmClubLogDxcc.hpp`,
+  `widgets/NbmClubLogDxccFetch.*`, tabella prefisso -> numero ADIF `logbook/NbmDxccAdif.hpp`); (3) Telegram
+  (`widgets/NbmTelegram.*`, token nel portachiavi, «Prova»); finestra `widgets/NbmDxccOnline.*` nel menu dell'invio
+  del log; (4) prove `test_nbm_clublog_dxcc` con server finto. **Resta**: (2) «nuova banda+modo»; verificare la
+  risposta di Club Log con un account vero (formato non pubblico); colori di `classifyDecode` ancora dal solo log locale.
 - **Dove intervenire**: nuovo modulo accanto a `widgets/NbmLogUpload.*`; credenziali con `widgets/NbmKeychain.*`;
   avvisi in `classifyDecode`/`DecodeClassification.hpp`. Gli avvisi **sonori** restano spenti («avvisi sonori mai»):
   solo notifica visiva e Telegram.

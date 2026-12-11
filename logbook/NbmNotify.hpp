@@ -20,6 +20,10 @@ namespace nbm
     // DXCC nuovo sulla banda; spente di serie (widgets/NbmDxccAlert.*)
     bool desktopAtno {false};
     bool desktopNewBand {false};
+    // IC8TEM-Claude (11/12, voce 34 seguito): gli stessi avvisi su Telegram (widgets/NbmTelegram.*), spenti di serie;
+    // valgono solo con Telegram acceso e configurato (NBM/Telegram/On, token e chat ID nel portachiavi)
+    bool telegramAtno {false};
+    bool telegramNewBand {false};
   };
 
   inline NotifyRules& notifyRules ()

@@ -115,6 +115,7 @@
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmQ65Eme.hpp"     // IC8TEM-Claude (10/12, voce 190, Q65 EME: RRR e Tx fino al 73)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
+#include "widgets/NbmDxccOnline.hpp"  // IC8TEM-Claude (11/12, voce 34 seguito): Club Log DXCC e Telegram
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
 #include "FormColumnAlignment.hpp"
@@ -2349,6 +2350,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
               nbm::dxccDesktopAlert (c, band, m_logBook, this);
             }
         });
+
+    // IC8TEM-Claude (11/12, voce 34 seguito, IC8TEM: «scarico dello stato DXCC … notifica … su Telegram»): stato DXCC
+    // da Club Log (ogni 6 ore e all'avvio, cache su disco) e avvisi su Telegram; entrambi spenti di serie. Oggetti
+    // piccoli, senza richieste finche' l'operatore non li accende (PC vecchi). Vedi widgets/NbmDxccOnline.hpp.
+    nbm::installDxccOnline (this, m_settings, [this] {return m_config.my_callsign ();});
 
     // Memoria libera sotto 500 MB: prima il waterfall alla CPU, poi meno thread FT8, poi pausa di G7VRD
     m_nbmRamWatch = new QTimer {this};

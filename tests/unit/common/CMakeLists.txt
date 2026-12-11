@@ -1086,6 +1086,18 @@ add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
 set_tests_properties (test_nbm_dxcc_alert PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+# IC8TEM-Claude (11/12, voce 34 seguito): stato DXCC da Club Log (JSON finto, cache, orari, unione col log) e
+# avvisi Telegram; la rete solo verso un server finto dentro la prova (127.0.0.1), credenziali inventate
+add_executable (test_nbm_clublog_dxcc test_nbm_clublog_dxcc.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmClubLogDxccFetch.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelegram.cpp)
+target_include_directories (test_nbm_clublog_dxcc PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_clublog_dxcc wsjt_qt wsjt_cxx
+  Boost::log_setup Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_clublog_dxcc COMMAND test_nbm_clublog_dxcc)
+set_tests_properties (test_nbm_clublog_dxcc PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 120)
 # IC8TEM-Claude (10/12, voce 116): WAE con IH9/IG9/IT9 sul cty.dat vero (colori, avviso DXCC, Info nominativo),
 # entita' WAE spente e accese; log ADIF finto
 add_executable (test_nbm_wae_ih9 test_nbm_wae_ih9.cpp
