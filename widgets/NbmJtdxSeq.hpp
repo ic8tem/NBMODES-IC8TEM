@@ -242,5 +242,38 @@ namespace nbm
         return !myContinent.isEmpty () && !dxContinent.isEmpty () && myContinent == dxContinent;
       return false;
     }
+
+    // ---- voce 250, «poi attendi il DX» ------------------------------------------------------------------------------
+    // IC8TEM-Claude (11/12, IK0NHT via IC8TEM: «se io ti chiamo per x volte senza averti decodificato nbmode si dovrebbe
+    // mettere in waiting anziche' necessariamente fermarsi»): cosa fare quando scatta la regola 250. La TX si ferma
+    // sempre (come il watchdog, il DX resta); con «poi attendi il DX» (NBM/DxNotDecodedWait, spento di serie) si arma
+    // anche l'aggancio della voce 90 sul DX: appena il DX torna a farsi decodificare NBMODES lo richiama da solo per i
+    // cicli del watchdog, poi riprende ad attendere, finche' il QSO va a log, Halt TX o tasto destro su Abilita TX.
+    // Se l'aggancio e' gia' armato su un ALTRO nominativo resta il solo stop: non si toglie all'operatore la sua attesa.
+    // Revisione 11/12: resta il solo stop anche con Caccia W&P+, Multi Answer o Fox/Hound (blocked): li' l'aggancio non
+    // scatta mai e l'attesa sarebbe rimasta armata per ore, pronta a chiamare un DX vecchio a Caccia spenta.
+    enum class NotHeardAction {Stop, Wait};
+
+    inline NotHeardAction notHeardAction (bool thenWait, bool blocked, bool callArmArmed, bool callArmSameCall)
+    {
+      if (!thenWait || blocked) return NotHeardAction::Stop;
+      if (callArmArmed && !callArmSameCall) return NotHeardAction::Stop;
+      return NotHeardAction::Wait;
+    }
+
+    // Revisione 11/12: l'attesa armata da sola (non dal tasto destro dell'operatore) ha due limiti.
+    // 1) Finisce se l'operatore prende un'altra strada mentre si attende: TX accesa verso un altro nominativo o col CQ,
+    //    oppure un altro nominativo scritto nel campo DX. Senza, al ritorno del DX lo scatto gli portava via la chiamata.
+    inline bool autoWaitOperatorMoved (bool txEnabled, bool callingCq, bool hisCallIsTarget, bool dxFieldEmpty,
+                                       bool dxFieldIsTarget)
+    {
+      if (txEnabled && (callingCq || !hisCallIsTarget)) return true;
+      return !dxFieldEmpty && !dxFieldIsTarget;
+    }
+
+    // 2) Al massimo autoWaitMaxCalls richiami (ognuno lungo quanto il watchdog) senza QSO, poi l'attesa si chiude:
+    //    un DX che fa CQ ma non mi sente non deve far trasmettere NBMODES senza fine con nessuno alla radio.
+    constexpr int autoWaitMaxCalls = 3;
+    inline bool autoWaitExhausted (int callsDone) {return callsDone >= autoWaitMaxCalls;}
   }
 }

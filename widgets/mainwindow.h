@@ -1628,6 +1628,7 @@ private:
   void nbmCallArmHalt ();
   void nbmCallArmDecorate ();
   nbm::CallArm m_nbmCallArm;
+  bool m_nbmCallArmAuto {false};   // IC8TEM-Claude (11/12, IK0NHT): aggancio armato dalla voce 250 («poi attendi il DX»)
   std::vector<DecodedText> m_nbmCallArmLines;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX

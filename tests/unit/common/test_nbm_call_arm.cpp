@@ -3,6 +3,7 @@
 #include <QtTest>
 
 #include "widgets/NbmCallArm.hpp"
+#include "widgets/NbmJtdxSeq.hpp"   // IC8TEM-Claude (11/12, IK0NHT): voce 250 «poi attendi il DX»
 
 using nbm::CallArm;
 using nbm::CallArmAction;
@@ -208,6 +209,88 @@ private slots:
     QVERIFY (!a.halt ());
     // spento: le righe non contano
     QVERIFY (!a.offerDecode (QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("IC8TEM"), 0));
+  }
+
+  // IC8TEM-Claude (11/12, IK0NHT via IC8TEM: «se io ti chiamo per x volte senza averti decodificato nbmode si dovrebbe
+  // mettere in waiting anziche' necessariamente fermarsi»): la scelta dopo la voce 250
+  void notHeardThenWaitChoice ()
+  {
+    using nbm::jtdxseq::notHeardAction;
+    using nbm::jtdxseq::NotHeardAction;
+    QCOMPARE (notHeardAction (false, false, false, false), NotHeardAction::Stop);   // casella spenta (di serie): come prima
+    QCOMPARE (notHeardAction (false, false, true, true), NotHeardAction::Stop);
+    QCOMPARE (notHeardAction (true, false, false, false), NotHeardAction::Wait);    // casella accesa: attesa del DX
+    QCOMPARE (notHeardAction (true, false, true, true), NotHeardAction::Wait);      // gia' in attesa di lui: si riarma
+    QCOMPARE (notHeardAction (true, false, true, false), NotHeardAction::Stop);     // attesa di un altro: non la si ruba
+    QCOMPARE (notHeardAction (true, true, false, false), NotHeardAction::Stop);     // Caccia/MA/Fox: lo scatto non c'e'
+  }
+
+  // revisione 11/12: l'attesa armata da sola si chiude se l'operatore fa altro, e dopo 3 richiami senza QSO
+  void notHeardAutoWaitLimits ()
+  {
+    using nbm::jtdxseq::autoWaitOperatorMoved;
+    using nbm::jtdxseq::autoWaitExhausted;
+    // (TX accesa, CQ, DX attuale = lui, campo DX vuoto, campo DX = lui)
+    QVERIFY (!autoWaitOperatorMoved (false, false, true, false, true));   // subito dopo lo stop: si attende
+    QVERIFY (!autoWaitOperatorMoved (false, false, false, true, false));  // campo DX svuotato, TX spenta: si attende
+    QVERIFY (autoWaitOperatorMoved (false, false, false, false, false));  // doppio clic su un altro (campo DX Y)
+    QVERIFY (autoWaitOperatorMoved (true, false, false, false, false));   // TX verso Y
+    QVERIFY (autoWaitOperatorMoved (true, true, true, false, true));      // CQ con il campo DX ancora pieno
+    QVERIFY (!autoWaitOperatorMoved (true, false, true, false, true));    // l'operatore richiama lui: va bene
+    QVERIFY (!autoWaitExhausted (0));
+    QVERIFY (!autoWaitExhausted (2));
+    QVERIFY (autoWaitExhausted (3));
+    // con l'aggancio: ogni ritorno del DX e' uno scatto, fires () li conta
+    CallArm a;
+    QVERIFY (a.arm (QStringLiteral ("K1ABC")));
+    int p = 1;
+    for (int call = 1; call <= 3; ++call)
+      {
+        a.offerDecode (QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("IC8TEM"), 0);
+        QCOMPARE (a.onDecodeComplete (ctx (p, false)), CallArmAction::Fire);
+        p += 2;
+        QCOMPARE (a.onDecodeComplete (ctx (p, false)), CallArmAction::Resume);   // TX spenta senza QSO
+        p += 2;
+        QCOMPARE (a.fires (), call);
+        QCOMPARE (autoWaitExhausted (a.fires ()), call == 3);
+      }
+  }
+
+  // il caso intero: chiamo K1ABC, sparisce per 2 periodi, TX fermata e attesa; ricompare con un CQ e si richiama
+  void notHeardThenWaitCallsAgain ()
+  {
+    using namespace nbm::jtdxseq;
+    auto const baseOf = [] (QString const& c) {
+      QString best;
+      for (auto const& p : c.split ('/')) if (p.size () > best.size ()) best = p;
+      return best;
+    };
+    HeardContext hc;
+    hc.maxPeriods = 2; hc.txEnabled = true; hc.autoSeq = true; hc.mode = "FT8"; hc.ntx = 1; hc.dx = "K1ABC";
+    HeardState hs;
+    QString const tx {"K1ABC IC8TEM JN70"};
+    // TX nei periodi pari, RX nei dispari: lui non si sente piu'
+    QVERIFY (!onTxStartHeard (hc, tx, at (0), 15.0, hs));
+    QVERIFY (!onTxStartHeard (hc, tx, at (2), 15.0, hs));
+    QVERIFY (onTxStartHeard (hc, tx, at (4), 15.0, hs));   // voce 250: TX fermata
+    CallArm a;
+    QCOMPARE (notHeardAction (true, false, a.armed (), CallArm::sameCall (QStringLiteral ("K1ABC"), a.call ())), NotHeardAction::Wait);
+    QVERIFY (a.arm (QStringLiteral ("K1ABC")));
+    QCOMPARE (a.state (), CallArmState::Waiting);
+    // periodi senza di lui: si resta in attesa, TX spenta
+    QCOMPARE (a.onDecodeComplete (ctx (5, false)), CallArmAction::None);
+    QVERIFY (!a.offerDecode (QStringLiteral ("CQ W9XYZ EN52"), QStringLiteral ("IC8TEM"), 0));
+    QCOMPARE (a.onDecodeComplete (ctx (7, false)), CallArmAction::None);
+    // ricompare: si richiama da soli
+    noteDecode (hs, "CQ K1ABC FN42", "K1ABC", baseOf, at (9));
+    QVERIFY (a.offerDecode (QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("IC8TEM"), 0));
+    QCOMPARE (a.onDecodeComplete (ctx (9, false)), CallArmAction::Fire);
+    QCOMPARE (a.state (), CallArmState::Calling);
+    // mentre l'aggancio chiama lui la voce 250 non conta (vale il watchdog dell'aggancio)
+    hc.callArmCalling = true;
+    QVERIFY (!onTxStartHeard (hc, tx, at (10), 15.0, hs));
+    QVERIFY (!onTxStartHeard (hc, tx, at (12), 15.0, hs));
+    QVERIFY (!onTxStartHeard (hc, tx, at (14), 15.0, hs));
   }
 };
 

@@ -2789,6 +2789,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Ferma la TX se il DX non è decodificato per:</translation>
     </message>
     <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>poi attendi il DX e richiamalo appena è decodificato</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Spuntata: quando il DX non è decodificato per i periodi indicati sopra, la TX si ferma come sempre e poi NBMODES resta in attesa di quel DX (come col tasto destro su Abilita TX, cornice arancione): appena viene decodificato di nuovo lo richiama, al massimo per il tempo del watchdog TX, poi torna ad attendere, al massimo 3 volte. Un QSO a log, Halt TX, il tasto destro su Abilita TX, la chiamata a un&apos;altra stazione o il CQ chiudono l&apos;attesa. Non spuntata (di serie): la TX si ferma e basta.</translation>
+    </message>
+    <message>
         <source>Pause while the DX works another station</source>
         <translation>Pausa mentre il DX lavora un&apos;altra stazione</translation>
     </message>
@@ -19706,6 +19714,14 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="284"/>
         <source>Call lock: no answer from %1, Tx off, waiting again</source>
         <translation>Aggancio: nessuna risposta da %1, TX spenta, di nuovo in attesa</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 non decodificato: TX spenta, in attesa di %1 (la TX riparte appena viene decodificato)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Nessun QSO con %1 dopo %2 richiami: attesa finita</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="298"/>
