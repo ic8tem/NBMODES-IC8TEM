@@ -33,7 +33,7 @@ private:
 private Q_SLOTS:
   void gridCenter ()
   {
-    double lat, lon;
+    double lat {0.0}, lon {0.0};
     QVERIFY (solar::gridToLatLon ("JN70", lat, lon));
     QCOMPARE (lat, 40.5);
     QCOMPARE (lon, 15.0);

@@ -81,7 +81,7 @@ namespace nbm
     inline int pathScore (qint64 utcMs, double freqMHz, QString const& myGrid, QString const& hisGrid,
                           int sfi = -1, int kp = -1)
     {
-      double la1, lo1, la2, lo2;
+      double la1 {0.0}, lo1 {0.0}, la2 {0.0}, lo2 {0.0};
       if (freqMHz <= 0.0 || freqMHz >= 30.0
           || !solar::gridToLatLon (myGrid, la1, lo1) || !solar::gridToLatLon (hisGrid, la2, lo2)) return 50;
       double const r = solar::kDeg;

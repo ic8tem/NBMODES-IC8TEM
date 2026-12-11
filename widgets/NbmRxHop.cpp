@@ -43,7 +43,7 @@ namespace nbm
       v->addWidget (sub);
       // alba e tramonto di oggi al mio locatore
       {
-        double lat, lon;
+        double lat {0.0}, lon {0.0};
         QString text;
         if (solar::gridToLatLon (myGrid, lat, lon))
           {

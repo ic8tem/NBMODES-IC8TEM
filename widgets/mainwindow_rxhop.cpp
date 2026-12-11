@@ -61,7 +61,7 @@ void MainWindow::nbmRxHopSetup ()
 void MainWindow::nbmRxHopSet (bool on)
 {
   if (on == m_nbmRxHopOn) return;
-  double lat, lon;
+  double lat {0.0}, lon {0.0};
   if (on && !nbm::solar::gridToLatLon (m_config.my_grid (), lat, lon))
     {
       // senza locatore niente alba e tramonto: non si accende
@@ -156,7 +156,7 @@ void MainWindow::nbmRxHopComplete ()
   nbmRxHopApplyLock ();   // un cambio di modo o di vista puo' aver riacceso i pulsanti
   ++m_nbmRxHopPeriods;
   if (m_mode != "FT8" && m_mode != "FT4") return;
-  double lat, lon;
+  double lat {0.0}, lon {0.0};
   if (!nbm::solar::gridToLatLon (m_config.my_grid (), lat, lon)) return;
   auto const nowMs = QDateTime::currentMSecsSinceEpoch ();
   auto const part = nbm::solar::dayPart (nowMs, lat, lon, m_nbmRxHop.greyMinutes);

@@ -70,7 +70,7 @@ namespace nbm
     // altezza del sole sull'orizzonte (gradi) in un punto, a un istante UTC
     inline double sunElevationDeg (qint64 utcMs, double lat, double lon)
     {
-      double dec, eot, ra, gmst;
+      double dec {0.0}, eot {0.0}, ra {0.0}, gmst {0.0};
       sunCoordinates (utcMs, dec, eot, ra, gmst);
       double const ha = (gmst + lon - ra) * kDeg;
       double const s = std::sin (lat * kDeg) * std::sin (dec * kDeg) + std::cos (lat * kDeg) * std::cos (dec * kDeg) * std::cos (ha);
@@ -91,7 +91,7 @@ namespace nbm
       SunTimes t;
       // coordinate del sole a mezzogiorno UTC del giorno (abbastanza per alba e tramonto entro ~1 minuto)
       qint64 const noonMs = QDateTime {dateUtc, QTime {12, 0}, Qt::UTC}.toMSecsSinceEpoch ();
-      double dec, eot, ra, gmst;
+      double dec {0.0}, eot {0.0}, ra {0.0}, gmst {0.0};
       sunCoordinates (noonMs, dec, eot, ra, gmst);
       double const c = (std::sin (kHorizonDeg * kDeg) - std::sin (lat * kDeg) * std::sin (dec * kDeg))
         / (std::cos (lat * kDeg) * std::cos (dec * kDeg));
