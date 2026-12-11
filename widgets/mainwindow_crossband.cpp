@@ -38,8 +38,10 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
   bool const wasEngaged = nbmCrossbandEngaged ();
   nbm::crossband::Profile p;
   qint64 corr {0};
-  bool const on = nbmCrossbandLoad (m_settings, &p, &corr);
+  bool free {false};
+  bool const on = nbmCrossbandLoad (m_settings, &p, &corr, &free);
   m_nbmXbandOn = on;
+  m_nbmXbandFree = on && free;   // IC8TEM-Claude (11/12, voce 300, IT9FTP): split libero
   m_nbmXband = on ? p : nbm::crossband::Profile {};
   m_nbmXbandRxCorr = on ? nbmQo100RxCorrection (corr) : 0;   // IC8TEM-Claude (9/12, QO-100): radio sulla salita
   m_nbmXbandLastRefusal.clear ();
@@ -57,12 +59,17 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
                 << ", valore " << p.value << " Hz, dial RX " << p.rxDial << " Hz (finestra "
                 << p.rxLow << "-" << p.rxHigh << "), correzione RX " << corr << " Hz, split "
                 << (m_config.split_mode () ? "si'" : "NO") << ", modo via CAT "
-                << (m_config.rig_mode_controlled () ? "si'" : "no"));
+                << (m_config.rig_mode_controlled () ? "si'" : "no")
+                << (m_nbmXbandFree ? ", SPLIT LIBERO (la radio solo per il PTT, nessuna frequenza di TX inviata)" : "")
+                << (m_config.is_dummy_rig () ? ", radio Nessuna" : ""));
       // avviso solo quando la coppia e' appena stata scelta, non a ogni avvio
-      if (fromDialog && !m_config.split_mode ())
+      if (fromDialog && m_nbmXbandFree && m_config.split_mode ())   // revisione 11/12: split libero vuole lo split spento
+        nbmShowError (tr ("Crossband RX/TX"),
+                      tr ("Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency)."));
+      if (fromDialog && !m_config.split_mode () && !m_nbmXbandFree)
         nbmShowError (tr ("Crossband RX/TX"),
                       tr ("Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active."));
-      if (fromDialog && p.kind == nbm::crossband::Kind::Inverting && m_config.rig_mode_controlled ())
+      if (fromDialog && p.kind == nbm::crossband::Kind::Inverting && nbmCrossbandRigModeControlled ())
         nbmShowError (tr ("Crossband RX/TX"),
                       tr ("Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused."));
       if (goToRx && !m_transmitting && !m_tune && g_iptt == 0)
@@ -73,6 +80,14 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
   m_nbmXbandWasEngaged = wasEngaged;
   if (nbmCrossbandEngaged () && wasEngaged) m_nbmXbandWasEngaged = false;   // da una coppia all'altra
   nbmCrossbandUpdateLabel ();
+}
+
+// IC8TEM-Claude (11/12, voce 300): con la radio «Nessuna» il programma non mette nessun modo sulla radio, anche se
+// nelle impostazioni ne resta uno scelto prima (il riquadro Modo e' spento ma configured_mode () lo ricorda):
+// in split libero il controllo dell'invertente (salita in LSB) vale solo se il modo va davvero alla radio
+bool MainWindow::nbmCrossbandRigModeControlled () const
+{
+  return m_config.rig_mode_controlled () && !(m_nbmXbandFree && m_config.is_dummy_rig ());
 }
 
 bool MainWindow::nbmCrossbandEngaged () const
@@ -88,10 +103,12 @@ QString MainWindow::nbmCrossbandRefusal (qint64 tolerance) const
                                         qint64 (m_operatingFrequency.audioOffset ()),
                                         qint64 (m_operatingFrequency.tx ()),
                                         ui->TxFreqSpinBox->value (), tolerance,
-                                        m_config.rig_mode_controlled ());
+                                        nbmCrossbandRigModeControlled (), m_nbmXbandFree);
   // la radio ha rifiutato (o non ha confermato) una frequenza: il dial TX chiesto non e' detto
-  // che sia quello vero
-  if (why.isEmpty () && m_operatingFrequency.recoveryRequired ())
+  // che sia quello vero (in split libero il dial TX non e' nostro: voce 300)
+  // revisione 11/12: si salta solo con la radio «None»; con una radio via CAT che rifiuta la frequenza la TX
+  // partirebbe su un VFO sconosciuto
+  if (why.isEmpty () && !(m_nbmXbandFree && m_config.is_dummy_rig ()) && m_operatingFrequency.recoveryRequired ())
     why = QStringLiteral ("la radio non ha accettato l'ultima frequenza (serve il recupero del controllo)");
   return why;
 }
@@ -106,13 +123,13 @@ bool MainWindow::nbmCrossbandTxOk (bool starting)
   // all'avvio la radio deve essere esattamente sul dial TX calcolato; se non lo e' ancora
   // (es. dial RX appena cambiato) si prova a mandarcela una volta prima di rifiutare
   auto why = nbmCrossbandRefusal (starting ? 0 : 1000);
-  if (!why.isEmpty () && starting && m_config.split_mode () && !m_operatingFrequency.recoveryRequired ())
+  if (!why.isEmpty () && starting && !m_nbmXbandFree && m_config.split_mode () && !m_operatingFrequency.recoveryRequired ())
     {
       setXIT (ui->TxFreqSpinBox->value ());
       why = nbmCrossbandRefusal (0);
     }
   auto const now = QDateTime::currentMSecsSinceEpoch ();
-  if (why.isEmpty () && starting && m_operatingFrequency.snapshot ().pendingTx)
+  if (why.isEmpty () && starting && !(m_nbmXbandFree && m_config.is_dummy_rig ()) && m_operatingFrequency.snapshot ().pendingTx)
     {
       // dial TX mandato ma non ancora confermato dalla radio: la TX aspetta (si riprova al
       // giro successivo di guiUpdate), senza fermare nulla
@@ -134,12 +151,18 @@ bool MainWindow::nbmCrossbandTxOk (bool starting)
       auto const want = nbm::crossband::txDial (m_nbmXband, qint64 (m_operatingFrequency.rx ()),
                                                 qint64 (m_operatingFrequency.audioOffset ()));
       QString text;
-      if (!m_config.split_mode ())
+      if (!m_config.split_mode () && !m_nbmXbandFree)
         text = tr ("Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.");
-      else if (m_nbmXband.kind == nbm::crossband::Kind::Inverting && m_config.rig_mode_controlled ())
+      else if (m_config.split_mode () && m_nbmXbandFree)
+        text = tr ("Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).");
+      else if (m_nbmXband.kind == nbm::crossband::Kind::Inverting && nbmCrossbandRigModeControlled ())
         text = tr ("Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.");
       else
-        text = tr ("The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. "
+        text = m_nbmXbandFree
+          ? tr ("Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.")
+            .arg (Radio::pretty_frequency_MHz_string (Frequency (qMax<qint64> (0, nbm::crossband::uplink (
+              m_nbmXband, qint64 (m_operatingFrequency.rx ()), ui->TxFreqSpinBox->value ())))))
+          : tr ("The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. "
                    "Check that the rig/CAT can transmit on a different band in split, the transverter offsets "
                    "and Tools › Crossband RX/TX.")
           .arg (want > 0 ? Radio::pretty_frequency_MHz_string (Frequency (want)) : QStringLiteral ("?"));
@@ -182,9 +205,7 @@ void MainWindow::nbmCrossbandUpdateLabel ()
   auto const rx = qint64 (m_operatingFrequency.rx ());
   auto const audio = ui->TxFreqSpinBox->value ();
   auto const up = engaged ? nbm::crossband::uplink (m_nbmXband, rx, audio) : 0;
-  if (engaged && up > 0)
-    m_logBook.set_band_alias (m_config.bands ()->find (Frequency (rx)), m_config.bands ()->find (Frequency (up)));
-  else m_logBook.set_band_alias ({}, {});
+  nbmSatBandAlias ();
 
   if (!m_nbmXbandLabel) return;
   if (!engaged)
@@ -197,7 +218,8 @@ void MainWindow::nbmCrossbandUpdateLabel ()
   auto const name = shortName (m_nbmXband, tr ("Custom pair"));
   auto const qoLine = nbmQo100TxLine (up);   // IC8TEM-Claude (9/12, QO-100): «TX 2400,040 · radio 432,040 · beacon …»
   auto const text = QStringLiteral ("⇄ ") + (!qoLine.isEmpty () ? qoLine : tr ("TX %1 MHz  (%2)")
-    .arg (up > 0 ? Radio::pretty_frequency_MHz_string (Frequency (up)) : QStringLiteral ("?"), name));
+    .arg (up > 0 ? Radio::pretty_frequency_MHz_string (Frequency (up)) : QStringLiteral ("?"), name))
+    + (m_nbmXbandFree ? tr (" · free split") : QString {});   // voce 300 (IT9FTP)
   if (m_nbmXbandLabel->text () != text) m_nbmXbandLabel->setText (text);
   bool const ok = nbmCrossbandRefusal (1000).isEmpty () && up > 0 && nbm::crossband::uplinkInRange (m_nbmXband, up);
   // rosso = la TX sarebbe rifiutata (manca lo split, modo, fuori trasponder...)
@@ -209,9 +231,24 @@ void MainWindow::nbmCrossbandUpdateLabel ()
           up > 0 ? Radio::pretty_frequency_MHz_string (Frequency (up)) : QStringLiteral ("?"),
           txDial > 0 ? Radio::pretty_frequency_MHz_string (Frequency (txDial)) : QStringLiteral ("?"),
           m_nbmXbandRxCorr ? tr ("\nRX correction: %1 Hz").arg (m_nbmXbandRxCorr) : QString {},
-          m_config.split_mode () ? QString {} : tr ("\nSplit operation is off: transmission refused"));
+          m_nbmXbandFree ? tr ("\nFree split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)")
+          : m_config.split_mode () ? QString {} : tr ("\nSplit operation is off: transmission refused"));
   if (m_nbmXbandLabel->toolTip () != tip) m_nbmXbandLabel->setToolTip (tip);
   if (m_nbmXbandLabel->isHidden ()) m_nbmXbandLabel->show ();
+}
+
+// IC8TEM-Claude (11/12, voce 300, revisione): banda di «gia' lavorato», nuova banda e colori = banda del log.
+// Con la coppia attiva la salita (V9); con la coppia spenta ma il dial QO-100 il log ricava da solo la salita
+// (logFrequencies): senza l'alias il QSO finiva nel log a 13cm e le ricerche guardavano «QO-100», cosi' chi era
+// appena stato lavorato non risultava B4. Si chiama anche a coppia spenta (mainwindow.cpp, dial e setXIT).
+void MainWindow::nbmSatBandAlias ()
+{
+  auto const rx = qint64 (m_operatingFrequency.rx ());
+  auto const lf = nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr, rx,
+                                                  ui->TxFreqSpinBox->value ());
+  if (lf.freqRx > 0 && lf.freq > 0)
+    m_logBook.set_band_alias (m_config.bands ()->find (Frequency (rx)), m_config.bands ()->find (Frequency (lf.freq)));
+  else m_logBook.set_band_alias ({}, {});
 }
 
 void MainWindow::nbmCrossbandOpenDialog ()

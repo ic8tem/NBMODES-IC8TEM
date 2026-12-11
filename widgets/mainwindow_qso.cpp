@@ -225,20 +225,18 @@ QsoLogData MainWindow::captureLogQso ()
   data.rptRcvd = m_rptRcvd;
   data.dateTimeOn = m_dateTimeQSOOn;
   data.dateTimeOff = qMax (data.dateTimeOn, QDateTime::currentDateTimeUtc ());
-  data.dialFreq = m_operatingFrequency.rx () + ui->TxFreqSpinBox->value ();
   // IC8TEM-Claude (5/12, V9): coppia crossband attiva: FREQ/BAND = salita (come vuole LoTW per
-  // QO-100: 2400 MHz, 13cm), FREQ_RX/BAND_RX = discesa, SAT_NAME/PROP_MODE SAT per i satelliti
-  if (nbmCrossbandEngaged ())
-    {
-      auto const up = nbm::crossband::uplink (m_nbmXband, qint64 (m_operatingFrequency.rx ()),
-                                              ui->TxFreqSpinBox->value ());
-      if (up > 0)
-        {
-          data.freqRx = data.dialFreq;
-          data.dialFreq = Frequency (up);
-          data.satName = m_nbmXband.satName;
-        }
-    }
+  // QO-100: 2400 MHz, 13cm), FREQ_RX/BAND_RX = discesa, SAT_NAME/PROP_MODE SAT per i satelliti.
+  // 11/12, voce 300 (IT9FTP, QSO QO-100 finiti a 70cm): anche con la coppia spenta, se il dial e' sulla
+  // discesa o sulla salita QO-100 (nbm::crossband::logFrequencies)
+  {
+    auto const lf = nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
+                                                    qint64 (m_operatingFrequency.rx ()),
+                                                    ui->TxFreqSpinBox->value ());
+    data.dialFreq = Frequency (lf.freq);
+    data.freqRx = Frequency (lf.freqRx);
+    data.satName = lf.satName;
+  }
   data.noSuffix = m_noSuffix;
   data.xSent = m_xSent;
   data.xRcvd = m_xRcvd;

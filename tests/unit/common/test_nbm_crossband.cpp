@@ -144,6 +144,101 @@ private:
     QVERIFY2 (rec.contains ("<sat_name:6>QO-100"), rec.constData ());
   }
 
+  // voce 300 (IT9FTP, 11/12): split libero, la radio fa solo il PTT. Niente split richiesto, niente confronto
+  // col dial TX (la radio e' regolata a mano: prima ogni scarto di lettura rifiutava la TX a meta' QSO);
+  // resta il controllo della salita dentro il trasponder
+  Q_SLOT void free_split_refusal ()
+  {
+    auto const p = byId ("qo100-ft8");
+    qint64 const rx = 10489540000LL;
+    // radio «Nessuna»: split spento, dial TX del programma uguale alla RX
+    QVERIFY (txRefusal (p, false, rx, 0, rx, 1500, 0, false, true).isEmpty ());
+    QVERIFY (!txRefusal (p, false, rx, 0, rx, 1500, 0, false, false).isEmpty ());   // senza split libero: rifiutata
+    // dial TX qualsiasi (anche 0 o di un'altra banda): non conta
+    QVERIFY (txRefusal (p, false, rx, 0, 0, 1500, 0, false, true).isEmpty ());
+    QVERIFY (txRefusal (p, false, rx, 0, 432040000LL, 1500, 0, false, true).isEmpty ());
+    // revisione 11/12: split libero con lo split acceso (Rig o Fake It): il programma muoverebbe ancora il
+    // VFO di TX (con Fake It sulla media frequenza di discesa): rifiutata, qualunque sia il dial TX
+    QVERIFY (!txRefusal (p, true, rx, 0, 0, 1500, 0, false, true).isEmpty ());
+    QVERIFY (!txRefusal (p, true, rx, 0, txDial (p, rx, 0), 1500, 0, false, true).isEmpty ());
+    QVERIFY (txRefusal (p, true, 14074000LL, 0, 14074000LL, 1500, 0, false, true).isEmpty ());   // fuori finestra
+    // salita fuori trasponder: rifiutata anche in split libero
+    qint64 const rxEdge = 10490000000LL;
+    QVERIFY (!txRefusal (p, false, rxEdge, 0, rxEdge, 1500, 0, false, true).isEmpty ());
+    // fuori finestra (es. 20 m): normale
+    QVERIFY (txRefusal (p, false, 14074000LL, 0, 14074000LL, 1500, 0, false, true).isEmpty ());
+    // invertente: salita in LSB; se il modo va alla radio (USB) rifiutata anche in split libero
+    auto const rs = byId ("rs44");
+    QVERIFY (txRefusal (rs, false, rs.rxDial, 0, rs.rxDial, 1500, 0, false, true).isEmpty ());
+    QVERIFY (!txRefusal (rs, false, rs.rxDial, 0, rs.rxDial, 1500, 0, true, true).isEmpty ());
+    // la stessa coppia in split libero da' la stessa salita della coppia comandata
+    for (int audio : {200, 1500, 2900})
+      QCOMPARE (uplink (p, rx, audio), 2400040000LL + audio);
+  }
+
+  // voce 300 (IT9FTP: «mi manda a log un collegamento a 70cm piuttosto che a 13cm dei 2400»): frequenze del log
+  Q_SLOT void log_frequencies ()
+  {
+    auto const qo = byId ("qo100-ft8");
+    // coppia attiva: salita in FREQ, discesa in FREQ_RX, satellite
+    auto a = logFrequencies (&qo, 10489540000LL, 1500);
+    QCOMPARE (a.freq, 2400041500LL);
+    QCOMPARE (a.freqRx, 10489541500LL);
+    QCOMPARE (a.satName, QStringLiteral ("QO-100"));
+    // coppia spenta ma dial sulla discesa QO-100 (prima: 3cm senza salita ne' SAT)
+    auto b = logFrequencies (nullptr, 10489540000LL, 1500);
+    QCOMPARE (b.freq, 2400041500LL);
+    QCOMPARE (b.freqRx, 10489541500LL);
+    QCOMPARE (b.satName, QStringLiteral ("QO-100"));
+    // coppia spenta e dial sulla salita (solo l'offset TX del transverter, prima: 13cm senza discesa)
+    auto c = logFrequencies (nullptr, 2400040000LL, 1500);
+    QCOMPARE (c.freq, 2400041500LL);
+    QCOMPARE (c.freqRx, 10489541500LL);
+    QCOMPARE (c.satName, QStringLiteral ("QO-100"));
+    // coppia FT4 attiva: stessa conversione
+    auto const ft4 = byId ("qo100-ft4");
+    auto g = logFrequencies (&ft4, ft4.rxDial, 1000);
+    QCOMPARE (g.freq, 2400045000LL);
+    QCOMPARE (g.freqRx, 10489545000LL);
+    QCOMPARE (g.satName, QStringLiteral ("QO-100"));
+    // bordo alto con l'audio: il log scrive la salita vera anche se esce dal trasponder (la TX li' e' rifiutata)
+    QCOMPARE (logFrequencies (nullptr, 10490000000LL, 1500).freq, 2400501500LL);
+    // bordi del trasponder
+    QCOMPARE (logFrequencies (nullptr, 10489500000LL, 0).satName, QStringLiteral ("QO-100"));
+    QCOMPARE (logFrequencies (nullptr, 10490000000LL, 0).satName, QStringLiteral ("QO-100"));
+    QCOMPARE (logFrequencies (nullptr, 2400000000LL, 0).satName, QStringLiteral ("QO-100"));
+    QCOMPARE (logFrequencies (nullptr, 2400500000LL, 0).satName, QStringLiteral ("QO-100"));
+    QCOMPARE (logFrequencies (nullptr, 2400500001LL, 0).freqRx, 0LL);
+    QCOMPARE (logFrequencies (nullptr, 10489499999LL, 0).freqRx, 0LL);
+    // QSO normali: niente campi satellite. La radio a 432 senza offset resta 70cm: per il programma e' 432
+    // (serve la coppia in split libero o l'offset del transverter)
+    for (qint64 dial : {14074000LL, 144174000LL, 432174000LL, 432040000LL, 2320174000LL, 10368174000LL})
+      {
+        auto const n = logFrequencies (nullptr, dial, 1200);
+        QCOMPARE (n.freq, dial + 1200);
+        QCOMPARE (n.freqRx, 0LL);
+        QVERIFY (n.satName.isEmpty ());
+      }
+    QCOMPARE (logFrequencies (nullptr, 0, 1500).freqRx, 0LL);
+    // RS-44 invertente: salita = somma - (dial + audio)
+    auto const rs = byId ("rs44");
+    auto d = logFrequencies (&rs, 435640000LL, 1500);
+    QCOMPARE (d.freq, 581605000LL - 435641500LL);
+    QCOMPARE (d.freqRx, 435641500LL);
+    QCOMPARE (d.satName, QStringLiteral ("RS-44"));
+    // 160 m Asia: FREQ_RX si', satellite no
+    auto const asia = byId ("160asia");
+    auto e = logFrequencies (&asia, 1908000LL, 1000);
+    QCOMPARE (e.freq, 1841000LL);
+    QCOMPARE (e.freqRx, 1909000LL);
+    QVERIFY (e.satName.isEmpty ());
+    // coppia personale con valore impossibile: QSO normale, niente salita negativa nel log
+    auto const inv = custom (Kind::Inverting, 435000000LL, 100000000LL, 0, 0, {});
+    auto f = logFrequencies (&inv, 435000000LL, 1500);
+    QCOMPARE (f.freq, 435001500LL);
+    QCOMPARE (f.freqRx, 0LL);
+  }
+
   Q_SLOT void adif_without_crossband_unchanged ()
   {
     auto const rec = adif ("20m", "14.075500", {}, {}, {}, {});

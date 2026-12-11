@@ -17,9 +17,13 @@ class QLineEdit;
 class QLabel;
 class QGroupBox;
 class QPushButton;
+class QCheckBox;
 
 // coppia scelta (false = spenta) e la sua correzione RX in Hz (NBM/Crossband/RxCorrectionHz/<id>)
-bool nbmCrossbandLoad (QSettings * settings, nbm::crossband::Profile * profile, qint64 * rxCorrectionHz);
+// IC8TEM-Claude (11/12, voce 300, IT9FTP): freeSplit = «Split libero» (NBM/Crossband/FreeSplit): la radio serve
+// solo per il PTT, il programma non le manda la frequenza di TX
+bool nbmCrossbandLoad (QSettings * settings, nbm::crossband::Profile * profile, qint64 * rxCorrectionHz,
+                       bool * freeSplit = nullptr);
 
 class NbmCrossbandDialog final
   : public QDialog
@@ -48,6 +52,7 @@ private:
   QLineEdit * satName_;
   QLabel * valueLabel_;
   QSpinBox * rxCorr_;
+  QCheckBox * freeSplit_;   // voce 300: split libero (radio solo per il PTT)
   QLabel * info_;
   bool go_ {false};
   QPushButton * ok_ {nullptr};
