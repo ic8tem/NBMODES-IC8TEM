@@ -204,7 +204,18 @@ jobs:
             || { echo "::error::src/boost.mk di MXE non ha la forma attesa"; grep -n 'VERSION\|CHECKSUM\|toolset' src/boost.mk; exit 1; }
           # i file CMake della 1.90 resterebbero accanto a quelli della 1.88 e find_package sceglierebbe la versione piu' alta
           rm -rf usr/$MXE_TARGET/lib/cmake/*-1.90.0
+          # IC8TEM-Claude (11/12, run Win32 #4: fiber, filesystem, log, log_setup, process e wave importavano Sleep,
+          # SleepConditionVariableSRW e WakeAllConditionVariable da api-ms-win-core-synch-l1-2-0.dll, che su Windows 7
+          # non esiste): il Jamfile di Boost.Atomic aggiunge libsynchronization a chi lo usa se la trova, e quella
+          # libreria di mingw-w64 risolve anche Sleep & C. verso l'API set di Windows 8 prima di kernel32. Con la
+          # versione 0x0601 WaitOnAddress si cerca a runtime e la libreria non serve: la si nasconde durante la
+          # compilazione di Boost, cosi' il controllo fallisce e Boost.Atomic mette BOOST_ATOMIC_NO_SYNCHRONIZATION_LIB.
+          sync="usr/$MXE_TARGET/lib/libsynchronization.a"
+          if [ -f "$sync" ]; then mv "$sync" "$sync.nascosta"; else echo "::warning::$sync non trovata"; fi
           make MXE_TARGETS="$MXE_TARGET" MXE_PLUGIN_DIRS= MXE_USE_CCACHE= JOBS="$(nproc)" boost
+          [ -f "$sync.nascosta" ] && mv "$sync.nascosta" "$sync"
+          grep -rl synchronization usr/$MXE_TARGET/lib/cmake/boost_atomic-1.88.0/ 2>/dev/null \
+            && echo "::warning::i file CMake di boost_atomic citano ancora synchronization" || true
           ls -d usr/$MXE_TARGET/lib/cmake/Boost-*
           grep -m1 'define BOOST_LIB_VERSION' "usr/$MXE_TARGET/include/boost/version.hpp"
           # nessuna DLL di Boost deve chiedere API di Windows 8+
