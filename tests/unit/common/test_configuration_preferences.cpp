@@ -195,6 +195,30 @@ private Q_SLOTS:
     QCOMPARE (changes.count (), 0);
   }
 
+  // IC8TEM-Claude (11/12, voce 210, IC8TEM: «mettimi un tickbox per secondo decoder opzionale per FSK441»): la casella
+  // delle Impostazioni e quella del display MS usano la stessa chiave NBM/Fsk441MotoreN; qui: spenta di serie, si
+  // rilegge dalla chiave a ogni apertura (cambiata dal display) e OK la scrive, Annulla no
+  void fsk441SecondDecoderFollowsKey ()
+  {
+    auto * box = dialog_->findChild<QCheckBox *> ("nbm_fsk441_n_check_box");
+    QVERIFY (box);
+    QVERIFY (!box->isChecked ());
+    QVERIFY (!box->toolTip ().isEmpty ());
+    settings_->setValue ("NBM/Fsk441MotoreN", true);   // come un clic sulla casella del display MS
+    loadConfiguration ();
+    box = dialog_->findChild<QCheckBox *> ("nbm_fsk441_n_check_box");
+    QVERIFY (box && box->isChecked ());
+    box->setChecked (false);
+    dialog_->reject ();
+    QVERIFY (settings_->value ("NBM/Fsk441MotoreN").toBool ());
+    box->setChecked (false);
+    dialog_->accept ();
+    QVERIFY (!settings_->value ("NBM/Fsk441MotoreN").toBool ());
+    box->setChecked (true);
+    dialog_->accept ();
+    QVERIFY (settings_->value ("NBM/Fsk441MotoreN").toBool ());
+  }
+
   void acceptanceEmitsOnlyChangedPreference ()
   {
     QSignalSpy changes {configuration_.get (), &Configuration::ui_language_preference_changed};

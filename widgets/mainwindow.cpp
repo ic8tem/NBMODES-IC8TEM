@@ -4579,6 +4579,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     nbmApplyWorkedStyle ();   // scheda Notifiche: gia' lavorato (sfondo, barrato, nascondi)
     nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
     nbmApplyLogFilter ();     // filtro del log come JTDX (nominativo attuale, da data/ora)
+    // IC8TEM-Claude (11/12, voce 210): casella «Secondo decoder FSK441 (N)» delle Impostazioni -> casella del display MS
+    if (m_nbmPing) m_nbmPing->applyFskEngineN (m_settings->value ("NBM/Fsk441MotoreN", false).toBool ());
     // IC8TEM-Claude (4/12, IC8TEM: «se vado nel menu impostazioni a vedere solo... perdo un passaggio»):
     // la decodifica in sospeso si annulla solo se cambia davvero qualcosa che la riguarda (vedi sotto)
     updateJttySentExchange ();  // the contest exchange may have changed

@@ -414,6 +414,10 @@ Nei modi meteor scatter si apre il **display MS** (al posto del Grafico veloce d
 
 Questi modi usano i **decoder e i generatori di MSHV** dentro NBMODES, in ricezione e trasmissione. Il modo si sceglie nel display MS. Le righe vanno in Attività di banda e in ALL.TXT col nome del modo. Il decoder di MSHV mostra già tutti i ping.
 
+**Secondo decoder FSK441 (N)**, opzionale e spento di serie: casella **2° decoder (N)** nella riga FSK441 del display MS, oppure **Impostazioni › Generale › Secondo decoder FSK441 (N), opzionale** (le due caselle sono la stessa impostazione). Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e scarta gli impulsi; le righe che trova solo lui escono con **(N)** nella colonna delle annotazioni, quelle già date da MSHV non si ripetono. Le righe (N) si mostrano e vanno nel registro, ma non fanno avanzare l'auto-sequenza e non contano come DX sentito. CPU: circa 20 ms per periodo da 30 s su un PC recente. Nel registro verboso: «FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».
+
+**No impulsi** (riga FSK441 del display MS, acceso di serie): i clic a larga banda più corti di circa 25 ms e senza i 4 toni FSK441 si scartano prima della decodifica, in MSHV e in N. Nel registro: «IMPULSO SCARTATO».
+
 ## Hot spot
 
 Sulle righe dei modi MS compaiono gli **angoli degli hot spot** A e B (azimut diretto ± δ, tabella AMS), come in MSHV.

@@ -83,6 +83,8 @@ namespace nbm
     Q_SIGNAL void fskRxChanged (int thresholdDb, bool partial);
     // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N» (solo FSK441), spento di serie
     void setFskEngineN (bool on);
+    void applyFskEngineN (bool on);   // voce 210: come un clic (emette fskEngineNChanged se cambia)
+    bool fskEngineN () const;
     void setFskNoClicks (bool on);
     Q_SIGNAL void fskEngineNChanged (bool on);
     Q_SIGNAL void fskNoClicksChanged (bool on);   // voce 210: scarto degli impulsi
@@ -195,7 +197,7 @@ namespace nbm
     QWidget * fskBox_ {nullptr};   // voce 110: soglia e parziali (solo FSK441/FSK315)
     QSpinBox * fskThreshold_ {nullptr};
     QPushButton * fskPartial_ {nullptr};
-    QPushButton * fskEngineN_ {nullptr};   // voce 210: motore N
+    QCheckBox * fskEngineN_ {nullptr};   // voce 210: motore N
     QPushButton * fskNoClicks_ {nullptr};  // voce 210: scarto degli impulsi corti a larga banda
     void updateFskBox ();
     QLabel * txLab_ {nullptr};

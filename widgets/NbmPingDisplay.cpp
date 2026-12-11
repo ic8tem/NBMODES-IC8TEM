@@ -636,17 +636,14 @@ namespace nbm
         // IC8TEM-Claude (11/12, voce 210, IC8TEM: «magari questo motore lo chiami in altro modo mettendo una lettera nelle
         // parentesi»): secondo motore FSK441 accanto a quello di MSHV; le righe trovate solo da lui portano «(N)».
         // Solo FSK441, spento di serie finche' IC8TEM non l'ha provato in aria
-        fskEngineN_ = new QPushButton {tr ("N"), fskBox_};
-        fskEngineN_->setObjectName ("nbmPingToggle");
-        fskEngineN_->setCheckable (true);
+        // 11/12, IC8TEM: «mettimi un tickbox per secondo decoder opzionale per FSK441»: casella (non piu' il pulsante
+        // «N»), stessa chiave della casella in Impostazioni › Generale (NBM/Fsk441MotoreN)
+        fskEngineN_ = new QCheckBox {tr ("2nd decoder (N)"), fskBox_};
+        fskEngineN_->setObjectName ("nbmFskEngineN");
         fskEngineN_->setChecked (false);
-        fskEngineN_->setMinimumWidth (QFontMetrics {fskEngineN_->font ()}.horizontalAdvance (fskEngineN_->text ()) + 24);
-        fskEngineN_->setToolTip (tr ("FSK441: second decoder «N» (ideas of G4KLX wstools and FSK441-PLUS) next to the MSHV one. "
-                                     "It looks for pings on the 4 tones only, with the noise of the quietest second of the period, "
-                                     "and discards wideband clicks. Lines found only by it are marked (N): they are shown and "
-                                     "logged, but do not drive the auto-sequence"));
+        fskEngineN_->setToolTip (tr ("Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
         fh->addWidget (fskEngineN_);
-        connect (fskEngineN_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
+        connect (fskEngineN_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
         // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
         // larga banda (termostato del vicino, guida RTL-SDR di M1GEO) nei due motori FSK441
         fskNoClicks_ = new QPushButton {tr ("No clicks"), fskBox_};
@@ -789,6 +786,14 @@ namespace nbm
     QSignalBlocker b {fskEngineN_};
     fskEngineN_->setChecked (on);
   }
+
+  // voce 210: dalla casella in Impostazioni: se cambia, passa per fskEngineNChanged come un clic (chiave e motore)
+  void PingDisplay::applyFskEngineN (bool on)
+  {
+    if (fskEngineN_ && fskEngineN_->isChecked () != on) fskEngineN_->setChecked (on);
+  }
+
+  bool PingDisplay::fskEngineN () const {return fskEngineN_ && fskEngineN_->isChecked ();}
 
   void PingDisplay::setFskNoClicks (bool on)
   {
