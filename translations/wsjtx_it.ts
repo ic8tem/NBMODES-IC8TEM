@@ -14938,8 +14938,20 @@ Manda a Claude il file:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
-        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation>Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sinistro su una cifra la abbassa di uno, clic destro la alza.</translation>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Frequenza di sintonia</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Frequenza in MHz (per esempio 14.074 o 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Frequenza non capita: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>

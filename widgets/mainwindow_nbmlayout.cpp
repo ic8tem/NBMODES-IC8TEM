@@ -1885,7 +1885,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->labDialFreq->installEventFilter (this);
   ui->labDialFreq->setContextMenuPolicy (Qt::PreventContextMenu);
   ui->labDialFreq->setCursor (Qt::PointingHandCursor);
-  ui->labDialFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it."));
+  ui->labDialFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency."));
   info->addWidget (ui->labDialFreq);
   // IC8TEM-Claude (5/12, B2): con una coppia crossband, sotto la frequenza (RX) la frequenza di TX
   if (!m_nbmXbandLabel)
@@ -4880,7 +4880,6 @@ double MainWindow::nbmFreqDigitWeightAt (int xInLabel) const
 bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
 {
   double const weight = nbmFreqDigitWeightAt (e->pos ().x ());
-  if (weight <= 0.0) return false;
   auto const text = ui->labDialFreq->text ();
   QChar const dp = QLocale {}.decimalPoint ();
   QString digits;
@@ -4888,8 +4887,57 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
   bool ok = false;
   double const mhz = digits.toDouble (&ok);
   if (!ok) return false;
-  qint64 const cur = qRound64 (mhz * 1e6);
-  qint64 const delta = qint64 (weight) * (e->button () == Qt::RightButton ? 1 : -1);
+  // IC8TEM-Claude (10/12, IK0NHT: «cliccando vada su ma non giù. Idealmente la cosa migliore è se fosse anche
+  // direttamente editabile»): dal tablet il clic destro non c'e'. Clic fuori dalle cifre = si scrive la frequenza.
+  if (weight <= 0.0)
+    {
+      if (e->button () != Qt::LeftButton) return false;
+      // revisione: senza separatore delle migliaia (10.368,1 in italiano diventava «10.368,100000», non rileggibile)
+      QString cur = QString::number (mhz, 'f', 6);
+      while (cur.endsWith ('0') && !cur.endsWith (".0")) cur.chop (1);
+      // a fine evento: la finestra di dialogo non parte dentro il filtro degli eventi dell'etichetta
+      QTimer::singleShot (0, this, [this, cur] {
+          bool okDlg = false;
+          QString const s = QInputDialog::getText (this, tr ("Dial frequency"),
+                                                   tr ("Frequency in MHz (e.g. 14.074 or 14,074):"),
+                                                   QLineEdit::Normal, cur, &okDlg).trimmed ();
+          if (!okDlg || s.isEmpty ()) return;
+          QString t = s;
+          t.remove (' ');
+          if (!t.contains ('.')) t.replace (',', '.');   // «14,074»; con il punto la virgola resta e il numero non vale
+          bool okNum = false;
+          double const v = t.toDouble (&okNum);
+          // revisione: «14074» (kHz scritti al posto dei MHz) mandava la radio a 14 GHz. Vale come MHz se cade in una
+          // banda della lista; se no come kHz se in kHz cade in una banda; se no solo sotto 1000 MHz (fuori banda)
+          auto const inBand = [this] (double hz) {
+              auto const b = m_config.bands ()->find (Frequency (qRound64 (hz)));
+              return !b.isEmpty () && b != Bands::oob ();
+            };
+          double hz = 0.0;
+          if (okNum && v > 0.0)
+            {
+              if (inBand (v * 1e6)) hz = v * 1e6;
+              else if (inBand (v * 1e3)) hz = v * 1e3;
+              else if (v < 1000.0) hz = v * 1e6;
+            }
+          if (hz <= 0.0)
+            {
+              showStatusMessage (tr ("Frequency not understood: %1").arg (s));
+              return;
+            }
+          // come la rotella (nbmWheelApply): la cifra scritta e' quella mostrata, corretta (transverter/Doppler)
+          qint64 const nf = qRound64 (hz) - qint64 (m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ());
+          LOG_INFO ("Frequenza: scritta a mano " << s.toStdString () << " -> " << qRound64 (hz) << " Hz (nominale " << nf << ")");
+          if (nf > 0) requestBandChange (Frequency (nf), FrequencyRequestOrigin::User);
+        });
+      return true;
+    }
+  // revisione: la cifra mostrata e' corretta (transverter/Doppler), la richiesta va fatta sulla nominale come la rotella
+  qint64 const cur = qRound64 (mhz * 1e6) - qint64 (m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ());
+  // stesso motivo: meta' alta della cifra = su, meta' bassa = giu' (anche col dito); il clic destro alza come prima
+  bool const up = e->button () == Qt::RightButton
+    || e->pos ().y () < ui->labDialFreq->contentsRect ().center ().y ();
+  qint64 const delta = qint64 (weight) * (up ? 1 : -1);
   qint64 const nf = cur + delta;
   if (nf <= 0) return true;
   LOG_INFO ("Frequenza: clic sulla cifra da " << qint64 (weight) << " Hz, " << cur << " -> " << nf);
