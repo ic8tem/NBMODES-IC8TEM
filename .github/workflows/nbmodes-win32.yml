@@ -1,0 +1,252 @@
+# NBMODES-IC8TEM - Windows 32 bit (i686) per i PC vecchi con Windows 7 a 32 bit.
+# IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+# pacchetti linux»): MSYS2 non ha piu' Qt5 ne' gfortran per mingw32, quindi si compila in incrocio su Ubuntu con
+# MXE (gcc con Fortran, Qt 5.15, runtime msvcrt.dll: niente UCRT, va su Windows 7 anche senza KB2999226).
+#   - NBMODES-IC8TEM-<ver>-windows-x86-setup.exe   installatore NSIS (stesso modello del 64 bit)
+# Due lavori: «mxe» compila MXE solo se non e' gia' nella cache (la prima volta 3-5 ore), «win32» compila Hamlib e
+# NBMODES. OmniRig: dumpcpp e' un programma Windows e non gira qui, si usano i sorgenti gia' generati in
+# packaging/win32/omnirig (NBM_OMNIRIG_PREGEN_DIR). Superldpc (AVX2) resta solo a 64 bit; -msse2 -mfpmath=sse sono
+# messi da CMakeLists.txt per MinGW a 32 bit. Parte col push sul ramo win32-pacchetti oppure a mano.
+# NON PROVATO: scritto l'11/12 senza poter lanciare la run.
+# IC8TEM-Claude (11/12, revisione della voce 290): MXE fissato a un commit (mxe_ref), compilato in due passi con
+# cache parziale (un lavoro GitHub dura al massimo 6 ore: se scade, si rilancia la run e si riparte da li'),
+# PortAudio e OpenSSL fra i pacchetti MXE, opzioni CMake per l'incrocio (traduzioni Qt, OpenSSL, windres,
+# rigctl di Hamlib, avvisi non fatali) e varianti Fortran scelte a mano.
+name: NBMODES-IC8TEM Windows 32 bit
+
+on:
+  push:
+    branches: [win32-pacchetti]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "versione mostrata dal programma (es. 1.9.0)"
+        default: "1.9.0"
+      mxe_ref:
+        description: "commit (o ramo) di MXE; cambiarlo rifa' la cache"
+        # e4e8588d (25/3/2026): l'ultimo commit di MXE con mingw-w64 13.0.0. Subito dopo (ad810f48) MXE passa a
+        # mingw-w64 14, la cui winpthreads importa api-ms-win-core-synch-l1-2-0 (WaitOnAddress, Windows 8+):
+        # e' lo stesso problema del passo «Pin winpthreads» di build-windows.yml, e controlla-win7.sh la scarta.
+        default: "e4e8588dd5be5812cb203f0b827e8d8a38a9102f"
+      fortran_variants:
+        description: "librerie Fortran (WSJT_FORTRAN_LIBRARY_VARIANTS): AUTO con gfortran diventa BOTH"
+        type: choice
+        options: [AUTO, BOTH, OPENMP_ONLY, NON_OPENMP_ONLY]
+        default: "AUTO"
+
+permissions:
+  contents: read
+
+env:
+  MXE_TARGET: i686-w64-mingw32.shared
+  # stesso valore predefinito di inputs.mxe_ref (il push non ha input)
+  MXE_REF: ${{ inputs.mxe_ref || 'e4e8588dd5be5812cb203f0b827e8d8a38a9102f' }}
+  # passo 1 di MXE: compilatore (cc = gcc con gfortran, winpthreads) e librerie senza Qt
+  MXE_PKGS_1: cc fftw boost libusb1 portaudio openssl
+  # tutti i pacchetti MXE (passo 2: Qt; make salta quelli gia' fatti). Cambiare queste righe, MXE_REF o
+  # MXE_CACHE_GEN rifa' la cache
+  MXE_PKGS: cc fftw boost libusb1 portaudio openssl qtbase qtactiveqt qtmultimedia qtserialport qtwebsockets qtsvg qttools qttranslations qtimageformats
+  MXE_CACHE_GEN: "1"
+  HAMLIB_REF: "4.7.2"          # stessa Hamlib della versione Windows 64 bit
+
+jobs:
+  mxe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - id: key
+        run: echo "key=mxe-$MXE_TARGET-$MXE_CACHE_GEN-$(echo "$MXE_REF $MXE_PKGS_1 $MXE_PKGS" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: mxe
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+      # una run precedente scaduta o fallita a meta' ha lasciato una cache parziale: si riparte da li'
+      - name: Cache parziale di MXE (se c'e')
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: mxe
+          key: ${{ steps.key.outputs.key }}-parziale
+          restore-keys: ${{ steps.key.outputs.key }}-parziale-
+      - name: Pacchetti per MXE
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake autopoint bash bison bzip2 flex g++ g++-multilib gettext git gperf \
+            intltool libc6-dev-i386 libgdk-pixbuf-2.0-dev libltdl-dev libgl-dev libpcre3-dev libssl-dev libtool-bin \
+            libxml-parser-perl lzip make openssl p7zip-full patch perl python3 python3-mako python3-packaging \
+            python-is-python3 ruby sed sqlite3 unzip wget xz-utils
+      - id: clone
+        name: Sorgenti di MXE
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          if [ -d mxe/.git ]; then
+            echo "MXE ripreso dalla cache parziale: $(cat mxe/NBM-MXE-COMMIT.txt)"
+          else
+            git clone https://github.com/mxe/mxe.git
+            git -C mxe checkout "$MXE_REF"
+            git -C mxe rev-parse HEAD > mxe/NBM-MXE-COMMIT.txt
+          fi
+      - id: passo1
+        name: MXE passo 1 (gcc, gfortran e librerie)
+        if: steps.cache.outputs.cache-hit != 'true'
+        timeout-minutes: 150
+        run: |
+          set -euo pipefail
+          make -C mxe MXE_TARGETS="$MXE_TARGET" MXE_PLUGIN_DIRS= JOBS="$(nproc)" -j2 $MXE_PKGS_1
+          # winpthreads di mingw-w64 14 importa WaitOnAddress (Windows 8+): meglio fermarsi qui che dopo ore di Qt
+          w="mxe/usr/$MXE_TARGET/bin/libwinpthread-1.dll"
+          if [ ! -f "$w" ]; then
+            echo "::warning::$w non trovata"
+          elif "mxe/usr/bin/$MXE_TARGET-objdump" -p "$w" | grep -i 'api-ms-win-core-synch-l1-2-0' >/dev/null; then
+            echo "::error::libwinpthread-1.dll di MXE $(cat mxe/NBM-MXE-COMMIT.txt) importa api-ms-win-core-synch-l1-2-0 (Windows 8+): scegliere un mxe_ref piu' vecchio"
+            exit 1
+          fi
+      - name: Pulizia per la cache parziale (passo 1)
+        if: (failure() || cancelled()) && steps.cache.outputs.cache-hit != 'true' && steps.clone.outcome == 'success'
+        run: rm -rf mxe/pkg mxe/.ccache mxe/log mxe/tmp-*
+      - name: Salva la cache parziale (passo 1, anche se fallito o scaduto)
+        if: (failure() || cancelled()) && steps.cache.outputs.cache-hit != 'true' && steps.clone.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: mxe
+          key: ${{ steps.key.outputs.key }}-parziale-${{ github.run_id }}-${{ github.run_attempt }}-1
+      - id: passo2
+        name: MXE passo 2 (Qt)
+        if: steps.cache.outputs.cache-hit != 'true'
+        timeout-minutes: 150
+        run: |
+          set -euo pipefail
+          make -C mxe MXE_TARGETS="$MXE_TARGET" MXE_PLUGIN_DIRS= JOBS="$(nproc)" -j2 $MXE_PKGS
+      # meno spazio nella cache (limite 10 GB per repository)
+      - name: Pulizia della cache
+        if: always() && steps.cache.outputs.cache-hit != 'true' && steps.passo1.outcome == 'success'
+        run: rm -rf mxe/pkg mxe/.ccache mxe/log mxe/tmp-*
+      - name: Salva la cache parziale (passo 2 fallito o scaduto)
+        if: (failure() || cancelled()) && steps.cache.outputs.cache-hit != 'true' && steps.passo1.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: mxe
+          key: ${{ steps.key.outputs.key }}-parziale-${{ github.run_id }}-${{ github.run_attempt }}-2
+      - name: Salva la cache di MXE
+        if: steps.cache.outputs.cache-hit != 'true' && steps.passo2.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: mxe
+          key: ${{ steps.key.outputs.key }}
+
+  win32:
+    needs: mxe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      NBM_VERSION: ${{ inputs.version || '1.9.0' }}
+      NBM_FORTRAN_VARIANTS: ${{ inputs.fortran_variants || 'AUTO' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/cache/restore@v4
+        with:
+          path: mxe
+          key: ${{ needs.mxe.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Pacchetti (strumenti Qt nativi, NSIS)
+        run: |
+          sudo apt-get update
+          # moc/uic/rcc/lrelease nativi per WSJT_QT_HOST_PATH (CMake/Dependencies.cmake li chiede in incrocio)
+          sudo apt-get install -y --no-install-recommends autoconf automake libtool texinfo pkg-config ninja-build \
+            nsis qtbase5-dev-tools qttools5-dev-tools qt5-qmake file
+          echo "MXE: $(cat mxe/NBM-MXE-COMMIT.txt)"
+
+      - name: Hamlib
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/mxe/usr/bin:$PATH"
+          SYSROOT="$PWD/mxe/usr/$MXE_TARGET"
+          git clone --depth 1 --branch "$HAMLIB_REF" https://github.com/Hamlib/Hamlib.git hamlib-src
+          cd hamlib-src
+          ./bootstrap
+          # dentro il sysroot MXE: la toolchain MXE cerca le librerie solo li' (CMAKE_FIND_ROOT_PATH)
+          PKG_CONFIG="$MXE_TARGET-pkg-config" ./configure --host="$MXE_TARGET" --prefix="$SYSROOT" \
+            --enable-shared --disable-static --without-cxx-binding --without-readline \
+            --without-perl-binding --without-python-binding --without-tcl-binding --without-lua-binding
+          make -j"$(nproc)"
+          make install
+
+      - name: Compilazione
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/mxe/usr/bin:$PATH"
+          S="$PWD/mxe/usr/$MXE_TARGET"
+          # _WIN32_WINNT 0x0601: niente API di Windows 8+ (controlla-win7.sh lo verifica sul pacchetto)
+          W="-D_WIN32_WINNT=0x0601 -DWINVER=0x0601"
+          # IC8TEM-Claude (11/12, revisione della voce 290): opzioni per l'incrocio, ognuna per un arresto di CMake:
+          #  - WSJT_QT_TARGET_TRANSLATIONS_DIR: CMake/CompilerFlags.cmake la esige in incrocio (FATAL_ERROR);
+          #  - WSJT_OPENSSL_RUNTIME_DIR: CMake/Install.cmake cerca libssl/libcrypto solo nei percorsi MSYS2;
+          #  - WINDRES_EXECUTABLE: CMakeLists.txt cerca «windres», MXE lo chiama <target>-windres;
+          #  - NBM_WERROR=OFF: gcc e Hamlib di MXE danno avvisi nuovi (come nei pacchetti Linux);
+          #  - RIGCTL*_EXE: CMake/Dependencies.cmake li cercherebbe sul sistema Linux, servono quelli .exe;
+          #  - WSJT_FORTRAN_LIBRARY_VARIANTS: AUTO con gfortran diventa BOTH (CMakeLists.txt), si sceglie a mano.
+          "$MXE_TARGET-cmake" -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DNBM_VERSION="$NBM_VERSION" \
+            -DWSJT_QT_HOST_PATH=/usr/lib/qt5/bin \
+            -DWSJT_QT_TARGET_TRANSLATIONS_DIR="$S/qt5/translations" \
+            -DWSJT_OPENSSL_RUNTIME_DIR="$S/bin" \
+            -DWINDRES_EXECUTABLE="$PWD/mxe/usr/bin/$MXE_TARGET-windres" \
+            -DNBM_WERROR=OFF \
+            -DRIGCTL_EXE="$S/bin/rigctl.exe" \
+            -DRIGCTLD_EXE="$S/bin/rigctld.exe" \
+            -DRIGCTLCOM_EXE="$S/bin/rigctlcom.exe" \
+            -DWSJT_FORTRAN_LIBRARY_VARIANTS="$NBM_FORTRAN_VARIANTS" \
+            -DNBM_OMNIRIG_PREGEN_DIR="$PWD/packaging/win32/omnirig" \
+            -DCMAKE_C_FLAGS="$W" \
+            -DCMAKE_CXX_FLAGS="$W -DBOOST_USE_WINAPI_VERSION=0x0601" \
+            -DCMAKE_Fortran_FLAGS="-fallow-argument-mismatch" \
+            -DCMAKE_EXE_LINKER_FLAGS="-Wl,--large-address-aware" \
+            -DWSJT_ENABLE_TESTS=OFF \
+            -DWSJT_GENERATE_DOCS=OFF \
+            -DWSJT_SKIP_MANPAGES=ON \
+            -DWSJT_BUILD_UTILS=OFF \
+            -DWSJT_SKIP_QMAP=ON \
+            -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -Wno-dev
+          cmake --build build -j"$(nproc)" -- -k 0 2>&1 | tee build.log
+
+      - name: Registro della compilazione (anche se fallisce)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-compilazione-win32
+          path: |
+            build.log
+            build/CMakeFiles/CMakeError.log
+            build/CMakeFiles/CMakeOutput.log
+          if-no-files-found: ignore
+
+      - name: Installatore NSIS (DLL, plugin Qt e controllo Windows 7 in cpack-pre-build.cmake)
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/mxe/usr/bin:$PATH"
+          export NBM_MXE_SYSROOT="$PWD/mxe/usr/$MXE_TARGET" OBJDUMP="$MXE_TARGET-objdump"
+          cd build
+          cpack -G NSIS \
+            -D CPACK_PRE_BUILD_SCRIPTS="$GITHUB_WORKSPACE/packaging/win32/cpack-pre-build.cmake" \
+            -D CPACK_PACKAGE_FILE_NAME="NBMODES-IC8TEM-$NBM_VERSION-windows-x86-setup"
+          mkdir -p ../out
+          cp NBMODES-IC8TEM-*-windows-x86-setup.exe ../out/
+          cd ../out
+          sha256sum * > SHA256-win32.txt
+          cat SHA256-win32.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nbmodes-ic8tem-windows-x86
+          path: out/*
+          if-no-files-found: error

@@ -185,13 +185,13 @@ void MainWindow::nbmAutoTestDecoders (std::function<void ()> next)
       next ();
       return;
     }
-  QString const nbmDecoder = QDir {QCoreApplication::applicationDirPath ()}.filePath (
+  // IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+  // pacchetti linux»): su macOS il decoder si chiama jt9 (CMakeLists.txt, NBM_DECODER_EXE)
+  QString nbmDecName {NBM_DECODER_EXE};
 #ifdef Q_OS_WIN
-    "nbmodes-decoder.exe"
-#else
-    "nbmodes-decoder"
+  nbmDecName += ".exe";
 #endif
-    );
+  QString const nbmDecoder = QDir {QCoreApplication::applicationDirPath ()}.filePath (nbmDecName);
   QString jtdx;
   QStringList jtdxCandidates;
   // 2/12: prima il jt9.exe accanto al JTDX scelto per l'ascolto in parallelo (es. C:/JTDX64/160-rc9/bin)

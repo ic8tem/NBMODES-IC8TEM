@@ -1089,7 +1089,12 @@ set_property (SOURCE ${all_C_and_CXXSRCS} APPEND PROPERTY OBJECT_DEPENDS ${CMAKE
 
 if (WIN32)
   # generate the OmniRig COM interface source
-  if (OMNIRIG_TYPE_LIB)
+  if (NBM_OMNIRIG_PREGEN_DIR)
+    # IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+    # pacchetti linux»): sorgenti gia' generati,
+    # niente dumpcpp ne' registro COM (vedi "AX COM servers" in CMakeLists.txt).
+    set (AXSERVERSRCS)
+  elseif (OMNIRIG_TYPE_LIB)
     # CI / headless build: type library path provided directly. Bypasses
     # COM registration which is not available in CI. Pass via
     # -DOMNIRIG_TYPE_LIB=<path-to-OmniRig.tlb>.
