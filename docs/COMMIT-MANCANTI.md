@@ -19,6 +19,40 @@ Ramo `v135-collaudo-in-aria` (da v1.7.2), **non da unire nella versione normale 
 
 **Rami pronti per la prossima versione** (non uniti, niente push):
 - `v162-jtdx-plancia` (voci 162 e 180, 11/12, bozzetto C scelto da IC8TEM): vista JTDX con W&P e DXCC… accanto a SkipTx1 (sotto le coppie se la riga non ci sta, 1024x768), niente colonna a destra (Accorda, Monitor, Bypass, 1 QSO, Risp. B4, Stop a coppie sotto Abilita TX), Vol TX verticale stretto accanto allo S-meter. Foto in `v162-shots/dopo` e, con le decodifiche del WAV FT8 di esempio, in `v162-shots/wav` (1366x768/728, 1440x900: niente righe tagliate, Tx1-Tx6 regolari). Tocca solo widgets/mainwindow_nbmlayout.cpp.
+- `v175-ft8-sync8` (voce 175 = ex 144 del piano `docs/memoria/20-commit-10dic.md`, resto della voce 1 «più decodifiche
+  deboli»; da non confondere con la Q4 «Multiple FTOL» della tabella D12, 11/12): **un solo cambio in
+  `lib/ft8/sync8.f90`**, decoder beta8 a un thread (multithread `ft8var` non toccato).
+  - **Difetto**: sync8 ordinava i bin per `red` (finestra stretta del ritardo, DT −0,58…+0,46 s) e ne guardava solo i primi
+    1000 (`MAXPRECAND`). Con più di 3125 Hz di banda (la fase tardiva lancia `nbmodes-decoder -8 -d 3` senza `-L/-H`:
+    200-4000 Hz = 1217 bin; anche una cascata larga nella decodifica principale) gli ultimi bin non si guardavano mai, e un
+    segnale con DT fuori dalla finestra stretta ha `red` basso: il suo candidato della finestra larga (`red2`) si perdeva
+    anche se forte. Con `-H 3000` la base li trovava già tutti (A 307 righe come la correzione).
+  - **Correzione**: si guardano tutti i bin; per quelli oltre il millesimo (sotto soglia nella finestra stretta, conta solo
+    `red2`) la soglia sale da 1,3 a 1,6. Sui candidati in più della passata 1 (insieme A) taglia l'81% di quelli di rumore
+    (420 → 79) e tiene 31 veri su 35. Il limite di 1000 candidati resta.
+  - **Banco** (fuori dal repository, `NBMODES-build/bench-v175`): decoder `-8 -d 3` legato a 1 core, ricollegato dagli stessi
+    oggetti con solo sync8 (o ft8b) cambiato; WAV ft8sim con verità nota (`gen.js` della voce 1): A e B (30+30, semi 7 e 11),
+    C (40, seme 23), D (30, seme 31, DT da −0,8 a +0,2 s), E (30, seme 41, del revisore), N (40 di solo rumore), S
+    (`samples/FT8/210703_133430.wav`), R (40 registrazioni dell'operatore, lette da una copia poi cancellata: solo conteggi).
+  - **Prima → dopo** (righe vere; le false sono quelle di prima, A0 B1 C1 D0 E1): A 303 → 307 (+5 −1), B 294 → 300 (+6),
+    C 421 → 431 (+10), D 323 → 327 (+4), E 302 → 309 (+7); totale **1643 → 1674 (+31, +1,9%)**; N 0 false → 0; S 21 righe
+    identiche; R 930 → 933 righe. Cascata larga (`-L 100 -H 5000`): C 409 → 430 (+21, +5%), N 0 false. Le righe in più hanno
+    tutte DT 0,55-0,79 s (in D −0,73…−0,77 s); tornano anche segnali forti persi (B −7/−12/−13 dB: forti 117 → 120/120).
+  - **CPU** (media di 2 giri intercalati, 1 core): A 46,1 → 45,8 s, B 44,5 → 44,6 s, C 61,3 → 62,0 s: **+0,4%**.
+    Cascata larga: C 68,0 → 69,3 s (+1,9%), solo rumore 40,9 → 41,9 s (+2,4%).
+  - **Diagnosi**: dei segnali decodificabili persi (−18…−22 dB) il 90-95% aveva già un candidato sync8 vicino (A 71 su 75,
+    B 79 su 86, C 95 su 106): li perde ft8b, non la ricerca. Tetto «oracolo» (candidati veri iniettati in testa): A +11,
+    B +13, C +19. Quelli senza candidato (A 4, B 10, C 11, da −7 a −22 dB) avevano tutti DT tra +0,52 e +0,79 s.
+  - **Provate e scartate**: tutti i bin con soglia 1,3 (+2 righe in più, ma CPU +5% di serie e +8,5…+15% con la cascata
+    larga); soglia 1,5 (come 1,6, CPU un po' più alta); finestra stretta spostata di +2 passi (A +1, B +4, C +7, ma sulle
+    registrazioni perde 3 righe, una a −15 dB con DT −0,6 s); finestra allargata a −13…+17 (+22, ma 1 falsa AP nuova) o
+    −13…+15 (+15, perde un −11 dB a DT 0,76 s); DT del candidato corretto di −0,04 s (A −1, B +1); DT interpolato (A −2);
+    DT e frequenza interpolati (B +6 ma 1 falsa nuova); ft8b con frequenza interpolata (A −5, 1 falsa); ft8b con 2 prove a
+    ±0,25 Hz (A +1, B +5, C −1: rumore).
+  - **Revisione avversaria** (agente): nessun difetto Fortran (`indx` fino a NH1, `candidate0` protetto da `k`; i chiamanti
+    della deriva ±200 Hz e di SuperFox 500-2500 Hz hanno meno di 1000 bin, quindi invariati); guadagno vero; ha segnalato il
+    costo CPU della versione senza soglia (+5-13%), da qui la soglia 1,6.
+  - **Da fare da IC8TEM**: collaudo in aria e sul PC vecchio (fase tardiva: righe in più con DT alto, tempo invariato).
 - `v116-wae-ih9` (voce 116 = voce 35, da rel172): WAE con IH9/IG9 (African Italy) e IT9 (Sicily) sul cty.dat vero del programma. `AD1CCty` era gia' giusto; corretto «Info nominativo», che con le entita' WAE accese scriveva «Italy — nuovo» per IH9 in 20 m con l'Italia gia' lavorata in 20 m (nome DXCC, «nuovo» WAE): ora una sola scelta, `LogBook::entity_view()`. Ricercati/DXpedition accettano anche il nome WAE fra virgolette. Prova `test_nbm_wae_ih9` 6/6 (log finto, WAE spente e accese: colori DXCC/DXCCBand, avviso ATNO/nuovo sulla banda che resta DXCC, Info nominativo; controprova: senza la correzione fallisce), test_ad1c_cty 81/81, test_nbm_dxcc_alert 13/13, test_nbm_callinfo 11/11. Non provato a vista (exe non compilato, solo le prove a -j 1); ctest completo non lanciato.
 - `v113-rotella` (voce 113 = voce 32 V6, da rel172) COMPLETA 10/12, non unita: filtro unico sull applicazione `widgets/NbmWheelGuard` (installato in main.cpp): caselle numeriche e tendine cambiano con la rotella solo dopo un clic o col Tab; senza fuoco la rotella passa al genitore e fa scorrere la pagina. Waterfall, spettro, liste, QRG e Vol RX/TX non toccati. nbmodes.exe compilato in `wsjtx-build-v113`. QtTest `test_nbm_wheel_guard` 11/11 (eventi spontanei come il mouse vero; «senzaGuardia» vede il difetto) e `test_configuration_dialog_layout` con la nuova `wheelEventsScrollThePageWithAppGuard` (filtro del programma + vecchia FieldWheelGuard insieme). ctest completo -j1: 965/969 al primo giro (scadute per carico q65sim_usage, configuration_radio, mapsim_usage; TCI characterization instabile nota), 4/4 verdi al secondo. Foto in --test-mode (normale e compatta) a posto in `v113-shots`. MANCA: prova col mouse vero di IC8TEM (caselle Tx/Rx, F Tol, Watchdog, tendine; Impostazioni; waterfall). Memoria: `memoria/voce-113-rotella.md`.
 - `v115-applica-5` (voce 115 = resto della voce 22, 10/12, **completa, non unita**): «Applica» 4 su 5. Causa trovata: «14074» senza unità diventava un canale a 14 GHz, fuori dalla banda dell'SDR e saltato in silenzio; ora i numeri che letti in kHz cadono in una banda HF, 6 m, 4 m, 2 m o 70 cm sono kHz (10100-10150 = 30 m). SDR solo per la banda larga: il centro va dove stanno tutti i canali. I canali fuori banda si dicono in un riquadro rosso nella finestra (quale canale, quale banda riceve l'SDR) e nel registro. Compilata in `wsjtx-build-v115`; test_nbm_wide_modes 15/15; ctest 968: 963 al primo giro, le 5 scadute per carico (echocallsim/echosim/fst4sim_usage, wsjtx_operating_band, configuration_radio) verdi rilanciate. Foto in `--test-mode` con SDR finto (`NBM_WIDE_BAND_DEMO`): `NBMODES-build/v115-shots`. Non provata con un SDR vero. Memoria: `memoria/voce-115-applica-5.md`.

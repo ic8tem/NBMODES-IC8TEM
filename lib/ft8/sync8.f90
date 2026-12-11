@@ -117,10 +117,22 @@ subroutine sync8(dd,npts,nfa,nfb,syncmin,nfqso,maxcand,candidate,ncand,sbase)
   if(ibase2.gt.nh1) ibase2=nh1
   base2=red2(ibase2)
   red2=red2/base2
-  do i=1,min(MAXPRECAND,iz)
+! IC8TEM-Claude (11/12, voce 175 «segnali FT8 deboli persi in sync8»): prima si guardavano solo i primi
+! MAXPRECAND=1000 bin, ordinati per red (finestra stretta del ritardo, DT da -0,58 a +0,46 s). Oltre 3125 Hz
+! di banda (la fase tardiva lancia nbmodes-decoder -8 -d 3 senza -L/-H: 200-4000 Hz = 1217 bin; anche una
+! cascata larga) gli ultimi bin non venivano mai esaminati, e un segnale con DT fuori dalla finestra stretta
+! ha red basso: il suo candidato della finestra larga (red2) si perdeva anche se forte. Banco ft8sim
+! (bench-v175): persi segnali da -7 a -22 dB con DT 0,55-0,79 s (o -0,73..-0,77 s); con -H 3000 la base li
+! trovava gia' tutti. Ora si guardano tutti i bin; per quelli oltre il millesimo (red sotto il 40o percentile,
+! conta solo red2) la soglia sale a 1,6, che taglia ~80% dei candidati di rumore e tiene ~90% di quelli
+! veri (senza: +6-18% di candidati a ft8b). Il limite di 1000 candidati (k) resta.
+! Misure in docs/COMMIT-MANCANTI.md, voce 175.
+  do i=1,iz
      n=ia + indx(iz+1-i) - 1
+     smin=syncmin
+     if(i.gt.MAXPRECAND) smin=max(syncmin,1.6)
      if(k.ge.MAXPRECAND) exit
-     if( (red(n).ge.syncmin) .and. (.not.isnan(red(n))) ) then 
+     if( (red(n).ge.smin) .and. (.not.isnan(red(n))) ) then
         k=k+1
         candidate0(1,k)=n*df
         candidate0(2,k)=(jpeak(n)-0.5)*tstep
@@ -128,7 +140,7 @@ subroutine sync8(dd,npts,nfa,nfb,syncmin,nfqso,maxcand,candidate,ncand,sbase)
      endif
      if(abs(jpeak2(n)-jpeak(n)).eq.0) cycle 
      if(k.ge.MAXPRECAND) exit
-     if( (red2(n).ge.syncmin) .and. (.not.isnan(red2(n))) ) then
+     if( (red2(n).ge.smin) .and. (.not.isnan(red2(n))) ) then
         k=k+1
         candidate0(1,k)=n*df
         candidate0(2,k)=(jpeak2(n)-0.5)*tstep
