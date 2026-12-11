@@ -136,6 +136,109 @@ private slots:
     QVERIFY (!hold (1, t + 8 * P + 1000));
   }
 
+  // IC8TEM-Claude (11/12, revisione 1.9.0): DX a slot multipli (Multi Answer di MSHV): l'SMSG «A RR73; B <DX> -nn»
+  // non mette in pausa (prima la riga di chiusura faceva risultare il DX occupato proprio con A)
+  void busyMultiSlotSmsg ()
+  {
+    using namespace nbm::jtdxseq;
+    BusyState s;
+    qint64 t = 1000000;
+    auto hold = [&] (qint64 now) {return holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", now, T);};
+    noteBusy (s, "K1AA RR73; W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t, "120000");
+    QVERIFY (!hold (t + 1000));
+    QVERIFY (multiSlot (s, t + 1000, T));
+    noteBusy (s, "K1AA RR73; W9BB <K1ABC> -12", "K1ABC", "IC8TEM", baseOf, t + 2 * P, "120030");   // con le < >
+    QVERIFY (!hold (t + 2 * P + 1000));
+    // periodo dopo con una riga sola: e' sempre un DX a slot, niente pausa per kMultiSlotPeriods periodi
+    noteBusy (s, "W9BB K1ABC R-05", "K1ABC", "IC8TEM", baseOf, t + 4 * P, "120100");
+    QVERIFY (!hold (t + 4 * P + 1000));
+    // senza periodo (chiave sconosciuta) l'SMSG basta lo stesso
+    BusyState u;
+    noteBusy (u, "K1AA RR73; W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t);
+    QVERIFY (!holdTx (u, true, "K1ABC", 1, true, true, false, false, "FT8", t + 1000, T));
+    // passati kMultiSlotPeriods periodi senza segni di slot multipli la pausa torna
+    qint64 const later = t + 2 * P + kMultiSlotPeriods * P + 1000;
+    noteBusy (s, "W9BB K1ABC -10", "K1ABC", "IC8TEM", baseOf, later, "120500");
+    QVERIFY (hold (later + 1000));
+  }
+
+  // due righe del DX a stazioni diverse nello stesso periodo, in tutti e due gli ordini
+  void busyMultiSlotSamePeriod ()
+  {
+    using namespace nbm::jtdxseq;
+    qint64 t = 1000000;
+    {
+      BusyState s;   // prima la chiusura, poi il rapporto all'altro
+      noteBusy (s, "K1AA K1ABC RR73", "K1ABC", "IC8TEM", baseOf, t, "120000");
+      noteBusy (s, "W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t + 200, "120000");
+      QVERIFY (!holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 1000, T));
+      QVERIFY (multiSlot (s, t + 1000, T));
+      noteBusy (s, "W7CC K1ABC -08", "K1ABC", "IC8TEM", baseOf, t + 2 * P, "120030");
+      QVERIFY (!holdTx (s, true, "K1ABC", 2, true, true, false, false, "FT8", t + 2 * P + 1000, T));
+    }
+    {
+      BusyState s;   // prima il rapporto all'altro (pausa), poi la chiusura: niente pausa
+      noteBusy (s, "W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t, "120000");
+      QVERIFY (holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 100, T));
+      noteBusy (s, "K1AA K1ABC RR73", "K1ABC", "IC8TEM", baseOf, t + 200, "120000");
+      QVERIFY (!holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 1000, T));
+      QVERIFY (multiSlot (s, t + 1000, T));
+    }
+    {
+      BusyState s;   // due rapporti a stazioni diverse
+      noteBusy (s, "W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t, "120000");
+      noteBusy (s, "K1AA K1ABC -07", "K1ABC", "IC8TEM", baseOf, t + 200, "120000");
+      QVERIFY (!holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 1000, T));
+    }
+    {
+      BusyState s;   // la stessa riga due volte (normale e tardiva): un solo destinatario, pausa
+      noteBusy (s, "W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t, "120000");
+      noteBusy (s, "W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t + 3000, "120000");
+      QVERIFY (holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 4000, T));
+      QVERIFY (!multiSlot (s, t + 4000, T));
+    }
+    {
+      BusyState s;   // periodi diversi: QSO uno alla volta, la pausa resta
+      noteBusy (s, "K1AA K1ABC RR73", "K1ABC", "IC8TEM", baseOf, t, "120000");
+      noteBusy (s, "W9BB K1ABC -12", "K1ABC", "IC8TEM", baseOf, t + 2 * P, "120030");
+      QVERIFY (holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 2 * P + 1000, T));
+    }
+  }
+
+  // una riga tardiva di un periodo gia' superato non riaccende «DX occupato» dopo il suo RR73
+  void busyStaleLateLine ()
+  {
+    using namespace nbm::jtdxseq;
+    BusyState s;
+    qint64 t = 1000000;
+    noteBusy (s, "W9BB K1ABC -10", "K1ABC", "IC8TEM", baseOf, t, "120000");
+    QVERIFY (holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 1000, T));
+    noteBusy (s, "W9BB K1ABC RR73", "K1ABC", "IC8TEM", baseOf, t + 2 * P, "120030");
+    QVERIFY (!holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 2 * P + 1000, T));
+    noteBusy (s, "Y1YY K1ABC -10", "K1ABC", "IC8TEM", baseOf, t + 2 * P + 3000, "120000");   // tardiva di N-2
+    QVERIFY (!holdTx (s, true, "K1ABC", 1, true, true, false, false, "FT8", t + 3 * P, T));
+    QVERIFY (!multiSlot (s, t + 3 * P, T));   // non conta neanche come secondo destinatario
+    // a cavallo della mezzanotte
+    QVERIFY (periodOlder (periodSeconds ("235945"), periodSeconds ("000000")));
+    QVERIFY (!periodOlder (periodSeconds ("000000"), periodSeconds ("235945")));
+    QVERIFY (!periodOlder (periodSeconds ("120000"), periodSeconds ("120000")));
+    QVERIFY (!periodOlder (periodSeconds ("abc"), periodSeconds ("120000")));
+    QCOMPARE (periodSeconds ("1200"), 12 * 3600);
+  }
+
+  // voce 250: gli RR73 (Tx4, anche quelli in piu' della voce 237) senza il DX decodificato non fermano la TX
+  void notDecodedSkipsRr73 ()
+  {
+    using namespace nbm::jtdxseq;
+    HeardContext c;
+    c.maxPeriods = 2; c.txEnabled = true; c.autoSeq = true; c.mode = "FT8"; c.ntx = 4; c.dx = "K1ABC";
+    HeardState s;
+    qint64 t = 1000000;
+    QString const tx {"K1ABC IC8TEM RR73"};
+    for (int i = 0; i < 6; ++i) QVERIFY (!onTxStartHeard (c, tx, t + i * 2 * P, T, s));
+    QCOMPARE (s.missed, 0);
+  }
+
   void directedCq ()
   {
     using nbm::jtdxseq::directedCqNotForMe;

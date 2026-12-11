@@ -79,7 +79,16 @@ void MainWindow::nbmWantedComplete ()
     {
       qint64 const periodMs = qint64 (trp * 1000.0);
       qint64 const tryPeriod = (now + periodMs / 2) / periodMs;
-      if (tryPeriod != st.tryPeriod) {st.tryPeriod = tryPeriod; ++st.tries;}
+      if (tryPeriod != st.tryPeriod)
+        {
+          st.tryPeriod = tryPeriod;
+          // IC8TEM-Claude (11/12, revisione 1.9.0): un periodo di TX in pausa per la voce 251 (il ricercato lavorava
+          // un'altra stazione) non e' un tentativo: conta solo la TX partita davvero
+          if (nbmTxHeldByDxBusy (now))
+            LOG_INFO ("RICERCATI auto: " << st.target.toStdString () << " lavora un'altra stazione, TX in pausa: il periodo non conta come tentativo (voce 251)");
+          else
+            ++st.tries;
+        }
     }
 
   // IC8TEM-Claude (9/12, voce 89): i CQ del periodo si classificano (cty, log, WPX, LotW) solo se servono al passo 3:

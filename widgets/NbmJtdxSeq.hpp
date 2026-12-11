@@ -78,6 +78,9 @@ namespace nbm
     {
       return c.maxPeriods > 0 && c.txEnabled && c.autoSeq && !c.tune && !c.multiAnswer && !c.specialOperation
         && !c.callArmCalling && !c.dx.isEmpty () && c.ntx != 6
+        // IC8TEM-Claude (11/12, revisione 1.9.0): non al Tx4 (RR73), come la voce 85: il QSO e' gia' chiuso da parte mia
+        // e gli RR73 in piu' della voce 237 hanno il loro limite; contarli fermava la TX come watchdog e bloccava la Caccia
+        && c.ntx != 4
         && (c.mode == QLatin1String ("FT8") || c.mode == QLatin1String ("FT4") || c.mode == QLatin1String ("FT2"))
         && !txMessage.simplified ().startsWith (QLatin1String ("CQ "));
     }
@@ -118,26 +121,88 @@ namespace nbm
     }
 
     // ---- voce 251: pausa se il DX lavora un altro -------------------------------------------------------------------
+    // IC8TEM-Claude (11/12, revisione 1.9.0): un DX a slot multipli (Multi Answer di MSHV: SMSG «A RR73; B <DX> -nn»,
+    // oppure righe a due stazioni diverse nello stesso periodo) lavora sempre qualcuno: con la sola ultima riga la TX
+    // restava in pausa quasi sempre. Per questi DX la pausa non vale per kMultiSlotPeriods periodi dall'ultima prova.
+    constexpr int kMultiSlotPeriods {9};
+
+    // chiave del periodo «hhmmss» (o «hhmm») -> secondi del giorno; -1 se non si capisce
+    inline int periodSeconds (QString const& key)
+    {
+      auto const k = key.trimmed ();
+      if (k.size () != 6 && k.size () != 4) return -1;
+      for (auto const ch : k) if (!ch.isDigit ()) return -1;
+      int const hh = k.left (2).toInt ();
+      int const mm = k.mid (2, 2).toInt ();
+      int const ss = k.size () == 6 ? k.mid (4, 2).toInt () : 0;
+      if (hh > 23 || mm > 59 || ss > 59) return -1;
+      return hh * 3600 + mm * 60 + ss;
+    }
+
+    // true = il periodo a e' piu' vecchio di b (a cavallo della mezzanotte vale la distanza piu' corta)
+    inline bool periodOlder (int a, int b)
+    {
+      if (a < 0 || b < 0) return false;
+      int const d = (b - a + 86400) % 86400;
+      return d > 0 && d < 43200;
+    }
+
     struct BusyState
     {
       QString dx;
       QString other;               // con chi sta lavorando
       qint64 sinceMs {0};          // ultima riga del DX verso l'altro
+      QString trackDx;             // DX a cui si riferiscono i campi qui sotto
+      int period {-1};             // periodo (secondi del giorno) dell'ultima riga del DX
+      QStringList periodTo;        // a chi ha scritto il DX in quel periodo (anche RR73/73)
+      qint64 multiSinceMs {0};     // ultima volta che il DX si e' visto lavorare a slot multipli
       void clear () {dx.clear (); other.clear (); sinceMs = 0;}
+      void reset () {clear (); trackDx.clear (); period = -1; periodTo.clear (); multiSinceMs = 0;}
     };
 
-    // ogni riga decodificata: aggiorna lo stato «il DX sta lavorando un altro»
-    inline void noteBusy (BusyState & s, QString const& message, QString const& dxBase, QString const& myBase,
-                          BaseOf baseOf, qint64 nowMs)
+    // DX a slot multipli visto da meno di kMultiSlotPeriods periodi
+    inline bool multiSlot (BusyState const& s, qint64 nowMs, double trPeriod)
     {
-      if (dxBase.isEmpty ()) {s.clear (); return;}
-      if (s.dx != dxBase) s.clear ();
+      return s.multiSinceMs > 0 && nowMs - s.multiSinceMs < qint64 (1000.0 * kMultiSlotPeriods * trPeriod);
+    }
+
+    // ogni riga decodificata: aggiorna lo stato «il DX sta lavorando un altro». periodKey: decodedtext.string ().left (6)
+    // (vuota = non si sa: niente confronto fra periodi)
+    inline void noteBusy (BusyState & s, QString const& message, QString const& dxBase, QString const& myBase,
+                          BaseOf baseOf, qint64 nowMs, QString const& periodKey = {})
+    {
+      if (dxBase.isEmpty ()) {s.reset (); return;}
+      if (s.trackDx != dxBase) {s.reset (); s.trackDx = dxBase;}
       auto const w = message.simplified ().split (' ', Qt::SkipEmptyParts);
       if (w.size () < 2) return;
       auto const from = sender (message);
       if (from.isEmpty () || baseOf (from) != dxBase) return;
+      // IC8TEM-Claude (11/12, revisione 1.9.0): una riga tardiva (MSHV, Decodium su PC lento) di un periodo gia'
+      // superato non deve riaccendere «DX occupato» dopo l'RR73 sentito nel periodo dopo
+      int const period = periodSeconds (periodKey);
+      if (periodOlder (period, s.period)) return;
+      if (period >= 0 && period != s.period) {s.period = period; s.periodTo.clear ();}
       if (w[0] == QLatin1String ("CQ") || w[0] == QLatin1String ("QRZ")) {s.clear (); return;}   // e' di nuovo libero
+      // SMSG «A RR73; B <DX> -nn»: chiude con A e lavora B nello stesso messaggio, e' un DX a slot multipli
+      if (w[1] == QLatin1String ("RR73;") && w.size () >= 4)
+        {
+          s.multiSinceMs = nowMs;
+          s.clear ();
+          return;
+        }
       auto const to = baseOf (bare (w[0]));
+      // due destinatari diversi nello stesso periodo (in qualunque ordine, anche una chiusura RR73/73): slot multipli
+      // (le righe doppie, per esempio normale e tardiva, hanno lo stesso destinatario; «<...>» non si conta)
+      if (period >= 0 && to.size () >= 3 && !to.contains ('.'))
+        {
+          if (!s.periodTo.contains (to)) s.periodTo << to;
+          if (s.periodTo.size () >= 2)
+            {
+              s.multiSinceMs = nowMs;
+              s.clear ();
+              return;
+            }
+        }
       if (to == myBase) {s.clear (); return;}                                                    // risponde a me
       auto const& last = w.back ();
       bool const end = last == QLatin1String ("RR73") || last == QLatin1String ("73");
@@ -156,6 +221,7 @@ namespace nbm
       if (mode != QLatin1String ("FT8") && mode != QLatin1String ("FT4") && mode != QLatin1String ("FT2")) return false;
       if (ntx != 1 && ntx != 2) return false;   // solo mentre lo chiamo; dal Tx3 in poi il QSO con me e' avviato
       if (s.dx.isEmpty () || s.dx != dxBase) return false;
+      if (multiSlot (s, nowMs, trPeriod)) return false;   // revisione 1.9.0: DX a slot multipli, nessuna pausa
       // non lo sento lavorare l'altro da 4 periodi: riprendo (QSO finito senza che lo sentissi chiudere)
       return nowMs - s.sinceMs < qint64 (4000.0 * trPeriod);
     }

@@ -2363,8 +2363,14 @@ private:
   nbm::jtdxseq::HeardState m_nbmDxHeard;
   nbm::jtdxseq::BusyState m_nbmDxBusy;
   qint64 m_nbmDxBusyLoggedMs {0};
-  void nbmJtdxSeqNoteDecode (QString const& message);
-  bool nbmDirectedCqNotForMe (QString const& message);
+  // IC8TEM-Claude (11/12, revisione 1.9.0): un periodo di TX saltato per la voce 251 non e' una chiamata (Caccia,
+  // Ricercati, timer del W&P): ultima partenza vera della TX, ultima pausa e periodo dell'ultima pausa
+  qint64 m_nbmLastTxStartMs {0};
+  qint64 m_nbmDxBusyHeldMs {0};
+  qint64 m_nbmDxBusyHeldPeriod {-1};
+  bool nbmTxHeldByDxBusy (qint64 nowMs) const;
+  void nbmJtdxSeqNoteDecode (QString const& message, QString const& periodKey);
+  bool nbmDirectedCqNotForMe (QString const& message, bool log = true);
 
   static constexpr QsoProgress CALLING {QsoProgress::Calling};
   static constexpr QsoProgress REPLYING {QsoProgress::Replying};

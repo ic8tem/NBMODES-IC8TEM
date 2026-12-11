@@ -15710,7 +15710,12 @@ void MainWindow::nbmHuntComplete ()
   if (!m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget && !callingCq)
     {
       bool const newPeriod = tryPeriod != huntTryPeriod;
-      if (newPeriod) {huntTryPeriod = tryPeriod; ++m_nbmHuntTries;}
+      // IC8TEM-Claude (11/12, revisione 1.9.0): il periodo in cui la TX e' rimasta in pausa perche' il DX lavorava
+      // un'altra stazione (voce 251) non e' una chiamata: prima il bersaglio si lasciava dopo 1-2 TX vere
+      bool const heldByDxBusy = newPeriod && nbmTxHeldByDxBusy (now);
+      if (newPeriod) {huntTryPeriod = tryPeriod; if (!heldByDxBusy) ++m_nbmHuntTries;}
+      if (heldByDxBusy)
+        LOG_INFO ("CACCIA: " << m_nbmHuntTarget.toStdString () << " lavora un'altra stazione, TX in pausa: il periodo non conta come chiamata (voce 251)");
       int maxTries = m_nbmHunt.pounce ? 8 : 3;
       // 1/12 (registro del mattino: il watchdog fermava la TX prima del cambio di bersaglio): le chiamate a vuoto
       // finiscono un periodo prima del watchdog, cosi' la Caccia passa al prossimo invece di fermarsi
@@ -15765,6 +15770,14 @@ void MainWindow::nbmHuntComplete ()
         {
           bool const callsMe = !d.message ().startsWith (QStringLiteral ("CQ "));
           if (callsMe ? !answerCallers : !answerCq) continue;
+          // IC8TEM-Claude (11/12, revisione 1.9.0): voce 251 «CQ direzionali solo se per me» anche per la Caccia (prima
+          // chiamava «CQ NA K1ABC FN42» dall'Europa); qui e non in nbmHuntCollect, una riga di registro ogni 5 minuti
+          if (!callsMe && m_logBook.countries () && nbmDirectedCqNotForMe (d.message (), false))
+            {
+              if (huntLogDue (QStringLiteral ("dircq|") + d.message ().simplified ()))
+                LOG_INFO ("CACCIA: \"" << d.message ().simplified ().toStdString () << "\" e' un CQ direzionale non per me: non lo chiamo (voce 251)");
+              continue;
+            }
           auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
           if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) continue;
           // IC8TEM-Claude (4/12, revisione): un bersaglio appena lasciato non si richiama per 10 minuti

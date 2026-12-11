@@ -4638,7 +4638,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
       if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
       if (lateForMyQso) nbmRepeatNoteDecode (decodedtext.message ());   // risposta del DX: ripetizioni da capo
-      nbmJtdxSeqNoteDecode (decodedtext.message ());   // voci 250-251: anche le righe tardive dicono che il DX e' vivo
+      // voci 250-251: anche le righe tardive dicono che il DX e' vivo; revisione 1.9.0: con la chiave del periodo, cosi'
+      // una riga di un periodo gia' superato non riaccende «DX occupato» (vedi nbm::jtdxseq::noteBusy)
+      nbmJtdxSeqNoteDecode (decodedtext.message (), decodedtext.string ().left (6));
       // IC8TEM-Claude (4/12, IC8TEM: «ok», passare alla MA quello che trova la fase tardiva). La riga del periodo che la
       // MA ha appena elaborato vale in pieno; 6/12 (IC8TEM: «le decodifiche lente puoi inserirle in coda sempre»): quella
       // di un periodo gia' superato (fonte lenta) va solo in coda, senza cambiare il periodo della MA (prima si scartava)
@@ -5068,21 +5070,36 @@ void MainWindow::nbmRepeatNoteDecode (QString const& message)
 }
 
 // IC8TEM-Claude (11/12, voci 250-251): ogni riga decodificata (normale o tardiva) aggiorna «DX vivo» e «DX occupato»
-void MainWindow::nbmJtdxSeqNoteDecode (QString const& message)
+void MainWindow::nbmJtdxSeqNoteDecode (QString const& message, QString const& periodKey)
 {
   auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
   auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
   qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
   nbm::jtdxseq::noteDecode (m_nbmDxHeard, message, dx, +baseOf, nowMs);
   bool const wasBusy = !m_nbmDxBusy.dx.isEmpty ();
-  nbm::jtdxseq::noteBusy (m_nbmDxBusy, message, dx, Radio::base_callsign (m_config.my_callsign ()), +baseOf, nowMs);
-  if (wasBusy && m_nbmDxBusy.dx.isEmpty () && m_auto && (m_ntx == 1 || m_ntx == 2)
-      && m_settings->value ("NBM/HoldWhenDxBusy", true).toBool () && !m_nbmMaOn)
+  bool const wasMulti = nbm::jtdxseq::multiSlot (m_nbmDxBusy, nowMs, m_TRperiod);
+  nbm::jtdxseq::noteBusy (m_nbmDxBusy, message, dx, Radio::base_callsign (m_config.my_callsign ()), +baseOf, nowMs,
+                          periodKey);
+  // IC8TEM-Claude (11/12, revisione 1.9.0): pausa spenta di serie per la prima release ufficiale (NBM/HoldWhenDxBusy)
+  bool const holdOn = m_auto && (m_ntx == 1 || m_ntx == 2) && !m_nbmMaOn
+    && m_settings->value ("NBM/HoldWhenDxBusy", false).toBool ();
+  if (holdOn && !wasMulti && nbm::jtdxseq::multiSlot (m_nbmDxBusy, nowMs, m_TRperiod))
+    LOG_INFO ("TX: " << dx.toStdString () << " lavora a slot multipli (\"" << message.simplified ().toStdString ()
+              << "\"): niente pausa per " << nbm::jtdxseq::kMultiSlotPeriods << " periodi (voce 251)");
+  else if (holdOn && wasBusy && m_nbmDxBusy.dx.isEmpty ())
     LOG_INFO ("TX: " << dx.toStdString () << " ha finito con l'altra stazione o mi ha risposto: riprendo (voce 251)");
 }
 
+// IC8TEM-Claude (11/12, revisione 1.9.0): l'ultimo periodo di TX e' stato saltato dalla pausa della voce 251 (pausa
+// negli ultimi due periodi e nessuna TX partita dopo): Caccia e Ricercati non lo contano come chiamata
+bool MainWindow::nbmTxHeldByDxBusy (qint64 nowMs) const
+{
+  return m_nbmDxBusyHeldMs > 0 && m_nbmDxBusyHeldMs > m_nbmLastTxStartMs
+    && nowMs - m_nbmDxBusyHeldMs < qint64 (2000.0 * (m_TRperiod > 0 ? m_TRperiod : 15.0));
+}
+
 // IC8TEM-Claude (11/12, voce 251, JTDX StrictDirectionalCQ): CQ direzionale non per me? (NBM/StrictDirectedCq, acceso)
-bool MainWindow::nbmDirectedCqNotForMe (QString const& message)
+bool MainWindow::nbmDirectedCqNotForMe (QString const& message, bool log)
 {
   if (!m_settings->value ("NBM/StrictDirectedCq", true).toBool ()) return false;
   auto const w = message.simplified ().split (' ', Qt::SkipEmptyParts);
@@ -5095,7 +5112,7 @@ bool MainWindow::nbmDirectedCqNotForMe (QString const& message)
   auto const from = nbm::jtdxseq::sender (message);
   QString const his = from.isEmpty () ? QString {} : known (cty.lookup (from).continent);
   bool const skip = nbm::jtdxseq::directedCqNotForMe (message, mine, his);
-  if (skip) LOG_INFO ("W&P: \"" << message.simplified ().toStdString () << "\" e' un CQ direzionale non per me ("
+  if (skip && log) LOG_INFO ("W&P: \"" << message.simplified ().toStdString () << "\" e' un CQ direzionale non per me ("
                       << mine.toStdString () << "): non rispondo (voce 251)");
   return skip;
 }
@@ -9295,7 +9312,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       bool const bDisplayRight = routingDecision.displayRight;
       bool const for_us = routingDecision.forUs;
       nbmRepeatNoteDecode (decodedtext.message ());   // il DX mi ha risposto: le ripetizioni ripartono da capo
-      nbmJtdxSeqNoteDecode (decodedtext.message ());  // voci 250-251: il DX e' vivo? sta lavorando un altro?
+      nbmJtdxSeqNoteDecode (decodedtext.message (), decodedtext.string ().left (6));  // voci 250-251: il DX e' vivo? sta lavorando un altro?
 
       // Reply also to averaged messages that are only displayed in the right window
       if(m_bCallingCQ && !m_bAutoReply && for_us && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
@@ -9705,16 +9722,33 @@ void MainWindow::guiUpdate()
   if(m_tune) m_bTxTime=true;                 //"Tune" takes precedence
   // IC8TEM-Claude (11/12, voce 251, IC8TEM: «da 250 a 255», JTDX rc4 «Halt/Resume TX»): mentre chiamo il DX (Tx1/Tx2)
   // e lui sta lavorando un'altra stazione, questo periodo non trasmetto; Abilita TX resta acceso e riprendo quando lui
-  // chiude (RR73/73/CQ) o dopo 4 periodi senza sentirlo con l'altro. Acceso di serie (NBM/HoldWhenDxBusy).
-  if (!m_tune && g_iptt == 0 && m_bTxTime && m_auto)
+  // chiude (RR73/73/CQ) o dopo 4 periodi senza sentirlo con l'altro. Revisione 1.9.0: spento di serie per la prima
+  // release ufficiale (NBM/HoldWhenDxBusy); non nel periodo in cui la TX e' gia' partita (l'ha finita, non e' una pausa).
+  qint64 const nbmHoldNowMs = QDateTime::currentMSecsSinceEpoch ();
+  if (!m_tune && g_iptt == 0 && m_bTxTime && m_auto
+      && nbmHoldNowMs - m_nbmLastTxStartMs > qint64 (1000.0 * m_TRperiod))
     {
-      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+      qint64 const nowMs = nbmHoldNowMs;
       bool const autoSeqOn = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
-      if (nbm::jtdxseq::holdTx (m_nbmDxBusy, m_settings->value ("NBM/HoldWhenDxBusy", true).toBool (),
+      if (nbm::jtdxseq::holdTx (m_nbmDxBusy, m_settings->value ("NBM/HoldWhenDxBusy", false).toBool (),
                                 Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ()), m_ntx, m_auto,
                                 autoSeqOn, m_nbmMaOn, SpecOp::NONE != m_specOp, m_mode, nowMs, m_TRperiod))
         {
           m_bTxTime = false;
+          m_nbmDxBusyHeldMs = nowMs;
+          // revisione 1.9.0: una volta per periodo saltato, il timer del W&P Pounce (stopWCTimer) si allunga di un
+          // giro di TX (due periodi), cosi' il periodo in pausa non gli toglie una chiamata vera
+          qint64 const heldPeriod = nowMs / qMax (qint64 {1}, qint64 (1000.0 * m_TRperiod));
+          if (heldPeriod != m_nbmDxBusyHeldPeriod)
+            {
+              m_nbmDxBusyHeldPeriod = heldPeriod;
+              if (stopWCTimer.isActive () && m_waitCallTimeoutOwner == WaitCallTimeoutOwner::Pounce)
+                {
+                  stopWCTimer.start (stopWCTimer.remainingTime () + int (2000.0 * m_TRperiod));
+                  LOG_INFO ("W&P: periodo in pausa (voce 251), il tempo di attesa si allunga di "
+                            << int (2.0 * m_TRperiod) << " s");
+                }
+            }
           if (nowMs - m_nbmDxBusyLoggedMs > qint64 (1000.0 * m_TRperiod))
             {
               m_nbmDxBusyLoggedMs = nowMs;
@@ -10334,6 +10368,7 @@ void MainWindow::guiUpdate()
   }
 
   if (g_iptt == 1 && m_iptt0 == 0) {
+    m_nbmLastTxStartMs = QDateTime::currentMSecsSinceEpoch ();   // IC8TEM-Claude (11/12, revisione 1.9.0): TX partita davvero
     auto const& current_message = QString::fromLatin1 (msgsent);
     // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): l'auto-sequenza FT8/FT4/FT2 che
     // ripete lo stesso messaggio senza risposta per N volte torna al CQ (NBM/AutoSeqRepeats, 0 = mai). Solo con
