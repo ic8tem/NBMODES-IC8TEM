@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // bits.hpp — popcount / count-trailing-zeros portabili (gcc, clang, MSVC).
 // Serve perche' il resto del progetto e' header-only e deve compilare anche
 // dentro DECODIUM, che su Windows puo' essere costruito con MSVC.

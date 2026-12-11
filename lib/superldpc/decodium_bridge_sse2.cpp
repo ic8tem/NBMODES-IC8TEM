@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // decodium_bridge_sse2.cpp — backend superldpc per CPU x86-64 senza AVX.
 //
 // Stesso sorgente del backend AVX2 (decodium_bridge.cpp), compilato per la CPU

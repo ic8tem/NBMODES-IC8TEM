@@ -419,6 +419,171 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Programma per i modi digitali a banda stretta del radioamatore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Marca della build: commit %1, ramo %2, %3, build %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>Basato su WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>versione modificata da IC8TEM dal 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Non e&apos; il WSJT-X ufficiale: i problemi vanno segnalati a IC8TEM, non al WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; e&apos; un marchio del WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>Protocolli FT8 e FT4: Steve Franke, K9AN, Bill Somerville, G4WJS, e Joe Taylor, K1JT (QEX, luglio/agosto 2020).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Codice e idee presi da altri programmi, con i loro autori e licenze</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA e team JTDX, GPLv3: decoder FT8 multithread (ft8var), colori, filtri e regole dell&apos;auto-sequenza.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Traduzioni dell&apos;interfaccia (fr, pt, pt-BR, sv, tr, et, hr, lv e parte delle altre) dai traduttori di JTDX 2.2.160-rc9, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (cartella mshv/): modi meteor scatter JTMS, FSK441, FSK315, ISCAT, JT6M, display MS, noise blanker, decoder FT8/FT4 dei canali SDR, idea e limiti del Multi Answer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass; with assistance of Claude (Anthropic), SSE2 version, releases by Salvatore Raccampo, 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (passaggio LDPC in piu&apos;; con assistenza di Claude (Anthropic), versione SSE2, rilasci di Salvatore Raccampo, 9H1SR) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
+        <translation>Adattamento a NBMODES (scelta AVX2/SSE2, innesto nel decoder multithread, controllo AP, minima modifica per compilare): IC8TEM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
+        <translation>Tabelle LDPC verificate su ft8_lib di Karlis Goba, YL3JG (MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algoritmo e routine DSP del recupero del drift FT8/FT4; grazie a IZ6NNH anche per la condivisione di idee.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE e collaboratori, GPLv3: idee della Caccia W&amp;amp;P+ (Pounce, coda di priorita&apos;, Auto CQ, Auto Answer, Auto Call Next), riscritte per NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Port di Manoj Kumar R, VU2CPL (mshv-macos-port e jtdx-vu, GPLv3): funzioni di base e idee.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (I/Q dell&apos;IC-7610) &amp;mdash; Christoph Berg, DF7CB, MIT: protocollo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Protocollo di rete Icom come documentato da wfview (W6EL, M0VSE e collaboratori, GPLv3) e kappanhang (HA2NON, MIT); nessun codice copiato.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>Strumenti contro il rumore MSK144 (MSHV-IC8TEM): blanker a predizione lineare portato da alt_noise_blanking() del firmware UHSDR di Michael Wild, DL2FW (GPLv3); blanker d&apos;impulsi dall&apos;idea del NB2 di WDSP (Warren Pratt, NR0V, GPLv2 o successiva).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Idee riscritte senza copiare codice: noise blanker dell&apos;SDR nello spirito di Linrad (Leif Asbrink, SM5BSZ); somma dei ping deboli FSK441 da FSK441-PLUS (GW4WND, MIT); regole di invio a Club Log da Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Librerie, dati e servizi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 o successiva; FFTW &amp;mdash; M. Frigo e S. G. Johnson, GPLv2 o successiva; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (immagini CC BY 4.0); caratteri Inter &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; traduzioni di Qt (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and 64-bit ExtIO controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO a 64 bit comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Dati: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT e state_data.bin &amp;mdash; JTDX; locatori &amp;mdash; G7VRD; utenti LoTW &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Servizi in rete (usati, non inclusi): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X e altri DX cluster, chat ON4KST, LoTW (ARRL), eQSL, dati degli aerei da airplanes.live e OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>Lavoro di IC8TEM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Tutto il resto e&apos; di IC8TEM (codice scritto con l&apos;aiuto di Claude, Anthropic): fra l&apos;altro Multi Answer a slot simultanei, fase tardiva, Caccia W&amp;amp;P+, viste e disposizioni, filtri, TCI, temi, ricezione da SDR, FT8 Activity, Hound automatico, aggancio. Nel sorgente le parti di IC8TEM sono segnate NBMODES-IC8TEM o IC8TEM; l&apos;elenco file per file e&apos; in docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Grazie ai beta tester</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM e WSJT-X sono distribuiti con la licenza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License versione 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>

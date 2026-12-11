@@ -12,6 +12,7 @@
 
 #include "mainwindow.h"
 #include "NbmWaitPounce.hpp"
+#include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
@@ -5107,6 +5108,19 @@ void MainWindow::nbmApplyTooltips ()
             // voce 80: NBM_GRAB_ASTRO=<file.png> salva anche la finestra Astro (Doppler, Own Echo, Tx Shift)
             if (m_astroWidget && qEnvironmentVariableIsSet ("NBM_GRAB_ASTRO") && m_astroWidget->isVisible ())
               m_astroWidget->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASTRO"));
+            // IC8TEM-Claude (10/12, voce 155): NBM_GRAB_ABOUT=<file.png> salva anche la finestra Informazioni (Crediti)
+            // com'e' sullo schermo e, in <file>-testo.png, tutto il testo (anche la parte da scorrere)
+            if (qEnvironmentVariableIsSet ("NBM_GRAB_ABOUT"))
+              {
+                CAboutDlg about {this};
+                about.show ();
+                QCoreApplication::processEvents ();
+                auto const aboutFile = qEnvironmentVariable ("NBM_GRAB_ABOUT");
+                about.grab ().save (aboutFile);
+                if (auto * label = about.findChild<QLabel *> (QStringLiteral ("labelTxt")))
+                  label->grab ().save (QString {aboutFile}.replace (QStringLiteral (".png"), QStringLiteral ("-testo.png")));
+                LOG_INFO ("Prova NBM_GRAB: finestra Informazioni " << about.width () << "x" << about.height ());
+              }
             // voce 100: NBM_GRAB_ASIDE=<file.png> salva anche la finestra separata delle schede
             if (m_nbmMock && m_nbmMock->asideWindow && qEnvironmentVariableIsSet ("NBM_GRAB_ASIDE") && m_nbmMock->asideWindow->isVisible ())
               m_nbmMock->asideWindow->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASIDE"));

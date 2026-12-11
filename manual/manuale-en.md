@@ -585,13 +585,18 @@ The full list is in **Help › Keyboard shortcuts** and **Help › Special mouse
 
 NBMODES-IC8TEM is free software (GPL-3.0) by **IC8TEM**, based on:
 
-- **WSJT-X** by K1JT, K9AN, G4WJS and the WSJT team;
-- **JTDX** (colors, filters, auto-sequence, translations);
-- **MSHV** by LZ2HV (Multi Answer, meteor scatter modes, FT8/FT4 decoders);
-- **Decodium** (third decoder of the late phase);
-- **WSJT-Z** and its forks (Hunt W&P+);
-- **VU2CPL** (ideas for the common base);
-- **MadModem** by IZ6NNH (drift recovery).
+- **WSJT-X 3.3.0-beta8** by K1JT, K9AN, G4WJS and the WSJT Development Group (GPLv3); FT8 and FT4 protocols by K9AN, G4WJS and K1JT (QEX, July/August 2020);
+- **JTDX** by UA3DJY, ES1JA and the JTDX team (GPLv3): multithreaded FT8 decoder, colors, filters, auto-sequence, translations;
+- **MSHV** by LZ2HV (GPLv3, folder `mshv/`): meteor scatter modes, FT8/FT4 decoder of the SDR channels, Multi Answer idea and limits;
+- **Decodium 4.0** by IU8LMC (GPLv3): superldpc and third decoder of the late phase;
+- **MadModem** by IZ6NNH (GPLv3): drift recovery;
+- **WSJT-Z** by SQ9FVE and its forks (GPLv3): ideas of the Hunt W&P+, rewritten;
+- **VU2CPL** (mshv-macos-port and jtdx-vu, GPLv3): ideas for the common base;
+- **ic7610ftdi** by DF7CB (MIT): IC-7610 I/Q;
+- **FSK441-PLUS** by GW4WND and **Club Log Universal Listener** by IK2JUB (MIT): ideas rewritten (items 150 and 152);
+- libraries and data: Qt, Hamlib, FFTW, Boost, QCustomPlot, QDarkStyleSheet, Inter fonts, cty.dat (AD1C), CALL3.TXT, G7VRD locators.
+
+Everything else is the work of **IC8TEM** (written with the help of Claude, Anthropic): Multi Answer with simultaneous slots, late phase, Hunt W&P+, views, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming and much more. The full file-by-file list, with licences, is in `docs/PROVENIENZA.md` of the source.
 
 Special thanks to the **beta testers**:
 

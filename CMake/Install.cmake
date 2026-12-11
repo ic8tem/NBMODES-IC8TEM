@@ -114,6 +114,21 @@ install (FILES
   #COMPONENT runtime
   )
 
+# IC8TEM-Claude (10/12, voce 155, IC8TEM: «riconoscere tutti i pezzi di altri software presi»): le licenze che devono
+# accompagnare cio' che e' dentro l'eseguibile (caratteri Inter: SIL OFL 1.1; QDarkStyleSheet: MIT, immagini CC BY 4.0) e l'elenco
+# della provenienza di ogni pezzo. Prima i caratteri Inter e il tema QDarkStyleSheet erano dentro nbmodes.exe senza
+# il testo della loro licenza.
+install (FILES
+  fonts/LICENSE-Inter.txt
+  docs/PROVENIENZA.md
+  DESTINATION ${CMAKE_INSTALL_DOCDIR}
+  )
+install (FILES
+  contrib/QDarkStyleSheet/LICENSE.md
+  DESTINATION ${CMAKE_INSTALL_DOCDIR}
+  RENAME LICENSE-QDarkStyleSheet.md
+  )
+
 install (FILES
   ${WSJTX_DATA_FILES}
   DESTINATION ${WSJT_DATA_DESTINATION}

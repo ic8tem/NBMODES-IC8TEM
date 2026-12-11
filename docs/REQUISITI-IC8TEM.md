@@ -999,3 +999,11 @@ Brevi, FATTE il 10/12 sera (voci 146 e 148, rami `v146-jt6m-rapporti` e `v148-jt
 - cambio a meta' QSO fra JT6M e un altro modo MS: se il rapporto non e' ancora partito, i ping del modo prima si azzerano (scale diverse); FSK441 <-> MSK144 li tiene (voce 148).
 - IC8TEM: «ma possiamo correggere il salvataggio dei wave a 5sec?»: i WAV «solo i ping» passano da 2 s (0,5 prima + 1,5 dopo la decodifica) a 5 s (1 + 4), e al bordo del periodo la finestra si sposta per restare di 5 s; i 53 WAV JT6M del 10/12 21:27-21:33 erano da 2,01 s e decoder6m ne vuole almeno 3,9 (voce 148).
 Prova: test_nbm_fsk441_seq (reportJt6m, jt6mLevel), test_nbm_ping_wav; banco offline nbm_ms_ndecode con NBM_NORM=1; a vista NBM_TEST_GUI=1 NBM_FSK441_DEMO=IV3KKW NBM_FSK441_DEMO_MODE=JT6M.
+Brevi, FATTE il 10/12 sera (voce 155, ramo `v155-provenienza`), IC8TEM: «riconoscere tutti i pezzi di altri software presi, di modo che tutto quello che ho prodotto sia riconoscibile»:
+- nuovo `docs/PROVENIENZA.md` (installato anche con il programma): ogni pezzo preso da altri con file, origine, autore, licenza e modifiche di IC8TEM; idee riprese e riscritte; librerie, dati e servizi; elenco delle funzioni originali di IC8TEM; compatibilita' delle licenze con la GPLv3; dubbi; confronto con le condizioni QEX 2020 sui nomi FT8/FT4 (nessun comportamento cambiato);
+- finestra Informazioni: Crediti riscritti in tr (contesto CAboutDlg, traduzione in wsjtx_it.ts), aggiunti Inter, QDarkStyleSheet, ALLCALL7, WDSP, Linrad, wfview, kappanhang, GW4WND, IK2JUB, servizi in rete; testo in un'area che scorre (al massimo l'85% dello schermo);
+- manuale italiano e inglese (md e html; i PDF non rifatti: pandoc non c'e' su questo PC) e README aggiornati;
+- riga di provenienza in testa ai file presi che non l'avevano (intestazioni di MSHV, superldpc di Decodium, shim macOS, boost_14, hvmsknoise.h), `lib/ft8var/ORIGINE.txt`;
+- installati con il programma anche `LICENSE-Inter.txt` (OFL 1.1) e `LICENSE-QDarkStyleSheet.md` (MIT): prima erano dentro l'eseguibile senza licenza;
+- licenze di MadModem, Decodium e WSJT-Z verificate sui loro repository: GPL-3.0.
+Prova (11/12): compilazione riuscita; finestra Informazioni fotografata in --test-mode con NBM_GRAB_ABOUT (testo in italiano, a capo, scorrevole, alta l'85% dello schermo al massimo).

@@ -1,3 +1,5 @@
+// Provenienza: adattamento di MSHV per macOS, probabilmente dal port mshv-macos-port di Manoj Kumar R VU2CPL
+// (GPLv3), arrivato con i sorgenti di MSHV (da confermare). Vedi docs/PROVENIENZA.md (voce 155, 10/12/2026).
 /* MSHV macOS C99 complex shim
  *
  * On macOS / libc++, <complex.h> only pulls in the C++ <complex> template

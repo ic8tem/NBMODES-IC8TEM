@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // plausible.hpp — il messaggio da 77 bit ha senso?
 //
 // PERCHE'. Il solo test che decide se un candidato dell'OSD e' valido e' la

@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // ft2_decoder.hpp — l'unico header che serve includere per usare superldpc.
 //
 // Incapsula la catena completa: min-sum SIMD (AVX2 o NEON) su un batch di

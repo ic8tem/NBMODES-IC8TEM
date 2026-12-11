@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // minsum_sse2.hpp — stadio 1 con intrinsics SSE2, per le CPU x86-64 senza AVX2.
 //
 // Stesso algoritmo di MinSumV3 AVX2 (minsum_avx2.hpp) e di MinSumV2, con 8

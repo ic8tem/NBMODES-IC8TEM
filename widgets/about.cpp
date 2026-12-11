@@ -1,6 +1,11 @@
 #include "about.h"
 
 #include <QCoreApplication>
+#include <QFrame>
+#include <QGuiApplication>
+#include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QString>
 
 #include "revision_utils.hpp"
@@ -8,69 +13,134 @@
 
 #include "ui_about.h"
 
+// IC8TEM-Claude (10/12, voce 155, IC8TEM: «riconoscere tutti i pezzi di altri software presi, di modo che tutto quello
+// che ho prodotto sia riconoscibile»): Crediti riscritti. Ogni pezzo preso da altri ha autore, programma e licenza;
+// cio' che e' di IC8TEM e' detto a parte. Elenco completo, file per file: docs/PROVENIENZA.md.
+// Testi in inglese con tr (contesto CAboutDlg: la classe non ha Q_OBJECT, quindi QCoreApplication::translate) e
+// traduzione italiana in translations/wsjtx_it.ts; prima erano solo in italiano. Il testo e' diventato lungo:
+// ora sta in un'area che scorre, alta al massimo l'85% dello schermo (PC vecchi a 768 righe).
 CAboutDlg::CAboutDlg(QWidget *parent) :
   QDialog(parent),
   ui(new Ui::CAboutDlg)
 {
   ui->setupUi(this);
 
-  ui->labelTxt->setText ("<h2>" + QString {"NBMODES-IC8TEM v"
-                                             + QCoreApplication::applicationVersion ()
-                                             + " " + display_revision ()}.simplified () + "</h2>"
+  // l'etichetta va dentro un'area che scorre
+  auto * scroll = new QScrollArea {this};
+  scroll->setWidgetResizable (true);
+  scroll->setFrameShape (QFrame::NoFrame);
+  scroll->setHorizontalScrollBarPolicy (Qt::ScrollBarAlwaysOff);
+  ui->horizontalLayout_2->removeWidget (ui->labelTxt);
+  scroll->setWidget (ui->labelTxt);
+  ui->horizontalLayout_2->addWidget (scroll);
+  // tutta l'altezza al testo: senza, lo spaziatore verticale del .ui se ne prendeva meta' (foto della prova 11/12)
+  ui->verticalLayout->setStretch (0, 1);
+  ui->verticalLayout->removeItem (ui->verticalSpacer);
+  delete ui->verticalSpacer;
 
-    "Programma per i modi digitali a banda stretta del radioamatore.<br />"
-    "&copy; 2026 Costantino Cerrotta, IC8TEM &mdash; GPLv3<br /><br />"
-    "Marca della build: commit " NBM_BUILD_SHORT ", ramo " NBM_BUILD_BRANCH ", " NBM_BUILD_DATE ", build " NBM_BUILD_KIND
+  QString const br {"<br />"};
+  QString text = "<h2>" + QString {"NBMODES-IC8TEM v"
+                                     + QCoreApplication::applicationVersion ()
+                                     + " " + display_revision ()}.simplified () + "</h2>"
+    + QCoreApplication::translate ("CAboutDlg", "Narrow-band digital mode program for radio amateurs.") + br
+    + "&copy; 2026 Costantino Cerrotta, IC8TEM &mdash; GPLv3" + br + br
+    + QCoreApplication::translate ("CAboutDlg", "Build: commit %1, branch %2, %3, build %4")
+        .arg (QStringLiteral (NBM_BUILD_SHORT), QStringLiteral (NBM_BUILD_BRANCH), QStringLiteral (NBM_BUILD_DATE),
+              QStringLiteral (NBM_BUILD_KIND))
     + QString {NBM_BUILD_CI_RUN[0] ? QStringLiteral (", CI #%1").arg (NBM_BUILD_CI_RUN) : QString {}}
-    + "<br /><br />"
+    + br + br
 
-    "<b>Basato su WSJT-X 3.3.0-beta8</b> &mdash; versione modificata da IC8TEM dal 26/11/2026.<br />"
-    "Non e' il WSJT-X ufficiale: i problemi vanno segnalati a IC8TEM, non al WSJT Development Team.<br />"
-    "WSJT-X&trade; e' un marchio del WSJT Development Team.<br /><br />"
-    "WSJT-X&trade; &copy; 2001-2026 by Joe Taylor, K1JT, Bill Somerville, G4WJS, <br />"
-    "Steve Franke, K9AN, Nico Palermo, IV3NWV, <br />"
-    "Uwe Risse, DG2YCB, Brian Moran, N9ADG, <br />"
-    "Roger Rehr, W3SZ, John Nelson, G4KLA, <br />"
-    "Charlie Suckling, DL3WDG, Terrell Deppe, KJ5HST,<br />"
-    "and David Christle, KD0BTO; contributions from AC6SL, AE4JY,<br />"
-    "DF2ET, DJ0OT, DL3WDG, EA4AC, G4KLA, IW3RAB, JA7UDE,<br />"
-    "K3WYC, KA1GT, KA6MAL, KA9Q, KB1ZMX, KD6EKQ, KG4IYS, KI7MT,<br />"
-    "KK1D, ND0B, PY1ZRJ, PY2SDR, VE1SKY, VK3ACF, VK4BDJ,<br />"
-    "VK7MO, VR2UPU, W3DJS, W4TI, W4TV, and W9MDB.<br /><br />"
-    "<b>Altri codici e idee, con i loro autori</b><br />"
-    "JTDX (decoder FT8 multithread ft8var) &mdash; UA3DJY, ES1JA e team JTDX, GPLv3<br />"
-    "Traduzioni dell'interfaccia (fr, pt, pt-BR, sv, tr, et, hr, lv e parte delle altre) dai traduttori di JTDX 2.2.160-rc9, GPLv3<br />"
-    "<b>Decoder LDPC(174,91)</b><br />"
-    "Codice LDPC e CRC-14 del protocollo FT8: Steve Franke, K9AN, e Joe Taylor, K1JT (QEX);<br />"
-    "decoder BP e OSD di WSJT-X (K9AN, K1JT) e varianti JTDX (UA3DJY);<br />"
-    "superldpc (passaggio LDPC in piu') &mdash; scritto da Martino Merola, IU8LMC, per Decodium 4.0 Core Shannon,<br />"
-    "con assistenza di Claude (Anthropic); revisioni del 17/11/2026 e versione SSE2; integrazione e rilasci<br />"
-    "di Salvatore Raccampo, 9H1SR (elisir80); tabelle verificate su ft8_lib di Karlis Goba, YL3JG (MIT).<br />"
-    "Adattamento a NBMODES (scelta AVX2/SSE2, innesto nel decoder multithread, controllo AP): IC8TEM. GPLv3<br />"
-    "Fase tardiva FT8/FT4: programma jt9 di Decodium 4.0 Core Shannon (commit 94c6f44) &mdash; Martino Merola, IU8LMC,<br />"
-    "GPLv3, eseguito a parte nella cartella decodium (Qt6, Windows 10 o successivo); minima modifica per compilarlo: IC8TEM<br />"
-    "MSHV &mdash; LZ2HV, GPLv3; MSHV-IC8TEM &mdash; IC8TEM, GPLv3<br />"
-    "MadModem (algoritmo e routine DSP della correzione del drift) &mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3;<br />"
-    "grazie a IZ6NNH anche per la condivisione di idee<br />"
-    "Funzioni di base e idee riprese dai port di Manoj Kumar R, VU2CPL "
-    "(mshv-macos-port e jtdx-vu, GPLv3)<br />"
-    "Hamlib &mdash; The Hamlib Group, LGPL 2.1 o successiva<br />"
-    "ic7610ftdi (I/Q dell'IC-7610) &mdash; Christoph Berg, DF7CB, MIT<br />"
-    "SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO a 64 bit comandati da NBMODES-IC8TEM;<br />"
-    "gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso.<br />"
-    "API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.<br />"
-    "Locatori: G7VRD; CALL3: WSJT-X Improved (DG2YCB), W7GJ, JTDX<br /><br />"
+    + "<b>" + QCoreApplication::translate ("CAboutDlg", "Based on WSJT-X 3.3.0-beta8") + "</b> &mdash; "
+    + QCoreApplication::translate ("CAboutDlg", "version modified by IC8TEM since 26/11/2026.") + br
+    + QCoreApplication::translate ("CAboutDlg", "It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.") + br
+    + QCoreApplication::translate ("CAboutDlg", "WSJT-X&trade; is a trademark of the WSJT Development Team.") + br + br
+    + "WSJT-X&trade; &copy; 2001-2026 by Joe Taylor, K1JT, Bill Somerville, G4WJS, <br />"
+      "Steve Franke, K9AN, Nico Palermo, IV3NWV, <br />"
+      "Uwe Risse, DG2YCB, Brian Moran, N9ADG, <br />"
+      "Roger Rehr, W3SZ, John Nelson, G4KLA, <br />"
+      "Charlie Suckling, DL3WDG, Terrell Deppe, KJ5HST,<br />"
+      "and David Christle, KD0BTO; contributions from AC6SL, AE4JY,<br />"
+      "DF2ET, DJ0OT, DL3WDG, EA4AC, G4KLA, IW3RAB, JA7UDE,<br />"
+      "K3WYC, KA1GT, KA6MAL, KA9Q, KB1ZMX, KD6EKQ, KG4IYS, KI7MT,<br />"
+      "KK1D, ND0B, PY1ZRJ, PY2SDR, VE1SKY, VK3ACF, VK4BDJ,<br />"
+      "VK7MO, VR2UPU, W3DJS, W4TI, W4TV, and W9MDB." + br
+    + QCoreApplication::translate ("CAboutDlg", "FT8 and FT4 protocols: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).")
+    + br + br
+
+    // pezzi presi da altri programmi: autore, programma, licenza, cosa ha fatto IC8TEM
+    + "<b>" + QCoreApplication::translate ("CAboutDlg", "Code and ideas from other programs, with their authors and licences") + "</b>" + br
+    + QCoreApplication::translate ("CAboutDlg", "JTDX &mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var),"
+         " colours, filters and auto-sequencing rules.") + br
+    + QCoreApplication::translate ("CAboutDlg", "Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9"
+         " translators, GPLv3.") + br
+    + QCoreApplication::translate ("CAboutDlg", "MSHV &mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT,"
+         " JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.") + br
+    + QCoreApplication::translate ("CAboutDlg", "MSHV-IC8TEM &mdash; IC8TEM, GPLv3.") + br
+    + QCoreApplication::translate ("CAboutDlg", "Decodium 4.0 Core Shannon &mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass; with assistance"
+         " of Claude (Anthropic), SSE2 version, releases by Salvatore Raccampo, 9H1SR) and the jt9 program of the late"
+         " FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).") + br
+    + QCoreApplication::translate ("CAboutDlg", "Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.")
+    + br
+    + QCoreApplication::translate ("CAboutDlg", "LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).") + br
+    + QCoreApplication::translate ("CAboutDlg", "MadModem &mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift"
+         " recovery; thanks to IZ6NNH also for sharing ideas.") + br
+    + QCoreApplication::translate ("CAboutDlg", "WSJT-Z &mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;P+ Hunt (Pounce, priority queue, Auto CQ,"
+         " Auto Answer, Auto Call Next), rewritten for NBMODES.") + br
+    + QCoreApplication::translate ("CAboutDlg", "Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.") + br
+    + QCoreApplication::translate ("CAboutDlg", "ic7610ftdi (IC-7610 I/Q) &mdash; Christoph Berg, DF7CB, MIT: protocol.") + br
+    + QCoreApplication::translate ("CAboutDlg", "Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang"
+         " (HA2NON, MIT); no code copied.") + br
+    + QCoreApplication::translate ("CAboutDlg", "MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR"
+         " firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).")
+    + br
+    + QCoreApplication::translate ("CAboutDlg", "Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from"
+         " FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).") + br + br
+
+    + "<b>" + QCoreApplication::translate ("CAboutDlg", "Libraries, data and services") + "</b>" + br
+    + QCoreApplication::translate ("CAboutDlg", "Qt &mdash; The Qt Company, LGPLv3; Hamlib &mdash; The Hamlib Group, LGPL 2.1 or later;"
+         " FFTW &mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &mdash; Boost Software License 1.0;"
+         " QCustomPlot &mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &mdash; Colin Duquesnoy, MIT (images CC BY 4.0);"
+         " Inter fonts &mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.") + br
+    + QCoreApplication::translate ("CAboutDlg", "SDR: SDRplay, IC-7610, TCI I/Q and 64-bit ExtIO controlled by NBMODES-IC8TEM; the other SDRs through"
+         " SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs"
+         " are not included: they are installed from their makers.") + br
+    + QCoreApplication::translate ("CAboutDlg", "Data: cty.dat &mdash; AD1C; CALL3.TXT &mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and"
+         " state_data.bin &mdash; JTDX; grid locators &mdash; G7VRD;"
+         " LoTW users &mdash; ARRL.") + br
+    + QCoreApplication::translate ("CAboutDlg", "Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster"
+         " and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.") + br + br
+
+    // cio' che e' di IC8TEM
+    + "<b>" + QCoreApplication::translate ("CAboutDlg", "Work of IC8TEM") + "</b>" + br
+    + QCoreApplication::translate ("CAboutDlg", "Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer"
+         " with simultaneous slots, late phase, W&amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception,"
+         " FT8 Activity, automatic Hound, call arming. In the source, IC8TEM's parts are marked NBMODES-IC8TEM or"
+         " IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.") + br + br
+
     // IC8TEM-Claude (6/12, IC8TEM: «nei ringraziamenti i beta tester ik0nht pierluigi, iz7nlj fabio, iu2slb davide»)
-    "<b>Grazie ai beta tester</b><br />"
-    "Pierluigi, IK0NHT &mdash; Fabio, IZ7NLJ &mdash; Davide, IU2SLB<br />"
-    "e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.<br /><br />"
-    "NBMODES-IC8TEM e WSJT-X sono distribuiti con la licenza<br />"
-    "GNU General Public License versione 3 (GPL) <br /><br />"
-    "<a href=" TO_STRING__ (PROJECT_HOMEPAGE) ">"
-    "<img src=\":/icon_128x128.png\" /></a>"
-    "<a href=\"https://www.gnu.org/licenses/gpl-3.0.txt\">"
-    "<img src=\":/gpl-v3-logo.svg\" height=\"80\" /><br />"
-    "https://www.gnu.org/licenses/gpl-3.0.txt</a>");
+    + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
+    + "Pierluigi, IK0NHT &mdash; Fabio, IZ7NLJ &mdash; Davide, IU2SLB" + br
+    + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
+    + QCoreApplication::translate ("CAboutDlg", "NBMODES-IC8TEM and WSJT-X are distributed under the") + br
+    + QCoreApplication::translate ("CAboutDlg", "GNU General Public License version 3 (GPL)") + br + br
+    + "<a href=" TO_STRING__ (PROJECT_HOMEPAGE) ">"
+      "<img src=\":/icon_128x128.png\" /></a>"
+      "<a href=\"https://www.gnu.org/licenses/gpl-3.0.txt\">"
+      "<img src=\":/gpl-v3-logo.svg\" height=\"80\" /><br />"
+      "https://www.gnu.org/licenses/gpl-3.0.txt</a>";
+  ui->labelTxt->setText (text);
+
+  // larghezza fissa con a capo automatico (le righe dei Crediti sono lunghe: senza a capo la finestra sarebbe larga
+  // migliaia di pixel); altezza quella del testo, ma al massimo l'85% dello schermo
+  int const textW = 640;
+  ui->labelTxt->setWordWrap (true);
+  ui->labelTxt->setFixedWidth (textW);
+  scroll->setMinimumWidth (textW + scroll->verticalScrollBar ()->sizeHint ().width () + 8);
+  int maxH = 700;
+  if (auto const * scr = parent && parent->screen () ? parent->screen () : QGuiApplication::primaryScreen ())
+    maxH = int (scr->availableGeometry ().height () * 0.85);
+  int const wantH = ui->labelTxt->heightForWidth (textW) + 90;
+  resize (sizeHint ().width (), qMin (wantH, maxH));
 }
 
 CAboutDlg::~CAboutDlg()

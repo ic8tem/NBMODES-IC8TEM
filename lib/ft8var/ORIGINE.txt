@@ -1,0 +1,9 @@
+lib/ft8var — decoder FT8 multithread di JTDX (Igor Chernikov UA3DJY, Arvo Jarve ES1JA e team JTDX), GPLv3.
+Era gia' in WSJT-X 3.3.0-beta8, la base di NBMODES-IC8TEM (i file non hanno un'intestazione propria; solo
+lib/jt65_mod6.f90 nomina UA3DJY). Fonte di JTDX: https://sourceforge.net/projects/jtdx/
+
+Aggiunte di NBMODES-IC8TEM (IC8TEM, GPLv3):
+- nbm_apchk.f90: controllo di coerenza delle decodifiche AP;
+- ft8bvar.f90 e ft8_decodevar.f90: innesto del passaggio superldpc di Decodium (vedi lib/superldpc/ORIGINE.txt).
+
+Elenco completo della provenienza: docs/PROVENIENZA.md (voce 155, 10/12/2026).
