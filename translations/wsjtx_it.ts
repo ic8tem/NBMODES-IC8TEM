@@ -15144,8 +15144,44 @@ Manda a Claude il file:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
-        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation>Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sinistro su una cifra la abbassa di uno, clic destro la alza.</translation>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Frequenza di sintonia</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Frequenza in MHz (per esempio 14.074 o 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Frequenza non capita: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>l'opzione «Doppio clic sul nominativo: abilita il TX» è spenta (Impostazioni › Generale)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>non prevista per questo messaggio</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>Accorda è acceso</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>il modo della radio non è ancora pronto</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>rifiutata (limiti di banda o radio)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Doppio clic su %1: Abilita TX non attivata, %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>

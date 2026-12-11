@@ -1897,7 +1897,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->labDialFreq->installEventFilter (this);
   ui->labDialFreq->setContextMenuPolicy (Qt::PreventContextMenu);
   ui->labDialFreq->setCursor (Qt::PointingHandCursor);
-  ui->labDialFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it."));
+  ui->labDialFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency."));
   info->addWidget (ui->labDialFreq);
   // IC8TEM-Claude (5/12, B2): con una coppia crossband, sotto la frequenza (RX) la frequenza di TX
   if (!m_nbmXbandLabel)
@@ -1928,8 +1928,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * bigClock = new QLabel {qso};
     bigClock->setObjectName ("nbmBigClock");
     bigClock->setAlignment (Qt::AlignCenter);
+    // IC8TEM-Claude (11/12, IK0NHT: «Il font della frequenza, dell'orario e del tx 00/30 sono inutilmente grandi»):
+    // 24 -> 18 pt (come la barra compatta), TX 15/45 13 -> 11 pt: la riga in alto ruba meno altezza alle decodifiche
     bigClock->setStyleSheet (QStringLiteral ("QLabel#nbmBigClock {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
-                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 1px 10px;}"));
+                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 1px 10px;}"));
     auto * txBox = new QLabel {qso};
     txBox->setObjectName ("nbmTxBox");
     txBox->setAlignment (Qt::AlignCenter);
@@ -1943,7 +1945,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     {
       QFont f {QStringLiteral ("Courier New")};
       f.setStyleHint (QFont::Monospace);
-      f.setPointSize (24);
+      f.setPointSize (18);   // 11/12 IK0NHT: come il foglio di stile qui sopra
       f.setBold (true);
       bigClock->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (QStringLiteral ("00:00:00")) + 26);
     }
@@ -2029,7 +2031,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (bigClock->text () != t) bigClock->setText (t);
         auto const txt = nbmTxSecsText ();
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-        auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 4px 10px;}")
+        auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 11pt; font-weight: 700; padding: 2px 8px;}")
             .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
         if (txBox->text () != txt) txBox->setText (txt);
         if (txBox->styleSheet () != css) txBox->setStyleSheet (css);
@@ -2842,12 +2844,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
     auto * decodeHead = new QHBoxLayout;
-    auto * decodeTitle = label (tr ("Decode"), "nbmCardTitle", c);
+    // IC8TEM-Claude (10/12, IK0NHT: «lascerei in quello di sx i filtri (e forse il menù lo puoi chiamare filtri)»,
+    // «di label decodifica ce ne sono 4 ... decisamente troppi»): la scheda si chiama Filtri; NB2, recupero del drift,
+    // AP storico e Profondita' erano doppioni di «Decodifica ▾» e del menu Decodifica. Restano qui in un contenitore
+    // nascosto perche' sono loro a tenere l'impostazione: il menu e la tendina li comandano con findChild e toggle.
+    auto * decodeTitle = label (tr ("Filters"), "nbmCardTitle", c);
     decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
     l->addLayout (decodeHead);
     QCheckBox * nbBox {nullptr};
     QCheckBox * driftBox {nullptr};
+    auto * dup = new QWidget {c};
+    auto * dl = new QVBoxLayout {dup};
+    dl->setContentsMargins (0, 0, 0, 0);
+    dl->setSpacing (8);
     QCheckBox * apBox {nullptr};
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
@@ -2861,7 +2871,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           LOG_INFO ("Noise blanker NB2: " << (on ? "acceso" : "spento"));
           nbmWriteDriftConfig ();
         });
-      l->addWidget (nb);
+      dl->addWidget (nb);
       nbBox = nb;
     }
     {
@@ -2905,7 +2915,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       driftRow->addWidget (drift);
       driftRow->addWidget (driftMax);
       driftRow->addStretch (1);
-      l->addLayout (driftRow);
+      dl->addLayout (driftRow);
       driftBox = drift;
     }
     {
@@ -2920,7 +2930,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_hint = on;
           LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
         });
-      l->addWidget (ap);
+      dl->addWidget (ap);
       apBox = ap;
     }
     auto * row = new QHBoxLayout;
@@ -2938,12 +2948,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     syncDepth ();
     row->addWidget (mk.depth);
-    l->addLayout (row);
+    dl->addLayout (row);
+    l->addWidget (dup);
+    dup->hide ();
     {
       // G4 popup 13: casella «Filtri» sulla finestra principale + finestra dei filtri
       nbmLoadFilter ();
       auto * frow = new QHBoxLayout;
-      auto * fbox = new QCheckBox {tr ("Filters"), c};
+      auto * fbox = new QCheckBox {tr ("Filters on"), c};   // 10/12 IK0NHT: la scheda ora si chiama Filtri
       fbox->setObjectName (QStringLiteral ("nbmFiltersOnBox"));   // voce 99: anche nel menu (Strumenti)
       m_nbmFilterBox = fbox;   // #2: per spegnerlo dal tabellone Activity
       fbox->setToolTip (tr ("DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)"));
@@ -4908,7 +4920,6 @@ double MainWindow::nbmFreqDigitWeightAt (int xInLabel) const
 bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
 {
   double const weight = nbmFreqDigitWeightAt (e->pos ().x ());
-  if (weight <= 0.0) return false;
   auto const text = ui->labDialFreq->text ();
   QChar const dp = QLocale {}.decimalPoint ();
   QString digits;
@@ -4916,8 +4927,57 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
   bool ok = false;
   double const mhz = digits.toDouble (&ok);
   if (!ok) return false;
-  qint64 const cur = qRound64 (mhz * 1e6);
-  qint64 const delta = qint64 (weight) * (e->button () == Qt::RightButton ? 1 : -1);
+  // IC8TEM-Claude (10/12, IK0NHT: «cliccando vada su ma non giù. Idealmente la cosa migliore è se fosse anche
+  // direttamente editabile»): dal tablet il clic destro non c'e'. Clic fuori dalle cifre = si scrive la frequenza.
+  if (weight <= 0.0)
+    {
+      if (e->button () != Qt::LeftButton) return false;
+      // revisione: senza separatore delle migliaia (10.368,1 in italiano diventava «10.368,100000», non rileggibile)
+      QString cur = QString::number (mhz, 'f', 6);
+      while (cur.endsWith ('0') && !cur.endsWith (".0")) cur.chop (1);
+      // a fine evento: la finestra di dialogo non parte dentro il filtro degli eventi dell'etichetta
+      QTimer::singleShot (0, this, [this, cur] {
+          bool okDlg = false;
+          QString const s = QInputDialog::getText (this, tr ("Dial frequency"),
+                                                   tr ("Frequency in MHz (e.g. 14.074 or 14,074):"),
+                                                   QLineEdit::Normal, cur, &okDlg).trimmed ();
+          if (!okDlg || s.isEmpty ()) return;
+          QString t = s;
+          t.remove (' ');
+          if (!t.contains ('.')) t.replace (',', '.');   // «14,074»; con il punto la virgola resta e il numero non vale
+          bool okNum = false;
+          double const v = t.toDouble (&okNum);
+          // revisione: «14074» (kHz scritti al posto dei MHz) mandava la radio a 14 GHz. Vale come MHz se cade in una
+          // banda della lista; se no come kHz se in kHz cade in una banda; se no solo sotto 1000 MHz (fuori banda)
+          auto const inBand = [this] (double hz) {
+              auto const b = m_config.bands ()->find (Frequency (qRound64 (hz)));
+              return !b.isEmpty () && b != Bands::oob ();
+            };
+          double hz = 0.0;
+          if (okNum && v > 0.0)
+            {
+              if (inBand (v * 1e6)) hz = v * 1e6;
+              else if (inBand (v * 1e3)) hz = v * 1e3;
+              else if (v < 1000.0) hz = v * 1e6;
+            }
+          if (hz <= 0.0)
+            {
+              showStatusMessage (tr ("Frequency not understood: %1").arg (s));
+              return;
+            }
+          // come la rotella (nbmWheelApply): la cifra scritta e' quella mostrata, corretta (transverter/Doppler)
+          qint64 const nf = qRound64 (hz) - qint64 (m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ());
+          LOG_INFO ("Frequenza: scritta a mano " << s.toStdString () << " -> " << qRound64 (hz) << " Hz (nominale " << nf << ")");
+          if (nf > 0) requestBandChange (Frequency (nf), FrequencyRequestOrigin::User);
+        });
+      return true;
+    }
+  // revisione: la cifra mostrata e' corretta (transverter/Doppler), la richiesta va fatta sulla nominale come la rotella
+  qint64 const cur = qRound64 (mhz * 1e6) - qint64 (m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ());
+  // stesso motivo: meta' alta della cifra = su, meta' bassa = giu' (anche col dito); il clic destro alza come prima
+  bool const up = e->button () == Qt::RightButton
+    || e->pos ().y () < ui->labDialFreq->contentsRect ().center ().y ();
+  qint64 const delta = qint64 (weight) * (up ? 1 : -1);
   qint64 const nf = cur + delta;
   if (nf <= 0) return true;
   LOG_INFO ("Frequenza: clic sulla cifra da " << qint64 (weight) << " Hz, " << cur << " -> " << nf);
@@ -5270,7 +5330,8 @@ void MainWindow::nbmRefreshMockup ()
       {
         // F1 (DK5EW): riquadro attorno al QRG per far vedere dove agisce la rotella del mouse
         auto const edge = nbm::themeColor (theme, "muted");
-        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 1px 7px; border: 1px solid %2; border-radius: 6px;}"
+        // 11/12 IK0NHT: «inutilmente grandi», 24 -> 18 pt come l'orologio
+        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 1px 7px; border: 1px solid %2; border-radius: 6px;}"
                                          " QLabel[OOB=\"true\"] {color: #E00000; border-color: #E00000;}").arg (fore, edge.isEmpty () ? QStringLiteral ("#44506a") : edge);
         if (ui->labDialFreq->styleSheet () != css) ui->labDialFreq->setStyleSheet (css);
         auto const muted = QStringLiteral ("QLabel {background: transparent; color: %1; font-size: 10pt; font-weight: 400;}").arg (nbm::themeColor (theme, "muted"));
@@ -8467,7 +8528,7 @@ void MainWindow::nbmRefreshCompactBar ()
   if (mk.compactPeriod)
     {
       bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-      auto const css = QStringLiteral ("QLabel {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 3px 10px;}")
+      auto const css = QStringLiteral ("QLabel {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 11pt; font-weight: 700; padding: 2px 8px;}")
           .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
       if (mk.compactPeriod->styleSheet () != css) mk.compactPeriod->setStyleSheet (css);
     }

@@ -2190,6 +2190,9 @@ private:
   bool    m_bAltV;
   bool    m_bNoMoreFiles;
   bool    m_bDoubleClicked;
+  // IC8TEM-Claude (11/12, voce 156): ultimo piano di processMessage (avviso del doppio clic che non accende la TX)
+  bool m_nbmLastPlanDx {false};      // il piano ha preso il DX
+  bool m_nbmLastPlanAuto {false};    // il piano chiedeva Abilita TX
   bool    m_bCallingCQ;
   bool    m_bAutoReply;
   QString m_lastloggedcall; //ft8md

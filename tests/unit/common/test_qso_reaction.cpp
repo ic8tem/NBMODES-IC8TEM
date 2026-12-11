@@ -389,6 +389,66 @@ private slots:
     QCOMPARE(plan.effects[index].userInitiated, local);
   }
 
+  // IC8TEM-Claude (11/12, IK0NHT: «Quando la stazione compare tra <> ... la chiamata con il doppio click non si
+  // avvia», 10/12 HC1MD/2 su 10 m): il doppio clic su un nominativo composto (fra < > o nel CQ) prende il DX e
+  // abilita la TX; anche il CQ in testo libero «CQ DX HC1MD/2», che prima veniva scartato.
+  void quickCallCompoundCallBrackets_data()
+  {
+    QTest::addColumn<QString>("payload");
+    QTest::newRow("cq") << "CQ HC1MD/2";
+    QTest::newRow("rr73") << "SV1TMD <HC1MD/2> RR73";
+    QTest::newRow("report") << "SV1TMD <HC1MD/2> -02";
+    QTest::newRow("report2") << "MM1PTT <HC1MD/2> +00";
+    QTest::newRow("type4 rr73") << "<SV1TMD> HC1MD/2 RR73";
+    QTest::newRow("to me report") << "K1ABC <HC1MD/2> -10";
+    QTest::newRow("to me call") << "<K1ABC> HC1MD/2";
+    QTest::newRow("free text cq dx") << "CQ DX HC1MD/2";
+    QTest::newRow("free text cq na") << "CQ NA HC1MD/2";
+  }
+
+  void quickCallCompoundCallBrackets()
+  {
+    QFETCH(QString, payload);
+    for (bool autoSeq : {false, true}) {
+      auto snapshot = baseSnapshot();
+      snapshot.dxCall.clear();
+      snapshot.hisCall.clear();
+      snapshot.autoSequenceEnabled = snapshot.autoSequenceChecked = autoSeq;
+      snapshot.doubleClicked = true;
+      snapshot.quickCall = true;
+      snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualLeftPane;
+      auto const plan = DecodedMessageReaction::planProcessMessage(decode(payload), snapshot);
+      QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), QString {"HC1MD/2"});
+      QVERIFY(effectIndex(plan, Effect::Kind::SetAutoEnabled) >= 0);
+    }
+  }
+
+  // il CQ in testo libero vale solo per la scelta dell'operatore (pannelli o UDP); una scelta automatica non lo prende
+  // e un testo libero qualsiasi resta non elaborabile
+  void freeTextCqOnlyForOperatorChoice()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.dxCall.clear();
+    snapshot.hisCall.clear();
+    snapshot.quickCall = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::AutomaticSelection;
+    auto plan = DecodedMessageReaction::planProcessMessage(decode("CQ DX HC1MD/2"), snapshot);
+    QCOMPARE(plan.reason, QString {"non-standard free text is not processable"});
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+    plan = DecodedMessageReaction::planProcessMessage(decode("CQ DX HC1MD/2"), snapshot);
+    QCOMPARE(plan.reason, QString {"non-standard free text is not processable"});
+    // la risposta via UDP (clic in JTAlert/GridTracker) e' una scelta dell'operatore: il CQ si prende
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Udp;
+    plan = DecodedMessageReaction::planProcessMessage(decode("CQ DX HC1MD/2"), snapshot);
+    QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), QString {"HC1MD/2"});
+    snapshot.doubleClicked = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualLeftPane;
+    plan = DecodedMessageReaction::planProcessMessage(decode("TNX QSO HC1MD/2"), snapshot);
+    QCOMPARE(plan.reason, QString {"non-standard free text is not processable"});
+    plan = DecodedMessageReaction::planProcessMessage(decode("CQ TEST HC1MD"), snapshot);   // CQ TEST va nel messaggio standard
+    QVERIFY(effectIndex(plan, Effect::Kind::SetAutoEnabled) >= 0);
+  }
+
   void jt65OooSelectsRogerReport()
   {
     auto snapshot = baseSnapshot();
