@@ -42,6 +42,10 @@ namespace nbm
     // quali e perche', invece di saltarli in silenzio
     void setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz);
     QString bandWarning () const;
+    // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q (SdrAudioInput::streamHealth, codici nbm::tciiq::Cause):
+    // riga gialla sotto le frequenze finche' la correzione automatica lavora, rossa se ha finito i tentativi
+    void setStreamHealth (int code, int otherRx);
+    QString streamHealthText () const;
     QString mode () const {return mode_;}
     // IC8TEM-Claude (5/12, T3 multimodo): modi di ogni canale (stesso ordine di dialsHz), es. {"FT8","FT4"}
     QList<QStringList> channelModes () const {return chanModes_;}
@@ -110,6 +114,7 @@ namespace nbm
     QComboBox * modeBox_;
     QLabel * status_;
     QLabel * bandWarn_;                     // voce 115: canali fuori dalla banda dell'SDR
+    QLabel * streamWarn_ {nullptr};         // voce 13: flusso I/Q fermo o in correzione
     int decodes_ {0};
   };
 }

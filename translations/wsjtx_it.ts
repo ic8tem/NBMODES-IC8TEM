@@ -28581,6 +28581,31 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>nbm::WideWatch</name>
     <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>Flusso I/Q: non collegato, si riconnette da solo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>Flusso I/Q: collegato ma senza campioni, riavvio del flusso…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>Flusso I/Q: il server manda il ricevitore %1, non quello scelto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>Flusso I/Q: campioni tutti a zero (il ricevitore dell&apos;SDR è acceso?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>Flusso I/Q fermo dopo vari tentativi: chiudi e riapri questa finestra, o la sorgente SDR, per riprovare</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmWideModes.hpp" line="184"/>
         <source>channel %1 (%2 MHz)</source>
         <translation>canale %1 (%2 MHz)</translation>

@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM (S2): motore TCI I/Q (ExpertSDR/SunSDR e compatibili). Apre una propria
-// connessione TCI (oltre a quella del controllo radio), chiede il flusso I/Q del ricevitore 0
-// alla frequenza di campionamento scelta e segue il centro (DDS) annunciato dal server.
+// connessione TCI (oltre a quella del controllo radio), chiede il flusso I/Q alla frequenza di
+// campionamento scelta e segue il centro (DDS) annunciato dal server.
+// IC8TEM-Claude (11/12, voce 13, IC8TEM: «la rete OSSERVA … e CORREGGE DA SOLA»): la connessione e' ora
+// nbm::TciIqClient (Audio/NbmTciIq.*): stesso ricevitore del controllo TCI (prima sempre «iq_start:0»), riparte da
+// sola dopo una caduta rimandando iq_start (prima restava ferma fino al riavvio del programma), rimanda iq_start se il
+// flusso si ferma, adotta la frequenza di campionamento del server e passa al server del controllo se il suo non
+// risponde. Solo comandi I/Q: mai PTT, TX o impostazioni della radio. Ogni correzione va nel registro verboso.
 #include "Audio/NbmSdrInput.hpp"
-#include "Transceiver/TCIStream.hpp"
+#include "Audio/NbmTciIq.hpp"
 
-#include <QUrl>
-#include <QWebSocket>
-#include <cstring>
-#include <vector>
 #include "Logger.hpp"
-#include "qt_helpers.hpp"
+#include <algorithm>
 
 namespace nbm
 {
@@ -21,98 +22,59 @@ namespace nbm
     public:
       ~TciIqBackend () override {close ();}
       QString name () const override {return "tci";}
-      double sampleRate () const override {return rate_;}
-      double centerHz () const override {return center_;}
+      QString label () const override {return QString {"TCI I/Q %1 RX%2"}.arg (host_).arg (client_.receiver () + 1);}
+      double sampleRate () const override {return client_.rate ();}
+      double centerHz () const override {return client_.center () > 0 ? client_.center () : center_;}
 
       bool open (QVariantMap const& config, QString * error) override
       {
-        auto host = config.value ("device").toString ().trimmed ();
-        if (host.isEmpty ()) host = "localhost:40001";
-        if (!host.contains ("://")) host = "ws://" + host;
-        QUrl const url {host};
-        if (!url.isValid () || url.host ().isEmpty ())
+        auto const pick = tciiq::choose (config.value ("device").toString (), config.value ("tciControl").toString (),
+                                         config.value ("tciControlRx", 0).toInt ());
+        if (!pick.main.ok)
           {
-            if (error) *error = "indirizzo TCI non valido (es. localhost:40001)";
+            if (error) *error = "indirizzo TCI non valido (es. localhost:40001 o localhost:40001#2)";
             return false;
           }
         int const r = config.value ("rate", 192000).toInt ();
-        rate_ = r <= 48000 ? 48000 : r <= 96000 ? 96000 : r <= 192000 ? 192000 : 384000;
+        TciIqClient::Options o;
+        o.main = pick.main;
+        o.alt = pick.alt;
+        o.rate = r <= 48000 ? 48000 : r <= 96000 ? 96000 : r <= 192000 ? 192000 : 384000;
+        // tempi della «rete» (solo per le prove: di serie 1 s, 5 s, 2-30 s, 8 tentativi)
+        auto const ms = [&config] (char const * key, int def) {return std::max (10, config.value (key, def).toInt ());};
+        o.limits.tickMs = ms ("tciTickMs", o.limits.tickMs);
+        o.limits.stallMs = ms ("tciStallMs", o.limits.stallMs);
+        o.limits.retryMinMs = ms ("tciRetryMinMs", o.limits.retryMinMs);
+        o.limits.retryMaxMs = ms ("tciRetryMaxMs", o.limits.retryMaxMs);
+        o.limits.maxReconnects = std::max (1, config.value ("tciMaxReconnects", o.limits.maxReconnects).toInt ());
         center_ = config.value ("centerHz").toDouble ();
-        ws_.reset (new QWebSocket);
-        QObject::connect (ws_.data (), &QWebSocket::connected, ws_.data (), [this] {
-            LOG_INFO ("TCI I/Q: connesso, chiedo il flusso a " << rate_ << " S/s");
-            ws_->sendTextMessage (QString {"iq_samplerate:%1;"}.arg (int (rate_)));
-            ws_->sendTextMessage ("iq_start:0;");
-          });
-        QObject::connect (ws_.data (), &QWebSocket::textMessageReceived, ws_.data (), [this] (QString const& text) {
-            for (auto const& m : text.split (';', SkipEmptyParts))
-              {
-                auto const t = m.trimmed ();
-                auto const lower = t.toLower ();
-                if (lower.startsWith ("dds:"))
-                  {
-                    auto const args = t.mid (4).split (',');
-                    if (args.size () >= 2 && args[0].trimmed () == "0")
-                      {
-                        center_ = args[1].trimmed ().toDouble ();
-                        if (onCenterChanged) onCenterChanged (center_);
-                      }
-                  }
-                else if (lower.startsWith ("iq_samplerate:"))
-                  {
-                    double const fs = t.mid (14).trimmed ().toDouble ();
-                    if (fs > 0 && fs != rate_) LOG_WARN ("TCI I/Q: il server usa " << fs << " S/s invece di " << rate_);
-                  }
-              }
-          });
-        QObject::connect (ws_.data (), &QWebSocket::binaryMessageReceived, ws_.data (), [this] (QByteArray const& data) {
-            if (data.size () < int (TciStream::HeaderSize)) return;
-            TciStream::Header h;
-            std::memcpy (&h, data.constData (), sizeof h);
-            if (h.type != TciStream::IqStream || h.receiver != 0) return;
-            auto const * p = data.constData () + TciStream::HeaderSize;
-            int const bytes = data.size () - int (TciStream::HeaderSize);
-            int const scalar = h.format == 0 ? 2 : h.format == 1 ? 3 : 4;
-            int const pairs = std::min (int (h.length), bytes / scalar) / 2;
-            buf_.resize (pairs);
-            for (int i = 0; i < pairs; ++i)
-              {
-                float v[2];
-                for (int k = 0; k < 2; ++k)
-                  {
-                    auto const * q = p + (2 * i + k) * scalar;
-                    switch (h.format)
-                      {
-                      case 0: {qint16 s; std::memcpy (&s, q, 2); v[k] = s / 32768.f;} break;
-                      case 1: {auto const * b = reinterpret_cast<quint8 const *> (q);
-                          v[k] = (qint32 (quint32 (b[0]) << 8 | quint32 (b[1]) << 16 | quint32 (b[2]) << 24) >> 8) / 8388608.f;} break;
-                      case 2: {qint32 s; std::memcpy (&s, q, 4); v[k] = s / 2147483648.f;} break;
-                      default: std::memcpy (&v[k], q, 4); break;
-                      }
-                  }
-                buf_[i] = {v[0], v[1]};
-              }
-            if (onSamples && pairs) onSamples (buf_.data (), pairs);
-          });
-        QObject::connect (ws_.data (), &QWebSocket::disconnected, ws_.data (), [] {
-            LOG_WARN ("TCI I/Q: connessione chiusa dal server");
-          });
-        ws_->open (url);
+        host_ = pick.main.hostPort;
+        LOG_INFO ("TCI I/Q: " << pick.why.toStdString () << " (" << pick.main.url.toStdString () << " RX"
+                  << pick.main.receiver + 1 << ")");
+        client_.onLog = [] (QString const& line, bool warn) {
+            if (warn) LOG_WARN (line.toStdString ());
+            else LOG_INFO (line.toStdString ());
+          };
+        client_.onSamples = [this] (std::complex<float> const * x, int n) {if (onSamples) onSamples (x, n);};
+        client_.onCenter = [this] (double hz) {if (onCenterChanged) onCenterChanged (hz);};
+        client_.onRate = [this] (double fs) {if (onRateChanged) onRateChanged (fs);};
+        client_.onHealth = [this] (tciiq::Cause c, int other) {if (onHealth) onHealth (int (c), other);};
+        client_.start (o);
         return true;
       }
 
       void close () override
       {
-        if (!ws_) return;
-        if (ws_->state () == QAbstractSocket::ConnectedState) ws_->sendTextMessage ("iq_stop:0;");
-        ws_->close ();
-        ws_.reset ();
+        client_.stop ();
       }
 
+      bool stopped () const override {return client_.observer ().gaveUp ();}
+      void setTransmitting (bool on) override {client_.setTransmitting (on);}
+
     private:
-      QScopedPointer<QWebSocket> ws_;
-      double rate_ {192000}, center_ {0};
-      std::vector<std::complex<float>> buf_;
+      TciIqClient client_;
+      double center_ {0};
+      QString host_;
     };
   }
   std::unique_ptr<IqBackend> makeTciIqBackend () {return std::unique_ptr<IqBackend> {new TciIqBackend};}

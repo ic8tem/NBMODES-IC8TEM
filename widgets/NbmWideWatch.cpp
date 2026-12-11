@@ -17,6 +17,7 @@
 #include <QMenu>
 #include <QVBoxLayout>
 #include <QSettings>
+#include <QStyle>
 #include <algorithm>
 #include <cmath>
 #include <complex>
@@ -72,6 +73,10 @@ namespace nbm
     bandWarn_->setWordWrap (true);
     bandWarn_->hide ();
     v->addWidget (bandWarn_);
+    streamWarn_ = new QLabel {this};
+    streamWarn_->setWordWrap (true);
+    streamWarn_->hide ();
+    v->addWidget (streamWarn_);
     // T2 (30/11): un intero segmento di banda a passi di 2,8 kHz (l'audio 200-3000 Hz di ogni canale
     // copre il passo), per scoprire le spedizioni fuori dalle frequenze standard
     auto * segRow = new QHBoxLayout;
@@ -348,6 +353,31 @@ namespace nbm
   }
 
   QString WideWatch::bandWarning () const {return bandWarn_->text ();}
+
+  // IC8TEM-Claude (11/12, voce 13, IC8TEM: «la rete OSSERVA … e CORREGGE DA SOLA»): l'operatore vede che cosa sta
+  // succedendo al flusso I/Q mentre la correzione automatica lavora (prima la finestra restava muta e vuota)
+  void WideWatch::setStreamHealth (int code, int otherRx)
+  {
+    QString t;
+    switch (code)
+      {
+      case 1: t = tr ("I/Q stream: not connected, reconnecting by itself…"); break;
+      case 2: t = tr ("I/Q stream: connected but no samples, restarting the stream…"); break;
+      case 3: t = tr ("I/Q stream: the server sends receiver %1, not the chosen one").arg (otherRx + 1); break;
+      case 4: t = tr ("I/Q stream: all samples are zero (is the SDR receiver on?)"); break;
+      case 5: t = tr ("I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again"); break;
+      default: break;
+      }
+    streamWarn_->setObjectName (code == 5 ? QStringLiteral ("nbmErrorBanner") : QString {});
+    streamWarn_->setStyleSheet (code == 5 || t.isEmpty () ? QString {}
+                                : QStringLiteral ("QLabel {background: #fff3c4; color: #5a4500; padding: 3px;}"));
+    streamWarn_->style ()->unpolish (streamWarn_);
+    streamWarn_->style ()->polish (streamWarn_);
+    streamWarn_->setText (t.isEmpty () ? QString {} : QStringLiteral ("⚠ ") + t);
+    streamWarn_->setVisible (!t.isEmpty ());
+  }
+
+  QString WideWatch::streamHealthText () const {return streamWarn_->text ();}
 
   QString WideWatch::modesText () const
   {

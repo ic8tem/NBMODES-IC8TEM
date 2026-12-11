@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (11/12, voce 13, IC8TEM: «Banda larga + TCI sullo stesso canale, con rete che osserva e corregge»).
+// La sorgente SDR vera (nbm::SdrAudioInput) come la usa la finestra principale con l'audio di ricezione dal TCI:
+// la sorgente audio non parte (niente start), solo la banda larga accesa -> startSecondOnly. Finto server TCI con un
+// tono: i canali larghi devono arrivare, ripartire da soli dopo la caduta del server e chiudersi (iq_stop) quando la
+// finestra a banda larga si chiude. Mai TX: il server non deve ricevere altro che comandi I/Q.
+#include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmTciIq.hpp"
+#include "nbm_fake_tci.hpp"
+
+#include <QtTest>
+
+class TestNbmTciWide : public QObject
+{
+  Q_OBJECT
+
+private Q_SLOTS:
+  void wideOnlyWithTciAudio ()
+  {
+    FakeTciServer server {48000, 15500.0};      // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
+    QVERIFY (server.listen ());
+    nbm::SdrAudioInput sdr;
+    qint64 samples = 0;
+    double energy = 0;
+    QObject::connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {
+        samples += x.size ();
+        for (short s : x) energy += double (s) * s;
+      });
+    QList<int> health;
+    QObject::connect (&sdr, &nbm::SdrAudioInput::streamHealth, this, [&] (int code, int) {health << code;});
+
+    QVariantMap c;
+    c["enabled"] = false;                       // con l'audio TCI la sorgente audio dell'SDR non parte comunque
+    c["backend"] = "tci";
+    c["device"] = "";                           // vuoto: stesso server e ricevitore del controllo TCI
+    c["tciControl"] = server.address ();
+    c["tciControlRx"] = 0;
+    c["rate"] = 48000;
+    c["centerHz"] = 14060000.0;
+    c["wideDials"] = QVariantList {14074000.0};
+    c["tciTickMs"] = 100;
+    c["tciStallMs"] = 1500;
+    c["tciRetryMinMs"] = 300;
+    c["tciRetryMaxMs"] = 1200;
+    sdr.setConfig (c);
+    // come MainWindow::nbmApplySdrConfig: audio TCI + sola banda larga (prima qui non partiva niente)
+    QVERIFY (nbm::tciiq::startIqBeside (true, c["ch2Enabled"].toBool (), true));
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 8000);           // oltre 1 s di audio a 12 kHz
+    QVERIFY (energy > 0);
+    QVERIFY (server.commands.contains ("iq_start:0"));
+
+    // il server cade: il flusso riparte da solo e i canali larghi riprendono
+    server.dropClient ();
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    qint64 const before = samples;
+    QTRY_VERIFY_WITH_TIMEOUT (samples > before + 12000, 8000);
+    QVERIFY (health.contains (1));                               // «non collegato» mostrato nella finestra
+    QTRY_COMPARE_WITH_TIMEOUT (health.value (health.size () - 1, -1), 0, 3000);
+
+    // stessi parametri: nessuna riconnessione inutile
+    sdr.setConfig (c);
+    QTest::qWait (300);
+    QCOMPARE (server.accepted, 2);
+
+    // finestra a banda larga chiusa: niente canali -> iq_stop e connessione chiusa
+    c.remove ("wideDials");
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_stop:0"), 3000);
+    QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
+    QVERIFY (server.onlyReceiveCommands ());
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmTciWide)
+#include "test_nbm_tci_wide.moc"

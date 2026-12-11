@@ -40,6 +40,13 @@ namespace nbm
     virtual bool setCenterHz (double) {return false;}                     // se il motore puo' risintonizzare
     std::function<void (std::complex<float> const *, int)> onSamples;
     std::function<void (double)> onCenterChanged;                       // il centro cambia da solo (TCI)
+    // IC8TEM-Claude (11/12, voce 13): il motore si corregge da solo (TCI). onRateChanged: il server manda a un'altra
+    // frequenza di campionamento (chiamata nel thread della sorgente, prima dei campioni nuovi); onHealth: stato del
+    // flusso per la finestra (codice nbm::tciiq::Cause, ricevitore estraneo o -1); stopped: tentativi finiti
+    std::function<void (double)> onRateChanged;
+    std::function<void (int code, int detail)> onHealth;
+    virtual bool stopped () const {return false;}
+    virtual void setTransmitting (bool) {}                              // in TX il motore non giudica il flusso
   };
 
   // nomi dei motori disponibili su questa piattaforma (file sempre; extio solo Windows; ...)
@@ -60,6 +67,7 @@ namespace nbm
     // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
+    Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
     Q_SLOT void startSecondOnly ();                    // popup 7 con audio TCI: solo il secondo canale dall'SDR                 // frequenza della radio (RF)
     bool sdrActive () const {return sdrMain_;}
 
@@ -86,6 +94,9 @@ namespace nbm
     Q_SIGNAL void qo100Update (QVector<float> spectrumDb, double freq0Rf, double binHz, bool found, double offsetHz,
                                double snrDb, bool locked, bool inBand, double driftApplied) const;
     Q_SLOT void resetQo100Drift ();                     // «Azzera la correzione»
+    // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q (codice nbm::tciiq::Cause: 0 regolare, 1 non collegato,
+    // 2 senza I/Q, 3 ricevitore estraneo in detail, 4 tutto a zero, 5 tentativi finiti), solo quando cambia
+    Q_SIGNAL void streamHealth (int code, int detail) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -96,6 +107,7 @@ namespace nbm
     void logNoiseBlanker (char const * when);
     double lo () const;                                // LO del transverter/LNB + correzione del beacon (QO-100)
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
+    void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
 
     SoundInput * card_;
     QVariantMap config_;
@@ -124,6 +136,11 @@ namespace nbm
     bool sdrMain_ {false};
     qint64 frames_ {0};
     int overflows_ {0};
+    qint64 iqIn_ {0};                                  // voce 13: campioni I/Q arrivati (protetto da mutex_)
+    qint64 iqLogMs_ {0};
+    qint64 iqLoggedMs_ {0};
+    qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)
+    bool tx_ {false};
     // IC8TEM-Claude (9/12, QO-100)
     std::vector<std::complex<float>> qoRing_;          // ultimi campioni I/Q (protetto da mutex_)
     size_t qoPos_ {0};

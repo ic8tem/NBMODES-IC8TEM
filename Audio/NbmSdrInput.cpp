@@ -193,6 +193,16 @@ namespace nbm
                             QString::number (c.value ("wideDials").toList ().size ())}.join ('|');
       };
     bool const changed = key (config) != key (config_);
+    // IC8TEM-Claude (11/12, voce 13): con l'audio di ricezione dal TCI la sorgente audio non parte (lastSink_ vuoto) e
+    // l'I/Q gira da solo per il secondo canale o la banda larga (startSecondOnly). Prima ogni cambio restava senza
+    // effetto: il flusso non si chiudeva piu' (CPU sprecata sui PC vecchi a finestra chiusa) e un indirizzo o un
+    // motore nuovo non si riapriva. Il motore si riapre solo se cambia lui (non per le frequenze: la riconnessione
+    // TCI costa qualche secondo di ascolto) o se ha finito i tentativi (riaprire la finestra = riprovare).
+    auto const engine = [] (QVariantMap const& c) {
+        return QStringList {c.value ("backend").toString (), c.value ("device").toString (), c.value ("rate").toString (),
+                            c.value ("tciControl").toString (), c.value ("tciControlRx").toString ()}.join ('|');
+      };
+    bool const engineChanged = engine (config) != engine (config_);
     config_ = config;
     // IC8TEM-Claude (9/12, QO-100): all'accensione si riparte dall'ultima correzione salvata
     qoOn_ = config_.value ("qo100").toBool ();
@@ -207,14 +217,41 @@ namespace nbm
     // la sorgente audio e' gia' partita (scheda o SDR): se cambia il motore la si riavvia
     if (changed && lastSink_)
       start (lastDevice_, lastFrames_, lastSink_.data (), lastDownSample_, lastChannel_);
+    else if (!lastSink_ && backend_ && !sdrMain_)
+      {
+        bool const need = config_.value ("ch2Enabled").toBool () || !config_.value ("wideDials").toList ().isEmpty ();
+        if (!need)
+          {
+            LOG_INFO ("SDR: secondo canale e banda larga spenti, chiudo il flusso I/Q");
+            stopSdr ();
+          }
+        else if (engineChanged || backend_->stopped ())
+          {
+            LOG_INFO ("SDR: " << (engineChanged ? "sorgente cambiata" : "nuovo tentativo dopo la resa") << ", riapro il flusso I/Q");
+            startSdr (nullptr, false);
+          }
+        else
+          applyDial ();
+      }
     else
       applyDial ();
   }
 
   void SdrAudioInput::startSecondOnly ()
   {
+    // IC8TEM-Claude (11/12, revisione voce 13): setConfig ha appena provato ad aprire lo stesso motore e non c'e'
+    // riuscito: un secondo tentativo subito darebbe solo un secondo messaggio d'errore
+    if (!backend_ && QDateTime::currentMSecsSinceEpoch () - failMs_ < 2000) return;
     if (sdrMain_ || backend_ || !(config_.value ("ch2Enabled").toBool () || !config_.value ("wideDials").toList ().isEmpty ())) return;
     startSdr (nullptr, false);
+  }
+
+  // IC8TEM-Claude (11/12, revisione voce 13): con SunSDR in trasmissione l'I/Q del ricevitore puo' fermarsi o andare a
+  // zero; senza saperlo la «rete» del TCI riconnetteva a ogni periodo di TX. Solo un'informazione: non tocca la TX.
+  void SdrAudioInput::setTransmitting (bool on)
+  {
+    tx_ = on;
+    if (backend_) backend_->setTransmitting (on);
   }
 
   void SdrAudioInput::setDial (double rfHz)
@@ -374,6 +411,7 @@ namespace nbm
         QElapsedTimer pt;
         pt.start ();
         QMutexLocker lock {&mutex_};
+        iqIn_ += n;                                // voce 13: si contano anche senza canale principale
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
             if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
@@ -421,11 +459,17 @@ namespace nbm
         }
         applyDial ();
       };
+    // IC8TEM-Claude (11/12, voce 13): correzioni del motore (TCI): nuova frequenza di campionamento -> canali rifatti;
+    // stato del flusso -> finestra a banda larga. Il motore TCI chiama dal thread di questa sorgente.
+    backend_->onRateChanged = [this] (double) {rebuildForRate ();};
+    backend_->onHealth = [this] (int code, int detail) {Q_EMIT streamHealth (code, detail);};
+    backend_->setTransmitting (tx_);
     QString err;
     if (!backend_->open (config_, &err))
       {
         backend_.reset ();
         sink_ = nullptr;
+        failMs_ = QDateTime::currentMSecsSinceEpoch ();
         LOG_ERROR ("SDR: apertura " << name << " non riuscita: " << err);
         Q_EMIT error (tr ("SDR source \"%1\": %2").arg (name, err));
         return;
@@ -442,6 +486,11 @@ namespace nbm
     applyDial ();
     frames_ = 0;
     overflows_ = 0;
+    {
+      QMutexLocker lock {&mutex_};
+      iqIn_ = 0;
+    }
+    iqLogMs_ = iqLoggedMs_ = QDateTime::currentMSecsSinceEpoch ();
     AudioStreamDescriptor d;
     d.sample_rate_hz = 48000;
     d.sample_encoding = AudioStreamDescriptor::SampleEncoding::SignedInteger;
@@ -474,6 +523,7 @@ namespace nbm
         backend_->close ();
         backend_.reset ();
         LOG_INFO ("SDR: chiuso");
+        Q_EMIT streamHealth (0, -1);   // voce 13: la finestra non resta con l'avviso del flusso di prima
       }
     QMutexLocker lock {&mutex_};
     channel_.reset ();
@@ -484,6 +534,30 @@ namespace nbm
     wideOutSent_ = QList<int> {-1};   // voce 115: al prossimo avvio si dice di nuovo
     pendingWide_.clear ();
     wideDials_.clear ();
+  }
+
+  // IC8TEM-Claude (11/12, voce 13): il server TCI manda a un'altra frequenza di campionamento (ha rifiutato quella
+  // chiesta): i canali fatti per quella vecchia sposterebbero tutto e nessuna decodifica uscirebbe. Si rifanno con la
+  // nuova (applyDial ricrea secondo canale e canali larghi, il blanker si rifa' da se')
+  void SdrAudioInput::rebuildForRate ()
+  {
+    if (!backend_) return;
+    double const fs = backend_->sampleRate ();
+    {
+      QMutexLocker lock {&mutex_};
+      if (channel_) channel_.reset (new IqChannel {fs, backend_->centerHz (), dialRf_ - lo ()});
+      pending_.clear ();
+      channel2_.reset ();
+      pending2_.clear ();
+      wide_.clear ();
+      pendingWide_.clear ();
+      wideDials_.clear ();
+      wideOutSent_ = QList<int> {-1};
+      qoPos_ = qoFill_ = 0;
+    }
+    LOG_INFO ("SDR: canali rifatti per " << qint64 (fs) << " S/s");
+    applyNoiseBlanker ();
+    applyDial ();
   }
 
   double SdrAudioInput::lo () const
@@ -589,6 +663,29 @@ namespace nbm
         QVector<short> v (int (out2.size () / 4));
         for (int i = 0; i < v.size (); ++i) v[i] = out2[4 * i];
         Q_EMIT secondChannel (v, QDateTime::currentMSecsSinceEpoch ());
+      }
+    // IC8TEM-Claude (11/12, voce 13): senza canale principale (secondo canale, banda larga) nel registro non c'era
+    // niente sul flusso: ora si contano i campioni I/Q ogni minuto e si scrive subito un minuto vuoto (flusso fermo),
+    // altrimenti una riga ogni 10 minuti (registro corto)
+    if (!sdrMain_ && backend_)
+      {
+        qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+        if (now - iqLogMs_ >= 60000)
+          {
+            qint64 n = 0;
+            {
+              QMutexLocker lock {&mutex_};
+              n = iqIn_;
+              iqIn_ = 0;
+            }
+            if (n == 0 || now - iqLoggedMs_ >= 600000)
+              {
+                LOG_INFO ("SDR " << backend_->name () << " (secondo canale/banda larga): " << n << " campioni I/Q in "
+                          << (now - iqLogMs_) / 1000 << " s, " << wideOut.size () << " canali larghi");
+                iqLoggedMs_ = now;
+              }
+            iqLogMs_ = now;
+          }
       }
     if (out.empty () || !sink_ || !sdrMain_ || suspended_) return;
     QElapsedTimer w;
