@@ -512,6 +512,23 @@ QString DecoderMs::longx(double*dat,int dat_count_begin,int npts0,double*ps,int 
 
     msglen=ndits/3.0;//qDebug()<<msglen;
     msglen=fmin(msglen,46);//v1.30 46 max char for fsk to list
+    // IC8TEM-Claude (10/12, voce 150): probabilita' dei 48 caratteri di ogni posizione (energie dei 4 toni dei 3 dit,
+    // come demod.rs di FSK441-PLUS) per la somma dei ping deboli in wsjt1_mtdecode. Nessuna FFT in piu'
+    nbm_fsk_probs_.clear ();
+    if (nbm_fsk_accum && mode == 2)
+    {
+        for (int i = 0; i<msglen; i++)
+        {
+            int const j=(i)*3+jsync;
+            if (j+2 >= ndits) break;
+            double e[3][4];
+            for (int d = 0; d < 3; d++)
+            {
+                e[d][0]=y1[j+d]; e[d][1]=y2[j+d]; e[d][2]=y3[j+d]; e[d][3]=y4[j+d];
+            }
+            nbm_fsk_probs_.push_back (nbm::fsk441acc::charProbs (e[0], e[1], e[2]));
+        }
+    }
     //qDebug()<<msglen;
     for (int i = 0; i<msglen; i++)
     {//do i=1,msglen

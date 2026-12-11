@@ -651,6 +651,9 @@ int DecoderMs::nbm_fsk_min_width_ms = 40;   // IC8TEM-Claude (10/12, voce 110): 
 bool DecoderMs::nbm_fsk_partial = false;
 double DecoderMs::nbm_fsk_partial_max_s = 0.12;
 int DecoderMs::nbm_fsk_stats[6] = {0, 0, 0, 0, 0, 0};
+bool DecoderMs::nbm_fsk_accum = true;   // IC8TEM-Claude (10/12, voce 150)
+double DecoderMs::nbm_fsk_accum_ccf_min = 1.5;
+int DecoderMs::nbm_fsk_accum_stats[4] = {0, 0, 0, 0};
 
 void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
 {
@@ -1322,6 +1325,10 @@ void DecoderMs::wsjt1_mtdecode(double*raw_in,int count_in,bool pick)
     double bauderr = 0.0;
     noffset_fsk441_dfx =0;
     //f0 = 0.0;
+    // IC8TEM-Claude (10/12, voce 150): ping FSK441 del periodo per la somma (solo decodifica del periodo, non il clic)
+    bool const nbmAccum = nbm_fsk_accum && !pick && s_mode == 2;
+    std::vector<std::string> nbmShown;   // righe dei ping singoli del periodo
+    nbm_fsk_frags_.clear ();
 
     //! Find signal power at suitable intervals to search for pings.
     double dtbuf=(double)istep/DEC_SAMPLE_RATE;
@@ -1506,6 +1513,29 @@ c20:
 
             //double width1 = 0.120;
             nok = chk441(raw_in,count_in,tstart,width,nfreeze,mousedf,DFTol,pick,s_mode,dfx_real_hv);
+            // IC8TEM-Claude (10/12, voce 150): ogni ping FSK441 con qualche carattere e un po' di forza entra nella somma
+            // del periodo, anche se da solo non da' una riga (e' proprio il caso che la somma recupera). DF da chk441
+            // (passo 2,7 Hz), peso = CCF di chk441. Al massimo 24 ping per periodo (i piu' forti): CPU dei PC vecchi
+            if (nbmAccum && msglen >= 3 && nbm_chk_ccf_ >= nbm_fsk_accum_ccf_min && dfx_real_hv >= nf1 && dfx_real_hv <= nf2
+                && nbm_fsk_probs_.size () >= 3)
+            {
+                nbm::fsk441acc::Fragment fr;
+                fr.probs = nbm_fsk_probs_;
+                fr.weight = nbm_chk_ccf_;
+                fr.df = dfx_real_hv;
+                fr.t = t2;
+                fr.ms = (int)mswidth;
+                fr.db = (int)peak;
+                fr.f0 = f0;
+                nbm_fsk_frags_.push_back (std::move (fr));
+                nbm_fsk_accum_stats[0]++;
+                if (nbm_fsk_frags_.size () > 24)
+                {
+                    auto w = std::min_element (nbm_fsk_frags_.begin (), nbm_fsk_frags_.end (),
+                        [] (nbm::fsk441acc::Fragment const& a, nbm::fsk441acc::Fragment const& b) {return a.weight < b.weight;});
+                    nbm_fsk_frags_.erase (w);
+                }
+            }
             //qDebug()<<nok;
             //qDebug()<<"nping="<<nping<<iping<<"msglen="<<msglen<<"nok="<<nok<<tstart<<width;
             if (msglen==0)//!Reject non-FSK441 signals
@@ -1563,6 +1593,7 @@ c20:
             if (!pick) {nbm_fsk_stats[4]++; if (nbmPartial) nbm_fsk_stats[5]++;}
         }
         emit EmitDecodetText(list,s_fopen,true);//1.27 psk rep   fopen bool true    false no file open
+        if (nbmAccum) nbmShown.push_back (msg.toStdString ());   // voce 150
 
         if (s_mousebutton == 0 && disp_lines_dec_cou < MAX_DISP_DEC_COU) //mousebutton Left=1, Right=3 fullfile=0 rtd=2
         {
@@ -1573,6 +1604,39 @@ c20:
 c100:
         continue;
     }
+
+    // IC8TEM-Claude (10/12, voce 150, IC8TEM: «ok apri una nuova sessione e compila»): somma dei ping deboli dello
+    // stesso periodo alla stessa frequenza e vincolo del QSO (FSK441-PLUS di GW4WND, widgets/NbmFsk441Accum.hpp).
+    // Le righe sommate arrivano dopo quelle dei ping singoli, colonna 8 = "a": non cambiano niente di gia' mostrato
+    if (nbmAccum && nbm_fsk_frags_.size () >= 2)
+    {
+        QElapsedTimer nbmTimer;
+        nbmTimer.start ();
+        auto const res = nbm::fsk441acc::accumulate (nbm_fsk_frags_, nbm_fsk_qso_, nbmShown);
+        int const us = (int)(nbmTimer.nsecsElapsed () / 1000);
+        nbm_fsk_accum_stats[1]++;
+        nbm_fsk_accum_stats[3] = us;
+        for (auto const& r : res)
+        {
+            if (f_only_one_color)
+            {
+                f_only_one_color = false;
+                SetBackColor();
+            }
+            double const pk = r.db;
+            int nrptA = 10*(r.ms >= 1000 ? 4 : r.ms >= 500 ? 3 : 2) + (pk >= 15.0 ? 9 : pk >= 11.0 ? 8 : pk >= 5.0 ? 7 : 6);
+            QStringList list;
+            list <<s_time<<QString("%1").arg(r.t,0,'f',1)<<QString("%1").arg(r.ms)<<QString("%1").arg(r.db)
+                 <<QString("%1").arg(nrptA)<<QString("%1").arg((int)std::lround (r.df))
+                 <<QString::fromStdString (r.text)<<QString("%1").arg((int)r.f0)<<QStringLiteral ("a");   // revisione: f0 del gruppo
+            nbm_fsk_accum_stats[2]++;
+            emit EmitDecodetText(list,s_fopen,true);
+        }
+        if (nbm_log)
+            nbm_log (QStringLiteral ("FSK441 somma dei ping: %1 ping raccolti, %2 righe sommate, %3 ms")
+                     .arg (nbm_fsk_frags_.size ()).arg (res.size ()).arg (us / 1000.0, 0, 'f', 2));
+    }
+    // i ping restano fino al periodo dopo (al massimo 24, ~200 KB): il banco di prova li legge
 }
 void DecoderMs::set_double_to_d(double a,double*y,int n)
 {

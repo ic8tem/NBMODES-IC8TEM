@@ -3997,7 +3997,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   bool nbmMsDoubt = false;
   nbm::msPrioriMark () = {};
   struct NbmMsMarkReset {~NbmMsMarkReset () {nbm::msPrioriMark () = {};}} nbmMsMarkReset;
-  if (!m_nbmLateLine)
+  // IC8TEM-Claude (11/12, voce 150, revisione): la riga FSK441 sommata (★) e' una stima da piu' ping, col vincolo del
+  // QSO: si mostra (display MS, Band activity) ma non entra nel riconoscitore MS a priori (che impara e salva i pesi),
+  // non guida Wait, risposta automatica, auto-sequenza, rinuncia del QSO, rapporto ricevuto e PSKReporter, anche quando
+  // arriva dal secondo canale SDR con la radio in un altro modo
+  bool const nbmStar = message.contains (QChar {0x2605});
+  if (!m_nbmLateLine && !nbmStar)
     {
       auto const v = nbmMsPrioriJudge (decodedtext, m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel, source);
       if (v.judged)
@@ -4123,14 +4128,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // IC8TEM-Claude (8/12, voce 10): in FSK441 i messaggi sono testo libero (non 77 bit): attesa e risposta, risposta
   // automatica al CQ e auto-sequenza di WSJT-X li leggerebbero male. Li guida nbmFsk441Decode piu' sotto
   bool const fsk441 = nbmFsk441Active ();
-  if (!nbmMsDoubt && !fsk441 && processWaitReplyCall(
+  if (!nbmMsDoubt && !nbmStar && !fsk441 && processWaitReplyCall(
         decodedtext, DecodedMessageReaction::WaitDecodeSource::Msk144FastDecoder)
       == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
   // IC8TEM-Claude (6/12, revisione): con «(L)» nella colonna delle annotazioni la riga tardiva e' un messaggio standard
   // e arriverebbe alla risposta automatica al CQ (prima la «L» attaccata la rendeva non standard): a TX gia' in aria
   // cambierebbe DX call e messaggio a meta' periodo. La riga tardiva guida solo il QSO in corso (auto_sequence piu' sotto)
-  if (!m_nbmLateLine && !nbmMsDoubt && !fsk441)
+  if (!m_nbmLateLine && !nbmMsDoubt && !nbmStar && !fsk441)
     updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
   // IC8TEM-Claude (4/12, PE1GIX): per la riga della fase tardiva i filtri di Attivita' di banda li ha gia'
   // applicati nbmLateIngest (gli stessi delle righe normali); quelli qui sopra sono le regole MSK144.
@@ -4373,7 +4378,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   m_bDecoded=true;
   // IC8TEM-Claude (6/12, voce 9b): ping del corrispondente (lui trasmette: secondo campo, o CQ/QRZ col suo
   // nominativo); serve alla rinuncia del QSO random nei modi MS
-  if (nbmIsMsMode () && !m_nbmSecondChannelLine)
+  if (nbmIsMsMode () && !m_nbmSecondChannelLine && !nbmStar)   // voce 150: non la riga sommata
     {
       auto const w = decodedtext.message ().simplified ().split (' ');
       auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
@@ -4424,7 +4429,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
       if (!m_nbmSecondChannelLine) nbmFsk441Decode (message);
     }
-  else if ((!m_nbmSecondChannelLine || lateForMyQso) && !nbmMsDoubt)   // voce 23: la riga MS dubbia non guida il QSO
+  else if ((!m_nbmSecondChannelLine || lateForMyQso) && !nbmMsDoubt && !nbmStar)   // voce 23: la riga MS dubbia non guida il QSO
     {
       // IC8TEM-Claude (8/12, voce 0): a TX in corso auto_sequence chiede di rifare l'onda col messaggio nuovo;
       // nbmTxSwitchLate decide se il cambio va in aria adesso (finche' si decodifica) o al prossimo periodo
@@ -4435,8 +4440,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     }
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
-  write_all("Rx",message);
-  bool stdMsg = decodedtext.report(m_baseCall,
+  // voce 150 (revisione): ALL.TXT e' scritto nella codepage di Windows, dove la ★ diventerebbe «?» (carattere FSK441
+  // valido): la riga sommata vi si scrive con «[somma]» al posto della ★
+  write_all("Rx", nbmStar ? QString {message}.replace (QChar {0x2605}, QStringLiteral ("[somma]")) : message);
+  bool stdMsg = !nbmStar && decodedtext.report(m_baseCall,
                 Radio::base_callsign(ui->dxCallEntry->text()),m_rptRcvd);
   if (stdMsg && !m_nbmSecondChannelLine && !nbmMsDoubt) pskPost (decodedtext);
   if(ui->actionEnable_QSY_Popups->isChecked() || m_qsymonitorWidget) showQSYMessage(message);
