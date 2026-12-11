@@ -889,7 +889,8 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
 
   // NBMODES-IC8TEM (bozzetto Multi Answer 4): una tacca per slot in TX (colore = passo del QSO)
   // e una tratteggiata grigia per chi e' in coda, con l'etichetta in alto
-  if (m_bars && overPainter.isActive () && !m_nbmMarks.isEmpty () && (m_mode == "FT8" || m_mode == "FT4"))
+  // IC8TEM-Claude (11/12, voce 196): anche in Q65 (le tacche le mette solo la MA del Q65 Pile-up)
+  if (m_bars && overPainter.isActive () && !m_nbmMarks.isEmpty () && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "Q65"))
     {
       QPainter& mp = overPainter;
       mp.save ();

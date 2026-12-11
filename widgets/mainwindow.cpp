@@ -11163,7 +11163,7 @@ void MainWindow::nbmInstallCallMenu ()
           bool const ftLike = m_mode == "FT8" || m_mode == "MSK144" || m_mode == "FT4" || m_mode == "Q65";
           if (SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp)
             why1 = why2 = tr ("Not available in Fox/Hound mode: the double-click decides the messages.");
-          else if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
+          else if (m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))   // voce 196: anche Q65 Pile-up
             why1 = why2 = tr ("Multi Answer is on: the double-click queues the station.");
           else
             {
@@ -11366,7 +11366,8 @@ void MainWindow::handleDecodeSelection(
   // IC8TEM-Claude (3/12): Multi Answer come MSHV MAP - il doppio clic semplice su un segnale lo
   // mette in coda (lo serve il MAP in uno slot) invece di avviare un QSO singolo. Con modificatori
   // (Shift/Ctrl/Alt) resta il comportamento normale, per non togliere gli usi speciali.
-  if (m_nbmMaOn && modifiers == Qt::NoModifier && (m_mode == "FT8" || m_mode == "FT4"))
+  // IC8TEM-Claude (11/12, voce 196): anche in Q65 (Pile-up) il doppio clic mette in coda, come in FT8
+  if (m_nbmMaOn && modifiers == Qt::NoModifier && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))
     {
       QString nl = line;
       nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));

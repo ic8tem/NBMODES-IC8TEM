@@ -26,6 +26,23 @@ namespace nbm
     // 10 minuti: un QSO registrato non si registra di nuovo (log 13:00-13:01 G4NSO)
     constexpr qint64 kRelogGuardMs = 600000;
 
+    // IC8TEM-Claude (11/12, voce 196 = proposta Q3, IC8TEM: «Q3 mi serve per il pileup mode»): modi in cui la
+    // Multi Answer serve la coda. Q65 solo in seriale (un segnale TX: gli slot simultanei restano dell'FT8) e senza
+    // fase tardiva; il resto (prima chi e' a meta' QSO, N prove poi il successivo, chi e' nel log non entra) e' quello
+    // dell'FT8, coi tempi presi dal periodo. Revisione: in Q65 solo col Pile-up (scelta esplicita dell'operatore):
+    // la MA resta accesa nel .ini e in Q65 EME solo per ascoltare non deve mettere la TX in automatico.
+    inline bool modeServed (QString const& mode, bool q65Pileup)
+    {
+      return mode == QLatin1String ("FT8") || mode == QLatin1String ("FT4") || (mode == QLatin1String ("Q65") && q65Pileup);
+    }
+
+    // chiave del periodo di una riga decodificata: primo campo («hhmmss», o «hhmm» nei periodi da 60 s in su,
+    // dove left(6) prendeva anche l'inizio del rapporto e ogni riga sembrava un periodo nuovo)
+    inline QString periodKey (QString const& line)
+    {
+      return line.simplified ().section (QLatin1Char (' '), 0, 0);
+    }
+
     // rapporto «-12», «+05» o con la R davanti («R-12»)
     inline bool isReport (QString const& w)
     {
@@ -62,6 +79,26 @@ namespace nbm
     // R+rapporto o RRR, cioe' il QSO con me e' a meta' e le manca solo l'RR73
     inline bool qsoInProgress (QString const& w) {return rogerHasReport (w) || w == QLatin1String ("RRR");}
 
+    // voce 196 (revisione): parole di una riga «IO LUI ...»: a meta' QSO anche con «R» + locatore (scambio del
+    // Q65 Pile-up e dei contest VHF: «IC8TEM K1ABC R FN42»)
+    inline bool qsoInProgressWords (QStringList const& w)
+    {
+      static QRegularExpression const grid {R"(^[A-R]{2}[0-9]{2}$)"};
+      if (w.size () < 3) return false;
+      if (qsoInProgress (w[2])) return true;
+      return w[2] == QLatin1String ("R") && w.size () >= 4 && grid.match (w[3]).hasMatch () && w[3] != QLatin1String ("RR73");
+    }
+
+    // voce 196 (revisione): la coda dimentica chi non chiama da 16 periodi (4 minuti in FT8), al massimo 30 minuti
+    // (Q65-300: 16 periodi sarebbero 80 minuti)
+    inline qint64 queueExpiryMs (qint64 periodMs) {return std::min<qint64> (16 * periodMs, 30 * 60 * 1000);}
+
+    // voce 196 (revisione, voce 190): in Q65 EME dopo il log l'RRR resta in aria finche' il DX non manda il 73
+    // (W7GJ): la MA aspetta tante prove quante ne ha scelte l'operatore (almeno 2 periodi) invece di uno solo
+    inline qint64 holdAfterLogMs (qint64 periodMs, bool q65Eme, int tries)
+    {
+      return (q65Eme ? std::max (2, tries) : 1) * periodMs + 500;
+    }
     // gruppo nella coda: «rispondi subito» (punteggio massimo), poi chi e' a meta' QSO con me, poi tutti gli altri
     template <class Entry>
     int queueRank (Entry const& e)
