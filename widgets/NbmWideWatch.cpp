@@ -2,6 +2,7 @@
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
+#include "widgets/NbmNetLearn.hpp"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -43,8 +44,8 @@ namespace nbm
     setAttribute (Qt::WA_StyledBackground);
     resize (900, 520);
     {
-      auto const w = QSettings {}.value ("NBM/N6/w").toStringList ();
-      if (w.size () == 4) for (int i = 0; i < 4; ++i) w6_[i] = w[i].toDouble ();
+      // IC8TEM-Claude (11/12, voce 11): i pesi della N6 stanno in Reti-apprese.txt (nbm::n6Neuron, letti dalla finestra
+      // principale all'avvio, vecchi pesi di QSettings compresi)
       // IC8TEM-Claude (5/12, T3 multimodo): il modo della finestra si ritrova all'avvio (prima ripartiva sempre in FT8)
       auto const m = wide::parseModes (QSettings {}.value ("NBM/Wide/DefaultMode").toString ());
       if (!m.isEmpty ()) mode_ = m.join ('+');   // forma normale: "FT8+FT4"
@@ -372,8 +373,17 @@ namespace nbm
             job.utc = QDateTime::fromMSecsSinceEpoch (startMs, Qt::UTC).toString ("hhmmss");
             job.samples = samples;
             job.queuedMs = QDateTime::currentMSecsSinceEpoch ();
-            n6Features (job);
-            job.p = n6Score (job.x);
+            {
+              // IC8TEM-Claude (11/12, voce 11): N6 sotto il tetto comune di CPU delle reti; spenta, il canale ha
+              // p=0,5 e non si salta mai per la rete
+              nbm::NetBudget::Scope n6Cpu {nbm::Net::N6};
+              if (n6Cpu.on ())
+                {
+                  n6Features (job);
+                  job.p = n6Score (job.x);
+                  job.n6 = true;
+                }
+            }
             jobs_.enqueue (job);
             if (jobs_.size () > 2 * lanes_.size ())   // il decoder non sta al passo: si salta quello con meno probabilita' di segnale (N6)
               {
@@ -410,7 +420,7 @@ namespace nbm
     int best = 0;
     for (int i = 1; i < jobs_.size (); ++i) if (jobs_[i].p > jobs_[best].p) best = i;
     for (int i = jobs_.size () - 1; i >= 0 && jobs_.size () > lanes_.size (); --i)
-      if (i != best && jobs_[i].p < 0.1 && (++n6Explore_ % 5) != 0)
+      if (i != best && jobs_[i].n6 && nbm::n6Neuron ().skippable (jobs_[i].x) && (++n6Explore_ % 5) != 0)
         {
           jobs_.removeAt (i);
           if (i < best) --best;
@@ -498,21 +508,25 @@ namespace nbm
     job.x[3] = float (on) / frames;
   }
 
+  // IC8TEM-Claude (11/12, voce 11, revisione): la piu' alta fra la rete imparata e quella di serie: con la coda piena
+  // si toglie il canale con p piu' bassa, e pesi imparati male non devono far togliere un canale che i pesi di serie
+  // avrebbero tenuto
   double WideWatch::n6Score (float const * x) const
   {
-    double z = 0;
-    for (int i = 0; i < 4; ++i) z += w6_[i] * x[i];
-    return 1.0 / (1.0 + std::exp (-z));
+    auto const& n = nbm::n6Neuron ();
+    return std::max (n.scoreLearned (x), n.scorePrior (x));
   }
 
   void WideWatch::n6Learn (Job const& job, int decodes)
   {
-    double const t = decodes > 0 ? 1.0 : 0.0;
-    double const p = n6Score (job.x);
-    double const lr = 0.05;
-    for (int i = 0; i < 4; ++i) w6_[i] += lr * (t - p) * job.x[i];
-    QSettings st;
-    st.setValue ("NBM/N6/w", QStringList {QString::number (w6_[0]), QString::number (w6_[1]), QString::number (w6_[2]), QString::number (w6_[3])});
+    if (!job.n6) return;     // canale non valutato (N6 spenta dal tetto di CPU)
+    double p = 0;
+    {
+      nbm::NetBudget::Scope n6Cpu {nbm::Net::N6};
+      if (!n6Cpu.on ()) return;
+      p = n6Score (job.x);
+      nbm::n6Neuron ().learn (job.x, decodes);
+    }
     LOG_INFO ("N6 canale " << job.index << " " << job.mode << " p=" << p << " decodifiche=" << decodes << " occ=" << job.x[1] << " picco=" << job.x[2] << "dB pers=" << job.x[3]
                << " saltati=" << n6Dropped_);
   }

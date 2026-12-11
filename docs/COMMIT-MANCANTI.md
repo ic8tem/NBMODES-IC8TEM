@@ -881,6 +881,54 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Prova senza trasmettere**: WAV veri (pacchetto MS dell'operatore, WAV FT8 del 1/12); banco QtTest con un orologio di
   CPU finto per lo spegnimento; prova di azzeramento del file appreso.
 - **Dimensione**: lunga (un commit per rete, più quello del limite di CPU).
+- **Fatto (11/12, ramo `v11-reti`, installatore di prova 1.7.3-v11)**:
+  - **tetto comune del 5% di CPU** (`widgets/NbmNetLearn.*`, `nbm::NetBudget`): N1, N2, N5 e C15 misurano il loro
+    calcolo (la N6 si misura ma resta fuori: spenta, il decoder MSHV dovrebbe decodificare tutti i canali, costa di piu'); se nell'ultimo minuto insieme superano il 5% di tutta la CPU del PC, si spegne la piu' pesante per 10 minuti
+    (alla terza volta fino al riavvio), riga «RETI CPU» nel verboso; ogni 5 minuti, con le righe RISORSE, la quota di
+    ogni rete. Spenta, una rete non segna e non salta nulla. Il riconoscitore MS a priori resta fuori («CPU: nessun
+    limite», IC8TEM 8/12). Misura (test_nbm_net_learn::costo, i7-7700): N2 21 us per riga (FT8 affollato 0,006% di un
+    nucleo), N1 49 ms per periodo MS di 30 s (0,16% di un nucleo): anche con un PC 4 volte piu' lento restano sotto lo
+    0,4% di un PC a 2 nuclei, lontano dal 5%. Manca la misura sul PC vecchio vero (righe «RETI CPU» del verboso);
+  - **file appreso azzerabile**: `Reti-apprese.txt` nella cartella dati dell'istanza (N1, N2, N6; scritto con
+    QSaveFile ogni 10 minuti e alla chiusura; righe rovinate scartate, la rete riparte dai pesi di serie); i pesi N6
+    lasciano QSettings (`NBM/N6/w`, portati nel file una volta). Aiuto › «Azzera l'apprendimento delle reti neurali»
+    cancella anche `C15-rete-locatori.txt` e `MS-priori-appreso.txt` (`widgets/mainwindow_reti.cpp`);
+  - **N2**: mai piu' nascosta (tolto `n2Mode` 2); segna in grigio con ⚠ solo con i pesi riaddestrati
+    (`n2::kTrainedOnReal`, `static_assert` sulla soglia), se no solo il registro. Impara in locale (correzione a*z+b
+    dentro 0,5..2 e -2..+2, in uso dopo 300 esiti): il mittente torna in un altro periodo entro 30 minuti, o era gia'
+    stato sentito in un periodo prima = vera; non torna = falsa solo se sconosciuto (non lavorato, non LoTW, non in
+    CALL3); un esito per stazione ogni 30 minuti; cambio di banda o modo, 3 minuti senza righe, orologio indietro o rete
+    spenta dal tetto = attese scartate senza imparare; anche le righe che «solo CQ» non scrive dicono che il mittente e'
+    tornato. Riaddestrata su decodifiche vere
+    (`tools/n2/LEGGIMI.md`: `etichette.js`, `nbm_n2_features` con lo stesso codice del programma, `addestra.js`):
+    dati: 516 WAV FT8 dell'operatore decodificati con nbmodes-decoder (12393 righe) piu' le righe ricevute dei registri
+    ALL.TXT (dicembre e generale, una vera ogni 40, tutte le false); etichette: 38085 vere, 50 false (37456 incerte
+    fuori). Prova incrociata in 5 parti: rete nuova, soglia 0,01: vere segnate 33/38085 (0,09%), false prese 17/50 (34%);
+    rete di prima (simulazioni del 30/11, soglia 0,2): vere segnate 37/38085 (0,10%), false prese 5/50 (10%). La rete di
+    prima segnava soprattutto nominativi speciali veri (<EM35UARL>, <A61DD/55>, <R1941MB>...: il «troppe e buone» del
+    30/11); la nuova segna le false evidenti (VB2CBI OU2ICA QN00, J30XOW 3L8FWW RH65, CQ X8DG 3LRR1, 6X1CTP FI91) e lascia
+    le «false» del registro che sono stazioni vere con locatore giusto (W9DHI PD0AAZ JO22, CQ HG3KA JN95). Le false sono
+    poche e in parte sbagliate (circa meta' delle 50 sono stazioni vere sentite una volta sola): con piu' registri e WAV
+    dei tester la rete si puo' riaddestrare con la stessa procedura.
+  - **N1**: sotto il tetto; la seconda rete ha una correzione appresa sulle zone che fa provare (esito = una decodifica
+    nella zona quando il periodo esce del tutto, in uso dopo 60 zone; non contano le zone che la finestra non decodifica
+    davvero: periodo escluso, TX, coda piena); una zona si scarta solo se la danno per persa
+    sia la rete di serie sia quella corretta. Sui 649 WAV veri dei ping decodificati (8/12 MSK144, 10/12 JT6M) la N1
+    proporrebbe 491 zone su 595 (83%), ma sui JT6M chiama «rumore» il 59% dei ping buoni: **il riaddestramento offline
+    della N1 non si puo' fare con questi WAV** (contengono solo i ping decodificati, niente negativi): servono periodi MS
+    interi registrati;
+  - **N5**: sotto il tetto; regola ritoccata sulle 649 righe JT6M vere del 10/12: «RRRR» vale RRR e il mio nominativo o
+    quello del DX intero dentro un pezzo rovinato conta («IZ8DSX RRRR RRRR», «…/UDH8BQA RRRR RRRR» non piu' segnate);
+    575 righe su 649 restano segnate (quasi tutte caratteri a caso), mai tolte;
+  - **N6**: pesi nel file appreso, dentro limiti; un canale si salta solo se lo danno per vuoto sia i pesi di serie sia
+    quelli imparati, e con la coda piena si toglie il canale con la piu' bassa fra le «p piu' alta delle due»
+    (l'apprendimento puo' solo far saltare meno canali); passo piu' piccolo sul picco in dB, vecchi pesi di QSettings
+    portati dentro i limiti. Sui 516 periodi FT8 veri (WAV dell'operatore,
+    tutti con decodifiche) i pesi di serie non ne salterebbero nessuno (p media 0,95);
+  - **C15**: sotto il tetto (spenta, nessun locatore cambia) e azzerabile dal menu.
+  - Prove: test_nbm_net_learn (orologio finto per il tetto, N6 mai spenta, file rovinato, limiti dell'apprendimento,
+    esiti N2 con stazione nota, gia' sentita, cambio di banda e silenzio, N6 «entrambe»), test_displaytext, test_nbm_colors::n5MsSuspectRule (righe JT6M vere). Restano: misura sul PC vecchio vero; periodi MS
+    interi per la N1; WAV e registri dei tester (col loro permesso) per allargare le false della N2.
 
 ### 12. PSK Reporter come conferma delle decodifiche, allargato
 - **Decisione di IC8TEM**: «solo come conferma delle decodifiche (filtro a priori), da allargare; niente mappa ne'

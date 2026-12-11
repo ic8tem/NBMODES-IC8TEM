@@ -41,6 +41,7 @@
 #include "Network/LotWUsers.hpp"
 #include "NbmPskHeard.hpp"
 #include "NbmPskValidate.hpp"
+#include "NbmNetLearn.hpp"
 #include "NbmMsPriori.hpp"
 #include "NbmFalseDecode.hpp"
 #include "logbook/DirectedCq.hpp"
@@ -1275,6 +1276,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   QColor nbmMarkColor;
   bool nbmMyCallLine {false}, nbmTxLine {false};
   bool nbmCallsMePartner {false};
+  // IC8TEM-Claude (11/12, voce 11, revisione): ogni riga FT8/FT4, anche quelle che «solo CQ» non scrive, dice alla N2
+  // che il mittente e' tornato; se no chi chiama CQ e poi fa QSO contava come decodifica falsa
+  qint64 const n2Now = QDateTime::currentMSecsSinceEpoch ();
+  QString const n2Period = decodedText.string ().left (6).trimmed ();
+  if ((mode == "FT8" || mode == "FT4") && nbm::netBudget ().allowed (nbm::Net::N2))
+    nbm::n2Seen (facts.sender, n2Period, n2Now, mode + ' ' + currentBand);
   auto is_73 = decodedText.messageWords().filter (message_73_regexp).size();
   if (decodedText.string ().contains (" CQ ")) {
     if (m_config->alert_CQ()) {
@@ -1691,17 +1698,35 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + mark;
       }
   }
-  // N2 (30/11): rete piccola che stima le decodifiche false; non cancella mai da sola, segna in grigio
-  // con ⚠ (o nasconde, se scelto in Impostazioni) e scrive nel registro
+  // N2 (30/11): rete piccola che stima le decodifiche false; non cancella mai da sola, segna in grigio con ⚠ e
+  // scrive nel registro. IC8TEM-Claude (11/12, voce 11, IC8TEM: «Decodifica giudicata falsa (N2/N5): SEGNARLA, NON
+  // TOGLIERLA»): tolto il modo «nasconde» (n2Mode 2); la rete impara in locale dagli esiti veri (il mittente torna in
+  // un altro periodo) e sta sotto il tetto comune del 5% di CPU delle reti: spenta, non segna nulla
   if ((mode == "FT8" || mode == "FT4"))
     {
       auto const raw = decodedText.string ();
       auto const line = raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp));
-      float const p = nbm::n2TrueProbability (line, logBook.countries (), myCall);
-      if (p < nbm::kN2Threshold)
+      nbm::N2Verdict n2;
+      bool n2On = false;
+      {
+        // si misura solo il calcolo della rete (revisione: non il registro)
+        nbm::NetBudget::Scope n2Cpu {nbm::Net::N2};
+        n2On = n2Cpu.on ();
+        if (!n2On) nbm::n2DropPending ();
+        else
+          {
+            bool const known = !facts.sender.isEmpty ()
+              && ((facts.worked && facts.worked->call) || m_config->lotw_users ().user (facts.sender)
+                  || (nbm::knownGridLookup () && !nbm::knownGridLookup () (facts.sender).isEmpty ()));
+            n2 = nbm::n2Judge (line, logBook.countries (), myCall, facts.sender, n2Period, n2Now, known);
+          }
+      }
+      if (n2On)
+      {
+      if (n2.doubtful)
         {
-          LOG_INFO ("N2 DUBBIA (p=" << p << ", solo registro): " << line.trimmed ().toStdString ());
-          if (nbm::workedStyle ().n2Mode == 2) return false;
+          LOG_INFO ("N2 DUBBIA (p=" << n2.p << ", di serie " << n2.pBase << (nbm::workedStyle ().n2Mode == 1 ? ", segnata" : ", solo registro")
+                    << "): " << line.trimmed ().toStdString ());
           if (nbm::workedStyle ().n2Mode == 1)
             {
               fg = QColor {0x9a, 0x9a, 0x9a};
@@ -1710,12 +1735,16 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
               message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
             }
         }
+      }
     }
   // N5 (8/12, voce 24, IC8TEM): nei modi MS a testo (JTMS, FSK441, ISCAT, JT6M) la riga con meno di due nominativi
   // si segna grigia con ⚠ come la N2; non si toglie mai da Attivita' di banda (voce 74)
+  // IC8TEM-Claude (11/12, voce 11): anche la N5 sta sotto il tetto comune di CPU delle reti (spenta = nessun segno)
+  if (nbm::n5MsTextMode (mode == "MSK144" && !nbm::n5LineMode ().isEmpty () ? nbm::n5LineMode () : mode))
   {
     QString const lineMode = mode == "MSK144" && !nbm::n5LineMode ().isEmpty () ? nbm::n5LineMode () : mode;
-    if (nbm::n5MsTextMode (lineMode)
+    nbm::NetBudget::Scope n5Cpu {nbm::Net::N5};
+    if (n5Cpu.on ()
         && nbm::n5MsSuspect (decodedText.message (), myCall, nbm::currentDxCall ()))
       {
         LOG_INFO ("N5 SOSPETTA (" << lineMode.toStdString () << ", segnata): " << decodedText.string ().trimmed ().toStdString ());

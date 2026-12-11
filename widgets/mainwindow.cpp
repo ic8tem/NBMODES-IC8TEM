@@ -5958,6 +5958,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
     writeSettings ();
   }
   nbmStationReferenceAtClose ();   // IC8TEM-Claude (10/12, voce 211): prima chiusura regolare, impronta di riferimento
+  nbmNetsSave ();   // IC8TEM-Claude (11/12, voce 11): quello che le reti hanno imparato
   // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
   if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ())) m_nbmG7->flushNow ();
   nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori

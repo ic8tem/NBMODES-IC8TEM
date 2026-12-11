@@ -223,6 +223,7 @@
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
+#include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
@@ -4030,6 +4031,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setObjectName (QStringLiteral ("nbmActResources"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {nbmResourcesWindow ();});
     ui->menuHelp->addAction (act);
+    nbmNetsSetup ();   // IC8TEM-Claude (11/12, voce 11): reti neurali (apprendimento locale, tetto del 5% di CPU)
     auto * t = new QTimer {this};
     t->setInterval (5 * 60 * 1000);
     connect (t, &QTimer::timeout, this, [this] {nbmLogResources ();});
@@ -5936,13 +5938,16 @@ void MainWindow::nbmEnsurePingDisplay ()
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 {
+  // IC8TEM-Claude (11/12, voce 11, revisione): zona della N1 che non si decodifica davvero (periodo escluso, TX, pochi
+  // campioni): non deve contare come «provata e vuota» nell'apprendimento della N1
+  auto const refused = [this, t0, t1] {if (m_nbmPing) m_nbmPing->pickRefused (t0, t1);};
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): niente decodifica
   // automatica dei ping; il clic dell'operatore decodifica lo stesso
   if (m_nbmPing)
     {
       bool const manual = m_nbmPing->manualPicking ();
       if (!nbmRxPeriodOk (m_nbmPing->pickSource ().utc.left (6).toInt (), manual,
-                          manual ? "clic sul display MS" : "decodifica automatica dei ping")) return;
+                          manual ? "clic sul display MS" : "decodifica automatica dei ping")) {refused (); return;}
     }
   if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () != "MSK144")
     {
@@ -5951,10 +5956,10 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
       return;
     }
-  if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) return;
-  if (m_nbmPing->livePicking () && (m_transmitting || m_diskData)) return;   // niente decodifica automatica in TX
+  if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) {refused (); return;}
+  if (m_nbmPing->livePicking () && (m_transmitting || m_diskData)) {refused (); return;}   // niente decodifica automatica in TX
   auto const& per = m_nbmPing->pickSource ();
-  if (per.samples.size () < 7168) return;
+  if (per.samples.size () < 7168) {refused (); return;}
   QVector<short> audio = per.samples;
   int npts = audio.size ();
   bool const zap = m_settings->value ("NBM/MsZap", false).toBool (), nb = m_settings->value ("NBM/MsNb", false).toBool ();
@@ -5977,6 +5982,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   if (pickQueued.loadAcquire () >= 12)
     {
       LOG_INFO ("Display MS: clic ignorato, gia' 12 decodifiche in coda");
+      refused ();
       return;
     }
   pickQueued.ref ();
@@ -10150,7 +10156,10 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.markOther = m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
   // N2 (30/11 sera, IC8TEM): in aria le righe segnate dubbie erano troppe e, controllate, buone:
   // la regola e' tolta. La rete resta solo nel registro (righe «N2 DUBBIA») per riaddestrarla sui dati veri.
-  st.n2Mode = 0;
+  // IC8TEM-Claude (11/12, voce 11, IC8TEM: «Decodifica giudicata falsa (N2/N5): SEGNARLA, NON TOGLIERLA»): il modo
+  // «nasconde» non c'e' piu'. Si segna (grigio con ⚠) solo quando i pesi vengono dal riaddestramento sui WAV veri
+  // (tools/n2/LEGGIMI.md, n2::kTrainedOnReal); con i pesi delle simulazioni resta solo il registro (revisione)
+  st.n2Mode = nbm::n2TrainedOnReal () ? 1 : 0;
   if (m_nbmPsk)
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());
@@ -13604,6 +13613,7 @@ void MainWindow::nbmLogResources ()
             << job.toStdString () << ", impegnata "
             << qRound (commit) << " MB; " << parts.join ("; ") << " (" << cores << " nuclei; allarme al "
             << int (nbm::ResourceAlarm::kOn) << "% del PC)");
+  nbmNetsLogCpu ();   // IC8TEM-Claude (11/12, voce 11): quota di CPU di ogni rete, per la misura sui PC vecchi
 }
 
 void MainWindow::nbmResourcesWindow ()

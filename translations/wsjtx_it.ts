@@ -17327,8 +17327,28 @@ Controlla l&apos;antenna</translation>
         <translation>Risorse (RAM e CPU)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13075"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13078"/>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Azzera l&apos;apprendimento delle reti neurali…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Le reti (N1 ping delle meteore, N2 decodifiche FT8/FT4 dubbie, N6 canali dell&apos;ascolto a banda larga, C15 locatori cambiati, MS a priori) imparano da questa stazione mentre si opera. Questo cancella quello che hanno imparato e riparte dai pesi di serie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Reti neurali</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Cancellare quello che le reti neurali hanno imparato in questa stazione e ripartire dai pesi di serie?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6481"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6484"/>
         <source>Resources (RAM and CPU)</source>
         <translation>Risorse (RAM e CPU)</translation>
     </message>

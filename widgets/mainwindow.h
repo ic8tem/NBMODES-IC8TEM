@@ -1867,6 +1867,15 @@ private:
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
   QDateTime m_nbmMsPrioriCall3Time;
   int m_nbmMsPrioriSaved {0};
+  // IC8TEM-Claude (11/12, voce 11): reti neurali, apprendimento locale e tetto di CPU (widgets/mainwindow_reti.cpp)
+  void nbmNetsSetup ();
+  void nbmNetsSave ();
+  void nbmNetsReset ();
+  void nbmNetsLogCpu ();
+  QString nbmNetsState () const;
+  QString m_nbmNetsSavedState;
+  bool m_nbmNetsDirty {false};
+  bool m_nbmNetsReady {false};   // letto all'avvio: solo allora si salva
   // IC8TEM-Claude (9/12, voce 6): chiamata automatica dei Ricercati (widgets/mainwindow_nbmwanted.cpp)
   void nbmWantedCollect (DecodedText const&);
   void nbmWantedComplete ();

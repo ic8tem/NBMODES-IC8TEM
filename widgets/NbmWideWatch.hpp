@@ -79,7 +79,8 @@ namespace nbm
     // IC8TEM-Claude (4/12, T2): la dial e il modo del canale si fissano quando il periodo entra in coda; un Apply
     // durante la decodifica cambia dials_ e mode_, ma le decodifiche in corso restano del canale e del modo veri
     struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5}; double dialHz {0}; QString mode;
-                qint64 queuedMs {0};};   // IC8TEM-Claude (5/12, T3 multimodo): quando e' entrato in coda
+                qint64 queuedMs {0};   // IC8TEM-Claude (5/12, T3 multimodo): quando e' entrato in coda
+                bool n6 {false};};     // IC8TEM-Claude (11/12, voce 11): valutato dalla N6 (non spenta dal tetto di CPU)
     // IC8TEM-Claude (5/12, T3 multimodo): una corsia per canale e modo, ognuna con il suo periodo (15/7,5/3,75 s)
     struct Lane {int ch {0}; QString mode; QVector<short> buf; qint64 period {-1};};
     void setChannels (QList<double> const& dialsHz, QList<QStringList> const& explicitModes);
@@ -89,7 +90,6 @@ namespace nbm
     void n6Features (Job& job) const;
     double n6Score (float const * x) const;
     void n6Learn (Job const& job, int decodes);
-    double w6_[4] {-5.0, 8.0, 0.12, 5.0};
     Job cur_;
     int curDecodes_ {0};
     int n6Dropped_ {0};

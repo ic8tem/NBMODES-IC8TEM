@@ -292,6 +292,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmJtdx.cpp
   widgets/NbmMshv.cpp
   widgets/NbmFalseDecode.cpp
+  widgets/NbmNetLearn.cpp
   widgets/NbmResizeBorder.cpp
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
@@ -325,6 +326,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_late.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp
+  widgets/mainwindow_reti.cpp
   widgets/mainwindow_rxperiod.cpp
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_waitpounce.cpp

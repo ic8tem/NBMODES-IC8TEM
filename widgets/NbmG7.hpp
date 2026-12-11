@@ -90,6 +90,7 @@ namespace nbm
   public:
     G7Locator (QNetworkAccessManager *, QString const& call3_path, QObject * parent = nullptr);
     ~G7Locator ();   // IC8TEM-Claude (5/12, C15): salva il neurone dei locatori alla chiusura
+    void resetNeuron ();   // IC8TEM-Claude (11/12, voce 11): azzera il neurone imparato e il suo file
     void setEnabled (bool on) {enabled_ = on;}
     bool enabled () const {return enabled_;}
     void reloadIndex ();          // dopo un aggiornamento di CALL3.TXT
