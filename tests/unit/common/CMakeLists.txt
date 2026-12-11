@@ -114,6 +114,7 @@ add_executable (test_displaytext
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskValidate.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp   # voce 11: tetto di CPU e apprendimento delle reti
   ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp   # nbm::msPrioriMark (voce 23), usato da displaytext.cpp
 )
 target_link_libraries (test_displaytext wsjt_qt wsjt_fort_common Qt5::Test)
@@ -583,6 +584,7 @@ add_executable (test_nbm_colors
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskValidate.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp   # voce 11: tetto di CPU e apprendimento delle reti
   ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
@@ -636,6 +638,7 @@ add_executable (test_nbm_band_line_fit
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskValidate.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp   # voce 11: tetto di CPU e apprendimento delle reti
   ${CMAKE_SOURCE_DIR}/widgets/NbmMsPriori.cpp
 )
 target_include_directories (test_nbm_band_line_fit PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1154,3 +1157,22 @@ target_include_directories (test_nbm_air_checkup PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_air_checkup Qt5::Test)
 add_test (NAME test_nbm_air_checkup COMMAND test_nbm_air_checkup)
 set_tests_properties (test_nbm_air_checkup PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (11/12, voce 11): reti neurali, tetto comune del 5% di CPU (orologio finto), apprendimento locale entro
+# i limiti, file appreso rovinato, N2 che impara dagli esiti veri
+add_executable (test_nbm_net_learn test_nbm_net_learn.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
+  ${CMAKE_SOURCE_DIR}/lib/nbm_pingfeatures.cpp
+  nbm_net_learn_cty_stub.cpp)
+target_include_directories (test_nbm_net_learn PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_net_learn Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_net_learn COMMAND test_nbm_net_learn)
+set_tests_properties (test_nbm_net_learn PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (11/12, voce 11): strumento per riaddestrare la N2 sulle decodifiche dei WAV veri (non e' una prova:
+# solo su richiesta, «make nbm_n2_features»; vedi tools/n2/LEGGIMI.md)
+add_executable (nbm_n2_features EXCLUDE_FROM_ALL nbm_n2_features.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp)
+target_include_directories (nbm_n2_features PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (nbm_n2_features wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Network Qt5::Widgets Qt5::WebSockets Qt5::Test)

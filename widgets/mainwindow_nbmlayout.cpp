@@ -3973,6 +3973,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setObjectName (QStringLiteral ("nbmActResources"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {nbmResourcesWindow ();});
     ui->menuHelp->addAction (act);
+    nbmNetsSetup ();   // IC8TEM-Claude (11/12, voce 11): reti neurali (apprendimento locale, tetto del 5% di CPU)
     auto * t = new QTimer {this};
     t->setInterval (5 * 60 * 1000);
     connect (t, &QTimer::timeout, this, [this] {nbmLogResources ();});
@@ -13066,6 +13067,7 @@ void MainWindow::nbmLogResources ()
             << job.toStdString () << ", impegnata "
             << qRound (commit) << " MB; " << parts.join ("; ") << " (" << cores << " nuclei; allarme al "
             << int (nbm::ResourceAlarm::kOn) << "% del PC)");
+  nbmNetsLogCpu ();   // IC8TEM-Claude (11/12, voce 11): quota di CPU di ogni rete, per la misura sui PC vecchi
 }
 
 void MainWindow::nbmResourcesWindow ()
