@@ -34,6 +34,10 @@ public:
   bool    m_diskData;
 
   void draw();		                                    //Update the Fast plot
+  // IC8TEM-Claude (10/12, voce 160): finestra nascosta: stesso stato di draw () (ore scritte, inizio del periodo) senza
+  // disegnare; redraw () la ridisegna tutta quando si riapre, con le ore di prima
+  void track();
+  void redraw();
   void setPlotZero(int plotZero);
   void setPlotGain(int plotGain);
   void setGreenZero(int n);
@@ -65,6 +69,10 @@ private:
   QString m_t;
   QString m_t0;
   QString m_t1;
+  QString m_tUp;    // voce 160: ora scritta in alto (periodo in corso) e in basso (periodo prima) all'ultimo azzeramento
+  QString m_tLow;
+  void drawImpl(bool keepTimes);
+  void newPeriodTimes();
   QString m_mode;
 
   double  m_pixPerSecond;

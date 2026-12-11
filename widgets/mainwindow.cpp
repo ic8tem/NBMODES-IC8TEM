@@ -3808,7 +3808,10 @@ void MainWindow::fastSink(qint64 frames)
   t = t.asprintf(" Rx noise: %5.1f ",px);
   ui->signal_meter_widget->setValue(rmsNoGain,pxmax); // Update thermometer
   nbmLevel (rmsNoGain, pxmax);   // NBMODES: barra MS stile MSHV
-  m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
+  // IC8TEM-Claude (10/12, voce 160): con la finestra FastGraph chiusa si aggiorna solo lo stato (ore, colonna): niente
+  // disegno su un pixmap che nessuno vede; alla riapertura showEvent la ridisegna da fast_s/fast_s2
+  if (m_fastGraph->isVisible ()) m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
+  else m_fastGraph->trackSpec(m_diskData,m_UTCdisk);
   // NBMODES (G3): display meteor scatter del bozzetto PingMS
   if (m_nbmPing && m_mode == "MSK144")
     {

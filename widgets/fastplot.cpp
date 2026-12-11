@@ -145,34 +145,74 @@ void FPlotter::setTRperiod(double p)
 }
 
 
-void FPlotter::draw()                                         //draw()
+// IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): la Fast Graph di WSJT-X
+// (finestra di solito chiusa: in MSK144 c'e' il display MS) si ridisegnava a ogni blocco audio anche nascosta, e a ogni
+// inizio periodo rifaceva punto per punto le due cascate (circa 45.000 drawPoint: 50-100 ms di finestra bloccata sui
+// PC vecchi). Ora a finestra nascosta si aggiorna solo lo stato (track); quando si riapre si ridisegna tutto (redraw)
+// con le stesse ore scritte di prima.
+void FPlotter::newPeriodTimes()   // ore di un azzeramento, come le scriveva draw ()
 {
-  QPainter painter1(&m_HorizPixmap);
-  QPoint LineBuf[703];
-  QPen penGreen(Qt::green,1);
+  if(m_diskData) {
+    int ih=m_UTCdisk/10000;
+    int im=m_UTCdisk/100 % 100;
+    int is=m_UTCdisk % 100;
+    m_t = m_t.asprintf("%2.2d:%2.2d:%2.2d",ih,im,is);
+  } else {
+    m_t=QDateTime::currentDateTimeUtc().toString("hh:mm:ss");
+  }
+  m_tUp = fast_jh>0 ? m_t : QString {};
+  m_tLow = (fast_jh>0 and m_jh0 < 9999) ? m_t0 : QString {};
+  m_t0=m_t;
+}
 
+void FPlotter::track()
+{
   if(m_diskData) {
     int ih=m_UTCdisk/10000;
     int im=m_UTCdisk/100 % 100;
     int is=m_UTCdisk % 100;
     m_t = m_t.asprintf("%2.2d:%2.2d:%2.2d",ih,im,is);
   }
-
-  int k0=m_jh0;
   if(fast_jh < m_jh0 or m_bPaint2) {
+    newPeriodTimes();
+    m_bPaint2=false;
+  }
+  if(fast_jh>0) m_jh0=fast_jh;
+}
+
+void FPlotter::redraw()
+{
+  m_bPaint2=true;
+  drawImpl(true);
+}
+
+void FPlotter::draw()                                         //draw()
+{
+  drawImpl(false);
+}
+
+void FPlotter::drawImpl(bool keepTimes)
+{
+  QPainter painter1(&m_HorizPixmap);
+  QPoint LineBuf[703];
+  QPen penGreen(Qt::green,1);
+
+  if(m_diskData and !keepTimes) {
+    int ih=m_UTCdisk/10000;
+    int im=m_UTCdisk/100 % 100;
+    int is=m_UTCdisk % 100;
+    m_t = m_t.asprintf("%2.2d:%2.2d:%2.2d",ih,im,is);
+  }
+
+  bool const clear = fast_jh < m_jh0 or m_bPaint2;
+  if(clear and !keepTimes) newPeriodTimes();
+  int k0=m_jh0;
+  if(clear) {
     k0=0;
     QRect tmp(0,0,m_w,119);
     painter1.fillRect(tmp,Qt::black);
     painter1.setPen(Qt::white);
-    if(m_diskData) {
-      int ih=m_UTCdisk/10000;
-      int im=m_UTCdisk/100 % 100;
-      int is=m_UTCdisk % 100;
-      m_t = m_t.asprintf("%2.2d:%2.2d:%2.2d",ih,im,is);
-    } else {
-      m_t=QDateTime::currentDateTimeUtc().toString("hh:mm:ss");
-    }
-    if(fast_jh>0) painter1.drawText(10,95,m_t);
+    if(!m_tUp.isEmpty()) painter1.drawText(10,95,m_tUp);
   }
 
   float gain = pow(10.0,(m_plotGain/20.0));
@@ -200,12 +240,11 @@ void FPlotter::draw()                                         //draw()
   }
   painter1.drawPolyline(LineBuf,j);
 
-  if((fast_jh < m_jh0) or m_bPaint2) {
+  if(clear) {
     QRect tmp(0,120,m_w,219);
     painter1.fillRect(tmp,Qt::black);
     painter1.setPen(Qt::white);
-    if(fast_jh>0 and m_jh0 < 9999) painter1.drawText(10,195,m_t0);
-    m_t0=m_t;
+    if(!m_tLow.isEmpty()) painter1.drawText(10,195,m_tLow);
 
     for(int k=0; k<64*fast_jh2; k++) {                      //Lower spectrogram
       int i = k%64;

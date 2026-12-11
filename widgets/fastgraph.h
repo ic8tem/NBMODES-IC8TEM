@@ -10,6 +10,7 @@ namespace Ui {
 
 class QSettings;
 class QCloseEvent;
+class QShowEvent;
 class QKeyEvent;
 
 class FastGraph : public QDialog
@@ -21,6 +22,8 @@ public:
   ~FastGraph ();
 
   void   plotSpec(bool diskData, int UTCdisk);
+  // IC8TEM-Claude (10/12, voce 160): finestra nascosta: solo lo stato, il disegno si rifa' tutto alla riapertura
+  void   trackSpec(bool diskData, int UTCdisk);
   void   saveSettings();
   void   setTRPeriod(double p);
   void   setMode(QString mode);
@@ -36,6 +39,7 @@ private slots:
 
 protected:
   void closeEvent (QCloseEvent *) override;
+  void showEvent (QShowEvent *) override;
   void keyPressEvent( QKeyEvent *e ) override;
 
 private:
