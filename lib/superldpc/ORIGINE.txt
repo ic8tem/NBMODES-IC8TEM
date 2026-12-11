@@ -10,4 +10,8 @@ Autore: Martino Merola IU8LMC (storia git di Decodium, Detector/fastldpc e Detec
 - 17/09: correzione delle licenze e attribuzioni dopo una revisione esterna dei sorgenti (revisore non nominato nel commit);
 - 17/11: revisioni del codice (OSD (174,77), cancello sul margine, correzioni del ponte);
 - 25/11: versione SSE2 per CPU senza AVX2.
+Nota sulla storia git (commit di Detector/fastldpc e Detector/superldpc, letti l'11/12/2026): dal 28/08 al 25/11
+molti commit di IU8LMC hanno la riga "Co-Authored-By" dell'assistente AI Claude di Anthropic (fra cui il 17/09 e la
+versione SSE2 del 25/11), e il 17/11 ci sono 14 commit dell'account "claude". E' uno strumento usato dall'autore,
+non un autore: il codice e le scelte sono di Martino Merola IU8LMC.
 Codice LDPC(174,91) e CRC-14: protocollo FT8 di Steve Franke K9AN e Joe Taylor K1JT; tabelle verificate su ft8_lib (Karlis Goba YL3JG, MIT).
