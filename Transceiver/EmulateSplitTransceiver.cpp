@@ -1,9 +1,5 @@
 #include "EmulateSplitTransceiver.hpp"
 
-#include <QMetaObject>
-
-#include "Logger.hpp"
-
 #include "moc_EmulateSplitTransceiver.cpp"
 
 EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
@@ -11,7 +7,6 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
                                                   QObject * parent)
   : Transceiver {logger, parent}
   , wrapped_ {std::move (wrapped)}
-  , log_ {logger}
   , rx_frequency_ {0}
   , tx_frequency_ {0}
   , split_ {false}
@@ -51,7 +46,6 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
 #if WSJT_TRACE_CAT
   qDebug () << "EmulateSplitTransceiver::set: state:" << s << "#:" << sequence_number;
 #endif
-  bool const was_tx = tx_requested_;
   // save for use in updates
   rx_frequency_ = s.frequency ();
   tx_frequency_ = s.tx_frequency ();
@@ -86,75 +80,7 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
   physical_request_ = emulated_state.frequency_request (RigFrequency::Path::Rx);
   emulated_state.split (false);
   emulated_state.tx_frequency (0);
-  // IC8TEM-Claude (12/12, fine TX col Fake It): si ricorda lo stato di ricezione da rimandare se la radio resta
-  // sulla frequenza di TX (comando CAT perso, per esempio per il rientro di RF). Si arma solo quando la TX ha
-  // spostato davvero la radio (TX diversa dalla RX); una nuova TX o il passaggio a simplex lo disarmano
-  if (tx_requested_ || !split_)
-    restore_armed_ = false;
-  else
-    {
-      last_rx_state_ = emulated_state;
-      last_rx_sequence_ = sequence_number;
-      if (was_tx && tx_frequency_ && rx_frequency_ && tx_frequency_ != rx_frequency_)
-        {
-          restore_armed_ = true;
-          restore_tries_ = 0;
-          restore_clock_.start ();
-        }
-    }
-  in_wrapped_set_ = true;
   wrapped_->set (emulated_state, sequence_number);
-  in_wrapped_set_ = false;
-}
-
-void EmulateSplitTransceiver::check_rx_restored (TransceiverState const& state)
-{
-  if (!restore_armed_ || in_wrapped_set_) return;
-  if (tx_requested_ || state.ptt () || !split_ || restore_clock_.elapsed () > restore_window_ms)
-    {
-      restore_armed_ = false;
-      return;
-    }
-  auto const f = state.frequency ();
-  if (!f) return;
-  // tornata sulla RX, oppure mossa dall'operatore su un'altra frequenza: niente da rimettere
-  if (!RigFrequency::within_resolution (f, tx_frequency_, frequency_resolution_)
-      || RigFrequency::within_resolution (f, rx_frequency_, frequency_resolution_))
-    {
-      restore_armed_ = false;
-      return;
-    }
-  if (restore_tries_ >= restore_max_tries)
-    {
-      restore_armed_ = false;
-      if (log_)
-        LOG_LOG_LOCATION (*log_, warning, "FAKE IT: la radio resta sulla frequenza di TX " << f << " Hz dopo "
-                          << restore_max_tries << " tentativi di rimetterla in RX (" << rx_frequency_ << " Hz): lascio stare");
-      return;
-    }
-  // rimandato al giro dopo del ciclo di eventi: qui si e' dentro l'emissione del trasmettitore avvolto (lettura)
-  if (restore_queued_) return;
-  restore_queued_ = true;
-  ++restore_tries_;
-  if (log_)
-    LOG_LOG_LOCATION (*log_, warning, "FAKE IT: dopo la TX la radio e' rimasta sulla frequenza di TX " << f
-                      << " Hz invece di tornare in RX (" << rx_frequency_ << " Hz), forse un comando CAT perso"
-                      " (rientro di RF?): la rimetto in RX, tentativo " << restore_tries_ << "/" << restore_max_tries);
-  QMetaObject::invokeMethod (this, [this] {restore_rx ();}, Qt::QueuedConnection);
-}
-
-void EmulateSplitTransceiver::restore_rx ()
-{
-  restore_queued_ = false;
-  if (!restore_armed_ || tx_requested_ || !split_) return;
-  // senza richieste di frequenza: il trasmettitore avvolto confronta la RX voluta con l'ultima lettura (la TX) e
-  // rimanda il comando; una richiesta gia' chiusa (anche fallita) verrebbe invece solo ripetuta come esito
-  auto s = last_rx_state_;
-  s.frequency_request (RigFrequency::Path::Rx, {});
-  s.frequency_request (RigFrequency::Path::Tx, {});
-  in_wrapped_set_ = true;
-  wrapped_->set (s, last_rx_sequence_);
-  in_wrapped_set_ = false;
 }
 
 void EmulateSplitTransceiver::handle_frequency_result (RigFrequency::Result const& result)
@@ -208,7 +134,6 @@ void EmulateSplitTransceiver::handle_update (TransceiverState const& state,
     }
   else
     {
-      check_rx_restored (state);
       TransceiverState new_state {state};
       // Fake split QSYs the rig to the TX dial before the PTT echo may
       // arrive. Keep that transient from being adopted as the RX dial.

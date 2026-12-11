@@ -45,7 +45,6 @@ public:
   {
     last_state = state;
     last_sequence_number = sequence_number;
-    ++sets;
   }
 
   void start (unsigned sequence_number) noexcept override
@@ -70,7 +69,6 @@ public:
 
   TransceiverState last_state;
   unsigned last_sequence_number {0};
-  int sets {0};
 };
 
 class TestEmulateSplitTransceiver : public QObject
@@ -369,98 +367,6 @@ private:
     QCOMPARE (published.tx_frequency (), requested.tx_frequency ());
     QVERIFY (published.split ());
     QVERIFY (!published.ptt ());
-  }
-
-  // IC8TEM-Claude (12/12, IC8TEM: «se è attivo fake it ... se non torna indietro la frequenza che si è spostata,
-  // rimetti tu a posto la frequenza»): a fine TX la radio letta ancora sulla frequenza di TX viene rimessa in RX,
-  // al massimo 3 volte; se torna in RX (o l'operatore la sposta altrove) non si tocca piu'
-  static Transceiver::TransceiverState fakeItState (bool ptt)
-  {
-    Transceiver::TransceiverState s;
-    s.online (true);
-    s.frequency (3573000);
-    s.tx_frequency (3571500);
-    s.split (true);
-    s.ptt (ptt);
-    return s;
-  }
-  static Transceiver::TransceiverState rigReads (Transceiver::Frequency f)
-  {
-    Transceiver::TransceiverState s;
-    s.online (true);
-    s.frequency (f);
-    s.split (false);
-    s.ptt (false);
-    return s;
-  }
-
-  Q_SLOT void fakeItRestoresRxWhenRigStaysOnTx ()
-  {
-    auto * fake = new FakeTransceiver;
-    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
-    QSignalSpy updates {&transceiver, &Transceiver::update};
-    transceiver.set (fakeItState (true), 1);
-    QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {3571500});
-    transceiver.set (fakeItState (false), 2);
-    QCOMPARE (fake->sets, 2);
-    QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {3573000});
-    // comando perso: la radio resta sulla TX
-    for (int i = 1; i <= EmulateSplitTransceiver::restore_max_tries; ++i)
-      {
-        fake->send_update (rigReads (3571500), 2);
-        QCoreApplication::processEvents ();
-        QCOMPARE (fake->sets, 2 + i);
-        QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {3573000});
-        QVERIFY (!fake->last_state.ptt ());
-        QVERIFY (!fake->last_state.frequency_request (RigFrequency::Path::Rx));
-        // l'interfaccia continua a vedere la RX
-        auto const published = qvariant_cast<Transceiver::TransceiverState> (updates.last ().at (0));
-        QCOMPARE (published.frequency (), Transceiver::Frequency {3573000});
-      }
-    // dopo 3 tentativi si lascia stare
-    fake->send_update (rigReads (3571500), 2);
-    QCoreApplication::processEvents ();
-    QCOMPARE (fake->sets, 2 + EmulateSplitTransceiver::restore_max_tries);
-  }
-
-  Q_SLOT void fakeItDoesNotFightOperatorAfterRxReturned ()
-  {
-    auto * fake = new FakeTransceiver;
-    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
-    transceiver.set (fakeItState (true), 1);
-    transceiver.set (fakeItState (false), 2);
-    fake->send_update (rigReads (3573000), 2);   // tornata in RX
-    QCoreApplication::processEvents ();
-    fake->send_update (rigReads (3571500), 2);   // poi l'operatore gira la manopola proprio li'
-    QCoreApplication::processEvents ();
-    QCOMPARE (fake->sets, 2);
-    // una nuova TX e la sua fine riarmano il controllo
-    transceiver.set (fakeItState (true), 3);
-    transceiver.set (fakeItState (false), 4);
-    fake->send_update (rigReads (3571500), 4);
-    QCoreApplication::processEvents ();
-    QCOMPARE (fake->sets, 5);
-    // durante una nuova TX niente ripristino in coda
-    fake->send_update (rigReads (3571500), 4);
-    transceiver.set (fakeItState (true), 5);
-    QCoreApplication::processEvents ();
-    QCOMPARE (fake->sets, 6);
-    QVERIFY (fake->last_state.ptt ());
-  }
-
-  Q_SLOT void fakeItWithoutDialShiftNeverRestores ()
-  {
-    auto * fake = new FakeTransceiver;
-    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
-    auto on = fakeItState (true);
-    on.tx_frequency (on.frequency ());   // audio TX nella banda: la radio non si sposta
-    auto off = on;
-    off.ptt (false);
-    transceiver.set (on, 1);
-    transceiver.set (off, 2);
-    fake->send_update (rigReads (3573000), 2);
-    QCoreApplication::processEvents ();
-    QCOMPARE (fake->sets, 2);
   }
 };
 
