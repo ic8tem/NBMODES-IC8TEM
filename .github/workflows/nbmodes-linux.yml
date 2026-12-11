@@ -7,6 +7,8 @@
 #   - NBMODES-IC8TEM-<ver>-x86_64.AppImage   un solo file con Qt e librerie dentro (linuxdeploy + plugin Qt)
 # I file restano negli artefatti della run (nbmodes-ic8tem-linux-x86_64). Parte col push sul ramo linux-pacchetti
 # oppure a mano (Actions › NBMODES-IC8TEM Linux › Run workflow, se il file e' anche sul ramo principale).
+# IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+# pacchetti linux»): versione predefinita 1.9.0 (input «version» per le altre; il push usa la predefinita).
 name: NBMODES-IC8TEM Linux
 
 on:
@@ -15,8 +17,8 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "versione mostrata dal programma (es. 1.7.2)"
-        default: "1.7.2"
+        description: "versione mostrata dal programma (es. 1.9.0)"
+        default: "1.9.0"
 
 permissions:
   contents: read
@@ -26,7 +28,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     env:
-      NBM_VERSION: ${{ inputs.version || '1.7.2' }}
+      NBM_VERSION: ${{ inputs.version || '1.9.0' }}
       PREFIX: /opt/nbmodes-ic8tem
     steps:
       - uses: actions/checkout@v4
