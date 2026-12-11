@@ -17,6 +17,7 @@
 #include "DecodeClassification.hpp"
 #include "MetaDataRegistry.hpp"
 #include "logbook/logbook.h"
+#include "logbook/NbmClubLogDxcc.hpp"
 #include "logbook/NbmDxccStatus.hpp"
 #include "logbook/NbmNotify.hpp"
 #include "logbook/WorkedBefore.hpp"
@@ -302,6 +303,43 @@ private Q_SLOTS:
           same += before;
         }
     QVERIFY (same >= names.size () * 3);
+  }
+
+  // IC8TEM-Claude (11/12, voce 34 seguito): stato di Club Log (tabella finta in memoria, nessuna rete) unito al
+  // log locale: il Giappone, mai lavorato nel log di NBMODES ma lavorato in 40 m secondo Club Log, non e' un ATNO
+  void clubLogJoin ()
+  {
+    rules (true, true);
+    nbm::clublog::Chart chart;
+    QVERIFY (nbm::clublog::parse (R"({"339": {"40": 2}})", chart));
+    nbm::clublog::current () = chart;
+    QCOMPARE (alert ("CQ JA1ABC PM95", "20m", 0),
+              QString {"20m JA1ABC — Test Japan: new on 20m (worked on 40m, not confirmed)"});
+    QVERIFY (alert ("CQ JA2ABC PM95", "40m", 0).isEmpty ());   // lavorato in 40 m secondo Club Log
+    nbm::clublog::current ().clear ();
+    nbm::dxccAlertReset ();
+    QCOMPARE (alert ("CQ JA1ABC PM95", "20m", 0), QString {"ATNO JA1ABC — Test Japan: never worked (ATNO)"});
+    rules (false, false);
+  }
+
+  // IC8TEM-Claude (11/12, voce 34 seguito): avviso per Telegram (destinatario finto), desktop spento
+  void telegramSink ()
+  {
+    rules (false, false);
+    nbm::notifyRules ().telegramAtno = true;
+    QVERIFY (alert ("CQ JA1ABC PM95", "20m", 0).isEmpty ());   // senza chi invia, le regole di Telegram non contano
+    QStringList sent;
+    QList<nbm::DxccAlertKind> kinds;
+    nbm::setDxccAlertSink ([&] (QString const& t, nbm::DxccAlertKind k) {sent << t; kinds << k;});
+    nbm::dxccDesktopAlert (decode ("CQ JA1ABC PM95", "20m"), "20m", *logbook_, nullptr);
+    QCOMPARE (sent, (QStringList {"ATNO JA1ABC — Test Japan: never worked (ATNO)"}));
+    QCOMPARE (kinds.value (0), nbm::DxccAlertKind::Atno);
+    // «nuovo sulla banda» spento per Telegram: niente invio
+    nbm::dxccDesktopAlert (decode ("CQ VE2XYZ FN46", "40m"), "40m", *logbook_, nullptr);
+    QCOMPARE (sent.size (), 1);
+    nbm::setDxccAlertSink ({});
+    nbm::notifyRules ().telegramAtno = false;
+    rules (false, false);
   }
 
   // dopo il QSO il paese non e' piu' nuovo sulla banda: niente avviso

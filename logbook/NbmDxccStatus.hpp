@@ -27,6 +27,9 @@ namespace nbm
     bool confirmedBand {false};    // confermato LoTW sulla banda
     QStringList bandsWorked;       // bande ADIF maiuscole (es. "20M"), in ordine
     QStringList bandsConfirmed;
+    // IC8TEM-Claude (11/12, voce 34 seguito): stato unito con Club Log (NbmClubLogDxcc.hpp): Club Log conta anche
+    // le QSL cartacee, quindi «confermato» non e' piu' solo LoTW
+    bool clubLog {false};
 
     bool known () const {return !country.isEmpty ();}
     bool atno () const {return known () && !worked;}                  // All Time New One
@@ -103,10 +106,12 @@ namespace nbm
     if (s.atno ()) return tr ("%1: never worked (ATNO)").arg (s.country);
     auto const b = band.trimmed ().toLower ();
     if (s.newBand ())
-      return (s.confirmed ? tr ("%1: new on %2 (worked on %3, confirmed on LoTW)")
+      return (s.confirmed ? (s.clubLog ? tr ("%1: new on %2 (worked on %3, confirmed on Club Log)")
+                                       : tr ("%1: new on %2 (worked on %3, confirmed on LoTW)"))
                           : tr ("%1: new on %2 (worked on %3, not confirmed)"))
         .arg (s.country, b, s.bandsWorked.join (' ').toLower ());
-    if (s.confirmedBand) return tr ("%1: confirmed on LoTW on %2").arg (s.country, b);
+    if (s.confirmedBand)
+      return (s.clubLog ? tr ("%1: confirmed on %2 (Club Log)") : tr ("%1: confirmed on LoTW on %2")).arg (s.country, b);
     return tr ("%1: worked on %2, not confirmed").arg (s.country, b);
   }
 

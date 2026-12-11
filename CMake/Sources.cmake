@@ -268,6 +268,9 @@ set (wsjtx_CXXSRCS
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
   widgets/NbmLogUpload.cpp
+  widgets/NbmTelegram.cpp          # IC8TEM-Claude (11/12, voce 34 seguito)
+  widgets/NbmClubLogDxccFetch.cpp
+  widgets/NbmDxccOnline.cpp
   widgets/NbmLogWindow.cpp
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmWhoHearsMe.cpp
