@@ -13324,6 +13324,14 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3479"/>
         <source>Show the Status, Queues and lists and Decode cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
         <translation>Mostra le schede Stato, Code e liste e Decodifica in una finestra propria, da mettere dove vuoi (anche nelle viste compatta, MSHV e JTDX)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Schede Stato e Opzioni ascolto in una finestra separata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Mostra le schede Stato, Code e liste e Opzioni ascolto in una finestra propria, da mettere dove vuoi (anche nelle viste compatta, MSHV e JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5874"/>
@@ -16390,6 +16398,14 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
         <source>Decode ▾</source>
         <translation>Decodifica ▾</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>Decoder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Opzioni ascolto</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3091"/>
