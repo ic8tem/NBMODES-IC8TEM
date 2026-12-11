@@ -164,6 +164,58 @@ jobs:
             nsis qtbase5-dev-tools qttools5-dev-tools qt5-qmake file
           echo "MXE: $(cat mxe/NBM-MXE-COMMIT.txt)"
 
+      # IC8TEM-Claude (11/12, run Win32 #2 della 1.9.0: «'WaitOnAddress' is not a member of 'boost::winapi'» in
+      # boost/atomic/detail/wait_ops_windows.hpp, da Logger.cpp e da tutto quello che include boost/log): MXE e4e8588d
+      # porta Boost 1.90, e Boost.Atomic dalla 1.89 non supporta piu' Windows prima del 10 (changelog di Boost.Atomic,
+      # «removed support for Windows versions older than Windows 10»). Si rifà dentro MXE la Boost 1.88, l'ultima che
+      # va su Windows 7, con _WIN32_WINNT e BOOST_USE_WINAPI_VERSION a 0x0601: cosi' neanche le DLL di Boost importano
+      # WaitOnAddress (api-ms-win-core-synch-l1-2-0, Windows 8+). Stacktrace non serve a NBMODES e si salta.
+      # La cache di MXE non cambia: si ricompila solo Boost a ogni run (circa 20 minuti).
+      - name: Boost 1.88 per Windows 7 (dentro MXE)
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y --no-install-recommends autopoint bison flex g++-multilib gettext gperf intltool \
+            libc6-dev-i386 libgdk-pixbuf-2.0-dev libltdl-dev libgl-dev libpcre3-dev libssl-dev libtool-bin \
+            libxml-parser-perl lzip p7zip-full python3-mako python3-packaging python-is-python3 ruby sqlite3 unzip
+          # wrapper di ccache rotti dalla pulizia della cache (vedi il passo «Compilazione»)
+          B="$PWD/mxe/usr/x86_64-pc-linux-gnu/bin"
+          mkdir -p "$B"
+          for t in gcc g++ c++ cpp; do
+            real="$PWD/mxe/usr/bin/$MXE_TARGET-$t"
+            w="$B/$MXE_TARGET-$t"
+            [ -x "$real" ] || continue
+            if ! "$w" --version >/dev/null 2>&1; then
+              rm -f "$w"
+              printf '#!/bin/sh\nexec "%s" "$@"\n' "$real" > "$w"
+              chmod +x "$w"
+              echo "wrapper rifatto: $w"
+            fi
+          done
+          cd mxe
+          # patch di MXE per Boost 1.89 (solo darwin.jam): quella attuale ha anche un pezzo per Stacktrace 1.90
+          curl -fsSL https://raw.githubusercontent.com/mxe/mxe/a0b0ea87c5/src/boost-1-fixes.patch -o src/boost-1-fixes.patch
+          sed -i \
+            -e 's/^\$(PKG)_VERSION  := 1\.90\.0$/$(PKG)_VERSION  := 1.88.0/' \
+            -e 's/^\$(PKG)_CHECKSUM := 49551aff3b22cbc5c5a9ed3dbc92f0e23ea50a0f7325b0d198b705e8ee3fc305$/$(PKG)_CHECKSUM := 46d9d2c06637b219270877c9e16155cbd015b6dc84349af064c088e9b5b12f7b/' \
+            -e 's/^        toolset=gcc-mxe \\$/        toolset=gcc-mxe define=_WIN32_WINNT=0x0601 define=BOOST_USE_WINAPI_VERSION=0x0601 --without-stacktrace \\/' \
+            src/boost.mk
+          grep -q '_VERSION  := 1.88.0' src/boost.mk && grep -q '46d9d2c06637b219' src/boost.mk \
+            && grep -q 'BOOST_USE_WINAPI_VERSION=0x0601 --without-stacktrace' src/boost.mk \
+            || { echo "::error::src/boost.mk di MXE non ha la forma attesa"; grep -n 'VERSION\|CHECKSUM\|toolset' src/boost.mk; exit 1; }
+          # i file CMake della 1.90 resterebbero accanto a quelli della 1.88 e find_package sceglierebbe la versione piu' alta
+          rm -rf usr/$MXE_TARGET/lib/cmake/*-1.90.0
+          make MXE_TARGETS="$MXE_TARGET" MXE_PLUGIN_DIRS= MXE_USE_CCACHE= JOBS="$(nproc)" boost
+          ls -d usr/$MXE_TARGET/lib/cmake/Boost-*
+          grep -m1 'define BOOST_LIB_VERSION' "usr/$MXE_TARGET/include/boost/version.hpp"
+          # nessuna DLL di Boost deve chiedere API di Windows 8+
+          bad=0
+          for d in usr/$MXE_TARGET/bin/libboost_*.dll; do
+            if "usr/bin/$MXE_TARGET-objdump" -p "$d" | grep -qi 'api-ms-win-core-synch-l1-2-0'; then
+              echo "::error::$d importa api-ms-win-core-synch-l1-2-0 (Windows 8+)"; bad=1
+            fi
+          done
+          exit $bad
+
       - name: Hamlib
         run: |
           set -euo pipefail
