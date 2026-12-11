@@ -25988,8 +25988,8 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Not found on QRZ.com</source>
-        <translation>Nenájdené na QRZ.com</translation>
+        <source>Not found on %1</source>
+        <translation>Nenájdené na %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>

@@ -16,6 +16,10 @@
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
+#include <QUrl>
+#include <QByteArrayList>
+#include <QList>
+#include <QPair>
 #include <QXmlStreamReader>
 #include <QtMath>
 
@@ -160,10 +164,12 @@ namespace nbm
         .arg (esc (name), v);
     }
 
-    inline QString html (Facts const& f)
+    // titlePt: 15 nella finestra, piu' piccolo nel fumetto della vista compatta (voce 171)
+    inline QString html (Facts const& f, int titlePt = 15)
     {
       if (f.call.isEmpty ()) return QStringLiteral ("<p style=\"color:#5B6475\">%1</p>").arg (esc (tr ("No DX call")));
-      QString s = QStringLiteral ("<p style=\"font-size:15pt\">%1</p><table>").arg (f.newCall ? "<b>" + esc (f.call) + "</b>" : esc (f.call));
+      QString s = QStringLiteral ("<p style=\"font-size:%2pt\">%1</p><table>").arg (f.newCall ? "<b>" + esc (f.call) + "</b>" : esc (f.call))
+        .arg (titlePt);
       if (f.newCall)
         s += QStringLiteral ("<tr><td style=\"color:#5B6475;padding-right:10px\">%1</td><td><b>%2</b></td></tr>")
           .arg (esc (tr ("Callsign")), esc (f.hist.qsos > 0 && !f.band.isEmpty () ? tr ("new on %1").arg (f.band) : tr ("never worked")));
@@ -207,6 +213,7 @@ namespace nbm
       QString country;
       QString grid;
       QString email;
+      QString service;          // voce 171: «QRZ.com» o «HamQTH» (da dove vengono i dati)
       bool found () const {return !call.isEmpty ();}
     };
 
@@ -242,6 +249,7 @@ namespace nbm
             inCallsign = false;
         }
       q.name = (fname + ' ' + lname).simplified ();
+      q.service = QStringLiteral ("QRZ.com");
       return q;
     }
 
@@ -251,7 +259,8 @@ namespace nbm
       if (!status.isEmpty ()) return QStringLiteral ("<p style=\"color:#5B6475\">%1</p>").arg (esc (status));
       if (!q.found ())
         return QStringLiteral ("<p style=\"color:#5B6475\">%1</p>")
-          .arg (esc (q.error.isEmpty () ? tr ("Not found on QRZ.com") : q.error));
+          .arg (esc (q.error.isEmpty () ? tr ("Not found on %1").arg (q.service.isEmpty () ? QStringLiteral ("QRZ.com") : q.service)
+                     : q.error));
       QString s = "<table>";
       if (!q.name.isEmpty ()) s += row (tr ("Name"), q.name, false);
       auto const addr = QStringList {q.addr1, q.addr2, q.country}.join (", ").replace (QRegularExpression {"(, )+"}, ", ");
@@ -260,6 +269,133 @@ namespace nbm
       if (!q.grid.isEmpty ()) s += row (tr ("Locator"), q.grid, false);
       if (!q.email.isEmpty ()) s += row (tr ("E-mail"), q.email, false);
       return s + "</table>";
+    }
+
+    // IC8TEM-Claude (11/12, voce 171 = 137, voce 66: «nome/indirizzo/locatore da QRZ.com XML se c'e' l'abbonamento,
+    // altrimenti HamQTH»): HamQTH e' gratuito. Accesso: https://www.hamqth.com/xml.php?u=UTENTE&p=PASSWORD ->
+    // <session><session_id>…</session_id></session> (vale un'ora); ricerca: ?id=SESSIONE&callsign=…&prg=NBMODES ->
+    // <search>…</search>, oppure <session><error>…</error></session> (nominativo non trovato, sessione scaduta,
+    // utente o password sbagliati). Tutto qui e' puro: le prove usano solo XML finti.
+    enum class Online {None, Qrz, HamQth};
+
+    // QRZ.com ha la precedenza (abbonamento a pagamento, dati piu' completi): se e' configurato HamQTH non si interroga
+    inline Online onlineSource (bool qrzReady, bool hamqthReady)
+    {
+      return qrzReady ? Online::Qrz : hamqthReady ? Online::HamQth : Online::None;
+    }
+
+    inline QString onlineName (Online s)
+    {
+      return s == Online::Qrz ? QStringLiteral ("QRZ.com") : s == Online::HamQth ? QStringLiteral ("HamQTH") : QString {};
+    }
+
+    QUrl const kHamQthUrl {QStringLiteral ("https://www.hamqth.com/xml.php")};
+
+    // coppie «chiave=valore» con i valori codificati per intero: un «+», «&» o «=» nella password non deve
+    // cambiare significato (QUrlQuery da solo lascia il «+», che il server legge come spazio)
+    inline QByteArray formQuery (QList<QPair<QByteArray, QString>> const& items)
+    {
+      QByteArrayList parts;
+      for (auto const& i : items) parts << i.first + '=' + QUrl::toPercentEncoding (i.second);
+      return parts.join ('&');
+    }
+
+    // corpo della richiesta a QRZ.com: senza chiave accesso + nominativo, con la chiave solo il nominativo
+    inline QByteArray qrzBody (QString const& user, QString const& pass, QString const& key, QString const& call)
+    {
+      if (key.isEmpty ())
+        return formQuery ({{"username", user}, {"password", pass}, {"agent", QStringLiteral ("NBMODES-IC8TEM")},
+                           {"callsign", call}});
+      return formQuery ({{"s", key}, {"callsign", call}});
+    }
+
+    // senza sessione: accesso (u, p); con la sessione: ricerca del nominativo (id, callsign, prg)
+    inline QUrl hamqthUrl (QString const& user, QString const& pass, QString const& session, QString const& call)
+    {
+      QUrl u {kHamQthUrl};
+      u.setQuery (QString::fromLatin1 (session.isEmpty ()
+                                       ? formQuery ({{"u", user}, {"p", pass}})
+                                       : formQuery ({{"id", session}, {"callsign", call}, {"prg", QStringLiteral ("NBMODES")}})),
+                  QUrl::StrictMode);
+      return u;
+    }
+
+    // risposta HamQTH nella stessa struttura di QRZ.com (sessionKey = session_id)
+    inline Qrz parseHamQth (QByteArray const& xml)
+    {
+      Qrz q;
+      q.service = QStringLiteral ("HamQTH");
+      QString nick, adrName, street1, street2, zip, city, adrCountry, country, qth;
+      QXmlStreamReader r {xml};
+      bool inSearch = false;
+      while (!r.atEnd ())
+        {
+          auto const t = r.readNext ();
+          if (t == QXmlStreamReader::StartElement)
+            {
+              auto const n = r.name ().toString ().toLower ();
+              if (n == "search") {inSearch = true; continue;}
+              if (n == "session_id") q.sessionKey = r.readElementText ().trimmed ();
+              else if (n == "error") q.error = r.readElementText ().trimmed ();
+              else if (inSearch)
+                {
+                  auto const v = r.readElementText ().trimmed ();
+                  if (n == "callsign") q.call = v.toUpper ();
+                  else if (n == "nick") nick = v;
+                  else if (n == "adr_name") adrName = v;
+                  else if (n == "adr_street1") street1 = v;
+                  else if (n == "adr_street2") street2 = v;
+                  else if (n == "adr_zip") zip = v;
+                  else if (n == "adr_city") city = v;
+                  else if (n == "adr_country") adrCountry = v;
+                  else if (n == "country") country = v;
+                  else if (n == "qth") qth = v;
+                  else if (n == "grid") q.grid = v.toUpper ();
+                  else if (n == "email") q.email = v;
+                }
+            }
+          else if (t == QXmlStreamReader::EndElement && r.name ().toString ().toLower () == "search")
+            inSearch = false;
+        }
+      q.name = (adrName.isEmpty () ? nick : adrName).simplified ();
+      q.addr1 = QStringList {street1, street2}.join (", ").simplified ();
+      if (q.addr1.startsWith (QLatin1String (", "))) q.addr1.remove (0, 2);
+      if (q.addr1.endsWith (QLatin1Char (','))) q.addr1.chop (1);
+      q.addr2 = (zip + ' ' + (city.isEmpty () ? qth : city)).simplified ();
+      q.country = adrCountry.isEmpty () ? country : adrCountry;
+      return q;
+    }
+
+    // cosa fare con una risposta HamQTH (login = era la richiesta di accesso)
+    enum class HamQthStep {Session, Found, NotFound, Expired, Failed};
+
+    inline HamQthStep hamqthStep (bool login, Qrz const& r)
+    {
+      if (login) return r.sessionKey.isEmpty () ? HamQthStep::Failed : HamQthStep::Session;
+      if (r.found ()) return HamQthStep::Found;
+      if (r.error.contains (QLatin1String ("not found"), Qt::CaseInsensitive)) return HamQthStep::NotFound;
+      // «Session does not exist or expired»: si rifa' l'accesso
+      if (r.error.contains (QLatin1String ("session"), Qt::CaseInsensitive)) return HamQthStep::Expired;
+      return HamQthStep::Failed;
+    }
+
+    // la sessione HamQTH vale un'ora: si rinnova prima (55 min) per non perdere una richiesta
+    inline bool hamqthSessionStale (QDateTime const& since, QDateTime const& now, qint64 maxSecs = 55 * 60)
+    {
+      return !since.isValid () || since.secsTo (now) >= maxSecs || since.secsTo (now) < 0;
+    }
+
+    // IC8TEM-Claude (11/12, voce 171 = 136): fumetto del Nominativo DX nella vista compatta. Gli stessi dati della
+    // finestra (cty.dat e log, nuovo in grassetto) con il titolo piu' piccolo; QRZ.com/HamQTH solo se gia' in memoria
+    // (nessuna richiesta di rete in piu'); in fondo dove trovare il resto
+    inline QString tipHtml (Facts const& f, Qrz const& online = Qrz {})
+    {
+      if (f.call.isEmpty ()) return {};
+      QString s = QStringLiteral ("<qt>") + html (f, 11);
+      if (online.found ())
+        s += QStringLiteral ("<p style=\"margin-top:4px\"><b>%1</b></p>").arg (esc (online.service)) + qrzHtml (online);
+      s += QStringLiteral ("<p style=\"color:#5B6475\">%1</p></qt>").arg (esc (tr ("More in View › Callsign info")));
+      return s;
     }
 
     // IC8TEM-Claude (9/12, voce 89): log ADIF letto dal file solo se e' cambiato (solo lettura). release ()

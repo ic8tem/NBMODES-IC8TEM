@@ -25986,8 +25986,8 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Not found on QRZ.com</source>
-        <translation>QRZ.com پر نہیں ملا</translation>
+        <source>Not found on %1</source>
+        <translation>%1 پر نہیں ملا</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
