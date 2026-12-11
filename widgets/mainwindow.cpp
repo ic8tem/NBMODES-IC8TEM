@@ -1,6 +1,7 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
 #include "NbmBandRules.hpp"
+#include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
@@ -4109,16 +4110,16 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           && !decodedtext.string ().contains (' ' + m_config.my_callsign () + ' ')
           && !nbmIsLotwUser (deCall)) filtered = true;
       if (ui->actionHideToday->isChecked() && !(ui->cbBypass->isChecked() || msAll) && !nbmIsMsMode () && !nbmAnswerAll && (
-            txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
-            or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
+            nbm::txLogWorkedOn (txLog, today, deCall)
+            or (m_config.twoDays() && nbm::txLogWorkedOn (txLog, yesterday, deCall)))) {
          filtered = true;
       }
       if (ui->actionIgnoreIgnored->isChecked() && nbm_ignore_has(ignoreList, deCall)) {
         ignored = true;
         m_muted = true;
       }
-      if (ui->actionIgnoreToday->isChecked() && !nbmAnswerAll && (txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
-          or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
+      if (ui->actionIgnoreToday->isChecked() && !nbmAnswerAll && (nbm::txLogWorkedOn (txLog, today, deCall)
+          or (m_config.twoDays() && nbm::txLogWorkedOn (txLog, yesterday, deCall)))) {
         ignored = true;
         m_muted = true;
       }
@@ -4350,8 +4351,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           if (callB4onBand) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(195,195,195), QColor(0,0,0), true);
       }
       if (ui->actionHighlightToday->isChecked() && (
-            txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
-            or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
+            nbm::txLogWorkedOn (txLog, today, deCall)
+            or (m_config.twoDays() && nbm::txLogWorkedOn (txLog, yesterday, deCall)))) {
          ui->decodedTextBrowser->highlight_callsign(deCall, QColor(100,100,100), QColor(255,255,0), true);
       }
       if (ui->actionHighlightIgnored->isChecked() && nbm_ignore_has(ignoreList, deCall)) {
@@ -19294,8 +19295,8 @@ void MainWindow::completeBestSP (quint64 backendRequest)
       if (ui->actionIgnoreToday->isChecked ())
         {
           auto workedOnDate = [&] (QDate const& date) {
-            return txLog.contains (QRegularExpression {date.toString ("yyyy-MM-dd")
-              + ",[0-9]{2}:[0-9]{2}:[0-9]{2}," + QRegularExpression::escape (facts.sender) + ','});
+            // IC8TEM-Claude (11/12, voce 180 = T1 #21): indice al posto della regex nuova a ogni riga
+            return nbm::txLogWorkedOn (txLog, date.toString ("yyyy-MM-dd"), facts.sender);
           };
           if (workedOnDate (now.date ()) || (m_config.twoDays () && workedOnDate (now.date ().addDays (-1)))) return {};
         }
@@ -19335,8 +19336,8 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
             decodePane->highlight_callsign(deCall, QColor(195,195,195), QColor(0,0,0), true);
       }
       if (ui->actionHighlightToday->isChecked() && (
-          txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
-          or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
+          nbm::txLogWorkedOn (txLog, today, deCall)
+          or (m_config.twoDays() && nbm::txLogWorkedOn (txLog, yesterday, deCall)))) {
         decodePane->highlight_callsign(deCall, QColor(100,100,100), QColor(255,255,0), true);
       }
       if (ui->actionHighlightIgnored->isChecked() && nbm_ignore_has(ignoreList, deCall)) {
