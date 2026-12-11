@@ -115,8 +115,7 @@ The same drop-down also applies when **you call CQ** with Auto Seq: if several s
 
 ## Lines W&P never takes
 
-- lines **hidden** by the filters (**Filters** window, *Hide* rows). To avoid calling stations already worked on the band, turn on **Hide stations worked before on band**.
-  **Note:** the *Ignore* rows (worked before on band, worked today, ignored) for now affect W&P only in **MSK144**; in FT8, FT4 and the other modes they do not change the choice. The same goes for the **Ans. B4** button of the JTDX view, which is the opposite of *Ignore stations worked before on band*;
+- lines **hidden** or **ignored** by the filters (**Filters** window, *Hide* and *Ignore* rows). **Ignore stations worked before on band** applies when W&P is armed or Enable Tx is on: a station already worked on the band is not called (from 1.10.0 in every mode; in 1.9.0 only in MSK144). In the JTDX view the **Ans. B4** button is the opposite of this box (on = answer also stations worked before). The **ignored** list always applies; *Ignore* does not apply to whoever answers your CQ when Hunt's «answer all» is on;
 - **directed CQs not for you**, if *Directed CQ only if for me* is on (it is by default);
 - lines of the **late phase** (with **(L)** in the annotation column): they arrive when the period has already begun and only drive the QSO in progress;
 - doubtful meteor scatter lines (with **?** or **\***) and FSK441 free-text messages;
@@ -236,7 +235,7 @@ Fixed rules of the Hunt: never the same station twice on the band (except «answ
 | **AutoTX** | **Auto Seq** |
 | **SkipTx1** | starts from Tx2, without Tx1 (like a double click on Tx1) |
 | **1 QSO** | *Disable Tx after sending 73* |
-| **Ans. B4** | the opposite of *Ignore stations worked before on band* (for now it counts only in MSK144) |
+| **Ans. B4** | the opposite of *Ignore stations worked before on band* |
 
 # QSO examples
 
@@ -309,7 +308,7 @@ You are in a mode without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there
 
 **W&P is green but calls nobody.**
 - **Auto Seq** off: the «CQ:» drop-down disappears and no choice is made.
-- The CQs you hear are **hidden** by the filters (or **ignored**, in MSK144), or **already in the log** (with the rules other than «First»).
+- The CQs you hear are **hidden or ignored** by the filters, or **already in the log** (with the rules other than «First»).
 - With «Max Dist» the CQs **without a locator** do not count.
 - They are **directed CQs** not for you.
 - You are in **SWL mode**.
@@ -318,7 +317,7 @@ You are in a mode without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there
 That is normal: after choosing a station it turns off (about 3 seconds later). It also turns off with Halt Tx, with Stop, with a double click on a line, with a click on Tx1–Tx6 or if you type by hand in DX Call.
 
 **It called a station I had already worked.**
-With «CQ: First» a station worked before is not skipped. Use another «CQ:» item or turn on **Hide stations worked before on band** (Filters window). *Ignore stations worked before on band* and **Ans. B4** for now count only in MSK144.
+With «CQ: First» a station worked before is not skipped. Use another «CQ:» item or turn on **Ignore stations worked before on band** (Filters window; in the JTDX view turn **Ans. B4** off) or **Hide stations worked before on band**, which also removes them from the view. In 1.9.0 *Ignore* worked only in MSK144.
 
 **Enable Tx is orange.**
 It means W&P is armed and waiting. It turns red when it chooses a station and transmits.
