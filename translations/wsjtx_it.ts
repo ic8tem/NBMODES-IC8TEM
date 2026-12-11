@@ -25600,6 +25600,16 @@ e i campi della Griglia DX quando viene inviato un messaggio di testo libero o 7
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Manda via UDP solo i CQ (e i QRZ) e i messaggi con il mio nominativo; le altre decodifiche restano in questo programma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Presentati come WSJT-X sulla UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Manda i messaggi UDP con il nome del client WSJT-X invece di NBMODES-IC8TEM, per i programmi di log che accettano messaggi solo da WSJT-X (provala se il programma di log non riceve niente da questo programma). Non usarla mentre WSJT-X manda allo stesso server: i due programmi sembrerebbero uno solo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
         <translation>Richieste UDP accettate ripristinano la finestra</translation>

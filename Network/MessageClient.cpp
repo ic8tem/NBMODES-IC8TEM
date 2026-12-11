@@ -1020,6 +1020,26 @@ void MessageClient::set_server_port (port_type server_port)
     }
 }
 
+// IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+// opzione «Presentati come WSJT-X» cambiata a programma acceso. Close col vecchio nome (il server lo toglie
+// subito invece di aspettare il timeout), heartbeat subito col nome nuovo. La storia delle decodifiche resta: non
+// contiene il nome (Replay ricompone i messaggi col nome attuale) e serve a convalidare i Reply (doppio clic nel
+// programma esterno) sulle righe mandate prima del cambio.
+void MessageClient::set_id (QString const& id)
+{
+  if (id.isEmpty () || id == m_->id_) return;
+  m_->closedown ();
+  m_->id_ = id;
+  m_->last_message_.clear ();
+  m_->last_extra_message_.clear ();
+  m_->heartbeat ();
+}
+
+QString MessageClient::id () const
+{
+  return m_->id_;
+}
+
 void MessageClient::set_extra_destinations (QList<QPair<QString, quint16>> const& destinations)
 {
   m_->extra_.clear ();

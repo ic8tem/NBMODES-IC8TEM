@@ -167,6 +167,7 @@
 #include "models/StationList.hpp"
 #include "validators/LiveFrequencyValidator.hpp"
 #include "Network/MessageClient.hpp"
+#include "Network/NbmUdpId.hpp"
 #include "Network/FoxVerifier.hpp"
 #include "Network/wsprnet.h"
 #include "signalmeter.h"
@@ -753,7 +754,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   m_block_pwr_tooltip {false},
   m_PwrBandSetOK {true},
   m_toneSpacing {0.},
-  m_messageClient {new MessageClient {QApplication::applicationName (),
+  // IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+  // con «Presentati come WSJT-X» il nome del client UDP e' «WSJT-X» (piu' l'eventuale « - <rig>»)
+  m_messageClient {new MessageClient {nbm::udpClientId (QApplication::applicationName (), m_config.udp_id_wsjtx ()),
         version (), revision (),
         m_config.udp_server_name (), m_config.udp_server_port (),
         m_config.udp_interface_names (), m_config.udp_TTL (),
@@ -1174,6 +1177,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
   // Network message handlers
   m_messageClient->enable (m_config.accept_udp_requests ());
+  // IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+  // nel registro verboso nome del client e server UDP, per capire dal log del tester dove vanno i QSO
+  LOG_INFO ("UDP: client " << m_messageClient->id ().toStdString () << " verso "
+            << m_config.udp_server_name ().toStdString () << ":" << m_config.udp_server_port ()
+            << (m_config.broadcast_to_n1mm () ? " (anche ADIF N1MM su " + m_config.n1mm_server_name ().toStdString ()
+                + ":" + std::to_string (m_config.n1mm_server_port ()) + ")" : std::string {}));
   connect (m_messageClient, &MessageClient::tx_inhibit_command,
            &m_config, &Configuration::tx_inhibit_command);
   connect (m_messageClient, &MessageClient::tx_inhibit_invalid,
@@ -1677,6 +1686,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_config, &Configuration::udp_server_port_changed, m_messageClient, &MessageClient::set_server_port);
   connect (&m_config, &Configuration::udp_TTL_changed, m_messageClient, &MessageClient::set_TTL);
   connect (&m_config, &Configuration::accept_udp_requests_changed, m_messageClient, &MessageClient::enable);
+  // IC8TEM-Claude (11/12, IW1DQS, EasyLog): l'opzione vale subito, senza riavviare
+  connect (&m_config, &Configuration::udp_id_wsjtx_changed, m_messageClient, [this] (bool as_wsjtx) {
+      m_messageClient->set_id (nbm::udpClientId (QApplication::applicationName (), as_wsjtx));
+      LOG_INFO ("UDP: nome del client " << m_messageClient->id ().toStdString ());
+      statusChanged ();   // il server vede subito frequenza, modo e DX call anche col nome nuovo
+    });
   connect (&m_config, &Configuration::enumerating_audio_devices, [this] () {
                                                                    showStatusMessage (tr ("Enumerating audio devices"));
                                                                  });
