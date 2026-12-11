@@ -3,9 +3,10 @@
 // tutta. Qui due FPlotter ricevono la stessa sequenza di blocchi (due periodi da file, ore fisse): A con draw () a ogni
 // blocco come prima, B con track (). Poi:
 //  - redraw () di A e di B danno pixel identici: track lascia lo stesso stato di draw;
-//  - B riaperto (redraw) contro A disegnato a pezzi: le uniche differenze possibili sono pixel della curva verde alle
-//    giunzioni dei blocchi (anche il codice di WSJT-X, disegnando a pezzi, ridipinge con la cascata la colonna di
-//    giunzione); si conta e si controlla che siano poche e solo verdi o del fondo della cascata.
+//  - B riaperto (redraw) contro A disegnato a pezzi: le uniche differenze sono pixel verdi della riga 119 del disegno,
+//    il fondo dove si appoggia la curva verde quando il segnale e' debole, che il codice di WSJT-X a inizio periodo non
+//    azzera (azzera le righe 0-118 e 120-219): a pezzi resta la riga del periodo prima. Si controlla che siano solo verdi
+//    e meno dello 0,5% dei pixel.
 #include <QtTest>
 #include <QApplication>
 #include <cmath>
@@ -84,17 +85,19 @@ private Q_SLOTS:
         b.redraw ();
         QImage const pb = b.grab ().toImage ();
         QCOMPARE (pa.size (), pb.size ());
-        int diff = 0, other = 0;
+        int diff = 0, other = 0, ya = 1 << 30, yb = -1;
         for (int y = 0; y < pa.height (); ++y)
           for (int x = 0; x < pa.width (); ++x)
             if (pa.pixel (x, y) != pb.pixel (x, y))
               {
                 ++diff;
+                ya = std::min (ya, y);
+                yb = std::max (yb, y);
                 QRgb const c = pb.pixel (x, y), d = pa.pixel (x, y);
                 bool const green = c == qRgb (0, 255, 0) || d == qRgb (0, 255, 0);
                 if (!green) ++other;
               }
-        qInfo () << "periodo" << period << "pixel diversi (curva verde alle giunzioni)" << diff << "altri" << other;
+        qInfo () << "periodo" << period << "pixel diversi (curva verde)" << diff << "altri" << other << "righe" << ya << "-" << yb;
         QCOMPARE (other, 0);
         QVERIFY2 (diff < pa.width () * pa.height () / 200, "troppi pixel diversi");
         // lo stato di B dopo track e' quello di A: ridisegnati tutti e due sono identici
