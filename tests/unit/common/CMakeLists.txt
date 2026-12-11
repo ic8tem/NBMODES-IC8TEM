@@ -1119,6 +1119,14 @@ set_target_properties (test_nbm_fsk441_resto PROPERTIES CXX_EXTENSIONS ON)
 add_test (NAME test_nbm_fsk441_resto COMMAND test_nbm_fsk441_resto)
 set_tests_properties (test_nbm_fsk441_resto PROPERTIES TIMEOUT 600)
 
+# IC8TEM-Claude (10/12, voce 150): FSK441, somma dei ping deboli e vincolo del QSO (idee di FSK441-PLUS, GW4WND, MIT)
+add_executable (test_nbm_fsk441_accum test_nbm_fsk441_accum.cpp)
+target_include_directories (test_nbm_fsk441_accum PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (test_nbm_fsk441_accum mshvms Qt5::Test)
+set_target_properties (test_nbm_fsk441_accum PROPERTIES CXX_EXTENSIONS ON)
+add_test (NAME test_nbm_fsk441_accum COMMAND test_nbm_fsk441_accum)
+set_tests_properties (test_nbm_fsk441_accum PROPERTIES TIMEOUT 900)
+
 # IC8TEM-Claude (10/12, voce 133): W&P al mio CQ risponde a tutti (anche gia' a log, su questa o altre bande)
 add_executable (test_nbm_wp_answer_all test_nbm_wp_answer_all.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.hpp)

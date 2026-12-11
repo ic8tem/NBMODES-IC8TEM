@@ -47,6 +47,11 @@ namespace nbm
     // corti. Vale da subito e a ogni cambio di modo; negli altri modi il decoder torna ai valori di MSHV. Le righe
     // parziali arrivano in decoded con apTag "p" (nei modi MS la marca a priori non c'e')
     void setFskRx (int thresholdDb, bool partial);
+    // IC8TEM-Claude (10/12, voce 150): FSK441, somma dei ping deboli dello stesso periodo (accesa di serie, comune a
+    // tutti i motori) e nominativi del QSO in corso per il vincolo (vuoti = nessun vincolo; solo il motore della radio).
+    // Le righe sommate arrivano in decoded con apTag "a" e il messaggio che finisce con « ★»
+    static void setFskAccum (bool on);
+    void setFskQso (QString const& myCall, QString const& hisCall) {qsoMy_ = myCall; qsoHis_ = hisCall;}
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
     // IC8TEM-Claude (5/12, MS-dB): dB MSK144 di MSHV -> scala di WSJT-X, per la doppia passata.
@@ -99,6 +104,8 @@ namespace nbm
     // comuni a tutti i motori (radio e secondo canale SDR): i parziali sono statici di DecoderMs
     static int fskThresholdDb_;
     static bool fskPartial_;
+    static bool fskAccum_;
+    QString qsoMy_, qsoHis_;
     void applyFskRx ();
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_

@@ -18,6 +18,7 @@ namespace nbm
 {
   int MshvEngine::fskThresholdDb_ {1};   // IC8TEM-Claude (10/12, voce 110)
   bool MshvEngine::fskPartial_ {false};
+  bool MshvEngine::fskAccum_ {true};   // IC8TEM-Claude (10/12, voce 150)
 
   MshvEngine::MshvEngine (QObject * parent) : QObject {parent} {}
   MshvEngine::~MshvEngine () {release ();}
@@ -99,6 +100,14 @@ namespace nbm
         // colonna 6, larghezza 0) non e' un ping: va segnata con "*" perche' non entri nel rapporto.
         int ms = at (2).toInt ();
         QString tag = partial ? QStringLiteral ("p") : QString {};
+        // IC8TEM-Claude (10/12, voce 150): colonna 8 = "a" per la riga sommata dai ping deboli: si marca con la ★ in fondo
+        // (in testa coprirebbe il primo nominativo, che serve per riconoscere le righe per me)
+        QString msgOut = msg;
+        if (mode_ == "FSK441" && at (8) == QLatin1String ("a"))
+          {
+            tag = QStringLiteral ("a");
+            msgOut = msg + QLatin1Char {' '} + QChar {0x2605};
+          }
         if (mode_ == "JT6M")
           {
             ms = int (std::lround (at (2).toDouble () * 1000.0));
@@ -117,7 +126,7 @@ namespace nbm
             df = at (4).toInt ();
             ms = int (std::lround (at (10).toDouble () * 1000.0));
           }
-        Q_EMIT decoded (at (0), t, ms, db, df, msg, picking_, tag);
+        Q_EMIT decoded (at (0), t, ms, db, df, msgOut, picking_, tag);
       }, Qt::QueuedConnection);
     // IC8TEM-Claude (5/12, T3 multimodo): le righe FT8/FT4/FT2 fanno due passi in coda (sotto-decoder -> DecoderMs
     // nel thread principale -> qui), la fine del periodo uno solo. Con il thread principale occupato la fine
@@ -161,6 +170,12 @@ namespace nbm
               << (partial ? "acceso" : "spento"));
   }
 
+  void MshvEngine::setFskAccum (bool on)
+  {
+    fskAccum_ = on;
+    LOG_INFO ("Modi MS di MSHV: FSK441, somma dei ping deboli " << (on ? "accesa" : "spenta"));
+  }
+
   void MshvEngine::applyFskRx ()
   {
     if (!dec_) return;
@@ -171,6 +186,10 @@ namespace nbm
     DecoderMs::nbm_fsk_partial = fsk && fskPartial_;
     DecoderMs::nbm_fsk_min_width_ms = fsk && fskPartial_ ? fsk441rx::kPartialMinWidthMs : fsk441rx::kMshvMinWidthMs;
     DecoderMs::nbm_fsk_partial_max_s = fsk441rx::kPartialMaxS;
+    DecoderMs::nbm_fsk_accum = fskAccum_;   // voce 150: la usa solo FSK441 (decodifica del periodo)
+    // le stringhe del vincolo solo a thread fermo (revisione: setMode chiama questa funzione anche durante una
+    // decodifica; startDecode la richiama comunque a thread fermo prima di ogni periodo)
+    if (!dec_->nbmThreadBusy ()) dec_->nbmSetFskQso (qsoMy_, qsoHis_);
   }
 
   void MshvEngine::release ()

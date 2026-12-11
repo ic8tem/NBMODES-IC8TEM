@@ -5620,6 +5620,8 @@ void MainWindow::nbmEnsurePingDisplay ()
         bool const partial = m_settings->value ("NBM/Fsk441Parziali", true).toBool ();
         m_nbmMshv->setFskRx (sdb, partial);
         m_nbmPing->setFskRx (sdb, partial);
+        // IC8TEM-Claude (10/12, voce 150): somma dei ping deboli FSK441 (★), accesa di serie; NBM/Fsk441Somma=false la spegne
+        nbm::MshvEngine::setFskAccum (m_settings->value ("NBM/Fsk441Somma", true).toBool ());
         connect (m_nbmPing.data (), &nbm::PingDisplay::fskRxChanged, this, [this] (int db, bool on) {
             m_settings->setValue ("NBM/Fsk441SogliaDb", db);
             m_settings->setValue ("NBM/Fsk441Parziali", on);
@@ -5661,6 +5663,12 @@ void MainWindow::nbmEnsurePingDisplay ()
               // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione: MSHV non lo decodifica
               if (m_mode == "MSK144" && !nbmRxPeriodOk (p.utc.left (6).toInt (), false, "fine periodo (MSHV)")) return;
               m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
+              // IC8TEM-Claude (10/12, voce 150): vincolo del QSO nella somma dei ping FSK441: col DX scritto (QSO avviato)
+              // si favoriscono i caratteri dei messaggi IARU fra me e lui; senza DX nessun vincolo
+              if (m_nbmPing->msMode () == "FSK441")
+                m_nbmMshv->setFskQso (m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ().toUpper ());
+              else
+                m_nbmMshv->setFskQso ({}, {});
               m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
             }
         });
@@ -5701,7 +5709,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFskLastDb = db;
               // IC8TEM-Claude (10/12, voce 148): in JT6M la durata ora arriva dalla larghezza del ping di MSHV
               // (NbmMshvEngine); la riga mediata ("*") non e' un ping misurato e non entra nel rapporto
-              if (tag == QLatin1String ("*"))
+              if (tag == QLatin1String ("*") || tag == QLatin1String ("a"))   // voce 150: riga sommata, piu' ping
                 {
                   m_nbmFskLastMs = 0;
                   m_nbmFskLastDb = -99;
@@ -5711,7 +5719,8 @@ void MainWindow::nbmEnsurePingDisplay ()
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
                     << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
-                    << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : tag == QLatin1String ("*") ? " (media del periodo)" : ""));   // voce 110, 148
+                    << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : tag == QLatin1String ("*") ? " (media del periodo)"
+                        : tag == QLatin1String ("a") ? " (somma dei ping deboli dello stesso DF, non guida la sequenza)" : ""));   // voce 110, 148, 150
         });
       m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
       connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {
@@ -13368,6 +13377,9 @@ bool MainWindow::nbmFsk441Decode (QString const& line)
 {
   if (!nbmFsk441Active ()) return false;
   QString const msg = nbmFsk441Text (line);
+  // IC8TEM-Claude (10/12, voce 150): la riga sommata dai ping deboli (★) si mostra ma non guida l'auto-sequenza ne' il
+  // rapporto dai ping: e' una stima da piu' ping, col vincolo del QSO; l'operatore la puo' usare col doppio clic
+  if (msg.contains (QChar {0x2605})) return true;
   QString const my = m_config.my_callsign ();
   QString const his = ui->dxCallEntry->text ().trimmed ().toUpper ();
   auto const r = nbm::fsk441::parse (msg, my, his);

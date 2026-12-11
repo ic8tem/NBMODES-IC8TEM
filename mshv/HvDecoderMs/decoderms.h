@@ -5,6 +5,7 @@
 #ifndef DECODERMS_H
 #define DECODERMS_H
 #include <pthread.h>//IC8TEM: explicit (needed by clang/libc++, e.g. Windows ARM64)
+#include "../../widgets/NbmFsk441Accum.hpp"//IC8TEM-Claude (10/12, voce 150): somma dei ping FSK441 (prima di complex.h)
 
 #include "hvmsknoise.h"//IC8TEM: MSK144 noise blanker and carrier notch (before the complex macro)
 #include <complex.h>
@@ -767,6 +768,19 @@ public:
     static double nbm_fsk_partial_max_s;   // "corto" = fino a questa durata (s)
     static int nbm_fsk_stats[6];
     double nbm_chk_ccf_ {0.0}, nbm_chk_sb_ {0.0};   // ultime misure di chk441 (CCF normalizzata, aggancio del frammento)
+    // IC8TEM-Claude (10/12, voce 150): FSK441, somma dei ping deboli dello stesso periodo e vincolo del QSO (idee di
+    // FSK441-PLUS di GW4WND, widgets/NbmFsk441Accum.hpp). longx lascia in nbm_fsk_probs_ le probabilita' dei caratteri
+    // dell'ultimo ping; wsjt1_mtdecode raccoglie i ping del periodo e a fine periodo emette le righe sommate con la
+    // colonna 8 = "a". nbm_fsk_accum_ccf_min = forza minima (CCF di chk441) di un ping per entrare nella somma
+    static bool nbm_fsk_accum;
+    static double nbm_fsk_accum_ccf_min;
+    static int nbm_fsk_accum_stats[4];   // banco: [0] ping raccolti, [1] periodi sommati, [2] righe sommate, [3] us dell'ultima somma
+    // nominativi del QSO in corso (vuoti = nessun vincolo); si cambiano solo a decoder fermo (MshvEngine, prima di SetDecode)
+    void nbmSetFskQso (QString const& my, QString const& his)
+    {nbm_fsk_qso_ = nbm::fsk441acc::makeConstraint (my.toStdString (), his.toStdString ());}
+    std::vector<nbm::fsk441acc::Probs> nbm_fsk_probs_;
+    std::vector<nbm::fsk441acc::Fragment> nbm_fsk_frags_;
+    nbm::fsk441acc::Constraint nbm_fsk_qso_;
     DecoderMs(QString);
     ~DecoderMs();
 
