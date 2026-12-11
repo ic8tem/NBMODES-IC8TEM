@@ -571,14 +571,17 @@ private Q_SLOTS:
     QSignalSpy results {&rig, &Transceiver::frequency_result};
     rig.set (state, 2);
     rig.transmitting (true);
-    for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
-    QCOMPARE (rig.rx_commands, 1);   // in TX niente comandi
+    for (unsigned i = 0; i < 12; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 1);   // in TX niente comandi, e i tentativi non si consumano (revisione)
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
     rig.transmitting (false);
     for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
-    QCOMPARE (rig.rx_commands, 2);   // in ricezione si rimanda (ultimo tentativo)
+    QCOMPARE (rig.rx_commands, 2);   // in ricezione si rimanda
+    for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 3);   // ultimo tentativo
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
     for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
-    QCOMPARE (rig.rx_commands, 2);
+    QCOMPARE (rig.rx_commands, 3);
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
   }
 

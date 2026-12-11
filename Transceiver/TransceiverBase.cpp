@@ -395,6 +395,7 @@ void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::
   frequency_results_[index] = result;
   frequency_polls_remaining_[index] = polls_to_stabilize;
   frequency_resends_remaining_[index] = frequency_resends;
+  frequency_modes_[index] = s.mode ();
   if (request.target != value || (!index && !value))
     {
       result.outcome = Outcome::Rejected;
@@ -485,16 +486,18 @@ void TransceiverBase::frequency_poll_complete ()
           // non confermano entro polls_to_stabilize letture non e' per forza rifiutata. Col rientro di RF o con un
           // pacchetto CAT perso il comando non e' arrivato, e prima si chiudeva la radio con l'avviso. Ora si rimanda
           // lo stesso comando fino a frequency_resends volte (solo in ricezione: in TX si aspetta la fine) e solo
-          // dopo si da' per fallita come prima
+          // dopo si da' per fallita come prima.
+          // Revisione avversaria: in TX (voluta o letta: con rigctl il PTT letto puo' essere spento in TX) non si
+          // manda niente e il tentativo NON si consuma, si aspetta la ricezione; prima il rifiuto arrivava a meta' TX
           if (frequency_resends_remaining_[index])
             {
-              --frequency_resends_remaining_[index];
               frequency_polls_remaining_[index] = polls_to_stabilize;
-              if (actual_.ptt ())
-                CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
-                             << " Hz non confermata dalla radio durante la TX: si riprova dopo");
+              if (requested_.ptt () || actual_.ptt ())
+                CAT_TRACE ("frequenza " << (index ? "TX " : "RX ") << result.request.target
+                           << " Hz non confermata dalla radio durante la TX: si riprova in ricezione");
               else
                 {
+                  --frequency_resends_remaining_[index];
                   CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
                                << " Hz non confermata dalla radio (comando CAT perso? rientro di RF?): comando ripetuto, restano "
                                << frequency_resends_remaining_[index] << " tentativi");
@@ -524,13 +527,13 @@ void TransceiverBase::resend_frequency (RigFrequency::Path path)
     {
       if (index)
         {
-          do_tx_frequency (request.target, UNK, false);
-          if (result.outcome != Outcome::Deferred) do_post_tx_frequency (request.target, UNK);
+          do_tx_frequency (request.target, frequency_modes_[index], false);
+          if (result.outcome != Outcome::Deferred) do_post_tx_frequency (request.target, frequency_modes_[index]);
         }
       else
         {
-          do_frequency (request.target, UNK, false);
-          if (result.outcome != Outcome::Deferred) do_post_frequency (request.target, UNK);
+          do_frequency (request.target, frequency_modes_[index], false);
+          if (result.outcome != Outcome::Deferred) do_post_frequency (request.target, frequency_modes_[index]);
         }
     }
   catch (...)
