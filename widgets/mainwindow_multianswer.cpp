@@ -74,7 +74,7 @@ void MainWindow::nbmMaSet (bool on)
 // non cambia il periodo della MA, ne' gli slot, ne' le risposte del periodo (m_nbmMaSlotRx, m_nbmMaToMe)
 void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
 {
-  auto const period = d.string ().left (6).trimmed ();
+  auto const period = nbm::ma::periodKey (d.string ());   // voce 196: anche «hhmm» del Q65-60/120/300
   if (!stale && period != m_nbmMaPeriod)
     {
       m_nbmMaPeriod = period;
@@ -161,7 +161,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
   e.hz = d.frequencyOffset ();
   e.ms = QDateTime::currentMSecsSinceEpoch ();
   e.first = m_TRperiod > 0 ? int (std::fmod (double (d.timeInSeconds ()), 2.0 * m_TRperiod) < 0.5) : -1;
-  e.qso = !d.isLowConfidence () && w.size () >= 3 && nbm::ma::qsoInProgress (w[2]);
+  e.qso = !d.isLowConfidence () && nbm::ma::qsoInProgressWords (w);   // voce 196: anche «R FN42» (Pile-up)
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
   bool const workedBand = facts.workedOnBand && facts.workedOnBand->call;
   if (m_nbmMa.skipWorked && workedBand)
@@ -262,7 +262,8 @@ void MainWindow::nbmMaServeInPeriod (QString const& linePeriod, QString const& c
 // (il doppio clic non deve allora avviare il QSO singolo normale). Dedup/priorita' come nbmMaCollect.
 bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
 {
-  if (!m_nbmMaOn || (m_mode != "FT8" && m_mode != "FT4")) return false;
+  // voce 196 (revisione): anche nel Q65 Pile-up il doppio clic mette in coda
+  if (!m_nbmMaOn || !nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp)) return false;
   auto const my = m_config.my_callsign ();
   QString call, grid;
   d.deCallAndGrid (call, grid);
@@ -311,7 +312,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     bool const contest = SpecOp::NA_VHF == m_specOp || SpecOp::FIELD_DAY == m_specOp || SpecOp::RTTY == m_specOp
       || SpecOp::WW_DIGI == m_specOp || SpecOp::ARRL_DIGI == m_specOp || SpecOp::Q65_PILEUP == m_specOp;
     e.tx1 = !contest && to != my && to != Radio::base_callsign (my);
-    e.qso = !e.tx1 && cw.size () >= 3 && (to == my || to == Radio::base_callsign (my)) && nbm::ma::qsoInProgress (cw[2]);
+    e.qso = !e.tx1 && cw.size () >= 3 && (to == my || to == Radio::base_callsign (my)) && nbm::ma::qsoInProgressWords (cw);
   }
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
   auto const hisGrid = facts.grid.isEmpty () ? (grid.contains (Radio::decoded_grid_pattern ()) ? grid : QString {}) : facts.grid;
@@ -459,21 +460,24 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
   m_nbmMaCqAfterQso = true;
   m_nbmMaCqDial = m_operatingFrequency.rx ();
   // l'RR73 (o il 73) resta in aria per tutto il periodo, poi si risponde al prossimo della coda
-  m_nbmMaHoldUntil = QDateTime::currentMSecsSinceEpoch () + qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0) + 500;
+  // voce 196 (revisione): in Q65 EME l'RRR si ripete (voce 190) finche' arriva il 73: si aspettano le prove scelte
+  m_nbmMaHoldUntil = QDateTime::currentMSecsSinceEpoch ()
+    + nbm::ma::holdAfterLogMs (qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0), m_mode == "Q65" && nbmQ65Eme (), m_nbmMa.tries);
   LOG_INFO ("MULTI ANSWER QSO " << m_nbmMaQsos << " con " << call.toStdString () << ", in coda " << m_nbmMaQueue.size ());
   nbmMaRefresh ();
 }
 
 bool MainWindow::nbmMaComplete ()
 {
-  if (m_mode != "FT8" && m_mode != "FT4") return false;
+  if (!nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp)) return false;   // voce 196: anche Q65 Pile-up (seriale)
+  if (m_mode == "Q65" && !m_nbmMaOn) return false;   // voce 196 (revisione): in Q65 niente W2 (prima non girava mai)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;   // voce 202: solo ascolto, niente coda ne' slot
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const period = qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
   for (auto it = m_nbmMaRecent.begin (); it != m_nbmMaRecent.end ();)
     it = now - it.value () > 8 * period ? m_nbmMaRecent.erase (it) : std::next (it);
   for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
-    if (now - m_nbmMaQueue[i].ms > 16 * period) m_nbmMaQueue.removeAt (i);   // non chiama da 4 minuti (FT8)
+    if (now - m_nbmMaQueue[i].ms > nbm::ma::queueExpiryMs (period)) m_nbmMaQueue.removeAt (i);   // non chiama da 16 periodi (max 30 min)
   // IC8TEM-Claude (4/12, log IK0NHT): dopo 10 minuti chi era stato lasciato si puo' di nuovo adottare
   for (auto it = m_nbmMaLeft.begin (); it != m_nbmMaLeft.end ();)
     if (now - it.value () > 10 * 60 * 1000)
@@ -487,7 +491,7 @@ bool MainWindow::nbmMaComplete ()
   // poco prima: l'auto-sequenza segue chi ha risposto
   // 6/12 (log 13:12:30 «DH3KR non risponde, risponde DL5EAG ...: lo seguo»): con gli slot simultanei la TX e' della
   // MA e chi risponde va negli slot dalla coda; W2 cambiava il QSO dell'auto-sequenza normale sotto la MA
-  if (m_nbmMa.followAnswer && m_auto && !m_hisCall.isEmpty () && !m_nbmMaHeardTarget
+  if (m_nbmMa.followAnswer && m_auto && !m_hisCall.isEmpty () && !m_nbmMaHeardTarget && m_mode != "Q65"
       && !(m_nbmMaOn && nbmMaSlotsEffective () > 1)
       && (m_QSOProgress == REPLYING || m_QSOProgress == REPORT))
     {
@@ -661,7 +665,7 @@ void MainWindow::nbmMaRefresh ()
   if (m_wideGraph)
     {
       QVector<CPlotter::NbmMark> marks;
-      if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
+      if (m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))   // voce 196: tacche anche nel Q65 Pile-up
         {
           auto mark = [this] (int k, QString const& call, int state, int tries, int hz, bool tx1 = false) {
               CPlotter::NbmMark m;

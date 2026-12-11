@@ -13236,6 +13236,14 @@ void MainWindow::nbmSetupAircraft ()
       else {st->timer->stop (); st->kstJob->cancel ();}   // voce 174: niente calcolo per una tabella che non lo usa
     });
   m_nbmAircraftMenu->addAction (act);   // Accessori ▸ Aircraft scatter
+  // IC8TEM-Claude (11/12, voce 193): Q65 pronto per l'aircraft scatter (Q65-15B, Max Drift 50, F Tol 200, Tx 1000 Hz,
+  // VK7MO/W3SZ p.6) dallo stesso menu
+  {
+    auto * q65air = new QAction {tr ("Q65 for aircraft scatter (15B, Max Drift 50)"), this};
+    q65air->setObjectName (QStringLiteral ("nbmActQ65Air"));
+    connect (q65air, &QAction::triggered, this, [this] {nbmApplyQ65Preset (QStringLiteral ("air"));});
+    m_nbmAircraftMenu->addAction (q65air);
+  }
   auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
   m_nbmAircraftMenu->addAction (kst);

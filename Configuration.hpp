@@ -245,6 +245,7 @@ public:
   void set_spot_to_psk_reporter (bool);   // NBMODES: dalla finestra principale (vista JTDX)
   void set_tx_delay (double seconds);     // NBMODES: dalla finestra principale (vista JTDX)
   void set_disable_TX_on_73 (bool);       // NBMODES: dalla finestra principale (vista JTDX, 1 QSO)
+  void set_decode_at_52s (bool);          // IC8TEM-Claude (11/12, voce 193): dalle preimpostazioni Q65
   int tune_watchdog_time () const;
   bool tune_watchdog () const;
 

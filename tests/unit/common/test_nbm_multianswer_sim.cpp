@@ -133,6 +133,30 @@ class TestNbmMultiAnswerSim : public QObject
 private slots:
   // --- coda -------------------------------------------------------------------------------------
 
+  // voce 196 (11/12): Multi Answer seriale anche in Q65; la chiave del periodo vale anche per «hhmm» (Q65-60)
+  void q65ModeServedAndPeriodKey ()
+  {
+    QVERIFY (nbm::ma::modeServed ("FT8", false));
+    QVERIFY (nbm::ma::modeServed ("FT4", false));
+    QVERIFY (nbm::ma::modeServed ("Q65", true));
+    QVERIFY (!nbm::ma::modeServed ("Q65", false));     // Q65 solo col Pile-up
+    QVERIFY (!nbm::ma::modeServed ("JT65", true));
+    QVERIFY (!nbm::ma::modeServed ("MSK144", false));
+    QVERIFY (nbm::ma::qsoInProgressWords ({"IC8TEM", "K1ABC", "R", "FN42"}));
+    QVERIFY (nbm::ma::qsoInProgressWords ({"IC8TEM", "K1ABC", "R-12"}));
+    QVERIFY (nbm::ma::qsoInProgressWords ({"IC8TEM", "K1ABC", "RRR"}));
+    QVERIFY (!nbm::ma::qsoInProgressWords ({"IC8TEM", "K1ABC", "FN42"}));
+    QVERIFY (!nbm::ma::qsoInProgressWords ({"IC8TEM", "K1ABC", "R"}));
+    QCOMPARE (nbm::ma::queueExpiryMs (15000), qint64 (240000));
+    QCOMPARE (nbm::ma::queueExpiryMs (300000), qint64 (1800000));
+    QCOMPARE (nbm::ma::holdAfterLogMs (15000, false, 4), qint64 (15500));
+    QCOMPARE (nbm::ma::holdAfterLogMs (60000, true, 4), qint64 (240500));
+    QCOMPARE (nbm::ma::holdAfterLogMs (60000, true, 1), qint64 (120500));
+    QCOMPARE (nbm::ma::periodKey ("123015 -10  0.2 1234 ~  IC8TEM K1ABC FN42"), QString {"123015"});
+    QCOMPARE (nbm::ma::periodKey ("1621 -24  2.6 1002 :  IC8TEM VK7MO QE38"), QString {"1621"});
+    QCOMPARE (nbm::ma::periodKey ("1621 -12  2.5 1010 :  IC8TEM W7GJ R-12"), nbm::ma::periodKey ("1621 -24  2.6 1002 :  IC8TEM VK7MO QE38"));
+  }
+
   void queueOrderScoreThenOldest ()
   {
     QList<Entry> q {entry ("K1AAA", 100, kT0 + 2000), entry ("JA1BBB", 3000, kT0 + 5000), entry ("VK2CCC", 3000, kT0 + 1000)};

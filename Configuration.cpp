@@ -1594,6 +1594,13 @@ void Configuration::set_tx_delay (double seconds)
   m_->ui_->sbTxDelay->setValue (seconds);
   m_->settings_->setValue ("TxDelay", seconds);
 }
+void Configuration::set_decode_at_52s (bool on)
+{
+  m_->decode_at_52s_ = on;
+  m_->ui_->decode_at_52s_check_box->setChecked (on);
+  SettingsGroup g {m_->settings_, "Configuration"};   // revisione: stesso gruppo di read_settings/write_settings
+  m_->settings_->setValue ("Decode52", on);
+}
 void Configuration::set_disable_TX_on_73 (bool on)
 {
   m_->disable_TX_on_73_ = on;

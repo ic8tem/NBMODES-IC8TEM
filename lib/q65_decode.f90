@@ -2,7 +2,8 @@ module q65_decode
 
   use q65_workspace, only: q65_workspace_type
   use ft8_decode, only: ft8apset
-  use q65, only: q65_state,q65_work,legacy_work,q65_select,q65_initialize_state,q65_release_state,q65_hist2
+  use q65, only: q65_state,q65_work,legacy_work,q65_select,q65_initialize_state,q65_release_state,q65_hist2, &
+       q65_top_hz
   use q65_codec
   use packjt77, only: pack77_state,initialize_pack77_state,reset_pack77_state
   use types, only: q3list
@@ -360,6 +361,8 @@ contains
     callers=>this%callers
     nqf=0
     effort=ndepth
+! IC8TEM-Claude (11/12, voce 194): senza media (bit 16) il decoder non tiene l'array s1a (2 x iz x jz)
+    this%state%avg_on=iand(effort,16).ne.0
     display_utc=nutc
     if(this%engine_active.and.ntrperiod>=60) display_utc=nutc/100
 
@@ -427,6 +430,16 @@ contains
     endif
 
     baud=12000.0/nsps
+! IC8TEM-Claude (11/12, voce 194): bordo alto degli array grandi del Q65 (q65_dec0): bordo del waterfall (nfb)
+! o RX+F Tol, piu' il segnale (64 bin sotto, 64*(2+modo) sopra, fino a x4 con i bin uniti), la deriva e 100 Hz;
+! a passi di 1000 Hz, cosi' piccoli cambi del waterfall non ripartono la media. Le chiamate per i candidati
+! (f0 fino a nfb, o a nfqso+ntol con la deriva) restano sotto questo bordo. Con la media in corso il bordo
+! non scende: spostare l'RX o il waterfall non deve buttare via i periodi gia' sommati.
+! Anche nelle ripetute sugli stessi dati (lagain, es. i tentativi del contest con F Tol 5) non scende:
+! si rifarebbero gli spettri per niente.
+    top=q65_top_hz(max(nfb0,nfqso+ntol),ntol,mode_q65,baud)
+    if((this%state%avg_on .and. .not.lclearave .and. maxval(navg).gt.0) .or. lagain) top=max(top,this%state%top_hz)
+    this%state%top_hz=top
     this%callback => callback
     nFadingModel=1
 

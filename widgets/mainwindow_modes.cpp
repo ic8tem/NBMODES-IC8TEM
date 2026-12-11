@@ -812,6 +812,7 @@ void MainWindow::setupQ65()
                                  "on EME the 73 may need to be sent more than once"));
         }
     }
+  nbmQ65CheckSettings (false);   // IC8TEM-Claude (11/12, voce 193): avvisi solo se cambiati
   setTxFirstModeEnabled (true);
   statusChanged();
 }

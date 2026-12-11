@@ -16,6 +16,7 @@
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
 #include "NbmDecodeLoad.hpp"
+#include <QThread>   // IC8TEM-Claude (11/12, voce 193): numero di core per gli avvisi Q65
 #include <QPlainTextEdit>
 #include <QScreen>
 #include <QDialogButtonBox>
@@ -115,6 +116,8 @@
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmWavelogQueue.hpp"   // IC8TEM-Claude (10/12, voce 203)
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
+#include "widgets/NbmQ65Presets.hpp"   // IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso
+#include "widgets/NbmEmeDt.hpp"     // IC8TEM-Claude (11/12, voce 192): DT sospetto in EME
 #include "widgets/NbmQ65Eme.hpp"     // IC8TEM-Claude (10/12, voce 190, Q65 EME: RRR e Tx fino al 73)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
 #include "widgets/NbmDxccOnline.hpp"  // IC8TEM-Claude (11/12, voce 34 seguito): Club Log DXCC e Telegram
@@ -2250,6 +2253,25 @@ MainWindow::MainWindow(QDir const& temp_directory,
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
+    // IC8TEM-Claude (11/12, voce 193 = proposta Q1 di studi/PROPOSTE-Q65.md, IC8TEM: «Q1 Q2 Q5 Q7 sono d'accordo»):
+    // periodo, sottomodo, F Tol, Max Drift, Tx Hz, media e ritardo EME giusti per l'uso, in un clic. La frequenza
+    // della radio non si tocca.
+    if (auto * m = menu_of (ui->actionDeepestDecode))
+      {
+        auto * sub = m->addMenu (tr ("Q65 presets by use"));
+        sub->setObjectName (QStringLiteral ("nbmQ65PresetsMenu"));
+        sub->setToolTipsVisible (true);
+        for (auto const& p : nbm::q65preset::all ())
+          {
+            auto * a = sub->addAction (nbm::q65preset::tr (p.label));
+            a->setObjectName (QStringLiteral ("nbmQ65Preset_") + QLatin1String (p.id));
+            a->setToolTip (tr ("Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.")
+                           .arg (p.period).arg (QChar ('A' + p.submode)).arg (p.ftol).arg (p.maxDrift).arg (p.txHz)
+                           .arg (p.emeDelay ? tr (", Decode after EME delay") : QString {}));
+            QString const id {QLatin1String (p.id)};
+            connect (a, &QAction::triggered, this, [this, id] {nbmApplyQ65Preset (id);});
+          }
+      }
     // IC8TEM-Claude (7/12, IC8TEM: «per ft8/ft4 mi serve», JTDX 2.2.160 rc9 «AGCc»): compensazione AGC del FT8.
     // Corregge i livelli di inizio e fine periodo abbassati dall'AGC della radio (segnali forti, fine della propria
     // trasmissione); se la differenza e' sotto 2 dB il decoder la lascia stare. Spenta di serie come in JTDX.
@@ -2331,6 +2353,45 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     }
     QTimer::singleShot (0, this, &MainWindow::nbmApplyGpuWaterfall);
+
+    // IC8TEM-Claude (11/12, voce 193): solo per le prove a vista (NBM_TEST_GUI + NBM_Q65PRESET_DEMO=<id>): sceglie la
+    // preimpostazione dal menu e dopo 1 s scrive nel registro cosa e' rimasto (Tx Hz dopo il ripristino rinviato,
+    // frequenza della radio)
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_Q65PRESET_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          auto const id = qEnvironmentVariable ("NBM_Q65PRESET_DEMO");
+          auto const before = m_operatingFrequency.rx ();
+          LOG_INFO ("Demo preimpostazione Q65 " << id.toStdString () << ": prima modo " << m_mode.toStdString ()
+                    << ", Tx " << ui->TxFreqSpinBox->value () << " Hz, frequenza " << before);
+          if (auto * a = findChild<QAction *> (QStringLiteral ("nbmQ65Preset_") + id)) a->trigger ();
+          QTimer::singleShot (1000, this, [this, before] {
+              LOG_INFO ("Demo preimpostazione Q65 dopo: modo " << m_mode.toStdString () << " " << m_TRperiod << " s, sottomodo "
+                        << ui->sbSubmode->value () << ", F Tol " << ui->sbFtol->value () << ", Max Drift "
+                        << ui->sbMaxDrift->value () << ", Tx " << ui->TxFreqSpinBox->value () << " Hz, EME "
+                        << (m_config.decode_at_52s () ? "si" : "no") << ", frequenza " << m_operatingFrequency.rx ()
+                        << (m_operatingFrequency.rx () == before ? " (invariata)" : " (CAMBIATA)"));
+            });
+        });
+
+    // IC8TEM-Claude (11/12, voce 192): solo per le prove a vista (NBM_TEST_GUI + NBM_EMEDT_DEMO): righe Q65 e JT65
+    // finte, una per tipo, per vedere il «DT?» sulle decodifiche aiutate con DT lontano dai 2,5 s dell'EME
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_EMEDT_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+          ui->decodedTextBrowser->new_period ();
+          for (auto const * l : {"1200 -24  2.6 1000 :  CQ K1JT FN20                q3",      // EME vero: niente
+                                 "1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3",      // aiutata, DT 0,3: DT?
+                                 "1200 -23  0.2 1000 :  CQ W3SZ FN20                q0",      // senza aiuti: niente
+                                 "1200 -27 -0.4  950 #  CQ DL7APA JO62              d5"})     // JT65 Deep Search: DT?
+            {
+              DecodedText const d {QString::fromLatin1 (l)};
+              ui->decodedTextBrowser->displayDecodedText (d, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook,
+                                                          band, m_config.ppfx ());
+              LOG_INFO ("Demo DT EME riga: " << ui->decodedTextBrowser->document ()->lastBlock ().text ().toStdString ());
+            }
+          LOG_INFO ("Demo DT EME: " << (nbm::emedt::active (m_mode, m_config.enable_VHF_features (), m_config.decode_at_52s ())
+                                         ? "attivo" : "spento"));
+        });
 
     // IC8TEM-Claude (9/12, voce 34): solo per le prove a vista (NBM_TEST_GUI + NBM_DXCC_DEMO): righe finte in
     // Attivita' di banda e notifica del desktop per i DXCC nuovi (regole accese solo in memoria, per la prova)
@@ -3281,6 +3342,73 @@ void MainWindow::setDecodedTextFont (QFont const& font)
     m_ActiveStationsWidget->changeFont(font);
   }
   updateGeometry ();
+}
+
+// IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso (widgets/NbmQ65Presets.hpp)
+void MainWindow::nbmApplyQ65Preset (QString const& id)
+{
+  auto const * p = nbm::q65preset::find (id);
+  if (!p) return;
+  // revisione: niente cambi con il modo bloccato (riga di comando) o in trasmissione (periodo e XIT del modulatore)
+  if (m_modeLocked || m_transmitting)
+    {
+      showStatusMessage (tr ("Q65 preset not applied: mode locked or transmitting"));
+      return;
+    }
+  auto apply = [this, p, id] {
+      if (m_mode != "Q65") return;
+      if (p->emeDelay != m_config.decode_at_52s ())
+        {
+          m_config.set_decode_at_52s (p->emeDelay);
+          if (p->emeDelay && m_config.auto_astro () && !ui->actionAstronomical_data->isChecked ())
+            ui->actionAstronomical_data->setChecked (true);   // come setupQ65 con il ritardo EME
+        }
+      ui->sbTR->setValue (p->period);
+      ui->sbSubmode->setValue (p->submode);
+      ui->sbFtol->setValue (p->ftol);
+      ui->sbMaxDrift->setValue (p->maxDrift);
+      ui->TxFreqSpinBox->setValue (p->txHz);
+      if (ui->actionInclude_averaging->isVisible ()) ui->actionInclude_averaging->setChecked (p->averaging);
+      if (ui->actionAuto_Clear_Avg->isVisible ()) ui->actionAuto_Clear_Avg->setChecked (p->autoClear);
+      fixStop ();   // il punto di decodifica dipende dal periodo e dal ritardo EME
+      LOG_INFO ("Q65 preimpostazione " << id.toStdString () << ": " << p->period << " s, sottomodo " << p->submode
+                << ", F Tol " << p->ftol << ", Max Drift " << p->maxDrift << ", Tx " << p->txHz << " Hz, EME "
+                << (p->emeDelay ? "si" : "no") << ", VHF " << (m_config.enable_VHF_features () ? "si" : "no"));
+      // revisione: un solo messaggio (i messaggi di stato in fila si coprivano)
+      auto head = tr ("Q65 preset: %1").arg (nbm::q65preset::tr (p->label));
+      if (!m_config.enable_VHF_features ())
+        head += tr (" · averaging needs \"Enable VHF and submode features\" in Settings > General");
+      nbmQ65CheckSettings (true, head);
+    };
+  if (m_mode == "Q65") {apply (); return;}
+  // revisione: setupQ65 rimette dopo 50 ms la Tx Hz salvata (TxFreq_old), quindi la si salva prima; e il passaggio
+  // al Q65 non risintonizza la radio (Preserve), come promette il menu
+  m_settings->setValue ("TxFreq_old", p->txHz);
+  requestModeChange ({QStringLiteral ("Q65"), ModeEntry::RetunePolicy::Preserve}, std::move (apply));
+}
+
+// IC8TEM-Claude (11/12, voce 193): avvisi sulle impostazioni Q65 (TX oltre il filtro, aircraft scatter a microonde
+// senza Max Drift, 15 s in EME, F Tol larga su un PC a 2 core). always=false: solo se diversi dall'ultima volta.
+// head: testo da mettere davanti (la preimpostazione appena scelta), mostrato anche senza avvisi.
+void MainWindow::nbmQ65CheckSettings (bool always, QString const& head)
+{
+  if (m_mode != "Q65") return;
+  nbm::q65preset::State s;
+  s.dialHz = double (m_operatingFrequency.rx ());
+  s.period = int (m_TRperiod);
+  s.submode = ui->sbSubmode->value ();
+  s.txHz = ui->TxFreqSpinBox->value ();
+  s.ftol = ui->sbFtol->value ();
+  s.maxDrift = ui->sbMaxDrift->value ();
+  s.emeDelay = m_config.decode_at_52s ();
+  s.slowPc = QThread::idealThreadCount () <= 2;
+  auto const text = nbm::q65preset::warnings (s).join (QStringLiteral (" · "));
+  static QString last;
+  if (!always && text == last) return;
+  last = text;
+  if (!text.isEmpty ()) LOG_INFO ("Q65 avvisi: " << text.toStdString ());
+  auto const shown = head.isEmpty () ? text : text.isEmpty () ? head : head + QStringLiteral (" · ") + text;
+  if (!shown.isEmpty ()) showStatusMessage (shown);
 }
 
 void MainWindow::fixStop()
@@ -11160,7 +11288,7 @@ void MainWindow::nbmInstallCallMenu ()
           bool const ftLike = m_mode == "FT8" || m_mode == "MSK144" || m_mode == "FT4" || m_mode == "Q65";
           if (SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp)
             why1 = why2 = tr ("Not available in Fox/Hound mode: the double-click decides the messages.");
-          else if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
+          else if (m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))   // voce 196: anche Q65 Pile-up
             why1 = why2 = tr ("Multi Answer is on: the double-click queues the station.");
           else
             {
@@ -11363,7 +11491,8 @@ void MainWindow::handleDecodeSelection(
   // IC8TEM-Claude (3/12): Multi Answer come MSHV MAP - il doppio clic semplice su un segnale lo
   // mette in coda (lo serve il MAP in uno slot) invece di avviare un QSO singolo. Con modificatori
   // (Shift/Ctrl/Alt) resta il comportamento normale, per non togliere gli usi speciali.
-  if (m_nbmMaOn && modifiers == Qt::NoModifier && (m_mode == "FT8" || m_mode == "FT4"))
+  // IC8TEM-Claude (11/12, voce 196): anche in Q65 (Pile-up) il doppio clic mette in coda, come in FT8
+  if (m_nbmMaOn && modifiers == Qt::NoModifier && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))
     {
       QString nl = line;
       nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
@@ -19974,11 +20103,14 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};
+    // IC8TEM-Claude (11/12, voce 192, revisione): la riga accorciata perde le sigle a/d del JT65, il «DT?» guarda
+    // quella intera
+    QString const fullJtLine {QString::fromUtf8 (line_read.constData ())};
     displayed = ui->decodedTextBrowser->displayDecodedText (
       decodedtextJT, m_config.my_callsign (), m_mode, m_config.DXCC (),
       m_logBook, m_currentBandPeriod, m_config.ppfx (),
       nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
-      haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
+      haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification, &fullJtLine);
   } else {
     if (ui->actionHide_AP_info->isVisible() && ui->actionHide_AP_info->isChecked()) {
       // Hide FT8 AP information

@@ -76,6 +76,10 @@ module q65
     real, pointer :: ccf2(:)=>null()
     real, pointer :: ccf2_avg(:)=>null()
     logical :: lnewdat=.false.,spectra_valid=.false.,analytic_valid=.false.,legacy_output=.true.
+! IC8TEM-Claude (11/12, voce 194): media fra periodi accesa (bit 16 di ndepth); spenta = niente s1a
+    logical :: avg_on=.true.
+! IC8TEM-Claude (11/12, voce 194): bordo alto (Hz) degli array iz x jz, fissato una volta per decodifica
+    real :: top_hz=0.                     !0 = non fissato: 5000 Hz come WSJT-X
     character(len=37) :: history(100)
     complex, allocatable :: symbol_fft(:),analytic(:)
     real, allocatable :: prepared(:,:),symbol_energies(:,:),correlation(:),list_correlation(:,:),best_list(:)
@@ -364,6 +368,10 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   integer dat4(13)
   character*37 decoded
   real, allocatable :: s3m(:,:)
+  integer izfull,navgkeep(0:1)
+  real fmax
+  logical keepavg
+  real, pointer :: s1aold(:,:,:)
   logical lclearave
   real, pointer :: s3(:,:),ccf1(:)
 
@@ -385,6 +393,23 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   df=12000.0/nfft                        !Freq resolution = baud
   istep=nsps/NSTEP
   iz=5000.0/df                           !Uppermost frequency bin, at 5000 Hz
+! IC8TEM-Claude (11/12, voce 194 = proposta Q2 di studi/PROPOSTE-Q65.md, IC8TEM: «Q1 Q2 Q5 Q7 sono d'accordo»):
+! s1, s1a, prepared e s1w (iz x jz) arrivavano sempre a 5000 Hz: nel Q65-300 sono 47 MB l'uno (picco del
+! decoder 331 MB misurato sul WAV 300A del 10/12). La ricerca pero' sta fra nfa e nfb (q65_ccf_22) o attorno
+! a nfqso+-ntol, e oltre iz ogni indice viene gia' scartato: basta arrivare al bordo alto (o a nfqso+ntol)
+! piu' il segnale stesso (s3: 64 bin sotto, 64*(2+mode) sopra, fino a x4 con i bin uniti) e la deriva.
+! Arrotondato a 1000 Hz, cosi' cambiare di poco il bordo del waterfall non riparte la media.
+! Le curve di sincronismo ccf2 e ccf2_avg (piccole) restano a 5000 Hz: il valore «sync» resta identico.
+  izfull=iz
+! top_hz lo calcola q65_decode una volta per decodifica (le chiamate per i candidati cambiano nfqso e non devono
+! cambiare iz: si azzererebbe la media); la riga sotto copre comunque l'nfqso di questa chiamata
+  fmax=5000.0
+  if(q65_work%top_hz.gt.0.0) fmax=max(q65_work%top_hz, q65_top_hz(nfqso+ntol,ntol,mode_q65,df))
+  if(fmax.lt.5000.0) iz=nint(fmax/df)
+  if(max_drift.ne.50 .and. associated(s1w)) then   !voce 194: s1w serve solo con Max Drift 50
+     deallocate(s1w)
+     q65_work%s1w=>s1w
+  endif
   ! Cover every complete symbol FFT window in the received period.
   ! Keep jz odd: q65_symspec interpolates even columns between odd ones.
   jz=(ntrperiod*12000-nsps)/istep + 1
@@ -406,17 +431,36 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   s3=>q65_work%symbol_energies
   ccf1=>q65_work%correlation
   if(LL.ne.LL0 .or. iz.ne.iz0 .or. jz.ne.jz0 .or. lclearave) then
+! voce 194 (revisione): se cambia solo il bordo alto (RX o waterfall spostati) la media e il conteggio restano:
+! si copiano le righe comuni di s1a nell'array nuovo (prima iz era fisso a 5000 Hz e non si perdeva nulla)
+     keepavg=LL.eq.LL0 .and. jz.eq.jz0 .and. .not.lclearave
+     navgkeep=navg
+     nullify(s1aold)
      if(associated(s1)) deallocate(s1)
      allocate(s1(iz,jz))
-     if(associated(s1a)) deallocate(s1a)
-     allocate(s1a(iz,jz,0:1))
+     if(associated(s1a)) then
+        if(keepavg .and. q65_work%avg_on) then
+           s1aold=>s1a
+           nullify(s1a)
+        else
+           deallocate(s1a)
+        endif
+     endif
+     if(q65_work%avg_on) then              !voce 194: s1a (2 x iz x jz) solo con la media accesa
+        allocate(s1a(iz,jz,0:1))
+        s1a=0.
+        if(associated(s1aold)) then
+           s1a(1:min(iz,iz0),:,:)=s1aold(1:min(iz,iz0),:,:)
+           deallocate(s1aold)
+        endif
+     endif
      if(associated(ccf2)) deallocate(ccf2)
-     allocate(ccf2(iz))
+     allocate(ccf2(izfull))
      if(associated(ccf2_avg)) deallocate(ccf2_avg)
-     allocate(ccf2_avg(iz))
+     allocate(ccf2_avg(izfull))
      s1=0.
-     s1a=0.
      navg=0
+     if(keepavg) navg=navgkeep
      LL0=LL
      iz0=iz
      jz0=jz
@@ -428,6 +472,16 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
      ccf2_avg=0.
      q65_work%spectra_valid=.false.
      lclearave=.false.
+  endif
+! voce 194: media accesa o spenta fra un periodo e l'altro (s1a nasce vuota o si libera)
+  if(q65_work%avg_on .and. .not.associated(s1a)) then
+     allocate(s1a(iz,jz,0:1))
+     s1a=0.
+     navg=0
+     q65_work%s1a=>s1a
+  else if(.not.q65_work%avg_on .and. associated(s1a)) then
+     deallocate(s1a)
+     q65_work%s1a=>s1a
   endif
   ccf1=0.
   if(iavg.eq.0) ccf2=0.
@@ -458,7 +512,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
      endif
      call timer('q65_syms',1)
 !     lnewdat=.false.
-  else
+  else if(associated(s1a)) then
      s1=s1a(:,:,iseq)
   endif
 
@@ -485,6 +539,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   if(iavg.eq.0) then
      call timer('ccf_22a ',0)
      call q65_ccf_22(s1,iz,jz,nfqso,ntol,ipk,jpk,f0a,xdta,ccf2)
+     ccf2(iz+1:izfull)=0.                  !voce 194: come ccf2(ib:)=0 di q65_ccf_22 fino a 5000 Hz
      call timer('ccf_22a ',1)
   endif
 
@@ -492,6 +547,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   if(iavg.ge.1) then
      call timer('ccf_22b ',0)
      call q65_ccf_22(s1,iz,jz,nfqso,ntol,ipk,jpk,f0a,xdta,ccf2_avg)
+     ccf2_avg(iz+1:izfull)=0.
      call timer('ccf_22b ',1)
   endif
   if(idec.lt.0) then
@@ -500,7 +556,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   endif
 
 ! Estimate rms on ccf2 baseline
-  call q65_sync_curve(ccf2,1,iz,rms2)
+  call q65_sync_curve(ccf2,1,izfull,rms2)
   smax=maxval(ccf2)
   snr1=0.
   if(rms2.gt.0) snr1=smax/rms2
@@ -523,11 +579,11 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   width=df*(i2-i1)
   q65_last_width=max(0.,width)
   if(ncw.eq.0) ccf1=0.
-  call q65_sync_curve(ccf2_avg,1,iz,rms1)
-  call q65_sync_curve(ccf2,1,iz,rms2)
+  call q65_sync_curve(ccf2_avg,1,izfull,rms1)
+  call q65_sync_curve(ccf2,1,izfull,rms2)
   curve_dt=xdt
   q65_work%curve_average_count=navg(iseq)
-  if(q65_work%legacy_output) call q65_write_red(iz,xdt,ccf2_avg,ccf2)
+  if(q65_work%legacy_output) call q65_write_red(izfull,xdt,ccf2_avg,ccf2)
 
   if(idec.lt.0 .and. (iavg.eq.0 .or. iavg.eq.2)) then
      call q65_dec_q012(s3,LL,snr2,dat4,idec,decoded)
@@ -612,6 +668,20 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   return
 end subroutine q65_dec0
 
+real function q65_top_hz(fhigh,ntol,mode_q65,df)
+
+! IC8TEM-Claude (11/12, voce 194): bordo alto (Hz, a passi di 1000) degli array iz x jz del Q65.
+! fhigh = frequenza piu' alta dove si cerca il segnale (bordo del waterfall o RX+F Tol).
+! Sopra servono: F Tol, il segnale (64 bin sotto, 64*(2+modo) sopra, fino a x4 coi bin uniti, la deriva)
+! e la finestra del rumore di q65_snr (fino a 2*nsum: 3*F Tol senza DX, al massimo 2*5000/6 Hz;
+! almeno 100 Hz o 20*modo bin) piu' i toni (65*modo bin). Revisione: senza questo l'SNR cambiava.
+  integer fhigh,ntol,mode_q65
+  real df,fnoise
+  fnoise=max(min(3.0*ntol,5000.0/3.0),100.0,20.0*mode_q65*df)
+  q65_top_hz=1000.0*ceiling((real(fhigh+ntol) + fnoise + (4*64 + 132*mode_q65 + 64)*df + 100.0)/1000.0)
+  return
+end function q65_top_hz
+
 subroutine q65_clravg
 
 ! Clear the averaging array to start a new average.
@@ -673,10 +743,12 @@ subroutine q65_symspec(iwave,nmax,iz,jz,s1)
      if(j.ge.3) s1(1:iz,j-1)=0.5*(s1(1:iz,j-2)+s1(1:iz,j))
   enddo
   if(lnewdat) then
-     navg(iseq)=navg(iseq) + 1
-     ntc=min(navg(iseq),4)               !Averaging time constant in sequences
-     u=1.0/ntc
-     s1a(:,:,iseq)=u*s1 + (1.0-u)*s1a(:,:,iseq)
+     navg(iseq)=navg(iseq) + 1           !voce 194: il conteggio resta anche senza media (come WSJT-X)
+     if(associated(s1a)) then            !voce 194: senza media niente s1a
+        ntc=min(navg(iseq),4)               !Averaging time constant in sequences
+        u=1.0/ntc
+        s1a(:,:,iseq)=u*s1 + (1.0-u)*s1a(:,:,iseq)
+     endif
    endif
 
   return
@@ -1261,7 +1333,7 @@ subroutine q65_snr(dat4,dtdec,f0dec,mode_q65,snr2)
 ! NBMODES (fix 6): finestra del segnale larga quanto lo spread misurato, rumore preso solo
 ! dai lati liberi (vicino al bordo della banda audio la finestra non si sovrappone al segnale)
   nsum=max(10*mode_q65,nint(50.0/df),nint(0.75*q65_last_width/df))
-  nsum=min(nsum,max(10,iz0/6))
+  nsum=min(nsum,max(10,int(5000.0/df)/6))   !voce 194: come prima, iz0 ora puo' essere piu' corto
   ia=max(1,i0-2*nsum)
   ib=min(iz0,i0+2*nsum)
   nlow=0

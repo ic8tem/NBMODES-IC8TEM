@@ -1363,3 +1363,17 @@ target_link_libraries (test_nbm_impulse_reject Qt5::Test)
 set_target_properties (test_nbm_impulse_reject PROPERTIES CXX_EXTENSIONS ON)
 add_test (NAME test_nbm_impulse_reject COMMAND test_nbm_impulse_reject)
 set_tests_properties (test_nbm_impulse_reject PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (11/12, voce 192): DT sospetto in EME, Q65 e JT65
+add_executable (test_nbm_eme_dt test_nbm_eme_dt.cpp)
+target_include_directories (test_nbm_eme_dt PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_eme_dt Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_eme_dt COMMAND test_nbm_eme_dt)
+set_tests_properties (test_nbm_eme_dt PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso e avvisi
+add_executable (test_nbm_q65_presets test_nbm_q65_presets.cpp)
+target_include_directories (test_nbm_q65_presets PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_q65_presets Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_q65_presets COMMAND test_nbm_q65_presets)
+set_tests_properties (test_nbm_q65_presets PROPERTIES TIMEOUT 30)
