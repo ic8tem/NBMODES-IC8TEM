@@ -1916,8 +1916,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * bigClock = new QLabel {qso};
     bigClock->setObjectName ("nbmBigClock");
     bigClock->setAlignment (Qt::AlignCenter);
+    // IC8TEM-Claude (11/12, IK0NHT: «Il font della frequenza, dell'orario e del tx 00/30 sono inutilmente grandi»):
+    // 24 -> 18 pt (come la barra compatta), TX 15/45 13 -> 11 pt: la riga in alto ruba meno altezza alle decodifiche
     bigClock->setStyleSheet (QStringLiteral ("QLabel#nbmBigClock {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
-                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 1px 10px;}"));
+                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 1px 10px;}"));
     auto * txBox = new QLabel {qso};
     txBox->setObjectName ("nbmTxBox");
     txBox->setAlignment (Qt::AlignCenter);
@@ -1931,7 +1933,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     {
       QFont f {QStringLiteral ("Courier New")};
       f.setStyleHint (QFont::Monospace);
-      f.setPointSize (24);
+      f.setPointSize (18);   // 11/12 IK0NHT: come il foglio di stile qui sopra
       f.setBold (true);
       bigClock->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (QStringLiteral ("00:00:00")) + 26);
     }
@@ -2017,7 +2019,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (bigClock->text () != t) bigClock->setText (t);
         auto const txt = nbmTxSecsText ();
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-        auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 4px 10px;}")
+        auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 11pt; font-weight: 700; padding: 2px 8px;}")
             .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
         if (txBox->text () != txt) txBox->setText (txt);
         if (txBox->styleSheet () != css) txBox->setStyleSheet (css);
@@ -5257,7 +5259,8 @@ void MainWindow::nbmRefreshMockup ()
       {
         // F1 (DK5EW): riquadro attorno al QRG per far vedere dove agisce la rotella del mouse
         auto const edge = nbm::themeColor (theme, "muted");
-        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 1px 7px; border: 1px solid %2; border-radius: 6px;}"
+        // 11/12 IK0NHT: «inutilmente grandi», 24 -> 18 pt come l'orologio
+        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 18pt; font-weight: 700; padding: 1px 7px; border: 1px solid %2; border-radius: 6px;}"
                                          " QLabel[OOB=\"true\"] {color: #E00000; border-color: #E00000;}").arg (fore, edge.isEmpty () ? QStringLiteral ("#44506a") : edge);
         if (ui->labDialFreq->styleSheet () != css) ui->labDialFreq->setStyleSheet (css);
         auto const muted = QStringLiteral ("QLabel {background: transparent; color: %1; font-size: 10pt; font-weight: 400;}").arg (nbm::themeColor (theme, "muted"));
@@ -8318,7 +8321,7 @@ void MainWindow::nbmRefreshCompactBar ()
   if (mk.compactPeriod)
     {
       bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-      auto const css = QStringLiteral ("QLabel {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 3px 10px;}")
+      auto const css = QStringLiteral ("QLabel {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 11pt; font-weight: 700; padding: 2px 8px;}")
           .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
       if (mk.compactPeriod->styleSheet () != css) mk.compactPeriod->setStyleSheet (css);
     }
