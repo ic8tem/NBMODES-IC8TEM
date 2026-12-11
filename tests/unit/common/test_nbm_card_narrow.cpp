@@ -12,6 +12,8 @@
 //  - andata e ritorno rimettono i pulsanti e i parametri nello stesso ordine, e una seconda chiamata non sposta nulla;
 //  - un pulsante prestato a un'altra vista resta dov'e'; rimesso al posto sbagliato, torna in ordine;
 //  - clipped vede un pulsante schiacciato e uno fuori dalla parte visibile di un riquadro che scorre.
+// IC8TEM-Claude (11/12, voce 321, revisione dell'unione 1.10.0 con la voce 350): anche in MSK144, con «Tx CQ nnn»,
+// «Tx CQ», «Rientro CQ», SWL e Best S+P accesi nella riga 1 (che arrivava a circa 800 px), la scheda stretta entra.
 #include <QtTest>
 #include <QApplication>
 #include <QCheckBox>
@@ -41,19 +43,23 @@ namespace
     char const * enable, * halt, * monitor, * decode, * tune, * stop;
     char const * volRx, * agc, * volTx, * level;
     char const * wp, * hunt, * grid, * watchdog;
+    char const * cqBack;
   };
   Lang const italian {"it", "1° pari", "Blocca la Freq Tx", "RX: entrambi", "Tx", "Rx", "Rapporto",
                       "Auto Seq", "CQ: nessuno", "Genera messaggi standard", "Macro", "Log QSO", "Cancella", "Ignora",
                       "CQ/73", "BP", "Menù", "Abilita TX", "Ferma TX", "Monitor", "Decodifica", "Accorda", "Stop",
-                      "Vol RX", "AGC", "Vol TX", "livello", "W&&P", "Caccia W&&P+", "Locatori e DXCC…", "Watchdog TX"};
+                      "Vol RX", "AGC", "Vol TX", "livello", "W&&P", "Caccia W&&P+", "Locatori e DXCC…", "Watchdog TX",
+                      "Rientro CQ"};
   Lang const english {"en", "Tx even/1st", "Hold Tx Freq", "RX: both", "Tx", "Rx", "Report",
                       "Auto Seq", "CQ: None", "Generate Std Msgs", "Macros", "Log QSO", "Erase", "Ignore",
                       "CQ/73", "BP", "Menus", "Enable TX", "Halt TX", "Monitor", "Decode", "Tune", "Stop",
-                      "Vol RX", "AGC", "Vol TX", "level", "W&&P", "Hunt W&&P+", "Locators and DXCC…", "Watchdog TX"};
+                      "Vol RX", "AGC", "Vol TX", "level", "W&&P", "Hunt W&&P+", "Locators and DXCC…", "Watchdog TX",
+                      "Back to CQ"};
   Lang const german {"de", "Tx gerade/1.", "Tx-Frequenz halten", "RX: beide", "Tx", "Rx", "Rapport",
                      "Auto Seq", "CQ: keine", "Std.-Nachrichten erzeugen", "Makros", "QSO loggen", "Löschen", "Ignorieren",
                      "CQ/73", "BP", "Menüs", "TX aktivieren", "TX stoppen", "Monitor", "Dekodieren", "Abstimmen", "Stopp",
-                     "Vol RX", "AGC", "Vol TX", "Pegel", "W&&P", "Jagd W&&P+", "Locator und DXCC…", "Watchdog TX"};
+                     "Vol RX", "AGC", "Vol TX", "Pegel", "W&&P", "Jagd W&&P+", "Locator und DXCC…", "Watchdog TX",
+                     "Back to CQ"};
 
   // la scheda: un riquadro che scorre (parte alta) e sotto la riga dei pulsanti grandi, come in mainwindow_nbmlayout
   struct Card
@@ -70,11 +76,14 @@ namespace
     QGridLayout * form {nullptr};
     QHBoxLayout * row2 {nullptr};
     QHBoxLayout * row2b {nullptr};
+    QHBoxLayout * row1 {nullptr};
+    QHBoxLayout * row1b {nullptr};
+    QHBoxLayout * cqGroup {nullptr};
     QPushButton * genStd {nullptr};
     QList<QWidget *> after;   // Macro, Log QSO, Cancella, Ignora, Azzera media (nascosto), Echo (nascosto)
     QList<QLayoutItem *> formOrder;
 
-    explicit Card (Lang const& l)
+    explicit Card (Lang const& l, bool msk = false)
     {
       root = new QWidget;
       auto * v = new QVBoxLayout {root};
@@ -213,7 +222,43 @@ namespace
           formOrder << form->itemAt (form->count () - 1);
         }
       modePanel->addWidget (fp, 0, Qt::AlignLeft);
-      moreV->addWidget (panel);
+      // riga 1 come in nbmBuildMockupLayout: gruppo Tx CQ/SWL (acceso solo in MSK144) e parametri del modo
+      row1 = new QHBoxLayout;
+      row1->setSpacing (12);
+      cqGroup = new QHBoxLayout;
+      cqGroup->setSpacing (12);
+      auto * hl11 = new QHBoxLayout;
+      auto * cqf = new QSpinBox {more};
+      cqf->setPrefix (QStringLiteral ("Tx CQ "));
+      cqf->setRange (0, 999);
+      cqf->setValue (260);
+      hl11->addWidget (cqf);
+      hl11->addWidget (new QCheckBox {QStringLiteral ("Tx CQ"), more});
+      auto * back = new QToolButton {more};
+      back->setText (QString::fromUtf8 (l.cqBack));
+      back->setStyleSheet (QStringLiteral ("QToolButton{padding:1px 4px;}"));
+      hl11->addWidget (back);
+      auto * rxAll = new QCheckBox {QStringLiteral ("Rx All Freqs"), more};
+      rxAll->hide ();
+      hl11->addWidget (rxAll);
+      auto * hl15 = new QHBoxLayout;
+      auto * dxped = new QLabel {QStringLiteral ("DXpedition"), more};
+      dxped->hide ();
+      hl15->addWidget (dxped);
+      hl15->addWidget (new QCheckBox {QStringLiteral ("SWL"), more});
+      hl15->addWidget (new QPushButton {QStringLiteral ("Best S+P"), more});
+      for (auto * w : more->findChildren<QWidget *> ())
+        if ((hl11->indexOf (w) >= 0 || hl15->indexOf (w) >= 0) && !msk) w->hide ();   // in FT8 spento
+      cqGroup->addLayout (hl11);
+      cqGroup->addLayout (hl15);
+      row1->addLayout (cqGroup);
+      row1->addWidget (panel);
+      row1->addStretch (1);
+      moreV->addLayout (row1);
+      row1b = new QHBoxLayout;
+      row1b->setSpacing (12);
+      row1b->addStretch (1);
+      moreV->addLayout (row1b);
       row2 = new QHBoxLayout;
       row2->setSpacing (8);
       auto * seqW = new QVBoxLayout;   // compattazione 3: Auto Seq sopra la risposta al CQ
@@ -296,6 +341,7 @@ namespace
       vol->setVisible (!hidden);
       nbm::card::splitRow (row2, row2b, genStd, after, on);
       nbm::card::regridForm (form, on, 5);
+      nbm::card::moveItem (row1, row1b, cqGroup, 0, on);
     }
     // larghezza minima vera: il riquadro che scorre si fa misurare dal contenuto (come NbmVScroll). Come
     // nbmMeasureMinWidth: prima si buttano le misure in cache di ogni widget e layout (dopo uno spostamento
@@ -383,6 +429,48 @@ private Q_SLOTS:
     int const back = c.minWidth ();
     QCOMPARE (back, wide);
     QVERIFY (c.cutAt (back).isEmpty ());
+  }
+
+  // voce 321: MSK144, gruppo Tx CQ / Rientro CQ / SWL acceso
+  void narrowCardFitsMsk_data ()
+  {
+    QTest::addColumn<int> ("lang");
+    QTest::addColumn<int> ("maxW");
+    QTest::newRow ("it") << 0 << 640;
+    QTest::newRow ("en") << 1 << 640;
+    QTest::newRow ("de") << 2 << 760;
+  }
+  void narrowCardFitsMsk ()
+  {
+    QFETCH (int, lang);
+    QFETCH (int, maxW);
+    Card ft8 {lang == 0 ? italian : lang == 1 ? english : german};
+    ft8.narrow (true);
+    int const wFt8 = ft8.minWidth ();
+    Card c {lang == 0 ? italian : lang == 1 ? english : german, true};
+    int const wide = c.minWidth ();
+    // il difetto: senza mandare a capo il gruppo, la riga 1 fa piu' larga la scheda stretta che in FT8
+    c.narrow (true);
+    nbm::card::moveItem (c.row1b, c.row1, c.cqGroup, 0, true);   // gruppo di nuovo nella riga 1 (in fondo: la larghezza e' la stessa)
+    QVERIFY (c.row1->indexOf (c.cqGroup) >= 0);
+    int const before = c.minWidth ();
+    QVERIFY (nbm::card::moveItem (c.row1, c.row1b, c.cqGroup, 0, true));
+    int const w = c.minWidth ();
+    qInfo ("%s MSK144: scheda %d px com'era, %d stretta senza il gruppo a capo, %d stretta (FT8 %d)",
+           lang == 0 ? "it" : lang == 1 ? "en" : "de", wide, before, w, wFt8);
+    QVERIFY2 (before > wFt8, "in MSK144 la riga 1 deve allargare la scheda stretta (difetto di partenza)");
+    QVERIFY2 (w <= maxW, qPrintable (QStringLiteral ("stretta in MSK144: %1 px (massimo %2)").arg (w).arg (maxW)));
+    QVERIFY2 (w <= wFt8 + 10, qPrintable (QStringLiteral ("MSK144 %1 px, FT8 %2").arg (w).arg (wFt8)));
+    auto const cut = c.cutAt (w);
+    QVERIFY2 (cut.isEmpty (), qPrintable (QStringLiteral ("tagliati a %1 px: %2").arg (w).arg (cut.join (' '))));
+    // andata e ritorno: il gruppo torna primo nella riga 1, una seconda chiamata non sposta nulla
+    QVERIFY (!nbm::card::moveItem (c.row1, c.row1b, c.cqGroup, 0, true));
+    c.narrow (false);
+    QCOMPARE (c.row1->indexOf (c.cqGroup), 0);
+    QCOMPARE (c.cqGroup->parent (), static_cast<QObject *> (c.row1));
+    QCOMPARE (c.row1b->count (), 1);
+    QVERIFY (!nbm::card::moveItem (c.row1, c.row1b, c.cqGroup, 0, false));
+    QCOMPARE (c.minWidth (), wide);
   }
 
   void roundTripKeepsOrder ()

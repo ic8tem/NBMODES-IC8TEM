@@ -95,6 +95,35 @@ namespace nbm
       return true;
     }
 
+    // IC8TEM-Claude (11/12, voce 321, revisione dell'unione 1.10.0 con la voce 350): un gruppo intero della riga (la
+    // riga «Tx CQ nnn / Tx CQ / Rientro CQ» con SWL, Best S+P...) su una seconda riga (on) o di nuovo nella prima, al
+    // posto home. In MSK144 quel gruppo e' acceso e la riga 1 arrivava a circa 800 px: la scheda stretta scorreva di
+    // lato a 1024 px proprio nel modo di IC8TEM. In FT8 e' nascosto e non occupa nulla in nessuna delle due righe.
+    // Ritorna vero se ha spostato qualcosa.
+    inline bool moveItem (QBoxLayout * row, QBoxLayout * row2, QLayoutItem * item, int home, bool on)
+    {
+      if (!row || !row2 || !item) return false;
+      int const inRow = row->indexOf (item);
+      int const inRow2 = row2->indexOf (item);
+      if (inRow < 0 && inRow2 < 0) return false;   // prestato altrove: resta dov'e'
+      if (on ? inRow2 >= 0 : inRow >= 0) return false;
+      QBoxLayout * const from = on ? row : row2;
+      QBoxLayout * const to = on ? row2 : row;
+      int const at = on ? beforeTrailingStretch (row2) : std::max (0, std::min (home, beforeTrailingStretch (row)));
+      from->removeItem (item);
+      // un layout prende come genitore la riga nuova (come volTxGrp): removeItem lo lascia senza, e senza genitore
+      // nbmMeasureMinWidth (findChildren) non ne butterebbe le misure in cache (revisione)
+      if (auto * l = item->layout ())
+        {
+          l->setParent (nullptr);
+          to->insertLayout (at, l);
+        }
+      else to->insertItem (at, item);
+      row->invalidate ();
+      row2->invalidate ();
+      return true;
+    }
+
     // Griglia dei parametri del modo (Tx, sottomodo, frecce/F Tol, F Tol, deriva, Rx, Rapporto, opzioni, T/R, sync):
     // NBMODES la mette su una riga sola (colonne 0..n-1). twoRows: le prime splitAt voci sulla riga 0, le altre sulla
     // riga 1 (in FT8: «Tx 1500 Hz» e le frecce sopra, «Rx 1500 Hz» e «Rapporto» sotto). L'ordine di partenza si
