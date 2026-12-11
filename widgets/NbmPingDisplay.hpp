@@ -48,7 +48,8 @@ namespace nbm
     QString utc;
     double trPeriod {30.0};
     QList<PingDecode> decodes;
-    struct Auto {double t0, t1; int cls; float p;};
+    // IC8TEM-Claude (11/12, voce 11): z = logit di serie della seconda rete, picked = zona fatta decodificare
+    struct Auto {double t0, t1; int cls; float p; double z {0}; bool picked {false};};
     QList<Auto> autoZones;       // N1: zone riconosciute dalla rete
     float noiseDb {0.f};
     // IC8TEM-Claude (6/12, voce 9d): tutti i ping del periodo sopra il rumore (anche non decodificati),
@@ -65,6 +66,8 @@ namespace nbm
     Q_OBJECT
   public:
     explicit PingDisplay (QWidget * parent = nullptr);
+    // IC8TEM-Claude (11/12, voce 11): la zona chiesta da runAuto non e' stata decodificata (non conta per la N1)
+    void pickRefused (double t0, double t1);
     // dal fastSink: campioni del periodo in corso fino a k
     void feed (short const * d2, int k, QString const& utc, double trPeriod);
     // IC8TEM-Claude (9/12, voce 10): fine del file aperto con File › Apri: il periodo va subito a MSHV (periodCompleted)

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPingDisplay.hpp"
 #include "lib/nbm_pingfeatures.hpp"
+#include "NbmNetLearn.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -705,32 +706,54 @@ namespace nbm
     // Misura su 60 periodi simulati con ZAP+NB2: 48/60 decodificati come il periodo intero in Deep
     // (prima 44/60 con la sola classe), in 30 s di CPU invece di 686 s.
     p.autoZones.clear ();
-    autoPeriod_ = &p;
-    struct Cand {double q; PingSegment seg; int cls; float prob;};
+    // IC8TEM-Claude (11/12, voce 11, IC8TEM: «tutte le reti insieme al massimo il 5% sui PC vecchi; oltre il limite si
+    // spengono da sole»): N1 sotto il tetto comune; spenta non propone zone (la decodifica del periodo resta com'e').
+    // «Le reti imparano anche IN LOCALE»: la seconda rete ha una correzione appresa sulle zone provate (n1Calib), che
+    // decide l'ordine; una zona si scarta solo se la danno per persa sia la rete di serie sia quella corretta
+    // (si misura solo il calcolo delle reti, non le decodifiche delle zone che partono dopo)
+    struct Cand {double q; PingSegment seg; int cls; float prob; double z;};
     QVector<Cand> cands;
+    {
+    nbm::NetBudget::Scope n1Cpu {nbm::Net::N1};
+    if (!n1Cpu.on ()) return;
+    auto const& calib = nbm::n1Calib ();
     for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size (), 1.5))
       {
         float prob[kPingClasses];
         pingClassify (seg, prob);
         int best = 0;
         for (int i = 1; i < kPingClasses; ++i) if (prob[i] > prob[best]) best = i;
-        float const q = pingDecodability (seg, prob);
-        if (q < 0.05f) continue;
-        cands << Cand {q, seg, best, prob[best]};
+        float const qBase = pingDecodability (seg, prob);
+        double const z = nbm::logit (qBase);
+        double const q = calib.pInUse (z);
+        if (qBase < 0.05f && q < 0.05) continue;
+        cands << Cand {q, seg, best, prob[best], z};
       }
     std::sort (cands.begin (), cands.end (), [] (Cand const& a, Cand const& b) {return a.q > b.q;});
+    }
+    autoPeriod_ = &p;
     int picks = 0;
     for (auto const& c : cands)
       {
         if (picks >= 4) break;
-        p.autoZones << PingPeriod::Auto {c.seg.t0, c.seg.t1, c.cls, c.prob};
+        p.autoZones << PingPeriod::Auto {c.seg.t0, c.seg.t1, c.cls, c.prob, c.z, false};
         bool decoded = false;
         for (auto const& d : p.decodes) decoded = decoded || (d.t > c.seg.t0 - 0.5 && d.t < c.seg.t1 + 0.5);
         if (decoded) continue;
+        p.autoZones.last ().picked = true;
         ++picks;
         Q_EMIT pick (std::max (0.0, c.seg.t0 - 0.1), std::min (p.trPeriod, c.seg.t1 + 0.1), false);
       }
     autoPeriod_ = nullptr;
+  }
+
+  // IC8TEM-Claude (11/12, voce 11, revisione): la finestra principale non ha decodificato la zona chiesta dalla N1
+  void PingDisplay::pickRefused (double t0, double t1)
+  {
+    if (!autoPeriod_) return;
+    for (auto& z : const_cast<PingPeriod *> (autoPeriod_)->autoZones)   // punta a current_ o previous_, non costanti
+      if (z.picked && std::fabs (std::max (0.0, z.t0 - 0.1) - t0) < 1e-6 && std::fabs (std::min (autoPeriod_->trPeriod, z.t1 + 0.1) - t1) < 1e-6)
+        z.picked = false;
   }
 
   PingPeriod const& PingDisplay::shown () const {return showPrevious_ ? previous_ : current_;}
@@ -1188,6 +1211,18 @@ namespace nbm
     QVector<double> times;
     for (auto const& d : p.decodes) times << d.t;
     session_.addPeriod (p.segs, times);
+    // IC8TEM-Claude (11/12, voce 11): esito delle zone che la N1 ha fatto provare (il periodo esce del tutto: le
+    // righe della doppia passata e dei clic sono gia' arrivate)
+    if (!p.autoZones.isEmpty ())
+      {
+        QList<nbm::N1Zone> zones;
+        for (auto& z : p.autoZones)
+          {
+            zones << nbm::N1Zone {z.t0, z.t1, z.z, z.picked};
+            z.picked = false;    // una volta sola
+          }
+        nbm::n1Learn (nbm::n1Calib (), zones, QList<double> (times.cbegin (), times.cend ()));
+      }
   }
 
   void PingDisplay::listPick (QListWidgetItem * it, bool wide, bool force)
