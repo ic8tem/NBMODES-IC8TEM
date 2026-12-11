@@ -1,3 +1,5 @@
+// Provenienza: MSHV 2.76.7 di Hrisimir Hristov LZ2HV (GPLv3), da MSHV-IC8TEM 34 di IC8TEM.
+// Vedi mshv/LEGGIMI.md, mshv/COPYING-MSHV.txt e docs/PROVENIENZA.md (voce 155, 10/12/2026).
 #ifndef PACK_UNPACK_MSG_H
 #define PACK_UNPACK_MSG_H
 

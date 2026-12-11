@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // minsum.hpp — decoder LDPC min-sum normalizzato, layered, a virgola fissa,
 // che decodifica un BATCH di candidati in parallelo (SIMD sul batch).
 //

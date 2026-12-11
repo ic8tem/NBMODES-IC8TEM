@@ -1,3 +1,5 @@
+// Provenienza: sottoinsieme di Boost (Boost Software License 1.0, vedi doc/BOOST-LICENSE.txt),
+// arrivato con i sorgenti di MSHV (LZ2HV). Vedi docs/PROVENIENZA.md (voce 155, 10/12/2026).
 #include "crc.hpp"
 #include "config.hpp"
 //#define POLY10 0x08f //for 10bit crc

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Provenienza: MSHV-IC8TEM di IC8TEM. Il blanker a predizione lineare (punto 2) e' un port di alt_noise_blanking()
+// del firmware UHSDR (mcHF) di Michael Wild DL2FW, GPLv3; il blanker d'impulsi (punto 1) segue l'idea del NB2 di WDSP
+// (Warren Pratt NR0V, GPLv2 o successiva). Vedi docs/PROVENIENZA.md (voce 155, 10/12/2026).
 /* MSHV-IC8TEM  Noise tools for the MSK144 decoder (menu Decode > MSK144 Noise).
  *
  * 1) Impulse blanker on the analytic (complex) signal, after the approach of the

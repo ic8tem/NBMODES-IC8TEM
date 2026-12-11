@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // gate.hpp — gate appreso contro le false decodifiche (SUPERLDPC-AI-SPEC-001, strato 2).
 // Sostituisce la sola soglia su nd con una regressione logistica su GATE_NF feature
 // del candidato che ha passato la CRC-14. Pesi in gate_weights.hpp (appresi offline).

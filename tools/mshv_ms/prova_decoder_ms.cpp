@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM: programma di prova del decoder meteor scatter di MSHV (LZ2HV, GPLv3, cartella mshv/).
 #include "HvDecoderMs/decoderms.h"
 #include <QCoreApplication>
 #include <QTimer>

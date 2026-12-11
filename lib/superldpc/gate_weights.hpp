@@ -1,3 +1,5 @@
+// Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e collaboratori), GPL-3.0,
+// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // gate_weights.hpp — pesi del gate appreso (strato 2, SUPERLDPC-AI-SPEC-001 §2).
 //
 // 9 settembre 2026: GATE_NF passa da 10 a 12 (rango e passaggi CRC, vedi

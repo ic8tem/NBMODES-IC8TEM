@@ -1019,3 +1019,11 @@ Brevi, FATTE il 10/12 (voce 152, ramo `v152-clublog`), IC8TEM: «prendi, cita e 
 - almeno 5 s fra due invii; con 20 o piu' QSO in coda Club Log manda a blocchi con putlogs.php (al massimo 1000), almeno 5 minuti fra due blocchi; un blocco non accettato fa continuare uno per uno (voce 152);
 - errori di rete o 5xx: si riprova da soli con un ritardo crescente (10 s, 20 s, ... fino a 5 minuti), con un solo timer acceso e solo a coda non vuota; i QSO rifiutati (400, QRZ FAIL) vanno in `uploads-rifiutati.adi` e dopo 3 rifiuti di fila l'invio si ferma (voce 152).
 Prova: test_nbm_log_upload_policy; a vista con --test-mode e un server finto su 127.0.0.1 (25 QSO -> un blocco putlogs; 403 -> un solo invio e stop, coda di 3 rimasta; 503 -> riprova dopo 10 s e 20 s).
+Brevi, FATTE il 10/12 sera (voce 155, ramo `v155-provenienza`), IC8TEM: «riconoscere tutti i pezzi di altri software presi, di modo che tutto quello che ho prodotto sia riconoscibile»:
+- nuovo `docs/PROVENIENZA.md` (installato anche con il programma): ogni pezzo preso da altri con file, origine, autore, licenza e modifiche di IC8TEM; idee riprese e riscritte; librerie, dati e servizi; elenco delle funzioni originali di IC8TEM; compatibilita' delle licenze con la GPLv3; dubbi; confronto con le condizioni QEX 2020 sui nomi FT8/FT4 (nessun comportamento cambiato);
+- finestra Informazioni: Crediti riscritti in tr (contesto CAboutDlg, traduzione in wsjtx_it.ts), aggiunti Inter, QDarkStyleSheet, ALLCALL7, WDSP, Linrad, wfview, kappanhang, GW4WND, IK2JUB, servizi in rete; testo in un'area che scorre (al massimo l'85% dello schermo);
+- manuale italiano e inglese (md e html; i PDF non rifatti: pandoc non c'e' su questo PC) e README aggiornati;
+- riga di provenienza in testa ai file presi che non l'avevano (intestazioni di MSHV, superldpc di Decodium, shim macOS, boost_14, hvmsknoise.h), `lib/ft8var/ORIGINE.txt`;
+- installati con il programma anche `LICENSE-Inter.txt` (OFL 1.1) e `LICENSE-QDarkStyleSheet.md` (MIT): prima erano dentro l'eseguibile senza licenza;
+- licenze di MadModem, Decodium e WSJT-Z verificate sui loro repository: GPL-3.0.
+Prova (11/12): compilazione riuscita; finestra Informazioni fotografata in --test-mode con NBM_GRAB_ABOUT (testo in italiano, a capo, scorrevole, alta l'85% dello schermo al massimo).
