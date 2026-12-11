@@ -694,7 +694,7 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewJtdxAct;
   QPointer<QWidget> jtdxTop;               // comandi sopra Frequenza RX
   QPointer<QWidget> jtdxBottom;            // pulsanti, Tx1-Tx6 e livello sotto Frequenza RX
-  QPointer<QWidget> jtdxSide;              // colonna stretta a destra: potenza, Accorda, Monitor, Ferma
+  QPointer<QWidget> jtdxSide;              // voce 162: non piu' usata (Vol TX accanto allo strumento, i pulsanti fra le coppie)
   QList<Borrowed> jtdxBorrowed;            // in ordine di prestito: si rendono al contrario
   int jtdxTabsMin {-1};                    // voce 98: minimo della scheda Tx prima della vista JTDX
   bool qsoWant {true};                     // scheda dei comandi da mostrare uscendo (vista SWL)
@@ -6652,7 +6652,6 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           g->setVerticalSpacing (3);
           for (int c = 0; c < 5; ++c) g->setColumnStretch (c, 1);
           mk.jtdxBottom = box (mk.rightCol, "nbmJtdxBottom", false);
-          mk.jtdxSide = box (mk.body, "nbmJtdxSide", true);
         }
       auto * g = static_cast<QGridLayout *> (mk.jtdxTop->layout ());
       auto put = [&] (QWidget * w, int r, int c, int cs = 1) {if (borrow (w)) g->addWidget (w, r, c, 1, cs);};
@@ -6923,21 +6922,27 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           w->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
           bg->addWidget (w, r, c);
         };
+      // IC8TEM-Claude (10/12 sera, voce 162, bozzetto C scelto da IC8TEM: «vista jtdx: se inserisci i bottoni di wait and
+      // pounce negli spazi liberi a centro plancia, sposti gli altri bottoni di destra, sotto le coppie di bottoni e
+      // rimpicciolisci lo slide del livello di trasmissione, mi sa che andiamo meglio»). Prima: sei righe con una vuota
+      // fra Log QSO e AGCc (Sync | SWL, nascosti in FT8), W&P | DXCC… in fondo e una colonna stretta a destra alta
+      // tutta la finestra (Vol TX, Accorda, Monitor, Bypass, 1 QSO, Risp. B4, Stop). Ora sette coppie, una per ogni riga
+      // di «Genera messaggi» e Tx1-Tx6: quelle di prima senza il buco, poi Accorda | Monitor, Bypass | 1 QSO,
+      // Risp. B4 | Stop. W&P | DXCC… vanno a destra di SkipTx1, Vol TX corto accanto allo strumento: la colonna sparisce
+      // e il centro si allarga. Sync | SWL restano sotto, in una riga che conta solo nei modi che li mostrano.
       putB (ui->autoButton, 0, 0);
       putB (ui->stopTxButton, 0, 1);
       putB (ui->logQSOButton, 1, 0);
       putB (ui->EraseButton, 1, 1);
-      putB (ui->syncSpinBox, 2, 0);
-      putB (ui->cbSWL, 2, 1);
-      putB (mk.compactFilter.data (), 3, 1);   // AGCc | Filtri
-      putB (ui->DecodeButton, 4, 0);           // Decodifica | Pulisci DX
+      putB (mk.compactFilter.data (), 2, 1);   // AGCc | Filtri
+      putB (ui->DecodeButton, 3, 0);           // Decodifica | Pulisci DX
       if (m_nbmAgcc)
         {
           auto * agc = pushB (tr ("AGCc"), m_nbmAgcc->toolTip (), gridW);
           agc->setObjectName ("nbmJtdxAgcc");
           mirror (agc, [this] {return m_nbmAgcc && m_nbmAgcc->isChecked ();},
                   [this] (bool v) {if (m_nbmAgcc) m_nbmAgcc->setChecked (v);});
-          bg->addWidget (agc, 3, 0);
+          bg->addWidget (agc, 2, 0);
         }
       {
         auto * clr = pushB (tr ("Clear DX"), tr ("Empty DX callsign and grid and the reports: the QSO starts over"), gridW);
@@ -6946,13 +6951,39 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             LOG_INFO ("Vista JTDX: Pulisci DX");
             clearDX ();
           });
-        bg->addWidget (clr, 4, 1);
+        bg->addWidget (clr, 3, 1);
       }
-      // IC8TEM-Claude (9/12, voce 99): W&P | Locatori e DXCC (stesse azioni delle altre viste e del menu)
-      bg->addWidget (nbmWaitPounceButton (gridW, QStringLiteral ("nbmJtdxWp")), 5, 0);
-      bg->addWidget (nbmGridButton (gridW, QStringLiteral ("nbmJtdxGrid"), tr ("DXCC…")), 5, 1);
-      for (auto * b : gridW->findChildren<QToolButton *> ()) b->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
-      for (int r = 0; r < 6; ++r) bg->setRowStretch (r, 1);
+      // voce 162: Accorda | Monitor dalla colonna destra
+      putB (mk.tuneW.data (), 4, 0);
+      putB (ui->monitorButton, 4, 1);
+      // Bypass (scavalca i filtri, la casella BP), 1 QSO (TX spento dopo il 73, Impostazioni), Risp. B4 (rispondi
+      // anche ai gia' lavorati = contrario di «Ignora i gia' lavorati in banda», menu)
+      {
+        auto * bp = pushB (tr ("Bypass"), ui->cbBypass->toolTip (), gridW);
+        bp->setObjectName ("nbmJtdxBypass");
+        mirror (bp, [this] {return ui->cbBypass->isChecked ();}, [this] (bool v) {ui->cbBypass->setChecked (v);});
+        bg->addWidget (bp, 5, 0);
+        auto * one = pushB (tr ("1 QSO"), tr ("Switch TX off after sending 73 (the same box as in Settings)"), gridW);
+        one->setObjectName ("nbmJtdxOneQso");
+        mirror (one, [this] {return m_config.disable_TX_on_73 ();}, [this] (bool v) {
+            m_config.set_disable_TX_on_73 (v);
+            LOG_INFO ("Vista JTDX: 1 QSO (TX spento dopo il 73) " << (v ? "acceso" : "spento"));
+          });
+        bg->addWidget (one, 5, 1);
+        auto * b4 = pushB (tr ("Ans. B4"), tr ("Answer also the stations already worked on this band (off = Ignore stations worked before on band)"), gridW);
+        b4->setObjectName ("nbmJtdxAnsB4");
+        mirror (b4, [this] {return !ui->actionIgnoreB4->isChecked ();}, [this] (bool v) {
+            if (ui->actionIgnoreB4->isChecked () == v) ui->actionIgnoreB4->trigger ();
+          });
+        bg->addWidget (b4, 6, 0);
+      }
+      putB (ui->stopButton, 6, 1);
+      putB (ui->syncSpinBox, 7, 0);
+      putB (ui->cbSWL, 7, 1);
+      // voce 162: niente piu' findChildren<QToolButton *> qui (revisione): avrebbe allargato anche la freccia ▾ di Accorda,
+      // che sta dentro tuneW, non e' prestata e restava Expanding anche fuori dalla vista
+      for (int r = 0; r < 7; ++r) bg->setRowStretch (r, 1);
+      bg->setRowStretch (7, 0);   // Sync | SWL: niente spazio quando sono nascosti (FT8, FT4...)
       bl->addWidget (gridW, 0);
       auto * txCol = new QWidget {mk.jtdxBottom};
       txCol->setObjectName ("nbmJtdxTx");
@@ -6977,11 +7008,75 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         gen->addWidget (skip);
       }
       gen->addStretch (1);
+      // IC8TEM-Claude (10/12, voce 162, bozzetto C): W&P | Locatori e DXCC (voce 99, stesse azioni delle altre viste e
+      // del menu) nello spazio vuoto a destra di SkipTx1, prima in fondo alle coppie
+      auto * wpB = nbmWaitPounceButton (txCol, QStringLiteral ("nbmJtdxWp"));
+      auto * gridB = nbmGridButton (txCol, QStringLiteral ("nbmJtdxGrid"), tr ("DXCC…"));
+      for (auto * b : {wpB, gridB})
+        {
+          b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+          b->setMaximumHeight (nbm::txrows::compactRowHeight (ui->tx1));
+          gen->addWidget (b);
+        }
       tv->addLayout (gen);
+      // finestra stretta (1024x768: gia' prima «Genera messaggi standard» era tagliato): se la riga non ha posto per
+      // tutti, W&P | DXCC… scendono in una riga sotto le coppie e tornano su quando c'e' posto (12 px di margine,
+      // cosi' non saltano avanti e indietro). Ogni mezzo secondo, con gli altri riallineamenti della vista
+      mk.jtdxSyncs << [tc = QPointer<QWidget> {txCol}, gw = QPointer<QWidget> {gridW},
+                       wp = QPointer<QToolButton> {wpB}, gr = QPointer<QToolButton> {gridB}, gen, bg] {
+          if (!tc || !gw || !wp || !gr) return;
+          bool const inGen = gen->indexOf (wp) >= 0;
+          int need = 0, n = 0;
+          for (int i = 0; i < gen->count (); ++i)
+            if (auto * w = gen->itemAt (i)->widget ())
+              if (!w->isHidden () && w != wp && w != gr) {need += w->sizeHint ().width (); ++n;}
+          // conta solo i pulsanti visibili (W&P e' nascosto nei modi senza Wait and Pounce, nbmWaitPounceSync)
+          for (auto * b : {wp.data (), gr.data ()}) if (!b->isHidden ()) {need += b->sizeHint ().width (); ++n;}
+          need += gen->spacing () * std::max (0, n - 1);
+          int const have = tc->width ();
+          bool const wantGen = have >= need + (inGen ? 0 : 12);
+          if (wantGen == inGen) return;
+          for (auto * b : {wp.data (), gr.data ()})
+            {
+              if (wantGen)
+                {
+                  bg->removeWidget (b);
+                  b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+                  gen->addWidget (b);
+                }
+              else
+                {
+                  gen->removeWidget (b);
+                  b->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
+                  bg->addWidget (b, 8, b == wp ? 0 : 1);
+                }
+            }
+          LOG_INFO ("Vista JTDX: W&P | DXCC " << (wantGen ? "accanto a SkipTx1" : "sotto le coppie")
+                    << " (riga Tx larga " << have << " px, servono " << need << ")");
+        };
       if (borrow (ui->controls_stack_widget)) tv->addWidget (ui->controls_stack_widget, 1);
       bl->addWidget (txCol, 1);
       if (borrow (ui->signal_meter_widget)) bl->addWidget (ui->signal_meter_widget, 0);
       ui->signal_meter_widget->show ();   // fuori dalla vista JTDX resta nascosto (G1)
+      // IC8TEM-Claude (10/12, voce 162, IC8TEM: «rimpicciolisci lo slide del livello di trasmissione»): Vol TX in
+      // verticale (come Pwr di JTDX) accanto allo strumento, alto quanto le righe Tx; prima era nella colonna destra,
+      // alto quasi tutta la finestra
+      {
+        auto * volW = new QWidget {mk.jtdxBottom};
+        volW->setObjectName ("nbmJtdxVol");
+        auto * vl = new QVBoxLayout {volW};
+        vl->setContentsMargins (0, 0, 0, 0);
+        vl->setSpacing (2);
+        if (borrow (ui->label)) vl->addWidget (ui->label, 0, Qt::AlignHCenter);
+        if (borrow (ui->outAttenuation))
+          {
+            ui->outAttenuation->setOrientation (Qt::Vertical);
+            ui->outAttenuation->setMinimumSize (0, 60);
+            ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
+            vl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
+          }
+        bl->addWidget (volW, 0);
+      }
       // Tx1-Tx6 in colonna come JTDX: messaggio, pallino, Tx n (fuori dalla vista li rimette nbmPlaceTxRows)
       {
         auto * tg = ui->gridLayout_6;
@@ -7007,54 +7102,6 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         int const txH = nbm::txrows::fitColumn (ui->tabWidget, tg, rowH);
         LOG_INFO ("Vista JTDX: Tx1-Tx6 in colonna, riga " << rowH << " px, scheda " << txH << " px");
       }
-
-      // colonna stretta a destra: Vol TX in verticale (come Pwr di JTDX), Accorda, Monitor, Ferma
-      // [Bypass, 1 QSO, Risp. B4: fase 3]
-      auto * sl = static_cast<QBoxLayout *> (mk.jtdxSide->layout ());
-      if (borrow (ui->label)) sl->addWidget (ui->label, 0, Qt::AlignHCenter);
-      if (borrow (ui->outAttenuation))
-        {
-          ui->outAttenuation->setOrientation (Qt::Vertical);
-          ui->outAttenuation->setMinimumSize (0, 80);
-          ui->outAttenuation->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Expanding);
-          sl->addWidget (ui->outAttenuation, 1, Qt::AlignHCenter);
-        }
-      for (QWidget * w : std::initializer_list<QWidget *> {mk.tuneW.data (), ui->monitorButton})
-        if (borrow (w))
-          {
-            w->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
-            sl->addWidget (w, 0);
-          }
-      // Bypass (scavalca i filtri, la casella BP), 1 QSO (TX spento dopo il 73, Impostazioni), Risp. B4 (rispondi
-      // anche ai gia' lavorati = contrario di «Ignora i gia' lavorati in banda», menu)
-      {
-        auto side = [&] (QAbstractButton * b) {
-            b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
-            sl->addWidget (b, 0);
-          };
-        auto * bp = pushB (tr ("Bypass"), ui->cbBypass->toolTip (), mk.jtdxSide);
-        bp->setObjectName ("nbmJtdxBypass");
-        mirror (bp, [this] {return ui->cbBypass->isChecked ();}, [this] (bool v) {ui->cbBypass->setChecked (v);});
-        side (bp);
-        auto * one = pushB (tr ("1 QSO"), tr ("Switch TX off after sending 73 (the same box as in Settings)"), mk.jtdxSide);
-        one->setObjectName ("nbmJtdxOneQso");
-        mirror (one, [this] {return m_config.disable_TX_on_73 ();}, [this] (bool v) {
-            m_config.set_disable_TX_on_73 (v);
-            LOG_INFO ("Vista JTDX: 1 QSO (TX spento dopo il 73) " << (v ? "acceso" : "spento"));
-          });
-        side (one);
-        auto * b4 = pushB (tr ("Ans. B4"), tr ("Answer also the stations already worked on this band (off = Ignore stations worked before on band)"), mk.jtdxSide);
-        b4->setObjectName ("nbmJtdxAnsB4");
-        mirror (b4, [this] {return !ui->actionIgnoreB4->isChecked ();}, [this] (bool v) {
-            if (ui->actionIgnoreB4->isChecked () == v) ui->actionIgnoreB4->trigger ();
-          });
-        side (b4);
-      }
-      if (borrow (ui->stopButton))
-        {
-          ui->stopButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
-          sl->addWidget (ui->stopButton, 0);
-        }
 
       // IC8TEM-Claude (9/12, voce 98, IZ7NLJ 1440x900; mezzo schermo 1366x768): comandi in alto (tranne la riga della
       // frequenza), righe dei filtri e «Genera messaggi» alti quanto un campo di testo, 2 px fra le righe. La colonna
@@ -7109,11 +7156,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           auto * st = ui->controls_stack_widget;
           st->setMinimumHeight (std::max (st->minimumHeight (), ui->gridLayout_6->sizeHint ().height ()));
         });
-      if (auto * bodyL = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr) bodyL->addWidget (mk.jtdxSide, 0);
       mk.jtdxTop->show ();
       filt->show ();
       mk.jtdxBottom->show ();
-      mk.jtdxSide->show ();
 
       // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)
       mk.qsoWant = !mk.qsoCard->isHidden ();
@@ -7156,7 +7201,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       mk.fitKey.clear ();
       nbmFitMainArrangementSoon ();
       LOG_INFO ("Disposizione JTDX applicata: Attivita' di banda a sinistra (49 caratteri), comandi"
-                " sopra e sotto Frequenza RX, colonna stretta a destra; " << mk.jtdxBorrowed.size () << " widget prestati");
+                " sopra e sotto Frequenza RX (voce 162: niente colonna a destra); " << mk.jtdxBorrowed.size () << " widget prestati");
     }
   else
     {
@@ -10914,6 +10959,7 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.rxGain) mk.rxGain->setMinimumWidth (wspr ? 80 : 90);   // opzione 3: larghezza minima, non fissa; IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 110
       ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
       ui->outAttenuation->setMinimumWidth (wspr ? 80 : 90);   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 120
+      if (mk.jtdxView) ui->outAttenuation->setMinimumWidth (0);   // voce 162: nella vista JTDX e' il cursore verticale corto accanto allo strumento
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
