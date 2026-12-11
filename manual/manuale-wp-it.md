@@ -115,8 +115,7 @@ La stessa tendina vale anche quando **chiami tu CQ** con Auto Seq: se nello stes
 
 ## Righe che il W&P non prende mai
 
-- le righe **nascoste** dai filtri (finestra **Filtri**, righe *Nascondi*). Per non chiamare chi hai già lavorato sulla banda accendi **Nascondi le stazioni lavorate prima sulla banda**.
-  **Attenzione:** le righe *Ignora* (lavorate prima sulla banda, lavorate oggi, ignorati) per ora valgono per il W&P solo in **MSK144**; in FT8, FT4 e negli altri modi non cambiano la scelta. Lo stesso vale per il pulsante **Risp. B4** della vista JTDX, che è il contrario di *Ignora le stazioni lavorate prima sulla banda*;
+- le righe **nascoste** o **ignorate** dai filtri (finestra **Filtri**, righe *Nascondi* e *Ignora*). **Ignora le stazioni lavorate prima sulla banda** vale quando il W&P è armato o Abilita TX è accesa: chi è già lavorato sulla banda non viene chiamato (dalla 1.10.0 in tutti i modi; nella 1.9.0 solo in MSK144). Nella vista JTDX il pulsante **Risp. B4** è il contrario di questa casella (acceso = rispondi anche ai già lavorati). L'elenco degli **ignorati** vale sempre; *Ignora* non vale per chi risponde al tuo CQ se è accesa «rispondi a tutti» della Caccia;
 - i **CQ direzionali non per te**, se è accesa *CQ direzionali solo se per me* (di serie sì);
 - le righe della **fase tardiva** (con **(L)** nella colonna delle annotazioni): arrivano a periodo già iniziato e guidano solo il QSO in corso;
 - le righe meteor scatter dubbie (con **?** o **\***) e i messaggi FSK441 a testo libero;
@@ -236,7 +235,7 @@ Regole fisse della Caccia: mai due volte la stessa stazione sulla banda (salvo �
 | **AutoTX** | **Auto Seq** |
 | **SkipTx1** | si parte da Tx2, senza Tx1 (come il doppio clic su Tx1) |
 | **1 QSO** | *Disabilita Tx dopo l'invio 73* |
-| **Risp. B4** | contrario di *Ignora le stazioni lavorate prima sulla banda* (per ora conta solo in MSK144) |
+| **Risp. B4** | contrario di *Ignora le stazioni lavorate prima sulla banda* |
 
 # Esempi di QSO
 
@@ -309,7 +308,7 @@ Sei in un modo senza risposta automatica al CQ (WSPR, FST4W, Echo, JT4): lì è 
 
 **Il W&P è verde ma non chiama nessuno.**
 - **Auto Seq** spento: la tendina «CQ:» sparisce e la scelta non avviene.
-- I CQ che senti sono **nascosti** dai filtri (o **ignorati**, in MSK144), o sono **già nel log** (con le regole diverse da «il primo»).
+- I CQ che senti sono **nascosti o ignorati** dai filtri, o sono **già nel log** (con le regole diverse da «il primo»).
 - Con «distanza massima» i CQ **senza locatore** non contano.
 - Sono **CQ direzionali** non per te.
 - Sei in **modo SWL**.
@@ -318,7 +317,7 @@ Sei in un modo senza risposta automatica al CQ (WSPR, FST4W, Echo, JT4): lì è 
 È normale: dopo aver scelto una stazione si spegne (circa 3 secondi dopo). Si spegne anche con Ferma TX, con Stop, con un doppio clic su una riga, con un clic su Tx1–Tx6 o se scrivi a mano nel Nominativo DX.
 
 **Ha chiamato una stazione che avevo già lavorato.**
-Con «CQ: il primo» il già lavorato non viene saltato. Usa un'altra voce di «CQ:» oppure accendi **Nascondi le stazioni lavorate prima sulla banda** (finestra Filtri). *Ignora le stazioni lavorate prima sulla banda* e **Risp. B4** per ora contano solo in MSK144.
+Con «CQ: il primo» il già lavorato non viene saltato. Usa un'altra voce di «CQ:» oppure accendi **Ignora le stazioni lavorate prima sulla banda** (finestra Filtri; nella vista JTDX spegni **Risp. B4**) o **Nascondi le stazioni lavorate prima sulla banda**, che le toglie anche dalla vista. Nella 1.9.0 *Ignora* funzionava solo in MSK144.
 
 **Abilita TX è arancione.**
 Vuol dire che il W&P è armato e aspetta. Diventa rossa quando sceglie una stazione e trasmette.

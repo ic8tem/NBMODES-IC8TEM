@@ -465,16 +465,16 @@ con la stessa regola a chi rispondere.</p>
 class="header-section-number">4.1</span> Righe che il W&amp;P non prende
 mai</h2>
 <ul>
-<li>le righe <strong>nascoste</strong> dai filtri (finestra
-<strong>Filtri</strong>, righe <em>Nascondi</em>). Per non chiamare chi
-hai già lavorato sulla banda accendi <strong>Nascondi le stazioni
-lavorate prima sulla banda</strong>. <strong>Attenzione:</strong> le
-righe <em>Ignora</em> (lavorate prima sulla banda, lavorate oggi,
-ignorati) per ora valgono per il W&amp;P solo in
-<strong>MSK144</strong>; in FT8, FT4 e negli altri modi non cambiano la
-scelta. Lo stesso vale per il pulsante <strong>Risp. B4</strong> della
-vista JTDX, che è il contrario di <em>Ignora le stazioni lavorate prima
-sulla banda</em>;</li>
+<li>le righe <strong>nascoste</strong> o <strong>ignorate</strong> dai
+filtri (finestra <strong>Filtri</strong>, righe <em>Nascondi</em> e
+<em>Ignora</em>). <strong>Ignora le stazioni lavorate prima sulla
+banda</strong> vale quando il W&amp;P è armato o Abilita TX è accesa:
+chi è già lavorato sulla banda non viene chiamato (dalla 1.10.0 in tutti
+i modi; nella 1.9.0 solo in MSK144). Nella vista JTDX il pulsante
+<strong>Risp. B4</strong> è il contrario di questa casella (acceso =
+rispondi anche ai già lavorati). L’elenco degli
+<strong>ignorati</strong> vale sempre; <em>Ignora</em> non vale per chi
+risponde al tuo CQ se è accesa «rispondi a tutti» della Caccia;</li>
 <li>i <strong>CQ direzionali non per te</strong>, se è accesa <em>CQ
 direzionali solo se per me</em> (di serie sì);</li>
 <li>le righe della <strong>fase tardiva</strong> (con
@@ -827,8 +827,8 @@ lavorati e confermati sulla mappa)</td>
 </tr>
 <tr>
 <td><strong>Risp. B4</strong></td>
-<td>contrario di <em>Ignora le stazioni lavorate prima sulla banda</em>
-(per ora conta solo in MSK144)</td>
+<td>contrario di <em>Ignora le stazioni lavorate prima sulla
+banda</em></td>
 </tr>
 </tbody>
 </table>
@@ -898,22 +898,22 @@ comando c’è comunque nel menu <strong>☰</strong> quando torni in
 FT8/FT4.</p>
 <p><strong>Il W&amp;P è verde ma non chiama nessuno.</strong> -
 <strong>Auto Seq</strong> spento: la tendina «CQ:» sparisce e la scelta
-non avviene. - I CQ che senti sono <strong>nascosti</strong> dai filtri
-(o <strong>ignorati</strong>, in MSK144), o sono <strong>già nel
-log</strong> (con le regole diverse da «il primo»). - Con «distanza
-massima» i CQ <strong>senza locatore</strong> non contano. - Sono
-<strong>CQ direzionali</strong> non per te. - Sei in <strong>modo
-SWL</strong>.</p>
+non avviene. - I CQ che senti sono <strong>nascosti o ignorati</strong>
+dai filtri, o sono <strong>già nel log</strong> (con le regole diverse
+da «il primo»). - Con «distanza massima» i CQ <strong>senza
+locatore</strong> non contano. - Sono <strong>CQ direzionali</strong>
+non per te. - Sei in <strong>modo SWL</strong>.</p>
 <p><strong>Il W&amp;P si è spento da solo.</strong> È normale: dopo aver
 scelto una stazione si spegne (circa 3 secondi dopo). Si spegne anche
 con Ferma TX, con Stop, con un doppio clic su una riga, con un clic su
 Tx1–Tx6 o se scrivi a mano nel Nominativo DX.</p>
 <p><strong>Ha chiamato una stazione che avevo già lavorato.</strong> Con
 «CQ: il primo» il già lavorato non viene saltato. Usa un’altra voce di
-«CQ:» oppure accendi <strong>Nascondi le stazioni lavorate prima sulla
-banda</strong> (finestra Filtri). <em>Ignora le stazioni lavorate prima
-sulla banda</em> e <strong>Risp. B4</strong> per ora contano solo in
-MSK144.</p>
+«CQ:» oppure accendi <strong>Ignora le stazioni lavorate prima sulla
+banda</strong> (finestra Filtri; nella vista JTDX spegni <strong>Risp.
+B4</strong>) o <strong>Nascondi le stazioni lavorate prima sulla
+banda</strong>, che le toglie anche dalla vista. Nella 1.9.0
+<em>Ignora</em> funzionava solo in MSK144.</p>
 <p><strong>Abilita TX è arancione.</strong> Vuol dire che il W&amp;P è
 armato e aspetta. Diventa rossa quando sceglie una stazione e
 trasmette.</p>
