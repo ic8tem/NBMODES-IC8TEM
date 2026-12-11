@@ -148,6 +148,8 @@ namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUploa
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
+namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
+namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace Ui {
 class MainWindow;
@@ -1955,6 +1957,26 @@ private:
   bool nbmCrossbandEngaged () const;         // coppia scelta e dial RX nella sua finestra
   QString nbmCrossbandRefusal (qint64 tolerance = 0) const;   // "" = la TX puo' partire
   bool nbmCrossbandTxOk (bool starting);     // false = TX rifiutata (registro + avviso)
+  // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione (widgets/mainwindow_station.cpp, sola lettura)
+  void nbmStationCheckSetup ();
+  void nbmStationFill (nbm::station::Context& ctx);
+  void nbmStationReferenceAtClose ();        // prima chiusura regolare: impronta di riferimento (mai password)
+  // IC8TEM-Claude (10/12, voce 212): blocco della TX fra istanze (widgets/mainwindow_txlock.cpp)
+  void nbmTxLockSetup ();
+  bool nbmTxLockOk ();                       // false = TX impedita da un'altra istanza del gruppo (registro + avviso)
+  void nbmTxLockTick ();                     // battito durante la TX, rilascio dopo
+  void nbmTxLockShutdown ();
+  void nbmTxLockDialog ();
+  nbm::txlock::Shared * nbmTxLockShared ();
+  nbm::txlock::Shared * m_nbmTxLock {nullptr};   // creato solo con l'opzione accesa, al primo avvio della TX
+  bool m_nbmTxLockOn {false};
+  QString m_nbmTxLockGroup;
+  bool m_nbmTxLockHeld {false};
+  bool m_nbmTxLockFake {false};              // solo prova a vista in --test-mode: finto «sto trasmettendo»
+  quint32 m_nbmTxLockLastOwner {0};
+  bool m_nbmTxLockLastYield {false};
+  qint64 m_nbmTxLockLastWarnMs {0};
+  qint64 m_nbmTxLockIdleSinceMs {0};         // fine della TX in decimi monotoni (0 = TX in corso): il gruppo si libera 500 ms dopo
   void nbmCrossbandUpdateLabel ();
   void nbmSetDesiredCorrection (qint64 rx, qint64 tx);   // Doppler + correzione RX della coppia
   void nbmCrossbandOpenDialog ();            // Strumenti › Crossband RX/TX

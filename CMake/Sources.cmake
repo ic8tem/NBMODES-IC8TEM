@@ -289,6 +289,10 @@ set (wsjtx_CXXSRCS
   widgets/NbmAirCheckupWindow.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp
+  widgets/NbmStationCheck.cpp
+  widgets/mainwindow_station.cpp
+  widgets/NbmTxLockShared.cpp
+  widgets/mainwindow_txlock.cpp
   widgets/NbmQo100View.cpp
   widgets/mainwindow_qo100.cpp
   widgets/mainwindow_modes.cpp

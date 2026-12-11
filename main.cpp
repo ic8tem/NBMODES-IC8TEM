@@ -65,6 +65,7 @@
 #include "MetaDataRegistry.hpp"
 #include "qt_helpers.hpp"
 #include "L10nLoader.hpp"
+#include "widgets/NbmStationCheck.hpp"   // IC8TEM-Claude (10/12, voce 211)
 #include "SettingsGroup.hpp"
 //#include "TraceFile.hpp"
 #include "WSJTXLogging.hpp"
@@ -424,6 +425,12 @@ int main(int argc, char *argv[])
         "Show where this instance keeps its settings (.ini), log, data and WAV folders, then exit. "
         "Use it with --rig-name=<name> for another instance.");
       parser.addOption (nbm_view_cfg_option);
+      // IC8TEM-Claude (10/12, voce 211, idea da Shack-Doctor di KF0OZX): controllo della stazione senza aprire il
+      // programma, accanto a --view-cfg. Legge soltanto.
+      QCommandLineOption nbm_check_option (QStringList {} << "check",
+        "Check this station (COM ports, sound cards, other radio programs, Windows clock, UDP to the log, what changed) "
+        "without starting the program, then exit. Read-only. Use it with --rig-name=<name> for another instance.");
+      parser.addOption (nbm_check_option);
 
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       QCommandLineOption live_audio_test_option (
@@ -723,6 +730,7 @@ int main(int argc, char *argv[])
       if (parser.isSet (nbm_autotest_option)) qputenv ("NBM_AUTOTEST", "1");
       if (parser.isSet (nbm_force_setup_option)) qputenv ("NBM_FORCE_SETUP", "1");   // voce 147: letto da MainWindow
       bool const nbm_view_cfg = parser.isSet (nbm_view_cfg_option);
+      bool const nbm_check = parser.isSet (nbm_check_option);   // voce 211
 
       // support for multiple instances running from a single installation
       if (parser.isSet (rig_option) || parser.isSet (test_option) || automated_test)
@@ -745,7 +753,7 @@ int main(int argc, char *argv[])
             }
         }
       // voce 147: --view-cfg legge solo i percorsi, non chiede il nome di una seconda istanza se NBMODES e' gia' aperto
-      else if (!nbm_view_cfg)
+      else if (!nbm_view_cfg && !nbm_check)
         {
           // NBMODES-IC8TEM: configurazione unica per istanza. Se NBMODES-IC8TEM e' gia' aperto senza -r,
           // invece di fermarsi propone una seconda istanza (per un'altra radio) con un nome proprio,
@@ -851,6 +859,27 @@ int main(int argc, char *argv[])
 #else
           std::cout << text.toLocal8Bit ().constData () << std::endl;
 #endif
+          process_bootstrap.cancel ();
+          return 0;
+        }
+      // IC8TEM-Claude (10/12, voce 211): --check apre il Controllo della stazione ed esce. Come --view-cfg si ferma
+      // prima del registro, di MultiSettings e del blocco dell'istanza (che puo' essere aperta e in aria): legge il
+      // .ini, l'elenco delle porte e delle schede audio, i nomi dei processi. Non scrive niente, salvo l'impronta di
+      // riferimento se l'operatore preme il pulsante apposito.
+      if (nbm_check)
+        {
+          auto language = parser.value (lang_option);
+          if (!parser.isSet (lang_option))
+            {
+              QDir const cfgDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+              QSettings const st {cfgDir.absoluteFilePath (a.applicationName () + ".ini"), QSettings::IniFormat};
+              language = st.value ("MultiSettings/UiLanguage").toString ();
+              if (!L10nLoader::available_languages ().contains (language)) language.clear ();
+            }
+          L10nLoader l10n {&a, locale, language};
+          nbm::station::Context ctx;
+          ctx.appName = a.applicationName ();
+          nbm::station::showWindow (nullptr, ctx);
           process_bootstrap.cancel ();
           return 0;
         }
