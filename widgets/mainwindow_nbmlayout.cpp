@@ -5780,7 +5780,8 @@ void MainWindow::nbmEnsurePingDisplay ()
         // l'audio del periodo arriva (periodStart) dal collegamento di periodCompleted piu' sotto, dopo il controllo dei
         // periodi esclusi (voce 97) e subito prima di decodePeriod; righe e fine di MSHV arrivano in coda, dopo
         connect (m_nbmMshv, &nbm::MshvEngine::decoded, fskN,
-                 [fskN] (QString const& utc, double t, int ms, int, int df, QString const& msg, bool, QString const&) {
+                 [fskN] (QString const& utc, double t, int ms, int, int df, QString const& msg, bool, QString const& tag) {
+            if (tag == QLatin1String ("a")) return;   // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): la riga sommata della voce 150 non e' una riga di MSHV da confrontare
             fskN->mainLine (utc, t, ms, df, msg);
           });
         connect (m_nbmMshv, &nbm::MshvEngine::finished, fskN, [this, fskN] {
@@ -5905,7 +5906,9 @@ void MainWindow::nbmEnsurePingDisplay ()
                 }
               // IC8TEM-Claude (11/12, voce 178, proposta 9): durata e tipo del ping in Band activity (righe di un ping vero
               // dei modi a caratteri, non la riga mediata/sommata)
-              if (ms > 0 && tag.isEmpty () && nbm::msFamilyOf (m_nbmFastModeLabel) == nbm::MsFamily::Text)
+              // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): solo nei modi dove ms e' la durata del ping (non ISCAT, dove e' altro)
+              if (ms > 0 && tag.isEmpty () && (m_nbmFastModeLabel.toUpper () == "FSK441" || m_nbmFastModeLabel.toUpper () == "FSK315"
+                                               || m_nbmFastModeLabel.toUpper () == "JTMS"))
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (nbm::fsk441rx::longPing (ms) ? tr ("long") : tr ("short"));
               else if (ms > 0 && tag == QLatin1String ("p"))
                 nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (tr ("short"));
@@ -13881,7 +13884,9 @@ void MainWindow::nbmFsk441Spot (DecodedText const& decodedtext)
   auto const parts = decodedtext.string ().simplified ().split (' ');
   int const snr = parts.value (1).toInt ();
   int const df = parts.value (3).toInt ();
-  QString const mode = m_nbmPing->msMode ();
+  // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): in ISCAT il centro non e' kCenterHz (frequenza sbagliata): niente spot; nome del modo come nell'ADIF
+  if (m_nbmPing->msMode ().startsWith (QLatin1String ("ISCAT"))) return;
+  QString const mode = nbm::fsk441::adifMode (m_nbmPing->msMode ());
   // frequenza del periodo decodificato (come pskPost), non quella di adesso: dopo una QSY a fine periodo sarebbe sbagliata
   Frequency const f = currentDecodeOperatingContext ().periodFrequency + nbm::fsk441rx::kCenterHz + df;
   LOG_INFO ("PSK Reporter: spot " << mode << ' ' << sp.call << ' ' << sp.grid << ' ' << f << " Hz " << snr << " dB");

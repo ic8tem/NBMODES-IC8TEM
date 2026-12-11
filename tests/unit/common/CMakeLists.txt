@@ -1317,7 +1317,9 @@ target_link_libraries (test_nbm_ping_columns Qt5::Test)
 add_test (NAME test_nbm_ping_columns COMMAND test_nbm_ping_columns)
 set_tests_properties (test_nbm_ping_columns PROPERTIES TIMEOUT 300)
 # NBMODES-IC8TEM, voce 160: display MS ridisegnato solo nella striscia nuova, pixel uguali al ridisegno completo
-add_executable (test_nbm_ping_display test_nbm_ping_display.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPingDisplay.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_pingfeatures.cpp)
+# IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): dopo la voce 11 il display usa il tetto CPU e la taratura delle reti (NbmNetLearn)
+add_executable (test_nbm_ping_display test_nbm_ping_display.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPingDisplay.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_pingfeatures.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp nbm_net_learn_cty_stub.cpp)
 target_include_directories (test_nbm_ping_display PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ping_display Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_ping_display COMMAND test_nbm_ping_display)

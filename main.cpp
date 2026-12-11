@@ -914,7 +914,7 @@ int main(int argc, char *argv[])
             {
               QFile iniFile {in.iniPath};
               if (iniFile.open (QIODevice::ReadOnly) && iniFile.size () < 8ll * 1024 * 1024)
-                language = nbm::support::iniValue (iniFile.readAll (), QStringLiteral ("Common"), QStringLiteral ("UiLanguage"));
+                language = nbm::support::iniValue (iniFile.readAll (), QStringLiteral ("MultiSettings"), QStringLiteral ("UiLanguage"));   // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): la lingua sta in [MultiSettings]
               if (!L10nLoader::available_languages ().contains (language)) language.clear ();
             }
           L10nLoader l10n {&a, locale, language};

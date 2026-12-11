@@ -187,7 +187,8 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
     default: e.score = 0; break;
     }
   // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): a pari punteggio va prima la tratta piu' aperta
-  if (m_nbmMa.pathTieBreak) e.path = nbmPathScoreNow (hisGrid);
+  // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): con l'ordine d'arrivo (2) la tratta non fa da spareggio, come l'SNR della voce 182
+  if (m_nbmMa.pathTieBreak && m_nbmMa.order != 2) e.path = nbmPathScoreNow (hisGrid);
   // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): DXCC non confermato su LoTW avanti in coda e
   // scritto nella coda; solo priorita', mai una TX in piu'
   if (m_nbmMa.lotwUnconfirmed && nbmDxccUnconfirmed (facts))
@@ -325,7 +326,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     case 1: e.score = e.snr; break;
     default: e.score = 0; break;
     }
-  if (m_nbmMa.pathTieBreak) e.path = nbmPathScoreNow (hisGrid);   // voce 200: spareggio della tratta
+  if (m_nbmMa.pathTieBreak && m_nbmMa.order != 2) e.path = nbmPathScoreNow (hisGrid);   // voce 200: spareggio della tratta (non con l'ordine d'arrivo)
   if (m_nbmMa.lotwUnconfirmed && nbmDxccUnconfirmed (facts))      // voce 201: DXCC non confermato su LoTW
     {
       e.score += nbm::ma::kLotwUnconfirmedBonus;

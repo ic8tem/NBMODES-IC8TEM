@@ -1172,8 +1172,6 @@
         <translation>Motore: %1</translation>
     </message>
     <message>
-    </message>
-    <message>
         <location filename="../Configuration.cpp" line="7875"/>
         <source>The name %1 cannot be found (%2).</source>
         <translation>Il nome %1 non si trova (%2).</translation>
@@ -6580,9 +6578,6 @@ Errore (%2):%3</translation>
     <message>
         <source>short</source>
         <translation>corto</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="10150"/>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10986"/>
@@ -27738,9 +27733,6 @@ Il PTT passa dal CAT.</translation>
         <translation>Pronto da inviare: premi Invia (o Invio) per mandarlo, oppure cancellalo</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstDialog.cpp" line="45"/>
-    </message>
-    <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <location filename="../widgets/NbmKstDialog.cpp" line="139"/>
         <source>KST chat</source>
@@ -29200,8 +29192,6 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>il numero Dec corrisponde alla linea rossa sullo spettro; la colonna ms è la durata del ping, C = ping corto, L = ping lungo (da 1 s); — = ping non decodificato</translation>
     </message>
     <message>
-    </message>
-    <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="611"/>
         <source>Threshold</source>
         <translation>Soglia</translation>
@@ -30050,9 +30040,6 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>in NBMODES la stessa radio ha un altro nome: controlla il modello, poi spuntala</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
-    </message>
-    <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1065"/>
         <source>Meaning not verified in the MSHV code</source>
         <translation>Significato non verificato nel codice di MSHV</translation>
@@ -30834,19 +30821,19 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <location filename="../widgets/NbmWideModes.hpp" line="184"/>
         <source>channel %1 (%2 MHz)</source>
-        <translation type="vanished">canale %1 (%2 MHz)</translation>
+        <translation>canale %1 (%2 MHz)</translation>
     </message>
     <message>
         <source>and %1 more</source>
-        <translation type="vanished">e altri %1</translation>
+        <translation>e altri %1</translation>
     </message>
     <message>
         <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
-        <translation type="vanished">Fuori dalla banda dell&apos;SDR (%1-%2 MHz), non decodificati: %3.</translation>
+        <translation>Fuori dalla banda dell&apos;SDR (%1-%2 MHz), non decodificati: %3.</translation>
     </message>
     <message>
         <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
-        <translation type="vanished">Spostare il centro dell&apos;SDR o alzarne il campionamento, oppure toglierli dall&apos;elenco.</translation>
+        <translation>Spostare il centro dell&apos;SDR o alzarne il campionamento, oppure toglierli dall&apos;elenco.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>

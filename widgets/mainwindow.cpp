@@ -9980,7 +9980,9 @@ void MainWindow::guiUpdate()
     // testo libero (tipo -1): message_is_73 qui sopra non lo riconosce mai e il «CW ID dopo il 73» di WSJT-X non partiva.
     // Il 73 FSK441 porta l'identificativo in CW: di serie (NBM/Fsk441CwId) o con la casella di WSJT-X. Il Modulator, nei
     // modi veloci, lo suona negli ultimi 5 s del periodo al posto della coda dell'onda MSHV (come MSK144)
-    if (nbmFsk441Active () && !m_tune && m_ncw > 0 && nbm::fsk441::endsQso (m_currentMessage)
+    // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): dopo la voce 148 nbmFsk441Active () vale anche per ISCAT e MSKMS; il CW ID e' stato chiesto solo per FSK441/JT6M
+    if (nbmFsk441Active () && (m_nbmPing->msMode () == "FSK441" || m_nbmPing->msMode () == "JT6M")
+        && !m_tune && m_ncw > 0 && nbm::fsk441::endsQso (m_currentMessage)
         && (m_config.id_after_73 () || m_settings->value ("NBM/Fsk441CwId", true).toBool ()))
       {
         icw[0] = m_ncw;
