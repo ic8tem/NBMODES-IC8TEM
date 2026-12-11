@@ -89,6 +89,7 @@ namespace nbm
     bool busy () const {return busy_;}
     // IC8TEM-Claude (11/12, voce 210): l'ultima richiesta e' un clic sul display (decodePick), non un periodo intero
     bool picking () const {return picking_;}
+    bool threadBusy () const;   // voce 210: il thread di MSHV sta ancora decodificando
 
   private:
     void ensure ();

@@ -35,7 +35,7 @@ namespace nbm
     // riga di MSHV di quel periodo (anche dal clic sul display: e' lo stesso audio); le righe di altri periodi no
     void mainLine (QString const& utc, double t, int ms, int df, QString const& msg);
     // fine della passata di MSHV: parte il motore N
-    void mainFinished ();
+    void mainFinished (bool mshvIdle);   // mshvIdle: il thread di MSHV e' fermo (nessun periodo in decodifica)
     // MSHV e' passato a un altro modo: l'audio raccolto non si decodifica
     void cancel ();
 

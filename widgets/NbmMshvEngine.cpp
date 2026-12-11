@@ -201,6 +201,8 @@ namespace nbm
     return y;
   }
 
+  bool MshvEngine::threadBusy () const {return dec_ && dec_->nbmThreadBusy ();}
+
   void MshvEngine::decodePeriod (short const * x, int n, QString const& utc, QString const& mode)
   {
     QString const m = mode.isEmpty () ? mode_ : mode.toUpper ();   // IC8TEM-Claude (5/12, T3 multimodo)

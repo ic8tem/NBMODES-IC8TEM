@@ -36,17 +36,28 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 210, prova a vista con 3 WAV di fila): MSHV ancora sul periodo prima. Prima il periodo
     // nuovo prendeva il posto di quello in corso e alla fine di MSHV N partiva sull'audio nuovo senza le sue righe (i
     // doppioni sarebbero usciti come «(N)»). Ora si fa come MshvEngine: uno in decodifica, uno solo in attesa
-    // (il piu' nuovo sostituisce), e le righe vanno al periodo con lo stesso orario
+    // e le righe vanno al periodo con lo stesso orario.
+    // Revisione: la fine di MSHV non dice di quale periodo e', e ne puo' arrivare una sola per due periodi o una in
+    // anticipo (fine del vecchio letta dopo l'avvio del nuovo): alla fine parte solo il periodo piu' vecchio. Se ne
+    // arriva un terzo, MSHV ha gia' superato il piu' vecchio: parte lui. Cosi' N non parte mai prima delle righe di
+    // MSHV del suo periodo, al massimo in ritardo (il display lo manda allora solo in Attivita' di banda)
     Job j {utc, samples, {}, impulseReject_};   // QVector condiviso: nessuna copia finche' nessuno lo cambia
-    if (collecting_)
+    if (!collecting_)
       {
-        if (waiting_) LOG_INFO ("FSK441-N: periodo " << wait_.utc << " saltato (MSHV ancora occupato)");
+        cur_ = j;
+        collecting_ = true;
+      }
+    else if (!waiting_)
+      {
         wait_ = j;
         waiting_ = true;
-        return;
       }
-    cur_ = j;
-    collecting_ = true;
+    else
+      {
+        enqueue (cur_);
+        cur_ = wait_;
+        wait_ = j;
+      }
   }
 
   void Fsk441NRunner::mainLine (QString const& utc, double t, int ms, int df, QString const& msg)
@@ -59,17 +70,28 @@ namespace nbm
     else if (waiting_ && utc.left (6) == wait_.utc.left (6)) wait_.main.push_back (m);
   }
 
-  void Fsk441NRunner::mainFinished ()
+  void Fsk441NRunner::mainFinished (bool mshvIdle)
   {
     if (!on_ || !collecting_) return;
-    // MshvEngine da' una sola fine quando un periodo nuovo arriva mentre decodifica quello prima (la fine vecchia non
-    // vale): a quel punto le righe di tutti e due sono arrivate, e partono tutti e due
-    collecting_ = false;
+    // parte il periodo piu' vecchio; quello in attesa (righe gia' raccolte per orario) aspetta la fine dopo, a meno
+    // che il thread di MSHV sia gia' fermo: allora ha finito anche lui (una sola fine per due periodi) e parte subito,
+    // senza restare un periodo indietro per sempre
     enqueue (cur_);
     cur_ = Job {};
-    if (waiting_) enqueue (wait_);
-    waiting_ = false;
-    wait_ = Job {};
+    if (waiting_ && mshvIdle)
+      {
+        enqueue (wait_);
+        wait_ = Job {};
+        waiting_ = false;
+        collecting_ = false;
+      }
+    else if (waiting_)
+      {
+        cur_ = wait_;
+        wait_ = Job {};
+        waiting_ = false;
+      }
+    else collecting_ = false;
   }
 
   void Fsk441NRunner::enqueue (Job const& job)

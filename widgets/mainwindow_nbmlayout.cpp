@@ -5630,7 +5630,7 @@ void MainWindow::nbmEnsurePingDisplay ()
             // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
             // 11/12, prova a vista: la fine di un clic sul display (decodePick) non chiude il periodo di N
             if (m_nbmMshv->picking ()) return;
-            if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (); else fskN->cancel ();
+            if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (!m_nbmMshv->threadBusy ()); else fskN->cancel ();
           });
         // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
         // larga banda nei due motori FSK441 (lib/nbm_impulse_reject.hpp), pulsante «No impulsi» (NBM/Fsk441ScartoImpulsi)
