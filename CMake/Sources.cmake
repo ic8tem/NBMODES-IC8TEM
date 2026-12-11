@@ -65,6 +65,8 @@ set (wsjt_qt_CXXSRCS
   widgets/HelpTextWindow.cpp
   widgets/SettingsDialogLayout.cpp
   widgets/NbmTheme.cpp   # IC8TEM-Claude (9/12, 1.7.0): nella libreria, la usano Configuration e SettingsDialogLayout (voce 39)
+  widgets/NbmExtrasPage.cpp      # IC8TEM-Claude (11/12, 1.9.0): nella libreria, li usa Configuration (scheda Varie e
+  widgets/NbmSettingsSearch.cpp  # ricerca, voci 232-233): altrimenti i test che collegano wsjt_qt non si collegano
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -311,8 +313,6 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_station.cpp
   widgets/NbmTxLockShared.cpp
   widgets/mainwindow_txlock.cpp
-  widgets/NbmExtrasPage.cpp
-  widgets/NbmSettingsSearch.cpp
   widgets/NbmDecodeHistory.cpp
   widgets/mainwindow_decodium.cpp
   widgets/NbmQo100View.cpp
