@@ -1,5 +1,6 @@
 #include "NbmG7.hpp"
 #include "Logger.hpp"
+#include "NbmNetLearn.hpp"
 
 #include <QCryptographicHash>
 #include <QFile>
@@ -591,6 +592,14 @@ namespace nbm
     if (neuron_.dirty) neuron_.save (neuronFile ());
   }
 
+  // IC8TEM-Claude (11/12, voce 11, IC8TEM: «il file appreso sta nella cartella dati e si puo' azzerare»)
+  void G7Locator::resetNeuron ()
+  {
+    neuron_ = LocatorNeuron {};
+    QFile::remove (neuronFile ());
+    LOG_INFO ("LOCATORI rete: apprendimento azzerato, si riparte dai pesi a mano");
+  }
+
   QString G7Locator::neuronFile () const
   {
     return QFileInfo {path_}.absolutePath () + "/C15-rete-locatori.txt";
@@ -745,9 +754,16 @@ namespace nbm
     bool const placeholder = index_->placeholder (have);
     // IC8TEM-Claude (5/12, C15): stesso neurone, ora coi pesi che si addestrano sugli esiti veri (LocatorNeuron);
     // finche' gli esiti sono meno di 40 decide coi pesi a mano e nel registro mette accanto cosa direbbero gli imparati
+    // IC8TEM-Claude (11/12, voce 11): C15 sotto il tetto comune di CPU delle reti; spenta, nessun locatore cambia (le
+    // prove restano e si riprende quando si riaccende)
     float x[LocatorNeuron::kN];
-    LocatorNeuron::features (m.periods.size (), m.minutes.size (), m.low, placeholder, snrMean > -20.0, x);
-    double const p = neuron_.probInUse (x);
+    double p = 0;
+    {
+      nbm::NetBudget::Scope c15Cpu {nbm::Net::C15};
+      if (!c15Cpu.on ()) return;
+      LocatorNeuron::features (m.periods.size (), m.minutes.size (), m.low, placeholder, snrMean > -20.0, x);
+      p = neuron_.probInUse (x);
+    }
     LOG_INFO ("LOCATORI " << call.toStdString () << ": probabilita' di cambio " << int (100 * p + 0.5) << "%"
               << (placeholder ? " (in CALL3 un segnaposto)" : "")
               << (neuron_.inUse () ? std::string {" (pesi imparati)"}
