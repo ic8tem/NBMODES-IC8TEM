@@ -13,6 +13,9 @@
 //  - con i soli spazi e scritta (com'era la MSHV fino alla 1.7.2) in tedesco a 960 px la frequenza e' tagliata;
 //  - con gli scalini la frequenza resta intera a 960 px in it, de, en, fr, ru; «● NN dB» cede dopo «nessuna radio»;
 //  - passando fra compatta e MSHV la barretta e «● NN dB» non restano segnati come ceduti nella vista sbagliata.
+// IC8TEM-Claude (11/12, IZ7NLJ: schermata della 1.9.0 in MSK144, vista MSHV a 1280 px):
+//  - «Tempo reale» premuto (grassetto 600 dal tema) era piu' largo del suo pulsante: nbm::BoldToggle chiede la misura
+//    del grassetto (boldToggleFitsBoldText, in Tahoma 9 dove il DemiBold pesa 11 px).
 #include <QtTest>
 #include <QApplication>
 #include <QComboBox>
@@ -23,6 +26,7 @@
 #include <QToolButton>
 #include <QWidget>
 #include "widgets/NbmCompactBarFit.hpp"
+#include "widgets/NbmBoldToggle.hpp"   // IC8TEM-Claude (11/12, IZ7NLJ)
 
 namespace
 {
@@ -451,6 +455,43 @@ private Q_SLOTS:
     QCOMPARE (m.level->isHidden (), c.level->isHidden ());
     QCOMPARE (m.cat->isHidden (), c.cat->isHidden ());
     QVERIFY (!F::yielded (m.audio) && m.audio->isHidden ());
+  }
+
+  // IZ7NLJ (11/12): «Tempo reale» premuto, in grassetto dallo stile, entra nel suo pulsante; spento ha la stessa misura
+  void boldToggleFitsBoldText ()
+  {
+    QWidget host;
+    // Tahoma 9 (MS Shell Dlg 2 su Windows): li' il DemiBold e' 11 px piu' largo del normale; con Segoe UI 9 solo 1 px
+    host.setFont (QFont {QStringLiteral ("Tahoma"), 9});
+    host.setStyleSheet (QStringLiteral ("QPushButton {padding: 3px 10px;} QPushButton:checked {font-weight: 600;}"));
+    auto * l = new QHBoxLayout {&host};
+    auto * plain = new QPushButton {QStringLiteral ("Tempo reale"), &host};
+    auto * bold = new nbm::BoldToggle {QStringLiteral ("Tempo reale"), &host};
+    for (auto * b : {plain, static_cast<QPushButton *> (bold)})
+      {
+        b->setCheckable (true);
+        b->setChecked (true);
+        l->addWidget (b);
+      }
+    l->addStretch (1);
+    host.show ();
+    QApplication::processEvents ();
+    QFont f = bold->font ();
+    f.setWeight (QFont::DemiBold);
+    int const boldText = QFontMetrics {f}.horizontalAdvance (bold->text ());
+    QVERIFY (bold->width () >= boldText + 2 * 10);   // testo in grassetto piu' il riempimento dello stile
+    // il QPushButton normale resta piu' stretto del suo testo premuto (il difetto), se il carattere ha davvero il grassetto
+    if (QFontMetrics {f}.horizontalAdvance (plain->text ()) > QFontMetrics {plain->font ()}.horizontalAdvance (plain->text ()) + 4)
+      QVERIFY (plain->width () < boldText + 2 * 10);
+    QCOMPARE (nbm::boldExtraWidth (bold->font (), QStringLiteral ("&Tempo reale")), nbm::boldExtraWidth (bold->font (), bold->text ()));   // «&» acceleratore
+    QVERIFY (nbm::boldExtraWidth (bold->font (), QStringLiteral ("W&&P")) >= nbm::boldExtraWidth (bold->font (), QStringLiteral ("WP")));   // «&&» resta una «&»
+    QVERIFY (bold->sizeHint ().width () >= plain->sizeHint ().width ());
+    QCOMPARE (bold->minimumSizeHint ().width (), bold->sizeHint ().width ());
+    int const on = bold->sizeHint ().width ();
+    bold->setChecked (false);
+    QApplication::processEvents ();
+    QCOMPARE (bold->sizeHint ().width (), on);   // niente salti della riga accendendo e spegnendo
+    QCOMPARE (nbm::boldExtraWidth (bold->font (), QString {}), 0);
   }
 
 private:
