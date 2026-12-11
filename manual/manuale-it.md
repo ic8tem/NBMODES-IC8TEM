@@ -214,6 +214,8 @@ Con lo Yaesu FTX-1 si possono seguire due bande insieme (ricevitore MAIN e SUB) 
 
 Come in WSJT-X. In più, nella scheda Stato una spia indica il livello di ingresso e la mancanza di audio. I volumi **Vol RX** e **Vol TX** sono nella fila dei pulsanti grandi; il valore in dB si può scrivere a mano.
 
+**FlexRadio (DAX di SmartSDR).** Le schede DAX sono normali schede audio di Windows: si scelgono nello stesso elenco delle altre, con SmartSDR e DAX accesi. Se in *Impostazioni › Radio* hai scelto una radio Flex («FlexRadio 6xxx» o «FlexRadio SmartSDR Slice A…H»), sotto l'elenco compare il pulsante **Usa le DAX**, che mette in ingresso la «DAX RX» della tua slice (A = 1, B = 2 …) e in uscita la «DAX TX»; non cambia niente finché non lo premi, e si salva con **OK**. Il canale DAX che SmartSDR assegna alla slice deve essere quello della scheda «DAX RX», e le DAX non devono essere la scheda predefinita di Windows. Se il programma non trova le DAX, avviale e premi **Ricaricare**. *Ancora da collaudare con un Flex vero.*
+
 Accanto a Vol TX compare il cursore **Potenza** (0–100 %) solo se la radio, collegata via CAT con Hamlib, permette di leggere e cambiare la potenza RF. All’apertura della radio NBMODES legge la potenza e la mostra; la cambia soltanto quando muovi il cursore (un solo comando quando il cursore si ferma) e poi rilegge il valore preso davvero dalla radio. Con le radio che non la offrono (o con CAT «None», OmniRig, TCI) il cursore resta nascosto.
 
 ## Generale: auto-sequenza

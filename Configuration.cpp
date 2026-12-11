@@ -280,6 +280,7 @@
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmKeywordFilters.hpp"
 #include "widgets/NbmIcomLanSettings.hpp"   // NBMODES-IC8TEM (voce 68)
+#include "widgets/NbmFlexDaxLogic.hpp"      // NBMODES-IC8TEM (voce 280)
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "NbmAddressCheck.hpp"           // IC8TEM-Claude (9/12, voce 105)
 #include "ui_Configuration.h"
@@ -845,6 +846,8 @@ private:
   void nbm_apply_prefill ();
   QVariantMap nbm_prefill_;
   void load_audio_devices (QAudio::Mode, QComboBox *, QAudioDeviceInfo *);
+  void nbm_update_flex_dax ();   // voce 280: riga delle schede DAX di SmartSDR
+  void nbm_use_flex_dax ();
   void update_audio_channels (QComboBox const *, int, QComboBox *, bool);
 
   void load_network_interfaces (CheckableItemComboBox *, QStringList current);
@@ -1232,6 +1235,13 @@ private:
   bool rig_range_override_ {false};    // FreqCal's "Ignore range" box
   bool is_tci_;
   nbm::IcomLanBox * icomlan_box_ {nullptr};   // NBMODES-IC8TEM (voce 68): riquadro Icom LAN della scheda Radio
+  QLabel * flex_dax_label_ {nullptr};   // NBMODES-IC8TEM (voce 280): riga e pulsante sotto le schede audio
+  QPushButton * flex_dax_button_ {nullptr};
+  nbm::flex::Advice flex_dax_advice_ {nbm::flex::Advice::None, {}, {}};
+  QStringList flex_dax_inputs_;    // elenco delle schede, letto solo con una radio Flex
+  QStringList flex_dax_outputs_;
+  bool flex_dax_listed_ {false};
+  bool flex_dax_applied_ {false};  // «Usa le DAX» premuto: Annulla rimette le schede salvate
   QString tci_ports_[2];   // NBMODES-IC8TEM: indirizzo di TCI-client1 e TCI-client2
   int tci_client_index (QString const& rig) const {return rig.endsWith ('2') ? 1 : 0;}
   bool rig_active_;
@@ -2664,6 +2674,11 @@ void Configuration::impl::showEvent (QShowEvent * event)
     ? QStringLiteral ("WSJT-X classico") : settings_->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
   SettingsDialogLayout::applyStyle (*this, *ui_, nbm_theme);
   QDialog::showEvent (event);
+  if (!event->spontaneous ())
+    {
+      flex_dax_listed_ = false;   // voce 280: DAX può essere stato avviato nel frattempo
+      nbm_update_flex_dax ();
+    }
 
   auto * window = windowHandle ();
   auto * screen = window ? window->screen () : QGuiApplication::primaryScreen ();
@@ -2902,6 +2917,29 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
     cat_layout->insertWidget (1, icomlan_box_);
   icomlan_box_->setVisible (false);
+
+  // IC8TEM-Claude (11/12, voce 280, IC8TEM: «Sì, procedi»): le DAX di SmartSDR sono schede di Windows come
+  // le altre; sotto l'elenco una riga di aiuto e, con una radio Flex, il pulsante che le propone.
+  {
+    auto * flex_row = new QHBoxLayout;
+    flex_dax_label_ = new QLabel {ui_->soundcard_group_box};
+    flex_dax_label_->setObjectName ("flex_dax_label");
+    flex_dax_label_->setWordWrap (true);
+    flex_dax_label_->setVisible (false);
+    flex_dax_button_ = new QPushButton {tr ("Use DAX"), ui_->soundcard_group_box};
+    flex_dax_button_->setObjectName ("flex_dax_button");
+    flex_dax_button_->setAutoDefault (false);   // Invio nel dialogo non deve cambiare le schede
+    flex_dax_button_->setVisible (false);
+    flex_row->addWidget (flex_dax_label_, 1);
+    flex_row->addWidget (flex_dax_button_);
+    ui_->gridLayout_6->addLayout (flex_row, 4, 0, 1, 5);
+    connect (flex_dax_button_, &QPushButton::clicked, this, &Configuration::impl::nbm_use_flex_dax);
+    for (auto * combo : {static_cast<QComboBox *> (ui_->sound_input_combo_box)
+                         , static_cast<QComboBox *> (ui_->sound_output_combo_box)})
+      {
+        connect (combo, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] {nbm_update_flex_dax ();});
+      }
+  }
 
   // IC8TEM-Claude (9/12, voce 91, proposta di IZ0JNY): con il TCI NBMODES può regolare da solo il guadagno
   // di ricezione (agc_gain) per tenere il livello della barretta attorno a 30 dB. Spenta di serie.
@@ -5489,6 +5527,7 @@ void Configuration::impl::set_rig_invariants ()
   auto asynchronous_CAT = transceiver_factory_.has_asynchronous_CAT (rig);
   is_tci_ = nbm_is_tci_rig (ui_->rig_combo_box->currentText());
   if (icomlan_box_) icomlan_box_->setVisible (nbm::IcomLanBox::isIcomLanRig (rig));   // voce 68
+  nbm_update_flex_dax ();   // voce 280
   ui_->tci_audio_check_box->setVisible(is_tci_);
   ui_->tci_tx_audio_check_box->setVisible(is_tci_);
   ui_->TCI_spin_box->setVisible(is_tci_);
@@ -6701,6 +6740,7 @@ void Configuration::impl::accept ()
   supplemental_history_folders_ = history_folders;
   next_supplemental_history_folders_ = history_folders;
   write_settings ();		// make visible to all
+  flex_dax_applied_ = false;   // voce 280
   if (history_changed) Q_EMIT self_->supplemental_history_sources_changed ();
   if (previous_decodes_from_top != decodes_from_top_)
     {
@@ -6722,6 +6762,15 @@ void Configuration::impl::reject ()
     }
 
   initialize_models ();		// reverts to settings as at exec ()
+  // voce 280: initialize_models non ricarica le schede se il nome salvato non è cambiato
+  if (flex_dax_applied_)
+    {
+      SettingsGroup g {settings_, "Configuration"};
+      next_audio_input_device_ = QAudioDeviceInfo {};
+      next_audio_output_device_ = QAudioDeviceInfo {};
+      find_audio_devices ();
+      flex_dax_applied_ = false;
+    }
 
   // check if the Transceiver instance changed, in which case we need
   // to re open any prior Transceiver type
@@ -7674,6 +7723,8 @@ void Configuration::impl::on_refresh_push_button_clicked ()
   restart_sound_input_device_ = false;
   restart_sound_output_device_ = false;
   restart_tci_device_ = false;
+  flex_dax_listed_ = false;   // voce 280
+  nbm_update_flex_dax ();
 }
 
 void Configuration::impl::on_tci_audio_check_box_clicked(bool checked)
@@ -9801,6 +9852,53 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
   }
 }
 
+
+// IC8TEM-Claude (11/12, voce 280, IC8TEM: «Sì, procedi»): la riga delle schede DAX. L'elenco delle schede
+// si legge (una volta per apertura o «Aggiorna») solo con una radio Flex e le DAX non ancora scelte.
+void Configuration::impl::nbm_update_flex_dax ()
+{
+  if (!flex_dax_label_ || !isVisible ()) return;
+  auto const rig = ui_->rig_combo_box->currentText ();
+  auto const in = ui_->sound_input_combo_box->currentText ();
+  auto const out = ui_->sound_output_combo_box->currentText ();
+  if (!flex_dax_listed_ && nbm::flex::needsDeviceLists (rig, in, out))
+    {
+      Q_EMIT self_->enumerating_audio_devices ();
+      auto const names = [] (QAudio::Mode mode) {
+        QStringList list;
+        for (auto const& device : QAudioDeviceInfo::availableDevices (mode)) list << device.deviceName ();
+        return list;
+      };
+      flex_dax_inputs_ = names (QAudio::AudioInput);
+      flex_dax_outputs_ = names (QAudio::AudioOutput);
+      flex_dax_listed_ = true;
+    }
+  flex_dax_advice_ = nbm::flex::advise (rig, in, out, flex_dax_inputs_, flex_dax_outputs_);
+  auto const text = nbm::flex::adviceText (flex_dax_advice_);
+  flex_dax_label_->setText (text);
+  flex_dax_label_->setVisible (!text.isEmpty ());
+  flex_dax_button_->setVisible (nbm::flex::Advice::Propose == flex_dax_advice_.kind);
+}
+
+// «Usa le DAX»: cambia solo le tendine del dialogo; si salva con OK, Annulla scarta
+void Configuration::impl::nbm_use_flex_dax ()
+{
+  auto const advice = flex_dax_advice_;   // cambiare tendina ricalcola flex_dax_advice_
+  flex_dax_applied_ = true;
+  if (!advice.rx.isEmpty ())
+    {
+      next_audio_input_device_ = find_audio_device (QAudio::AudioInput, ui_->sound_input_combo_box, advice.rx);
+      update_audio_channels (ui_->sound_input_combo_box, ui_->sound_input_combo_box->currentIndex (), ui_->sound_input_channel_combo_box, false);
+      ui_->sound_input_channel_combo_box->setCurrentIndex (AudioDevice::Mono);
+    }
+  if (!advice.tx.isEmpty ())
+    {
+      next_audio_output_device_ = find_audio_device (QAudio::AudioOutput, ui_->sound_output_combo_box, advice.tx);
+      update_audio_channels (ui_->sound_output_combo_box, ui_->sound_output_combo_box->currentIndex (), ui_->sound_output_channel_combo_box, true);
+      ui_->sound_output_channel_combo_box->setCurrentIndex (AudioDevice::Mono);
+    }
+  nbm_update_flex_dax ();
+}
 
 // load the available network interfaces into the selection combo box
 void Configuration::impl::load_network_interfaces (CheckableItemComboBox * combo_box, QStringList current)

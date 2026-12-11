@@ -1168,6 +1168,10 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Use DAX</source>
+        <translation>Usa le DAX</translation>
+    </message>
+    <message>
         <source>Engine: %1</source>
         <translation>Motore: %1</translation>
     </message>
@@ -32142,6 +32146,21 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
         <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
         <translation>In trasmissione: il controllo aspetta la fine della trasmissione. Poi premi «Ricontrolla».</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: il canale DAX che SmartSDR assegna alla slice deve essere quello della scheda «DAX RX», e le DAX non devono essere la scheda audio predefinita di Windows.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>Schede audio DAX di SmartSDR trovate: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: schede audio DAX non trovate. Avvia SmartSDR e DAX, poi premi «Ricaricare».</translation>
     </message>
 </context>
 </TS>
