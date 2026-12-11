@@ -82,6 +82,31 @@ namespace
     QColor color;
     explicit NbmMarkData (QColor c) : color {c} {}
   };
+  // IC8TEM-Claude (12/12, revisione del fumetto sul ⚠): togliendo una riga insieme all'a capo davanti, Qt unisce i
+  // blocchi e la riga sopra prende stato e dati della riga tolta (provato con Qt 5.15: 64 -> -1). Spariva cosi' il
+  // fumetto del ⚠ della riga sopra, e con lui i segni JTDX (rosso/blu, «altri messaggi», rombo PSK, tratteggio Fox).
+  // Si salvano prima e si rimettono dopo
+  struct NbmBlockMarks
+  {
+    bool valid {false};
+    int state {-1};
+    QColor color;
+  };
+  NbmBlockMarks nbmSaveMarks (QTextBlock const& b)
+  {
+    NbmBlockMarks m;
+    if (!b.isValid ()) return m;
+    m.valid = true;
+    m.state = b.userState ();
+    if (auto * d = dynamic_cast<NbmMarkData *> (b.userData ())) m.color = d->color;
+    return m;
+  }
+  void nbmRestoreMarks (QTextBlock b, NbmBlockMarks const& m)
+  {
+    if (!m.valid || !b.isValid ()) return;
+    b.setUserState (m.state);
+    b.setUserData (m.color.isValid () ? new NbmMarkData {m.color} : nullptr);
+  }
   // IC8TEM-Claude (9/12, voce 8): riga della striscia «chi mi chiama» nel documento (dal fondo, ultime 600)
   QTextBlock nbmFindLine (QTextDocument const * doc, QString const& text)
   {
@@ -627,15 +652,47 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
 
 bool DisplayText::viewportEvent (QEvent * e)
 {
-  // voce 109: sopra una riga tagliata il fumetto mostra la riga intera
-  if (m_nbmElide && e->type () == QEvent::ToolTip)
+  if (e->type () == QEvent::ToolTip)
     {
       auto * he = static_cast<QHelpEvent *> (e);
       auto const b = cursorForPosition (he->pos ()).block ();
-      if (nbmRowFit (b).elided)
+      // IC8TEM-Claude (11/12, IC8TEM: «puoi far comparire un fumetto quando metti questo simbolo nelle decodifiche?»,
+      // segnalazione di IK0NHT con «CQ EO35UARL  UR ⚠» grigia): il triangolo delle reti N2 (FT8/FT4) e N5 (modi MS a
+      // testo) non diceva cosa vuol dire. Il segno della riga (bit 64 = N2, 128 = N5 nello stato del blocco, scritto in
+      // displayDecodedText) sceglie il fumetto; compare con il mouse sopra il ⚠ (o a destra, fino al bordo)
+      int const st = b.userState ();
+      int const warnAt = b.text ().lastIndexOf (QChar (0x26A0));
+      QString warn;
+      if (st > 0 && warnAt >= 0)
         {
-          QToolTip::showText (he->globalPos (), b.text ().simplified (), viewport ());
+          if (st & 64)
+            warn = tr ("⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false "
+                       "(signal, time offset, callsign, country or locator do not add up). It is only marked, never "
+                       "removed: check it before answering. If the station is heard again, the check learns it was real.");
+          else if (st & 128)
+            warn = tr ("⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two "
+                       "callsigns is often noise. It is only marked, never removed: check it before answering.");
+        }
+      // voce 109: sopra una riga tagliata il fumetto mostra la riga intera (e la spiegazione del ⚠, che puo' essere
+      // fuori dal taglio)
+      if (m_nbmElide && nbmRowFit (b).elided)
+        {
+          QToolTip::showText (he->globalPos (), warn.isEmpty () ? b.text ().simplified ()
+                              : "<qt><nobr>" + b.text ().simplified ().toHtmlEscaped () + "</nobr><br><br>" + warn.toHtmlEscaped () + "</qt>", viewport ());
           return true;
+        }
+      if (!warn.isEmpty ())
+        {
+          QTextCursor c {b};
+          c.setPosition (b.position () + warnAt);
+          QRect const r = cursorRect (c);
+          QRect const area {QPoint {r.left () - 8, r.top ()}, QPoint {viewport ()->width (), r.bottom ()}};
+          if (area.contains (he->pos ()))
+            {
+              // <qt>: testo ricco, cosi' il fumetto va a capo invece di essere una riga lunghissima
+              QToolTip::showText (he->globalPos (), "<qt>" + warn.toHtmlEscaped () + "</qt>", viewport (), area);
+              return true;
+            }
         }
     }
   return QTextEdit::viewportEvent (e);
@@ -852,9 +909,11 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       auto const last = document ()->lastBlock ();
       if (last.text ().startsWith (QLatin1String ("---")))
         {
+          auto const above = nbmSaveMarks (last.previous ());
           QTextCursor c {last};
           c.select (QTextCursor::BlockUnderCursor);   // con il ritorno a capo prima, se c'e'
           c.removeSelectedText ();
+          if (above.valid) nbmRestoreMarks (document ()->lastBlock (), above);
         }
     }
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
@@ -1742,6 +1801,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
               bg = QColor {};
               m_nbmBold = false;
               message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+              nbmMark |= 64;   // fumetto N2 sopra il ⚠ (viewportEvent)
             }
         }
       }
@@ -1761,6 +1821,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         bg = QColor {};
         m_nbmBold = false;
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+        nbmMark |= 128;   // fumetto N5 sopra il ⚠ (viewportEvent)
       }
   }
   // IC8TEM-Claude (7/12, IC8TEM: «la stampa delle decodifiche … secondo lo stile di jtdx»): il pallino LoTW sta
@@ -1785,10 +1846,15 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           && it->at.block ().text ().contains (facts.sender))
         {
           auto c = it->at;
+          auto const above = nbmSaveMarks (c.block ().previous ());
           c.movePosition (QTextCursor::StartOfBlock);
           c.movePosition (QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
           c.removeSelectedText ();
-          if (!c.atStart ()) c.deletePreviousChar ();   // toglie anche l'a capo
+          if (!c.atStart ())
+            {
+              c.deletePreviousChar ();   // toglie anche l'a capo
+              nbmRestoreMarks (c.block (), above);
+            }
           else c.deleteChar ();
           LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << facts.sender.toStdString ());
         }

@@ -17,6 +17,10 @@ namespace
   {
   public:
     explicit FrequencyRig (logger_type * logger) : TransceiverBase {logger, nullptr} {}
+    // IC8TEM-Claude (12/12): letture in piu' prima del rifiuto, per i comandi rimandati (frequency_resends)
+    static constexpr unsigned resend_polls = polls_to_stabilize * frequency_resends;
+    static constexpr unsigned resends = frequency_resends;
+    void transmitting (bool on) {update_PTT (on);}
     std::function<void (Frequency)> rx_operation;
     std::function<void (Frequency)> tx_operation;
     std::function<void ()> mode_refresh;
@@ -374,7 +378,7 @@ private Q_SLOTS:
         QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome,
                   established ? Outcome::Established : Outcome::Pending);
       }
-    rig.poll_complete ();
+    for (unsigned i = 0; i <= FrequencyRig::resend_polls; ++i) rig.poll_complete ();
     auto const result = qvariant_cast<Result> (results.last ().at (0));
     QCOMPARE (result.outcome, established ? Outcome::Established : Outcome::Failed);
     QCOMPARE (result.request.generation, quint64 {1});
@@ -485,7 +489,7 @@ private Q_SLOTS:
         auto const result = qvariant_cast<Result> (arguments.at (0));
         if (result.request.path == Path::Tx) QCOMPARE (result.outcome, Outcome::Pending);
       }
-    rig.poll_complete ();
+    for (unsigned i = 0; i <= FrequencyRig::resend_polls; ++i) rig.poll_complete ();
     auto const tx = qvariant_cast<Result> (results.last ().at (0));
     QCOMPARE (tx.request.id, quint64 {11});
     QCOMPARE (tx.request.path, Path::Tx);
@@ -512,7 +516,72 @@ private Q_SLOTS:
     rig.observe_rx (144200002);
     for (int i = 0; i < 2; ++i) rig.poll_complete ();
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
-    rig.poll_complete ();
+    for (unsigned i = 0; i <= FrequencyRig::resend_polls; ++i) rig.poll_complete ();
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
+  }
+
+  // IC8TEM-Claude (12/12, IC8TEM: «pure con split rig correggi la qrg se c'è rientro o perdita dei pacchetti»):
+  // la frequenza TX (split Rig) non confermata dalle letture si rimanda, e se il secondo invio arriva non c'e'
+  // nessun rifiuto (prima: radio chiusa con «La radio non ha accettato via CAT la frequenza di trasmissione»)
+  void lost_split_command_is_resent_before_failing ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    bool lose = true;
+    Radio::Frequency radio_tx = 0;
+    rig.tx_operation = [&] (Radio::Frequency value) { if (!lose) radio_tx = value; };   // il primo comando si perde
+    auto state = request (10, 3573000, 3571500);
+    state.frequency_request (Path::Rx, {});
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    for (unsigned i = 0; i < 3; ++i)
+      {
+        rig.observe_tx (radio_tx);
+        rig.poll_complete ();
+      }
+    QCOMPARE (rig.tx_commands, 2);   // rimandato, nessun rifiuto
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    lose = false;
+    // il secondo e' andato perso anche lui: si rimanda ancora; il terzo arriva
+    for (unsigned i = 0; i < 3; ++i)
+      {
+        rig.observe_tx (radio_tx);
+        rig.poll_complete ();
+      }
+    QCOMPARE (rig.tx_commands, 3);
+    rig.observe_tx (radio_tx);
+    QCOMPARE (radio_tx, Radio::Frequency {3571500});
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Established);
+    for (int i = 0; i < 20; ++i) rig.poll_complete ();
+    QCOMPARE (rig.tx_commands, 3);
+  }
+
+  void unconfirmed_frequency_is_not_resent_while_transmitting ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    rig.rx_operation = [] (Radio::Frequency) {};   // la radio non cambia mai
+    auto state = request (10, 7074000, 0);
+    state.frequency_request (Path::Tx, {});
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    rig.transmitting (true);
+    for (unsigned i = 0; i < 12; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 1);   // in TX niente comandi, e i tentativi non si consumano (revisione)
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    rig.transmitting (false);
+    for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 2);   // in ricezione si rimanda
+    for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 3);   // ultimo tentativo
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 3);
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
   }
 
@@ -731,11 +800,29 @@ private Q_SLOTS:
         for (auto const& arguments : results)
           QVERIFY (qvariant_cast<Result> (arguments.at (0)).outcome != Outcome::Failed);
       }
+    // IC8TEM-Claude (12/12): alla terza lettura il comando RX si rimanda (frequency_resends) invece di fallire;
+    // il rifiuto arriva dopo gli altri tentativi, sempre con letture che non tornano
     rig.observe_rx (14074000);
     rig.poll_complete ();
-    auto const failed = qvariant_cast<Result> (results.last ().at (0));
-    QCOMPARE (failed.request.id, quint64 {10});
-    QCOMPARE (failed.outcome, Outcome::Failed);
+    for (auto const& arguments : results)
+      QVERIFY (qvariant_cast<Result> (arguments.at (0)).outcome != Outcome::Failed
+               || qvariant_cast<Result> (arguments.at (0)).request.path != Path::Rx);
+    for (unsigned i = 0; i < FrequencyRig::resend_polls; ++i)
+      {
+        rig.observe_rx (14074000);
+        rig.poll_complete ();
+      }
+    bool rx_failed = false;
+    for (auto const& arguments : results)
+      {
+        auto const result = qvariant_cast<Result> (arguments.at (0));
+        if (result.request.path == Path::Rx && result.outcome == Outcome::Failed)
+          {
+            QCOMPARE (result.request.id, quint64 {10});
+            rx_failed = true;
+          }
+      }
+    QVERIFY (rx_failed);
   }
 
   void optimistic_current_value_does_not_establish_a_new_request ()

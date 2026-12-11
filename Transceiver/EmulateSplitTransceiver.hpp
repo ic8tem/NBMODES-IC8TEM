@@ -3,6 +3,8 @@
 
 #include <memory>
 
+#include <QElapsedTimer>
+
 #include "Transceiver.hpp"
 
 //
@@ -58,6 +60,8 @@ private:
   void handle_update (TransceiverState const&, unsigned seqeunce_number);
   void handle_frequency_result (RigFrequency::Result const&);
   void handle_frequency_observation (RigFrequency::Evidence const&);
+  void check_rx_restored (Frequency read_back);
+  void restore_rx ();
 
   std::unique_ptr<Transceiver> wrapped_;
   Frequency rx_frequency_;        // requested Rx frequency
@@ -73,6 +77,21 @@ private:
   RigFrequency::Request logical_tx_;
   RigFrequency::Request physical_request_;
   RigFrequency::Path physical_path_ = RigFrequency::Path::Rx;
+  // IC8TEM-Claude (12/12, IC8TEM: «se è attivo fake it ... se non torna indietro la frequenza che si è spostata,
+  // rimetti tu a posto la frequenza. magari ... c'è rientro di radiofrequenza e quindi saltano i pacchetti di
+  // controllo CAT»): dopo la fine della TX si controlla che la radio sia davvero tornata sulla frequenza RX
+  logger_type * log_ = nullptr;
+  bool in_wrapped_set_ = false;   // aggiornamenti emessi dentro wrapped_->set: eco del comando, non lettura della radio
+  bool restore_armed_ = false;
+  bool restore_queued_ = false;
+  int restore_tries_ = 0;
+  QElapsedTimer restore_clock_;
+  TransceiverState last_rx_state_;
+  unsigned last_rx_sequence_ = 0;
+
+public:
+  static constexpr int restore_max_tries = 3;
+  static constexpr qint64 restore_window_ms = 15000;
 };
 
 #endif
