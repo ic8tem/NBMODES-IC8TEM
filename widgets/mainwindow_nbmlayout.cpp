@@ -50,6 +50,7 @@
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
+#include "Audio/NbmTciIq.hpp"                        // IC8TEM-Claude (11/12, voce 13): tciiq::startIqBeside
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
 #include <QPainter>
@@ -4202,6 +4203,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
             if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi);
           }, Qt::QueuedConnection);
+        // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q e correzioni automatiche nella finestra a banda larga
+        connect (sdr, &nbm::SdrAudioInput::streamHealth, this, [this] (int code, int detail) {
+            if (m_nbmWide) m_nbmWide->setStreamHealth (code, detail);
+          }, Qt::QueuedConnection);
       }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
@@ -4210,7 +4215,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbmApplySdrConfig (false);
     auto * t = new QTimer {this};
     t->setInterval (500);
-    connect (t, &QTimer::timeout, this, [this] {
+    auto txSent = std::make_shared<int> (-1);   // voce 13: ultimo stato di TX passato alla sorgente SDR
+    connect (t, &QTimer::timeout, this, [this, txSent] {
+        // IC8TEM-Claude (11/12, revisione voce 13): la sorgente SDR sa quando si trasmette (solo lettura di
+        // m_transmitting): la correzione automatica del TCI I/Q non scambia la TX per un flusso guasto
+        if (int (m_transmitting) != *txSent)
+          if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+            {
+              *txSent = int (m_transmitting);
+              QMetaObject::invokeMethod (sdr, "setTransmitting", Qt::QueuedConnection, Q_ARG (bool, m_transmitting));
+            }
         nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
         if (m_nbmGridWin && m_nbmGridWin->isVisible ())
           {
@@ -13998,6 +14012,25 @@ void MainWindow::nbmApplySdrConfig (bool restart)
       c["wideDials"] = wd;
     }
   if (c["ch2FollowDial"].toBool ()) {c["enabled"] = false; c["ch2Enabled"] = true;}   // popup 7: radio + SDR
+  // IC8TEM-Claude (11/12, voce 13, IC8TEM: «Banda larga + TCI sullo stesso canale»): con la radio in TCI l'I/Q usa
+  // lo stesso server e lo stesso ricevitore del controllo (TCI-client2 = RX2, oppure il #N dell'indirizzo), se il
+  // campo «File o DLL» della sorgente TCI e' vuoto o punta allo stesso server; il controllo e' anche la sorgente di
+  // riserva se l'indirizzo scritto non risponde. Prima l'I/Q chiedeva sempre il ricevitore 1.
+  if (m_config.is_tci ())
+    {
+      auto const ctl = m_settings->value ("Configuration/CATTCIPort").toString ().trimmed ();
+      c["tciControl"] = ctl.isEmpty () ? QStringLiteral ("localhost:40001") : ctl;   // come TCITransceiver::do_start
+      c["tciControlRx"] = m_config.rig_name () == "TCI-client2" ? 1 : 0;
+    }
+  // tempi della correzione automatica, solo per le prove (NBM_TCI_IQ_FAST=1: 200 ms, 1 s, 0,5-2 s, 3 tentativi)
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TCI_IQ_FAST"))
+    {
+      c["tciTickMs"] = 200;
+      c["tciStallMs"] = 1000;
+      c["tciRetryMinMs"] = 500;
+      c["tciRetryMaxMs"] = 2000;
+      c["tciMaxReconnects"] = 3;
+    }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
@@ -14005,8 +14038,16 @@ void MainWindow::nbmApplySdrConfig (bool restart)
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
   // popup 7: ricezione dalla radio via TCI + secondo canale dall'SDR
-  if (m_tci_audio && !c["enabled"].toBool () && c["ch2Enabled"].toBool ())
-    QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
+  // IC8TEM-Claude (11/12, voce 13): anche con la sola banda larga (prima solo col secondo canale: con l'audio TCI e la
+  // finestra a banda larga aperta il flusso I/Q non partiva mai). Con l'audio dal TCI la sorgente audio dell'SDR non
+  // parte, quindi «Ricevi dall'SDR» qui non conta: l'SDR serve solo per secondo canale e banda larga.
+  bool const wideOn = !c.value ("wideDials").toList ().isEmpty ();
+  if (nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
+    {
+      if (c["enabled"].toBool ())
+        LOG_INFO ("SDR: audio di ricezione dal TCI, l'SDR serve solo per " << (wideOn ? "la banda larga" : "il secondo canale"));
+      QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
+    }
 }
 
 void MainWindow::nbmSdrDialog ()
@@ -14395,6 +14436,10 @@ void MainWindow::nbmWideWatch ()
       for (auto const& v : m_settings->value ("NBM/Wide/DialsMHz").toList ()) d << v.toDouble () * 1e6;
       if (d.isEmpty ()) for (double mhz : nbm::WideWatch::defaultDialsMHz ()) d << mhz * 1e6;
       m_nbmWide->setDialsHz (d);
+      // IC8TEM-Claude (11/12, voce 13): alla chiusura della finestra, con l'audio dal TCI, il flusso I/Q si chiude
+      // (MainWindow::eventFilter)
+      m_nbmWide->setProperty ("nbmWideWatch", true);
+      m_nbmWide->installEventFilter (this);
       // IC8TEM-Claude (4/12, T2): DXCC mai lavorato, oppure lavorato ma non su questa banda, nel modo della finestra
       m_nbmWide->countryOf = [this] (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand) {
           if (band) *band = m_config.bands ()->find (Frequency (qRound64 (rfHz)));

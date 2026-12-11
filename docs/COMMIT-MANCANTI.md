@@ -448,7 +448,7 @@ e, dove serve, sul PC vecchio).
 | 10 | FSK441: periodo, auto-sequenza IARU con rete, soglia bassa, testo parziale — auto-sequenza IARU, messaggi, rapporto e log scritti 8/12 (ramo `v10-fsk441`, proposte 1-4 della voce 78); restano periodo, soglia, testo parziale e rete | lunga | `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp`, `widgets/mainwindow.cpp` `genStdMsgs` |
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
 | 12 | PSK Reporter come conferma delle decodifiche, allargato — scritta e provata 9/12 sul ramo `v12-pskr` (bdccb9780; archivio comune `NbmPskConfirm`, banda larga e fase tardiva; 65 prove su 65 con risposte finte, compilata 1.6.0-v12 e provata a vista in `--test-mode`), da unire e provare in aria | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
-| 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
+| 13 | ~~Banda larga + TCI sullo stesso canale, con rete che osserva e corregge~~ FATTA 11/12 (ramo `v13-tci-banda`): I/Q TCI anche con la sola banda larga, ricevitore del controllo, `iq_start` a ogni riconnessione, osservatore che riavvia/riconnette/cambia sorgente (solo RX, tutto nel verboso); test_nbm_tci_iq, test_nbm_tci_wide; installatore di prova 1.7.3-v13 — **da provare con una SunSDR/ExpertSDR vera** | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
 | 22 | ~~T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5~~ FATTA 8/12 (cloud-claude): righe doppie (7/12) + campo Frequenze che capisce «7.074.000», «14074 kHz», «18.100MHz», «21074000», «24,915», «28.074FT4» e dice cosa non ha capito (log 5/12: 5 scritte, 4 accettate, fuori banda 0) — **in compilazione** | breve | `widgets/NbmWideModes.hpp` `parseDials`, `widgets/NbmWideWatch.cpp` |
 | 23 | ~~#12 riconoscitore MS a priori~~ FATTA 8/12 (ramo locale `v23-ms-priori`): pezzi FSK441/JTMS completati «?IC8TEM», righe MS dubbie grigie con «?» senza auto-sequenza; banco: vere grigie 0-0,7%, rumore grigio 89-94% — **da provare in aria** | lunga | `widgets/NbmMsPriori.*`, `widgets/mainwindow_mspriori.cpp`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`, `widgets/displaytext.cpp` |
 | 24 | ~~N5 decodifiche false nei modi MS~~ FATTA 8/12 (ramo locale `v24-false-ms`): regola, non rete; JTMS/FSK441/ISCAT/JT6M, righe sospette grigie con ⚠, mai tolte | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
@@ -972,6 +972,18 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   bande della sola banda larga (oggi solo la banda della radio, per non superare il limite).
 
 ### 13. Banda larga + TCI sullo stesso canale, con rete che osserva e corregge
+- **FATTA 11/12, ramo `v13-tci-banda`** (installatore di prova 1.7.3-v13, da provare con una SunSDR/ExpertSDR vera):
+  - `nbmApplySdrConfig` avvia l'I/Q accanto all'audio TCI anche con la sola banda larga (`tciiq::startIqBeside`);
+  - nuovo `Audio/NbmTciIq.*`: indirizzo e ricevitore presi dal controllo TCI (`#N` vince), `iq_start:N` dopo `ready;`
+    e a ogni riconnessione, frequenza di campionamento del server adottata;
+  - la «rete» e' un osservatore a regole (`tciiq::Observer`): flusso fermo 5 s → riavvio del flusso, poi riconnessione
+    con attesa 2-4-8-16-30 s (max 8), poi cambio sorgente sul server del controllo, poi resa (o un `iq_start` al minuto
+    se il server risponde ma non manda I/Q); in TX si ferma; ogni correzione e' una riga «TCI I/Q: correzione n. K»
+    nel verboso; solo comandi `iq_samplerate`/`iq_start`/`iq_stop`;
+  - avviso giallo/rosso nella finestra della banda larga (flusso non collegato, senza I/Q, altro ricevitore, muto,
+    abbandonato); conteggio dei campioni I/Q nel verboso (al minuto se zero, se no ogni 10 minuti);
+  - prove: test_nbm_tci_iq (finto server TCI che cade, si ferma, torna, manda zeri o l'altro ricevitore),
+    test_nbm_tci_wide (banda larga vera dentro `SdrAudioInput` col finto server).
 - **Decisione di IC8TEM**: «la rete OSSERVA (campioni in arrivo, stato del TCI, errori) e CORREGGE DA SOLA; … solo azioni
   di ricezione (riavvio del flusso SDR, riconnessione TCI, cambio sorgente), mai trasmissione ne' impostazioni TX della
   radio, ogni correzione scritta nel registro verboso».

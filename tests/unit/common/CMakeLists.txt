@@ -773,6 +773,30 @@ target_link_libraries (test_nbm_rtltcp Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_rtltcp COMMAND test_nbm_rtltcp)
 set_tests_properties (test_nbm_rtltcp PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (11/12, voce 13): flusso I/Q TCI che si corregge da solo (riavvio del flusso, riconnessione, cambio
+# sorgente, resa dopo il limite) contro un finto server TCI su 127.0.0.1 (nbm_fake_tci.hpp), senza radio ne' TX
+add_executable (test_nbm_tci_iq test_nbm_tci_iq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp)
+target_include_directories (test_nbm_tci_iq PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries (test_nbm_tci_iq Qt5::Network Qt5::WebSockets Qt5::Test)
+add_test (NAME test_nbm_tci_iq COMMAND test_nbm_tci_iq)
+set_tests_properties (test_nbm_tci_iq PROPERTIES TIMEOUT 120)
+# banda larga con l'audio TCI: la sorgente SDR vera (SdrAudioInput) avviata con startSecondOnly, caduta del server,
+# chiusura del flusso a finestra chiusa
+# SdrAudioInput sta nell'eseguibile nbmodes, non in una libreria: qui i suoi sorgenti e quelli delle sorgenti I/Q
+add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrInput.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSmartBlanker.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrTci.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/soundin.cpp ${CMAKE_SOURCE_DIR}/Audio/AudioInputSource.hpp
+  ${CMAKE_SOURCE_DIR}/Audio/AudioStreamDescriptor.cpp)
+target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries (test_nbm_tci_wide wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
+add_test (NAME test_nbm_tci_wide COMMAND test_nbm_tci_wide)
+set_tests_properties (test_nbm_tci_wide PROPERTIES TIMEOUT 120)
+
 # IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati
 # trattenuta/confermata/dubbia con orologio finto (niente rete ne' decoder)
 add_executable (test_nbm_ap_filter test_nbm_ap_filter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmApFilter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPskConfirm.cpp)

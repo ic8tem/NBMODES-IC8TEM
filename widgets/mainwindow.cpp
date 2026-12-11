@@ -4772,6 +4772,10 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     check_button_color();
     cancelBestSPForCQSelection ();
     rigFailed = false;
+    // IC8TEM-Claude (11/12, revisione voce 13): dopo l'OK la sorgente SDR rilegge indirizzo e ricevitore del TCI e,
+    // con l'audio di ricezione passato al TCI, riavvia a parte l'I/Q della banda larga (stopAudioInputStream l'aveva
+    // chiuso con la scheda audio). Con la scheda audio e le stesse impostazioni SDR non riavvia niente.
+    nbmApplySdrConfig (false);
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
@@ -5440,6 +5444,13 @@ void MainWindow::statusChanged()
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
 {
+  // IC8TEM-Claude (11/12, voce 13): finestra a banda larga chiusa con l'audio di ricezione dal TCI: senza canali
+  // larghi (ne' secondo canale) l'I/Q si chiude, prima restava aperto e canalizzato per niente (CPU dei PC vecchi).
+  // Solo con l'audio TCI: con la scheda audio la nuova configurazione riavvierebbe anche la ricezione principale.
+  if (event->type () == QEvent::Hide && !event->spontaneous () && m_tci_audio && object->property ("nbmWideWatch").toBool ())
+    QTimer::singleShot (0, this, [this, w = QPointer<QWidget> {qobject_cast<QWidget *> (object)}] {
+        if (w && !w->isVisible ()) nbmApplySdrConfig (false);
+      });
   // IC8TEM-Claude (7/12, come JTDX): un clic sul riquadro «TX 00/30» / «TX 15/45» cambia Tx pari/1o
   if (event->type () == QEvent::MouseButtonRelease && object->property ("nbmTxToggle").toBool ()
       && static_cast<QMouseEvent *> (event)->button () == Qt::LeftButton)

@@ -190,6 +190,7 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrExtIo.cpp
   Audio/NbmSdrPlay.cpp
   Audio/NbmSdrTci.cpp
+  Audio/NbmTciIq.cpp
   Audio/NbmSdrAngel.cpp
   Audio/NbmSdrIcomD3xx.cpp
   Audio/NbmSdrSoundIq.cpp
