@@ -19632,6 +19632,118 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 e FSK441: ricevi in un solo periodo quando non trasmetti (zone affollate, stazioni forti non desiderate). Nel periodo escluso non si decodifica niente e il display MS lo mostra in grigio; un clic sul display MS lo decodifica lo stesso. Con Abilita TX acceso decide la sequenza e il periodo del corrispondente si riceve sempre. Salvato per ogni modo.</translation>
     </message>
+    <message>
+        <source>QO-100 wide view</source>
+        <translation>Vista larga QO-100</translation>
+    </message>
+    <message>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>La vista larga ha bisogno della ricezione dall&apos;SDR: spunta «Usa QO-100» e «Ricevi dall&apos;SDR» in Impostazioni › QO-100.</translation>
+    </message>
+    <message>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <source>split off</source>
+        <translation>split spento</translation>
+    </message>
+    <message>
+        <source>Decoding:</source>
+        <translation>Decodifica:</translation>
+    </message>
+    <message>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <source>FT8 only</source>
+        <translation>solo FT8</translation>
+    </message>
+    <message>
+        <source>FT4 only</source>
+        <translation>solo FT4</translation>
+    </message>
+    <message>
+        <source>TX engine:</source>
+        <translation>Motore TX:</translation>
+    </message>
+    <message>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <source>TX here</source>
+        <translation>TX qui</translation>
+    </message>
+    <message>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>solo ascolto · doppio clic per trasmettere in %1</translation>
+    </message>
+    <message>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · radio %2</translation>
+    </message>
+    <message>
+        <source> · beacon %1</source>
+        <translation> · beacon %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Ascolto a rotazione di banda (solo RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Cambia banda ogni N periodi, secondo notte, giorno e linea grigia al tuo locatore. Finché è acceso la trasmissione resta bloccata.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Ascolto a rotazione di banda (solo RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Ascolto a rotazione di banda</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Scrivi il tuo locatore in Impostazioni › Generale: serve per alba e tramonto.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Ascolto a rotazione acceso: trasmissione bloccata</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Ascolto a rotazione spento</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Ascolto a rotazione di banda (solo RX): trasmissione bloccata</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Ascolto a rotazione: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>non confermato su LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO inviato, %1 ancora in coda</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: invio non riuscito, %1 QSO in coda — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>bloccata: ascolto a rotazione di banda (solo RX)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -31575,6 +31687,54 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>unreadable answer</source>
         <translation>risposta non leggibile</translation>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: non riuscito</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: file non valido</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 nuovi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>CALL3.TXT di NBMODES: %1 (%2 nuovi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>fonti non raggiungibili o troppo piccole: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>dal CALL3.TXT precedente: %1 (+%2 a 6 caratteri)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>locatori imparati in aria: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>locatori fissi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>scrittura di CALL3.TXT non riuscita</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 nominativi — %2. Il precedente è in CALL3.bak.</translation>
     </message>
 </context>
 <context>

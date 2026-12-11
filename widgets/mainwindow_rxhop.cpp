@@ -92,6 +92,7 @@ void MainWindow::nbmRxHopSet (bool on)
       m_nbmRxHopAct->setChecked (on);
     }
   nbmRxHopApplyLock ();
+  nbmRefreshMockup ();   // riga TX del riquadro Stato subito, senza aspettare i 2 s
   if (on)
     {
       auto const t = nbm::solar::sunTimes (QDateTime::currentDateTimeUtc ().date (), lat, lon);
