@@ -224,6 +224,10 @@ void LogQSO::initLogQSO(QsoLogData const& data)
       activateWindow ();
       return;
     }
+  // IC8TEM-Claude (11/12, voce 300, revisione): con la registrazione senza finestra (registrazione all'RR73,
+  // log automatico) la finestra e' gia' nascosta e hideEvent non arriva: SAT, QO-100 e FREQ_RX del QSO
+  // satellite di prima restavano nel QSO successivo (es. 20 m) se le caselle «salva» erano spuntate
+  restoreCrossbandFields ();
   m_data = data;
   auto const& hisCall = data.call;
   auto const& hisGrid = data.grid;
@@ -665,17 +669,20 @@ void LogQSO::on_addButton_clicked()
 // closeEvent is only called from the system menu close widget for a
 // modeless dialog so we use the hideEvent override to store the
 // window settings
+// IC8TEM-Claude (5/12, V9): dopo un QSO crossband tornano i valori di prima (vedi initLogQSO)
+void LogQSO::restoreCrossbandFields ()
+{
+  if (!m_xbFilled) return;
+  m_xbFilled = false;
+  ui->comboBoxPropMode->setCurrentIndex (m_xbProp);
+  ui->comboBoxSatellite->setCurrentIndex (m_xbSat);
+  ui->freqRx->setText (m_xbFreqRxText);
+  m_freqRx = m_xbFreqRx;
+}
+
 void LogQSO::hideEvent (QHideEvent * e)
 {
-  // IC8TEM-Claude (5/12, V9): dopo un QSO crossband tornano i valori di prima (vedi initLogQSO)
-  if (m_xbFilled)
-    {
-      m_xbFilled = false;
-      ui->comboBoxPropMode->setCurrentIndex (m_xbProp);
-      ui->comboBoxSatellite->setCurrentIndex (m_xbSat);
-      ui->freqRx->setText (m_xbFreqRxText);
-      m_freqRx = m_xbFreqRx;
-    }
+  restoreCrossbandFields ();
   storeSettings ();
   QDialog::hideEvent (e);
 }

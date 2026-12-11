@@ -5451,6 +5451,7 @@ void MainWindow::displayDialFrequency ()
   update_dynamic_property (ui->labDialFreq, "OOB", !valid);
   ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (dial_frequency));
   if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2)
+  else nbmSatBandAlias ();   // 11/12, voce 300: QO-100 anche a coppia spenta
 }
 
 void MainWindow::cancelWaitRetry(bool reply)
@@ -14806,7 +14807,11 @@ void MainWindow::setXIT(int n, Frequency base)
         // IC8TEM-Claude (5/12, B2): coppia crossband attiva: il dial TX passa per f()
         // (QO-100 -8089,5 MHz, 160 m Asia -68 kHz, RS-44 somma - x). L'offset del transverter
         // e' poi quello della banda di salita (Configuration::request_frequency, R5).
-        if (nbmCrossbandEngaged ())
+        // 11/12, voce 300 (IT9FTP): in split libero la coppia non sposta la TX (la radio e' regolata a mano);
+        // se lo split e' acceso comunque, il dial TX segue la RX come senza coppia (mai un dial TX vecchio
+        // che con Fake It porterebbe la radio altrove al PTT) e la TX e' rifiutata (txRefusal: split libero
+        // vuole Split operation «None»)
+        if (nbmCrossbandEngaged () && !m_nbmXbandFree)
           {
             auto const tx = nbm::crossband::txDial (m_nbmXband, qint64 (base), requested_xit);
             if (tx > 0) requested_tx_nominal = Frequency (tx);
@@ -14838,6 +14843,7 @@ void MainWindow::setXIT(int n, Frequency base)
   if (m_tci_tx_audio) Q_EMIT m_config.transceiver_trfrequency(ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ());
   else Q_EMIT transmitFrequency (ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ());
   if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2): TX mostrata sotto la frequenza
+  else nbmSatBandAlias ();   // 11/12, voce 300
 }
 
 void MainWindow::setFreq4(int rxFreq, int txFreq)

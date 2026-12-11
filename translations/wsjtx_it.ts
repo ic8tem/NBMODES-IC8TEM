@@ -16238,6 +16238,28 @@ Split operation is off: transmission refused</source>
 Operazione in Split spenta: trasmissione rifiutata</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Split libero: la salita %1 MHz è fuori dal trasponder. Sposta la frequenza audio di TX o il dial RX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · split libero</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Split libero: metti Impostazioni › Radio › Operazione in Split su «Nessuno», altrimenti la trasmissione è rifiutata (il programma sposterebbe ancora la frequenza di TX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Split libero: nessuna frequenza di TX va alla radio, regolala a mano (dial della radio = dial TX meno l&apos;oscillatore dell&apos;up-converter)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3730"/>
         <source>Crossband RX/TX (satellites, split)...</source>
         <translation>Crossband RX/TX (satelliti, split)...</translation>
@@ -20861,6 +20883,21 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
     <message>
         <source>%1 is already in the log on %2 %3</source>
         <translation>%1 è già nel log su %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Split libero: la radio serve solo per il PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Il programma non manda alla radio nessuna frequenza di TX: scegli Impostazioni › Radio › Rig «None» con il PTT DTR o RTS sulla porta COM della radio (o il VOX), Operazione in Split «Nessuno», e regola la radio a mano. La frequenza mostrata e scritta nel log è quella della coppia, es. QO-100: RX 10489,540, TX 2400,040 MHz (radio a 432,040 MHz con un up-converter da 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Split libero: la radio fa solo il PTT. Impostazioni › Radio: Rig «None» e PTT DTR o RTS sulla porta COM della radio (o VOX), Operazione in Split «Nessuno». Il programma non manda nessuna frequenza di TX: regola la radio a mano perché trasmetta sulla salita %1 MHz al dial (dial della radio = salita meno l&apos;oscillatore dell&apos;up-converter, es. 2400,040 − 1968 = 432,040 MHz). La frequenza mostrata è la discesa: «OK e vai alla frequenza RX» la porta a %2 MHz. Il QSO si registra sulla salita (FREQ/BAND) con la discesa in FREQ_RX/BAND_RX; la trasmissione è rifiutata solo se la salita esce dal trasponder.</translation>
     </message>
 </context>
 <context>

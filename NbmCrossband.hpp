@@ -79,11 +79,35 @@ namespace nbm
     // xit: scostamento audio in uso (m_operatingFrequency.audioOffset ()).
     // tolerance: scarto ammesso fra dial TX e quello calcolato (0 all'avvio; durante la TX la
     // rilettura dalla radio puo' arrotondare di qualche Hz, quel che conta e' la banda giusta)
+    // IC8TEM-Claude (11/12, voce 300, IT9FTP: «una funzione sat con split libero in modo che l'rtx sia visto
+    // solo come porta COM cui mandare il segnale di trasmissione e la qrg quella corretta dello split o del
+    // transponder»): freeSplit = il programma non comanda la frequenza di TX (Radio «Nessuna» col PTT
+    // DTR/RTS o VOX, oppure VFO di TX regolato a mano). Niente split richiesto e niente confronto col dial TX
+    // (non e' nostro: rifiutare la TX per uno scarto di lettura faceva perdere il QSO a meta'); resta il
+    // controllo della salita dentro il trasponder.
     inline QString txRefusal (Profile const& p, bool splitMode, qint64 rxDial, qint64 xit,
                               qint64 txNominal, int txAudio, qint64 tolerance = 0,
-                              bool rigModeControlled = false)
+                              bool rigModeControlled = false, bool freeSplit = false)
     {
       if (!engaged (p, rxDial)) return {};
+      if (freeSplit)
+        {
+          // revisione 11/12: con lo split acceso (Rig o Fake It) il programma manderebbe comunque un dial TX
+          // (RX + XIT, senza la coppia): con Fake It e una radio CAT la TX andrebbe sulla media frequenza di
+          // discesa (es. 432,540 invece di 432,040), fuori trasponder, e col Rig il VFO B regolato a mano verrebbe
+          // sovrascritto. In split libero lo split va spento (con la radio «None» lo e' sempre)
+          if (splitMode)
+            return QStringLiteral ("split libero con lo Split operation acceso: serve Split operation \"None\" in Impostazioni > Radio");
+          // con l'invertente la salita va in LSB: se il programma mette USB sulla radio (Modo via CAT) i toni
+          // arriverebbero capovolti anche in split libero
+          if (p.kind == Kind::Inverting && rigModeControlled)
+            return QStringLiteral ("trasponder invertente: serve Modo \"Nessuno\" in Impostazioni > Radio e la salita in LSB");
+          auto const up = uplink (p, rxDial, txAudio);
+          if (!uplinkInRange (p, up))
+            return QStringLiteral ("la salita %1 Hz e' fuori dal trasponder (%2-%3 Hz)")
+              .arg (up).arg (p.txLow).arg (p.txHigh);
+          return {};
+        }
       if (!splitMode) return QStringLiteral ("manca lo Split operation (Rig o Fake It) in Impostazioni > Radio");
       // rigModeControlled: Impostazioni > Radio > Modo USB o Data/Pkt; Hamlib lo mette anche sul
       // VFO di TX dello split, cosi' la salita del trasponder invertente andrebbe in USB (toni capovolti)
@@ -122,6 +146,57 @@ namespace nbm
                  Kind::Offset, 1908000LL, -68000LL, 1905000LL, 1912000LL,
                  1810000LL, 2000000LL, QString {}});
       return v;
+    }
+
+    // frequenze del QSO per il log (ADIF FREQ/BAND = salita, FREQ_RX/BAND_RX = discesa, SAT_NAME)
+    struct LogFrequencies
+    {
+      qint64 freq {0};      // FREQ: dove ho trasmesso (salita per i satelliti)
+      qint64 freqRx {0};    // FREQ_RX: dove ho ricevuto; 0 = QSO normale (niente campi satellite)
+      QString satName;      // SAT_NAME; vuoto = niente PROP_MODE SAT (split 160 m)
+    };
+
+    // IC8TEM-Claude (11/12, voce 300, IT9FTP: «il programma vede la frequenza dell rtx a 432 e quindi mi manda a
+    // log un collegamento a 70cm piuttosto che a 13cm dei 2400»). Prima i campi satellite c'erano solo con la
+    // coppia di Strumenti › Crossband attiva (e lo split acceso): con la coppia spenta un QSO sul dial di
+    // discesa QO-100 (10489,500-10490,000) andava nel log come 3cm senza salita ne' SAT, e uno sul dial di
+    // salita (2400,000-2400,500, offset TX del transverter) come 13cm senza discesa. Quei due tratti esistono
+    // solo via QO-100 (il 13cm terrestre a banda stretta e' a 2320), quindi la coppia si ricava da sola.
+    // engagedProfile: la coppia attiva (nullptr se spenta o fuori finestra); audio = audio TX (si ascolta
+    // dove si trasmette, come nel log di sempre).
+    inline LogFrequencies logFrequencies (Profile const * engagedProfile, qint64 rxDial, int audio)
+    {
+      LogFrequencies r;
+      r.freq = rxDial + audio;
+      if (rxDial <= 0) return r;
+      if (engagedProfile)
+        {
+          auto const up = uplink (*engagedProfile, rxDial, audio);
+          if (up > 0)
+            {
+              r.freqRx = r.freq;
+              r.freq = up;
+              r.satName = engagedProfile->satName;
+            }
+          return r;
+        }
+      for (auto const& q : builtIn ())
+        {
+          if (q.id != QLatin1String {"qo100-ft8"}) continue;
+          if (engaged (q, rxDial))                                  // dial sulla discesa (RX)
+            {
+              r.freqRx = r.freq;
+              r.freq = uplink (q, rxDial, audio);
+              r.satName = q.satName;
+            }
+          else if (rxDial >= q.txLow && rxDial <= q.txHigh)         // dial sulla salita (TX)
+            {
+              r.freqRx = r.freq - q.value;                          // non invertente: discesa = salita - valore
+              r.satName = q.satName;
+            }
+          break;
+        }
+      return r;
     }
 
     // coppia personale: finestra RX di +-250 kHz attorno al dial scelto

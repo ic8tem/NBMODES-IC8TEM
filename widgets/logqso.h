@@ -68,6 +68,7 @@ private:
   // riempimento automatico di un QSO crossband: rimessi alla chiusura, cosi' i QSO normali
   // successivi (e le impostazioni salvate) non ereditano SAT/QO-100/FREQ_RX
   bool m_xbFilled {false};
+  void restoreCrossbandFields ();   // voce 300 (revisione 11/12)
   int m_xbProp {-1};
   int m_xbSat {-1};
   QString m_xbFreqRxText;

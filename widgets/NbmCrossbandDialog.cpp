@@ -12,6 +12,7 @@
 #include <QDialogButtonBox>
 #include <QPushButton>
 #include <QSignalBlocker>
+#include <QCheckBox>
 
 // IC8TEM-Claude (5/12, B2): impostazioni della coppia crossband
 
@@ -28,6 +29,7 @@ namespace
   QString const kTxLow {"NBM/Crossband/CustomTxLowHz"};
   QString const kTxHigh {"NBM/Crossband/CustomTxHighHz"};
   QString const kSat {"NBM/Crossband/CustomSatName"};
+  QString const kFree {"NBM/Crossband/FreeSplit"};   // voce 300: split libero
 
   Profile customFrom (QSettings * s)
   {
@@ -40,9 +42,10 @@ namespace
   QString mhz (qint64 hz) { return QString::number (hz / 1e6, 'f', 6); }
 }
 
-bool nbmCrossbandLoad (QSettings * settings, Profile * profile, qint64 * rxCorrectionHz)
+bool nbmCrossbandLoad (QSettings * settings, Profile * profile, qint64 * rxCorrectionHz, bool * freeSplit)
 {
   if (!settings) return false;
+  if (freeSplit) *freeSplit = settings->value (kFree, false).toBool ();
   auto const id = settings->value (kProfile).toString ();
   if (id.isEmpty ()) return false;
   if (rxCorrectionHz) *rxCorrectionHz = settings->value (kRxCorr + '/' + id, 0).toLongLong ();
@@ -81,6 +84,14 @@ NbmCrossbandDialog::NbmCrossbandDialog (QSettings * settings, QWidget * parent)
   rxCorr_->setToolTip (tr ("Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. "
                            "The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should."));
   form->addRow (tr ("RX correction (LNB drift):"), rxCorr_);
+  // IC8TEM-Claude (11/12, voce 300, IT9FTP: «l'rtx sia visto solo come porta COM cui mandare il segnale di
+  // trasmissione e la qrg quella corretta dello split o del transponder»)
+  freeSplit_ = new QCheckBox {tr ("Free split: the rig is used only for PTT"), this};
+  freeSplit_->setToolTip (tr ("The program sends no TX frequency to the rig: choose Settings › Radio › "
+                              "Rig “None” with PTT DTR or RTS on the rig's COM port (or VOX), Split operation “None”, and tune the rig by hand. "
+                              "The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, "
+                              "TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter)."));
+  form->addRow (QString {}, freeSplit_);
   lay->addLayout (form);
 
   custom_ = new QGroupBox {tr ("Custom pair"), this};
@@ -144,11 +155,13 @@ NbmCrossbandDialog::NbmCrossbandDialog (QSettings * settings, QWidget * parent)
   txLow_->setValue (c.txLow / 1e6);
   txHigh_->setValue (c.txHigh / 1e6);
   satName_->setText (c.satName);
+  freeSplit_->setChecked (settings_->value (kFree, false).toBool ());
 
   for (auto * w : {profile_, kind_})
     connect (w, QOverload<int>::of (&QComboBox::currentIndexChanged), this, &NbmCrossbandDialog::refresh);
   for (auto * w : {rxDial_, value_, txLow_, txHigh_})
     connect (w, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, &NbmCrossbandDialog::refresh);
+  connect (freeSplit_, &QCheckBox::toggled, this, &NbmCrossbandDialog::refresh);
   connect (rxCorr_, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int v) {
       if (!corrId_.isEmpty ()) corr_[corrId_] = v;
     });
@@ -181,6 +194,7 @@ void NbmCrossbandDialog::refresh ()
       rxCorr_->setValue (corr_.value (id, 0));
     }
   rxCorr_->setEnabled (on);
+  freeSplit_->setEnabled (on);
   custom_->setEnabled (id == QLatin1String {"custom"});
   // coppia personale incompleta: OK la spegnerebbe senza dirlo, quindi non si puo' confermare
   bool const valid = !on || (p.rxDial > 0 && p.value != 0);
@@ -204,14 +218,24 @@ void NbmCrossbandDialog::refresh ()
                                     : tr ("non-inverting"));
   if (tx <= 0 || !nbm::crossband::uplinkInRange (p, tx))
     text += QLatin1Char {'\n'} + tr ("Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.");
-  text += QLatin1String {"\n\n"}
-    + tr ("Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, "
-          "TX is never automatic and is refused if the rig is not on the computed TX frequency. "
-          "With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › "
-          "Station Information: the RX offset on the downlink band and the TX offset on the uplink band. "
-          "The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. "
-          "The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before "
-          "and new-band alerts use the uplink band.");
+  if (freeSplit_->isChecked ())
+    text += QLatin1String {"\n\n"}
+      + tr ("Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig's COM port "
+            "(or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits "
+            "on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, "
+            "e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” "
+            "puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; "
+            "transmission is refused only if the uplink falls outside the transponder.")
+        .arg (mhz (nbm::crossband::txDial (p, p.rxDial, 0)), mhz (p.rxDial));
+  else
+    text += QLatin1String {"\n\n"}
+      + tr ("Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, "
+            "TX is never automatic and is refused if the rig is not on the computed TX frequency. "
+            "With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › "
+            "Station Information: the RX offset on the downlink band and the TX offset on the uplink band. "
+            "The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. "
+            "The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before "
+            "and new-band alerts use the uplink band.");
   if (p.kind == Kind::Inverting)
     text += QLatin1String {"\n\n"}
       + tr ("Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” "
@@ -230,4 +254,5 @@ void NbmCrossbandDialog::save ()
   settings_->setValue (kTxLow, qRound64 (txLow_->value () * 1e6));
   settings_->setValue (kTxHigh, qRound64 (txHigh_->value () * 1e6));
   settings_->setValue (kSat, satName_->text ().trimmed ().toUpper ());
+  settings_->setValue (kFree, freeSplit_->isChecked ());
 }

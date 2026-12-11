@@ -2080,9 +2080,12 @@ private:
   QString m_nbmXbandLastRefusal;             // per non ripetere lo stesso avviso...
   qint64 m_nbmXbandLastRefusalMs {0};        // ...entro pochi secondi
   bool m_nbmXbandWasEngaged {false};         // per riapplicare correzione e TX quando si entra/esce
+  bool m_nbmXbandFree {false};               // voce 300 (IT9FTP): split libero, la radio solo per il PTT
   qint64 m_nbmDopplerRx {0}, m_nbmDopplerTx {0};   // correzioni Doppler (Astro) senza quella della coppia
   void nbmCrossbandReload (bool fromDialog, bool goToRx = false);   // rilegge NBM/Crossband/... e riapplica
   bool nbmCrossbandEngaged () const;         // coppia scelta e dial RX nella sua finestra
+  bool nbmCrossbandRigModeControlled () const;
+  void nbmSatBandAlias ();   // voce 300: alias di banda per gia' lavorati (QO-100 -> 13cm)   // voce 300: il modo va davvero alla radio?
   QString nbmCrossbandRefusal (qint64 tolerance = 0) const;   // "" = la TX puo' partire
   bool nbmCrossbandTxOk (bool starting);     // false = TX rifiutata (registro + avviso)
   // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione (widgets/mainwindow_station.cpp, sola lettura)
