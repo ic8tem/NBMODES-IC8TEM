@@ -1161,3 +1161,10 @@ target_include_directories (test_nbm_q65_eme PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_q65_eme Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_q65_eme COMMAND test_nbm_q65_eme)
 set_tests_properties (test_nbm_q65_eme PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (11/12, voce 192): DT sospetto in EME, Q65 e JT65
+add_executable (test_nbm_eme_dt test_nbm_eme_dt.cpp)
+target_include_directories (test_nbm_eme_dt PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_eme_dt Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_eme_dt COMMAND test_nbm_eme_dt)
+set_tests_properties (test_nbm_eme_dt PROPERTIES TIMEOUT 30)

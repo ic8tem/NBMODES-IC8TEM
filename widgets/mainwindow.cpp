@@ -112,6 +112,7 @@
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
+#include "widgets/NbmEmeDt.hpp"     // IC8TEM-Claude (11/12, voce 192): DT sospetto in EME
 #include "widgets/NbmQ65Eme.hpp"     // IC8TEM-Claude (10/12, voce 190, Q65 EME: RRR e Tx fino al 73)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
 #include "qt_helpers.hpp"
@@ -2324,6 +2325,26 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     }
     QTimer::singleShot (0, this, &MainWindow::nbmApplyGpuWaterfall);
+
+    // IC8TEM-Claude (11/12, voce 192): solo per le prove a vista (NBM_TEST_GUI + NBM_EMEDT_DEMO): righe Q65 e JT65
+    // finte, una per tipo, per vedere il «DT?» sulle decodifiche aiutate con DT lontano dai 2,5 s dell'EME
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_EMEDT_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+          ui->decodedTextBrowser->new_period ();
+          for (auto const * l : {"1200 -24  2.6 1000 :  CQ K1JT FN20                q3",      // EME vero: niente
+                                 "1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3",      // aiutata, DT 0,3: DT?
+                                 "1200 -23  0.2 1000 :  CQ W3SZ FN20                q0",      // senza aiuti: niente
+                                 "1200 -27 -0.4  950 #  CQ DL7APA JO62              d5"})     // JT65 Deep Search: DT?
+            {
+              DecodedText const d {QString::fromLatin1 (l)};
+              ui->decodedTextBrowser->displayDecodedText (d, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook,
+                                                          band, m_config.ppfx ());
+              LOG_INFO ("Demo DT EME riga: " << ui->decodedTextBrowser->document ()->lastBlock ().text ().toStdString ());
+            }
+          LOG_INFO ("Demo DT EME: " << (nbm::emedt::active (m_mode, m_config.enable_VHF_features (), m_config.decode_at_52s ())
+                                         ? "attivo" : "spento"));
+        });
 
     // IC8TEM-Claude (9/12, voce 34): solo per le prove a vista (NBM_TEST_GUI + NBM_DXCC_DEMO): righe finte in
     // Attivita' di banda e notifica del desktop per i DXCC nuovi (regole accese solo in memoria, per la prova)
@@ -19760,11 +19781,14 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};
+    // IC8TEM-Claude (11/12, voce 192, revisione): la riga accorciata perde le sigle a/d del JT65, il «DT?» guarda
+    // quella intera
+    QString const fullJtLine {QString::fromUtf8 (line_read.constData ())};
     displayed = ui->decodedTextBrowser->displayDecodedText (
       decodedtextJT, m_config.my_callsign (), m_mode, m_config.DXCC (),
       m_logBook, m_currentBandPeriod, m_config.ppfx (),
       nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
-      haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
+      haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification, &fullJtLine);
   } else {
     if (ui->actionHide_AP_info->isVisible() && ui->actionHide_AP_info->isChecked()) {
       // Hide FT8 AP information
