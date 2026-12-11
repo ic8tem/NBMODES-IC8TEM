@@ -29590,6 +29590,86 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Station check…</source>
         <translation>Controllo della stazione…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Controllo che legge soltanto: porte COM, schede audio, altri programmi radio, orologio di Windows, UDP verso il log, e cosa è cambiato da una sessione che funzionava</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>TX bloccata: l&apos;istanza «%1» del gruppo di blocco «%2» sta trasmettendo. La TX parte quando finisce, se è ancora in tempo, altrimenti nel prossimo periodo di TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>TX fermata: un&apos;altra istanza del gruppo di blocco «%1» ha preso il turno mentre questa era bloccata.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Blocco della TX fra istanze</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Per due o più istanze di NBMODES (avviate con --rig-name) che condividono un&apos;antenna, un amplificatore o una banda: un&apos;istanza non comincia mai a trasmettere mentre un&apos;altra istanza dello stesso gruppo di blocco sta trasmettendo. Accendilo in ogni istanza che deve partecipare. Se un&apos;istanza si chiude male il blocco si libera subito; se si blocca, dopo %1 s. Solo su questo PC, niente rete.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blocca la TX se un&apos;altra istanza sta trasmettendo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Si bloccano a vicenda solo le istanze con lo stesso gruppo (maiuscole e spazi ai lati non contano)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Gruppo di blocco:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Adesso: il blocco non è disponibile su questo PC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Adesso: nessuna istanza del gruppo «%1» sta trasmettendo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Adesso: questa istanza sta trasmettendo (gruppo «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Adesso: «%1» sta trasmettendo (gruppo «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Blocco della TX fra istanze…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Le istanze di NBMODES dello stesso gruppo di blocco non trasmettono mai insieme</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Attenzione: il blocco della TX fra istanze non è disponibile su questo PC: questa istanza non controlla le altre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>TX in attesa: è il turno dell&apos;istanza %1 del gruppo di blocco «%2», questa ha trasmesso per ultima.</translation>
+    </message>
 </context>
 <context>
     <name>NbmAddressCheck</name>

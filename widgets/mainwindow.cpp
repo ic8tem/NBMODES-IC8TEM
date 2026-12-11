@@ -2509,6 +2509,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       nbmApplyLogFilter ();
     }
     nbmStationCheckSetup ();   // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione
+    nbmTxLockSetup ();         // IC8TEM-Claude (10/12, voce 212): Strumenti › Blocco della TX fra istanze
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
@@ -2582,6 +2583,7 @@ void MainWindow::on_the_minute ()
 //--------------------------------------------------- MainWindow destructor
 MainWindow::~MainWindow()
 {
+  nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
   m_footswitch.disconnect (this);
   m_footswitch.stop ();
   m_config.set_frequency_activity_provider ({});
@@ -5760,6 +5762,13 @@ void MainWindow::startPendingRigTune ()
       cancelRigTune ();
       return;
     }
+  // IC8TEM-Claude (11/12, revisione voce 212): l'accordatore interno della radio trasmette (portante): non parte se
+  // un'altra istanza del gruppo di blocco sta trasmettendo
+  if (!nbmTxLockOk ())
+    {
+      cancelRigTune ();
+      return;
+    }
   m_pendingRigTune = false;
   m_config.transceiver_tune (false);
   QScopedValueRollback<bool> blockTuneSlot {blocked, true};
@@ -5946,6 +5955,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
     m_qsymonitorWidget.reset ();
   }
   m_guiTimer.stop ();
+  nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): il gruppo di blocco non resta preso
   m_prefixes.reset ();
   m_shortcuts.reset ();
   m_mouseCmnds.reset ();
@@ -9322,6 +9332,7 @@ bool MainWindow::nbmTxTooLate (double fTR) const
 void MainWindow::guiUpdate()
 {
   if (jttyDrainInProgress()) return;
+  nbmTxLockTick ();   // IC8TEM-Claude (10/12, voce 212): battito del blocco TX fra istanze (niente se spento)
   static char message[38];
   static char msgsent[38];
   double txDuration;
@@ -9469,7 +9480,8 @@ void MainWindow::guiUpdate()
     static bool const nbmTestNoTx = QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX");
     if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
-       && nbmCrossbandTxOk (true)) {   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
+       && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
+       && nbmTxLockOk ()) {         // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
@@ -10489,6 +10501,9 @@ bool MainWindow::startTx2()
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
   // anche qui niente TX con la coppia crossband se la radio non e' sul dial TX calcolato
   if (g_iptt == 0 && m_nbmXbandOn && !nbmCrossbandTxOk (true)) return false;
+  // IC8TEM-Claude (11/12, revisione voce 212): stesso avvio diretto (JTTY, PTT a VOX): anche il blocco della TX fra
+  // istanze, che altrimenti si controlla solo in guiUpdate
+  if (g_iptt == 0 && !nbmTxLockOk ()) return false;
   if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
@@ -10817,6 +10832,7 @@ void MainWindow::stopTx2()
     on_stopTxButton_clicked ();
     m_nTx73 = 0;
   }
+  nbmTxLockTick ();   // IC8TEM-Claude (10/12, voce 212): PTT abbassato, il gruppo di blocco si libera
   processBeaconActions (m_beaconTxController.txStopped (beaconTxPlanId));
   if (m_beaconTxController.tuneKind () != BeaconTx::TuneKind::None)
     {
