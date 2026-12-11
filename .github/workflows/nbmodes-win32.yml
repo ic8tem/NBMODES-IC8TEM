@@ -212,6 +212,8 @@ jobs:
           for d in usr/$MXE_TARGET/bin/libboost_*.dll; do
             if "usr/bin/$MXE_TARGET-objdump" -p "$d" | grep -qi 'api-ms-win-core-synch-l1-2-0'; then
               echo "::error::$d importa api-ms-win-core-synch-l1-2-0 (Windows 8+)"; bad=1
+              # quali funzioni: serve a capire da dove arrivano (Boost.Atomic, filesystem, ...)
+              "usr/bin/$MXE_TARGET-objdump" -p "$d" | awk '/DLL Name:/{on = (tolower($0) ~ /api-ms-win-core-synch/)} on' | head -12
             fi
           done
           exit $bad
