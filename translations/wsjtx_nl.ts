@@ -22739,20 +22739,23 @@ Choose Retry after closing the other instance.</source>
         <translation>nieuw</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">nooit gewerkt</translation>
+        <translation>nooit gewerkt</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">nieuw op %1</translation>
+        <translation>nieuw op %1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">niet gevonden in cty.dat</translation>
+        <translation>niet gevonden in cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22767,20 +22770,24 @@ Choose Retry after closing the other instance.</source>
         <translation>Locator</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">Afstand, azimut</translation>
+        <translation>Afstand, azimut</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(vanaf het DXCC-centrum)</translation>
+        <translation>(vanaf het DXCC-centrum)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">QSO&apos;s in het log</translation>
+        <translation>QSO's in het log</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">Laatste QSO</translation>
+        <translation>Laatste QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22791,8 +22798,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Modi</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">Naam (log)</translation>
+        <translation>Naam (log)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22803,8 +22811,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Adres</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">E-mail</translation>
+        <translation>E-mail</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22865,6 +22874,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>Toegang intrekken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Niet gevonden op %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23039,28 +23068,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">onbekend DXCC</translation>
+        <translation>onbekend DXCC</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: nooit gewerkt (ATNO)</translation>
+        <translation>%1: nooit gewerkt (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: nieuw op %2 (gewerkt op %3, bevestigd op LoTW)</translation>
+        <translation>%1: nieuw op %2 (gewerkt op %3, bevestigd op LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: nieuw op %2 (gewerkt op %3, niet bevestigd)</translation>
+        <translation>%1: nieuw op %2 (gewerkt op %3, niet bevestigd)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: bevestigd op LoTW op %2</translation>
+        <translation>%1: bevestigd op LoTW op %2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: gewerkt op %2, niet bevestigd</translation>
+        <translation>%1: gewerkt op %2, niet bevestigd</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

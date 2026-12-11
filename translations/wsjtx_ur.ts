@@ -22739,20 +22739,23 @@ Choose Retry after closing the other instance.</source>
         <translation>نیا</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">کبھی رابطہ نہیں</translation>
+        <translation>کبھی رابطہ نہیں</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">%1 پر نیا</translation>
+        <translation>%1 پر نیا</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">cty.dat میں نہیں ملا</translation>
+        <translation>cty.dat میں نہیں ملا</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22767,20 +22770,24 @@ Choose Retry after closing the other instance.</source>
         <translation>لوکیٹر</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">فاصلہ، ازیمتھ</translation>
+        <translation>فاصلہ، ازیمتھ</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(DXCC کے مرکز سے)</translation>
+        <translation>(DXCC کے مرکز سے)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">لاگ میں QSOs</translation>
+        <translation>لاگ میں QSOs</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">آخری QSO</translation>
+        <translation>آخری QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22791,8 +22798,9 @@ Choose Retry after closing the other instance.</source>
         <translation>موڈز</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">نام (لاگ)</translation>
+        <translation>نام (لاگ)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22803,8 +22811,9 @@ Choose Retry after closing the other instance.</source>
         <translation>پتہ</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">ای میل</translation>
+        <translation>ای میل</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22865,6 +22874,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>رسائی ہٹائیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>%1 پر نہیں ملا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23039,28 +23068,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">نامعلوم DXCC</translation>
+        <translation>نامعلوم DXCC</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: کبھی رابطہ نہیں (ATNO)</translation>
+        <translation>%1: کبھی رابطہ نہیں (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: %2 پر نیا (%3 پر رابطہ ہوا، LoTW پر تصدیق شدہ)</translation>
+        <translation>%1: %2 پر نیا (%3 پر رابطہ ہوا، LoTW پر تصدیق شدہ)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: %2 پر نیا (%3 پر رابطہ ہوا، تصدیق نہیں)</translation>
+        <translation>%1: %2 پر نیا (%3 پر رابطہ ہوا، تصدیق نہیں)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: %2 کو LoTW پر تصدیق شدہ</translation>
+        <translation>%1: %2 کو LoTW پر تصدیق شدہ</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: %2 پر رابطہ ہوا، تصدیق نہیں</translation>
+        <translation>%1: %2 پر رابطہ ہوا، تصدیق نہیں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

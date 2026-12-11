@@ -22737,20 +22737,23 @@ Choose Retry after closing the other instance.</source>
         <translation>ใหม่</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">ไม่เคยติดต่อ</translation>
+        <translation>ไม่เคยติดต่อ</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">ใหม่บน %1</translation>
+        <translation>ใหม่บน %1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">ไม่พบใน cty.dat</translation>
+        <translation>ไม่พบใน cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22765,20 +22768,24 @@ Choose Retry after closing the other instance.</source>
         <translation>ตัวระบุตำแหน่ง</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">ระยะทาง, แอซิมุท</translation>
+        <translation>ระยะทาง, แอซิมุท</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(จากศูนย์กลาง DXCC)</translation>
+        <translation>(จากศูนย์กลาง DXCC)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">QSO ในบันทึก</translation>
+        <translation>QSO ในบันทึก</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">QSO ล่าสุด</translation>
+        <translation>QSO ล่าสุด</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22789,8 +22796,9 @@ Choose Retry after closing the other instance.</source>
         <translation>โหมด</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">ชื่อ (บันทึก)</translation>
+        <translation>ชื่อ (บันทึก)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22801,8 +22809,9 @@ Choose Retry after closing the other instance.</source>
         <translation>ที่อยู่</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">อีเมล</translation>
+        <translation>อีเมล</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22863,6 +22872,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>ลบสิทธิ์เข้าถึง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>ไม่พบใน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23037,28 +23066,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">DXCC ที่ไม่รู้จัก</translation>
+        <translation>DXCC ที่ไม่รู้จัก</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: ไม่เคยติดต่อ (ATNO)</translation>
+        <translation>%1: ไม่เคยติดต่อ (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: ใหม่บน %2 (ติดต่อเมื่อ %3, ยืนยันบน LoTW)</translation>
+        <translation>%1: ใหม่บน %2 (ติดต่อเมื่อ %3, ยืนยันบน LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: ใหม่บน %2 (ติดต่อเมื่อ %3, ยังไม่ยืนยัน)</translation>
+        <translation>%1: ใหม่บน %2 (ติดต่อเมื่อ %3, ยังไม่ยืนยัน)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: ยืนยันบน LoTW เมื่อ %2</translation>
+        <translation>%1: ยืนยันบน LoTW เมื่อ %2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: ติดต่อเมื่อ %2, ยังไม่ยืนยัน</translation>
+        <translation>%1: ติดต่อเมื่อ %2, ยังไม่ยืนยัน</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

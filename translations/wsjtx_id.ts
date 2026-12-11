@@ -22737,20 +22737,23 @@ Choose Retry after closing the other instance.</source>
         <translation>baru</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">belum pernah dikontak</translation>
+        <translation>belum pernah dikontak</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">baru di %1</translation>
+        <translation>baru di %1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">tidak ditemukan di cty.dat</translation>
+        <translation>tidak ditemukan di cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22765,20 +22768,24 @@ Choose Retry after closing the other instance.</source>
         <translation>Lokator</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">Jarak, azimut</translation>
+        <translation>Jarak, azimut</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(dari pusat DXCC)</translation>
+        <translation>(dari pusat DXCC)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">QSO di log</translation>
+        <translation>QSO di log</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">QSO terakhir</translation>
+        <translation>QSO terakhir</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22789,8 +22796,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Mode</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">Nama (log)</translation>
+        <translation>Nama (log)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22801,8 +22809,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Alamat</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">E-mail</translation>
+        <translation>E-mail</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22863,6 +22872,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>Hapus akses</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Tidak ditemukan di %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23037,28 +23066,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">DXCC tidak dikenal</translation>
+        <translation>DXCC tidak dikenal</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: belum pernah dikontak (ATNO)</translation>
+        <translation>%1: belum pernah dikontak (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: baru di %2 (dikontak di %3, dikonfirmasi di LoTW)</translation>
+        <translation>%1: baru di %2 (dikontak di %3, dikonfirmasi di LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: baru di %2 (dikontak di %3, belum dikonfirmasi)</translation>
+        <translation>%1: baru di %2 (dikontak di %3, belum dikonfirmasi)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: dikonfirmasi di LoTW pada %2</translation>
+        <translation>%1: dikonfirmasi di LoTW pada %2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: dikontak pada %2, belum dikonfirmasi</translation>
+        <translation>%1: dikontak pada %2, belum dikonfirmasi</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

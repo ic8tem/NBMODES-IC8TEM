@@ -22739,20 +22739,23 @@ Choose Retry after closing the other instance.</source>
         <translation>नया</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">कभी संपर्क नहीं हुआ</translation>
+        <translation>कभी संपर्क नहीं हुआ</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">%1 पर नया</translation>
+        <translation>%1 पर नया</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">cty.dat में नहीं मिला</translation>
+        <translation>cty.dat में नहीं मिला</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22767,20 +22770,24 @@ Choose Retry after closing the other instance.</source>
         <translation>लोकेटर</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">दूरी, दिगंश</translation>
+        <translation>दूरी, दिगंश</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(DXCC केंद्र से)</translation>
+        <translation>(DXCC केंद्र से)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">लॉग में QSO</translation>
+        <translation>लॉग में QSO</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">अंतिम QSO</translation>
+        <translation>अंतिम QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22791,8 +22798,9 @@ Choose Retry after closing the other instance.</source>
         <translation>मोड</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">नाम (लॉग)</translation>
+        <translation>नाम (लॉग)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22803,8 +22811,9 @@ Choose Retry after closing the other instance.</source>
         <translation>पता</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">ई-मेल</translation>
+        <translation>ई-मेल</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22865,6 +22874,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>पहुँच हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>%1 पर नहीं मिला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23039,28 +23068,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">अज्ञात DXCC</translation>
+        <translation>अज्ञात DXCC</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: कभी संपर्क नहीं हुआ (ATNO)</translation>
+        <translation>%1: कभी संपर्क नहीं हुआ (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: %2 पर नया (%3 को संपर्क हुआ, LoTW पर पुष्ट)</translation>
+        <translation>%1: %2 पर नया (%3 को संपर्क हुआ, LoTW पर पुष्ट)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: %2 पर नया (%3 को संपर्क हुआ, पुष्ट नहीं)</translation>
+        <translation>%1: %2 पर नया (%3 को संपर्क हुआ, पुष्ट नहीं)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: %2 को LoTW पर पुष्ट</translation>
+        <translation>%1: %2 को LoTW पर पुष्ट</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: %2 को संपर्क हुआ, पुष्ट नहीं</translation>
+        <translation>%1: %2 को संपर्क हुआ, पुष्ट नहीं</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

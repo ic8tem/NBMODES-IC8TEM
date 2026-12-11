@@ -22741,20 +22741,23 @@ Choose Retry after closing the other instance.</source>
         <translation>nou</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">niciodată lucrat</translation>
+        <translation>niciodată lucrat</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">nou pe %1</translation>
+        <translation>nou pe %1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">negăsit în cty.dat</translation>
+        <translation>negăsit în cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22769,20 +22772,24 @@ Choose Retry after closing the other instance.</source>
         <translation>Locator</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">Distanță, azimut</translation>
+        <translation>Distanță, azimut</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(din centrul DXCC)</translation>
+        <translation>(din centrul DXCC)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">QSO-uri în jurnal</translation>
+        <translation>QSO-uri în jurnal</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">Ultimul QSO</translation>
+        <translation>Ultimul QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22793,8 +22800,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Moduri</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">Nume (jurnal)</translation>
+        <translation>Nume (jurnal)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22805,8 +22813,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Adresă</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">E-mail</translation>
+        <translation>E-mail</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22867,6 +22876,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>Elimină accesul</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Negăsit pe %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23041,28 +23070,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">DXCC necunoscut</translation>
+        <translation>DXCC necunoscut</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: niciodată lucrat (ATNO)</translation>
+        <translation>%1: niciodată lucrat (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: nou pe %2 (lucrat pe %3, confirmat pe LoTW)</translation>
+        <translation>%1: nou pe %2 (lucrat pe %3, confirmat pe LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: nou pe %2 (lucrat pe %3, neconfirmat)</translation>
+        <translation>%1: nou pe %2 (lucrat pe %3, neconfirmat)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: confirmat pe LoTW la %2</translation>
+        <translation>%1: confirmat pe LoTW la %2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: lucrat la %2, neconfirmat</translation>
+        <translation>%1: lucrat la %2, neconfirmat</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

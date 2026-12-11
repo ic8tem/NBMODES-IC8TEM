@@ -5,9 +5,12 @@
 #include "ui_mainwindow.h"
 
 #include <QAction>
+#include <QApplication>
 #include <QMenu>
+#include <QPainter>
 #include <QSettings>
 #include <QTimer>
+#include <QToolTip>
 
 #include "models/Bands.hpp"
 #include "widgets/NbmCallInfo.hpp"
@@ -17,7 +20,7 @@ void MainWindow::nbmCallInfoSetup ()
 {
   auto * act = new QAction {tr ("Callsign info…"), this};
   act->setObjectName (QStringLiteral ("nbmActCallInfo"));
-  act->setToolTip (tr ("DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data"));
+  act->setToolTip (tr ("DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data"));
   connect (act, &QAction::triggered, this, [this] {nbmCallInfoWindow ();});
   // in Vista subito dopo i comandi dello spettro (prima del sottomenu QSY), altrimenti in fondo
   auto const acts = ui->menuView->actions ();
@@ -32,6 +35,53 @@ void MainWindow::nbmCallInfoSetup ()
       if (m_nbmCallInfo && m_nbmCallInfo->isVisible ()) nbmCallInfoSync ();
     });
   t->start ();
+
+  // IC8TEM-Claude (11/12, voce 171 = 136): fumetto con i dati dell'Info nominativo sul Nominativo DX, solo nella
+  // vista compatta (il campo e' prestato alla colonna destra, nel riquadro «nbmG19Dx»: nbmApplyCompactSide). Nelle
+  // viste normale, MSHV e JTDX il campo resta dov'era e il suo fumetto non cambia. Dati QRZ.com/HamQTH solo se la
+  // finestra li ha gia' in memoria: nessuna richiesta di rete in piu'
+  auto * tip = new nbm::CallInfoTip {m_logBook, ui->dxCallEntry,
+    [this] {
+      nbm::CallInfoTip::Station s;
+      auto const * p = ui->dxCallEntry->parentWidget ();
+      s.on = p && p->objectName () == QLatin1String ("nbmG19Dx");
+      if (!s.on) return s;
+      s.call = ui->dxCallEntry->text ();
+      s.grid = ui->dxGridEntry->text ();
+      s.myGrid = m_config.my_grid ();
+      s.band = m_config.bands ()->find (m_operatingFrequency.rx ());
+      s.mode = m_mode;
+      return s;
+    },
+    [this] (QString const& call, nbm::callinfo::Qrz * out) {
+      return m_nbmCallInfo && m_nbmCallInfo->cachedOnline (call, out);
+    }, this,
+    [this] () -> nbm::callinfo::LogCache * {return m_nbmCallInfo ? m_nbmCallInfo->openLogCache () : nullptr;}};
+
+  // prova a vista del fumetto: nominativo finto, fumetto aperto sul campo, immagine della finestra col fumetto
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CALLINFO_TIP_GRAB"))
+    QTimer::singleShot (15000, this, [this, tip] {
+        ui->dxCallEntry->setText ("KJ4KFJ");
+        ui->dxGridEntry->setText ("EN74");
+        auto const text = tip->text ();
+        LOG_INFO ("Prova fumetto Info nominativo: " << (text.isEmpty () ? "nessun fumetto (non e' la compatta)"
+                                                         : "fumetto di " + std::to_string (text.size ()) + " caratteri"));
+        if (text.isEmpty ()) return;
+        auto const at = ui->dxCallEntry->mapToGlobal (ui->dxCallEntry->rect ().center ());
+        QToolTip::showText (at, text, ui->dxCallEntry, {}, 60000);
+        QTimer::singleShot (1500, this, [this] {
+            auto const file = qEnvironmentVariable ("NBM_CALLINFO_TIP_GRAB");
+            QPixmap pm = window ()->grab ();
+            for (auto * w : QApplication::topLevelWidgets ())
+              if (w->isVisible () && w->inherits ("QTipLabel"))
+                {
+                  QPainter p {&pm};
+                  p.drawPixmap (window ()->mapFromGlobal (w->mapToGlobal (QPoint {})), w->grab ());
+                }
+            auto const ok = pm.save (file);
+            LOG_INFO ("Prova fumetto Info nominativo: immagine in " << file.toStdString () << (ok ? "" : " (errore)"));
+          });
+      });
 
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CALLINFO_DEMO"))
     QTimer::singleShot (15000, this, [this] {

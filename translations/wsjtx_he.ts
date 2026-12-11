@@ -22739,20 +22739,23 @@ Choose Retry after closing the other instance.</source>
         <translation>חדש</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">מעולם לא נעבד</translation>
+        <translation>מעולם לא נעבד</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">חדש ב-%1</translation>
+        <translation>חדש ב-%1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">לא נמצא ב-cty.dat</translation>
+        <translation>לא נמצא ב-cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22767,20 +22770,24 @@ Choose Retry after closing the other instance.</source>
         <translation>לוקטור</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">מרחק, אזימוט</translation>
+        <translation>מרחק, אזימוט</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(ממרכז ה-DXCC)</translation>
+        <translation>(ממרכז ה-DXCC)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">QSO ביומן</translation>
+        <translation>QSO ביומן</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">QSO אחרון</translation>
+        <translation>QSO אחרון</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22791,8 +22798,9 @@ Choose Retry after closing the other instance.</source>
         <translation>מצבים</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">שם (יומן)</translation>
+        <translation>שם (יומן)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22803,8 +22811,9 @@ Choose Retry after closing the other instance.</source>
         <translation>כתובת</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">דוא&quot;ל</translation>
+        <translation>דוא"ל</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22865,6 +22874,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>הסר גישה</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>לא נמצא ב-%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23039,28 +23068,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">DXCC לא ידוע</translation>
+        <translation>DXCC לא ידוע</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: מעולם לא נעבד (ATNO)</translation>
+        <translation>%1: מעולם לא נעבד (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: חדש ב-%2 (נעבד ב-%3, אושר ב-LoTW)</translation>
+        <translation>%1: חדש ב-%2 (נעבד ב-%3, אושר ב-LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: חדש ב-%2 (נעבד ב-%3, לא אושר)</translation>
+        <translation>%1: חדש ב-%2 (נעבד ב-%3, לא אושר)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: אושר ב-LoTW ב-%2</translation>
+        <translation>%1: אושר ב-LoTW ב-%2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: נעבד ב-%2, לא אושר</translation>
+        <translation>%1: נעבד ב-%2, לא אושר</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

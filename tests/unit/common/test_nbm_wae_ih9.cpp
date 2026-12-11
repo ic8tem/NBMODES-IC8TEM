@@ -7,6 +7,9 @@
 // inventati: mai il log vero. Niente radio, niente rete.
 #include <QtTest>
 #include <QFile>
+#include <QHelpEvent>
+#include <QLineEdit>
+#include <QToolTip>
 #include <QNetworkAccessManager>
 #include <QSettings>
 #include <QSignalSpy>
@@ -258,6 +261,78 @@ private Q_SLOTS:
     auto const fik = info ("IK0ZZZ", "20m");
     QCOMPARE (fik.entity, QString {"Italy"});
     QVERIFY (!fik.newDxcc);
+  }
+
+  // IC8TEM-Claude (11/12, voce 171 = 136): fumetto del Nominativo DX nella vista compatta, con il LogBook e il
+  // cty.dat veri del giro e il log finto: solo quando il campo e' nella compatta, nuovo in grassetto, gia' lavorato,
+  // locatore assente, calcolo rifatto solo se cambia qualcosa, log liberato, dati in linea solo se gia' in memoria
+  void compactTip ()
+  {
+    QVERIFY (open (false));
+    QLineEdit field;
+    field.setToolTip ("fumetto normale del campo");
+    nbm::CallInfoTip::Station st;
+    st.call = "is0zzz";
+    st.myGrid = "JN70";
+    st.band = "20m";
+    st.mode = "FT8";
+    bool haveOnline = false;
+    nbm::CallInfoTip tip {*logbook_, &field, [&st] {return st;},
+                          [&haveOnline] (QString const& call, nbm::callinfo::Qrz * out) {
+                            if (!haveOnline || call != "IS0ZZZ") return false;
+                            out->call = call;
+                            out->name = "Nome Finto";
+                            out->service = "HamQTH";
+                            return true;
+                          }, nullptr};
+    // vista normale, MSHV o JTDX: niente fumetto nostro e nessun calcolo
+    QVERIFY (tip.text ().isEmpty ());
+    QCOMPARE (tip.computed (), 0);
+    QCOMPARE (tip.cachedRecords (), 0);
+    QHelpEvent off {QEvent::ToolTip, QPoint {5, 5}, QPoint {5, 5}};
+    QCoreApplication::sendEvent (&field, &off);
+    QVERIFY (!QToolTip::text ().contains ("Sardinia"));
+    st.on = true;
+    // Sardegna mai lavorata: nominativo e DXCC in grassetto, senza locatore niente riga «Locator»
+    auto const t = tip.text ();
+    QVERIFY2 (t.contains ("<b>IS0ZZZ</b>"), qPrintable (t));
+    QVERIFY2 (t.contains ("<b>Sardinia (IS) (new on 20m)</b>"), qPrintable (t));
+    QVERIFY (t.contains ("font-size:11pt"));
+    QVERIFY (!t.contains ("Locator"));
+    QVERIFY (!t.contains ("Nome Finto"));
+    QVERIFY (t.contains ("View › Callsign info"));
+    QCOMPARE (tip.computed (), 1);
+    QCOMPARE (tip.cachedRecords (), 2);       // log finto letto una volta
+    QCOMPARE (tip.text (), t);                // niente e' cambiato: stesso testo, nessun calcolo
+    QCOMPARE (tip.computed (), 1);
+    // Qt chiede il fumetto: si mostra il nostro
+    QHelpEvent on {QEvent::ToolTip, QPoint {5, 5}, QPoint {5, 5}};
+    QVERIFY (QCoreApplication::sendEvent (&field, &on));
+    QVERIFY2 (QToolTip::text ().contains ("Sardinia"), qPrintable (QToolTip::text ()));
+    QToolTip::hideText ();
+    // dati HamQTH gia' in memoria nella finestra: entrano nel fumetto (ricalcolato)
+    haveOnline = true;
+    auto const o = tip.text ();
+    QVERIFY (o.contains ("<b>HamQTH</b>"));
+    QVERIFY (o.contains ("Nome Finto"));
+    QCOMPARE (tip.computed (), 2);
+    // IH9BBB gia' lavorato in 40 m, con il locatore: niente grassetto sul nominativo, QSO nel log
+    st.call = "IH9BBB";
+    st.grid = "JM56";
+    st.band = "40m";
+    auto const w = tip.text ();
+    QVERIFY2 (!w.contains ("<b>IH9BBB"), qPrintable (w));
+    QVERIFY (w.contains ("JM56"));
+    QVERIFY (w.contains ("2026-12-02 40m FT8"));
+    QCOMPARE (tip.computed (), 3);
+    // 60 s dopo l'ultimo fumetto il log si libera; il fumetto dopo lo rilegge uguale
+    tip.releaseNow ();
+    QCOMPARE (tip.cachedRecords (), 0);
+    QCOMPARE (tip.text (), w);
+    QCOMPARE (tip.cachedRecords (), 2);
+    // campo vuoto: niente fumetto nostro
+    st.call.clear ();
+    QVERIFY (tip.text ().isEmpty ());
   }
 
   // Ricercati e DXpedition: entita' fra virgolette col nome DXCC o col nome WAE

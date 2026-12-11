@@ -22747,20 +22747,23 @@ Choose Retry after closing the other instance.</source>
         <translation>جديد</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">لم يُعمل معه أبداً</translation>
+        <translation>لم يُعمل معه أبداً</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">جديد على %1</translation>
+        <translation>جديد على %1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">غير موجود في cty.dat</translation>
+        <translation>غير موجود في cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22775,20 +22778,24 @@ Choose Retry after closing the other instance.</source>
         <translation>المحدد</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">المسافة، السمت</translation>
+        <translation>المسافة، السمت</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(من مركز DXCC)</translation>
+        <translation>(من مركز DXCC)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">الاتصالات في السجل</translation>
+        <translation>الاتصالات في السجل</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">آخر QSO</translation>
+        <translation>آخر QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22799,8 +22806,9 @@ Choose Retry after closing the other instance.</source>
         <translation>الأوضاع</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">الاسم (السجل)</translation>
+        <translation>الاسم (السجل)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22811,8 +22819,9 @@ Choose Retry after closing the other instance.</source>
         <translation>العنوان</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">البريد الإلكتروني</translation>
+        <translation>البريد الإلكتروني</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22873,6 +22882,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>إزالة الوصول</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>غير موجود في %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23047,28 +23076,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">DXCC غير معروف</translation>
+        <translation>DXCC غير معروف</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: لم يُعمل معه أبداً (ATNO)</translation>
+        <translation>%1: لم يُعمل معه أبداً (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: جديد على %2 (عُمل معه على %3، مؤكد على LoTW)</translation>
+        <translation>%1: جديد على %2 (عُمل معه على %3، مؤكد على LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: جديد على %2 (عُمل معه على %3، غير مؤكد)</translation>
+        <translation>%1: جديد على %2 (عُمل معه على %3، غير مؤكد)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: مؤكد على LoTW في %2</translation>
+        <translation>%1: مؤكد على LoTW في %2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: عُمل معه في %2، غير مؤكد</translation>
+        <translation>%1: عُمل معه في %2، غير مؤكد</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

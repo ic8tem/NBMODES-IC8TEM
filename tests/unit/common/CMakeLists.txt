@@ -994,9 +994,10 @@ add_test (NAME test_nbm_logbook COMMAND test_nbm_logbook)
 set_tests_properties (test_nbm_logbook PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (9/12, voce 66): Info nominativo, parte pura su log e XML QRZ finti
-add_executable (test_nbm_callinfo test_nbm_callinfo.cpp)
+# IC8TEM-Claude (11/12, voce 171): anche QRZ.com/HamQTH con un QNetworkAccessManager FINTO (nessuna rete)
+add_executable (test_nbm_callinfo test_nbm_callinfo.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCallInfoOnline.cpp)
 target_include_directories (test_nbm_callinfo PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_callinfo Qt5::Test)
+target_link_libraries (test_nbm_callinfo Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_callinfo COMMAND test_nbm_callinfo)
 set_tests_properties (test_nbm_callinfo PROPERTIES TIMEOUT 30)
 
@@ -1129,6 +1130,7 @@ set_tests_properties (test_nbm_clublog_dxcc PROPERTIES
 # entita' WAE spente e accese; log ADIF finto
 add_executable (test_nbm_wae_ih9 test_nbm_wae_ih9.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCallInfo.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCallInfoOnline.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp)
 target_include_directories (test_nbm_wae_ih9 PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wae_ih9 wsjt_qt wsjt_cxx wsjt_fort_common

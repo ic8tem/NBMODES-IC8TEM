@@ -22739,20 +22739,23 @@ Choose Retry after closing the other instance.</source>
         <translation>ny</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">aldri kontaktet</translation>
+        <translation>aldri kontaktet</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">ny på %1</translation>
+        <translation>ny på %1</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">ikke funnet i cty.dat</translation>
+        <translation>ikke funnet i cty.dat</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22767,20 +22770,24 @@ Choose Retry after closing the other instance.</source>
         <translation>Lokator</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">Avstand, asimut</translation>
+        <translation>Avstand, asimut</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(fra DXCC-sentrum)</translation>
+        <translation>(fra DXCC-sentrum)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">QSO-er i loggen</translation>
+        <translation>QSO-er i loggen</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">Siste QSO</translation>
+        <translation>Siste QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22791,8 +22798,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Moduser</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">Navn (logg)</translation>
+        <translation>Navn (logg)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22803,8 +22811,9 @@ Choose Retry after closing the other instance.</source>
         <translation>Adresse</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">E-post</translation>
+        <translation>E-post</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22865,6 +22874,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>Fjern tilgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Ikke funnet på %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23039,28 +23068,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">ukjent DXCC</translation>
+        <translation>ukjent DXCC</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: aldri kontaktet (ATNO)</translation>
+        <translation>%1: aldri kontaktet (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: ny på %2 (kontaktet på %3, bekreftet på LoTW)</translation>
+        <translation>%1: ny på %2 (kontaktet på %3, bekreftet på LoTW)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: ny på %2 (kontaktet på %3, ikke bekreftet)</translation>
+        <translation>%1: ny på %2 (kontaktet på %3, ikke bekreftet)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: bekreftet på LoTW den %2</translation>
+        <translation>%1: bekreftet på LoTW den %2</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: kontaktet %2, ikke bekreftet</translation>
+        <translation>%1: kontaktet %2, ikke bekreftet</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>

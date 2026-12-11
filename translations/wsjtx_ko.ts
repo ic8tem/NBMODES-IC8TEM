@@ -22737,20 +22737,23 @@ Choose Retry after closing the other instance.</source>
         <translation>새</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>never worked</source>
-        <translation type="vanished">교신한 적 없음</translation>
+        <translation>교신한 적 없음</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>new on %1</source>
-        <translation type="vanished">%1에서 새로움</translation>
+        <translation>%1에서 새로움</translation>
     </message>
     <message>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>not found in cty.dat</source>
-        <translation type="vanished">cty.dat에 없음</translation>
+        <translation>cty.dat에 없음</translation>
     </message>
     <message>
         <source>CQ zone</source>
@@ -22765,20 +22768,24 @@ Choose Retry after closing the other instance.</source>
         <translation>로케이터</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Distance, azimuth</source>
-        <translation type="vanished">거리, 방위각</translation>
+        <translation>거리, 방위각</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>(from the DXCC centre)</source>
-        <translation type="vanished">(DXCC 중심에서)</translation>
+        <translation>(DXCC 중심에서)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>QSOs in the log</source>
-        <translation type="vanished">로그의 QSO</translation>
+        <translation>로그의 QSO</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Last QSO</source>
-        <translation type="vanished">마지막 QSO</translation>
+        <translation>마지막 QSO</translation>
     </message>
     <message>
         <source>Bands</source>
@@ -22789,8 +22796,9 @@ Choose Retry after closing the other instance.</source>
         <translation>모드</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name (log)</source>
-        <translation type="vanished">이름 (로그)</translation>
+        <translation>이름 (로그)</translation>
     </message>
     <message>
         <source>Not found on QRZ.com</source>
@@ -22801,8 +22809,9 @@ Choose Retry after closing the other instance.</source>
         <translation>주소</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>E-mail</source>
-        <translation type="vanished">이메일</translation>
+        <translation>이메일</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
@@ -22863,6 +22872,26 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
         <source>Remove access</source>
         <translation>접근 제거</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Continent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>%1에 없음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -23037,28 +23066,34 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
         <source>unknown DXCC</source>
-        <translation type="vanished">알 수 없는 DXCC</translation>
+        <translation>알 수 없는 DXCC</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: 교신한 적 없음 (ATNO)</translation>
+        <translation>%1: 교신한 적 없음 (ATNO)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: %2에서 새로움 (%3에서 교신, LoTW 확인)</translation>
+        <translation>%1: %2에서 새로움 (%3에서 교신, LoTW 확인)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: %2에서 새로움 (%3에서 교신, 미확인)</translation>
+        <translation>%1: %2에서 새로움 (%3에서 교신, 미확인)</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: %2에 LoTW에서 확인됨</translation>
+        <translation>%1: %2에 LoTW에서 확인됨</translation>
     </message>
     <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: %2에 교신, 미확인</translation>
+        <translation>%1: %2에 교신, 미확인</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>
