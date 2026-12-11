@@ -70,6 +70,7 @@
 #include "WSJTXLogging.hpp"
 #include "MultiSettings.hpp"
 #include "widgets/NbmImportPending.hpp"
+#include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -424,6 +425,11 @@ int main(int argc, char *argv[])
         "Show where this instance keeps its settings (.ini), log, data and WAV folders, then exit. "
         "Use it with --rig-name=<name> for another instance.");
       parser.addOption (nbm_view_cfg_option);
+      // IC8TEM-Claude (10/12, voce 153): pacchetto per l'assistenza dalla riga di comando, accanto a --view-cfg
+      QCommandLineOption nbm_support_bundle_option (QStringList {} << "support-bundle",
+        "Create the support package (.zip with the verbose log, the settings without passwords and a system "
+        "description) on the Desktop, then exit. Use it with --rig-name=<name> for another instance.");
+      parser.addOption (nbm_support_bundle_option);
 
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       QCommandLineOption live_audio_test_option (
@@ -723,6 +729,7 @@ int main(int argc, char *argv[])
       if (parser.isSet (nbm_autotest_option)) qputenv ("NBM_AUTOTEST", "1");
       if (parser.isSet (nbm_force_setup_option)) qputenv ("NBM_FORCE_SETUP", "1");   // voce 147: letto da MainWindow
       bool const nbm_view_cfg = parser.isSet (nbm_view_cfg_option);
+      bool const nbm_support_bundle = parser.isSet (nbm_support_bundle_option);   // voce 153
 
       // support for multiple instances running from a single installation
       if (parser.isSet (rig_option) || parser.isSet (test_option) || automated_test)
@@ -745,7 +752,7 @@ int main(int argc, char *argv[])
             }
         }
       // voce 147: --view-cfg legge solo i percorsi, non chiede il nome di una seconda istanza se NBMODES e' gia' aperto
-      else if (!nbm_view_cfg)
+      else if (!nbm_view_cfg && !nbm_support_bundle)   // voce 153: anche il pacchetto per l'assistenza legge soltanto
         {
           // NBMODES-IC8TEM: configurazione unica per istanza. Se NBMODES-IC8TEM e' gia' aperto senza -r,
           // invece di fermarsi propone una seconda istanza (per un'altra radio) con un nome proprio,
@@ -853,6 +860,43 @@ int main(int argc, char *argv[])
 #endif
           process_bootstrap.cancel ();
           return 0;
+        }
+      // IC8TEM-Claude (10/12, voce 153): --support-bundle crea il pacchetto per l'assistenza ed esce. Come --view-cfg si
+      // ferma prima del registro (che all'avvio riordina NBMODES-verbose.log, magari di un'istanza in aria) e del blocco
+      // dell'istanza: legge soltanto e scrive solo lo zip. La lingua viene dal .ini (le traduzioni si caricano piu' avanti).
+      // Prima dello zip mostra l'elenco di cosa contiene; NBM_SUPPORT_BUNDLE_YES=1 (prove) lo crea senza finestre e
+      // NBM_SUPPORT_BUNDLE_DIR=<cartella> sceglie dove (di serie il Desktop).
+      if (nbm_support_bundle)
+        {
+          nbm::support::Inputs in;
+          in.iniPath = QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}.absoluteFilePath (a.applicationName () + ".ini");
+          in.dataDir = QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation);
+          in.homeDir = QDir::homePath ();
+          in.instance = a.applicationName ();
+          in.testMode = QStandardPaths::isTestModeEnabled ();
+          auto language = parser.value (lang_option);
+          if (!parser.isSet (lang_option))
+            {
+              QFile iniFile {in.iniPath};
+              if (iniFile.open (QIODevice::ReadOnly) && iniFile.size () < 8ll * 1024 * 1024)
+                language = nbm::support::iniValue (iniFile.readAll (), QStringLiteral ("Common"), QStringLiteral ("UiLanguage"));
+              if (!L10nLoader::available_languages ().contains (language)) language.clear ();
+            }
+          L10nLoader l10n {&a, locale, language};
+          auto const folder = qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR");
+          bool done = false;
+          if (qEnvironmentVariableIsSet ("NBM_SUPPORT_BUNDLE_YES"))
+            {
+              auto const zipPath = QDir {folder.isEmpty () ? nbm::support::defaultFolder () : folder}
+                                     .filePath (nbm::support::fileName (QDateTime::currentDateTimeUtc ()));
+              QString error;
+              done = nbm::support::create (zipPath, in, nbm::support::plan (in), &error);
+              std::cout << (done ? QDir::toNativeSeparators (zipPath) : error).toLocal8Bit ().constData () << std::endl;
+            }
+          else
+            done = nbm::support::showAndCreate (nullptr, in, folder);
+          process_bootstrap.cancel ();
+          return done ? 0 : 1;
         }
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;
@@ -1172,7 +1216,10 @@ int main(int argc, char *argv[])
                   if (!key.contains (QRegularExpression {"^MultiSettings/[^/]*/"}))
                     {
                       auto const& value = multi_settings.settings ()->value (key);
-                      if (value.canConvert<QVariantList> ())
+                      // IC8TEM-Claude (10/12, voce 153, revisione): niente segreti nel registro (va nel pacchetto per l'assistenza)
+                      if (nbm::support::isSecretKey (key))
+                        strm << key << ": <removed>\n";
+                      else if (value.canConvert<QVariantList> ())
                         {
                           auto const sequence = value.value<QSequentialIterable> ();
                           strm << key << ":\n";

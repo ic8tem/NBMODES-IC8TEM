@@ -1,0 +1,285 @@
+// IC8TEM-Claude (10/12, voce 153): pacchetto per l'assistenza. Filtro dei segreti nel .ini (per nome della chiave e
+// e-mail nei valori), pulizia del registro verboso, elenco dei file (niente ADIF ne' WAV) e zip leggibile:
+// si rilegge lo zip scritto, si controlla il CRC e si cerca ogni segreto finto in ogni file.
+#include <QtTest>
+
+#include <QDir>
+#include <QFile>
+#include <QTemporaryDir>
+
+#include <zlib.h>
+
+#include "widgets/NbmSupportBundle.hpp"
+
+namespace
+{
+  quint32 crc32 (QByteArray const& d)
+  {
+    quint32 c = 0xFFFFFFFFu;
+    for (auto const ch : d)
+      {
+        c ^= quint8 (ch);
+        for (int k = 0; k < 8; ++k) c = (c & 1) ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+      }
+    return c ^ 0xFFFFFFFFu;
+  }
+
+  quint16 get16 (QByteArray const& b, int at) {return quint16 (quint8 (b[at]) | (quint8 (b[at + 1]) << 8));}
+  quint32 get32 (QByteArray const& b, int at) {return quint32 (get16 (b, at)) | (quint32 (get16 (b, at + 2)) << 16);}
+
+  // lettore minimo: directory centrale in fondo, poi ogni file dall'intestazione locale; deflate grezzo -> qUncompress
+  QMap<QString, QByteArray> readZip (QString const& path, QStringList * errors)
+  {
+    QMap<QString, QByteArray> out;
+    QFile f {path};
+    if (!f.open (QIODevice::ReadOnly)) {*errors << "non si apre"; return out;}
+    auto const z = f.readAll ();
+    int const end = z.lastIndexOf (QByteArray::fromHex ("504b0506"));
+    if (end < 0) {*errors << "manca la fine della directory"; return out;}
+    int const count = get16 (z, end + 10);
+    int cd = int (get32 (z, end + 16));
+    for (int i = 0; i < count; ++i)
+      {
+        if (get32 (z, cd) != 0x02014b50u) {*errors << "directory rovinata"; return out;}
+        int const method = get16 (z, cd + 10);
+        quint32 const crc = get32 (z, cd + 16);
+        int const csize = int (get32 (z, cd + 20));
+        int const usize = int (get32 (z, cd + 24));
+        int const nameLen = get16 (z, cd + 28);
+        int const extra = get16 (z, cd + 30);
+        int const comment = get16 (z, cd + 32);
+        int const local = int (get32 (z, cd + 42));
+        auto const name = QString::fromUtf8 (z.mid (cd + 46, nameLen));
+        cd += 46 + nameLen + extra + comment;
+        if (get32 (z, local) != 0x04034b50u) {*errors << name + ": intestazione locale rovinata"; continue;}
+        int const dataAt = local + 30 + get16 (z, local + 26) + get16 (z, local + 28);
+        auto const body = z.mid (dataAt, csize);
+        QByteArray data;
+        if (method == 0) data = body;
+        else if (method == 8)
+          {
+            // deflate grezzo come lo legge Esplora risorse (zlib con finestra -15, senza intestazione)
+            data.resize (usize);
+            z_stream zs {};
+            zs.next_in = reinterpret_cast<Bytef *> (const_cast<char *> (body.constData ()));
+            zs.avail_in = uInt (body.size ());
+            zs.next_out = reinterpret_cast<Bytef *> (data.data ());
+            zs.avail_out = uInt (usize);
+            if (inflateInit2 (&zs, -15) != Z_OK || inflate (&zs, Z_FINISH) != Z_STREAM_END) *errors << name + ": deflate non valido";
+            data.resize (int (zs.total_out));
+            inflateEnd (&zs);
+          }
+        else {*errors << name + ": metodo sconosciuto"; continue;}
+        if (data.size () != usize) *errors << name + ": dimensione sbagliata";
+        if (crc32 (data) != crc) *errors << name + ": CRC sbagliato";
+        out.insert (name, data);
+      }
+    return out;
+  }
+
+  void writeFile (QString const& path, QByteArray const& data, QDateTime const& when = {})
+  {
+    QDir {}.mkpath (QFileInfo {path}.absolutePath ());
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    f.write (data);
+    f.close ();
+    if (when.isValid ())
+      {
+        QVERIFY (f.open (QIODevice::ReadWrite));
+        QVERIFY (f.setFileTime (when, QFileDevice::FileModificationTime));
+      }
+  }
+
+  // segreti finti: nessuno deve comparire nello zip
+  QList<QByteArray> const kSecrets {"Segreto-EQSL-123", "chiave-cloudlog-456", "seme-otp-789", "mario.rossi@esempio.it",
+                                    "pw-qrz-321", "utente-lan-654", "token-finto-987", "pw-nel-log-111", "token-nel-log-222",
+                                    "chiave-url-333", "segreto-wl2-444", "Mario Rossi"};
+}
+
+class TestNbmSupportBundle : public QObject
+{
+  Q_OBJECT
+
+private Q_SLOTS:
+  void secretKeys_data ()
+  {
+    QTest::addColumn<QString> ("key");
+    QTest::addColumn<bool> ("secret");
+    for (auto const k : {"EQSLPasswd", "Configuration\\EQSLPasswd", "CloudLogApiKey", "wl2_secret", "OTPSeed",
+                         "nbmQrzPassword", "IcomLanUser", "IcomLanPassword", "tcp_pass", "wspr_pass", "client_secret",
+                         "Email", "NBM/Cluster/Password", "NBM/KST/Password", "LoTWUser", "ApiToken", "Session",
+                         "MyEmailAddress", "Other%20config\\Configuration\\EQSLPasswd", "QrzLogin", "AuthHeader"})
+      QTest::newRow (k) << QString::fromLatin1 (k) << true;
+    for (auto const k : {"MyCall", "MyGrid", "Pass1", "nbmBandKeys", "SoundInName", "SoundOutName", "Rig", "CATSerialPort",
+                         "PTTMethod", "PTTport", "CATNetworkPort", "SeenSuggestedFrequencyKeys", "Mode", "DialFreq",
+                         "NBM/Cluster/Server", "NBM/Cluster/Call", "AdifLogFile", "UiLanguage", "OTPinterval_x"})
+      QTest::newRow (k) << QString::fromLatin1 (k) << false;
+  }
+
+  void secretKeys ()
+  {
+    QFETCH (QString, key);
+    QFETCH (bool, secret);
+    QCOMPARE (nbm::support::isSecretKey (key), secret);
+  }
+
+  void redactIni ()
+  {
+    QByteArray const ini =
+      "[General]\r\n"
+      "ver=1\r\n"
+      "\r\n"
+      "[Configuration]\r\n"
+      "MyCall=IC8TEM\r\n"
+      "MyGrid=JN70\r\n"
+      "EQSLPasswd=Segreto-EQSL-123\r\n"
+      "EQSLUser=IC8TEM\r\n"
+      "CloudLogApiKey=chiave-cloudlog-456\r\n"
+      "CloudLogApiUrl=https://log.esempio.it/index.php/api?key=chiave-url-333&x=1\r\n"
+      "OTPSeed=seme-otp-789\r\n"
+      "Pass1=1\r\n"
+      "TwoPass=true\r\n"
+      "Note=scrivete a mario.rossi@esempio.it\r\n"
+      "SoundInName=Microfono (USB Audio CODEC)\r\n"
+      "PTTMethod=@Variant(\\0\\0\\0\\x7f\\0\\0\\0\\x1eTransceiverFactory::PTTMethod\\0\\0\\0\\0\\xfPTT_method_CAT\\0)\r\n"
+      "[NBM]\r\n"
+      "Cluster\\PasswordInKeychain=true\r\n"
+      "Qrz\\nbmQrzPassword=pw-qrz-321\r\n"
+      "IcomLanUser=utente-lan-654\r\n"
+      "wl2_secret=segreto-wl2-444\r\n"
+      "Cluster\\Server=dxc.esempio.it:7300\r\n";
+    QStringList removed;
+    auto const out = nbm::support::redactIni (ini, &removed);
+    for (auto const& s : kSecrets) QVERIFY2 (!out.contains (s), s.constData ());
+    QVERIFY (out.contains ("MyCall=IC8TEM\r\n"));
+    QVERIFY (out.contains ("Pass1=1\r\n"));
+    QVERIFY (out.contains ("TwoPass=true\r\n"));                           // vero/falso: nessun segreto
+    QVERIFY (out.contains ("Cluster\\PasswordInKeychain=true\r\n"));
+    QVERIFY (out.contains ("EQSLPasswd=<removed>\r\n"));
+    QVERIFY (out.contains ("CloudLogApiUrl=<removed>\r\n"));                // ?key= nell'indirizzo
+    QVERIFY (out.contains ("Note=<removed>\r\n"));                          // e-mail nel valore
+    QVERIFY (out.contains ("SoundInName=Microfono (USB Audio CODEC)\r\n"));
+    QVERIFY (out.contains ("Cluster\\Server=dxc.esempio.it:7300\r\n"));
+    QVERIFY (out.contains ("[NBM]\r\n"));
+    QCOMPARE (out.count ('\n'), ini.count ('\n'));                         // stesse righe, a capo CRLF conservati
+    QVERIFY (removed.contains ("Configuration/EQSLPasswd"));
+    QVERIFY (removed.contains ("NBM/IcomLanUser"));
+    QVERIFY (nbm::support::redactIni ("[EmeCabrillo]\nName=Mario Rossi\nCity=Napoli\nCategory=SO\n").contains ("Category=SO"));
+    QVERIFY (!nbm::support::redactIni ("[EmeCabrillo]\nName=Mario Rossi\nCity=Napoli\n").contains ("Napoli"));
+    QVERIFY (!nbm::support::redactIni ("[C]\nAngelApi=http://u:segreto@10.0.0.1/x\n").contains ("segreto"));
+    QVERIFY (!nbm::support::isSecretKey ("WideGraph/UserPalette"));
+    QCOMPARE (removed.size (), 9);   // EQSLPasswd, EQSLUser, ApiKey, ApiUrl, OTPSeed, Note, QrzPassword, LanUser, wl2_secret
+    for (auto const& r : removed) for (auto const& s : kSecrets) QVERIFY (!r.toUtf8 ().contains (s));
+    QCOMPARE (nbm::support::iniValue (ini, "Configuration", "PTTMethod"), QString {"PTT_method_CAT"});
+    QCOMPARE (nbm::support::iniValue (ini, "Configuration", "SoundInName"), QString {"Microfono (USB Audio CODEC)"});
+    QCOMPARE (nbm::support::iniValue (ini, "NBM", "MyCall"), QString {});
+  }
+
+  void scrubText ()
+  {
+    QByteArray const log =
+      "[SYSLOG][2026-12-10 21:00:00.000000][INFO] Carico C:\\Users\\Mario Rossi\\AppData\\Local\\NBMODES-IC8TEM\\cty.dat\n"
+      "[SYSLOG][2026-12-10 21:00:01.000000][INFO] ADIF c:/Users/Mario Rossi/Documents/log.adi\n"
+      "[SYSLOG][2026-12-10 21:00:02.000000][INFO] QRZ https://xmldata.qrz.com/xml/?username=IC8TEM;password=pw-nel-log-111\n"
+      "[SYSLOG][2026-12-10 21:00:03.000000][INFO] Authorization: Bearer token-nel-log-222\n"
+      "[SYSLOG][2026-12-10 21:00:04.000000][INFO] invio a mario.rossi@esempio.it\n"
+      "[SYSLOG][2026-12-10 21:00:05.000000][INFO] decoder pass=2 ping 140 ms key=chiave-url-333\n"
+      // revisione: righe dei registri gia' scritti dalle versioni di prima
+      "[SYSLOG][2026-12-10 21:00:07.000000][INFO] OPZIONE Configuration/EQSLPasswd: (assente) -> Segreto-EQSL-123 con spazi\n"
+      "[SYSLOG][2026-12-10 21:00:08.000000][INFO] OPZIONE NBM/IcomLanUser: utente-lan-654 -> altro\n"
+      "[SYSLOG][2026-12-10 21:00:09.000000][INFO] OPZIONE Configuration/MyGrid: JN70 -> JN70AA\n"
+      "++++++++++++++++++++++++++++ Settings ++++++++++++++++++++++++++++\n"
+      "Configuration/CloudLogApiKey: chiave-cloudlog-456\n"
+      "Configuration/MyCall: IC8TEM\n"
+      "NBM/QrzXml/Password:\n"
+      "\tpw-qrz-321\n"
+      "Configuration/OTPSeed: <seme-otp-789\n"
+      "[SYSLOG][2026-12-10 21:00:10.000000][INFO] TOTP: Generating OTP key with seme-otp-789\n"
+      "[SYSLOG][2026-12-10 21:00:11.000000][INFO] Cloudlog http://utente:segreto-wl2-444@192.168.1.5/index.php\n"
+      "[SYSLOG][2026-12-10 21:00:12.000000][INFO] cartella c:\\users\\mario rossi\\desktop e C:\\\\Users\\\\Mario Rossi\\\\x.ini\n"
+      "[SYSLOG][2026-12-10 21:00:06.000000][INFO] MULTI ANSWER ok";
+    auto const out = nbm::support::scrubText (log, "C:/Users/Mario Rossi");
+    for (auto const& s : kSecrets) QVERIFY2 (!out.contains (s), s.constData ());
+    QVERIFY (out.contains ("OPZIONE Configuration/EQSLPasswd: <removed>\n"));
+    QVERIFY (out.contains ("OPZIONE Configuration/MyGrid: JN70 -> JN70AA\n"));
+    QVERIFY (out.contains ("Configuration/MyCall: IC8TEM\n"));
+    QVERIFY (out.contains ("NBM/QrzXml/Password:\n\t<removed>\n"));
+    QVERIFY (out.contains ("cartella %USERPROFILE%\\desktop e %USERPROFILE%\\\\x.ini"));
+    QVERIFY (out.contains ("%USERPROFILE%\\AppData\\Local\\NBMODES-IC8TEM\\cty.dat"));
+    QVERIFY (out.contains ("ADIF %USERPROFILE%/Documents/log.adi"));
+    QVERIFY (out.contains ("decoder pass=2 ping 140 ms"));
+    QVERIFY (out.endsWith ("MULTI ANSWER ok"));
+    QCOMPARE (out.count ('\n'), log.count ('\n'));
+  }
+
+  void zipContents ()
+  {
+    QTemporaryDir tmp;
+    QVERIFY (tmp.isValid ());
+    QDir const d {tmp.path ()};
+    auto const data = d.filePath ("dati");
+    auto const now = QDateTime::currentDateTime ();
+    QByteArray log;
+    for (int i = 0; i < 2000; ++i) log += "[SYSLOG][2026-12-10 21:00:00.000000][INFO] riga " + QByteArray::number (i) + " di prova\n";
+    log += "[SYSLOG][2026-12-10 21:30:00.000000][INFO] invio a mario.rossi@esempio.it password=pw-nel-log-111\n";
+    writeFile (data + "/NBMODES-verbose.log", log);
+    writeFile (data + "/verbose-archive/NBMODES-verbose-2026-12-07.log", "vecchio 7\n", now.addDays (-3));
+    writeFile (data + "/verbose-archive/NBMODES-verbose-2026-12-08.log", "vecchio 8\n", now.addDays (-2));
+    writeFile (data + "/verbose-archive/NBMODES-verbose-2026-12-09.log", "vecchio 9\n", now.addDays (-1));
+    writeFile (data + "/NBMODES-verbose.cfg", "[General]\nkeep_days=1\n");
+    // non devono entrare
+    writeFile (data + "/nbmodes_log.adi", "<call:6>IZ8ABC <eor> Mario Rossi");
+    writeFile (data + "/ALL.TXT", "Mario Rossi");
+    writeFile (data + "/save/120000.wav", "RIFF Mario Rossi");
+    writeFile (data + "/db.sqlite", "Mario Rossi");
+    auto const ini = d.filePath ("istanza.ini");
+    writeFile (ini, "[Configuration]\nMyCall=IC8TEM\nEQSLPasswd=Segreto-EQSL-123\nCloudLogApiKey=chiave-cloudlog-456\n"
+                    "Rig=Icom IC-7300\nCATSerialPort=COM3\nAdifLogFile=C:/Users/Mario Rossi/log.adi\n"
+                    "[MultiSettings]\nCurrentName=Default\n");
+
+    nbm::support::Inputs in;
+    in.dataDir = data;
+    in.iniPath = ini;
+    in.homeDir = "C:/Users/Mario Rossi";
+    in.instance = "NBMODES-IC8TEM - prova";
+    auto items = nbm::support::plan (in);
+    QStringList names;
+    for (auto const& it : items) names << it.name;
+    QCOMPARE (names, (QStringList {"NBMODES-verbose.log", "verbose-archive/NBMODES-verbose-2026-12-09.log",
+                                   "verbose-archive/NBMODES-verbose-2026-12-08.log", "NBMODES-verbose.cfg",
+                                   "settings-without-passwords.ini", "system-info.txt"}));
+    QVERIFY (nbm::support::describe (items).contains ("settings-without-passwords.ini"));
+    items[0].limit = 4096;   // registro troppo grande: solo la coda, da un inizio di riga
+
+    auto const zipPath = d.filePath (nbm::support::fileName (QDateTime {{2026, 12, 10}, {22, 30, 5}, Qt::UTC}));
+    QCOMPARE (QFileInfo {zipPath}.fileName (), QString {"NBMODES-assistenza-20261210-223005Z.zip"});
+    QString error;
+    QVERIFY2 (nbm::support::create (zipPath, in, items, &error), qPrintable (error));
+    QVERIFY (!QFileInfo::exists (zipPath + ".part"));
+    QStringList errors;
+    auto const files = readZip (zipPath, &errors);
+    QVERIFY2 (errors.isEmpty (), qPrintable (errors.join ("; ")));
+    QCOMPARE (QStringList {files.keys ()}.size (), 6);
+    for (auto it = files.cbegin (); it != files.cend (); ++it)
+      for (auto const& s : kSecrets) QVERIFY2 (!it.value ().contains (s), qPrintable (it.key () + ": " + s));
+    auto const tail = files.value ("NBMODES-verbose.log");
+    QVERIFY (tail.startsWith ("[... solo la parte finale del file"));
+    QVERIFY (tail.contains ("\n[SYSLOG][2026-12-10 21:00:00.000000][INFO] riga 19"));   // righe intere
+    QVERIFY (tail.contains ("<e-mail removed> password=<removed>"));
+    QCOMPARE (files.value ("verbose-archive/NBMODES-verbose-2026-12-09.log"), QByteArray {"vecchio 9\n"});
+    auto const iniOut = files.value ("settings-without-passwords.ini");
+    QVERIFY (iniOut.contains ("EQSLPasswd=<removed>"));
+    QVERIFY (iniOut.contains ("AdifLogFile=%USERPROFILE%/log.adi"));
+    auto const info = QString::fromUtf8 (files.value ("system-info.txt"));
+    QVERIFY (info.contains ("Radio: Icom IC-7300"));
+    QVERIFY (info.contains ("CAT seriale: COM3"));
+    QVERIFY (info.contains ("Configuration/EQSLPasswd"));
+    QVERIFY (info.contains ("Istanza: NBMODES-IC8TEM - prova"));
+    QVERIFY (info.contains ("Windows: "));
+    QVERIFY (info.contains ("CPU: "));
+  }
+};
+
+QTEST_MAIN (TestNbmSupportBundle)
+#include "test_nbm_support_bundle.moc"

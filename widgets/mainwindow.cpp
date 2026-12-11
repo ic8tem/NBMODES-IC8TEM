@@ -17957,7 +17957,8 @@ bool MainWindow::sfox_tx() {
   qint32 otp_key = 0;
   if (m_config.OTPEnabled())
   {
-    LOG_INFO(QString("TOTP: Generating OTP key with %1").arg(m_config.OTPSeed()));
+    // IC8TEM-Claude (10/12, voce 153, revisione): il seme OTP non si scrive nel registro (va nel pacchetto per l'assistenza)
+    LOG_INFO(QString("TOTP: Generating OTP key (seed of %1 characters)").arg(m_config.OTPSeed().length()));
       if (m_config.OTPSeed().length() == 16) {
         QString output=foxOTPcode();
         if (6 == output.length())

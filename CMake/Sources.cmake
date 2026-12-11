@@ -252,6 +252,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
+  widgets/NbmPota.cpp
   widgets/NbmDxSummit.cpp
   widgets/NbmKeychain.cpp
   widgets/NbmUpdater.cpp
@@ -287,6 +288,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmMultiAnswer.cpp
   widgets/NbmBandSchedule.cpp
   widgets/NbmCollaudo.cpp
+  widgets/NbmSupportBundle.cpp
   widgets/NbmAirCheckupWindow.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp
