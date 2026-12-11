@@ -213,6 +213,8 @@ With the Yaesu FTX-1 you can follow two bands at once (MAIN and SUB receivers) w
 
 As in WSJT-X. In addition, the Status card has an input level indicator and reports missing audio. The **Vol RX** and **Vol TX** volumes are in the row of big buttons; the dB value can be typed by hand.
 
+**FlexRadio (SmartSDR DAX).** The DAX devices are ordinary Windows sound cards: you pick them from the same list as the others, with SmartSDR and DAX running. If you have chosen a Flex radio in *Settings › Radio* ("FlexRadio 6xxx" or "FlexRadio SmartSDR Slice A…H"), a **Use DAX** button appears below the list: it sets the "DAX RX" device of your slice (A = 1, B = 2 …) as input and "DAX TX" as output; nothing changes until you press it, and it is saved with **OK**. The DAX channel that SmartSDR assigns to your slice must be the one of the "DAX RX" device, and a DAX device must not be the Windows default. If the program does not find the DAX devices, start them and press **Refresh**. *Not yet tested with a real Flex.*
+
 Next to Vol TX the **Power** slider (0–100 %) appears only if the radio, connected via CAT through Hamlib, lets NBMODES read and change the RF power. When the radio is opened NBMODES reads the power and shows it; it changes it only when you move the slider (one command when the slider stops) and then reads back the value the radio actually took. With radios that do not offer it (or with CAT «None», OmniRig, TCI) the slider stays hidden.
 
 ## General: auto-sequence

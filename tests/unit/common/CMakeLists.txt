@@ -1310,6 +1310,13 @@ target_link_libraries (test_nbm_station_check Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_station_check COMMAND test_nbm_station_check)
 set_tests_properties (test_nbm_station_check PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (11/12, voce 280, IC8TEM: «Sì, procedi»): schede DAX di SmartSDR, decisioni pure
+add_executable (test_nbm_flex_dax test_nbm_flex_dax.cpp)
+target_include_directories (test_nbm_flex_dax PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_flex_dax Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_flex_dax COMMAND test_nbm_flex_dax)
+set_tests_properties (test_nbm_flex_dax PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (10/12, voce 212): blocco della TX fra istanze (idea da WS-Hub di WA1HCO), logica e memoria condivisa
 add_executable (test_nbm_tx_lock test_nbm_tx_lock.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTxLockShared.cpp)
 target_include_directories (test_nbm_tx_lock PRIVATE ${CMAKE_SOURCE_DIR})
