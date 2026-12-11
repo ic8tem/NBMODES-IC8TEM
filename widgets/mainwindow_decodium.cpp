@@ -11,6 +11,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QMessageBox>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -20,6 +21,7 @@
 #include <QSlider>
 #include <QStandardPaths>
 #include <QScopedValueRollback>
+#include <QThread>
 #include <QTimer>
 
 #ifdef Q_OS_WIN
@@ -127,8 +129,17 @@ void MainWindow::nbmPriorityApply ()
   bool const on = m_settings->value ("NBM/ProcPriority", false).toBool ();
   if (!on && !m_nbmPrioWasOn) return;   // mai acceso: niente da rimettere a posto
 #ifdef Q_OS_WIN
-  DWORD const mainClass = on ? ABOVE_NORMAL_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS;
-  DWORD const lateClass = on ? BELOW_NORMAL_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS;
+  // IC8TEM-Claude (11/12, revisione 1.9.0): con 2 core o meno i decoder restano normali (nbm::prio::decoders): sopra
+  // il normale occupavano tutti i core per secondi e OmniRig/JTAlert restavano senza CPU (PTT in ritardo, CAT in
+  // timeout). Sale solo NBMODES.
+  int const cores = QThread::idealThreadCount ();
+  auto const toClass = [] (nbm::prio::Level l) -> DWORD {
+      return l == nbm::prio::Level::Above ? ABOVE_NORMAL_PRIORITY_CLASS
+        : l == nbm::prio::Level::Below ? BELOW_NORMAL_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS;
+    };
+  DWORD const mainClass = toClass (nbm::prio::mainProcess (on));
+  DWORD const decClass = toClass (nbm::prio::decoders (on, cores));
+  DWORD const lateClass = toClass (nbm::prio::latePhase (on));
   SetPriorityClass (GetCurrentProcess (), mainClass);
   QSet<DWORD> late;   // fase tardiva (beta8/MSHV e Decodium): sotto il normale, la decodifica del periodo viene prima
   for (QProcess * p : {m_nbmLateProc.data (), m_nbmLateDecProc.data ()})
@@ -149,7 +160,7 @@ void MainWindow::nbmPriorityApply ()
             if (late.contains (pe.th32ProcessID)) cls = lateClass;
             else if (name == QLatin1String ("jt9.exe") || name.startsWith (QLatin1String ("nbmodes-decoder"))
                      || name.startsWith (QLatin1String ("nbmodes-wsprd")) || name == QLatin1String ("wsprd.exe"))
-              cls = mainClass;
+              cls = decClass;
             else continue;
             if (HANDLE h = OpenProcess (PROCESS_SET_INFORMATION | PROCESS_QUERY_INFORMATION, FALSE, pe.th32ProcessID))
               {
@@ -161,8 +172,12 @@ void MainWindow::nbmPriorityApply ()
       CloseHandle (snap);
     }
   if (changed || on != m_nbmPrioWasOn)
-    LOG_INFO ("Priorita' (voce 232): NBMODES e decoder " << (on ? "sopra il normale" : "normali") << ", fase tardiva "
-              << (on ? "sotto il normale" : "normale") << ", processi cambiati " << changed);
+    LOG_INFO ("Priorita' (voce 232): NBMODES " << (on ? "sopra il normale" : "normale") << ", decoder "
+              << (decClass == ABOVE_NORMAL_PRIORITY_CLASS ? "sopra il normale"
+                  : on ? "normali (PC con 2 core o meno: non si alzano, CAT e programmi esterni restano serviti)"
+                  : "normali")
+              << ", fase tardiva " << (on ? "sotto il normale" : "normale") << ", core " << cores
+              << ", processi cambiati " << changed);
 #endif
   m_nbmPrioWasOn = on;
 }
@@ -208,8 +223,16 @@ void MainWindow::nbmRxAutoFeed (float db, float peakDb)
                                  "radio or the Windows recording level").arg (clipped));
           LOG_INFO ("INGRESSO SATURO (voce 231): " << clipped << " campioni a fondo scala nel periodo");
         }
-      // NbmMockup non e' completa qui: il cursore del guadagno RX si cerca per nome (una volta a periodo)
-      QSlider * slider = m_nbmMock ? findChild<QSlider *> (QStringLiteral ("nbmRxGainSlider")) : nullptr;
+      // NbmMockup non e' completa qui: il cursore del guadagno RX si cerca per nome.
+      // IC8TEM-Claude (11/12, revisione 1.9.0): prima findChild ricorsivo su tutta la finestra a ogni periodo, anche
+      // con l'opzione spenta (di serie). Ora solo con l'opzione accesa, e una volta: il QPointer si azzera da solo se
+      // il cursore sparisce (veste cambiata) e allora si cerca di nuovo.
+      QSlider * slider = nullptr;
+      if (m_nbmRxAutoOn && m_nbmMock)
+        {
+          if (!m_nbmRxGainSlider) m_nbmRxGainSlider = findChild<QSlider *> (QStringLiteral ("nbmRxGainSlider"));
+          slider = m_nbmRxGainSlider.data ();
+        }
       bool const enabled = m_nbmRxAutoOn && slider && !m_config.tci_auto_agc () && !m_diskData;
       int const step = nbm::tciagc::endPeriod (m_nbmRxAuto, nbm::tciagc::Params {}, enabled);
       if (step && slider)
@@ -232,17 +255,27 @@ void MainWindow::nbmAlcCalStart ()
 {
   if (m_nbmAlcCal.active) {nbmAlcCalFinish (-1); return;}
   auto info = [this] (QString const& t) {QMessageBox::information (this, tr ("ALC calibration"), t);};
-  if (!m_config.is_transceiver_online ()) {info (tr ("The radio is not connected via CAT.")); return;}
-  if (m_transmitting || m_tune || g_iptt == 1 || m_auto)
-    {
-      info (tr ("Stop the transmission and turn off Enable Tx first."));
-      return;
-    }
-  if (m_mode == "WSPR" || m_mode == "FST4W" || m_mode == "Echo")
-    {
-      info (tr ("Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first."));
-      return;
-    }
+  // IC8TEM-Claude (11/12, revisione 1.9.0): stessi controlli prima del popup e dopo il «Si'» (nbm::alccal::canStart);
+  // con --test-mode la taratura non parte mai (il Tune userebbe il PTT vero della radio della configurazione di prova)
+  // e il messaggio va solo nella barra di stato e nel registro: in --test-mode niente finestre modali.
+  auto check = [this, &info] {
+      using C = nbm::alccal::CanStart;
+      switch (nbm::alccal::canStart (QStandardPaths::isTestModeEnabled (), m_config.is_transceiver_online (),
+                                     m_transmitting || m_tune || g_iptt == 1 || m_auto,
+                                     m_mode == "WSPR" || m_mode == "FST4W" || m_mode == "Echo"))
+        {
+        case C::Yes: return true;
+        case C::TestMode:
+          LOG_INFO ("TARATURA ALC (voce 230): non disponibile con --test-mode (niente Tune, niente PTT)");
+          showStatusMessage (tr ("ALC calibration is disabled with --test-mode: it would key the real radio."));
+          return false;
+        case C::Offline: info (tr ("The radio is not connected via CAT.")); return false;
+        case C::Busy: info (tr ("Stop the transmission and turn off Enable Tx first.")); return false;
+        case C::WrongMode: info (tr ("Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.")); return false;
+        }
+      return false;
+    };
+  if (!check ()) return;
   auto const ok = QMessageBox::question (this, tr ("ALC calibration"),
     tr ("NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio's ALC "
         "reads %2 %.\n\nThe antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.\n\n"
@@ -250,7 +283,12 @@ void MainWindow::nbmAlcCalStart ()
       .arg (ui->TxFreqSpinBox->value ()).arg (m_nbmAlcCalParams.targetPct),
     QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
   if (ok != QMessageBox::Yes) return;
+  if (m_nbmAlcCal.active || !check ()) return;   // revisione 1.9.0: durante il popup la TX puo' essere partita
   m_nbmAlcCalTxAtt = ui->outAttenuation->value ();
+  // IC8TEM-Claude (11/12, revisione 1.9.0): banda e memoria di potenza del Tune di prima, per rimetterle SEMPRE a
+  // posto (anche se la fermano l'operatore, Tune, Halt, il watchdog o la chiusura del programma)
+  m_nbmAlcCalBand = operatingBandName ();
+  m_nbmAlcCalTuneMemBefore = m_pwrBandTuneMemory.value (m_nbmAlcCalBand);
   {
     QScopedValueRollback<bool> unblock {blocked, false};   // revisione: un log appena accettato non deve fermare il clic
     ui->tuneButton->click ();
@@ -296,7 +334,13 @@ void MainWindow::nbmAlcCalProcess ()
   int next = cur;
   auto const r = nbm::alccal::step (m_nbmAlcCal, m_nbmAlcCalParams, m_nbmAlcCalLatest, cur, &next, now);
   LOG_INFO ("TARATURA ALC: ALC " << m_nbmAlcCalLatest / 10. << " %, Vol TX " << cur / 10. << " -> " << next / 10. << " dB");
-  if (next != cur) ui->outAttenuation->setValue (next);
+  if (next != cur)
+    {
+      // IC8TEM-Claude (11/12, revisione 1.9.0): i passi intermedi non vanno nelle memorie di potenza per banda
+      // (on_outAttenuation_valueChanged le scrive solo con m_PwrBandSetOK)
+      QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+      ui->outAttenuation->setValue (next);
+    }
   if (r != nbm::alccal::Result::Running) nbmAlcCalFinish (int (r));
 }
 
@@ -308,18 +352,25 @@ void MainWindow::nbmAlcCalFinish (int result)
   using R = nbm::alccal::Result;
   bool const keep = result == int (R::Done) || result == int (R::MaxDrive) || result == int (R::MinDrive);
   int const calibrated = ui->outAttenuation->value ();
-  // revisione: sempre, prima di spegnere il Tune, Vol TX torna quello del Tune: la memoria di potenza del Tune per
-  // banda (accordatore, lineare) resta com'era e non prende il pilotaggio della taratura
-  ui->outAttenuation->setValue (m_nbmAlcCalTuneAtt);
+  int const finalAtt = keep ? calibrated : m_nbmAlcCalTxAtt;
+  // revisione: prima di spegnere il Tune, Vol TX torna quello del Tune (end_tuning lo legge per la memoria del Tune).
+  // IC8TEM-Claude (11/12, revisione 1.9.0): solo se il Tune e' ancora acceso, e senza scrivere le memorie per banda;
+  // a Tune gia' spento (operatore, Halt, watchdog) prima la memoria della TX prendeva per 300 ms il valore del Tune
+  if (m_tune)
+    {
+      QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+      ui->outAttenuation->setValue (m_nbmAlcCalTuneAtt);
+    }
+  nbmAlcCalRestoreTuneMemory ();
   if (ui->tuneButton->isChecked ())
     {
       QScopedValueRollback<bool> unblock {blocked, false};   // revisione: col log appena accettato il Tune restava acceso
       ui->tuneButton->click ();
     }
-  int const finalAtt = keep ? calibrated : m_nbmAlcCalTxAtt;
-  // dopo lo stop del Tune la memoria di potenza rimette il valore della TX: si mette quello giusto (e la memoria
-  // della TX per banda, se accesa, prende il valore tarato)
-  QTimer::singleShot (300, this, [this, finalAtt] {if (!m_tune) ui->outAttenuation->setValue (finalAtt);});
+  // dopo lo stop del Tune (end_tuning, 250 ms dopo) la memoria di potenza rimette il valore della TX e scrive la
+  // memoria del Tune col Vol TX di quel momento: si aspetta che abbia finito, poi Vol TX giusto (la memoria della TX
+  // per banda, se accesa, prende il valore tarato) e memoria del Tune di nuovo com'era prima della taratura
+  nbmAlcCalSettle (finalAtt, 20);
   QString text;
   switch (result)
     {
@@ -336,6 +387,49 @@ void MainWindow::nbmAlcCalFinish (int result)
   LOG_INFO ("TARATURA ALC: fine (" << result << "), Vol TX " << finalAtt / 10. << " dB di attenuazione");
   showStatusMessage (tr ("ALC calibration: %1").arg (text));
   if (result != -1) QMessageBox::information (this, tr ("ALC calibration"), text);
+}
+
+// IC8TEM-Claude (11/12, revisione 1.9.0): memoria di potenza del Tune della banda della taratura com'era prima
+// (end_tuning la scrive col Vol TX del momento, che poteva essere un passo intermedio: +12 dB al Tune successivo, magari
+// col lineare acceso). Si rimette a posto anche se l'opzione e' spenta: end_tuning la scrive anche con la sola
+// memoria della TX accesa.
+void MainWindow::nbmAlcCalRestoreTuneMemory ()
+{
+  if (m_nbmAlcCalBand.isEmpty ()) return;
+  if (m_nbmAlcCalTuneMemBefore.isValid ()) m_pwrBandTuneMemory[m_nbmAlcCalBand] = m_nbmAlcCalTuneMemBefore;
+  else m_pwrBandTuneMemory.remove (m_nbmAlcCalBand);
+}
+
+// a Tune spento e end_tuning finito: Vol TX finale e memoria del Tune di prima. Riprova ogni 150 ms (al massimo
+// «tries» volte): con Halt end_tuning arriva dopo il timer della taratura, su un PC lento anche dopo 300 ms.
+void MainWindow::nbmAlcCalSettle (int finalAtt, int tries)
+{
+  if (m_nbmAlcCal.active) return;   // nel frattempo e' ripartita una taratura: decide quella
+  if (m_tune || tuneButtonTimer.isActive ())
+    {
+      if (tries > 0) QTimer::singleShot (150, this, [this, finalAtt, tries] {nbmAlcCalSettle (finalAtt, tries - 1);});
+      else LOG_INFO ("TARATURA ALC: Tune ancora acceso, Vol TX " << finalAtt / 10. << " dB non rimesso");
+      return;
+    }
+  nbmAlcCalRestoreTuneMemory ();
+  ui->outAttenuation->setValue (finalAtt);
+}
+
+// chiusura del programma con la taratura in corso (closeEvent, prima di writeSettings): senza timer e senza finestre.
+// IC8TEM-Claude (11/12, revisione 1.9.0): prima si salvavano come definitivi il Vol TX e la memoria del Tune del passo
+// in corso (al riavvio la prima TX FT8 poteva uscire a pilotaggio pieno, con ALC alto e splatter).
+void MainWindow::nbmAlcCalAbortNow ()
+{
+  if (!m_nbmAlcCal.active) return;
+  m_nbmAlcCal.active = false;
+  m_nbmAlcCalTimer->stop ();
+  nbmAlcCalRestoreTuneMemory ();
+  {
+    QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+    ui->outAttenuation->setValue (m_nbmAlcCalTxAtt);
+  }
+  LOG_INFO ("TARATURA ALC: interrotta dalla chiusura del programma, Vol TX " << m_nbmAlcCalTxAtt / 10.
+            << " dB di attenuazione e memoria del Tune rimessi com'erano");
 }
 
 // ---------------------------------------------------------------- 237 RR73 ripetuto al corrispondente debole
@@ -409,8 +503,12 @@ void MainWindow::nbmWeakRr73Collect (DecodedText const& d)
     QScopedValueRollback<bool> qsoEnd {m_nbmHuntTxBlocked};   // come la fine normale del QSO in guiUpdate
     auto_tx_mode (false);
   }
-  // a TX ferma si torna anche al CQ come alla fine normale; in aria il messaggio non si tocca
-  if (b && !m_transmitting && g_iptt != 1)
+  // IC8TEM-Claude (11/12, revisione 1.9.0): si torna al CQ (Tx6, CALLING) anche con l'RR73 in piu' gia' in aria
+  // (il 73 del debole arriva spesso alla passata finale o dalla fase tardiva): prima restavano Tx4 e ROGERS, la Caccia
+  // restava ferma su «QSO in corso» e alla riaccensione di Abilita TX ripartiva l'RR73. L'onda in aria non si riavvia
+  // (niente m_restart, on_txrb6_toggled non la tocca): la TX finisce il suo periodo con l'RR73.
+  auto const next = nbm::weakrr73::afterPartnerClosed (true, b, m_transmitting || g_iptt == 1);
+  if (next.backToCq)
     {
       m_ntx = 6;
       ui->txrb6->setChecked (true);
@@ -421,11 +519,32 @@ void MainWindow::nbmWeakRr73Collect (DecodedText const& d)
 // ---------------------------------------------------------------- 235 DXpedition in corso (DXCAL / NG3K)
 void MainWindow::nbmDxcalApply ()
 {
-  QFile f {m_config.writeable_data_dir ().absoluteFilePath (kDxcalFile)};
+  // IC8TEM-Claude (11/12, revisione 1.9.0): prima dxcal.ics si leggeva e si analizzava nel thread della finestra anche
+  // con l'opzione spenta (due volte all'avvio, poi ogni ora) per buttare via il risultato: 10-80 ms ogni volta su un PC
+  // vecchio. Ora con l'opzione spenta il file non si apre; accesa, si rianalizza solo se cambiano il giorno UTC o il
+  // file (data di modifica e dimensione), altrimenti vale l'elenco gia' calcolato.
   QStringList calls;
-  if (f.open (QIODevice::ReadOnly) && f.size () < 2000000)
-    calls = nbm::dxcal::activeCalls (nbm::dxcal::parse (QString::fromUtf8 (f.readAll ())), QDateTime::currentDateTimeUtc ().date ());
-  m_nbmDxcalCalls = m_settings->value ("NBM/Ng3kUse", false).toBool () ? calls : QStringList {};
+  if (m_settings->value ("NBM/Ng3kUse", false).toBool ())
+    {
+      QFileInfo const fi {m_config.writeable_data_dir ().absoluteFilePath (kDxcalFile)};
+      auto const today = QDateTime::currentDateTimeUtc ().date ();
+      QString const key = fi.exists () ? QStringLiteral ("%1|%2|%3").arg (today.toString (Qt::ISODate))
+                                           .arg (fi.lastModified ().toMSecsSinceEpoch ()).arg (fi.size ())
+                                       : QString {};
+      if (key.isEmpty ()) m_nbmDxcalCacheKey.clear ();
+      else if (key == m_nbmDxcalCacheKey) calls = m_nbmDxcalCacheCalls;
+      else
+        {
+          QFile f {fi.absoluteFilePath ()};
+          bool const tooBig = nbm::dxcal::tooBig (fi.size ());
+          bool const opened = !tooBig && f.open (QIODevice::ReadOnly);
+          if (opened) calls = nbm::dxcal::activeCalls (nbm::dxcal::parse (QString::fromUtf8 (f.readAll ())), today);
+          // file non apribile (bloccato dall'antivirus?): niente memoria, si riprova la volta dopo
+          m_nbmDxcalCacheKey = (opened || tooBig) ? key : QString {};
+          m_nbmDxcalCacheCalls = calls;
+        }
+    }
+  m_nbmDxcalCalls = calls;
   // elenco DXpedition = quelle scritte a mano + quelle in corso dal calendario (queste non si salvano in NBM/DXpeditions)
   auto entries = m_settings->value ("NBM/DXpeditions").toStringList ();
   for (auto const& c : m_nbmDxcalCalls)
@@ -442,22 +561,35 @@ void MainWindow::nbmDxcalDownload (bool manual)
   m_nbmDxcalReply = m_network_manager.get (req);
   QPointer<QNetworkReply> reply {m_nbmDxcalReply};
   QTimer::singleShot (30000, this, [reply] {if (reply && reply->isRunning ()) reply->abort ();});
+  // IC8TEM-Claude (11/12, revisione 1.9.0): limite di 2 MB anche DURANTE lo scaricamento. Prima si guardava solo a
+  // fine scaricamento, con tutto il corpo gia' in memoria: un file enorme (o un redirect sbagliato) poteva riempire in
+  // 30 s la RAM di un PC da 4 GB mentre il decoder lavora. Oltre il limite si interrompe (errore, file vecchio tenuto).
+  connect (m_nbmDxcalReply, &QNetworkReply::downloadProgress, this, [reply] (qint64 got, qint64 total) {
+      if (reply && reply->isRunning () && (nbm::dxcal::tooBig (got) || nbm::dxcal::tooBig (total)))
+        {
+          reply->setProperty ("nbmTooBig", true);
+          reply->abort ();
+        }
+    });
   connect (m_nbmDxcalReply, &QNetworkReply::finished, this, [this, manual] {
       auto * r = m_nbmDxcalReply.data ();
       m_nbmDxcalReply.clear ();
       if (!r) return;
       r->deleteLater ();
       QString msg;
-      auto const data = r->error () == QNetworkReply::NoError ? r->read (2000001) : QByteArray {};
-      auto const events = data.size () <= 2000000 ? nbm::dxcal::parse (QString::fromUtf8 (data)) : QVector<nbm::dxcal::Event> {};
+      auto const data = r->error () == QNetworkReply::NoError ? r->read (nbm::dxcal::kMaxBytes + 1) : QByteArray {};
+      auto const events = !nbm::dxcal::tooBig (data.size ()) ? nbm::dxcal::parse (QString::fromUtf8 (data)) : QVector<nbm::dxcal::Event> {};
       if (events.isEmpty ())
-        msg = tr ("DXpedition calendar not updated: %1").arg (r->error () == QNetworkReply::NoError ? tr ("no events in the file")
+        msg = tr ("DXpedition calendar not updated: %1").arg (r->property ("nbmTooBig").toBool () ? tr ("file larger than 2 MB")
+                                                              : r->error () == QNetworkReply::NoError ? tr ("no events in the file")
                                                                                                    : r->errorString ());
       else
         {
           QFile f {m_config.writeable_data_dir ().absoluteFilePath (kDxcalFile)};
           if (f.open (QIODevice::WriteOnly | QIODevice::Truncate)) f.write (data);
+          f.close ();
           m_settings->setValue ("NBM/Ng3kLast", QDateTime::currentDateTimeUtc ());
+          m_nbmDxcalCacheKey.clear ();   // revisione 1.9.0: file nuovo, si rianalizza comunque
           nbmDxcalApply ();
           msg = tr ("DXpedition calendar: %1 operations, %2 callsigns active today").arg (events.size ())
             .arg (nbm::dxcal::activeCalls (events, QDateTime::currentDateTimeUtc ().date ()).size ());

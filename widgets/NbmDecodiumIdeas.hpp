@@ -68,6 +68,20 @@ namespace nbm
 
     inline void start (State & s, qint64 nowMs) {s = State {}; s.active = true; s.startMs = nowMs;}
 
+    // IC8TEM-Claude (11/12, revisione 1.9.0): si puo' partire? Controllato prima del popup e DI NUOVO dopo il «Si'»
+    // (il popup fa girare gli eventi: una Reply UDP puo' aver acceso Abilita TX e fatto partire la TX, che il Tune
+    // avrebbe troncato). Con --test-mode mai: la configurazione di prova ha il PTT della radio vera.
+    enum class CanStart {Yes, TestMode, Offline, Busy, WrongMode};
+
+    inline CanStart canStart (bool testMode, bool radioOnline, bool txBusy, bool wrongMode)
+    {
+      if (testMode) return CanStart::TestMode;
+      if (!radioOnline) return CanStart::Offline;
+      if (txBusy) return CanStart::Busy;
+      if (wrongMode) return CanStart::WrongMode;
+      return CanStart::Yes;
+    }
+
     // nessuna lettura nuova: controlla solo i tempi
     inline Result tick (State const& s, Params const& p, qint64 nowMs)
     {
@@ -141,6 +155,19 @@ namespace nbm
       s.lastWarnMs = nowMs;
       return true;
     }
+  }
+
+  namespace prio
+  {
+    // 232 priorita' dei processi.
+    // IC8TEM-Claude (11/12, revisione 1.9.0): con 2 core o meno la decodifica FT8 a piu' thread occupa tutti i core
+    // per secondi; i decoder sopra il normale lasciavano senza CPU i processi a priorita' normale (OmniRig, JTAlert):
+    // PTT in ritardo o CAT in timeout. Li' i decoder restano normali e sale solo NBMODES (finestra e audio).
+    enum class Level {Below, Normal, Above};
+
+    inline Level mainProcess (bool on) {return on ? Level::Above : Level::Normal;}
+    inline Level decoders (bool on, int idealThreads) {return on && idealThreads > 2 ? Level::Above : Level::Normal;}
+    inline Level latePhase (bool on) {return on ? Level::Below : Level::Normal;}
   }
 
   namespace search
@@ -287,6 +314,11 @@ namespace nbm
 
   namespace dxcal
   {
+    // IC8TEM-Claude (11/12, revisione 1.9.0): limite del file, anche DURANTE lo scaricamento (prima si guardava solo
+    // alla fine, con tutto il corpo gia' in memoria: un server o un redirect sbagliato potevano riempire la RAM)
+    constexpr qint64 kMaxBytes {2000000};
+    inline bool tooBig (qint64 bytes) {return bytes > kMaxBytes;}
+
     struct Event
     {
       QString title;      // «Uganda (5X7W)»
@@ -538,6 +570,25 @@ namespace nbm
       for (int i = 2; i < words.size (); ++i)
         if (words.at (i) == QLatin1String ("73") || words.at (i) == QLatin1String ("RR73")) return true;
       return false;   // R-xx ripetuto: si continua (la sequenza normale risponde RR73)
+    }
+
+    // il corrispondente ha chiuso (stopOnDecode vero) con Abilita TX acceso: cosa fare dopo aver spento Abilita TX.
+    // IC8TEM-Claude (11/12, revisione 1.9.0): il 73 del debole arriva spesso alla passata finale o dalla fase tardiva,
+    // con l'RR73 in piu' gia' in aria; prima a TX in aria restavano Tx4 e ROGERS (Caccia ferma «QSO in corso», e alla
+    // riaccensione di nuovo RR73). Il ritorno al CQ (Tx6, CALLING) vale SEMPRE; l'onda in aria non si riavvia mai
+    // (la TX finisce il suo periodo con l'RR73, come alla partenza dell'RR73 normale).
+    struct AfterStop
+    {
+      bool backToCq {false};    // m_ntx = 6, txrb6, m_QSOProgress = CALLING
+      bool restartTx {false};   // m_restart: sempre falso
+    };
+
+    inline AfterStop afterPartnerClosed (bool autoTx, bool ftAutoSeq, bool transmitting)
+    {
+      Q_UNUSED (transmitting);   // a TX in aria come a TX ferma
+      AfterStop a;
+      a.backToCq = autoTx && ftAutoSeq;
+      return a;
     }
   }
 }

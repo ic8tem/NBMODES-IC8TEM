@@ -20127,6 +20127,11 @@ Avvio?</translation>
         <translation>Fermata: Vol TX rimesso com&apos;era.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>La taratura dell&apos;ALC è disattivata con --test-mode: manderebbe in trasmissione la radio vera.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
         <source>ALC calibration: %1</source>
         <translation>Taratura dell&apos;ALC: %1</translation>
@@ -20140,6 +20145,11 @@ Avvio?</translation>
         <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
         <source>no events in the file</source>
         <translation>nessun evento nel file</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>file più grande di 2 MB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>

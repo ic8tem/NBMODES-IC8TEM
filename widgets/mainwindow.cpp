@@ -6208,6 +6208,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
   cancelPendingFt8Decode ("application closing");
   m_closing = true;
   m_valid = false;              // suppresses subprocess errors
+  nbmAlcCalAbortNow ();   // IC8TEM-Claude (11/12, revisione 1.9.0): taratura ALC in corso, Vol TX e Tune di prima
   {
     PerformanceTrace::Phase rig_shutdown {"rig.shutdown_request"};
     m_config.transceiver_offline ();

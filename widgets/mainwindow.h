@@ -2142,6 +2142,16 @@ private:
   bool m_nbmWeakRr73LastHold {false};
   QStringList m_nbmDxcalCalls;
   QPointer<QNetworkReply> m_nbmDxcalReply;
+  // IC8TEM-Claude (11/12, revisione 1.9.0): taratura ALC fermata in ogni modo (anche alla chiusura) -> Vol TX e
+  // memoria del Tune di prima; cursore del Vol RX cercato una volta sola; dxcal.ics analizzato solo se cambia
+  void nbmAlcCalRestoreTuneMemory ();
+  void nbmAlcCalSettle (int finalAtt, int tries);
+  void nbmAlcCalAbortNow ();                 // da closeEvent, prima di writeSettings
+  QString m_nbmAlcCalBand;
+  QVariant m_nbmAlcCalTuneMemBefore;         // non valido = la banda non aveva memoria del Tune
+  QPointer<QSlider> m_nbmRxGainSlider;
+  QString m_nbmDxcalCacheKey;                // giorno UTC|data di modifica|dimensione di dxcal.ics
+  QStringList m_nbmDxcalCacheCalls;
   quint32 m_nbmTxLockLastOwner {0};
   bool m_nbmTxLockLastYield {false};
   qint64 m_nbmTxLockLastWarnMs {0};

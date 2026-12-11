@@ -351,6 +351,59 @@ private slots:
     s.left = 0;
     QVERIFY (!nbm::weakrr73::stopOnDecode (s, "IC8TEM", w ("IC8TEM K1ABC 73")));
   }
+
+  // IC8TEM-Claude (11/12, revisione 1.9.0): il 73 del debole arriva con l'RR73 in piu' gia' in aria (passata finale o
+  // fase tardiva): si torna comunque al CQ (Tx6, CALLING), senza riavviare l'onda in aria
+  void weakRr73BackToCqWhileTransmitting ()
+  {
+    nbm::weakrr73::State s;
+    s.call = QStringLiteral ("K1ABC");
+    s.left = 1;
+    QVERIFY (nbm::weakrr73::stopOnDecode (s, "IC8TEM", QString::fromLatin1 ("IC8TEM K1ABC 73").split (' ')));
+    auto const inAir = nbm::weakrr73::afterPartnerClosed (true, true, true);
+    QVERIFY (inAir.backToCq);
+    QVERIFY (!inAir.restartTx);
+    auto const idle = nbm::weakrr73::afterPartnerClosed (true, true, false);
+    QVERIFY (idle.backToCq);
+    QVERIFY (!idle.restartTx);
+    QVERIFY (!nbm::weakrr73::afterPartnerClosed (false, true, true).backToCq);   // Abilita TX gia' spento
+    QVERIFY (!nbm::weakrr73::afterPartnerClosed (true, false, true).backToCq);   // senza auto-sequenza FT
+  }
+
+  // IC8TEM-Claude (11/12, revisione 1.9.0): con 2 core o meno i decoder non salgono sopra il normale
+  void prioDecodersNormalOnTwoCores ()
+  {
+    using L = nbm::prio::Level;
+    QCOMPARE (nbm::prio::decoders (true, 1), L::Normal);
+    QCOMPARE (nbm::prio::decoders (true, 2), L::Normal);
+    QCOMPARE (nbm::prio::decoders (true, 4), L::Above);
+    QCOMPARE (nbm::prio::decoders (false, 8), L::Normal);
+    QCOMPARE (nbm::prio::mainProcess (true), L::Above);   // NBMODES (finestra e audio) sale sempre
+    QCOMPARE (nbm::prio::mainProcess (false), L::Normal);
+    QCOMPARE (nbm::prio::latePhase (true), L::Below);
+    QCOMPARE (nbm::prio::latePhase (false), L::Normal);
+  }
+
+  // IC8TEM-Claude (11/12, revisione 1.9.0): limite di dxcal.ics anche durante lo scaricamento
+  void dxcalSizeLimit ()
+  {
+    QVERIFY (!nbm::dxcal::tooBig (0));
+    QVERIFY (!nbm::dxcal::tooBig (2000000));
+    QVERIFY (nbm::dxcal::tooBig (2000001));
+    QVERIFY (nbm::dxcal::tooBig (500000000));
+  }
+
+  // IC8TEM-Claude (11/12, revisione 1.9.0): taratura ALC mai con --test-mode, e stessi controlli dopo il «Si'»
+  void alcCanStart ()
+  {
+    using C = nbm::alccal::CanStart;
+    QCOMPARE (nbm::alccal::canStart (false, true, false, false), C::Yes);
+    QCOMPARE (nbm::alccal::canStart (true, true, false, false), C::TestMode);   // --test-mode vince su tutto
+    QCOMPARE (nbm::alccal::canStart (true, false, true, true), C::TestMode);
+    QCOMPARE (nbm::alccal::canStart (false, false, false, false), C::Offline);
+    QCOMPARE (nbm::alccal::canStart (false, true, true, false), C::Busy);       // TX partita durante il popup
+    QCOMPARE (nbm::alccal::canStart (false, true, false, true), C::WrongMode);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmDecodium)
