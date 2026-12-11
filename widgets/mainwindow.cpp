@@ -9269,6 +9269,43 @@ void MainWindow::readFromStdout()                             //readFromStdout
             // voce 89: la classificazione di sopra vale anche per «CQ: DXCC+Dist» se riga, modo e banda coincidono
             bool const same = decodeContext.mode == m_mode && decodeContext.band == nominalRxBand ()
               && decodedtext0.string () == decodedtext.string ();
+            // IC8TEM-Claude (11/12, revisione del manuale W&P, voce 340): le righe «Ignora» della finestra Filtri
+            // (lavorate prima sulla banda = contrario di Risp. B4, lavorate oggi, ignorati) valgono anche qui, come in
+            // MSK144: prima «ignored» restava falso e il W&P chiamava i gia' lavorati. Regola in nbm::wp::ignoredForAutoAnswer.
+            // revisione: solo per le righe che la risposta automatica puo' scegliere (CQ o dirette a me) e con W&P
+            // armato o TX accesa, cosi' sui PC lenti niente ricerche in wsjtx.log per ogni riga del periodo
+            if ((ui->actionIgnoreB4->isChecked () || ui->actionIgnoreToday->isChecked () || ui->actionIgnoreIgnored->isChecked ())
+                && (pounce || m_auto)
+                && (text.contains (" CQ ") || isDirectAutoRespondCandidate (decodedtext0, m_config.my_callsign ())))
+              {
+                QString deCall, deGrid;
+                decodedtext0.deCallAndGrid (/*out*/deCall, deGrid);
+                nbm::wp::IgnoreFacts ig;
+                ig.ignoreIgnored = ui->actionIgnoreIgnored->isChecked ();
+                ig.inIgnoreList = ig.ignoreIgnored && !deCall.isEmpty () && nbm_ignore_has (ignoreList, deCall);
+                ig.ignoreToday = ui->actionIgnoreToday->isChecked ();
+                if (ig.ignoreToday && !deCall.isEmpty ())
+                  {
+                    auto const workedOn = [&] (QDate const& date) {
+                      return txLog.contains (QRegularExpression {date.toString ("yyyy-MM-dd")
+                                                                  + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9],"
+                                                                  + QRegularExpression::escape (deCall) + ","});
+                    };
+                    auto const today = QDateTime::currentDateTimeUtc ().date ();
+                    ig.workedToday = workedOn (today) || (m_config.twoDays () && workedOn (today.addDays (-1)));
+                  }
+                ig.ignoreB4 = ui->actionIgnoreB4->isChecked ();
+                ig.workedOnBand = same && classification.workedOnBand && classification.workedOnBand->call;
+                if (ig.ignoreB4 && !same && !deCall.isEmpty ())
+                  {
+                    auto const facts = classifyDecode (decodedtext0, m_mode, nominalRxBand (), m_logBook);
+                    ig.workedOnBand = facts.workedOnBand && facts.workedOnBand->call;
+                  }
+                ig.armedOrTx = pounce || m_auto;
+                ig.answerAll = nbmAnswerAllCaller (decodedtext0);
+                ig.bypass = ui->cbBypass->isChecked ();
+                ignored = nbm::wp::ignoredForAutoAnswer (ig);
+              }
             updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
                                 decodeContext.diskData, same ? &classification : nullptr);
           }

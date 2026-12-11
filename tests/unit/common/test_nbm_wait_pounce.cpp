@@ -156,6 +156,36 @@ private Q_SLOTS:
     nbm::wp::sync (v.wp, nbm::wp::linkedButtons (&v.window, v.wp), false, true, false);
     QVERIFY (!b->isEnabled ());
   }
+
+  // IC8TEM-Claude (11/12, revisione del manuale W&P): le righe «Ignora» valgono per la risposta automatica anche in
+  // FT8/FT4 (prima solo in MSK144). Risp. B4 della vista JTDX = contrario di ignoreB4.
+  void ignoreRowsForAutoAnswer ()
+  {
+    using nbm::wp::IgnoreFacts;
+    using nbm::wp::ignoredForAutoAnswer;
+    IgnoreFacts f;
+    QVERIFY (!ignoredForAutoAnswer (f));                       // niente acceso: si risponde
+    f.workedOnBand = true; f.armedOrTx = true;
+    QVERIFY (!ignoredForAutoAnswer (f));                       // gia' lavorato ma «Ignora B4» spento (Risp. B4 acceso)
+    f.ignoreB4 = true;
+    QVERIFY (ignoredForAutoAnswer (f));                        // «Ignora B4» acceso: il W&P non lo chiama
+    f.armedOrTx = false;
+    QVERIFY (!ignoredForAutoAnswer (f));                       // come WSJT-X: vale solo con W&P armato o TX accesa
+    f.armedOrTx = true; f.bypass = true;
+    QVERIFY (!ignoredForAutoAnswer (f));                       // Bypass dei filtri
+    f.bypass = false; f.answerAll = true;
+    QVERIFY (!ignoredForAutoAnswer (f));                       // voce 133: «rispondi a tutti» chi risponde al mio CQ
+    f = IgnoreFacts {};
+    f.ignoreToday = true; f.workedToday = true;
+    QVERIFY (ignoredForAutoAnswer (f));                        // lavorato oggi
+    f.answerAll = true;
+    QVERIFY (!ignoredForAutoAnswer (f));
+    f = IgnoreFacts {};
+    f.ignoreIgnored = true; f.inIgnoreList = true; f.answerAll = true;
+    QVERIFY (ignoredForAutoAnswer (f));                        // l'elenco degli ignorati vince anche su «rispondi a tutti»
+    f.inIgnoreList = false;
+    QVERIFY (!ignoredForAutoAnswer (f));
+  }
 };
 
 QTEST_MAIN (NbmWaitPounceTest)
