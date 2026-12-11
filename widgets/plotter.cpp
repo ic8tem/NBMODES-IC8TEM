@@ -120,8 +120,7 @@ void CPlotter::resizeEvent(QResizeEvent* )                    //resizeEvent()
 //    m_line=0;
     m_DialOverlayPixmap = QPixmap(m_Size.width(), m_h);
     m_DialOverlayPixmap.fill(Qt::transparent);
-    m_HoverOverlayPixmap = QPixmap(m_Size.width(), m_h);
-    m_HoverOverlayPixmap.fill(Qt::transparent);
+    m_hoverWidthPx = -1;   // IC8TEM-Claude (11/12, voce 180 = T1 #15): si ricalcola in DrawOverlay
     m_2DPixmap = QPixmap(m_Size.width(), m_h2);
     m_2DPixmap.fill(Qt::black);
     m_WaterfallPixmap = QPixmap(kWaterfallStorageWidth, m_h1);
@@ -163,8 +162,13 @@ void CPlotter::paintTo (QPainter& painter)
     painter.setClipRect (0, 0, m_scale.width (), std::max (0, m_h-30));
     painter.drawPixmap(0,0,m_DialOverlayPixmap);
     painter.restore ();
-    if(m_lastMouseX >= 0 && m_lastMouseX != x){
-      painter.drawPixmap(m_lastMouseX, 0, m_HoverOverlayPixmap);
+    if(m_lastMouseX >= 0 && m_lastMouseX != x && m_hoverWidthPx >= 0){
+      // IC8TEM-Claude (11/12, voce 180 = T1 #15): le due linee bianche direttamente (stessi pixel del vecchio strato)
+      painter.save ();
+      painter.setPen (QPen (Qt::white));
+      painter.drawLine (m_lastMouseX, 30, m_lastMouseX, m_hoverBottomPx);
+      painter.drawLine (m_lastMouseX + m_hoverWidthPx, 30, m_lastMouseX + m_hoverWidthPx, m_hoverBottomPx);
+      painter.restore ();
     }
   }
   m_lastPaintedX = m_lastMouseX;
@@ -982,18 +986,16 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
         label (m_txFreq, QString {"TX %1"}.arg (m_txFreq), QColor {110, 20, 20, 220}, QColor {255, 210, 200}, +1);
     }
 
-  QPainter hoverPainter(&m_HoverOverlayPixmap);
-  if (m_bars) {
-    if (!hoverPainter.isActive()) hoverPainter.begin(this);
+  // IC8TEM-Claude (11/12, voce 180 = T1 #15, piano T1 secondo giro): prima qui si ridisegnava m_HoverOverlayPixmap
+  // (largo e alto come il plotter, quasi tutto trasparente: ~2,5 MB a 1600x400) con due linee bianche, e paintTo lo
+  // fondeva intero a ogni movimento del mouse. Ora si tengono solo le due misure (stessi limiti di drawablePixel
+  // sullo strato largo m_Size.width () e alto m_h) e paintTo traccia le linee.
+  m_hoverWidthPx = -1;
+  if (m_bars && m_Size.width () > 0 && m_h > 0) {
 //    if(m_mode=="FT8" and m_bSuperHound) bw=1500;  // not useful for the white bars
     int fwidth=XfromFreq(m_rxFreq+bw)-XfromFreq(m_rxFreq);;
-    hoverPainter.setCompositionMode(QPainter::CompositionMode_Source);
-    hoverPainter.fillRect(0, 0, m_Size.width(), m_h, Qt::transparent);
-    hoverPainter.setPen(QPen(Qt::white));              // white bars
-    int const hoverBottom = drawablePixel(m_h, m_HoverOverlayPixmap.height());
-    hoverPainter.drawLine(0, 30, 0, hoverBottom);              // first slot, left line hover
-    hoverPainter.drawLine(drawablePixel(fwidth, m_HoverOverlayPixmap.width()), 30,
-                          drawablePixel(fwidth, m_HoverOverlayPixmap.width()), hoverBottom);
+    m_hoverBottomPx = drawablePixel(m_h, m_h);
+    m_hoverWidthPx = drawablePixel(fwidth, m_Size.width());
   }
 
   if(m_dialFreq>10.13 and m_dialFreq< 10.15 and m_mode.mid(0,4)!="WSPR" and m_mode!="FST4W") {
