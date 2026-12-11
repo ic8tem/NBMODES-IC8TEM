@@ -16,6 +16,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QFutureWatcher>
 #include <QMenu>
 #include <QMessageBox>
 #include <QSettings>
@@ -23,6 +24,7 @@
 #include <QStatusBar>
 #include <QTimer>
 #include <QUrl>
+#include <QtConcurrent/QtConcurrentRun>
 #include "Logger.hpp"
 #include "logbook/logbook.h"
 #include "widgets/NbmCrashReport.hpp"
@@ -31,6 +33,53 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmMshvSettings.hpp"
 #include "widgets/NbmPingDisplay.hpp"
+extern qint32 g_iptt;   // widgets/mainwindow.cpp (PTT acceso)
+
+namespace
+{
+  // IC8TEM-Claude (11/12, revisione 1.9.0): voce 223, copia del log fuori dal thread GUI. Una sola copia alla volta
+  // (busy) e un solo rinvio in attesa se si e' in TX (retry). MainWindow e' una sola: bastano due variabili del file
+  bool nbmLogCopyBusy {false};
+  bool nbmLogCopyRetry {false};
+  struct NbmLogCopyResult
+  {
+    int copied {0};
+    QStringList shrunk;   // avvisi «file sceso sotto la copia di oggi», da scrivere nel registro dal thread GUI
+  };
+
+  // tutto il lavoro sul disco: solo percorsi in ingresso, niente oggetti della finestra (gira in QtConcurrent)
+  NbmLogCopyResult nbmLogCopyWork (QString const& rootPath, QString const& day, QStringList const& sources)
+  {
+    NbmLogCopyResult r;
+    QDir root {rootPath};
+    if (!root.mkpath (day)) return r;
+    QDir const dest {root.absoluteFilePath (day)};
+    for (auto const& src : sources)
+      {
+        QFileInfo const fi {src};
+        if (!fi.exists () || fi.size () == 0) continue;
+        auto const out = dest.absoluteFilePath (fi.fileName ());
+        QFileInfo const old {out};
+        auto const d = nbm::mshvset::copyDecision (fi.size (), fi.lastModified ().toMSecsSinceEpoch (), old.exists (), old.size (),
+                                                   old.exists () ? old.lastModified ().toMSecsSinceEpoch () : 0);
+        if (d == nbm::mshvset::CopyDecision::Same) continue;
+        if (d == nbm::mshvset::CopyDecision::Shrunk)
+          {
+            r.shrunk << QStringLiteral ("%1 e' sceso a %2 byte contro %3 della copia di oggi")
+                          .arg (fi.fileName ()).arg (fi.size ()).arg (old.size ());
+            continue;
+          }
+        auto const tmp = dest.absoluteFilePath (fi.fileName () + ".tmp");
+        QFile::remove (tmp);
+        if (!QFile::copy (src, tmp)) continue;   // CopyFile tiene l'ora del file: serve a copyDecision
+        QFile::remove (out);
+        if (QFile::rename (tmp, out)) ++r.copied;
+      }
+    for (auto const& old : nbm::mshvset::copiesToDelete (root.entryList (QDir::Dirs | QDir::NoDotAndDotDot)))
+      QDir {root.absoluteFilePath (old)}.removeRecursively ();
+    return r;
+  }
+}
 
 namespace
 {
@@ -284,37 +333,40 @@ void MainWindow::nbmMsPeriodDone (QString const& utc)
 void MainWindow::nbmLogDailyCopy ()
 {
   if (!m_settings->value ("NBM/LogDailyCopy", true).toBool ()) return;
-  if (m_transmitting) return;   // revisione: niente copie (thread GUI, disco) durante la TX; si riprova fra un'ora
-  QDir const data {m_config.writeable_data_dir ()};
-  QDir root {data.absoluteFilePath ("log-copies")};
-  auto const day = nbm::mshvset::copyDirName (QDateTime::currentDateTimeUtc ().date ());
-  if (!root.mkpath (day)) return;
-  QDir const dest {root.absoluteFilePath (day)};
-  int copied = 0;
-  for (auto const& src : {m_config.adif_log_file_path (), data.absoluteFilePath ("wsjtx.log")})
+  if (nbmLogCopyBusy) return;   // la copia di prima non e' ancora finita
+  // IC8TEM-Claude (11/12, revisione 1.9.0): mai durante una TX o col PTT acceso: si rimanda di 10 s (non di un'ora,
+  // altrimenti con la TX ogni periodo la copia saltava sempre). 10 s non e' multiplo dei periodi di 15 s: il rinvio cade
+  // presto in un periodo di ricezione
+  if (m_transmitting || g_iptt == 1)
     {
-      QFileInfo const fi {src};
-      if (!fi.exists () || fi.size () == 0) continue;
-      auto const out = dest.absoluteFilePath (fi.fileName ());
-      QFileInfo const old {out};
-      auto const d = nbm::mshvset::copyDecision (fi.size (), fi.lastModified ().toMSecsSinceEpoch (), old.exists (), old.size (),
-                                                 old.exists () ? old.lastModified ().toMSecsSinceEpoch () : 0);
-      if (d == nbm::mshvset::CopyDecision::Same) continue;
-      if (d == nbm::mshvset::CopyDecision::Shrunk)
+      if (!nbmLogCopyRetry)
         {
-          LOG_WARN ("Copia giornaliera: " << fi.fileName () << " e' sceso a " << fi.size () << " byte contro " << old.size ()
-                    << " della copia di oggi: copia tenuta, controlla il log");
-          continue;
+          nbmLogCopyRetry = true;
+          QTimer::singleShot (10000, this, [this] {
+              nbmLogCopyRetry = false;
+              nbmLogDailyCopy ();
+            });
         }
-      auto const tmp = dest.absoluteFilePath (fi.fileName () + ".tmp");
-      QFile::remove (tmp);
-      if (!QFile::copy (src, tmp)) continue;   // CopyFile tiene l'ora del file: serve a copyDecision
-      QFile::remove (out);
-      if (QFile::rename (tmp, out)) ++copied;
+      return;
     }
-  for (auto const& old : nbm::mshvset::copiesToDelete (root.entryList (QDir::Dirs | QDir::NoDotAndDotDot)))
-    QDir {root.absoluteFilePath (old)}.removeRecursively ();
-  if (copied) LOG_DEBUG ("Copia giornaliera del log in log-copies/" << day << " (" << copied << " file)");
+  // IC8TEM-Claude (11/12, revisione 1.9.0): la copia (CopyFile dell'ADIF intero, decine di MB su PC vecchi con disco
+  // meccanico) gira fuori dal thread GUI: guiUpdate e l'inizio della TX non aspettano il disco. Al thread vanno solo i
+  // percorsi; il registro si scrive qui, a copia finita
+  QDir const data {m_config.writeable_data_dir ()};
+  auto const rootPath = data.absoluteFilePath ("log-copies");
+  auto const day = nbm::mshvset::copyDirName (QDateTime::currentDateTimeUtc ().date ());
+  QStringList const sources {m_config.adif_log_file_path (), data.absoluteFilePath ("wsjtx.log")};
+  nbmLogCopyBusy = true;
+  auto * watcher = new QFutureWatcher<NbmLogCopyResult> {this};
+  connect (watcher, &QFutureWatcher<NbmLogCopyResult>::finished, this, [watcher, day] {
+      nbmLogCopyBusy = false;
+      auto const r = watcher->result ();
+      for (auto const& w : r.shrunk)
+        LOG_WARN ("Copia giornaliera: " << w << ": copia tenuta, controlla il log");
+      if (r.copied) LOG_DEBUG ("Copia giornaliera del log in log-copies/" << day << " (" << r.copied << " file)");
+      watcher->deleteLater ();
+    });
+  watcher->setFuture (QtConcurrent::run (nbmLogCopyWork, rootPath, day, sources));
 }
 
 void MainWindow::nbmSettingsExport ()

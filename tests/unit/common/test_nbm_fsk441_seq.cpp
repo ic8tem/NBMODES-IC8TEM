@@ -5,6 +5,8 @@
 #include "widgets/NbmJt6mLevel.hpp"
 #include "widgets/NbmFsk441Rx.hpp"
 
+#include <QSettings>
+#include <QTemporaryDir>
 #include <QtTest>
 
 using namespace nbm::fsk441;
@@ -478,6 +480,42 @@ private Q_SLOTS:
     QVERIFY (s.stopTx);
     s = next (4, QStringLiteral ("IC8TEM OH5K 73"), kMy, kHis);
     QVERIFY (s.stopTx);
+  }
+
+  // IC8TEM-Claude (11/12, revisione 1.9.0): a ogni riga MS decodificata le macro vengono dalla cache; l'ini si
+  // rilegge solo dopo saveMacros (finestra Macro MS, numero progressivo) o invalidateMacrosCache
+  void macroCacheFollowsSave ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QSettings ini {dir.filePath (QStringLiteral ("m.ini")), QSettings::IniFormat};
+    invalidateMacrosCache ();
+    QCOMPARE (cachedMacros (&ini).kind, int (MacroReport));
+    // scritta a mano (non da saveMacros): la cache resta quella di prima, come voluto
+    ini.setValue (QStringLiteral ("NBM/MsMacros/Kind"), int (MacroGrid));
+    QCOMPARE (cachedMacros (&ini).kind, int (MacroReport));
+    invalidateMacrosCache ();
+    QCOMPARE (cachedMacros (&ini).kind, int (MacroGrid));
+    // saveMacros svuota la cache: numero progressivo dopo un QSO registrato
+    auto m = loadMacros (&ini);
+    m.kind = MacroContest;
+    m.serial = 12;
+    saveMacros (&ini, m);
+    QCOMPARE (cachedMacros (&ini).kind, int (MacroContest));
+    QCOMPARE (cachedMacros (&ini).serial, 12);
+    // altre impostazioni (o nessuna): si rilegge
+    QCOMPARE (cachedMacros (nullptr).kind, int (MacroReport));
+    QCOMPARE (cachedMacros (&ini).serial, 12);
+    // RSQ e QRG fuori regola con le regex static: come prima
+    ini.setValue (QStringLiteral ("NBM/MsMacros/Rsq"), QStringLiteral ("609"));
+    ini.setValue (QStringLiteral ("NBM/MsMacros/Qrg"), QStringLiteral ("37"));
+    QCOMPARE (loadMacros (&ini).rsq, QStringLiteral ("599"));
+    QVERIFY (loadMacros (&ini).qrg.isEmpty ());
+    ini.setValue (QStringLiteral ("NBM/MsMacros/Rsq"), QStringLiteral ("579"));
+    ini.setValue (QStringLiteral ("NBM/MsMacros/Qrg"), QStringLiteral ("370"));
+    QCOMPARE (loadMacros (&ini).rsq, QStringLiteral ("579"));
+    QCOMPARE (loadMacros (&ini).qrg, QStringLiteral ("370"));
+    invalidateMacrosCache ();
   }
 };
 

@@ -3377,6 +3377,14 @@ void MainWindow::nbmApplyQ65Preset (QString const& id)
   // le preimpostazioni Q65 per uso (voce 193: menu Decodifica, Aircraft scatter) passano al Q65 da sole: con il Q65
   // non ancora sbloccato prima il popup della voce 270, altrimenti niente
   if (m_mode != "Q65" && !nbmExpEnsureUnlocked (QStringLiteral ("Q65"))) return;
+  // IC8TEM-Claude (11/12, revisione 1.9.0): il popup di sblocco e' modale e fa girare il ciclo degli eventi, intanto
+  // puo' partire la TX della sequenza (FT8 con Abilita TX e CQ): ricontrolla prima di cambiare modo, periodo e Tx Hz.
+  // Lo sblocco resta salvato, l'operatore riprova a TX finita
+  if (m_modeLocked || m_transmitting || g_iptt == 1)
+    {
+      showStatusMessage (tr ("Q65 preset not applied: mode locked or transmitting"));
+      return;
+    }
   auto apply = [this, p, id] {
       if (m_mode != "Q65") return;
       if (p->emeDelay != m_config.decode_at_52s ())

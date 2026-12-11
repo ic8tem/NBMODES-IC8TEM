@@ -14070,7 +14070,8 @@ void MainWindow::nbmFsk441GenMsgs ()
   // «RSQ e numero progressivo» il rapporto inviato e' l'RSQ delle macro. La Tx7 di MSHV (CQ con la QRG) resta nella
   // finestra delle macro: qui le righe Tx sono sei
   auto const msMode = m_nbmPing ? m_nbmPing->msMode () : QString {};
-  auto const mac = nbm::fsk441::loadMacros (m_settings);
+  // IC8TEM-Claude (11/12, revisione 1.9.0): macro dalla cache (rilette solo dopo saveMacros), non dall'ini a ogni volta
+  auto const mac = nbm::fsk441::cachedMacros (m_settings);
   auto const f = nbm::fsk441::macroFields (mac, msMode, m_config.my_callsign (), his, m_config.my_grid (), rpt,
                                            qint64 (m_operatingFrequency.rx ()));
   auto const m = nbm::fsk441::messagesFromMacros (nbm::fsk441::macroGroupA (msMode) ? mac.a : mac.b, f);
@@ -14113,7 +14114,8 @@ bool MainWindow::nbmFsk441Decode (QString const& line)
   QString const my = m_config.my_callsign ();
   QString const his = ui->dxCallEntry->text ().trimmed ().toUpper ();
   // voce 148: locatori e RSQ contano solo col tipo di macro scelto (Strumenti › Macro MS)
-  int const exch = nbm::fsk441::exchangeFor (nbm::fsk441::loadMacros (m_settings), m_nbmPing->msMode ());
+  // IC8TEM-Claude (11/12, revisione 1.9.0): a ogni riga MS decodificata: macro dalla cache, non 7 letture dell'ini
+  int const exch = nbm::fsk441::exchangeFor (nbm::fsk441::cachedMacros (m_settings), m_nbmPing->msMode ());
   auto const r = nbm::fsk441::parse (msg, my, his, exch);
   if (r.hasHis && nbm::fsk441::baseCall (his) == m_nbmFskRptCall)
     {
@@ -14136,7 +14138,7 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
   if (!nbmFsk441Active ()) return false;
   QString const msg = nbmFsk441Text (line);
   auto const s = nbm::fsk441::pick (msg, m_config.my_callsign (),
-                                    nbm::fsk441::exchangeFor (nbm::fsk441::loadMacros (m_settings), m_nbmPing->msMode ()));
+                                    nbm::fsk441::exchangeFor (nbm::fsk441::cachedMacros (m_settings), m_nbmPing->msMode ()));
   if (!s.ntx) return true;   // niente nominativo da chiamare: come WSJT-X, il doppio clic non cambia niente
   m_nbmFskLastMs = 0;        // il ping della riga cliccata non e' noto: il rapporto si fa coi prossimi
   m_nbmFskLastDb = -99;

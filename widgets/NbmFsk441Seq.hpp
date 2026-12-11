@@ -169,6 +169,11 @@ namespace nbm
     // NBM/MsMacros/...; senza chiavi (o con macro vuote) quelle di serie di MSHV: Regione 1, rapporto
     Macros loadMacros (QSettings * settings);
     void saveMacros (QSettings * settings, Macros const& m);
+    // IC8TEM-Claude (11/12, revisione 1.9.0): loadMacros rilegge 7 chiavi dell'ini; a ogni riga MS decodificata (e a
+    // ogni doppio clic) si usa questa, che le rilegge solo dopo saveMacros o invalidateMacrosCache. Solo thread GUI;
+    // il riferimento vale fino alla prossima saveMacros
+    Macros const& cachedMacros (QSettings * settings);
+    void invalidateMacrosCache ();
 
     struct MacroFields
     {

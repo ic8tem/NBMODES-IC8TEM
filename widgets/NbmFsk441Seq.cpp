@@ -559,8 +559,12 @@ namespace nbm
           m.qrg = settings->value (QStringLiteral ("NBM/MsMacros/Qrg")).toString ().trimmed ();
         }
       // RSQ come lo controlla MSHV: R 1-5, S e Q almeno 1
-      if (!QRegularExpression {QStringLiteral ("^[1-5][1-9][1-9]$")}.match (m.rsq).hasMatch ()) m.rsq = QStringLiteral ("599");
-      if (!QRegularExpression {QStringLiteral ("^[0-9]{3}$")}.match (m.qrg).hasMatch ()) m.qrg.clear ();
+      // IC8TEM-Claude (11/12, revisione 1.9.0): regex compilate una volta sola (prima a ogni chiamata, cioe' a ogni
+      // riga MS decodificata su PC vecchi)
+      static QRegularExpression const rsqOk {QStringLiteral ("^[1-5][1-9][1-9]$")};
+      static QRegularExpression const qrgOk {QStringLiteral ("^[0-9]{3}$")};
+      if (!rsqOk.match (m.rsq).hasMatch ()) m.rsq = QStringLiteral ("599");
+      if (!qrgOk.match (m.qrg).hasMatch ()) m.qrg.clear ();
       // una lista incompleta (chiave rovinata a mano) si completa con quelle di serie, riga per riga
       auto complete = [] (QStringList & l, QStringList const& def) {
           while (l.size () < 7) l << QString {};
@@ -573,8 +577,43 @@ namespace nbm
       return m;
     }
 
+    namespace
+    {
+      // IC8TEM-Claude (11/12, revisione 1.9.0): le macro lette dall'ini, tenute finche' saveMacros non le cambia
+      // (OK della finestra Macro MS, numero progressivo dopo un QSO registrato). Solo thread GUI
+      struct MacrosCache
+      {
+        QSettings * settings {nullptr};
+        bool valid {false};
+        Macros macros;
+      };
+      MacrosCache & macrosCache ()
+      {
+        static MacrosCache c;
+        return c;
+      }
+    }
+
+    Macros const& cachedMacros (QSettings * settings)
+    {
+      auto & c = macrosCache ();
+      if (!c.valid || c.settings != settings)
+        {
+          c.macros = loadMacros (settings);
+          c.settings = settings;
+          c.valid = true;
+        }
+      return c.macros;
+    }
+
+    void invalidateMacrosCache ()
+    {
+      macrosCache ().valid = false;
+    }
+
     void saveMacros (QSettings * settings, Macros const& m)
     {
+      invalidateMacrosCache ();   // revisione 1.9.0: la prossima cachedMacros rilegge le chiavi appena scritte
       if (!settings) return;
       settings->setValue (QStringLiteral ("NBM/MsMacros/Region"), m.region);
       settings->setValue (QStringLiteral ("NBM/MsMacros/Kind"), m.kind);
