@@ -6,7 +6,7 @@ Ramo `v300-sat-split` (da `rel190`), cartella `src-v300`; non unito, niente push
 - Fatto: log QO-100 giusto anche con la coppia spenta (dial sulla discesa o sulla salita), con «già lavorato» sulla 13cm; casella «Split libero» in Strumenti › Crossband RX/TX (radio solo per il PTT, Rig «None» + DTR/RTS o VOX, Split operation «None»). Prova `test_nbm_crossband` 11/11; i file toccati compilano (-fsyntax-only con -Werror); compilazione completa e ctest non fatti (c'era un'altra build in corso).
 - Da fare / da provare:
   - prova in aria di IT9FTP (Rig «None», PTT DTR/RTS, coppia QO-100 FT8 in split libero, «OK e vai alla frequenza RX»), poi ADIF caricato su LoTW;
-  - in split libero con una radio via CAT (non «None») il programma manda ancora la frequenza di ricezione alla radio, con gli offset della tabella Stazioni: per «solo PTT» va scelto Rig «None»;
+  - (fatto, revisione di rel1100) in split libero con una radio via CAT (non «None») ora la TX è rifiutata con avviso che chiede Rig «None»: il programma spegneva lo split della radio (sync_transceiver -> RIG_SPLIT_OFF) e la TX andava sul VFO di RX, fuori trasponder. Prova `free_split_cat_rig`;
   - manuale it/en: paragrafo QO-100 con up-converter e split libero.
 
 ## Voce 156 (10/12 sera): richieste di IK0NHT (ramo `v156-ik0nht`, cartella `src-v156`)
