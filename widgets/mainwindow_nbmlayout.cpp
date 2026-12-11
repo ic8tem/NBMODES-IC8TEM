@@ -5425,6 +5425,16 @@ void MainWindow::nbmApplyTooltips ()
               m_nbmMock->asideWindow->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASIDE"));
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
                       << (ok ? "" : " (errore)"));
+            // IC8TEM-Claude (11/12, voce 179 ex 135): misura del riquadro rosso nella foto (altezza vera contro
+            // quella del testo alla sua larghezza, e una riga di testo) per dire senza guardare se e' troppo alto
+            if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->isVisible ())
+              {
+                auto const * err = m_nbmMock->errorBanner.data ();
+                auto const * banner = dynamic_cast<nbm::BannerLabel const *> (err);
+                LOG_INFO ("Prova NBM_GRAB: riquadro rosso " << err->width () << "x" << err->height ()
+                          << ", testo alla sua larghezza " << (banner ? banner->naturalHeightFor (err->width ()) : -1)
+                          << " px, una riga " << err->fontMetrics ().lineSpacing () << " px");
+              }
           });
       });
   nbmWantedGuiTest ();   // voce 6: prova a vista (NBM_WANTED_TEST, solo --test-mode)
