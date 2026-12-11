@@ -1,0 +1,50 @@
+# NBMODES-IC8TEM - carica nella release i pacchetti gia' compilati da altre run.
+# IC8TEM-Claude (11/12, IC8TEM: «ma poi i prossimi li carichi tu diretto?»): dal browser si allegano solo file fino a
+# 10 MB e i pacchetti ne pesano 40-80, cosi' IC8TEM doveva trascinarli a mano. Questo lavoro prende gli artefatti
+# «nbmodes-ic8tem-*» delle run elencate in .github/carica-release.env (TAG=... e RUNS=id1 id2 ...) e li allega alla
+# release TAG, con un file SHA256 per ogni run. Parte col push sul ramo carica-release: non ricompila niente (1-2 min).
+name: NBMODES-IC8TEM carica nella release
+
+on:
+  push:
+    branches: [carica-release]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  carica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Scarica e allega
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          . .github/carica-release.env
+          echo "release: $TAG  run: $RUNS"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName
+          mkdir -p out
+          for run in $RUNS; do
+            names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" \
+                      -q '.artifacts[] | select(.expired == false) | select(.name | startswith("nbmodes-ic8tem-")) | .name')
+            if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-*"; exit 1; fi
+            for n in $names; do
+              echo "== run $run: $n"
+              gh run download "$run" --repo "$GITHUB_REPOSITORY" -n "$n" -D "dl/$n"
+            done
+          done
+          # solo i pacchetti: i file SHA256 delle singole run si rifanno qui sotto tutti insieme
+          find dl -type f ! -iname '*sha256*' -exec cp -v {} out/ \;
+          cd out
+          sha256sum * | tee "../SHA256-$(echo "$RUNS" | tr ' ' '-').txt"
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber *
+          cd ..
+          echo "## Allegati a $TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat SHA256-*.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
