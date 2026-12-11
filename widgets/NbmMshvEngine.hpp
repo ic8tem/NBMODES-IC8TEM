@@ -90,6 +90,7 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 210): l'ultima richiesta e' un clic sul display (decodePick), non un periodo intero
     bool picking () const {return picking_;}
     bool threadBusy () const;   // voce 210: il thread di MSHV sta ancora decodificando
+    QString runningUtc () const;   // voce 210: periodo che il thread sta decodificando (vuoto se fermo)
 
   private:
     void ensure ();
@@ -111,6 +112,7 @@ namespace nbm
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori
     int reqSerial_ {0};    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
+    QString runUtc_;       // voce 210: utc dell'ultima decodifica partita davvero
     int runGen_ {-1};      // IC8TEM-Claude (5/12, T3 multimodo): gen_ della decodifica partita davvero in MSHV
     std::vector<int> buf_;
   };

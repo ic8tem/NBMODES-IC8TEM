@@ -5703,7 +5703,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
               // IC8TEM-Claude (11/12, voce 210): il motore N tiene l'audio dei soli periodi che MSHV decodifica davvero
               if (auto * fskN = m_nbmMshv->findChild<nbm::Fsk441NRunner *> ())
-                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples);
+                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples, m_nbmMshv->runningUtc ());
               m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
             }
         });

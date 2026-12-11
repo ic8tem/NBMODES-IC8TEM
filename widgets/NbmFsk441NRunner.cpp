@@ -30,7 +30,7 @@ namespace nbm
     LOG_INFO ("FSK441-N: secondo motore FSK441 " << (on ? "acceso" : "spento"));
   }
 
-  void Fsk441NRunner::periodStart (QString const& utc, QVector<short> const& samples)
+  void Fsk441NRunner::periodStart (QString const& utc, QVector<short> const& samples, QString const& mshvRunning)
   {
     if (!on_) return;
     // IC8TEM-Claude (11/12, voce 210, prova a vista con 3 WAV di fila): MSHV ancora sul periodo prima. Prima il periodo
@@ -39,8 +39,9 @@ namespace nbm
     // e le righe vanno al periodo con lo stesso orario.
     // Revisione: la fine di MSHV non dice di quale periodo e', e ne puo' arrivare una sola per due periodi o una in
     // anticipo (fine del vecchio letta dopo l'avvio del nuovo): alla fine parte solo il periodo piu' vecchio. Se ne
-    // arriva un terzo, MSHV ha gia' superato il piu' vecchio: parte lui. Cosi' N non parte mai prima delle righe di
-    // MSHV del suo periodo, al massimo in ritardo (il display lo manda allora solo in Attivita' di banda)
+    // arriva un terzo: se MSHV sta ancora decodificando il piu' vecchio (mshvRunning), MSHV mettera' il nuovo al posto di
+    // quello in attesa e cosi' fa N («saltato»); altrimenti MSHV ha gia' finito il piu' vecchio e parte lui. Cosi' N non
+    // parte mai prima delle righe di MSHV del suo periodo, al massimo in ritardo (allora solo in Attivita' di banda)
     Job j {utc, samples, {}, impulseReject_};   // QVector condiviso: nessuna copia finche' nessuno lo cambia
     if (!collecting_)
       {
@@ -51,6 +52,11 @@ namespace nbm
       {
         wait_ = j;
         waiting_ = true;
+      }
+    else if (!mshvRunning.isEmpty () && mshvRunning.left (6) == cur_.utc.left (6))
+      {
+        LOG_INFO ("FSK441-N: periodo " << wait_.utc << " saltato (MSHV ancora sul periodo " << cur_.utc << ')');
+        wait_ = j;
       }
     else
       {

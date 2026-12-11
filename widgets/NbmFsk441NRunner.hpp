@@ -31,7 +31,7 @@ namespace nbm
     void setImpulseReject (bool on) {impulseReject_ = on;}
 
     // periodo FSK441 appena passato a MSHV (audio a 12000 Hz)
-    void periodStart (QString const& utc, QVector<short> const& samples);
+    void periodStart (QString const& utc, QVector<short> const& samples, QString const& mshvRunning);   // mshvRunning: MshvEngine::runningUtc ()
     // riga di MSHV di quel periodo (anche dal clic sul display: e' lo stesso audio); le righe di altri periodi no
     void mainLine (QString const& utc, double t, int ms, int df, QString const& msg);
     // fine della passata di MSHV: parte il motore N
