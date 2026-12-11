@@ -224,6 +224,7 @@ class Cloudlog;
 #include <deque>
 #include "logbook/NbmFilters.hpp"
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
+#include "NbmCqReturn.hpp"   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ»
 #include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
@@ -1392,6 +1393,16 @@ private:
   QPointer<QToolButton> m_nbmClockFixBtn;
   QPointer<QToolButton> m_nbmClockUndoBtn;
   QPointer<QToolButton> m_nbmClockHideBtn;
+  // IC8TEM-Claude (11/12, voce 350, IC8TEM: «un bottone per il rientro sulla frequenza di CQ»): dove si chiamava CQ
+  nbm::cqret::Memo m_nbmCqMemo;
+  QPointer<QToolButton> m_nbmCqReturnBtn;
+  nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
+  QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
+  void nbmCqReturnSetup ();
+  nbm::cqret::Now nbmCqReturnNow () const;
+  void nbmCqReturnUpdate ();
+  void nbmCqReturnMemorize (QString const& message);
+  void nbmCqReturnClicked ();
   nbm::NtpCheck * m_nbmNtp {nullptr};
   nbm::clockfix::DtTracker m_nbmDtTrack;
   QString m_nbmDtTrackMode;

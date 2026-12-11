@@ -7385,6 +7385,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         gen->addWidget (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")));
       if (borrow (ui->comboBoxCQ)) gen->addWidget (ui->comboBoxCQ);
       if (borrow (ui->cbCQTx)) gen->addWidget (ui->cbCQTx);
+      // IC8TEM-Claude (11/12, voce 350): «Rientro CQ» segue la casella «Tx CQ» (prestato dopo: si rende prima, stesso ordine)
+      if (borrow (m_nbmCqReturnBtn.data ())) gen->addWidget (m_nbmCqReturnBtn);
       {
         // SkipTx1 = il doppio clic su Tx 1 di WSJT-X (si parte da Tx2)
         auto * skip = new QCheckBox {tr ("SkipTx1"), txCol};

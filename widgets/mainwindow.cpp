@@ -1915,6 +1915,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   PerformanceTrace::Phase settings_restore {m_startup_trace_run, "mainwindow.settings_restore"};
   readSettings();            //Restore user's setup parameters
   nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta
+  nbmCqReturnSetup ();       // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» e CQ memorizzato
   settings_restore.finish ();
   PerformanceTrace::Phase runtime_initialize {m_startup_trace_run, "mainwindow.runtime_initialize"};
   connect (ui->respondComboBox, QOverload<int>::of (&QComboBox::currentIndexChanged), this,
@@ -10525,6 +10526,7 @@ void MainWindow::guiUpdate()
       }
     // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
     if (!nbmBackToCq) nbmMaTxStarted ();   // W2: chi ho chiamato e quando
+    if (!nbmBackToCq) nbmCqReturnMemorize (current_message);   // voce 350: dove si chiama CQ, per «Rientro CQ»
     LOG_INFO ("TX: messaggio \"" << current_message.trimmed ().toStdString () << "\" a " << ui->TxFreqSpinBox->value ()
               << " Hz, watchdog " << m_idleMinutes << "/" << m_config.watchdog () << " min"
               << (current_message != m_msgSent0 ? " (messaggio nuovo: watchdog azzerato)" : "")
@@ -10897,6 +10899,7 @@ void MainWindow::guiUpdate()
     if(!m_monitoring and !m_diskData) ui->signal_meter_widget->setValue(0,0);
     m_sec0=nsec;
     displayDialFrequency ();
+    nbmCqReturnUpdate ();   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» acceso/spento, fumetto
   }
   m_iptt0=g_iptt;
   m_btxok0=m_btxok;
@@ -13533,6 +13536,9 @@ void MainWindow::applyModeUiState(ModeUiState state)
   auto const showCqTxFrequency = visible(ModeUiControl::CqTxFrequency);
   ui->sbCQTxFreq->setVisible(showCqTxFrequency);
   ui->cbCQTx->setVisible(showCqTxFrequency);
+  // IC8TEM-Claude (11/12, voce 350, revisione): «Rientro CQ» solo dove c'e' «Tx CQ» (MSK144 e VHF): in FT8/FT4 la riga
+  // resta vuota e la finestra non si allarga
+  if (m_nbmCqReturnBtn) m_nbmCqReturnBtn->setVisible(showCqTxFrequency);
   auto const isCompoundCall = m_config.my_callsign() != m_baseCall;
   ui->cbCQTx->setEnabled(showCqTxFrequency && (!isCompoundCall || shortList(m_config.my_callsign())));
 

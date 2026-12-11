@@ -1181,3 +1181,9 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE l'11/12 sera (voce 350, ramo `v350-rientro-cq`, urgente), IC8TEM: «mi serve un bottone per il rientro sulla frequenza di CQ» (schermata MSK144 2 m, sked con PD4DX su 144,325 dalla chat KST):
+- pulsante «Rientro CQ» nella riga di «Tx CQ nnn», subito dopo la casella (vista JTDX: accanto a «Tx CQ»); visibile solo dove c'è «Tx CQ» (MSK144 e modi VHF), così in FT8/FT4 la finestra non si allarga.
+- Scelta: è il dial da cui si chiamava CQ, NON la frequenza della casella «Tx CQ nnn» (con «Tx CQ» acceso il dial è quello di ascolto, quindi tornandoci torna anche il CQ su nnn). Si memorizzano da soli dial, frequenze audio TX/RX, modo e banda quando parte la TX di un CQ che è la prima trasmissione su quel dial (il «poi CQ» automatico dopo lo sked non cancella il CQ vero); restano nelle impostazioni (`NBM/CqReturn/...`).
+- Spento senza CQ memorizzato, in TX/Accorda/PTT o con «Abilita TX» acceso, con il CQ su un'altra banda o in un altro modo, o se si è già lì. Il fumetto dice frequenza, modo e audio del CQ. Il clic usa lo stesso percorso dello sked di Astro (rifiutato in TX, con la radio in recupero o fuori gamma), non trasmette mai.
+- Prova: `test_nbm_cq_return`.
