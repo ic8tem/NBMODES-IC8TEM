@@ -317,7 +317,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/astro.cpp" line="81"/>
+        <location filename="../widgets/astro.cpp" line="83"/>
         <source>Astronomical Data</source>
         <translation type="unfinished"></translation>
     </message>
@@ -325,32 +325,32 @@
 <context>
     <name>Bands</name>
     <message>
-        <location filename="../models/Bands.cpp" line="139"/>
+        <location filename="../models/Bands.cpp" line="148"/>
         <source>Band name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/Bands.cpp" line="140"/>
+        <location filename="../models/Bands.cpp" line="149"/>
         <source>Lower frequency limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/Bands.cpp" line="141"/>
+        <location filename="../models/Bands.cpp" line="150"/>
         <source>Upper frequency limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/Bands.cpp" line="203"/>
+        <location filename="../models/Bands.cpp" line="212"/>
         <source>Band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/Bands.cpp" line="204"/>
+        <location filename="../models/Bands.cpp" line="213"/>
         <source>Lower Limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/Bands.cpp" line="205"/>
+        <location filename="../models/Bands.cpp" line="214"/>
         <source>Upper Limit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -447,7 +447,7 @@
     <message>
         <location filename="../GetUserId.cpp" line="29"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن</translation>
     </message>
 </context>
 <context>
@@ -879,7 +879,7 @@
 <context>
     <name>Configuration</name>
     <message>
-        <location filename="../Configuration.cpp" line="1625"/>
+        <location filename="../Configuration.cpp" line="1644"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>مکمل اسکین رپورٹ اور تشخیصی تفصیلات کے لیے History sources کھولیں۔</translation>
     </message>
@@ -900,10 +900,6 @@
         <translation>تبدیلیاں WSJT-X دوبارہ شروع کرنے کے بعد لاگو ہوں گی۔</translation>
     </message>
     <message>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>YYYYMMDDHHMMSS</source>
         <translation>YYYYMMDDHHMMSS</translation>
     </message>
@@ -916,641 +912,658 @@
         <translation>موجودہ کال سائن استعمال کریں</translation>
     </message>
     <message>
-        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
         <translation>صرف اس UTC تاریخ/وقت کے رابطے پہلے رابطہ شدہ شمار ہوتے ہیں (خالی = پورا لاگ)</translation>
     </message>
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>تاریخ/وقت سے لاگ بک فلٹر کریں (YYYYMMDDHHMMSS)</translation>
-    </message>
-    <message>
-        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Configuration::impl</name>
     <message>
-        <location filename="../Configuration.cpp" line="2716"/>
-        <location filename="../Configuration.cpp" line="3550"/>
-        <location filename="../Configuration.cpp" line="3588"/>
+        <location filename="../Configuration.cpp" line="2759"/>
+        <location filename="../Configuration.cpp" line="3623"/>
+        <location filename="../Configuration.cpp" line="3661"/>
         <source>&amp;Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2717"/>
-        <location filename="../Configuration.cpp" line="3592"/>
+        <location filename="../Configuration.cpp" line="2760"/>
+        <location filename="../Configuration.cpp" line="3665"/>
         <source>&amp;Insert ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2773"/>
-        <location filename="../Configuration.cpp" line="5611"/>
+        <location filename="../Configuration.cpp" line="2829"/>
+        <location filename="../Configuration.cpp" line="5766"/>
         <source>Find CAT settings</source>
         <translation>CAT ترتیبات تلاش کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2774"/>
+        <location filename="../Configuration.cpp" line="2830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2801"/>
+        <location filename="../Configuration.cpp" line="2857"/>
         <source>System default</source>
         <translation>سسٹم کی طے شدہ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2802"/>
+        <location filename="../Configuration.cpp" line="2858"/>
         <source>English</source>
         <translation>English</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2881"/>
+        <location filename="../Configuration.cpp" line="2954"/>
         <source>Wanted territory %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2895"/>
+        <location filename="../Configuration.cpp" line="2968"/>
         <source>Blacklist keyword %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2909"/>
+        <location filename="../Configuration.cpp" line="2982"/>
         <source>Whitelist keyword %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2923"/>
+        <location filename="../Configuration.cpp" line="2996"/>
         <source>Always pass keyword %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2925"/>
+        <location filename="../Configuration.cpp" line="2998"/>
         <source>CAT control port</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2926"/>
+        <location filename="../Configuration.cpp" line="2999"/>
         <source>CAT baud rate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2927"/>
+        <location filename="../Configuration.cpp" line="3000"/>
         <source>Default CAT data bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2928"/>
+        <location filename="../Configuration.cpp" line="3001"/>
         <source>Seven CAT data bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2929"/>
+        <location filename="../Configuration.cpp" line="3002"/>
         <source>Eight CAT data bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2930"/>
+        <location filename="../Configuration.cpp" line="3003"/>
         <source>Default CAT stop bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2931"/>
+        <location filename="../Configuration.cpp" line="3004"/>
         <source>One CAT stop bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2932"/>
+        <location filename="../Configuration.cpp" line="3005"/>
         <source>Two CAT stop bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2933"/>
+        <location filename="../Configuration.cpp" line="3006"/>
         <source>Default CAT handshake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2934"/>
+        <location filename="../Configuration.cpp" line="3007"/>
         <source>No CAT handshake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2935"/>
+        <location filename="../Configuration.cpp" line="3008"/>
         <source>XON/XOFF CAT handshake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2936"/>
+        <location filename="../Configuration.cpp" line="3009"/>
         <source>Hardware CAT handshake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2937"/>
+        <location filename="../Configuration.cpp" line="3010"/>
         <source>Force DTR control line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2938"/>
+        <location filename="../Configuration.cpp" line="3011"/>
         <source>Force RTS control line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2939"/>
+        <location filename="../Configuration.cpp" line="3012"/>
         <source>VOX PTT method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2940"/>
+        <location filename="../Configuration.cpp" line="3013"/>
         <source>DTR PTT method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2941"/>
+        <location filename="../Configuration.cpp" line="3014"/>
         <source>CAT PTT method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2942"/>
+        <location filename="../Configuration.cpp" line="3015"/>
         <source>RTS PTT method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2943"/>
+        <location filename="../Configuration.cpp" line="3016"/>
         <source>PTT control port</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2944"/>
+        <location filename="../Configuration.cpp" line="3017"/>
         <source>Rear or data transmit audio source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2945"/>
+        <location filename="../Configuration.cpp" line="3018"/>
         <source>Front or mic transmit audio source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2946"/>
+        <location filename="../Configuration.cpp" line="3019"/>
         <source>No radio mode control</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2947"/>
+        <location filename="../Configuration.cpp" line="3020"/>
         <source>USB radio mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2948"/>
+        <location filename="../Configuration.cpp" line="3021"/>
         <source>Data or packet radio mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2949"/>
+        <location filename="../Configuration.cpp" line="3022"/>
         <source>No split operation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2950"/>
+        <location filename="../Configuration.cpp" line="3023"/>
         <source>Rig split operation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2951"/>
+        <location filename="../Configuration.cpp" line="3024"/>
         <source>Fake It split operation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2952"/>
+        <location filename="../Configuration.cpp" line="3025"/>
         <source>CAT poll interval</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2953"/>
+        <location filename="../Configuration.cpp" line="3026"/>
         <source>Footswitch T/R</source>
         <translation>فٹ سوئچ T/R</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2954"/>
+        <location filename="../Configuration.cpp" line="3027"/>
         <source>Use footswitch</source>
         <translation>فٹ سوئچ استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2955"/>
+        <location filename="../Configuration.cpp" line="3028"/>
         <source>Footswitch port</source>
         <translation>فٹ سوئچ پورٹ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2956"/>
+        <location filename="../Configuration.cpp" line="3029"/>
         <source>Footswitch input line</source>
         <translation>فٹ سوئچ ان پٹ لائن</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2957"/>
+        <location filename="../Configuration.cpp" line="3030"/>
         <source>Frequency calibration slope</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2958"/>
+        <location filename="../Configuration.cpp" line="3031"/>
         <source>Frequency calibration intercept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2959"/>
+        <location filename="../Configuration.cpp" line="3032"/>
         <source>Working frequencies table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2965"/>
+        <location filename="../Configuration.cpp" line="3038"/>
         <source>Browse suggestions...</source>
         <translation>تجاویز براؤز کریں...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2966"/>
+        <location filename="../Configuration.cpp" line="3039"/>
         <source>Dismiss</source>
         <translation>مسترد کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2976"/>
+        <location filename="../Configuration.cpp" line="3049"/>
         <source>Station information table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2977"/>
+        <location filename="../Configuration.cpp" line="3050"/>
         <source>Decode highlighting rules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2978"/>
+        <location filename="../Configuration.cpp" line="3051"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2979"/>
+        <location filename="../Configuration.cpp" line="3052"/>
         <source>Decode highlighting actions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2981"/>
+        <location filename="../Configuration.cpp" line="3054"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2982"/>
+        <location filename="../Configuration.cpp" line="3055"/>
         <source>Move selected highlighting rule up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2983"/>
+        <location filename="../Configuration.cpp" line="3056"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2984"/>
+        <location filename="../Configuration.cpp" line="3057"/>
         <source>Move selected highlighting rule down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2985"/>
+        <location filename="../Configuration.cpp" line="3058"/>
         <source>Move the selected highlighting rule later in priority order.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2986"/>
+        <location filename="../Configuration.cpp" line="3059"/>
         <source>Decode highlighting color presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2987"/>
+        <location filename="../Configuration.cpp" line="3060"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2988"/>
+        <location filename="../Configuration.cpp" line="3061"/>
         <source>Reset decode highlighting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2989"/>
+        <location filename="../Configuration.cpp" line="3062"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2990"/>
+        <location filename="../Configuration.cpp" line="3063"/>
         <source>Orange highlight callsigns and grids</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2991"/>
+        <location filename="../Configuration.cpp" line="3064"/>
         <source>Blue highlight callsigns and grids</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2992"/>
+        <location filename="../Configuration.cpp" line="3065"/>
         <source>Manage worked-before history sources</source>
         <translation>پہلے رابطے کی ہسٹری کے ماخذ کا نظم</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2993"/>
+        <location filename="../Configuration.cpp" line="3066"/>
         <source>Worked-before history loading status</source>
         <translation>پہلے رابطے کی ہسٹری لوڈ کی حالت</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2994"/>
+        <location filename="../Configuration.cpp" line="3067"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
         <translation>آخری اسکین کا نتیجہ۔ ماخذ کے راستوں اور خرابی کی تفصیل کے لیے History sources کھولیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3332"/>
+        <location filename="../Configuration.cpp" line="3405"/>
         <source>Failed to create save directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3333"/>
+        <location filename="../Configuration.cpp" line="3406"/>
         <source>path: &quot;%1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3344"/>
+        <location filename="../Configuration.cpp" line="3417"/>
         <source>Failed to create samples directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3345"/>
+        <location filename="../Configuration.cpp" line="3418"/>
         <source>path: &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3596"/>
+        <location filename="../Configuration.cpp" line="3669"/>
         <source>Add suggested frequencies ...</source>
         <translation>تجویز کردہ فریکوئنسیاں شامل کریں ...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3601"/>
+        <location filename="../Configuration.cpp" line="3674"/>
         <source>&amp;Load ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3605"/>
+        <location filename="../Configuration.cpp" line="3678"/>
         <source>&amp;Save as ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3609"/>
+        <location filename="../Configuration.cpp" line="3682"/>
         <source>&amp;Merge ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3613"/>
+        <location filename="../Configuration.cpp" line="3686"/>
         <source>&amp;Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3634"/>
+        <location filename="../Configuration.cpp" line="3707"/>
         <source>Bands shown</source>
         <translation>دکھائے گئے بینڈز</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3636"/>
+        <location filename="../Configuration.cpp" line="3709"/>
         <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list above. Same choice as View › Mode and band buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>بند کیے گئے بینڈز بینڈ پٹی، کمپیکٹ پٹی کی بینڈ فہرست اور MSHV ترتیب سے غائب ہو جاتے ہیں۔ ان کی فریکوئنسیاں اوپر کی فہرست میں رہتی ہیں۔ یہی انتخاب منظر › موڈ اور بینڈ کے بٹن میں ہے۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3657"/>
+        <location filename="../Configuration.cpp" line="3730"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>سب</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3658"/>
+        <location filename="../Configuration.cpp" line="3731"/>
         <source>Show all the bands</source>
         <translation>تمام بینڈز دکھائیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3697"/>
+        <location filename="../Configuration.cpp" line="3763"/>
+        <source>Transverter offset = rig frequency - displayed frequency. Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
+        <translation>ٹرانسورٹر آفسیٹ = ریڈیو فریکوئنسی - دکھائی گئی فریکوئنسی۔ مثال: 10368 MHz دکھانے کے لیے ریڈیو 144 MHz پر -&gt; آفسیٹ -10224 MHz۔</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3768"/>
+        <source>Select a row to see where the rig will go.</source>
+        <translation>یہ دیکھنے کے لیے کہ ریڈیو کہاں جائے گا، ایک قطار منتخب کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3793"/>
+        <source>%1: with this offset the rig would go below 0 Hz at %2 MHz: check the sign.</source>
+        <translation>%1: اس آفسیٹ کے ساتھ ریڈیو %2 MHz پر 0 Hz سے نیچے چلا جائے گا: مثبت/منفی علامت جانچیں۔</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3796"/>
+        <source>%1: to display %2 MHz the rig will go to %3 MHz.</source>
+        <translation>%1: %2 MHz دکھانے کے لیے ریڈیو %3 MHz پر جائے گا۔</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3799"/>
+        <source>%1: to display %2 MHz the rig will go to %3 MHz (TX %4 MHz).</source>
+        <translation>%1: %2 MHz دکھانے کے لیے ریڈیو %3 MHz پر جائے گا (TX %4 MHz)۔</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3829"/>
         <source>Automatic (small below 1600x900)</source>
         <translation>خودکار (1600x900 سے کم پر چھوٹا)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3698"/>
+        <location filename="../Configuration.cpp" line="3830"/>
         <source>Small screen (e.g. 1440x900, 1366x768)</source>
         <translation>چھوٹی اسکرین (مثلاً 1440x900، 1366x768)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3699"/>
+        <location filename="../Configuration.cpp" line="3831"/>
         <source>Normal screen</source>
         <translation>عام اسکرین</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3700"/>
+        <location filename="../Configuration.cpp" line="3832"/>
         <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3701"/>
+        <location filename="../Configuration.cpp" line="3833"/>
         <source>Screen (at next start):</source>
         <translation>اسکرین (اگلے آغاز پر):</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3712"/>
-        <location filename="../Configuration.cpp" line="3732"/>
+        <location filename="../Configuration.cpp" line="3844"/>
+        <location filename="../Configuration.cpp" line="3864"/>
         <source>never</source>
         <translation>کبھی نہیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3713"/>
+        <location filename="../Configuration.cpp" line="3845"/>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3714"/>
+        <location filename="../Configuration.cpp" line="3846"/>
         <source>Repeats without answer:</source>
         <translation>بلا جواب تکرار:</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3721"/>
+        <location filename="../Configuration.cpp" line="3853"/>
         <source>then CQ</source>
         <translation>پھر CQ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3722"/>
+        <location filename="../Configuration.cpp" line="3854"/>
         <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3731"/>
+        <location filename="../Configuration.cpp" line="3863"/>
         <source> min</source>
         <translation> منٹ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3733"/>
+        <location filename="../Configuration.cpp" line="3865"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3734"/>
+        <location filename="../Configuration.cpp" line="3866"/>
         <source>MS: give up after:</source>
         <translation>MS: اس کے بعد چھوڑ دیں:</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3753"/>
+        <location filename="../Configuration.cpp" line="3885"/>
         <source>or since</source>
         <translation>یا اس کے بعد سے</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3754"/>
+        <location filename="../Configuration.cpp" line="3886"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3768"/>
+        <location filename="../Configuration.cpp" line="3900"/>
         <source>Logbook filtering</source>
         <translation>لاگ بک فلٹرنگ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3770"/>
+        <location filename="../Configuration.cpp" line="3902"/>
         <source>Use current callsign</source>
         <translation>موجودہ کال سائن استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3771"/>
+        <location filename="../Configuration.cpp" line="3903"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3774"/>
+        <location filename="../Configuration.cpp" line="3906"/>
         <source>YYYYMMDDHHMMSS</source>
         <translation>YYYYMMDDHHMMSS</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3777"/>
+        <location filename="../Configuration.cpp" line="3909"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
         <translation>صرف اس UTC تاریخ/وقت کے رابطے پہلے رابطہ شدہ شمار ہوتے ہیں (خالی = پورا لاگ)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3781"/>
+        <location filename="../Configuration.cpp" line="3913"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>تاریخ/وقت سے لاگ بک فلٹر کریں (YYYYMMDDHHMMSS)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3826"/>
+        <location filename="../Configuration.cpp" line="3974"/>
         <source>Notifications</source>
         <translation>اطلاعات</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3828"/>
+        <location filename="../Configuration.cpp" line="3976"/>
         <source>Alert sounds</source>
         <translation>الرٹ آوازیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3829"/>
+        <location filename="../Configuration.cpp" line="3977"/>
         <source>Log and LoTW</source>
         <translation>لاگ اور LoTW</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3835"/>
+        <location filename="../Configuration.cpp" line="3983"/>
         <source>Worked before</source>
         <translation>پہلے رابطہ ہوا</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3840"/>
+        <location filename="../Configuration.cpp" line="3988"/>
         <source>Rescan the ADIF log</source>
         <translation>ADIF لاگ دوبارہ اسکین کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3841"/>
+        <location filename="../Configuration.cpp" line="3989"/>
         <source>LoTW user if uploaded within:</source>
         <translation>LoTW صارف اگر اتنے وقت میں اپ لوڈ کیا:</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3882"/>
+        <location filename="../Configuration.cpp" line="4030"/>
         <source>Default 1 colors (original)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3886"/>
+        <location filename="../Configuration.cpp" line="4034"/>
         <source>Default 2 colors (alternative)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3891"/>
+        <location filename="../Configuration.cpp" line="4039"/>
         <source>NBMODES colors (light themes)</source>
         <translation>NBMODES رنگ (روشن تھیمز)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3894"/>
+        <location filename="../Configuration.cpp" line="4042"/>
         <source>NBMODES colors (dark themes)</source>
         <translation>NBMODES رنگ (تاریک تھیمز)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3898"/>
+        <location filename="../Configuration.cpp" line="4046"/>
         <source>Red/green color-vision friendly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3902"/>
+        <location filename="../Configuration.cpp" line="4050"/>
         <source>Blue/yellow color-vision friendly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3906"/>
+        <location filename="../Configuration.cpp" line="4054"/>
         <source>High contrast</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3911"/>
+        <location filename="../Configuration.cpp" line="4059"/>
         <source>Dark shack</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3915"/>
+        <location filename="../Configuration.cpp" line="4063"/>
         <source>Solarized</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3919"/>
+        <location filename="../Configuration.cpp" line="4067"/>
         <source>Monochrome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3926"/>
+        <location filename="../Configuration.cpp" line="4074"/>
         <source>Default 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3928"/>
+        <location filename="../Configuration.cpp" line="4076"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3931"/>
+        <location filename="../Configuration.cpp" line="4079"/>
         <source>Default 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3933"/>
+        <location filename="../Configuration.cpp" line="4081"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5085"/>
+        <location filename="../Configuration.cpp" line="5239"/>
         <source>Serial Port:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5086"/>
+        <location filename="../Configuration.cpp" line="5240"/>
         <source>Serial port used for CAT control</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5094"/>
+        <location filename="../Configuration.cpp" line="5248"/>
         <source>TCI server:</source>
         <translation>TCI سرور:</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5095"/>
+        <location filename="../Configuration.cpp" line="5249"/>
         <source>Address and port of the TCI server for this configuration.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
@@ -1559,12 +1572,12 @@ TCI-client1 and TCI-client2 each remember their own address.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5102"/>
+        <location filename="../Configuration.cpp" line="5256"/>
         <source>Network Server:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5103"/>
+        <location filename="../Configuration.cpp" line="5257"/>
         <source>Optional hostname and port of network service.
 Leave blank for a sensible default on this machine.
 Formats:
@@ -1574,12 +1587,12 @@ Formats:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5115"/>
+        <location filename="../Configuration.cpp" line="5269"/>
         <source>USB Device:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5116"/>
+        <location filename="../Configuration.cpp" line="5270"/>
         <source>Optional device identification.
 Leave blank for a sensible default for the rig.
 Format:
@@ -1587,89 +1600,89 @@ Format:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5348"/>
+        <location filename="../Configuration.cpp" line="5503"/>
         <source>Invalid station coordinates</source>
         <translation>اسٹیشن کے نامعلوم نقاط</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5349"/>
+        <location filename="../Configuration.cpp" line="5504"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
         <translation>عرض البلد -90 اور +90 درجے کے درمیان، اور طول البلد -180 اور +180 درجے کے درمیان ہونا چاہیے۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5371"/>
+        <location filename="../Configuration.cpp" line="5526"/>
         <source>Inconsistent station location</source>
         <translation>اسٹیشن کا مقام غیر مطابق</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5372"/>
+        <location filename="../Configuration.cpp" line="5527"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
         <translation>عرض البلد اور طول البلد My Grid لوکیٹر کے اندر ہونے چاہییں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5381"/>
-        <location filename="../Configuration.cpp" line="5389"/>
+        <location filename="../Configuration.cpp" line="5536"/>
+        <location filename="../Configuration.cpp" line="5544"/>
         <source>Invalid audio input device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5397"/>
+        <location filename="../Configuration.cpp" line="5552"/>
         <source>Invalid audio output device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5404"/>
+        <location filename="../Configuration.cpp" line="5559"/>
         <source>Invalid PTT method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5411"/>
+        <location filename="../Configuration.cpp" line="5566"/>
         <source>Invalid PTT port</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5418"/>
+        <location filename="../Configuration.cpp" line="5573"/>
         <source>Invalid footswitch port</source>
         <translation>فٹ سوئچ پورٹ غلط ہے</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5419"/>
+        <location filename="../Configuration.cpp" line="5574"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
         <translation>فٹ سوئچ کے لیے ایسا سیریل پورٹ منتخب کریں جو CAT یا PTT کے لیے استعمال نہ ہو۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5428"/>
-        <location filename="../Configuration.cpp" line="5437"/>
+        <location filename="../Configuration.cpp" line="5583"/>
+        <location filename="../Configuration.cpp" line="5592"/>
         <source>Invalid Contest Exchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5429"/>
+        <location filename="../Configuration.cpp" line="5584"/>
         <source>You must input a valid ARRL Field Day exchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5438"/>
+        <location filename="../Configuration.cpp" line="5593"/>
         <source>You must input a valid ARRL RTTY Roundup exchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5445"/>
+        <location filename="../Configuration.cpp" line="5600"/>
         <source>Pending DNS lookup, please try again later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5506"/>
+        <location filename="../Configuration.cpp" line="5661"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
         <translation>خودکار تلاش صرف سیریل (COM) پورٹ سے Hamlib کے زیر کنٹرول ریڈیو کے لیے کام کرتی ہے۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5550"/>
+        <location filename="../Configuration.cpp" line="5705"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
         <translation>آزمانے کے لیے کوئی سیریل پورٹ نہیں: ریڈیو جوڑیں اور اس کا CAT پورٹ منتخب کریں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5556"/>
+        <location filename="../Configuration.cpp" line="5711"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
@@ -1678,62 +1691,62 @@ The PTT port %1 is not tried, so the radio cannot transmit.</source>
 PTT پورٹ %1 آزمایا نہیں جاتا، اس لیے ریڈیو ٹرانسمٹ نہیں کر سکتا۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5563"/>
+        <location filename="../Configuration.cpp" line="5718"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
         <translation>ریڈیو نے %1 پر جواب نہیں دیا۔ دوسرے سیریل پورٹس آزمائیں؟</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5564"/>
+        <location filename="../Configuration.cpp" line="5719"/>
         <source>Try the serial ports?</source>
         <translation>سیریل پورٹس آزمائیں؟</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5566"/>
+        <location filename="../Configuration.cpp" line="5721"/>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5580"/>
+        <location filename="../Configuration.cpp" line="5735"/>
         <source>Search the CAT settings automatically?</source>
         <translation>CAT ترتیبات خودکار تلاش کریں؟</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5581"/>
+        <location filename="../Configuration.cpp" line="5736"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5610"/>
+        <location filename="../Configuration.cpp" line="5765"/>
         <source>Searching the CAT settings...</source>
         <translation>CAT ترتیبات تلاش ہو رہی ہیں...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5610"/>
-        <location filename="../Configuration.cpp" line="5619"/>
+        <location filename="../Configuration.cpp" line="5765"/>
+        <location filename="../Configuration.cpp" line="5774"/>
         <source>Stop</source>
         <translation>روکیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5629"/>
+        <location filename="../Configuration.cpp" line="5784"/>
         <source>Stopping after the current try...</source>
         <translation>موجودہ کوشش کے بعد رک رہا ہے...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5652"/>
+        <location filename="../Configuration.cpp" line="5807"/>
         <source>Try %1 of %2:
 %3</source>
         <translation>کوشش %1 از %2:
 %3</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5682"/>
+        <location filename="../Configuration.cpp" line="5837"/>
         <source>The radio answered.</source>
         <translation>ریڈیو نے جواب دیا۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5683"/>
+        <location filename="../Configuration.cpp" line="5838"/>
         <source>Working settings:
 %1
 
@@ -1748,556 +1761,556 @@ Apply them?</source>
 لاگو کریں؟</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5715"/>
+        <location filename="../Configuration.cpp" line="5870"/>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5719"/>
+        <location filename="../Configuration.cpp" line="5874"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="5721"/>
+        <location filename="../Configuration.cpp" line="5876"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
         <translation>آزمائی گئی %1 ترتیبات میں سے کسی پر ریڈیو نے جواب نہیں دیا۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6411"/>
+        <location filename="../Configuration.cpp" line="6578"/>
         <source>Color Preset Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6412"/>
+        <location filename="../Configuration.cpp" line="6579"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6420"/>
+        <location filename="../Configuration.cpp" line="6587"/>
         <source>Reset Decode Highlighting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6440"/>
+        <location filename="../Configuration.cpp" line="6607"/>
         <source>Worked-before history sources</source>
         <translation>پہلے رابطے کی ہسٹری کے ماخذ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6449"/>
+        <location filename="../Configuration.cpp" line="6616"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6456"/>
+        <location filename="../Configuration.cpp" line="6623"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
         <translation>WSJT-X لاگ (نئے QSOs یہاں محفوظ ہوتے ہیں):</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6461"/>
-        <location filename="../Configuration.cpp" line="6719"/>
+        <location filename="../Configuration.cpp" line="6628"/>
+        <location filename="../Configuration.cpp" line="6886"/>
         <source>Writable WSJT-X ADIF log</source>
         <translation>قابل تحریر WSJT-X ADIF لاگ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6465"/>
+        <location filename="../Configuration.cpp" line="6632"/>
         <source>Open folder</source>
         <translation>فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6468"/>
+        <location filename="../Configuration.cpp" line="6635"/>
         <source>Open writable log folder</source>
         <translation>قابل تحریر لاگ فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6475"/>
+        <location filename="../Configuration.cpp" line="6642"/>
         <source>Change &amp;log...</source>
         <translation>لاگ تبدیل کریں(&amp;L)...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6476"/>
+        <location filename="../Configuration.cpp" line="6643"/>
         <source>Default log</source>
         <translation>طے شدہ لاگ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6479"/>
+        <location filename="../Configuration.cpp" line="6646"/>
         <source>Choose a different writable ADIF log file</source>
         <translation>مختلف قابل تحریر ADIF لاگ فائل منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6480"/>
+        <location filename="../Configuration.cpp" line="6647"/>
         <source>Use the default writable ADIF log file</source>
         <translation>طے شدہ قابل تحریر ADIF لاگ فائل استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6491"/>
+        <location filename="../Configuration.cpp" line="6658"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6493"/>
+        <location filename="../Configuration.cpp" line="6660"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
         <translation>لاگ ڈائریکٹری میں nbmodes_log.adi پر واپس جائیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6497"/>
+        <location filename="../Configuration.cpp" line="6664"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
         <translation>اضافی ADIF ہسٹری ماخذ(&amp;H) (صرف پڑھنے):</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6502"/>
+        <location filename="../Configuration.cpp" line="6669"/>
         <source>Additional read-only ADIF history sources</source>
         <translation>اضافی صرف پڑھنے والے ADIF ہسٹری ماخذ</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6503"/>
+        <location filename="../Configuration.cpp" line="6670"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
         <translation>ماخذ کی اقسام، مکمل راستے اور فولڈر کا دائرہ۔ ماخذ ہٹانے سے اس کی فائلیں حذف نہیں ہوتیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6513"/>
+        <location filename="../Configuration.cpp" line="6680"/>
         <source>Folder</source>
         <translation>فولڈر</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6513"/>
+        <location filename="../Configuration.cpp" line="6680"/>
         <source>File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6516"/>
+        <location filename="../Configuration.cpp" line="6683"/>
         <source>Includes subfolders</source>
         <translation>ذیلی فولڈرز سمیت</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6516"/>
+        <location filename="../Configuration.cpp" line="6683"/>
         <source>This folder only</source>
         <translation>صرف یہ فولڈر</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6527"/>
+        <location filename="../Configuration.cpp" line="6694"/>
         <source>Same file as primary log</source>
         <translation>بنیادی لاگ والی ہی فائل</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6562"/>
+        <location filename="../Configuration.cpp" line="6729"/>
         <source>Include &amp;subfolders</source>
         <translation>ذیلی فولڈرز شامل کریں(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6564"/>
+        <location filename="../Configuration.cpp" line="6731"/>
         <source>Include subfolders</source>
         <translation>ذیلی فولڈرز شامل کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6565"/>
+        <location filename="../Configuration.cpp" line="6732"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
         <translation>منتخب فولڈر کے نیچے کے فولڈرز کی ADIF فائلیں بھی شامل کریں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6569"/>
+        <location filename="../Configuration.cpp" line="6736"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6573"/>
+        <location filename="../Configuration.cpp" line="6740"/>
         <source>Add &amp;files...</source>
         <translation>فائلیں شامل کریں(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6574"/>
+        <location filename="../Configuration.cpp" line="6741"/>
         <source>Add f&amp;older...</source>
         <translation>فولڈر شامل کریں(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6575"/>
+        <location filename="../Configuration.cpp" line="6742"/>
         <source>&amp;Remove</source>
         <translation>ہٹائیں(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6576"/>
+        <location filename="../Configuration.cpp" line="6743"/>
         <source>Open fol&amp;der</source>
         <translation>فولڈر کھولیں(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6581"/>
+        <location filename="../Configuration.cpp" line="6748"/>
         <source>Add read-only ADIF history files</source>
         <translation>صرف پڑھنے والی ADIF ہسٹری فائلیں شامل کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6582"/>
-        <location filename="../Configuration.cpp" line="6639"/>
+        <location filename="../Configuration.cpp" line="6749"/>
+        <location filename="../Configuration.cpp" line="6806"/>
         <source>Add read-only ADIF history folder</source>
         <translation>صرف پڑھنے والا ADIF ہسٹری فولڈر شامل کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6583"/>
+        <location filename="../Configuration.cpp" line="6750"/>
         <source>Remove selected history sources</source>
         <translation>منتخب ہسٹری ماخذ ہٹائیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6584"/>
+        <location filename="../Configuration.cpp" line="6751"/>
         <source>Open selected history source folder</source>
         <translation>منتخب ہسٹری ماخذ کا فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6623"/>
+        <location filename="../Configuration.cpp" line="6790"/>
         <source>Add read-only ADIF history</source>
         <translation>صرف پڑھنے والی ADIF ہسٹری شامل کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6625"/>
-        <location filename="../Configuration.cpp" line="6721"/>
+        <location filename="../Configuration.cpp" line="6792"/>
+        <location filename="../Configuration.cpp" line="6888"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
         <translation>ADIF فائلیں (*.adi *.adif);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6633"/>
+        <location filename="../Configuration.cpp" line="6800"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
         <translation>پہلے سے منتخب فائلیں اور قابل تحریر WSJT-X لاگ چھوڑ دیے گئے۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6666"/>
+        <location filename="../Configuration.cpp" line="6833"/>
         <source>This folder is already selected.</source>
         <translation>یہ فولڈر پہلے ہی منتخب ہے۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6671"/>
+        <location filename="../Configuration.cpp" line="6838"/>
         <source>Removed from this selection. The files have not been deleted.</source>
         <translation>اس انتخاب سے ہٹا دیا گیا۔ فائلیں حذف نہیں ہوئیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6685"/>
+        <location filename="../Configuration.cpp" line="6852"/>
         <source>Last scan of saved sources:</source>
         <translation>محفوظ ماخذ کا آخری اسکین:</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6692"/>
+        <location filename="../Configuration.cpp" line="6859"/>
         <source>Worked-before scan result and source errors</source>
         <translation>پہلے رابطے کے اسکین کا نتیجہ اور ماخذ کی خرابیاں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6695"/>
+        <location filename="../Configuration.cpp" line="6862"/>
         <source>Worked-before history has not been scanned.</source>
         <translation>پہلے رابطے کی ہسٹری اسکین نہیں ہوئی۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6701"/>
+        <location filename="../Configuration.cpp" line="6868"/>
         <source>Rescan saved sources</source>
         <translation>محفوظ ماخذ دوبارہ اسکین کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6705"/>
+        <location filename="../Configuration.cpp" line="6872"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
         <translation>فی الحال محفوظ ماخذ اسکین کریں۔ اس ڈائیلاگ کی ماخذ تبدیلیاں Settings OK کے بعد لاگو ہوں گی۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6712"/>
+        <location filename="../Configuration.cpp" line="6879"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6778"/>
+        <location filename="../Configuration.cpp" line="6945"/>
         <source>Error Loading CTY.DAT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6831"/>
+        <location filename="../Configuration.cpp" line="6998"/>
         <source>Error Loading CALL3.TXT file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6892"/>
+        <location filename="../Configuration.cpp" line="7059"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6929"/>
-        <location filename="../Configuration.cpp" line="6986"/>
+        <location filename="../Configuration.cpp" line="7096"/>
+        <location filename="../Configuration.cpp" line="7153"/>
         <source>Hamlib update only available on Windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6936"/>
+        <location filename="../Configuration.cpp" line="7103"/>
         <source>Error Loading libhamlib-4.dll</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6959"/>
+        <location filename="../Configuration.cpp" line="7126"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6978"/>
+        <location filename="../Configuration.cpp" line="7145"/>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="6983"/>
+        <location filename="../Configuration.cpp" line="7150"/>
         <source>No Hamlib update found that could be reverted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7221"/>
+        <location filename="../Configuration.cpp" line="7389"/>
         <source>Cannot test PTT while TX inhibit is active</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7222"/>
+        <location filename="../Configuration.cpp" line="7390"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7237"/>
+        <location filename="../Configuration.cpp" line="7405"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
         <translation>ریڈیو موڈ تیار ہو رہا ہے۔ منسوخی کے لیے Cancel PTT test پر کلک کریں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7240"/>
+        <location filename="../Configuration.cpp" line="7408"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7253"/>
+        <location filename="../Configuration.cpp" line="7421"/>
         <source>Cancel PTT test</source>
         <translation>PTT ٹیسٹ منسوخ کریں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7253"/>
+        <location filename="../Configuration.cpp" line="7421"/>
         <source>Test PTT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7275"/>
+        <location filename="../Configuration.cpp" line="7443"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7284"/>
+        <location filename="../Configuration.cpp" line="7452"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
         <translation>PTT ٹیسٹ منسوخ کیونکہ ریڈیو اب ٹرانسمٹ کے لیے تیار نہیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7391"/>
+        <location filename="../Configuration.cpp" line="7559"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
         <translation>صارف کے درج کردہ درست نقاط؛ فلکیاتی حسابات کے لیے استعمال ہوتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7392"/>
+        <location filename="../Configuration.cpp" line="7560"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7393"/>
+        <location filename="../Configuration.cpp" line="7561"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
         <translation>ہوم اسٹیشن کا عرض البلد اعشاری درجوں میں۔ شمال مثبت؛ جنوب منفی۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7394"/>
+        <location filename="../Configuration.cpp" line="7562"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
         <translation>ہوم اسٹیشن کا طول البلد اعشاری درجوں میں۔ مشرق مثبت؛ مغرب منفی۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7647"/>
-        <source>UDP server DNS lookup failed</source>
-        <translation type="unfinished"></translation>
+        <location filename="../Configuration.cpp" line="7875"/>
+        <source>The name %1 cannot be found (%2).</source>
+        <translation>نام %1 نہیں مل سکا (%2)۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7671"/>
-        <source>MAC-ambiguous multicast groups addresses not supported</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../Configuration.cpp" line="7697"/>
+        <location filename="../Configuration.cpp" line="7926"/>
         <source>Load Working Frequencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7697"/>
-        <location filename="../Configuration.cpp" line="7717"/>
-        <location filename="../Configuration.cpp" line="7818"/>
+        <location filename="../Configuration.cpp" line="7926"/>
+        <location filename="../Configuration.cpp" line="7946"/>
+        <location filename="../Configuration.cpp" line="8047"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7704"/>
+        <location filename="../Configuration.cpp" line="7933"/>
         <source>Replace Working Frequencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7705"/>
+        <location filename="../Configuration.cpp" line="7934"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7717"/>
+        <location filename="../Configuration.cpp" line="7946"/>
         <source>Merge Working Frequencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7744"/>
+        <location filename="../Configuration.cpp" line="7973"/>
         <source>Invalid frequency: %1</source>
         <translation>غلط فریکوئنسی: %1</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7746"/>
+        <location filename="../Configuration.cpp" line="7975"/>
         <source>Unknown region: %1</source>
         <translation>نامعلوم علاقہ: %1</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7755"/>
+        <location filename="../Configuration.cpp" line="7984"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7757"/>
+        <location filename="../Configuration.cpp" line="7986"/>
         <source>Unknown mode: %1 (%2)</source>
         <translation>نامعلوم موڈ: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7760"/>
+        <location filename="../Configuration.cpp" line="7989"/>
         <source>Invalid dates: %1</source>
         <translation>غلط تاریخیں: %1</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7761"/>
+        <location filename="../Configuration.cpp" line="7990"/>
         <source>Some working frequencies were skipped</source>
         <translation>کچھ ورکنگ فریکوئنسیاں چھوڑ دی گئیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7762"/>
+        <location filename="../Configuration.cpp" line="7991"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
         <translation>%2 میں سے %1 اندراجات درآمد ہوئے۔ %3 چھوڑے گئے:
 %4</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7769"/>
+        <location filename="../Configuration.cpp" line="7998"/>
         <source>Error reading frequency file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7778"/>
-        <location filename="../Configuration.cpp" line="7787"/>
-        <location filename="../Configuration.cpp" line="7809"/>
+        <location filename="../Configuration.cpp" line="8007"/>
+        <location filename="../Configuration.cpp" line="8016"/>
+        <location filename="../Configuration.cpp" line="8038"/>
         <source>Not a valid frequencies file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7778"/>
+        <location filename="../Configuration.cpp" line="8007"/>
         <source>Incorrect file magic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7787"/>
+        <location filename="../Configuration.cpp" line="8016"/>
         <source>Version is too new</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7809"/>
+        <location filename="../Configuration.cpp" line="8038"/>
         <source>Contents corrupt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7818"/>
+        <location filename="../Configuration.cpp" line="8047"/>
         <source>Save Working Frequencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7831"/>
+        <location filename="../Configuration.cpp" line="8060"/>
         <source>Only Save Selected  Working Frequencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7832"/>
+        <location filename="../Configuration.cpp" line="8061"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7865"/>
+        <location filename="../Configuration.cpp" line="8094"/>
         <source>Reset Working Frequencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7866"/>
+        <location filename="../Configuration.cpp" line="8095"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7895"/>
+        <location filename="../Configuration.cpp" line="8124"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7896"/>
+        <location filename="../Configuration.cpp" line="8125"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
         <translation>تجویز کردہ فریکوئنسیاں دستیاب ہیں۔ اپنی فہرست ری سیٹ کیے بغیر جو چاہیں شامل کریں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7965"/>
+        <location filename="../Configuration.cpp" line="8194"/>
         <source>Save Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="7979"/>
+        <location filename="../Configuration.cpp" line="8208"/>
         <source>AzEl Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="8465"/>
+        <location filename="../Configuration.cpp" line="8694"/>
         <source>Rig control error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="8466"/>
+        <location filename="../Configuration.cpp" line="8695"/>
         <source>Failed to open connection to rig</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="8642"/>
+        <location filename="../Configuration.cpp" line="8888"/>
         <source>PTT test canceled because TX inhibit is active.</source>
         <translation>PTT ٹیسٹ منسوخ کیونکہ TX inhibit فعال ہے۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="8710"/>
+        <location filename="../Configuration.cpp" line="8956"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="8711"/>
+        <location filename="../Configuration.cpp" line="8957"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="8887"/>
+        <location filename="../Configuration.cpp" line="9142"/>
+        <source>The SDR did not accept the frequency via TCI. The TCI connection stays open: choose another frequency or band.</source>
+        <translation>SDR نے TCI کے ذریعے فریکوئنسی قبول نہیں کی۔ TCI کنکشن کھلا رہتا ہے: کوئی اور فریکوئنسی یا بینڈ منتخب کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="9150"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="9186"/>
+        <location filename="../Configuration.cpp" line="9449"/>
         <source>Rig failure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="9261"/>
+        <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2793"/>
+        <location filename="../Configuration.cpp" line="2817"/>
         <source>Allow NBMODES to adjust AGC</source>
         <translation>NBMODES کو AGC ایڈجسٹ کرنے دیں</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="2795"/>
+        <location filename="../Configuration.cpp" line="2819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TCI ریڈیو (SunSDR/ExpertSDR) کے ساتھ NBMODES ریسیور کا گین (AGC گین) آہستہ آہستہ ایڈجسٹ کرتا ہے تاکہ لیول میٹر پر ان پٹ لیول 30 dB کے قریب رہے۔ صرف وصولی کے دوران، ہر دو پیریڈز میں زیادہ سے زیادہ 3 dB کا ایک قدم، آغاز پر پائی گئی قدر سے 20 dB کے اندر؛ اختیار بند کرنے یا ریڈیو بند ہونے پر اصل قدر بحال کر دی جاتی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Latitude:</source>
@@ -2316,10 +2329,6 @@ Reverted Hamlib will be used after restart</source>
         <translation>تبدیلیاں WSJT-X دوبارہ شروع کرنے کے بعد لاگو ہوں گی۔</translation>
     </message>
     <message>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>All bands</source>
         <translation>تمام بینڈز</translation>
     </message>
@@ -2328,16 +2337,11 @@ Reverted Hamlib will be used after restart</source>
         <translation>مکمل اسکین رپورٹ اور تشخیصی تفصیلات کے لیے History sources کھولیں۔</translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="3530"/>
-        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../Configuration.cpp" line="3530"/>
         <source>Repeats, then CQ:</source>
-        <translation>تکرار، پھر CQ:</translation>
+        <translation type="vanished">تکرار، پھر CQ:</translation>
     </message>
     <message>
+        <location filename="../Configuration.cpp" line="3956"/>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
@@ -2757,29 +2761,29 @@ Error: %2 - %3</source>
 <context>
     <name>DisplayText</name>
     <message>
-        <location filename="../widgets/displaytext.cpp" line="91"/>
+        <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/displaytext.cpp" line="140"/>
+        <location filename="../widgets/displaytext.cpp" line="165"/>
         <source>Return to live activity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/displaytext.cpp" line="145"/>
+        <location filename="../widgets/displaytext.cpp" line="170"/>
         <source>Return to the live activity position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/displaytext.cpp" line="147"/>
+        <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/displaytext.cpp" line="164"/>
+        <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
-        <translation type="unfinished"></translation>
+        <translation>مجھے کال کرنے والے اسٹیشن، فہرست اسکرول ہونے پر بھی نظر میں رہتے ہیں: لائن دکھانے کے لیے کلک، جواب دینے کے لیے ڈبل کلک</translation>
     </message>
 </context>
 <context>
@@ -3293,7 +3297,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation>"%1" لکھا نہیں جا سکتا: %2</translation>
+        <translation>&quot;%1&quot; لکھا نہیں جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
@@ -3326,7 +3330,7 @@ Error: %2 - %3</source>
 <context>
     <name>EmulateSplitTransceiver</name>
     <message>
-        <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="118"/>
+        <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="133"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3966,62 +3970,62 @@ Error: %2 - %3</source>
 <context>
     <name>FrequencyDialog</name>
     <message>
-        <location filename="../Configuration.cpp" line="510"/>
+        <location filename="../Configuration.cpp" line="513"/>
         <source>Add Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="516"/>
+        <location filename="../Configuration.cpp" line="519"/>
         <source>IARU &amp;Region:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="517"/>
+        <location filename="../Configuration.cpp" line="520"/>
         <source>&amp;Mode:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="518"/>
+        <location filename="../Configuration.cpp" line="521"/>
         <source>&amp;Frequency (MHz):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="519"/>
+        <location filename="../Configuration.cpp" line="522"/>
         <source>&amp;Preferred for Band/Mode:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="520"/>
+        <location filename="../Configuration.cpp" line="523"/>
         <source>&amp;Description:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="521"/>
+        <location filename="../Configuration.cpp" line="524"/>
         <source>&amp;Enable Date Range:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="522"/>
+        <location filename="../Configuration.cpp" line="525"/>
         <source>S&amp;tart:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="523"/>
+        <location filename="../Configuration.cpp" line="526"/>
         <source>&amp;End:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="524"/>
+        <location filename="../Configuration.cpp" line="527"/>
         <source>&amp;Source:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="552"/>
+        <location filename="../Configuration.cpp" line="555"/>
         <source>Invalid Date Range</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="552"/>
+        <location filename="../Configuration.cpp" line="555"/>
         <source>Start date must be before end date</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4320,14 +4324,14 @@ Error: %2 - %3</source>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="336"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="794"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1211"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="799"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1260"/>
         <source>getting current VFO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="348"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="769"/>
         <source>setting current VFO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4374,122 +4378,122 @@ Error: %2 - %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="706"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="711"/>
         <source>getting current frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="710"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="715"/>
         <source>getting current mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="739"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="759"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
         <source>exchanging VFOs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="747"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1264"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="752"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1313"/>
         <source>getting other VFO frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="751"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="756"/>
         <source>getting other VFO mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="773"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="778"/>
         <source>getting frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="777"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="782"/>
         <source>getting mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="845"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="853"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="867"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1246"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="850"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="858"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="872"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1295"/>
         <source>getting current VFO frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="851"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="866"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="873"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="949"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="967"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1039"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="856"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="871"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="878"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="955"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="973"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1045"/>
         <source>setting frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="957"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1046"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1141"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1154"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1052"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
         <source>getting current VFO mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="972"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1052"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="969"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="978"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1058"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1153"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1166"/>
         <source>setting current VFO mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1026"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1111"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1032"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1117"/>
         <source>setting/unsetting split mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1037"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1092"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1043"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1080"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting split TX frequency and mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1085"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>setting split TX frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1165"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1171"/>
         <source>getting split TX VFO mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1172"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1178"/>
         <source>setting split TX VFO mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1301"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1379"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1428"/>
         <source>setting PTT on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1388"/>
-        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1417"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1437"/>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1466"/>
         <source>setting PTT off</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4808,12 +4812,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation>میکرو سیٹ "%1" حذف کریں؟</translation>
+        <translation>میکرو سیٹ &quot;%1&quot; حذف کریں؟</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation>"%1" کے تمام میکروز اصل سے بدل دیں؟</translation>
+        <translation>&quot;%1&quot; کے تمام میکروز اصل سے بدل دیں؟</translation>
     </message>
 </context>
 <context>
@@ -5139,10 +5143,6 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Timed out after 60 seconds.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5936,14 +5936,14 @@ Error: %2 - %3</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
-        <location filename="../widgets/mainwindow.cpp" line="5225"/>
-        <location filename="../widgets/mainwindow.cpp" line="5227"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="185"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="296"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="369"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="607"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="678"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="913"/>
+        <location filename="../widgets/mainwindow.cpp" line="5356"/>
+        <location filename="../widgets/mainwindow.cpp" line="5358"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="186"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="297"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="370"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="608"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Band Activity</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5986,13 +5986,13 @@ Error: %2 - %3</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
-        <location filename="../widgets/mainwindow.cpp" line="5227"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="185"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="296"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="364"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="607"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="678"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4605"/>
+        <location filename="../widgets/mainwindow.cpp" line="5358"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="186"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="297"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="365"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="608"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>Rx Frequency</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6064,10 +6064,10 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
         <location filename="../widgets/mainwindow.ui" line="595"/>
-        <location filename="../widgets/mainwindow.ui" line="2633"/>
-        <location filename="../widgets/mainwindow.ui" line="6397"/>
-        <location filename="../widgets/mainwindow.ui" line="6400"/>
-        <location filename="../widgets/mainwindow.ui" line="6544"/>
+        <location filename="../widgets/mainwindow.ui" line="2646"/>
+        <location filename="../widgets/mainwindow.ui" line="6410"/>
+        <location filename="../widgets/mainwindow.ui" line="6413"/>
+        <location filename="../widgets/mainwindow.ui" line="6557"/>
         <source>2</source>
         <translation>2</translation>
     </message>
@@ -6078,16 +6078,16 @@ Error: %2 - %3</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="611"/>
-        <location filename="../widgets/mainwindow.ui" line="6479"/>
-        <location filename="../widgets/mainwindow.ui" line="6482"/>
+        <location filename="../widgets/mainwindow.ui" line="6492"/>
+        <location filename="../widgets/mainwindow.ui" line="6495"/>
         <source>10</source>
         <translation>10</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="624"/>
-        <location filename="../widgets/mainwindow.ui" line="876"/>
-        <location filename="../widgets/mainwindow.ui" line="6438"/>
-        <location filename="../widgets/mainwindow.ui" line="6441"/>
+        <location filename="../widgets/mainwindow.ui" line="889"/>
+        <location filename="../widgets/mainwindow.ui" line="6451"/>
+        <location filename="../widgets/mainwindow.ui" line="6454"/>
         <source>6</source>
         <translation>6</translation>
     </message>
@@ -6098,7 +6098,7 @@ Error: %2 - %3</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="650"/>
-        <location filename="../widgets/mainwindow.ui" line="789"/>
+        <location filename="../widgets/mainwindow.ui" line="802"/>
         <source>70</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6124,286 +6124,291 @@ Error: %2 - %3</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
+        <source>QO-100</source>
+        <translation>QO-100</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>13</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="734"/>
+        <location filename="../widgets/mainwindow.ui" line="747"/>
         <source>24G</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="747"/>
-        <location filename="../widgets/mainwindow.ui" line="6419"/>
+        <location filename="../widgets/mainwindow.ui" line="760"/>
+        <location filename="../widgets/mainwindow.ui" line="6432"/>
         <source>4</source>
         <translation>4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="760"/>
-        <location filename="../widgets/mainwindow.ui" line="6460"/>
+        <location filename="../widgets/mainwindow.ui" line="773"/>
+        <location filename="../widgets/mainwindow.ui" line="6473"/>
         <source>8</source>
         <translation>8</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="773"/>
+        <location filename="../widgets/mainwindow.ui" line="786"/>
         <source>1.25</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="805"/>
+        <location filename="../widgets/mainwindow.ui" line="818"/>
         <source>30</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="818"/>
+        <location filename="../widgets/mainwindow.ui" line="831"/>
         <source>160</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="834"/>
+        <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>20</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="847"/>
+        <location filename="../widgets/mainwindow.ui" line="860"/>
         <source>5G</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="860"/>
-        <location filename="../widgets/mainwindow.ui" line="6468"/>
-        <location filename="../widgets/mainwindow.ui" line="6471"/>
+        <location filename="../widgets/mainwindow.ui" line="873"/>
+        <location filename="../widgets/mainwindow.ui" line="6481"/>
+        <location filename="../widgets/mainwindow.ui" line="6484"/>
         <source>9</source>
         <translation>9</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="892"/>
-        <location filename="../widgets/mainwindow.ui" line="6501"/>
+        <location filename="../widgets/mainwindow.ui" line="905"/>
+        <location filename="../widgets/mainwindow.ui" line="6514"/>
         <source>12</source>
         <translation>12</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="909"/>
+        <location filename="../widgets/mainwindow.ui" line="922"/>
         <source>Enter this QSO in log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="912"/>
+        <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="925"/>
+        <location filename="../widgets/mainwindow.ui" line="938"/>
         <source>Stop monitoring</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="928"/>
+        <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&amp;Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="941"/>
+        <location filename="../widgets/mainwindow.ui" line="954"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="955"/>
+        <location filename="../widgets/mainwindow.ui" line="968"/>
         <source>&amp;Monitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="977"/>
+        <location filename="../widgets/mainwindow.ui" line="990"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="980"/>
+        <location filename="../widgets/mainwindow.ui" line="993"/>
         <source>Erase right window. Double-click to erase both windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="983"/>
+        <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="999"/>
+        <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear the accumulating message average.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1002"/>
+        <location filename="../widgets/mainwindow.ui" line="1015"/>
         <source>Clear the accumulating message average.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1005"/>
+        <location filename="../widgets/mainwindow.ui" line="1018"/>
         <source>Clear Avg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1012"/>
+        <location filename="../widgets/mainwindow.ui" line="1025"/>
         <source>Avg </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1037"/>
+        <location filename="../widgets/mainwindow.ui" line="1050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1040"/>
+        <location filename="../widgets/mainwindow.ui" line="1053"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1054"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8380"/>
+        <location filename="../widgets/mainwindow.ui" line="1067"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9474"/>
         <source>&amp;Decode</source>
         <translation>&amp;ڈی کوڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1073"/>
+        <location filename="../widgets/mainwindow.ui" line="1086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1076"/>
+        <location filename="../widgets/mainwindow.ui" line="1089"/>
         <source>Toggle Auto-Tx On/Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1090"/>
+        <location filename="../widgets/mainwindow.ui" line="1103"/>
         <source>E&amp;nable Tx</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1106"/>
+        <location filename="../widgets/mainwindow.ui" line="1119"/>
         <source>Stop transmitting immediately</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1109"/>
+        <location filename="../widgets/mainwindow.ui" line="1122"/>
         <source>&amp;Halt Tx</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1125"/>
+        <location filename="../widgets/mainwindow.ui" line="1138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1128"/>
+        <location filename="../widgets/mainwindow.ui" line="1141"/>
         <source>Toggle a pure Tx tone On/Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1142"/>
+        <location filename="../widgets/mainwindow.ui" line="1155"/>
         <source>&amp;Tune</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1152"/>
-        <location filename="../widgets/mainwindow.cpp" line="12976"/>
+        <location filename="../widgets/mainwindow.ui" line="1165"/>
+        <location filename="../widgets/mainwindow.cpp" line="13122"/>
         <source>Menus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1210"/>
+        <location filename="../widgets/mainwindow.ui" line="1223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1213"/>
+        <location filename="../widgets/mainwindow.ui" line="1226"/>
         <source>DX Call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1223"/>
+        <location filename="../widgets/mainwindow.ui" line="1236"/>
         <source>Locator of station to be worked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1242"/>
+        <location filename="../widgets/mainwindow.ui" line="1255"/>
         <source>DX Grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1261"/>
+        <location filename="../widgets/mainwindow.ui" line="1274"/>
         <source>Callsign of station to be worked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1285"/>
+        <location filename="../widgets/mainwindow.ui" line="1298"/>
         <source>Az: 251     16553 km</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1312"/>
+        <location filename="../widgets/mainwindow.ui" line="1325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1315"/>
+        <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1331"/>
+        <location filename="../widgets/mainwindow.ui" line="1344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add callsign and locator to database. &lt;br&gt;Right-click searches for callsign on hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1334"/>
+        <location filename="../widgets/mainwindow.ui" line="1347"/>
         <source>Add</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1350"/>
+        <location filename="../widgets/mainwindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1353"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10310"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11610"/>
+        <location filename="../widgets/mainwindow.ui" line="1366"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11561"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12875"/>
         <source>Ignore</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1365"/>
+        <location filename="../widgets/mainwindow.ui" line="1378"/>
         <source>Adjust transmit drive level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1387"/>
+        <location filename="../widgets/mainwindow.ui" line="1400"/>
         <source>Pwr</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1417"/>
-        <location filename="../widgets/mainwindow.ui" line="4467"/>
+        <location filename="../widgets/mainwindow.ui" line="1430"/>
+        <location filename="../widgets/mainwindow.ui" line="4480"/>
         <source>  %</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1420"/>
+        <location filename="../widgets/mainwindow.ui" line="1433"/>
         <source>NB  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1456"/>
+        <location filename="../widgets/mainwindow.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1459"/>
+        <location filename="../widgets/mainwindow.ui" line="1472"/>
         <source>Rx Signal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1462"/>
+        <location filename="../widgets/mainwindow.ui" line="1475"/>
         <source>30dB recommended when only noise present
 Green when good
 Red when clipping may occur
@@ -6411,624 +6416,624 @@ Yellow when too low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1548"/>
+        <location filename="../widgets/mainwindow.ui" line="1561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1551"/>
+        <location filename="../widgets/mainwindow.ui" line="1564"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1554"/>
+        <location filename="../widgets/mainwindow.ui" line="1567"/>
         <source>Tx CQ </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1573"/>
+        <location filename="../widgets/mainwindow.ui" line="1586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1576"/>
+        <location filename="../widgets/mainwindow.ui" line="1589"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1587"/>
+        <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1590"/>
+        <location filename="../widgets/mainwindow.ui" line="1603"/>
         <source>Rx All Freqs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1613"/>
+        <location filename="../widgets/mainwindow.ui" line="1626"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1623"/>
+        <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1626"/>
+        <location filename="../widgets/mainwindow.ui" line="1639"/>
         <source>Check to monitor Sh messages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1629"/>
+        <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>SWL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1636"/>
+        <location filename="../widgets/mainwindow.ui" line="1649"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1639"/>
-        <location filename="../widgets/mainwindow.ui" line="1645"/>
+        <location filename="../widgets/mainwindow.ui" line="1652"/>
+        <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Best S+P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1642"/>
+        <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>Best S+P is not armed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1655"/>
+        <location filename="../widgets/mainwindow.ui" line="1668"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1658"/>
+        <location filename="../widgets/mainwindow.ui" line="1671"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1663"/>
+        <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Measure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1670"/>
+        <location filename="../widgets/mainwindow.ui" line="1683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1673"/>
+        <location filename="../widgets/mainwindow.ui" line="1686"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
         <translation>ریڈیو کی بتائی ہوئی حد سے باہر کیلیبریشن ریفرنسز استعمال کرنے کے لیے یہ منتخب کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1676"/>
+        <location filename="../widgets/mainwindow.ui" line="1689"/>
         <source>Ignore range</source>
         <translation>حد نظرانداز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1687"/>
+        <location filename="../widgets/mainwindow.ui" line="1700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to use short-format messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1690"/>
+        <location filename="../widgets/mainwindow.ui" line="1703"/>
         <source>Check to use short-format messages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1693"/>
+        <location filename="../widgets/mainwindow.ui" line="1706"/>
         <source>Sh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1700"/>
+        <location filename="../widgets/mainwindow.ui" line="1713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable JT9 fast modes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1703"/>
+        <location filename="../widgets/mainwindow.ui" line="1716"/>
         <source>Check to enable JT9 fast modes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1706"/>
-        <location filename="../widgets/mainwindow.ui" line="5601"/>
+        <location filename="../widgets/mainwindow.ui" line="1719"/>
+        <location filename="../widgets/mainwindow.ui" line="5614"/>
         <source>Fast</source>
         <translation>تیز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1713"/>
+        <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable automatic sequencing of Tx messages based on received messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1716"/>
+        <location filename="../widgets/mainwindow.ui" line="1729"/>
         <source>Check to enable automatic sequencing of Tx messages based on received messages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1719"/>
+        <location filename="../widgets/mainwindow.ui" line="1732"/>
         <source>Auto Seq</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1726"/>
+        <location filename="../widgets/mainwindow.ui" line="1739"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1745"/>
+        <location filename="../widgets/mainwindow.ui" line="1758"/>
         <source>Check to generate &quot;@1250  (SEND MSGS)&quot; in Tx6.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1748"/>
+        <location filename="../widgets/mainwindow.ui" line="1761"/>
         <source>Tx6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1762"/>
-        <location filename="../widgets/mainwindow.ui" line="1765"/>
+        <location filename="../widgets/mainwindow.ui" line="1775"/>
+        <location filename="../widgets/mainwindow.ui" line="1778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1768"/>
+        <location filename="../widgets/mainwindow.ui" line="1781"/>
         <source>Tx even/1st</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1775"/>
-        <location filename="../widgets/mainwindow.ui" line="3790"/>
+        <location filename="../widgets/mainwindow.ui" line="1788"/>
+        <location filename="../widgets/mainwindow.ui" line="3803"/>
         <source>Audio Tx frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1781"/>
-        <location filename="../widgets/mainwindow.ui" line="1900"/>
-        <location filename="../widgets/mainwindow.ui" line="3796"/>
-        <location filename="../widgets/mainwindow.ui" line="3886"/>
-        <location filename="../widgets/mainwindow.ui" line="4379"/>
-        <location filename="../widgets/mainwindow.ui" line="4401"/>
-        <location filename="../widgets/mainwindow.ui" line="4426"/>
-        <location filename="../widgets/mainwindow.ui" line="4737"/>
+        <location filename="../widgets/mainwindow.ui" line="1794"/>
+        <location filename="../widgets/mainwindow.ui" line="1913"/>
+        <location filename="../widgets/mainwindow.ui" line="3809"/>
+        <location filename="../widgets/mainwindow.ui" line="3899"/>
+        <location filename="../widgets/mainwindow.ui" line="4392"/>
+        <location filename="../widgets/mainwindow.ui" line="4414"/>
+        <location filename="../widgets/mainwindow.ui" line="4439"/>
+        <location filename="../widgets/mainwindow.ui" line="4750"/>
         <source>  Hz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1784"/>
-        <location filename="../widgets/mainwindow.ui" line="3799"/>
-        <location filename="../widgets/mainwindow.ui" line="4382"/>
-        <location filename="../widgets/mainwindow.cpp" line="2620"/>
+        <location filename="../widgets/mainwindow.ui" line="1797"/>
+        <location filename="../widgets/mainwindow.ui" line="3812"/>
+        <location filename="../widgets/mainwindow.ui" line="4395"/>
+        <location filename="../widgets/mainwindow.cpp" line="2713"/>
         <source>Tx  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1820"/>
-        <location filename="../widgets/mainwindow.ui" line="1823"/>
-        <location filename="../widgets/mainwindow.ui" line="3861"/>
-        <location filename="../widgets/mainwindow.ui" line="3864"/>
+        <location filename="../widgets/mainwindow.ui" line="1833"/>
+        <location filename="../widgets/mainwindow.ui" line="1836"/>
+        <location filename="../widgets/mainwindow.ui" line="3874"/>
+        <location filename="../widgets/mainwindow.ui" line="3877"/>
         <source>Set Tx frequency to Rx Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1826"/>
-        <location filename="../widgets/mainwindow.ui" line="3867"/>
+        <location filename="../widgets/mainwindow.ui" line="1839"/>
+        <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1839"/>
-        <location filename="../widgets/mainwindow.ui" line="3821"/>
+        <location filename="../widgets/mainwindow.ui" line="1852"/>
+        <location filename="../widgets/mainwindow.ui" line="3834"/>
         <source>Frequency tolerance (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1845"/>
-        <location filename="../widgets/mainwindow.ui" line="3827"/>
-        <location filename="../widgets/mainwindow.ui" line="4429"/>
-        <location filename="../widgets/mainwindow.cpp" line="2622"/>
+        <location filename="../widgets/mainwindow.ui" line="1858"/>
+        <location filename="../widgets/mainwindow.ui" line="3840"/>
+        <location filename="../widgets/mainwindow.ui" line="4442"/>
+        <location filename="../widgets/mainwindow.cpp" line="2715"/>
         <source>F Tol  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1879"/>
-        <location filename="../widgets/mainwindow.ui" line="1882"/>
-        <location filename="../widgets/mainwindow.ui" line="3923"/>
-        <location filename="../widgets/mainwindow.ui" line="3926"/>
+        <location filename="../widgets/mainwindow.ui" line="1892"/>
+        <location filename="../widgets/mainwindow.ui" line="1895"/>
+        <location filename="../widgets/mainwindow.ui" line="3936"/>
+        <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>Set Rx frequency to Tx Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1885"/>
-        <location filename="../widgets/mainwindow.ui" line="3929"/>
+        <location filename="../widgets/mainwindow.ui" line="1898"/>
+        <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1894"/>
-        <location filename="../widgets/mainwindow.ui" line="3880"/>
+        <location filename="../widgets/mainwindow.ui" line="1907"/>
+        <location filename="../widgets/mainwindow.ui" line="3893"/>
         <source>Audio Rx frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1903"/>
-        <location filename="../widgets/mainwindow.ui" line="3889"/>
-        <location filename="../widgets/mainwindow.ui" line="4404"/>
-        <location filename="../widgets/mainwindow.cpp" line="2624"/>
+        <location filename="../widgets/mainwindow.ui" line="1916"/>
+        <location filename="../widgets/mainwindow.ui" line="3902"/>
+        <location filename="../widgets/mainwindow.ui" line="4417"/>
+        <location filename="../widgets/mainwindow.cpp" line="2717"/>
         <source>Rx  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1919"/>
+        <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1922"/>
+        <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1928"/>
-        <location filename="../widgets/mainwindow.cpp" line="2626"/>
+        <location filename="../widgets/mainwindow.ui" line="1941"/>
+        <location filename="../widgets/mainwindow.cpp" line="2719"/>
         <source> Report </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1944"/>
+        <location filename="../widgets/mainwindow.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1947"/>
+        <location filename="../widgets/mainwindow.ui" line="1960"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1953"/>
-        <location filename="../widgets/mainwindow.ui" line="4483"/>
+        <location filename="../widgets/mainwindow.ui" line="1966"/>
+        <location filename="../widgets/mainwindow.ui" line="4496"/>
         <source>  s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="1956"/>
-        <location filename="../widgets/mainwindow.ui" line="4486"/>
-        <location filename="../widgets/mainwindow.cpp" line="2628"/>
+        <location filename="../widgets/mainwindow.ui" line="1969"/>
+        <location filename="../widgets/mainwindow.ui" line="4499"/>
+        <location filename="../widgets/mainwindow.cpp" line="2721"/>
         <source>T/R  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2000"/>
+        <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2003"/>
+        <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>15C</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2016"/>
+        <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2019"/>
+        <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>15A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2032"/>
+        <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2035"/>
+        <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>30B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2048"/>
+        <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2051"/>
+        <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>60C</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2064"/>
+        <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2067"/>
+        <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>60D</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2080"/>
+        <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2083"/>
+        <location filename="../widgets/mainwindow.ui" line="2096"/>
         <source>60E</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2092"/>
+        <location filename="../widgets/mainwindow.ui" line="2105"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to keep Tx frequency fixed when double-clicking on decoded text.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2095"/>
+        <location filename="../widgets/mainwindow.ui" line="2108"/>
         <source>Check to keep Tx frequency fixed when double-clicking on decoded text.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2098"/>
+        <location filename="../widgets/mainwindow.ui" line="2111"/>
         <source>Hold Tx Freq</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2127"/>
+        <location filename="../widgets/mainwindow.ui" line="2140"/>
         <source>Tx# </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2159"/>
+        <location filename="../widgets/mainwindow.ui" line="2172"/>
         <source>F Low   </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2184"/>
+        <location filename="../widgets/mainwindow.ui" line="2197"/>
         <source>F High </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2207"/>
+        <location filename="../widgets/mainwindow.ui" line="2220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2210"/>
+        <location filename="../widgets/mainwindow.ui" line="2223"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2216"/>
-        <location filename="../widgets/mainwindow.cpp" line="2630"/>
+        <location filename="../widgets/mainwindow.ui" line="2229"/>
+        <location filename="../widgets/mainwindow.cpp" line="2723"/>
         <source>Submode </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2229"/>
+        <location filename="../widgets/mainwindow.ui" line="2242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2232"/>
+        <location filename="../widgets/mainwindow.ui" line="2245"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2238"/>
+        <location filename="../widgets/mainwindow.ui" line="2251"/>
         <source>Sync   </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2254"/>
+        <location filename="../widgets/mainwindow.ui" line="2267"/>
         <source>Maximum drift rate in units of symbol rate per transmission.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2260"/>
-        <location filename="../widgets/mainwindow.cpp" line="2632"/>
+        <location filename="../widgets/mainwindow.ui" line="2273"/>
+        <location filename="../widgets/mainwindow.cpp" line="2725"/>
         <source>Max Drift  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2306"/>
-        <location filename="../widgets/mainwindow.ui" line="6389"/>
-        <location filename="../widgets/mainwindow.ui" line="6536"/>
+        <location filename="../widgets/mainwindow.ui" line="2319"/>
+        <location filename="../widgets/mainwindow.ui" line="6402"/>
+        <location filename="../widgets/mainwindow.ui" line="6549"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2320"/>
-        <location filename="../widgets/mainwindow.ui" line="2468"/>
-        <location filename="../widgets/mainwindow.ui" line="2578"/>
-        <location filename="../widgets/mainwindow.cpp" line="10839"/>
+        <location filename="../widgets/mainwindow.ui" line="2333"/>
+        <location filename="../widgets/mainwindow.ui" line="2481"/>
+        <location filename="../widgets/mainwindow.ui" line="2591"/>
+        <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>Send this message in next Tx interval</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2329"/>
+        <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2339"/>
+        <location filename="../widgets/mainwindow.ui" line="2352"/>
         <source>Queue up the next Tx message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2342"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9106"/>
+        <location filename="../widgets/mainwindow.ui" line="2355"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Next</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2362"/>
+        <location filename="../widgets/mainwindow.ui" line="2375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2365"/>
+        <location filename="../widgets/mainwindow.ui" line="2378"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2376"/>
+        <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2383"/>
+        <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2386"/>
+        <location filename="../widgets/mainwindow.ui" line="2399"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2396"/>
+        <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2416"/>
-        <location filename="../widgets/mainwindow.ui" line="2419"/>
+        <location filename="../widgets/mainwindow.ui" line="2429"/>
+        <location filename="../widgets/mainwindow.ui" line="2432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;p&gt;Right-click to retain Tx5 free text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2422"/>
+        <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2425"/>
+        <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2432"/>
-        <location filename="../widgets/mainwindow.ui" line="2455"/>
-        <location filename="../widgets/mainwindow.ui" line="2514"/>
-        <location filename="../widgets/mainwindow.ui" line="2565"/>
-        <location filename="../widgets/mainwindow.cpp" line="10838"/>
+        <location filename="../widgets/mainwindow.ui" line="2445"/>
+        <location filename="../widgets/mainwindow.ui" line="2468"/>
+        <location filename="../widgets/mainwindow.ui" line="2527"/>
+        <location filename="../widgets/mainwindow.ui" line="2578"/>
+        <location filename="../widgets/mainwindow.cpp" line="11000"/>
         <source>Switch to this Tx message NOW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2435"/>
+        <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2438"/>
+        <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2458"/>
+        <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2477"/>
+        <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2504"/>
+        <location filename="../widgets/mainwindow.ui" line="2517"/>
         <source>Generate standard messages for minimal QSO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2507"/>
+        <location filename="../widgets/mainwindow.ui" line="2520"/>
         <source>Generate Std Msgs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2517"/>
+        <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2520"/>
+        <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2527"/>
+        <location filename="../widgets/mainwindow.ui" line="2540"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2530"/>
+        <location filename="../widgets/mainwindow.ui" line="2543"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2535"/>
+        <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2538"/>
+        <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2545"/>
+        <location filename="../widgets/mainwindow.ui" line="2558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2548"/>
+        <location filename="../widgets/mainwindow.ui" line="2561"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2555"/>
+        <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2558"/>
+        <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2568"/>
+        <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2571"/>
+        <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2587"/>
+        <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2594"/>
+        <location filename="../widgets/mainwindow.ui" line="2607"/>
         <source>Enter a free text message (maximum 13 characters)
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
@@ -7036,1706 +7041,1706 @@ list. The list can be maintained in Settings (F2).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2610"/>
+        <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2613"/>
+        <location filename="../widgets/mainwindow.ui" line="2626"/>
         <source>Send this message in next Tx interval
 Double-click to reset to the standard 73 message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2623"/>
+        <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2662"/>
+        <location filename="../widgets/mainwindow.ui" line="2675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2665"/>
+        <location filename="../widgets/mainwindow.ui" line="2678"/>
         <source>Send msg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2672"/>
+        <location filename="../widgets/mainwindow.ui" line="2685"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a free text message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2675"/>
+        <location filename="../widgets/mainwindow.ui" line="2688"/>
         <source>Free Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2682"/>
+        <location filename="../widgets/mainwindow.ui" line="2695"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2782"/>
+        <location filename="../widgets/mainwindow.ui" line="2795"/>
         <source>Queue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2792"/>
+        <location filename="../widgets/mainwindow.ui" line="2805"/>
         <source>Allow Dupes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2799"/>
+        <location filename="../widgets/mainwindow.ui" line="2812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2802"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3096"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10381"/>
+        <location filename="../widgets/mainwindow.ui" line="2815"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3379"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11632"/>
         <source>Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2821"/>
+        <location filename="../widgets/mainwindow.ui" line="2834"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2824"/>
+        <location filename="../widgets/mainwindow.ui" line="2837"/>
         <source>N List     </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2852"/>
+        <location filename="../widgets/mainwindow.ui" line="2865"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2855"/>
-        <location filename="../widgets/mainwindow.ui" line="2862"/>
-        <location filename="../widgets/mainwindow.cpp" line="1824"/>
+        <location filename="../widgets/mainwindow.ui" line="2868"/>
+        <location filename="../widgets/mainwindow.ui" line="2875"/>
+        <location filename="../widgets/mainwindow.cpp" line="1893"/>
         <source>Random</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2867"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
+        <location filename="../widgets/mainwindow.ui" line="2880"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2872"/>
+        <location filename="../widgets/mainwindow.ui" line="2885"/>
         <source>Grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2877"/>
+        <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2882"/>
+        <location filename="../widgets/mainwindow.ui" line="2895"/>
         <source>Distance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2887"/>
+        <location filename="../widgets/mainwindow.ui" line="2900"/>
         <source>Age</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2892"/>
+        <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>Continent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2897"/>
+        <location filename="../widgets/mainwindow.ui" line="2910"/>
         <source>Score</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2905"/>
+        <location filename="../widgets/mainwindow.ui" line="2918"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2908"/>
+        <location filename="../widgets/mainwindow.ui" line="2921"/>
         <source>More CQs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2915"/>
+        <location filename="../widgets/mainwindow.ui" line="2928"/>
         <source>In Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2937"/>
+        <location filename="../widgets/mainwindow.ui" line="2950"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="2943"/>
+        <location filename="../widgets/mainwindow.ui" line="2956"/>
         <source>N Slots    </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3019"/>
-        <location filename="../widgets/mainwindow.ui" line="6408"/>
-        <location filename="../widgets/mainwindow.ui" line="6411"/>
-        <location filename="../widgets/mainwindow.ui" line="6555"/>
+        <location filename="../widgets/mainwindow.ui" line="3032"/>
+        <location filename="../widgets/mainwindow.ui" line="6421"/>
+        <location filename="../widgets/mainwindow.ui" line="6424"/>
+        <location filename="../widgets/mainwindow.ui" line="6568"/>
         <source>3</source>
         <translation>3</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3069"/>
+        <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3072"/>
+        <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3079"/>
+        <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3082"/>
+        <location filename="../widgets/mainwindow.ui" line="3095"/>
         <source>30m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3098"/>
+        <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3111"/>
+        <location filename="../widgets/mainwindow.ui" line="3124"/>
         <source>  Band Hopping  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3121"/>
+        <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3124"/>
+        <location filename="../widgets/mainwindow.ui" line="3137"/>
         <source>12m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3131"/>
+        <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3134"/>
+        <location filename="../widgets/mainwindow.ui" line="3147"/>
         <source>40m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3141"/>
+        <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3147"/>
+        <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3154"/>
+        <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3157"/>
+        <location filename="../widgets/mainwindow.ui" line="3170"/>
         <source>10m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3164"/>
+        <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3167"/>
+        <location filename="../widgets/mainwindow.ui" line="3180"/>
         <source>6m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3174"/>
+        <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3177"/>
+        <location filename="../widgets/mainwindow.ui" line="3190"/>
         <source>60m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3190"/>
+        <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3193"/>
+        <location filename="../widgets/mainwindow.ui" line="3206"/>
         <source>160m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3200"/>
+        <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3203"/>
+        <location filename="../widgets/mainwindow.ui" line="3216"/>
         <source>80m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3210"/>
+        <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3213"/>
+        <location filename="../widgets/mainwindow.ui" line="3226"/>
         <source>20m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3220"/>
+        <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3223"/>
+        <location filename="../widgets/mainwindow.ui" line="3236"/>
         <source>17m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3230"/>
+        <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3233"/>
+        <location filename="../widgets/mainwindow.ui" line="3246"/>
         <source>4m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3240"/>
+        <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3243"/>
+        <location filename="../widgets/mainwindow.ui" line="3256"/>
         <source>15m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3250"/>
+        <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3253"/>
+        <location filename="../widgets/mainwindow.ui" line="3266"/>
         <source>2m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3260"/>
-        <location filename="../widgets/mainwindow.ui" line="3263"/>
+        <location filename="../widgets/mainwindow.ui" line="3273"/>
+        <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3270"/>
-        <location filename="../widgets/mainwindow.ui" line="3273"/>
+        <location filename="../widgets/mainwindow.ui" line="3283"/>
+        <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3280"/>
-        <location filename="../widgets/mainwindow.ui" line="3283"/>
+        <location filename="../widgets/mainwindow.ui" line="3293"/>
+        <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3290"/>
-        <location filename="../widgets/mainwindow.ui" line="3293"/>
+        <location filename="../widgets/mainwindow.ui" line="3303"/>
+        <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3300"/>
-        <location filename="../widgets/mainwindow.ui" line="3303"/>
+        <location filename="../widgets/mainwindow.ui" line="3313"/>
+        <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3310"/>
-        <location filename="../widgets/mainwindow.ui" line="3313"/>
+        <location filename="../widgets/mainwindow.ui" line="3323"/>
+        <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3320"/>
-        <location filename="../widgets/mainwindow.ui" line="3323"/>
+        <location filename="../widgets/mainwindow.ui" line="3333"/>
+        <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3330"/>
-        <location filename="../widgets/mainwindow.ui" line="3333"/>
+        <location filename="../widgets/mainwindow.ui" line="3343"/>
+        <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3360"/>
+        <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3382"/>
+        <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3398"/>
+        <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3408"/>
+        <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3436"/>
+        <location filename="../widgets/mainwindow.ui" line="3449"/>
         <source>FT8 QRG8 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3461"/>
+        <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3477"/>
+        <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3493"/>
+        <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3509"/>
+        <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3537"/>
+        <location filename="../widgets/mainwindow.ui" line="3550"/>
         <source>FT8 QRG7 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3571"/>
+        <location filename="../widgets/mainwindow.ui" line="3584"/>
         <source>FT8 QRG6 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3605"/>
+        <location filename="../widgets/mainwindow.ui" line="3618"/>
         <source>FT8 QRG5 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3639"/>
+        <location filename="../widgets/mainwindow.ui" line="3652"/>
         <source>FT8 QRG4 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3673"/>
+        <location filename="../widgets/mainwindow.ui" line="3686"/>
         <source>FT8 QRG3 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3707"/>
+        <location filename="../widgets/mainwindow.ui" line="3720"/>
         <source>FT8 QRG2 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3741"/>
+        <location filename="../widgets/mainwindow.ui" line="3754"/>
         <source>FT8 QRG1 in kHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3939"/>
+        <location filename="../widgets/mainwindow.ui" line="3952"/>
         <source>GroupBox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3947"/>
-        <location filename="../widgets/mainwindow.ui" line="5933"/>
+        <location filename="../widgets/mainwindow.ui" line="3960"/>
+        <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3954"/>
+        <location filename="../widgets/mainwindow.ui" line="3967"/>
         <source>Shift+F2</source>
         <translation>Shift+F2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3961"/>
+        <location filename="../widgets/mainwindow.ui" line="3974"/>
         <source>Shift+F3</source>
         <translation>Shift+F3</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3968"/>
+        <location filename="../widgets/mainwindow.ui" line="3981"/>
         <source>Shift+F4</source>
         <translation>Shift+F4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3975"/>
+        <location filename="../widgets/mainwindow.ui" line="3988"/>
         <source>Shift+F5</source>
         <translation>Shift+F5</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3982"/>
+        <location filename="../widgets/mainwindow.ui" line="3995"/>
         <source>Shift+F6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3989"/>
+        <location filename="../widgets/mainwindow.ui" line="4002"/>
         <source>Shift+F7</source>
         <translation>Shift+F7</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="3996"/>
+        <location filename="../widgets/mainwindow.ui" line="4009"/>
         <source>Shift+F8</source>
         <translation>Shift+F8</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4003"/>
+        <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>CQ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4006"/>
+        <location filename="../widgets/mainwindow.ui" line="4019"/>
         <source>F1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4013"/>
+        <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>HisCall Exchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4016"/>
+        <location filename="../widgets/mainwindow.ui" line="4029"/>
         <source>F2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4023"/>
+        <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>TU CQ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4026"/>
+        <location filename="../widgets/mainwindow.ui" line="4039"/>
         <source>F3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4033"/>
+        <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>MyCall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4036"/>
+        <location filename="../widgets/mainwindow.ui" line="4049"/>
         <source>F4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4043"/>
+        <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>HisCall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4046"/>
+        <location filename="../widgets/mainwindow.ui" line="4059"/>
         <source>F5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4053"/>
+        <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>Now QueuedCall Exchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4056"/>
+        <location filename="../widgets/mainwindow.ui" line="4069"/>
         <source>F6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4063"/>
+        <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>HisCall AGN ?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4066"/>
+        <location filename="../widgets/mainwindow.ui" line="4079"/>
         <source>F7</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4073"/>
+        <location filename="../widgets/mainwindow.ui" line="4086"/>
         <source>Exchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4076"/>
+        <location filename="../widgets/mainwindow.ui" line="4089"/>
         <source>F8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4090"/>
+        <location filename="../widgets/mainwindow.ui" line="4103"/>
         <source>Macro set </source>
         <translation>میکرو سیٹ </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4100"/>
+        <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
         <translation>F1-F8 اور Shift+F1-F8 کے لیے میکرو سیٹ منتخب کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4113"/>
+        <location filename="../widgets/mainwindow.ui" line="4126"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
         <translation>میکروز، ان کے بٹن لیبلز اور میکرو سیٹس میں ترمیم کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <location filename="../widgets/mainwindow.ui" line="4129"/>
         <source>Edit macros...</source>
         <translation>میکروز میں ترمیم...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4136"/>
+        <location filename="../widgets/mainwindow.ui" line="4149"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4139"/>
+        <location filename="../widgets/mainwindow.ui" line="4152"/>
         <source>Enter sends message</source>
         <translation>Enter پیغام بھیجتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4177"/>
+        <location filename="../widgets/mainwindow.ui" line="4190"/>
         <source>Serial number of QSO for contest exchange.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4201"/>
+        <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4214"/>
+        <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>Send and clear the message. Press Enter in the field.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4217"/>
+        <location filename="../widgets/mainwindow.ui" line="4230"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4227"/>
+        <location filename="../widgets/mainwindow.ui" line="4240"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
         <translation>JTTY فریمز بھیجے گئے / موجودہ پیغام کے لیے درکار کل فریمز۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4248"/>
+        <location filename="../widgets/mainwindow.ui" line="4261"/>
         <source>Call next </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4267"/>
+        <location filename="../widgets/mainwindow.ui" line="4280"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4274"/>
+        <location filename="../widgets/mainwindow.ui" line="4287"/>
         <source>Serial Number </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4290"/>
+        <location filename="../widgets/mainwindow.ui" line="4303"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4455"/>
+        <location filename="../widgets/mainwindow.ui" line="4468"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4470"/>
+        <location filename="../widgets/mainwindow.ui" line="4483"/>
         <source>Tx Pct </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4499"/>
+        <location filename="../widgets/mainwindow.ui" line="4512"/>
         <source>Band Hopping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4508"/>
+        <location filename="../widgets/mainwindow.ui" line="4521"/>
         <source>Choose bands and times of day for band-hopping.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4511"/>
+        <location filename="../widgets/mainwindow.ui" line="4524"/>
         <source>Schedule ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4529"/>
+        <location filename="../widgets/mainwindow.ui" line="4542"/>
         <source>Upload decoded messages to WSPRnet.org.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4538"/>
+        <location filename="../widgets/mainwindow.ui" line="4551"/>
         <source>Upload spots</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4547"/>
+        <location filename="../widgets/mainwindow.ui" line="4560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4550"/>
+        <location filename="../widgets/mainwindow.ui" line="4563"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4553"/>
+        <location filename="../widgets/mainwindow.ui" line="4566"/>
         <source>Prefer Type 1 messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4563"/>
+        <location filename="../widgets/mainwindow.ui" line="4576"/>
         <source>No own call decodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4572"/>
+        <location filename="../widgets/mainwindow.ui" line="4585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4586"/>
+        <location filename="../widgets/mainwindow.ui" line="4599"/>
         <source>Tx Next</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4613"/>
+        <location filename="../widgets/mainwindow.ui" line="4626"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4712"/>
-        <location filename="../widgets/mainwindow.cpp" line="1831"/>
-        <location filename="../widgets/mainwindow.cpp" line="14870"/>
-        <location filename="../widgets/mainwindow.cpp" line="14873"/>
-        <location filename="../widgets/mainwindow.cpp" line="14878"/>
-        <location filename="../widgets/mainwindow.cpp" line="14881"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="297"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="358"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="370"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="510"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="593"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="599"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="762"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="907"/>
+        <location filename="../widgets/mainwindow.ui" line="4725"/>
+        <location filename="../widgets/mainwindow.cpp" line="1900"/>
+        <location filename="../widgets/mainwindow.cpp" line="15055"/>
+        <location filename="../widgets/mainwindow.cpp" line="15058"/>
+        <location filename="../widgets/mainwindow.cpp" line="15063"/>
+        <location filename="../widgets/mainwindow.cpp" line="15066"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="298"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="359"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="371"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="511"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="594"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="600"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="763"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="89"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="90"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9370"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10579"/>
         <source>Message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4740"/>
+        <location filename="../widgets/mainwindow.ui" line="4753"/>
         <source>Spacing  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4759"/>
+        <location filename="../widgets/mainwindow.ui" line="4772"/>
         <source>Fixed Tone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4778"/>
+        <location filename="../widgets/mainwindow.ui" line="4791"/>
         <source>K1JT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4803"/>
+        <location filename="../widgets/mainwindow.ui" line="4816"/>
         <source>CW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4856"/>
-        <location filename="../widgets/mainwindow.cpp" line="12979"/>
+        <location filename="../widgets/mainwindow.ui" line="4869"/>
+        <location filename="../widgets/mainwindow.cpp" line="13125"/>
         <source>USB dial frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4868"/>
+        <location filename="../widgets/mainwindow.ui" line="4881"/>
         <source>14.078 000</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4911"/>
+        <location filename="../widgets/mainwindow.ui" line="4924"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4914"/>
+        <location filename="../widgets/mainwindow.ui" line="4927"/>
         <source>H</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4939"/>
+        <location filename="../widgets/mainwindow.ui" line="4952"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4942"/>
-        <location filename="../widgets/mainwindow.ui" line="5904"/>
+        <location filename="../widgets/mainwindow.ui" line="4955"/>
+        <location filename="../widgets/mainwindow.ui" line="5917"/>
         <source>FT8</source>
         <translation>FT8</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4961"/>
+        <location filename="../widgets/mainwindow.ui" line="4974"/>
         <source>Switch to FT4 mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4964"/>
-        <location filename="../widgets/mainwindow.ui" line="5997"/>
+        <location filename="../widgets/mainwindow.ui" line="4977"/>
+        <location filename="../widgets/mainwindow.ui" line="6010"/>
         <source>FT4</source>
         <translation>FT4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4986"/>
+        <location filename="../widgets/mainwindow.ui" line="4999"/>
         <source>Switch to MSK144 mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="4989"/>
+        <location filename="../widgets/mainwindow.ui" line="5002"/>
         <source>MSK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5011"/>
+        <location filename="../widgets/mainwindow.ui" line="5024"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5014"/>
-        <location filename="../widgets/mainwindow.ui" line="6021"/>
+        <location filename="../widgets/mainwindow.ui" line="5027"/>
+        <location filename="../widgets/mainwindow.ui" line="6034"/>
         <source>Q65</source>
         <translation>Q65</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5036"/>
+        <location filename="../widgets/mainwindow.ui" line="5049"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to JT65 mode. &lt;br&gt;Right-click to switch to JT9 mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5039"/>
-        <location filename="../widgets/mainwindow.ui" line="5715"/>
+        <location filename="../widgets/mainwindow.ui" line="5052"/>
+        <location filename="../widgets/mainwindow.ui" line="5728"/>
         <source>JT65</source>
         <translation>JT65</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5052"/>
+        <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5055"/>
-        <location filename="../widgets/mainwindow.ui" line="5804"/>
+        <location filename="../widgets/mainwindow.ui" line="5068"/>
+        <location filename="../widgets/mainwindow.ui" line="5817"/>
         <source>Echo</source>
         <translation>ایکو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5089"/>
+        <location filename="../widgets/mainwindow.ui" line="5102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align=&quot;center&quot;&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5134"/>
+        <location filename="../widgets/mainwindow.ui" line="5147"/>
         <source>CQ messages only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5137"/>
+        <location filename="../widgets/mainwindow.ui" line="5150"/>
         <source>CQ only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5144"/>
+        <location filename="../widgets/mainwindow.ui" line="5157"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5147"/>
+        <location filename="../widgets/mainwindow.ui" line="5160"/>
         <source>BP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5192"/>
+        <location filename="../widgets/mainwindow.ui" line="5205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5195"/>
+        <location filename="../widgets/mainwindow.ui" line="5208"/>
         <source>Frequency entry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5198"/>
+        <location filename="../widgets/mainwindow.ui" line="5211"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5220"/>
+        <location filename="../widgets/mainwindow.ui" line="5233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5223"/>
+        <location filename="../widgets/mainwindow.ui" line="5236"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5252"/>
+        <location filename="../widgets/mainwindow.ui" line="5265"/>
         <source>?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5279"/>
+        <location filename="../widgets/mainwindow.ui" line="5292"/>
         <source>File</source>
         <translation>فائل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5305"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5595"/>
+        <location filename="../widgets/mainwindow.ui" line="5318"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6326"/>
         <source>View</source>
         <translation>منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5326"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2654"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5433"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8399"/>
+        <location filename="../widgets/mainwindow.ui" line="5339"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2934"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9493"/>
         <source>Filters</source>
         <translation>فلٹرز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5362"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1905"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2556"/>
+        <location filename="../widgets/mainwindow.ui" line="5375"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2173"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
         <source>Decode</source>
         <translation>ڈی کوڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5366"/>
+        <location filename="../widgets/mainwindow.ui" line="5379"/>
         <source>Parameters</source>
         <translation>پیرامیٹرز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5370"/>
+        <location filename="../widgets/mainwindow.ui" line="5383"/>
         <source>Decoder sensitivity</source>
         <translation>ڈی کوڈر کی حساسیت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5378"/>
+        <location filename="../widgets/mainwindow.ui" line="5391"/>
         <source>Decoder start</source>
         <translation>ڈی کوڈر کا آغاز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5388"/>
+        <location filename="../widgets/mainwindow.ui" line="5401"/>
         <source>Number of threads</source>
         <translation>تھریڈز کی تعداد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5406"/>
+        <location filename="../widgets/mainwindow.ui" line="5419"/>
         <source>QSO RX freq sensitivity</source>
         <translation>QSO RX فریکوئنسی حساسیت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5414"/>
+        <location filename="../widgets/mainwindow.ui" line="5427"/>
         <source>Decoding cycles</source>
         <translation>ڈی کوڈنگ سائیکل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5450"/>
-        <location filename="../widgets/mainwindow.cpp" line="19539"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8385"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10852"/>
+        <location filename="../widgets/mainwindow.ui" line="5463"/>
+        <location filename="../widgets/mainwindow.cpp" line="19814"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9479"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12134"/>
         <source>Save</source>
         <translation>محفوظ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5468"/>
+        <location filename="../widgets/mainwindow.ui" line="5481"/>
         <source>Help</source>
         <translation>مدد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5494"/>
-        <location filename="../widgets/mainwindow.cpp" line="5527"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8398"/>
+        <location filename="../widgets/mainwindow.ui" line="5507"/>
+        <location filename="../widgets/mainwindow.cpp" line="5659"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9492"/>
         <source>Mode</source>
         <translation>موڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5516"/>
+        <location filename="../widgets/mainwindow.ui" line="5529"/>
         <source>Configurations</source>
         <translation>کنفیگریشنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5521"/>
+        <location filename="../widgets/mainwindow.ui" line="5534"/>
         <source>Tools</source>
         <translation>ٹولز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5545"/>
+        <location filename="../widgets/mainwindow.ui" line="5558"/>
         <source>Exit</source>
         <translation>باہر نکلیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5553"/>
+        <location filename="../widgets/mainwindow.ui" line="5566"/>
         <source>About NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM کے بارے میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5561"/>
+        <location filename="../widgets/mainwindow.ui" line="5574"/>
         <source>Waterfall</source>
         <translation>واٹرفال</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5566"/>
+        <location filename="../widgets/mainwindow.ui" line="5579"/>
         <source>Open</source>
         <translation>کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5569"/>
+        <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Ctrl+O</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5574"/>
+        <location filename="../widgets/mainwindow.ui" line="5587"/>
         <source>Open next in directory</source>
         <translation>ڈائریکٹری میں اگلی کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5577"/>
+        <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Ctrl+X</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5582"/>
+        <location filename="../widgets/mainwindow.ui" line="5595"/>
         <source>Decode remaining files in directory</source>
         <translation>ڈائریکٹری کی باقی فائلیں ڈی کوڈ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5585"/>
+        <location filename="../widgets/mainwindow.ui" line="5598"/>
         <source>Alt+X</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5590"/>
+        <location filename="../widgets/mainwindow.ui" line="5603"/>
         <source>Delete all *.wav &amp;&amp; *.c2 files in SaveDir</source>
         <translation>SaveDir کی تمام *.wav &amp;&amp; *.c2 فائلیں حذف کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5612"/>
+        <location filename="../widgets/mainwindow.ui" line="5625"/>
         <source>None</source>
         <translation>کوئی نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5620"/>
+        <location filename="../widgets/mainwindow.ui" line="5633"/>
         <source>Save all</source>
         <translation>سب محفوظ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5628"/>
+        <location filename="../widgets/mainwindow.ui" line="5641"/>
         <source>Remove saved files after 30 days</source>
         <translation>محفوظ فائلیں 30 دن بعد ہٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5633"/>
+        <location filename="../widgets/mainwindow.ui" line="5646"/>
         <source>Online User Guide</source>
         <translation>آن لائن یوزر گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5638"/>
+        <location filename="../widgets/mainwindow.ui" line="5651"/>
         <source>Keyboard shortcuts</source>
         <translation>کی بورڈ شارٹ کٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5643"/>
+        <location filename="../widgets/mainwindow.ui" line="5656"/>
         <source>Special mouse commands</source>
         <translation>ماؤس کے خصوصی کمانڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5654"/>
+        <location filename="../widgets/mainwindow.ui" line="5667"/>
         <source>JT9</source>
         <translation>JT9</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5665"/>
+        <location filename="../widgets/mainwindow.ui" line="5678"/>
         <source>Save decoded</source>
         <translation>ڈی کوڈ شدہ محفوظ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5676"/>
-        <location filename="../widgets/mainwindow.ui" line="6617"/>
+        <location filename="../widgets/mainwindow.ui" line="5689"/>
+        <location filename="../widgets/mainwindow.ui" line="6630"/>
         <source>Normal</source>
         <translation>عام</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5687"/>
+        <location filename="../widgets/mainwindow.ui" line="5700"/>
         <source>Deep</source>
         <translation>گہرا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5692"/>
+        <location filename="../widgets/mainwindow.ui" line="5705"/>
         <source>Erase ALL.TXT</source>
         <translation>ALL.TXT مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5697"/>
+        <location filename="../widgets/mainwindow.ui" line="5710"/>
         <source>Erase ADIF log</source>
         <translation>ADIF لاگ مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5702"/>
+        <location filename="../widgets/mainwindow.ui" line="5715"/>
         <source>Erase wsjtx.log</source>
         <translation>wsjtx.log مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5707"/>
+        <location filename="../widgets/mainwindow.ui" line="5720"/>
         <source>Erase Ignore List</source>
         <translation>نظرانداز فہرست مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5723"/>
+        <location filename="../widgets/mainwindow.ui" line="5736"/>
         <source>Astronomical data</source>
         <translation>فلکیاتی ڈیٹا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5728"/>
+        <location filename="../widgets/mainwindow.ui" line="5741"/>
         <source>List of Type 1 prefixes and suffixes</source>
         <translation>ٹائپ 1 پریفکس اور سفکس کی فہرست</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5733"/>
+        <location filename="../widgets/mainwindow.ui" line="5746"/>
         <source>Settings...</source>
         <translation>ترتیبات...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5741"/>
+        <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Local User Guide</source>
         <translation>لوکل یوزر گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5746"/>
+        <location filename="../widgets/mainwindow.ui" line="5759"/>
         <source>Open log directory</source>
         <translation>لاگ ڈائریکٹری کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5751"/>
+        <location filename="../widgets/mainwindow.ui" line="5764"/>
         <source>Open ADIF log folder</source>
         <translation>ADIF لاگ فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5754"/>
+        <location filename="../widgets/mainwindow.ui" line="5767"/>
         <source>Open the folder containing the ADIF log in use</source>
         <translation>استعمال میں ADIF لاگ والا فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5762"/>
+        <location filename="../widgets/mainwindow.ui" line="5775"/>
         <source>JT4</source>
         <translation>JT4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5767"/>
+        <location filename="../widgets/mainwindow.ui" line="5780"/>
         <source>Message averaging</source>
         <translation>میسج ایوریجنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5775"/>
+        <location filename="../widgets/mainwindow.ui" line="5788"/>
         <source>Enable averaging</source>
         <translation>ایوریجنگ فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5783"/>
+        <location filename="../widgets/mainwindow.ui" line="5796"/>
         <source>Enable deep search</source>
         <translation>ڈیپ سرچ فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5791"/>
+        <location filename="../widgets/mainwindow.ui" line="5804"/>
         <source>WSPR</source>
         <translation>WSPR</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5796"/>
+        <location filename="../widgets/mainwindow.ui" line="5809"/>
         <source>Echo Graph</source>
         <translation>ایکو گراف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5807"/>
+        <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>EME Echo mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5815"/>
+        <location filename="../widgets/mainwindow.ui" line="5828"/>
         <source>ISCAT</source>
         <translation>ISCAT</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5820"/>
+        <location filename="../widgets/mainwindow.ui" line="5833"/>
         <source>Fast Graph</source>
         <translation>فاسٹ گراف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5825"/>
+        <location filename="../widgets/mainwindow.ui" line="5838"/>
         <source>&amp;Download Samples ...</source>
         <translation>&amp;نمونے ڈاؤن لوڈ کریں ...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5828"/>
+        <location filename="../widgets/mainwindow.ui" line="5841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5836"/>
+        <location filename="../widgets/mainwindow.ui" line="5849"/>
         <source>MSK144</source>
         <translation>MSK144</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5844"/>
+        <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>QRA64</source>
         <translation>QRA64</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5849"/>
+        <location filename="../widgets/mainwindow.ui" line="5862"/>
         <source>Release Notes</source>
         <translation>ریلیز نوٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5857"/>
+        <location filename="../widgets/mainwindow.ui" line="5870"/>
         <source>Enable AP for DX Call</source>
         <translation>DX Call کے لیے AP فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5865"/>
+        <location filename="../widgets/mainwindow.ui" line="5878"/>
         <source>FreqCal</source>
         <translation>FreqCal</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5870"/>
+        <location filename="../widgets/mainwindow.ui" line="5883"/>
         <source>Measure reference spectrum</source>
         <translation>ریفرنس اسپیکٹرم ناپیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5875"/>
+        <location filename="../widgets/mainwindow.ui" line="5888"/>
         <source>Measure phase response</source>
         <translation>فیز ریسپانس ناپیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5880"/>
+        <location filename="../widgets/mainwindow.ui" line="5893"/>
         <source>Erase reference spectrum</source>
         <translation>ریفرنس اسپیکٹرم مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5888"/>
+        <location filename="../widgets/mainwindow.ui" line="5901"/>
         <source>Execute frequency calibration cycle</source>
         <translation>فریکوئنسی کیلیبریشن سائیکل چلائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5893"/>
+        <location filename="../widgets/mainwindow.ui" line="5906"/>
         <source>Equalization tools ...</source>
         <translation>ایکویلائزیشن ٹولز ...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5912"/>
-        <location filename="../widgets/mainwindow.ui" line="5920"/>
+        <location filename="../widgets/mainwindow.ui" line="5925"/>
+        <location filename="../widgets/mainwindow.ui" line="5933"/>
         <source>Enable AP</source>
         <translation>AP فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5925"/>
+        <location filename="../widgets/mainwindow.ui" line="5938"/>
         <source>Solve for calibration parameters</source>
         <translation>کیلیبریشن پیرامیٹرز حل کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5930"/>
+        <location filename="../widgets/mainwindow.ui" line="5943"/>
         <source>Copyright notice</source>
         <translation>کاپی رائٹ نوٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5938"/>
+        <location filename="../widgets/mainwindow.ui" line="5951"/>
         <source>Trademark policy</source>
         <translation>ٹریڈ مارک پالیسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5946"/>
+        <location filename="../widgets/mainwindow.ui" line="5959"/>
         <source>Fox log</source>
         <translation>فاکس لاگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5951"/>
+        <location filename="../widgets/mainwindow.ui" line="5964"/>
         <source>FT8 DXpedition Mode User Guide</source>
         <translation>FT8 DXpedition موڈ یوزر گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5956"/>
+        <location filename="../widgets/mainwindow.ui" line="5969"/>
         <source>Reset Cabrillo log ...</source>
         <translation>Cabrillo لاگ ری سیٹ کریں ...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5961"/>
+        <location filename="../widgets/mainwindow.ui" line="5974"/>
         <source>Color highlighting scheme</source>
         <translation>رنگ نمایاں کرنے کی اسکیم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5966"/>
+        <location filename="../widgets/mainwindow.ui" line="5979"/>
         <source>Export Cabrillo log ...</source>
         <translation>Cabrillo لاگ ایکسپورٹ کریں ...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5971"/>
+        <location filename="../widgets/mainwindow.ui" line="5984"/>
         <source>Export ARRL EME Cabrillo log ...</source>
         <translation>ARRL EME Cabrillo لاگ ایکسپورٹ کریں ...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5974"/>
+        <location filename="../widgets/mainwindow.ui" line="5987"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5979"/>
+        <location filename="../widgets/mainwindow.ui" line="5992"/>
         <source>Quick-Start Guide to FST4 and FST4W</source>
         <translation>FST4 اور FST4W کی کوئیک اسٹارٹ گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5984"/>
+        <location filename="../widgets/mainwindow.ui" line="5997"/>
         <source>Contest log</source>
         <translation>کانٹیسٹ لاگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="5989"/>
+        <location filename="../widgets/mainwindow.ui" line="6002"/>
         <source>Erase WSPR hashtable</source>
         <translation>WSPR ہیش ٹیبل مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6005"/>
+        <location filename="../widgets/mainwindow.ui" line="6018"/>
         <source>FST4</source>
         <translation>FST4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6013"/>
+        <location filename="../widgets/mainwindow.ui" line="6026"/>
         <source>FST4W</source>
         <translation>FST4W</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6029"/>
+        <location filename="../widgets/mainwindow.ui" line="6042"/>
         <source>SWL Mode</source>
         <translation>SWL موڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6032"/>
+        <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide lower panel controls to maximize deocde windows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6037"/>
+        <location filename="../widgets/mainwindow.ui" line="6050"/>
         <source>Quick-Start Guide to Q65</source>
         <translation>Q65 کی کوئیک اسٹارٹ گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6045"/>
+        <location filename="../widgets/mainwindow.ui" line="6058"/>
         <source>Auto Clear Avg after decode</source>
         <translation>ڈی کوڈ کے بعد ایوریج خودکار صاف کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6050"/>
+        <location filename="../widgets/mainwindow.ui" line="6063"/>
         <source>Quick-Start Guide to WSJT-X 2.5.0 and MAP65 3.0</source>
         <translation>WSJT-X 2.5.0 اور MAP65 3.0 کی کوئیک اسٹارٹ گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6061"/>
+        <location filename="../widgets/mainwindow.ui" line="6074"/>
         <source>Don&apos;t split ALL.TXT</source>
         <translation>ALL.TXT تقسیم نہ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6069"/>
+        <location filename="../widgets/mainwindow.ui" line="6082"/>
         <source>Split ALL.TXT yearly</source>
         <translation>ALL.TXT سالانہ تقسیم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6077"/>
+        <location filename="../widgets/mainwindow.ui" line="6090"/>
         <source>Split ALL.TXT monthly</source>
         <translation>ALL.TXT ماہانہ تقسیم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6085"/>
+        <location filename="../widgets/mainwindow.ui" line="6098"/>
         <source>Disable writing of ALL.TXT</source>
         <translation>ALL.TXT میں لکھنا بند کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6090"/>
+        <location filename="../widgets/mainwindow.ui" line="6103"/>
         <source>Active Stations</source>
         <translation>فعال اسٹیشنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6101"/>
+        <location filename="../widgets/mainwindow.ui" line="6114"/>
         <source>Band Buttons</source>
         <translation>بینڈ بٹن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6109"/>
+        <location filename="../widgets/mainwindow.ui" line="6122"/>
         <source>Use Dark Style</source>
         <translation>ڈارک اسٹائل استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6117"/>
+        <location filename="../widgets/mainwindow.ui" line="6130"/>
         <source>Reduce false decodes</source>
         <translation>غلط ڈی کوڈز کم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6128"/>
+        <location filename="../widgets/mainwindow.ui" line="6141"/>
         <source>Default event logging</source>
         <translation>ڈیفالٹ ایونٹ لاگنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6136"/>
+        <location filename="../widgets/mainwindow.ui" line="6149"/>
         <source>Diagnostic mode</source>
         <translation>ڈائیگناسٹک موڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6144"/>
+        <location filename="../widgets/mainwindow.ui" line="6157"/>
         <source>Disable event logging</source>
         <translation>ایونٹ لاگنگ بند کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6149"/>
+        <location filename="../widgets/mainwindow.ui" line="6162"/>
         <source>Quick-Start Guide to WSJT-X 2.7 and QMAP</source>
         <translation>WSJT-X 2.7 اور QMAP کی کوئیک اسٹارٹ گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6154"/>
+        <location filename="../widgets/mainwindow.ui" line="6167"/>
         <source>How to deal with rig control errors</source>
         <translation>رگ کنٹرول کی خرابیوں سے کیسے نمٹیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6157"/>
+        <location filename="../widgets/mainwindow.ui" line="6170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6162"/>
+        <location filename="../widgets/mainwindow.ui" line="6175"/>
         <source>Erase list of Q65 callers</source>
         <translation>Q65 کالرز کی فہرست مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6167"/>
+        <location filename="../widgets/mainwindow.ui" line="6180"/>
         <source>SuperFox User Guide</source>
         <translation>SuperFox یوزر گائیڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6175"/>
+        <location filename="../widgets/mainwindow.ui" line="6188"/>
         <source>Message Creator</source>
         <translation>میسج کری ایٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6183"/>
+        <location filename="../widgets/mainwindow.ui" line="6196"/>
         <source>Hide stations worked before on band</source>
         <translation>بینڈ پر پہلے رابطہ کیے گئے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6191"/>
-        <location filename="../widgets/mainwindow.cpp" line="18129"/>
+        <location filename="../widgets/mainwindow.ui" line="6204"/>
+        <location filename="../widgets/mainwindow.cpp" line="18325"/>
         <source>Hide stations worked today or yesterday</source>
         <translation>آج یا کل رابطہ کیے گئے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6199"/>
+        <location filename="../widgets/mainwindow.ui" line="6212"/>
         <source>Hide stations from Ignore List</source>
         <translation>نظرانداز فہرست کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6207"/>
-        <location filename="../widgets/mainwindow.cpp" line="18130"/>
+        <location filename="../widgets/mainwindow.ui" line="6220"/>
+        <location filename="../widgets/mainwindow.cpp" line="18326"/>
         <source>Ignore stations worked today or yesterday</source>
         <translation>آج یا کل رابطہ کیے گئے اسٹیشن نظرانداز کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6215"/>
+        <location filename="../widgets/mainwindow.ui" line="6228"/>
         <source>Ignore stations from Ignore List</source>
         <translation>نظرانداز فہرست کے اسٹیشن نظرانداز کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6223"/>
-        <location filename="../widgets/mainwindow.cpp" line="18100"/>
+        <location filename="../widgets/mainwindow.ui" line="6236"/>
+        <location filename="../widgets/mainwindow.cpp" line="18296"/>
         <source>Hide stations from Territory 1</source>
         <translation>علاقہ 1 کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6231"/>
-        <location filename="../widgets/mainwindow.cpp" line="18107"/>
+        <location filename="../widgets/mainwindow.ui" line="6244"/>
+        <location filename="../widgets/mainwindow.cpp" line="18303"/>
         <source>Hide stations from Territory 2</source>
         <translation>علاقہ 2 کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6239"/>
-        <location filename="../widgets/mainwindow.cpp" line="18114"/>
+        <location filename="../widgets/mainwindow.ui" line="6252"/>
+        <location filename="../widgets/mainwindow.cpp" line="18310"/>
         <source>Hide stations from Territory 3</source>
         <translation>علاقہ 3 کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6247"/>
-        <location filename="../widgets/mainwindow.cpp" line="18121"/>
+        <location filename="../widgets/mainwindow.ui" line="6260"/>
+        <location filename="../widgets/mainwindow.cpp" line="18317"/>
         <source>Hide stations from Territory 4</source>
         <translation>علاقہ 4 کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6255"/>
+        <location filename="../widgets/mainwindow.ui" line="6268"/>
         <source>Hide stations from Europe</source>
         <translation>یورپ کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6263"/>
+        <location filename="../widgets/mainwindow.ui" line="6276"/>
         <source>Hide stations from North America</source>
         <translation>شمالی امریکہ کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6271"/>
+        <location filename="../widgets/mainwindow.ui" line="6284"/>
         <source>Hide stations from South America</source>
         <translation>جنوبی امریکہ کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6279"/>
+        <location filename="../widgets/mainwindow.ui" line="6292"/>
         <source>Hide stations from Asia</source>
         <translation>ایشیا کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6287"/>
+        <location filename="../widgets/mainwindow.ui" line="6300"/>
         <source>Hide stations from Africa</source>
         <translation>افریقہ کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6295"/>
+        <location filename="../widgets/mainwindow.ui" line="6308"/>
         <source>Hide stations from Oceania</source>
         <translation>اوشیانیا کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6303"/>
+        <location filename="../widgets/mainwindow.ui" line="6316"/>
         <source>Hide stations from Antarctica</source>
         <translation>انٹارکٹیکا کے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6311"/>
+        <location filename="../widgets/mainwindow.ui" line="6324"/>
         <source>Full Duplex Mode</source>
         <translation>فل ڈوپلیکس موڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6319"/>
+        <location filename="../widgets/mainwindow.ui" line="6332"/>
         <source>Highlight callsigns worked before on band</source>
         <translation>بینڈ پر پہلے رابطہ کیے گئے کال سائنز نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6327"/>
-        <location filename="../widgets/mainwindow.cpp" line="18131"/>
+        <location filename="../widgets/mainwindow.ui" line="6340"/>
+        <location filename="../widgets/mainwindow.cpp" line="18327"/>
         <source>Highlight callsigns worked today or yesterday</source>
         <translation>آج یا کل رابطہ کیے گئے کال سائنز نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6335"/>
+        <location filename="../widgets/mainwindow.ui" line="6348"/>
         <source>Highlight callsigns from Ignore List</source>
         <translation>نظرانداز فہرست کے کال سائنز نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6346"/>
+        <location filename="../widgets/mainwindow.ui" line="6359"/>
         <source>Enable Message Popups</source>
         <translation>میسج پاپ اپس فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6354"/>
+        <location filename="../widgets/mainwindow.ui" line="6367"/>
         <source>QSY Monitor</source>
         <translation>QSY مانیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6362"/>
+        <location filename="../widgets/mainwindow.ui" line="6375"/>
         <source>Ignore stations worked before on band</source>
         <translation>بینڈ پر پہلے رابطہ کیے گئے اسٹیشن نظرانداز کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6370"/>
+        <location filename="../widgets/mainwindow.ui" line="6383"/>
         <source>Use multithreaded FT8 decoder</source>
         <translation>ملٹی تھریڈڈ FT8 ڈی کوڈر استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6381"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6806"/>
+        <location filename="../widgets/mainwindow.ui" line="6394"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7642"/>
         <source>Auto</source>
         <translation>خودکار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6427"/>
-        <location filename="../widgets/mainwindow.ui" line="6430"/>
+        <location filename="../widgets/mainwindow.ui" line="6440"/>
+        <location filename="../widgets/mainwindow.ui" line="6443"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6449"/>
-        <location filename="../widgets/mainwindow.ui" line="6452"/>
+        <location filename="../widgets/mainwindow.ui" line="6462"/>
+        <location filename="../widgets/mainwindow.ui" line="6465"/>
         <source>7</source>
         <translation>7</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6490"/>
-        <location filename="../widgets/mainwindow.ui" line="6493"/>
+        <location filename="../widgets/mainwindow.ui" line="6503"/>
+        <location filename="../widgets/mainwindow.ui" line="6506"/>
         <source>11</source>
         <translation>11</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6509"/>
+        <location filename="../widgets/mainwindow.ui" line="6522"/>
         <source>Low</source>
         <translation>کم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6520"/>
+        <location filename="../widgets/mainwindow.ui" line="6533"/>
         <source>Medium</source>
         <translation>درمیانہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6528"/>
+        <location filename="../widgets/mainwindow.ui" line="6541"/>
         <source>High</source>
         <translation>زیادہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6563"/>
+        <location filename="../widgets/mainwindow.ui" line="6576"/>
         <source>Minimum</source>
         <translation>کم از کم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6571"/>
+        <location filename="../widgets/mainwindow.ui" line="6584"/>
         <source>Use low thresholds</source>
         <translation>کم تھریشولڈ استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6582"/>
+        <location filename="../widgets/mainwindow.ui" line="6595"/>
         <source>Use subpass</source>
         <translation>سب پاس استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6590"/>
+        <location filename="../widgets/mainwindow.ui" line="6603"/>
         <source>2-Stage</source>
         <translation>2 مرحلہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6598"/>
+        <location filename="../widgets/mainwindow.ui" line="6611"/>
         <source>3-Stage</source>
         <translation>3 مرحلہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6606"/>
+        <location filename="../widgets/mainwindow.ui" line="6619"/>
         <source>Early</source>
         <translation>ابتدائی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6625"/>
+        <location filename="../widgets/mainwindow.ui" line="6638"/>
         <source>Late</source>
         <translation>دیر سے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6633"/>
+        <location filename="../widgets/mainwindow.ui" line="6646"/>
         <source>Wideband DX Call search</source>
         <translation>وائیڈ بینڈ DX Call تلاش</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6641"/>
+        <location filename="../widgets/mainwindow.ui" line="6654"/>
         <source>Hide FT8 dupe messages</source>
         <translation>FT8 کے دہرے پیغامات چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6649"/>
+        <location filename="../widgets/mainwindow.ui" line="6662"/>
         <source>VHF / UHF Buttons</source>
         <translation>VHF / UHF بٹن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6657"/>
-        <location filename="../widgets/mainwindow.cpp" line="18101"/>
+        <location filename="../widgets/mainwindow.ui" line="6670"/>
+        <location filename="../widgets/mainwindow.cpp" line="18297"/>
         <source>Highlight stations from Territory 1</source>
         <translation>علاقہ 1 کے اسٹیشن نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6665"/>
-        <location filename="../widgets/mainwindow.cpp" line="18108"/>
+        <location filename="../widgets/mainwindow.ui" line="6678"/>
+        <location filename="../widgets/mainwindow.cpp" line="18304"/>
         <source>Highlight stations from Territory 2</source>
         <translation>علاقہ 2 کے اسٹیشن نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6673"/>
-        <location filename="../widgets/mainwindow.cpp" line="18115"/>
+        <location filename="../widgets/mainwindow.ui" line="6686"/>
+        <location filename="../widgets/mainwindow.cpp" line="18311"/>
         <source>Highlight stations from Territory 3</source>
         <translation>علاقہ 3 کے اسٹیشن نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6681"/>
-        <location filename="../widgets/mainwindow.cpp" line="18122"/>
+        <location filename="../widgets/mainwindow.ui" line="6694"/>
+        <location filename="../widgets/mainwindow.cpp" line="18318"/>
         <source>Highlight stations from Territory 4</source>
         <translation>علاقہ 4 کے اسٹیشن نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6689"/>
+        <location filename="../widgets/mainwindow.ui" line="6702"/>
         <source>Disable clicks on waterfall</source>
         <translation>واٹرفال پر کلک بند کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6694"/>
+        <location filename="../widgets/mainwindow.ui" line="6707"/>
         <source>Download EME Ephemeris Chart</source>
         <translation>EME ایفیمیرس چارٹ ڈاؤن لوڈ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6702"/>
+        <location filename="../widgets/mainwindow.ui" line="6715"/>
         <source>Hide AP information</source>
         <translation>AP معلومات چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6705"/>
+        <location filename="../widgets/mainwindow.ui" line="6718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6713"/>
+        <location filename="../widgets/mainwindow.ui" line="6726"/>
         <source>Highlight Whitelist entries</source>
         <translation>وائٹ لسٹ اندراجات نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.ui" line="6721"/>
+        <location filename="../widgets/mainwindow.ui" line="6734"/>
         <source>JTTY</source>
         <translation>JTTY</translation>
     </message>
@@ -8957,570 +8962,570 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="599"/>
-        <location filename="../widgets/mainwindow.cpp" line="14395"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4862"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4883"/>
+        <location filename="../widgets/mainwindow.cpp" line="604"/>
+        <location filename="../widgets/mainwindow.cpp" line="14541"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5451"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5472"/>
         <source>Rig Control Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="713"/>
-        <location filename="../widgets/mainwindow.cpp" line="5665"/>
-        <location filename="../widgets/mainwindow.cpp" line="10226"/>
-        <location filename="../widgets/mainwindow.cpp" line="15259"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7455"/>
+        <location filename="../widgets/mainwindow.cpp" line="718"/>
+        <location filename="../widgets/mainwindow.cpp" line="5797"/>
+        <location filename="../widgets/mainwindow.cpp" line="10388"/>
+        <location filename="../widgets/mainwindow.cpp" line="15448"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
         <source>Receiving</source>
         <translation>وصولی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="759"/>
+        <location filename="../widgets/mainwindow.cpp" line="764"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="763"/>
+        <location filename="../widgets/mainwindow.cpp" line="768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="874"/>
+        <location filename="../widgets/mainwindow.cpp" line="879"/>
         <source>Do you want to reconfigure the radio interface?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1050"/>
+        <location filename="../widgets/mainwindow.cpp" line="1055"/>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1282"/>
+        <location filename="../widgets/mainwindow.cpp" line="1290"/>
         <source>When only listening (TX off)</source>
         <translation>صرف سنتے وقت (TX بند)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1288"/>
+        <location filename="../widgets/mainwindow.cpp" line="1296"/>
         <source>Same as above</source>
         <translation>اوپر جیسا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1375"/>
+        <location filename="../widgets/mainwindow.cpp" line="1383"/>
         <source>Error Loading LotW Users Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1512"/>
-        <location filename="../widgets/mainwindow.cpp" line="2792"/>
+        <location filename="../widgets/mainwindow.cpp" line="1524"/>
+        <location filename="../widgets/mainwindow.cpp" line="2885"/>
         <source>Error Writing WAV File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1635"/>
+        <location filename="../widgets/mainwindow.cpp" line="1669"/>
         <source>Enumerating audio devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1668"/>
+        <location filename="../widgets/mainwindow.cpp" line="1702"/>
         <source>Configurations...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1670"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
+        <location filename="../widgets/mainwindow.cpp" line="1704"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
         <source>Find CAT settings...</source>
         <translation>CAT ترتیبات تلاش کریں...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1746"/>
-        <location filename="../widgets/mainwindow.cpp" line="5614"/>
-        <location filename="../widgets/mainwindow.cpp" line="14044"/>
-        <location filename="../widgets/mainwindow.cpp" line="14429"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1927"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7455"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="615"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="666"/>
+        <location filename="../widgets/mainwindow.cpp" line="1780"/>
+        <location filename="../widgets/mainwindow.cpp" line="5746"/>
+        <location filename="../widgets/mainwindow.cpp" line="14190"/>
+        <location filename="../widgets/mainwindow.cpp" line="14575"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2195"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="616"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="667"/>
         <source>Tune</source>
         <translation>ٹیون</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1757"/>
+        <location filename="../widgets/mainwindow.cpp" line="1791"/>
         <source>it is also the CAT or PTT port</source>
         <translation>یہ CAT یا PTT پورٹ بھی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1765"/>
+        <location filename="../widgets/mainwindow.cpp" line="1799"/>
         <source>Footswitch is closed: release it to arm it</source>
         <translation>فٹ سوئچ بند ہے: فعال کرنے کے لیے چھوڑیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1768"/>
-        <location filename="../widgets/mainwindow.cpp" line="14010"/>
+        <location filename="../widgets/mainwindow.cpp" line="1802"/>
+        <location filename="../widgets/mainwindow.cpp" line="14156"/>
         <source>Footswitch released: ready</source>
         <translation>فٹ سوئچ چھوڑا گیا: تیار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1777"/>
+        <location filename="../widgets/mainwindow.cpp" line="1811"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
         <translation>فٹ سوئچ کی ترسیل 3 منٹ بعد رک گئی: ٹرانسمٹ کے لیے چھوڑ کر دوبارہ دبائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1782"/>
+        <location filename="../widgets/mainwindow.cpp" line="1816"/>
         <source>Footswitch active again on %1</source>
         <translation>%1 پر فٹ سوئچ دوبارہ فعال</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1792"/>
+        <location filename="../widgets/mainwindow.cpp" line="1826"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
         <translation>فٹ سوئچ چھوڑا گیا: اس کا پورٹ CAT یا PTT کو چاہیے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1818"/>
+        <location filename="../widgets/mainwindow.cpp" line="1852"/>
         <source>CQ: None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1819"/>
+        <location filename="../widgets/mainwindow.cpp" line="1853"/>
         <source>CQ: First</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1820"/>
+        <location filename="../widgets/mainwindow.cpp" line="1854"/>
         <source>CQ: Max Dist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1821"/>
+        <location filename="../widgets/mainwindow.cpp" line="1855"/>
         <source>CQ: Max dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1822"/>
+        <location filename="../widgets/mainwindow.cpp" line="1856"/>
         <source>CQ: Min dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1858"/>
+        <location filename="../widgets/mainwindow.cpp" line="1927"/>
         <source>Error removing &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1859"/>
+        <location filename="../widgets/mainwindow.cpp" line="1928"/>
         <source>Click OK to retry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2096"/>
+        <location filename="../widgets/mainwindow.cpp" line="2165"/>
         <source>Adapt to this computer...</source>
         <translation>اس کمپیوٹر کے مطابق ڈھالیں...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2115"/>
+        <location filename="../widgets/mainwindow.cpp" line="2184"/>
         <source>Hide stations that do not use LoTW</source>
         <translation>LoTW استعمال نہ کرنے والے اسٹیشن چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2117"/>
+        <location filename="../widgets/mainwindow.cpp" line="2186"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2132"/>
+        <location filename="../widgets/mainwindow.cpp" line="2201"/>
         <source>Hide free-text messages</source>
         <translation>آزاد متن کے پیغامات چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2133"/>
+        <location filename="../widgets/mainwindow.cpp" line="2202"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
         <translation>FT8/FT4: آزاد متن کے پیغامات (CQ نہیں) چھپاتا ہے۔ آپ کے کال سائن والے پیغامات ہمیشہ نظر آتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2135"/>
+        <location filename="../widgets/mainwindow.cpp" line="2204"/>
         <source>Hide contest messages</source>
         <translation>کنٹیسٹ پیغامات چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2136"/>
+        <location filename="../widgets/mainwindow.cpp" line="2205"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2138"/>
+        <location filename="../widgets/mainwindow.cpp" line="2207"/>
         <source>Hide telemetry messages</source>
         <translation>ٹیلی میٹری پیغامات چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2139"/>
+        <location filename="../widgets/mainwindow.cpp" line="2208"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
         <translation>FT8: ٹیلی میٹری پیغامات چھپاتا ہے (ایک ہیکسا ڈیسیمل لفظ)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2149"/>
+        <location filename="../widgets/mainwindow.cpp" line="2218"/>
         <source>Edit ignore list...</source>
         <translation>نظرانداز فہرست میں ترمیم کریں...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2152"/>
+        <location filename="../widgets/mainwindow.cpp" line="2221"/>
         <source>Update CALL3.TXT now</source>
         <translation>CALL3.TXT ابھی اپ ڈیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2155"/>
+        <location filename="../widgets/mainwindow.cpp" line="2224"/>
         <source>Update CALL3.TXT and LoTW every day</source>
         <translation>CALL3.TXT اور LoTW روزانہ اپ ڈیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2166"/>
+        <location filename="../widgets/mainwindow.cpp" line="2235"/>
         <source>Adapt the decoder to the PC&apos;s power</source>
         <translation>ڈی کوڈر کو PC کی طاقت کے مطابق ڈھالیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2168"/>
+        <location filename="../widgets/mainwindow.cpp" line="2237"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2173"/>
+        <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Decoder adaptation to the PC on</source>
         <translation>PC کے مطابق ڈی کوڈر کی موافقت آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2173"/>
+        <location filename="../widgets/mainwindow.cpp" line="2242"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
         <translation>PC کے مطابق ڈی کوڈر کی موافقت آف: آپ کی ترتیبات لاگو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2179"/>
+        <location filename="../widgets/mainwindow.cpp" line="2248"/>
         <source>FT8 AGC compensation</source>
         <translation>FT8 AGC معاوضہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2182"/>
+        <location filename="../widgets/mainwindow.cpp" line="2251"/>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2193"/>
+        <location filename="../widgets/mainwindow.cpp" line="2262"/>
         <source>FT8 candidate thinning (slow PCs)</source>
         <translation>FT8 امیدواروں میں کمی (سست PC کے لیے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2195"/>
+        <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2199"/>
+        <location filename="../widgets/mainwindow.cpp" line="2268"/>
         <source>Automatic (only when the PC is at its limit)</source>
         <translation>خودکار (صرف جب PC اپنی حد پر ہو)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2200"/>
+        <location filename="../widgets/mainwindow.cpp" line="2269"/>
         <source>Off: all candidates</source>
         <translation>آف: تمام امیدوار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2227"/>
+        <location filename="../widgets/mainwindow.cpp" line="2296"/>
         <source>Fill in missing locators from G7VRD</source>
         <translation>گمشدہ لوکیٹرز G7VRD سے بھریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2230"/>
+        <location filename="../widgets/mainwindow.cpp" line="2299"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2239"/>
+        <location filename="../widgets/mainwindow.cpp" line="2308"/>
         <source>Waterfall and spectrum drawing</source>
         <translation>واٹرفال اور اسپیکٹرم کی ڈرائنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2242"/>
+        <location filename="../widgets/mainwindow.cpp" line="2311"/>
         <source>Automatic (GPU if suitable)</source>
         <translation>خودکار (مناسب ہو تو GPU)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2242"/>
+        <location filename="../widgets/mainwindow.cpp" line="2311"/>
         <source>Always with the GPU</source>
         <translation>ہمیشہ GPU کے ساتھ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2242"/>
+        <location filename="../widgets/mainwindow.cpp" line="2311"/>
         <source>Always with the CPU</source>
         <translation>ہمیشہ CPU کے ساتھ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2274"/>
+        <location filename="../widgets/mainwindow.cpp" line="2364"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
         <translation>%1 MSHV ڈی کوڈر اور جنریٹر (LZ2HV) کے ساتھ، MS ڈسپلے میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2288"/>
+        <location filename="../widgets/mainwindow.cpp" line="2378"/>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: صرف Q65 اور JT65 موڈ بٹن، طیارہ اسکیٹر آف؛ واپس جانے کے لیے دوبارہ کلک کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2308"/>
+        <location filename="../widgets/mainwindow.cpp" line="2398"/>
         <source>Mode and band buttons…</source>
         <translation>موڈ اور بینڈ بٹن…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2331"/>
+        <location filename="../widgets/mainwindow.cpp" line="2421"/>
         <source>Theme</source>
         <translation>تھیم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2358"/>
+        <location filename="../widgets/mainwindow.cpp" line="2448"/>
         <source>Worked before</source>
         <translation>پہلے رابطہ ہو چکا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2387"/>
+        <location filename="../widgets/mainwindow.cpp" line="2477"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
         <translation>ہر لائن کو رنگیں (CQ، رپورٹس، RRR، 73)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2389"/>
+        <location filename="../widgets/mainwindow.cpp" line="2479"/>
         <source>Green background</source>
         <translation>سبز پس منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2390"/>
+        <location filename="../widgets/mainwindow.cpp" line="2480"/>
         <source>Strikethrough</source>
         <translation>لکیر کاٹنا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2391"/>
+        <location filename="../widgets/mainwindow.cpp" line="2481"/>
         <source>Underline</source>
         <translation>خط کشیدہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2395"/>
+        <location filename="../widgets/mainwindow.cpp" line="2485"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
         <translation>پیلی خط کشیدگی: مجھے کاپی کیا (PSKReporter)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2401"/>
+        <location filename="../widgets/mainwindow.cpp" line="2491"/>
         <source>   as a thin yellow line</source>
         <translation>   پتلی پیلی لکیر کے طور پر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2401"/>
+        <location filename="../widgets/mainwindow.cpp" line="2491"/>
         <source>   as a thick yellow line (3x)</source>
         <translation>   موٹی پیلی لکیر کے طور پر (3x)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2401"/>
+        <location filename="../widgets/mainwindow.cpp" line="2491"/>
         <source>   as a yellow diamond</source>
         <translation>   پیلے ہیرے کے طور پر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2414"/>
+        <location filename="../widgets/mainwindow.cpp" line="2504"/>
         <source>LoTW mark at the end of the line</source>
         <translation>LoTW نشان لائن کے آخر میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2652"/>
-        <location filename="../widgets/mainwindow.cpp" line="2654"/>
+        <location filename="../widgets/mainwindow.cpp" line="2745"/>
+        <location filename="../widgets/mainwindow.cpp" line="2747"/>
         <source> Hz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2658"/>
+        <location filename="../widgets/mainwindow.cpp" line="2751"/>
         <source> s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2793"/>
+        <location filename="../widgets/mainwindow.cpp" line="2886"/>
         <source>%1.wav: invalid sample count %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="2871"/>
-        <location filename="../widgets/mainwindow_modes.cpp" line="859"/>
+        <location filename="../widgets/mainwindow.cpp" line="2964"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="860"/>
         <source>Improper mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="3338"/>
-        <location filename="../widgets/mainwindow.cpp" line="17331"/>
+        <location filename="../widgets/mainwindow.cpp" line="3432"/>
+        <location filename="../widgets/mainwindow.cpp" line="17524"/>
         <source>File Open Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="3339"/>
-        <location filename="../widgets/mainwindow.cpp" line="15416"/>
-        <location filename="../widgets/mainwindow.cpp" line="16138"/>
-        <location filename="../widgets/mainwindow.cpp" line="17332"/>
-        <location filename="../widgets/mainwindow.cpp" line="17540"/>
+        <location filename="../widgets/mainwindow.cpp" line="3433"/>
+        <location filename="../widgets/mainwindow.cpp" line="15605"/>
+        <location filename="../widgets/mainwindow.cpp" line="16331"/>
+        <location filename="../widgets/mainwindow.cpp" line="17525"/>
+        <location filename="../widgets/mainwindow.cpp" line="17733"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="3590"/>
+        <location filename="../widgets/mainwindow.cpp" line="3684"/>
         <source>Error saving c2 file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="4422"/>
+        <location filename="../widgets/mainwindow.cpp" line="4546"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
         <translation>Settings ابھی کھلتی ہے: پہلے اس مدت کا ڈی کوڈ شروع ہوتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="4577"/>
-        <location filename="../widgets/mainwindow.cpp" line="5222"/>
+        <location filename="../widgets/mainwindow.cpp" line="4701"/>
+        <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Single-Period Decodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="4577"/>
-        <location filename="../widgets/mainwindow.cpp" line="5222"/>
+        <location filename="../widgets/mainwindow.cpp" line="4701"/>
+        <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Average Decodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="4931"/>
+        <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>Change Operator</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="4931"/>
+        <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>New operator:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5196"/>
+        <location filename="../widgets/mainwindow.cpp" line="5304"/>
         <source>Status File Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5197"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
+        <location filename="../widgets/mainwindow.cpp" line="5305"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="474"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5225"/>
+        <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <source>Decodes containing My Call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5522"/>
+        <location filename="../widgets/mainwindow.cpp" line="5654"/>
         <source>Application status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5523"/>
+        <location filename="../widgets/mainwindow.cpp" line="5655"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5525"/>
+        <location filename="../widgets/mainwindow.cpp" line="5657"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5526"/>
+        <location filename="../widgets/mainwindow.cpp" line="5658"/>
         <source>Configuration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5528"/>
+        <location filename="../widgets/mainwindow.cpp" line="5660"/>
         <source>Decode count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5529"/>
+        <location filename="../widgets/mainwindow.cpp" line="5661"/>
         <source>Last transmitted message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5530"/>
+        <location filename="../widgets/mainwindow.cpp" line="5662"/>
         <source>WSPR band-hopping period</source>
         <translation>WSPR بینڈ ہاپنگ کی مدت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5531"/>
+        <location filename="../widgets/mainwindow.cpp" line="5663"/>
         <source>SWR status</source>
         <translation>SWR کی حالت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5532"/>
+        <location filename="../widgets/mainwindow.cpp" line="5664"/>
         <source>Decode progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5533"/>
+        <location filename="../widgets/mainwindow.cpp" line="5665"/>
         <source>Progress for the current decode operation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5534"/>
+        <location filename="../widgets/mainwindow.cpp" line="5666"/>
         <source>Transmit watchdog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5552"/>
+        <location filename="../widgets/mainwindow.cpp" line="5684"/>
         <source>TX is inhibited by an external interlock controller.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5553"/>
+        <location filename="../widgets/mainwindow.cpp" line="5685"/>
         <source>TX is inhibited by %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5635"/>
+        <location filename="../widgets/mainwindow.cpp" line="5767"/>
         <source>Tuning</source>
         <translation>ٹیوننگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5647"/>
+        <location filename="../widgets/mainwindow.cpp" line="5779"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5649"/>
+        <location filename="../widgets/mainwindow.cpp" line="5781"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
         <translation>ریڈیو کے ترتیب شدہ ڈیجیٹل موڈ لاگو کرنے کا انتظار۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5653"/>
+        <location filename="../widgets/mainwindow.cpp" line="5785"/>
         <source>Radio mode not ready; Enable Tx is off</source>
         <translation>ریڈیو موڈ تیار نہیں؛ Enable Tx بند ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5653"/>
+        <location filename="../widgets/mainwindow.cpp" line="5785"/>
         <source>Preparing radio mode</source>
         <translation>ریڈیو موڈ تیار ہو رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5692"/>
+        <location filename="../widgets/mainwindow.cpp" line="5824"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5697"/>
+        <location filename="../widgets/mainwindow.cpp" line="5829"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5766"/>
+        <location filename="../widgets/mainwindow.cpp" line="5898"/>
         <source>Do you want the ADIF extract of the log to send (FT8 Activity)?</source>
         <translation>کیا آپ بھیجنے کے لیے لاگ کا ADIF اقتباس چاہتے ہیں (FT8 Activity)؟</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5913"/>
+        <location filename="../widgets/mainwindow.cpp" line="6045"/>
         <source>Invalid data in fmt.all at line %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5919"/>
+        <location filename="../widgets/mainwindow.cpp" line="6051"/>
         <source>Good Calibration Solution</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5920"/>
+        <location filename="../widgets/mainwindow.cpp" line="6052"/>
         <source>&lt;pre&gt;%1%L2 ±%L3 ppm
 %4%L5 ±%L6 Hz
 
@@ -9529,240 +9534,239 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5934"/>
+        <location filename="../widgets/mainwindow.cpp" line="6066"/>
         <source>Delete Calibration Measurements</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="5935"/>
+        <location filename="../widgets/mainwindow.cpp" line="6067"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6440"/>
+        <location filename="../widgets/mainwindow.cpp" line="6576"/>
         <source>No data read from disk. Wrong file format?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6447"/>
+        <location filename="../widgets/mainwindow.cpp" line="6583"/>
         <source>Confirm Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6448"/>
+        <location filename="../widgets/mainwindow.cpp" line="6584"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6461"/>
+        <location filename="../widgets/mainwindow.cpp" line="6597"/>
         <source>EME Chart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6462"/>
+        <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Select Year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6500"/>
+        <location filename="../widgets/mainwindow.cpp" line="6636"/>
         <source>Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6513"/>
+        <location filename="../widgets/mainwindow.cpp" line="6649"/>
         <source>Special Mouse Commands</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6572"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="300"/>
+        <location filename="../widgets/mainwindow.cpp" line="6708"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="301"/>
         <source>Decoder is starting; decode request skipped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6589"/>
+        <location filename="../widgets/mainwindow.cpp" line="6725"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
         <translation>FST4W دستی ڈی کوڈنگ صرف WAV فائلوں کے لیے ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6599"/>
+        <location filename="../widgets/mainwindow.cpp" line="6735"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
         <translation>دوبارہ ڈی کوڈ کرنے کے لیے کوئی مکمل %1 وصولی دستیاب نہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7016"/>
+        <location filename="../widgets/mainwindow.cpp" line="7155"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7026"/>
+        <location filename="../widgets/mainwindow.cpp" line="7165"/>
         <source>Unable to flush the final FT8 audio block.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7037"/>
+        <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7060"/>
+        <location filename="../widgets/mainwindow.cpp" line="7199"/>
         <source>Output fault checks require an idle synthetic output.</source>
         <translation>آؤٹ پٹ فالٹ جانچ کے لیے بیکار مصنوعی آؤٹ پٹ چاہیے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7104"/>
+        <location filename="../widgets/mainwindow.cpp" line="7243"/>
         <source>A stale output fault opened a dialog.</source>
         <translation>آؤٹ پٹ کی پرانی خرابی نے ڈائیلاگ کھولا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7109"/>
+        <location filename="../widgets/mainwindow.cpp" line="7248"/>
         <source>Output fault cleanup did not precede its dialog.</source>
         <translation>آؤٹ پٹ فالٹ کی صفائی اس کے ڈائیلاگ سے پہلے نہیں ہوئی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7111"/>
+        <location filename="../widgets/mainwindow.cpp" line="7250"/>
         <source>A timed output underrun stopped transmission.</source>
         <translation>وقتی آؤٹ پٹ انڈررن نے ترسیل روک دی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7117"/>
+        <location filename="../widgets/mainwindow.cpp" line="7256"/>
         <source>Timed out while delivering an output fault.</source>
         <translation>آؤٹ پٹ فالٹ پہنچاتے وقت وقت ختم ہو گیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7136"/>
+        <location filename="../widgets/mainwindow.cpp" line="7275"/>
         <source>Output fault notification did not follow its expected route.</source>
         <translation>آؤٹ پٹ فالٹ کی اطلاع متوقع راستے پر نہیں آئی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7164"/>
+        <location filename="../widgets/mainwindow.cpp" line="7303"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
         <translation>ٹرمینل آؤٹ پٹ فالٹ نے ٹھیک ایک ماخذ اسٹاپ کی درخواست نہیں کی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7176"/>
+        <location filename="../widgets/mainwindow.cpp" line="7315"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
         <translation>مکرر آؤٹ پٹ فالٹ دہرایا گیا یا PTT ریلیز روک دی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7192"/>
+        <location filename="../widgets/mainwindow.cpp" line="7331"/>
         <source>A stale output fault affected the current transmission.</source>
         <translation>آؤٹ پٹ کی پرانی خرابی نے موجودہ ترسیل کو متاثر کیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7198"/>
+        <location filename="../widgets/mainwindow.cpp" line="7337"/>
         <source>A timed underrun requested source cancellation.</source>
         <translation>وقتی انڈررن نے ماخذ منسوخی کی درخواست کی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7220"/>
+        <location filename="../widgets/mainwindow.cpp" line="7359"/>
         <source>Unable to stage a pending beacon source commit.</source>
         <translation>زیر التواء بیکن ماخذ کمٹ تیار نہیں ہو سکا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7228"/>
+        <location filename="../widgets/mainwindow.cpp" line="7367"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
         <translation>رکے ہوئے ماخذ کمٹ نے بیکن ترسیل کو شروع شدہ نشان زد کیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7241"/>
+        <location filename="../widgets/mainwindow.cpp" line="7380"/>
         <source>Timed out draining synthetic output stop requests.</source>
         <translation>مصنوعی آؤٹ پٹ اسٹاپ درخواستیں نکالتے وقت وقت ختم ہوا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7248"/>
+        <location filename="../widgets/mainwindow.cpp" line="7387"/>
         <source>Timed out releasing synthetic PTT.</source>
         <translation>مصنوعی PTT چھوڑنے میں وقت ختم ہوا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7369"/>
-        <location filename="../widgets/mainwindow.cpp" line="7416"/>
-        <location filename="../widgets/mainwindow.cpp" line="7430"/>
+        <location filename="../widgets/mainwindow.cpp" line="7508"/>
+        <location filename="../widgets/mainwindow.cpp" line="7555"/>
+        <location filename="../widgets/mainwindow.cpp" line="7569"/>
         <source>Decoder Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7384"/>
+        <location filename="../widgets/mainwindow.cpp" line="7523"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
         <translation>ڈی کوڈر آغاز کا ہینڈ شیک مکمل کرنے سے پہلے نکل گیا (کوڈ %1)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7388"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation>ڈی کوڈر نے پانچ سیکنڈ میں آغاز کا ہینڈ شیک مکمل نہیں کیا۔</translation>
+        <translation type="vanished">ڈی کوڈر نے پانچ سیکنڈ میں آغاز کا ہینڈ شیک مکمل نہیں کیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7391"/>
+        <location filename="../widgets/mainwindow.cpp" line="7530"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
         <translation>ڈی کوڈر نے غیر مطابق یا غیر متوقع آغاز کا ہینڈ شیک رپورٹ کیا (ورژن %1)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7395"/>
+        <location filename="../widgets/mainwindow.cpp" line="7534"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
         <translation>ڈی کوڈر نے مشترکہ میموری کا معاہدہ مسترد کر دیا: %1۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7399"/>
+        <location filename="../widgets/mainwindow.cpp" line="7538"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
         <translation>ڈی کوڈر نے خراب یا ترتیب سے باہر آغاز کا ہینڈ شیک رپورٹ کیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7417"/>
+        <location filename="../widgets/mainwindow.cpp" line="7556"/>
         <source>The decoder subprocess exited unexpectedly.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7422"/>
+        <location filename="../widgets/mainwindow.cpp" line="7561"/>
         <source>jt9 exited unexpectedly with code %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7431"/>
+        <location filename="../widgets/mainwindow.cpp" line="7570"/>
         <source>The decoder subprocess could not be stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7552"/>
+        <location filename="../widgets/mainwindow.cpp" line="7691"/>
         <source>Audio lost: period decoded anyway with %1 of %2 audio blocks (missing blocks filled with silence)</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ضائع ہوا: پیریڈ پھر بھی %2 میں سے %1 آڈیو بلاکس کے ساتھ ڈی کوڈ کیا گیا (غائب بلاکس خاموشی سے بھرے گئے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7603"/>
+        <location filename="../widgets/mainwindow.cpp" line="7742"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="7620"/>
+        <location filename="../widgets/mainwindow.cpp" line="7759"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="8136"/>
+        <location filename="../widgets/mainwindow.cpp" line="8276"/>
         <source>No more files to open.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9121"/>
-        <location filename="../widgets/mainwindow.cpp" line="16185"/>
+        <location filename="../widgets/mainwindow.cpp" line="9273"/>
+        <location filename="../widgets/mainwindow.cpp" line="16378"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9244"/>
+        <location filename="../widgets/mainwindow.cpp" line="9396"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9248"/>
+        <location filename="../widgets/mainwindow.cpp" line="9400"/>
         <source>WSPR Guard Band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9262"/>
+        <location filename="../widgets/mainwindow.cpp" line="9414"/>
         <source>Please choose another dial frequency.
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
@@ -9770,143 +9774,143 @@ overlapping the standard FT8 sub-bands.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9267"/>
+        <location filename="../widgets/mainwindow.cpp" line="9419"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9273"/>
+        <location filename="../widgets/mainwindow.cpp" line="9425"/>
         <source>Fox Mode warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9309"/>
+        <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="9902"/>
+        <location filename="../widgets/mainwindow.cpp" line="10064"/>
         <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
         <translation>FT8 Activity: %1 %2 MHz پر مجاز موڈ نہیں (قواعد: %3)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10240"/>
-        <location filename="../widgets/mainwindow.cpp" line="10247"/>
+        <location filename="../widgets/mainwindow.cpp" line="10402"/>
+        <location filename="../widgets/mainwindow.cpp" line="10409"/>
         <source> Receiving, Filters On </source>
         <translation> وصولی، فلٹرز آن </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10243"/>
+        <location filename="../widgets/mainwindow.cpp" line="10405"/>
         <source> Receiving, Filters bypassed </source>
         <translation> وصولی، فلٹرز بائی پاس </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10263"/>
+        <location filename="../widgets/mainwindow.cpp" line="10425"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10268"/>
+        <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>TX inhibited</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10277"/>
-        <location filename="../widgets/mainwindow.cpp" line="19046"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="914"/>
+        <location filename="../widgets/mainwindow.cpp" line="10439"/>
+        <location filename="../widgets/mainwindow.cpp" line="19271"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="898"/>
         <source>Best S+P timed out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10589"/>
+        <location filename="../widgets/mainwindow.cpp" line="10751"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
         <translation>JTTY ترسیل منسوخ؛ کچھ متن پہلے ہی ٹرانسمٹ ہو چکا ہو سکتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10662"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13541"/>
+        <location filename="../widgets/mainwindow.cpp" line="10824"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14874"/>
         <source>Last Tx: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10824"/>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10826"/>
+        <location filename="../widgets/mainwindow.cpp" line="10988"/>
         <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
         <translation>صرف اس QSO کے لیے Tx1 یا رپورٹ چننے کو ڈی کوڈ پر دایاں کلک کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10827"/>
+        <location filename="../widgets/mainwindow.cpp" line="10989"/>
         <source>Now: QSOs start with Tx1 (locator).</source>
         <translation>اب: QSOs Tx1 (لوکیٹر) سے شروع ہوتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10828"/>
+        <location filename="../widgets/mainwindow.cpp" line="10990"/>
         <source>Now: QSOs start with the report (Tx2).</source>
         <translation>اب: QSOs رپورٹ (Tx2) سے شروع ہوتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10837"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8471"/>
+        <location filename="../widgets/mainwindow.cpp" line="10999"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9565"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
         <translation>کلک: یہ پیغام ابھی ٹرانسمٹ کریں · دایاں کلک: ٹرانسمٹ کا اگلا پیغام</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10863"/>
+        <location filename="../widgets/mainwindow.cpp" line="11025"/>
         <source>Call with locator (Tx1)</source>
         <translation>لوکیٹر کے ساتھ کال (Tx1)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10864"/>
+        <location filename="../widgets/mainwindow.cpp" line="11026"/>
         <source>Call with report (Tx2)</source>
         <translation>رپورٹ کے ساتھ کال (Tx2)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10868"/>
+        <location filename="../widgets/mainwindow.cpp" line="11030"/>
         <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
         <translation>Fox/Hound موڈ میں دستیاب نہیں: ڈبل کلک پیغامات طے کرتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10870"/>
+        <location filename="../widgets/mainwindow.cpp" line="11032"/>
         <source>Multi Answer is on: the double-click queues the station.</source>
         <translation>Multi Answer آن ہے: ڈبل کلک اسٹیشن کو قطار میں لگاتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10875"/>
+        <location filename="../widgets/mainwindow.cpp" line="11037"/>
         <source>Not available in this contest mode: QSOs start with the report.</source>
         <translation>اس کنٹیسٹ موڈ میں دستیاب نہیں: QSOs رپورٹ سے شروع ہوتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10877"/>
+        <location filename="../widgets/mainwindow.cpp" line="11039"/>
         <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
         <translation>آپ کی کال کے ساتھ Tx1 ضروری ہے (مرکب یا غیر معیاری): اسے چھوڑا نہیں جا سکتا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="10879"/>
+        <location filename="../widgets/mainwindow.cpp" line="11041"/>
         <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
         <translation>EU VHF کنٹیسٹ موڈ میں دستیاب نہیں: QSOs Tx1 سے شروع ہوتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11106"/>
+        <location filename="../widgets/mainwindow.cpp" line="11270"/>
         <source>Hound: select a Fox at :00 or :30.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11150"/>
+        <location filename="../widgets/mainwindow.cpp" line="11314"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11162"/>
+        <location filename="../widgets/mainwindow.cpp" line="11326"/>
         <source>This station transmits in the same time slot as you do.
 
 You must not start a QSO if both stations Tx even/1st
@@ -9917,12 +9921,12 @@ checkbox, or choose another station.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11211"/>
+        <location filename="../widgets/mainwindow.cpp" line="11375"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
         <translation>%1 اینٹینا کے لوب سے باہر ہے (اینٹینا %2°، DX %3°)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11629"/>
+        <location filename="../widgets/mainwindow.cpp" line="11793"/>
         <source>Should you switch to EU VHF Contest mode?
 
 To do so, check &apos;Special operating activity&apos; and
@@ -9930,565 +9934,566 @@ To do so, check &apos;Special operating activity&apos; and
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11634"/>
+        <location filename="../widgets/mainwindow.cpp" line="11798"/>
         <source>Should you switch to ARRL Field Day mode?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11636"/>
+        <location filename="../widgets/mainwindow.cpp" line="11800"/>
         <source>Should you switch to RTTY contest mode?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11680"/>
+        <location filename="../widgets/mainwindow.cpp" line="11844"/>
         <source>CQ %1</source>
         <translation>CQ %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11680"/>
+        <location filename="../widgets/mainwindow.cpp" line="11844"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
         <translation>%1 CQ %2 بلا رہا ہے: کال آپ کے براعظم کے لیے نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11815"/>
+        <location filename="../widgets/mainwindow.cpp" line="11979"/>
         <source>%1 shorthand-message mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="11816"/>
+        <location filename="../widgets/mainwindow.cpp" line="11980"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12388"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="58"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12700"/>
+        <location filename="../widgets/mainwindow.cpp" line="12846"/>
         <source>Log file error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12701"/>
+        <location filename="../widgets/mainwindow.cpp" line="12847"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation>"%1" میں لکھا نہیں جا سکتا</translation>
+        <translation>&quot;%1&quot; میں لکھا نہیں جا سکتا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12953"/>
+        <location filename="../widgets/mainwindow.cpp" line="13099"/>
         <source>DX call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12954"/>
+        <location filename="../widgets/mainwindow.cpp" line="13100"/>
         <source>Callsign of station to be worked.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12955"/>
+        <location filename="../widgets/mainwindow.cpp" line="13101"/>
         <source>DX grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12956"/>
+        <location filename="../widgets/mainwindow.cpp" line="13102"/>
         <source>Locator of station to be worked.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12957"/>
+        <location filename="../widgets/mainwindow.cpp" line="13103"/>
         <source>Wait and Call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12959"/>
+        <location filename="../widgets/mainwindow.cpp" line="13105"/>
         <source>Lookup DX call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12960"/>
+        <location filename="../widgets/mainwindow.cpp" line="13106"/>
         <source>Add DX call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12961"/>
+        <location filename="../widgets/mainwindow.cpp" line="13107"/>
         <source>Ignore DX call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12963"/>
+        <location filename="../widgets/mainwindow.cpp" line="13109"/>
         <source>CQ response mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12964"/>
+        <location filename="../widgets/mainwindow.cpp" line="13110"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12965"/>
+        <location filename="../widgets/mainwindow.cpp" line="13111"/>
         <source>Transmit audio frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12966"/>
+        <location filename="../widgets/mainwindow.cpp" line="13112"/>
         <source>Receive audio frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12967"/>
+        <location filename="../widgets/mainwindow.cpp" line="13113"/>
         <source>Frequency tolerance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12968"/>
+        <location filename="../widgets/mainwindow.cpp" line="13114"/>
         <source>Signal report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12969"/>
+        <location filename="../widgets/mainwindow.cpp" line="13115"/>
         <source>Transmit and receive period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12970"/>
+        <location filename="../widgets/mainwindow.cpp" line="13116"/>
         <source>Submode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12971"/>
+        <location filename="../widgets/mainwindow.cpp" line="13117"/>
         <source>Maximum drift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12972"/>
+        <location filename="../widgets/mainwindow.cpp" line="13118"/>
         <source>Operating band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12973"/>
+        <location filename="../widgets/mainwindow.cpp" line="13119"/>
         <source>Operating band text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12974"/>
+        <location filename="../widgets/mainwindow.cpp" line="13120"/>
         <source>Transmit power attenuation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12975"/>
+        <location filename="../widgets/mainwindow.cpp" line="13121"/>
         <source>Adjust transmit drive attenuation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12977"/>
+        <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Show or hide the menu bar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12978"/>
+        <location filename="../widgets/mainwindow.cpp" line="13124"/>
         <source>Rig control status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12980"/>
+        <location filename="../widgets/mainwindow.cpp" line="13126"/>
         <source>Hound mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12981"/>
+        <location filename="../widgets/mainwindow.cpp" line="13127"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12983"/>
+        <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Message panel selector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12984"/>
+        <location filename="../widgets/mainwindow.cpp" line="13130"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12994"/>
+        <location filename="../widgets/mainwindow.cpp" line="13140"/>
         <source>Standard messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12995"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8446"/>
+        <location filename="../widgets/mainwindow.cpp" line="13141"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="103"/>
         <source>Fox queue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12996"/>
-        <location filename="../widgets/mainwindow.cpp" line="13011"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8446"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9416"/>
+        <location filename="../widgets/mainwindow.cpp" line="13142"/>
+        <location filename="../widgets/mainwindow.cpp" line="13157"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10625"/>
         <source>Band hopping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12997"/>
+        <location filename="../widgets/mainwindow.cpp" line="13143"/>
         <source>Standard messages page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12998"/>
+        <location filename="../widgets/mainwindow.cpp" line="13144"/>
         <source>Fox queue page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="12999"/>
+        <location filename="../widgets/mainwindow.cpp" line="13145"/>
         <source>Band hopping page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13000"/>
+        <location filename="../widgets/mainwindow.cpp" line="13146"/>
         <source>Hound queue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13001"/>
+        <location filename="../widgets/mainwindow.cpp" line="13147"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13002"/>
+        <location filename="../widgets/mainwindow.cpp" line="13148"/>
         <source>Fox transmissions in progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13003"/>
+        <location filename="../widgets/mainwindow.cpp" line="13149"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13004"/>
+        <location filename="../widgets/mainwindow.cpp" line="13150"/>
         <source>Hound queue sort order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13005"/>
+        <location filename="../widgets/mainwindow.cpp" line="13151"/>
         <source>Hound queue list size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13006"/>
+        <location filename="../widgets/mainwindow.cpp" line="13152"/>
         <source>Fox transmission slots</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13007"/>
+        <location filename="../widgets/mainwindow.cpp" line="13153"/>
         <source>Fox CQ message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13008"/>
+        <location filename="../widgets/mainwindow.cpp" line="13154"/>
         <source>Reset Fox queues</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13009"/>
+        <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Fox free text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13010"/>
+        <location filename="../widgets/mainwindow.cpp" line="13156"/>
         <source>Send Fox free text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13012"/>
+        <location filename="../widgets/mainwindow.cpp" line="13158"/>
         <source>Enable FT8 QRG 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13013"/>
+        <location filename="../widgets/mainwindow.cpp" line="13159"/>
         <source>Enable FT8 QRG 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13014"/>
+        <location filename="../widgets/mainwindow.cpp" line="13160"/>
         <source>Enable FT8 QRG 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13015"/>
+        <location filename="../widgets/mainwindow.cpp" line="13161"/>
         <source>Enable FT8 QRG 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13016"/>
+        <location filename="../widgets/mainwindow.cpp" line="13162"/>
         <source>Enable FT8 QRG 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13017"/>
+        <location filename="../widgets/mainwindow.cpp" line="13163"/>
         <source>Enable FT8 QRG 6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13018"/>
+        <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Enable FT8 QRG 7</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13019"/>
+        <location filename="../widgets/mainwindow.cpp" line="13165"/>
         <source>Enable FT8 QRG 8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13020"/>
+        <location filename="../widgets/mainwindow.cpp" line="13166"/>
         <source>FT8 QRG 1 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13021"/>
+        <location filename="../widgets/mainwindow.cpp" line="13167"/>
         <source>FT8 QRG 2 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13022"/>
+        <location filename="../widgets/mainwindow.cpp" line="13168"/>
         <source>FT8 QRG 3 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13023"/>
+        <location filename="../widgets/mainwindow.cpp" line="13169"/>
         <source>FT8 QRG 4 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13024"/>
+        <location filename="../widgets/mainwindow.cpp" line="13170"/>
         <source>FT8 QRG 5 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13025"/>
+        <location filename="../widgets/mainwindow.cpp" line="13171"/>
         <source>FT8 QRG 6 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13026"/>
+        <location filename="../widgets/mainwindow.cpp" line="13172"/>
         <source>FT8 QRG 7 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13027"/>
+        <location filename="../widgets/mainwindow.cpp" line="13173"/>
         <source>FT8 QRG 8 frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13029"/>
+        <location filename="../widgets/mainwindow.cpp" line="13175"/>
         <source>Tx1 message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13030"/>
+        <location filename="../widgets/mainwindow.cpp" line="13176"/>
         <source>Tx2 message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13031"/>
+        <location filename="../widgets/mainwindow.cpp" line="13177"/>
         <source>Tx3 message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13032"/>
+        <location filename="../widgets/mainwindow.cpp" line="13178"/>
         <source>Tx4 message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13033"/>
+        <location filename="../widgets/mainwindow.cpp" line="13179"/>
         <source>Tx5 message macro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13034"/>
+        <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Tx6 message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13035"/>
+        <location filename="../widgets/mainwindow.cpp" line="13181"/>
         <source>Tx5 message macro text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13037"/>
+        <location filename="../widgets/mainwindow.cpp" line="13183"/>
         <source>Select Tx1 for next transmission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13038"/>
+        <location filename="../widgets/mainwindow.cpp" line="13184"/>
         <source>Select Tx2 for next transmission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13039"/>
+        <location filename="../widgets/mainwindow.cpp" line="13185"/>
         <source>Select Tx3 for next transmission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13040"/>
+        <location filename="../widgets/mainwindow.cpp" line="13186"/>
         <source>Select Tx4 for next transmission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13041"/>
+        <location filename="../widgets/mainwindow.cpp" line="13187"/>
         <source>Select Tx5 for next transmission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13042"/>
+        <location filename="../widgets/mainwindow.cpp" line="13188"/>
         <source>Select Tx6 for next transmission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13043"/>
+        <location filename="../widgets/mainwindow.cpp" line="13189"/>
         <source>Transmit Tx1 now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13044"/>
+        <location filename="../widgets/mainwindow.cpp" line="13190"/>
         <source>Transmit Tx2 now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13045"/>
+        <location filename="../widgets/mainwindow.cpp" line="13191"/>
         <source>Transmit Tx3 now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13046"/>
+        <location filename="../widgets/mainwindow.cpp" line="13192"/>
         <source>Transmit Tx4 now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13047"/>
+        <location filename="../widgets/mainwindow.cpp" line="13193"/>
         <source>Transmit Tx5 now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13048"/>
+        <location filename="../widgets/mainwindow.cpp" line="13194"/>
         <source>Transmit Tx6 now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13487"/>
+        <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13640"/>
-        <location filename="../widgets/mainwindow.cpp" line="13656"/>
-        <location filename="../widgets/mainwindow.cpp" line="13721"/>
-        <location filename="../widgets/mainwindow.cpp" line="13735"/>
-        <location filename="../widgets/mainwindow.cpp" line="18676"/>
-        <location filename="../widgets/mainwindow.cpp" line="18723"/>
+        <location filename="../widgets/mainwindow.cpp" line="13786"/>
+        <location filename="../widgets/mainwindow.cpp" line="13802"/>
+        <location filename="../widgets/mainwindow.cpp" line="13867"/>
+        <location filename="../widgets/mainwindow.cpp" line="13881"/>
+        <location filename="../widgets/mainwindow.cpp" line="18899"/>
+        <location filename="../widgets/mainwindow.cpp" line="18946"/>
         <source>Confirm Erase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13641"/>
+        <location filename="../widgets/mainwindow.cpp" line="13787"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13657"/>
+        <location filename="../widgets/mainwindow.cpp" line="13803"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13666"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="819"/>
+        <location filename="../widgets/mainwindow.cpp" line="13812"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="821"/>
         <source>Confirm Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13667"/>
+        <location filename="../widgets/mainwindow.cpp" line="13813"/>
         <source>Are you sure you want to erase your contest log?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13668"/>
+        <location filename="../widgets/mainwindow.cpp" line="13814"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13688"/>
+        <location filename="../widgets/mainwindow.cpp" line="13834"/>
         <source>Cabrillo Log saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13722"/>
+        <location filename="../widgets/mainwindow.cpp" line="13868"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13727"/>
+        <location filename="../widgets/mainwindow.cpp" line="13873"/>
         <source>Erase Failed</source>
         <translation>ناکام مٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13728"/>
+        <location filename="../widgets/mainwindow.cpp" line="13874"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13736"/>
+        <location filename="../widgets/mainwindow.cpp" line="13882"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13953"/>
+        <location filename="../widgets/mainwindow.cpp" line="14099"/>
         <source>Footswitch: no port selected</source>
         <translation>فٹ سوئچ: کوئی پورٹ منتخب نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13959"/>
+        <location filename="../widgets/mainwindow.cpp" line="14105"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
         <translation>فٹ سوئچ شروع نہیں ہوا: %1 CAT یا PTT پورٹ بھی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13964"/>
+        <location filename="../widgets/mainwindow.cpp" line="14110"/>
         <source>Footswitch active on %1</source>
         <translation>%1 پر فٹ سوئچ فعال</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13985"/>
+        <location filename="../widgets/mainwindow.cpp" line="14131"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
         <translation>WSJT-X ٹرانسمٹ کرتے وقت فٹ سوئچ نظرانداز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="13994"/>
+        <location filename="../widgets/mainwindow.cpp" line="14140"/>
         <source>Foot TX</source>
         <translation>Foot TX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14190"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9591"/>
+        <location filename="../widgets/mainwindow.cpp" line="14336"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10781"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10800"/>
         <source>Pwr TX</source>
         <translation>Pwr TX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14190"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2328"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9572"/>
+        <location filename="../widgets/mainwindow.cpp" line="14336"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2616"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10781"/>
         <source>Vol TX</source>
         <translation>Vol TX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14204"/>
-        <location filename="../widgets/mainwindow.cpp" line="14246"/>
+        <location filename="../widgets/mainwindow.cpp" line="14350"/>
+        <location filename="../widgets/mainwindow.cpp" line="14392"/>
         <source>SWR: %1</source>
         <translation>SWR: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14243"/>
+        <location filename="../widgets/mainwindow.cpp" line="14389"/>
         <source>SWR &gt; %1 !!!
 
 Transmission was stopped
@@ -10501,320 +10506,320 @@ Check your antenna</source>
 اپنا اینٹینا جانچیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14355"/>
+        <location filename="../widgets/mainwindow.cpp" line="14501"/>
         <source>The audio backend stopped: %1</source>
         <translation>آڈیو بیک اینڈ رک گیا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14711"/>
+        <location filename="../widgets/mainwindow.cpp" line="14857"/>
         <source>Tune drive </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14713"/>
+        <location filename="../widgets/mainwindow.cpp" line="14859"/>
         <source>Transmit drive </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="14744"/>
+        <location filename="../widgets/mainwindow.cpp" line="14890"/>
         <source>Prefixes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15415"/>
-        <location filename="../widgets/mainwindow.cpp" line="15876"/>
+        <location filename="../widgets/mainwindow.cpp" line="15604"/>
+        <location filename="../widgets/mainwindow.cpp" line="16069"/>
         <source>File Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15689"/>
-        <location filename="../widgets/mainwindow.cpp" line="15711"/>
+        <location filename="../widgets/mainwindow.cpp" line="15882"/>
+        <location filename="../widgets/mainwindow.cpp" line="15904"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15812"/>
-        <location filename="../widgets/mainwindow.cpp" line="15855"/>
+        <location filename="../widgets/mainwindow.cpp" line="16005"/>
+        <location filename="../widgets/mainwindow.cpp" line="16048"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15831"/>
+        <location filename="../widgets/mainwindow.cpp" line="16024"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15832"/>
+        <location filename="../widgets/mainwindow.cpp" line="16025"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15833"/>
+        <location filename="../widgets/mainwindow.cpp" line="16026"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15863"/>
+        <location filename="../widgets/mainwindow.cpp" line="16056"/>
         <source>Phase Training Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15866"/>
+        <location filename="../widgets/mainwindow.cpp" line="16059"/>
         <source>Phase Training Enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15877"/>
+        <location filename="../widgets/mainwindow.cpp" line="16070"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="15906"/>
+        <location filename="../widgets/mainwindow.cpp" line="16099"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
         <translation>ریڈیو کی حد میں کوئی FreqCal ریفرنس نہیں (انہیں استعمال کرنے کے لیے Ignore range چیک کریں)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16024"/>
+        <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16027"/>
+        <location filename="../widgets/mainwindow.cpp" line="16220"/>
         <source> Runaway Tx watchdog </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16048"/>
+        <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16141"/>
-        <location filename="../widgets/mainwindow.cpp" line="17543"/>
+        <location filename="../widgets/mainwindow.cpp" line="16334"/>
+        <location filename="../widgets/mainwindow.cpp" line="17736"/>
         <source>Log File Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16354"/>
+        <location filename="../widgets/mainwindow.cpp" line="16547"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16373"/>
+        <location filename="../widgets/mainwindow.cpp" line="16566"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="16578"/>
+        <location filename="../widgets/mainwindow.cpp" line="16771"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17774"/>
+        <location filename="../widgets/mainwindow.cpp" line="17967"/>
         <source>TOTP SF: seed not long enough.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17784"/>
+        <location filename="../widgets/mainwindow.cpp" line="17977"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17787"/>
+        <location filename="../widgets/mainwindow.cpp" line="17980"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17790"/>
+        <location filename="../widgets/mainwindow.cpp" line="17983"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17793"/>
+        <location filename="../widgets/mainwindow.cpp" line="17986"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17796"/>
+        <location filename="../widgets/mainwindow.cpp" line="17989"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17800"/>
+        <location filename="../widgets/mainwindow.cpp" line="17993"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="17804"/>
+        <location filename="../widgets/mainwindow.cpp" line="17997"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18103"/>
-        <location filename="../widgets/mainwindow.cpp" line="18110"/>
-        <location filename="../widgets/mainwindow.cpp" line="18117"/>
-        <location filename="../widgets/mainwindow.cpp" line="18124"/>
+        <location filename="../widgets/mainwindow.cpp" line="18299"/>
+        <location filename="../widgets/mainwindow.cpp" line="18306"/>
+        <location filename="../widgets/mainwindow.cpp" line="18313"/>
+        <location filename="../widgets/mainwindow.cpp" line="18320"/>
         <source>Hide stations from %1</source>
         <translation>%1 کے اسٹیشنز چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18104"/>
-        <location filename="../widgets/mainwindow.cpp" line="18111"/>
-        <location filename="../widgets/mainwindow.cpp" line="18118"/>
-        <location filename="../widgets/mainwindow.cpp" line="18125"/>
+        <location filename="../widgets/mainwindow.cpp" line="18300"/>
+        <location filename="../widgets/mainwindow.cpp" line="18307"/>
+        <location filename="../widgets/mainwindow.cpp" line="18314"/>
+        <location filename="../widgets/mainwindow.cpp" line="18321"/>
         <source>Highlight stations from %1</source>
         <translation>%1 کے اسٹیشنز نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18133"/>
+        <location filename="../widgets/mainwindow.cpp" line="18329"/>
         <source>Hide stations worked today</source>
         <translation>آج رابطہ شدہ اسٹیشنز چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18134"/>
+        <location filename="../widgets/mainwindow.cpp" line="18330"/>
         <source>Ignore stations worked today</source>
         <translation>آج رابطہ شدہ اسٹیشنز نظرانداز کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18135"/>
+        <location filename="../widgets/mainwindow.cpp" line="18331"/>
         <source>Highlight callsigns worked today</source>
         <translation>آج رابطہ شدہ کال سائنز نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18677"/>
+        <location filename="../widgets/mainwindow.cpp" line="18900"/>
         <source>Are you sure you want to erase the Tx Log?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18703"/>
+        <location filename="../widgets/mainwindow.cpp" line="18926"/>
         <source>&quot;%1&quot; added to Ignore List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="18724"/>
+        <location filename="../widgets/mainwindow.cpp" line="18947"/>
         <source>Are you sure you want to erase the Ignore List?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19084"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="916"/>
+        <location filename="../widgets/mainwindow.cpp" line="19309"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="900"/>
         <source>new DXCC entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19084"/>
+        <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <source>callsign not worked on this band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19085"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="915"/>
+        <location filename="../widgets/mainwindow.cpp" line="19310"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="899"/>
         <source>Best S+P selected %1: %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19531"/>
+        <location filename="../widgets/mainwindow.cpp" line="19806"/>
         <source>Ignore list</source>
         <translation>نظرانداز فہرست</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19533"/>
+        <location filename="../widgets/mainwindow.cpp" line="19808"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19540"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9947"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10382"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10851"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10972"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11671"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13913"/>
+        <location filename="../widgets/mainwindow.cpp" line="19815"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11156"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11633"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12133"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12259"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12936"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15249"/>
         <source>Cancel</source>
         <translation>منسوخ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19564"/>
+        <location filename="../widgets/mainwindow.cpp" line="19839"/>
         <source>Ignore list: %1 callsigns</source>
         <translation>نظرانداز فہرست: %1 کال سائنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19579"/>
+        <location filename="../widgets/mainwindow.cpp" line="19854"/>
         <source>CALL3.TXT updated: </source>
         <translation>CALL3.TXT اپ ڈیٹ ہوئی: </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19579"/>
+        <location filename="../widgets/mainwindow.cpp" line="19854"/>
         <source>CALL3.TXT not updated: </source>
         <translation>CALL3.TXT اپ ڈیٹ نہیں ہوئی: </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19582"/>
+        <location filename="../widgets/mainwindow.cpp" line="19857"/>
         <source>CALL3.TXT updated</source>
         <translation>CALL3.TXT اپ ڈیٹ ہوئی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19583"/>
+        <location filename="../widgets/mainwindow.cpp" line="19858"/>
         <source>CALL3.TXT not updated</source>
         <translation>CALL3.TXT اپ ڈیٹ نہیں ہوئی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19594"/>
+        <location filename="../widgets/mainwindow.cpp" line="19869"/>
         <source>Updating CALL3.TXT...</source>
         <translation>CALL3.TXT اپ ڈیٹ ہو رہی ہے...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19640"/>
+        <location filename="../widgets/mainwindow.cpp" line="19915"/>
         <source>cycles %1, sensitivity %2</source>
         <translation>سائیکل %1، حساسیت %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19641"/>
+        <location filename="../widgets/mainwindow.cpp" line="19916"/>
         <source>, candidates %1%</source>
         <translation>, امیدوار %1%</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19646"/>
+        <location filename="../widgets/mainwindow.cpp" line="19921"/>
         <source>depth %1</source>
         <translation>گہرائی %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19650"/>
+        <location filename="../widgets/mainwindow.cpp" line="19925"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
         <translation>ڈی کوڈر آپ کی ترتیبات پر واپس (آخری ڈی کوڈ %1 s)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19651"/>
+        <location filename="../widgets/mainwindow.cpp" line="19926"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
         <translation>PC اپنی حد پر (ڈی کوڈ %1 s از %2 s دستیاب): ڈی کوڈر %3 تک کم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19653"/>
+        <location filename="../widgets/mainwindow.cpp" line="19928"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
         <translation>گنجائش دستیاب (ڈی کوڈ %1 s): ڈی کوڈر %2 تک بڑھایا گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19684"/>
+        <location filename="../widgets/mainwindow.cpp" line="19959"/>
         <source>enough memory again: everything as before</source>
         <translation>پھر کافی میموری: سب کچھ پہلے جیسا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19685"/>
+        <location filename="../widgets/mainwindow.cpp" line="19960"/>
         <source>waterfall drawn by the CPU</source>
         <translation>واٹر فال CPU سے بنایا گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19686"/>
+        <location filename="../widgets/mainwindow.cpp" line="19961"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
         <translation>CPU سے واٹر فال اور سنگل تھریڈ FT8 ڈی کوڈر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19687"/>
+        <location filename="../widgets/mainwindow.cpp" line="19962"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
         <translation>CPU سے واٹر فال، سنگل تھریڈ FT8 ڈی کوڈر، G7VRD موقوف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="19688"/>
+        <location filename="../widgets/mainwindow.cpp" line="19963"/>
         <source>Free RAM %1 MB: %2</source>
         <translation>خالی RAM %1 MB: %2</translation>
     </message>
@@ -10925,227 +10930,237 @@ Check your antenna</source>
         <translation>%1 تک اپ ڈیٹ مکمل نہیں ہوا: دوبارہ کوشش</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="73"/>
         <source>Who hears me (PSK Reporter)…</source>
         <translation>مجھے کون سنتا ہے (PSK Reporter)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="74"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="75"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="95"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
         <source>Rotator (rotctld)…</source>
         <translation>روٹیٹر (rotctld)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="97"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="98"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
         <translation>ڈی کوڈ پر کلک کریں تاکہ اینٹینا اس کے ازیمتھ پر مڑے (Hamlib rotctld)۔ سرور یہاں سیٹ کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="102"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator (rotctld)</source>
         <translation>روٹیٹر (rotctld)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="104"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
         <translation>rotctld پتہ (host:port)، روٹیٹر بند کرنے کے لیے خالی:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="105"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="106"/>
         <source>Rotator off</source>
         <translation>روٹیٹر بند</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="112"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="113"/>
         <source>Rotator: %1</source>
         <translation>روٹیٹر: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="126"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4569"/>
         <source>Log upload %1: %2</source>
         <translation>لاگ اپ لوڈ %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="126"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4569"/>
         <source>ok</source>
         <translation>ٹھیک ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="125"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4139"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="126"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4569"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
         <source>failed — %1</source>
         <translation>ناکام — %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="129"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="130"/>
         <source>Credentials (system keychain)</source>
         <translation>اسناد (سسٹم کی چین)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="134"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
         <source>No system keychain: the credential lasts only for this session</source>
         <translation>سسٹم کی چین نہیں: اسناد صرف اس سیشن تک رہتی ہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="137"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="138"/>
         <source>Log upload (QRZ, Club Log)</source>
         <translation>لاگ اپ لوڈ (QRZ، Club Log)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="139"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="140"/>
         <source>Upload each QSO to QRZ Logbook</source>
         <translation>ہر QSO کو QRZ Logbook پر اپ لوڈ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="147"/>
         <source>QRZ Logbook API key:</source>
         <translation>QRZ Logbook API کلید:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="149"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="150"/>
         <source>Upload each QSO to Club Log</source>
         <translation>ہر QSO کو Club Log پر اپ لوڈ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="160"/>
         <source>Club Log</source>
         <translation>Club Log</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="160"/>
         <source>Club Log e-mail:</source>
         <translation>Club Log ای میل:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="161"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="162"/>
         <source>Club Log password:</source>
         <translation>Club Log پاس ورڈ:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="162"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="163"/>
         <source>Club Log application API key:</source>
         <translation>Club Log ایپلیکیشن API کلید:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="174"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="175"/>
         <source>&amp;Profiles</source>
         <translation>&amp;پروفائلز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="186"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="187"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="210"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="211"/>
         <source>Create more profiles from Configurations…</source>
         <translation>کنفیگریشنز سے مزید پروفائلز بنائیں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="216"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="217"/>
         <source>Manage profiles (Configurations)…</source>
         <translation>پروفائلز کا انتظام (کنفیگریشنز)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="238"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="239"/>
         <source>%1 opening to %2° on %3: %4</source>
         <translation>%1 %2° کی طرف %3 پر کھل رہا ہے: %4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="253"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="254"/>
         <source>Who hears me (PSK Reporter)</source>
         <translation>مجھے کون سنتا ہے (PSK Reporter)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="263"/>
         <source>Country</source>
         <translation>ملک</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="263"/>
         <source>Stations</source>
         <translation>اسٹیشنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="263"/>
         <source>Max distance</source>
         <translation>زیادہ سے زیادہ فاصلہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="263"/>
         <source>Mean SNR</source>
         <translation>اوسط SNR</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="262"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="263"/>
         <source>Azimuth</source>
         <translation>ازیمتھ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="270"/>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="288"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="271"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="289"/>
         <source>all bands</source>
         <translation>تمام بینڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="283"/>
         <source>Updated %1 UTC</source>
         <translation>اپ ڈیٹ %1 UTC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="283"/>
         <source>Waiting for PSK Reporter…</source>
         <translation>PSK Reporter کا انتظار…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="299"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="302"/>
+        <source>The SDR did not accept the transmit (split) frequency %1 via TCI.</source>
+        <translation>SDR نے TCI کے ذریعے ٹرانسمٹ (split) فریکوئنسی %1 قبول نہیں کی۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="304"/>
+        <source>The SDR did not accept %1 via TCI (perhaps it is outside its range). The TCI connection stays open and the window goes back to the SDR frequency.</source>
+        <translation>SDR نے TCI کے ذریعے %1 قبول نہیں کی (شاید یہ اس کی حد سے باہر ہے)۔ TCI کنکشن کھلا رہتا ہے اور ونڈو SDR کی فریکوئنسی پر واپس چلی جاتی ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="306"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
         <translation>ریڈیو نے CAT کے ذریعے ٹرانسمٹ (split) فریکوئنسی %1 قبول نہیں کی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="301"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="308"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
         <translation>ریڈیو CAT کے ذریعے بتاتا ہے کہ وہ %1 پر ٹیون نہیں ہو سکتا: فریکوئنسی نہیں بدلی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="303"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="305"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="312"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="307"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="314"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
         <translation>یا %1 MHz پر واپس جائیں، آخری فریکوئنسی جو ریڈیو نے قبول کی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="322"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Band not accepted by the radio</source>
         <translation>بینڈ ریڈیو کو قبول نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="327"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="334"/>
         <source>Back to %1 MHz</source>
         <translation>%1 MHz پر واپس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="329"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="336"/>
         <source>Retry %1 MHz</source>
         <translation>%1 MHz دوبارہ کوشش</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_band.cpp" line="330"/>
+        <location filename="../widgets/mainwindow_band.cpp" line="337"/>
         <source>Radio settings</source>
         <translation>ریڈیو کی ترتیبات</translation>
     </message>
@@ -11168,7 +11183,7 @@ Check your antenna</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="138"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="150"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="151"/>
         <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11179,7 +11194,7 @@ Check your antenna</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="150"/>
         <source>Crossband: transmission refused</source>
         <translation>Crossband: ترسیل مسترد</translation>
     </message>
@@ -11189,12 +11204,12 @@ Check your antenna</source>
         <translation>حسب ضرورت جوڑی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_crossband.cpp" line="198"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="199"/>
         <source>TX %1 MHz  (%2)</source>
         <translation>TX %1 MHz  (%2)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_crossband.cpp" line="206"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="207"/>
         <source>Crossband pair active.
 RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
@@ -11202,41 +11217,41 @@ TX dial sent to the rig: %3 MHz%4%5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_crossband.cpp" line="210"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
         <source>
 RX correction: %1 Hz</source>
         <translation>
 RX تصحیح: %1 Hz</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="212"/>
         <source>
 Split operation is off: transmission refused</source>
         <translation>
 Split آپریشن بند ہے: ترسیل مسترد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_modes.cpp" line="366"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="367"/>
         <source>Stations calling DXpedition %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_modes.cpp" line="400"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="401"/>
         <source>Show Already Worked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_modes.cpp" line="827"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>All Decodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_modes.cpp" line="827"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>QSO Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_modes.cpp" line="913"/>
+        <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Tx Messages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11394,2028 +11409,2036 @@ Split آپریشن بند ہے: ترسیل مسترد</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1460"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1623"/>
         <source>Drag to make the Status / Queues / Decode column narrower or wider.
 Double-click: back to the automatic width.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1493"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9579"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10788"/>
         <source>UTC · dB · DT · Freq · Message</source>
         <translation>UTC · dB · DT · Freq · Message</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1495"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1658"/>
         <source>for me and QSO in progress</source>
         <translation>میرے لیے اور جاری QSO</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1514"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1677"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1540"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1737"/>
         <source>Remove</source>
         <translation>ہٹائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1541"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1738"/>
         <source>Go back to the PC clock as it is (correction 0 s)</source>
         <translation>PC گھڑی پر جوں کا توں واپس جائیں (تصحیح 0 s)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1544"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1742"/>
         <source>Hide this warning until the measure changes</source>
         <translation>پیمائش بدلنے تک یہ انتباہ چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1554"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1752"/>
         <source>Correct automatically</source>
         <translation>خودکار درست کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1557"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1755"/>
         <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
         <translation>گھڑی 0.5 s سے زیادہ غلط ہوتے ہی تجویز کردہ تصحیح لاگو کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1596"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1794"/>
         <source>Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1600"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1798"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
         <translation>بینڈ کی سرگرمی ونڈو صاف کریں (ڈی کوڈز ALL.TXT میں رہتے ہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1601"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1799"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
         <translation>RX فریکوئنسی ونڈو صاف کریں (ڈی کوڈز ALL.TXT میں رہتے ہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1615"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9581"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1813"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10790"/>
         <source>Band activity</source>
         <translation>بینڈ کی سرگرمی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1690"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1767"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2035"/>
         <source>%1 UTC · %2 · %3 s</source>
         <translation>%1 UTC · %2 · %3 s</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2036"/>
         <source>2nd odd</source>
         <translation>دوسرا طاق</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1714"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1912"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
         <translation>UTC وقت اور T/R مدت: سرخ = ٹرانسمٹ، سبز = میری ٹرانسمٹ مدت، سرمئی = وصولی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5424"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1924"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6124"/>
         <source>Seconds of the minute at which I transmit: click to switch between first and second period (as JTDX)</source>
         <translation>منٹ کے وہ سیکنڈ جن پر میں ٹرانسمٹ کرتا ہوں: پہلے اور دوسرے پیریڈ کے درمیان بدلنے کے لیے کلک کریں (جیسے JTDX)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1930"/>
         <source>UTC time of this PC</source>
         <translation>اس PC کا UTC وقت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2036"/>
         <source>1st even</source>
         <translation>پہلا جفت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1792"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2060"/>
         <source>Radio profile</source>
         <translation>ریڈیو پروفائل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1795"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2063"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
         <translation>محفوظ ترتیبات (Configuration مینو): ایک چننے سے فعال ہو جاتی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1805"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2073"/>
         <source>Instance: %1</source>
         <translation>انسٹینس: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1822"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11079"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2090"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10960"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12366"/>
         <source>Locator</source>
         <translation>لوکیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1902"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2170"/>
         <source>Enable TX</source>
         <translation>TX فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1903"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2171"/>
         <source>Halt TX</source>
         <translation>TX روکیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1904"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2172"/>
         <source>Monitor</source>
         <translation>مانیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1942"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2210"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="335"/>
         <source>Tune duration</source>
         <translation>ٹیون کا دورانیہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1951"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2219"/>
         <source>Tune for %1 s</source>
         <translation>%1 سیکنڈ ٹیون کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1951"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2219"/>
         <source>Tune until stopped</source>
         <translation>رکنے تک ٹیون کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1961"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2229"/>
         <source>Tune power: use the Vol TX slider</source>
         <translation>ٹیون پاور: Vol TX سلائیڈر استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2114"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5322"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2399"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6014"/>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Hunt W&amp;&amp;P+</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2117"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2136"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
         <source>button</source>
         <translation>بٹن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2140"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2425"/>
         <source>Hunt W&amp;P+ options</source>
         <translation>Hunt W&amp;P+ کے اختیارات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2178"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2464"/>
         <source>Watchdog TX</source>
         <translation>واچ ڈاگ TX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2182"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2470"/>
         <source> min</source>
         <translation> منٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2183"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2471"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5346"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5360"/>
         <source>off</source>
         <translation>آف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2185"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2473"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
         <translation>TX واچ ڈاگ: آپریٹر کی سرگرمی کے بغیر اتنے منٹ بعد ٹرانسمٹ روک دیتا ہے (0 = آف)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2257"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2549"/>
         <source>Vol RX</source>
         <translation>Vol RX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2268"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2301"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2338"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2564"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <source> dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2270"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
         <source>Receive volume in dB: type a value or use the slider</source>
         <translation>وصولی کی آواز dB میں: قدر لکھیں یا سلائیڈر استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2291"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12126"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2584"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13422"/>
         <source>AGC</source>
         <translation>AGC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2298"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2302"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2592"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
         <translation>RX ایٹینیویشن dB میں: قدر لکھیں یا سلائیڈر استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2340"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2623"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
         <translation>TX ایٹینیویشن dB میں: قدر لکھیں یا سلائیڈر استعمال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2842"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="291"/>
         <source>Noise blanker NB2 (with and without)</source>
         <translation>نوائز بلینکر NB2 (کے ساتھ اور بغیر)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2566"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2583"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="292"/>
         <source>Drift recovery (from 144 MHz)</source>
         <translation>ڈرفٹ کی بازیابی (144 MHz سے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
         <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2593"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3110"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="293"/>
         <source>AP history</source>
         <translation>AP ہسٹری</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2623"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2903"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
         <translation>FT8: پہلے سنے گئے کال سائنز کے ساتھ a priori ڈی کوڈنگ (JTDX hint decoding)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2635"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2915"/>
         <source>Depth</source>
         <translation>گہرائی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2656"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10119"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2937"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11362"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
         <translation>بینڈ کی سرگرمی پر DXCC، گرڈ اور براعظم کے فلٹرز (فلٹر شدہ لائنیں ALL.TXT میں رہتی ہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2663"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2944"/>
         <source>Filters…</source>
         <translation>فلٹرز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2664"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2945"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
         <translation>براعظم، رابطہ کی حالت اور فہرستوں سے اسٹیشنز چھپائیں، نظرانداز یا نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2672"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10054"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2953"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11297"/>
         <source>Only LoTW stations</source>
         <translation>صرف LoTW اسٹیشنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2681"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10061"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2962"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11304"/>
         <source>Hide worked before</source>
         <translation>پہلے رابطہ شدہ چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2682"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10064"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2963"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11307"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
         <translation>اس بینڈ پر پہلے رابطہ شدہ اسٹیشنز چھپاتا ہے (وہی اختیار جو Filters ونڈو میں ہے)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2689"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2970"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="295"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
         <translation>رابطہ شدہ = پورا بینڈ گروپ (HF / VHF-اور اوپر)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2691"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2712"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2716"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6187"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="210"/>
         <source>Locators and DXCC…</source>
         <translation>لوکیٹرز اور DXCC…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2713"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2995"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
         <translation>سنے اور رابطہ شدہ لوکیٹرز اور DXCC اداروں کا نقشہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3003"/>
         <source>Filters: DXCC, grids, continents…</source>
         <translation>فلٹرز: DXCC، گرڈز، براعظم…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2759"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
         <source>Decode ▾</source>
         <translation>ڈی کوڈ ▾</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2760"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3043"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
         <translation>استعمال میں ڈی کوڈرز اور ان کا CPU لوڈ؛ منتخب کریں کون سے چلیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2808"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3091"/>
         <source>Depth (only one)</source>
         <translation>گہرائی (صرف ایک)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2817"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>quick decode</source>
         <translation>فوری ڈی کوڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2819"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3102"/>
         <source>more passes and AP</source>
         <translation>مزید پاسز اور AP</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <source>False decode filter</source>
         <translation>غلط ڈی کوڈ فلٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2825"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
         <translation>JTDX قواعد: مسترد شدہ ALL.TXT میں نشان زد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2827"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3110"/>
         <source>callsigns heard recently</source>
         <translation>حال ہی میں سنے گئے کال سائنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2828"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>coming in the next versions</source>
         <translation>اگلے ورژنز میں آ رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>SD decoder (MSHV)</source>
         <translation>SD ڈی کوڈر (MSHV)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2831"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8، DX کے ساتھ QSO میں · ہمیشہ آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2832"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2834"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3115"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3117"/>
         <source>always on</source>
         <translation>ہمیشہ آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>superldpc + OSD (Decodium)</source>
         <translation>superldpc + OSD (Decodium)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2، OSD آرڈر 0–3 · ہمیشہ آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3118"/>
         <source>Double noise blanker</source>
         <translation>دوہرا نوائز بلینکر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2835"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3118"/>
         <source>decode with and without NB, then merge</source>
         <translation>NB کے ساتھ اور بغیر ڈی کوڈ، پھر ضم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2836"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3119"/>
         <source>Drift recovery (MadModem)</source>
         <translation>ڈرفٹ کی بازیابی (MadModem)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2842"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3125"/>
         <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
         <translation>144 MHz سے اوپر · زیادہ سے زیادہ ±%1 Hz/s · quadratic dechirp</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3130"/>
         <source>Multiple FTOL Q65</source>
         <translation>متعدد FTOL Q65</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2847"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3130"/>
         <source>narrow windows: 4 (1–8)</source>
         <translation>تنگ ونڈوز: 4 (1–8)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3132"/>
         <source>Dual listening SDR + radio</source>
         <translation>دوہری سماعت SDR + ریڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2849"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3132"/>
         <source>doubles the load</source>
         <translation>لوڈ دگنا کرتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2864"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ آن · ☐ آف · ▮ CPU لوڈ: سب سے ہلکا اوپر، سب سے بھاری نیچے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2885"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3168"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5290"/>
         <source>Q65 Pile-up</source>
         <translation>Q65 Pile-up</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2895"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3178"/>
         <source>Multi Answer options</source>
         <translation>Multi Answer کے اختیارات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2905"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3188"/>
         <source>#  Freq  Call    Loc   El  Age</source>
         <translation>#  Freq  Call    Loc   El  Age</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3201"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
         <translation>Fox: QSO میں اسٹیشنز (▶) اور قطار میں Hounds، ترتیب سے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2936"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3219"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2984"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
         <translation>کلک: Tx3 سے جواب (R + لوکیٹر) · Ctrl+کلک: فہرست سے ہٹائیں · # = نے آپ کو کاپی کیا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2992"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4725"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
         <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3007"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3290"/>
         <source>Status</source>
         <translation>حالت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3021"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3051"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11088"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3334"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12375"/>
         <source>Radio</source>
         <translation>ریڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3052"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3335"/>
         <source>TX</source>
         <translation>TX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3053"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9383"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3336"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10592"/>
         <source>Power</source>
         <translation>پاور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3337"/>
         <source>Activity</source>
         <translation>سرگرمی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3055"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3338"/>
         <source>Last TX</source>
         <translation>آخری TX</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3056"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3339"/>
         <source>Doppler</source>
         <translation>ڈاپلر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3057"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3340"/>
         <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3058"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3341"/>
         <source>Audio</source>
         <translation>آڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3383"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8831"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8860"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8884"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11321"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12885"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12901"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3376"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3682"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10034"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10062"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10086"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14232"/>
         <source>FT8 Activity</source>
         <translation>FT8 ایکٹیویٹی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3383"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
         <translation>Activity اسکور بورڈ صاف کریں (QSOs اور ملٹی پلائرز)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3394"/>
         <source>Show all stations</source>
         <translation>تمام اسٹیشنز دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3395"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
         <translation>LoTW-only، Filters اور Hide-worked فلٹرز بند کریں تاکہ ہر اسٹیشن دکھے اور شمار ہو۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3181"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3466"/>
         <source>Bands and modes on the right</source>
         <translation>دائیں طرف بینڈ اور موڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3183"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3468"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
         <translation>منتخب کریں بینڈ اور موڈ pills کہاں جائیں: اوپر کے ساتھ، یا دائیں طرف نیچے (دونوں نہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3194"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7977"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3493"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8993"/>
         <source>Main window arrangement</source>
         <translation>مین ونڈو کی ترتیب</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3203"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3502"/>
         <source>Automatic</source>
         <translation>خودکار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3204"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3503"/>
         <source>Band activity full height</source>
         <translation>بینڈ کی سرگرمی پوری اونچائی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3205"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3504"/>
         <source>Classic</source>
         <translation>کلاسک</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3253"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9479"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3552"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10688"/>
         <source>Legend:</source>
         <translation>وضاحت:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3254"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9489"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3553"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10698"/>
         <source>● LoTW user</source>
         <translation>● LoTW صارف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3257"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3556"/>
         <source>calls you</source>
         <translation>آپ کو بلا رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3258"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3557"/>
         <source>your QSO partner</source>
         <translation>آپ کا QSO ساتھی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3262"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3561"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3266"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3565"/>
         <source>d recovered with drift</source>
         <translation>d ڈرفٹ کے ساتھ بحال</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3566"/>
         <source>S only from the SDR (dual listening)</source>
         <translation>S صرف SDR سے (دوہری سماعت)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3268"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3567"/>
         <source>AP2 = a priori</source>
         <translation>AP2 = a priori</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3269"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3568"/>
         <source># = has copied you (Pile-up)</source>
         <translation># = نے آپ کو کاپی کیا (Pile-up)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3270"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3569"/>
         <source>L = late (3rd FT8 decode)</source>
         <translation>L = دیر سے (تیسرا FT8 ڈی کوڈ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3302"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3601"/>
         <source>⚑ Report a problem</source>
         <translation>⚑ مسئلے کی اطلاع دیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3303"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3602"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3314"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3613"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
         <translation>اس PC کا UTC وقت اور NTP سرور سے اس کا فرق (دایاں کلک: سرور منتخب کریں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3621"/>
         <source>NTP server</source>
         <translation>NTP سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3322"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3621"/>
         <source>NTP server to compare the PC clock with:</source>
         <translation>PC گھڑی سے موازنے کے لیے NTP سرور:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3348"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3647"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
         <translation>PC گھڑی کا %1 سے فرق: %2 s (مثبت = PC آگے)۔ FT8 کو ±0.5 s کے اندر چاہیے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3649"/>
         <source>NTP server %1: %2</source>
         <translation>NTP سرور %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3350"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3649"/>
         <source>waiting</source>
         <translation>انتظار میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3385"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3684"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3417"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3698"/>
         <source>Stop TX above SWR</source>
         <translation>SWR سے اوپر TX روکیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3433"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3714"/>
         <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
         <translation>(ٹرانسورٹر والے بینڈز پر بند؛ Settings › Radio › check SWR ضروری ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3435"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3716"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
         <translation>ریڈیو کا ALC کام کرنے پر Vol TX کم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3445"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3730"/>
         <source>Crossband RX/TX (satellites, split)...</source>
         <translation>کراس بینڈ RX/TX (سیٹلائٹس، اسپلٹ)...</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3447"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3732"/>
         <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
         <translation>مختلف بینڈز پر وصولی اور ترسیل: QO-100، RS-44، 160 m ایشیا split یا حسب ضرورت جوڑی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3461"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3746"/>
         <source>Spectrum controls</source>
         <translation>اسپیکٹرم کنٹرولز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3482"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3767"/>
         <source>rigctld server for other programs (127.0.0.1:%1)</source>
         <translation>دیگر پروگراموں کے لیے rigctld سرور (127.0.0.1:%1)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3486"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3771"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3509"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3781"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3782"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3794"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
         <translation>پورٹ %1 پہلے سے استعمال میں ہے (کیا کوئی اور rigctld چل رہا ہے؟)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3497"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3782"/>
         <source>rigctld server</source>
         <translation>rigctld سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3527"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3812"/>
         <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
         <translation>دیگر پروگراموں کے لیے TCI سرور (ws://127.0.0.1:%1)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3531"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3540"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3553"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3825"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3826"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3838"/>
         <source>Port %1 is already in use</source>
         <translation>پورٹ %1 پہلے سے استعمال میں ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3541"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3826"/>
         <source>TCI server</source>
         <translation>TCI سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3616"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3901"/>
         <source>Complete automatic test…</source>
         <translation>مکمل خودکار ٹیسٹ…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3618"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3903"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3621"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3906"/>
         <source>Complete automatic test</source>
         <translation>مکمل خودکار ٹیسٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3622"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3907"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
         <translation>ٹیسٹ چند منٹ اکیلا چلتا ہے اور کبھی ٹرانسمٹ نہیں کرتا۔ Enable Tx بند ہو جاتا ہے۔ شروع کریں؟</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3627"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3912"/>
         <source>Report a problem…</source>
         <translation>مسئلے کی اطلاع دیں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3641"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3943"/>
         <source>NBMODES manual…</source>
         <translation>NBMODES مینول…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3659"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3961"/>
         <source>FT8 decoder benchmark…</source>
         <translation>FT8 ڈی کوڈر بینچ مارک…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3661"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3670"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
         <source>Resources (RAM and CPU)…</source>
         <translation>وسائل (RAM اور CPU)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3711"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4013"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3756"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4110"/>
         <source>Keep saved WAV files</source>
         <translation>محفوظ WAV فائلیں رکھیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3762"/>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="184"/>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="199"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4116"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="185"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="200"/>
         <source>%1 days</source>
         <translation>%1 دن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3762"/>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="199"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4116"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="200"/>
         <source>Forever</source>
         <translation>ہمیشہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3789"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4147"/>
         <source>SDR receive source…</source>
         <translation>SDR ریسیو سورس…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3851"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4212"/>
         <source>HF wide listening (SDR)…</source>
         <translation>HF وسیع سماعت (SDR)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3871"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4232"/>
         <source>MSK144 decoders</source>
         <translation>MSK144 ڈی کوڈرز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3877"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4238"/>
         <source>Automatic (WSJT-X + MSHV)</source>
         <translation>خودکار (WSJT-X + MSHV)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4239"/>
         <source>WSJT-X + MSHV (double decode)</source>
         <translation>WSJT-X + MSHV (دوہرا ڈی کوڈ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3879"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4240"/>
         <source>WSJT-X only</source>
         <translation>صرف WSJT-X</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4241"/>
         <source>MSHV only</source>
         <translation>صرف MSHV</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3896"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4257"/>
         <source>Sum frames within a ping</source>
         <translation>پنگ کے اندر فریمز کا مجموعہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3899"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4260"/>
         <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
 Off: single frames only.
 There is never an average between different pings or periods.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3923"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4284"/>
         <source>Import settings from WSJT-X / JTDX / MSHV…</source>
         <translation>WSJT-X / JTDX / MSHV سے سیٹنگز امپورٹ کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3940"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4301"/>
         <source>Q65 Pile-up (EME DXpedition)</source>
         <translation>Q65 پائل اپ (EME DXpedition)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3957"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5507"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6621"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4318"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5290"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6237"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7457"/>
         <source>Multi Answer</source>
         <translation>Multi Answer</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3959"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4320"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
         <translation>میرے CQ کے بعد جو بلائے اسے باری باری جواب دیتا ہے، درمیان میں CQ کے بغیر (MSHV پروٹوکول)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3962"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Multi Answer آپشنز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3973"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
         <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
         <translation>FT8/FT4 دیر کا مرحلہ (تیسرا ڈی کوڈ: beta8، MSHV، Decodium)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3975"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4057"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp" line="191"/>
         <source>Wanted (W&amp;P) and DXpedition lists…</source>
         <translation>مطلوبہ (W&amp;P) اور DXpedition فہرستیں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4061"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4484"/>
         <source>Wanted and DXpedition</source>
         <translation>مطلوب اور DXpedition</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4071"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
         <source>Wanted (W&amp;P)</source>
         <translation>مطلوب (W&amp;P)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4076"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4499"/>
         <source>DXpedition</source>
         <translation>DXpedition</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4112"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4542"/>
         <source>Import QSOs</source>
         <translation>QSOs امپورٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4114"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
         <source>From the QLog database…</source>
         <translation>QLog ڈیٹا بیس سے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4115"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4545"/>
         <source>From the Log4OM 2 database…</source>
         <translation>Log4OM 2 ڈیٹا بیس سے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4116"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4546"/>
         <source>From the KLog database…</source>
         <translation>KLog ڈیٹا بیس سے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4117"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4547"/>
         <source>From the PyQSO database…</source>
         <translation>PyQSO ڈیٹا بیس سے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4118"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4548"/>
         <source>From CQRLOG…</source>
         <translation>CQRLOG سے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4119"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4549"/>
         <source>From another SQLite logbook…</source>
         <translation>کسی اور SQLite لاگ بک سے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4120"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
         <source>From an ADIF file (any logbook)…</source>
         <translation>ADIF فائل سے (کوئی بھی لاگ بک)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4124"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <source>Log…</source>
         <translation>لاگ…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4127"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4557"/>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4141"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
         <source>Log upload %1</source>
         <translation>لاگ اپ لوڈ %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4172"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4628"/>
         <source>Guided reconfiguration…</source>
         <translation>رہنمائی شدہ دوبارہ ترتیب…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4183"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8994"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8996"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4648"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10196"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10198"/>
         <source>Acceptance tests</source>
         <translation>قبولیتی ٹیسٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4195"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4660"/>
         <source>JTDX in parallel (comparison)</source>
         <translation>JTDX متوازی (موازنہ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4197"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4662"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4206"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4671"/>
         <source>MSHV in parallel (comparison)</source>
         <translation>MSHV متوازی (موازنہ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4209"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4674"/>
         <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4432"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4935"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4433"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4936"/>
         <source>Message 1: his call, my call and my locator</source>
         <translation>پیغام 1: اس کی کال، میری کال اور میرا لوکیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4434"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4937"/>
         <source>Message 2: report</source>
         <translation>پیغام 2: رپورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4435"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4938"/>
         <source>Message 3: R plus report</source>
         <translation>پیغام 3: R اور رپورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4436"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4939"/>
         <source>Message 4: RRR or RR73</source>
         <translation>پیغام 4: RRR یا RR73</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4437"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4940"/>
         <source>Message 6: CQ (click the text to edit it)</source>
         <translation>پیغام 6: CQ (ترمیم کے لیے متن پر کلک کریں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4438"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4941"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
         <translation>نوائز بلینکر: ہٹانے کے لیے پلسز کا فیصد (0 = آف)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4439"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4942"/>
         <source>Serial number sent in contests</source>
         <translation>کنٹیسٹس میں بھیجا گیا سیریل نمبر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4440"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4943"/>
         <source>Lowest audio frequency searched by the decoder</source>
         <translation>ڈی کوڈر کی تلاش کی کم از کم آڈیو فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4944"/>
         <source>Highest audio frequency searched by the decoder</source>
         <translation>ڈی کوڈر کی تلاش کی زیادہ سے زیادہ آڈیو فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4442"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4945"/>
         <source>Also answer stations already worked</source>
         <translation>پہلے رابطہ شدہ اسٹیشنز کو بھی جواب دیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4443"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4946"/>
         <source>Do not show the decodes containing my call in Band activity</source>
         <translation>میری کال والے ڈی کوڈز بینڈ کی سرگرمی میں نہ دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4444"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4947"/>
         <source>Show or hide the menu bar</source>
         <translation>مینو بار دکھائیں یا چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4445"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4948"/>
         <source>Transmission sequence among the stations (round robin)</source>
         <translation>اسٹیشنز کے درمیان ترسیل کی ترتیب (round robin)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4446"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4949"/>
         <source>WSPR transmit audio frequency</source>
         <translation>WSPR ٹرانسمٹ آڈیو فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4448"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4951"/>
         <source>Superfox: choose this slot</source>
         <translation>Superfox: یہ سلاٹ منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4578"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5164"/>
         <source>Meteor scatter modes: AGC off</source>
         <translation>میٹیور اسکیٹر موڈز: AGC آف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4579"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5165"/>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
         <source>Turn AGC off via CAT (also next times)</source>
         <translation>CAT کے ذریعے AGC بند کریں (اگلی بار بھی)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5171"/>
         <source>Don&apos;t show again</source>
         <translation>دوبارہ نہ دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4605"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>RX frequency</source>
         <translation>RX فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4606"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5192"/>
         <source>RX frequency · %1 Hz</source>
         <translation>RX فریکوئنسی · %1 Hz</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4670"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7420"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5256"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5319"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8319"/>
         <source>no radio</source>
         <translation>ریڈیو نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4682"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5268"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
         <translation>RX %1 · TX %2 MHz · ریڈیو پر %3</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5276"/>
         <source>multiple FTOL ±%1 Hz</source>
         <translation>متعدد FTOL ±%1 Hz</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4690"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5276"/>
         <source>FTOL ±%1 Hz</source>
         <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5290"/>
         <source>Fox · Hounds</source>
         <translation>Fox · Hounds</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4704"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5290"/>
         <source>Queues and lists</source>
         <translation>قطاریں اور فہرستیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5310"/>
         <source>Fox: no Hound in the queue yet</source>
         <translation>Fox: قطار میں ابھی کوئی Hound نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4724"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5310"/>
         <source>Q65 Pile-up: callers appear here</source>
         <translation>Q65 Pile-up: کالرز یہاں نظر آتے ہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5321"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>connected</source>
         <translation>جڑا ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4735"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5321"/>
         <source>not connected</source>
         <translation>جڑا نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4743"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5329"/>
         <source>reconnecting: attempt %1, next in %2 s</source>
         <translation>دوبارہ جڑ رہا ہے: کوشش %1، اگلی %2 s میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4744"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5330"/>
         <source>reconnecting: attempt %1</source>
         <translation>دوبارہ جڑ رہا ہے: کوشش %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4745"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5331"/>
         <source>CAT lost %1 s ago: %2</source>
         <translation>CAT %1 s پہلے منقطع: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4752"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5338"/>
         <source>delay %1 ms</source>
         <translation>تاخیر %1 ms</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4759"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5345"/>
         <source>PSK %1 · LoTW %2</source>
         <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4760"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4774"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5346"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5360"/>
         <source>on</source>
         <translation>آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5347"/>
         <source>%L1 users</source>
         <translation>%L1 صارفین</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4761"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5347"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5361"/>
         <source>not loaded</source>
         <translation>لوڈ نہیں ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4768"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5354"/>
         <source>last OK %1</source>
         <translation>آخری ٹھیک %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4771"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5357"/>
         <source>Reconnect</source>
         <translation>دوبارہ جوڑیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4773"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5359"/>
         <source>PSK Reporter %1 · LoTW %2</source>
         <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4775"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5361"/>
         <source>updated (%1 users)</source>
         <translation>اپ ڈیٹ (%1 صارفین)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4783"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5369"/>
         <source>Astro window open</source>
         <translation>Astro ونڈو کھلی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4796"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5382"/>
         <source>CAT: missing replies</source>
         <translation>CAT: جوابات غائب</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4798"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4801"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5387"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4821"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5410"/>
         <source>the SDR</source>
         <translation>SDR</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4822"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5411"/>
         <source>the radio&apos;s TCI audio</source>
         <translation>ریڈیو کا TCI آڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4823"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5412"/>
         <source>sound card «%1»</source>
         <translation>ساؤنڈ کارڈ «%1»</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4824"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5413"/>
         <source>none chosen</source>
         <translation>کچھ منتخب نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4829"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4830"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5419"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="19"/>
         <source>NBMODES restarts the sound card by itself every 5 s.</source>
         <translation>NBMODES ہر 5 s میں ساؤنڈ کارڈ خود دوبارہ شروع کرتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4831"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4838"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4926"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5420"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5427"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5515"/>
         <source>No receive audio</source>
         <translation>کوئی وصولی آڈیو نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4863"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5452"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
         <translation>NBMODES ہر 5 s میں خود دوبارہ جڑتا ہے؛ آپ کے دوبارہ فعال کرنے تک ترسیل بند رہتی ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4870"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10689"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11940"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4927"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5516"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="18"/>
         <source>Error in Sound Input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4949"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
         <source>restarting the sound card: attempt %1, next in %2 s</source>
         <translation>ساؤنڈ کارڈ دوبارہ شروع ہو رہا ہے: کوشش %1، اگلی %2 s میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4950"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5539"/>
         <source>restarting the sound card</source>
         <translation>ساؤنڈ کارڈ دوبارہ شروع ہو رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5177"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5812"/>
         <source>Network: %1: %2</source>
         <translation>نیٹ ورک: %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5219"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7977"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5854"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8993"/>
         <source>close</source>
         <translation>بند کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5314"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6006"/>
         <source>All menus (Ctrl+Shift+M)</source>
         <translation>تمام مینو (Ctrl+Shift+M)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5325"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6017"/>
         <source>Hunt W&amp;&amp;P+ options…</source>
         <translation>Hunt W&amp;&amp;P+ آپشنز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5331"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
         <source>Operating</source>
         <translation>آپریٹنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5354"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6051"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8042"/>
         <source>Instance started with -r &quot;%1&quot;; its color marks this window</source>
         <translation>انسٹینس -r &quot;%1&quot; کے ساتھ شروع ہوا؛ اس کا رنگ اس ونڈو کی نشاندہی کرتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6071"/>
         <source>Choose the band</source>
         <translation>بینڈ منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5396"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6093"/>
         <source>Choose the mode</source>
         <translation>موڈ منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5416"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6113"/>
         <source>Dial frequency of the radio</source>
         <translation>ریڈیو کی ڈائل فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5420"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6119"/>
         <source>UTC time</source>
         <translation>UTC وقت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5438"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6139"/>
         <source>Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window</source>
         <translation>کلک: فلٹرز آن یا آف کریں · رائٹ کلک: صرف LoTW، پہلے رابطہ شدہ چھپائیں، بینڈ گروپس، صرف نئے، اور فلٹرز ونڈو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5456"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6157"/>
         <source>Filters window…</source>
         <translation>فلٹرز ونڈو…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5486"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6190"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="212"/>
         <source>Locators and DXCC window: worked and confirmed grids and countries on the map</source>
         <translation>لوکیٹرز اور DXCC ونڈو: نقشے پر رابطہ شدہ اور تصدیق شدہ گرڈز اور ممالک</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5493"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7377"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7401"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7486"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6198"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8273"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8297"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8385"/>
         <source>Audio level</source>
         <translation>آڈیو لیول</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5494"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6199"/>
         <source>CAT</source>
         <translation>CAT</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5511"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6241"/>
         <source>Turn on</source>
         <translation>آن کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5517"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
         <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4.</source>
         <translation>بند۔ آن ہونے پر یہ CQ کے بعد آپ کو کال کرنے والوں کو باری باری جواب دیتا ہے۔ آپشنز: ☰ › Accessories › FT8/FT4.</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5526"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5608"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6256"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6339"/>
         <source>Compact view</source>
         <translation>کمپیکٹ منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5530"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
         <source>One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
         <translation>مینو اور پلز کی جگہ ایک کمانڈ قطار، پوری اونچائی کی Band Activity اور تنگ دایاں کالم: ایک اسکرین پر دو NBMODES ساتھ ساتھ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5568"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6298"/>
         <source>Instance color…</source>
         <translation>انسٹینس کا رنگ…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5570"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6300"/>
         <source>Color of this instance in the compact view (top border of the command row)</source>
         <translation>کمپیکٹ منظر میں اس انسٹینس کا رنگ (کمانڈ قطار کی بالائی حد)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5573"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6303"/>
         <source>Instance color</source>
         <translation>انسٹینس کا رنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5582"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6313"/>
         <source>Open the ☰ menu</source>
         <translation>☰ مینو کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5606"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6337"/>
         <source>Normal view</source>
         <translation>عام منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5606"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6337"/>
         <source>Menus, band and mode pills, decode windows and the command card as usual</source>
         <translation>مینو، بینڈ اور موڈ پلز، ڈی کوڈ ونڈوز اور کمانڈ کارڈ معمول کے مطابق</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5609"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6340"/>
         <source>MSHV view</source>
         <translation>MSHV منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5610"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6341"/>
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5614"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6345"/>
         <source>JTDX view</source>
         <translation>JTDX منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5615"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6346"/>
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5905"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
         <source>Spot</source>
         <translation>اسپاٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5907"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6639"/>
         <source>Send the decodes to PSK Reporter (the same box as in Settings)</source>
         <translation>ڈی کوڈز PSK Reporter کو بھیجیں (وہی باکس جو Settings میں ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5923"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6655"/>
         <source>Tx frequency = Rx frequency</source>
         <translation>Tx فریکوئنسی = Rx فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5924"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6656"/>
         <source>Rx frequency = Tx frequency</source>
         <translation>Rx فریکوئنسی = Tx فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6670"/>
         <source>DT </source>
         <translation>DT </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5943"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>Delay between PTT and the start of the TX audio (the same value as in Settings)</source>
         <translation>PTT اور TX آڈیو کے آغاز کے درمیان تاخیر (وہی قدر جو Settings میں ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5964"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6696"/>
         <source>Wanted</source>
         <translation>مطلوب</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6052"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6788"/>
         <source>Clr</source>
         <translation>صاف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6053"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6789"/>
         <source>Empty this list</source>
         <translation>یہ فہرست خالی کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6062"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6799"/>
         <source>List switched on</source>
         <translation>فہرست آن کر دی گئی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6811"/>
         <source>callsigns:</source>
         <translation>کال سائنز:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6073"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6811"/>
         <source>Hide the messages with these callsigns or words (Filters › Keywords › hide)</source>
         <translation>ان کال سائنز یا الفاظ والے پیغامات چھپائیں (Filters › Keywords › hide)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6827"/>
         <source>grids:</source>
         <translation>گرڈز:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6089"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6827"/>
         <source>Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)</source>
         <translation>یہ گرڈز چھپائیں، مثلاً JN*, KN05 (Filters › Grids › hide؛ Filters آن کے ساتھ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6829"/>
         <source>countries:</source>
         <translation>ممالک:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6091"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6829"/>
         <source>Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)</source>
         <translation>یہ ممالک چھپائیں، مثلاً Italy, OH, SP (Filters › DXCC › hide؛ Filters آن کے ساتھ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6127"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6865"/>
         <source>AGCc</source>
         <translation>AGCc</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6872"/>
         <source>Clear DX</source>
         <translation>DX صاف کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6134"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6872"/>
         <source>Empty DX callsign and grid and the reports: the QSO starts over</source>
         <translation>DX کال سائن، گرڈ اور رپورٹس خالی کریں: QSO نئے سرے سے شروع</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6156"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6898"/>
         <source>SkipTx1</source>
         <translation>SkipTx1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6158"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6900"/>
         <source>Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)</source>
         <translation>QSO کو Tx 2 سے شروع کریں، Tx 1 کے بغیر (Tx 1 پر ڈبل کلک کے برابر)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6213"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6964"/>
         <source>Bypass</source>
         <translation>بائی پاس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6968"/>
         <source>1 QSO</source>
         <translation>1 QSO</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6217"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6968"/>
         <source>Switch TX off after sending 73 (the same box as in Settings)</source>
         <translation>73 بھیجنے کے بعد TX بند کریں (وہی باکس جو Settings میں ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Ans. B4</source>
         <translation>Ans. B4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6224"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6624"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
         <source>Slots in use of the slots allowed · stations in the queue · power of each slot</source>
         <translation>استعمال میں سلاٹس (مجاز میں سے) · قطار میں اسٹیشن · ہر سلاٹ کی پاور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6629"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7465"/>
         <source>Multi Answer on/off (also in ☰)</source>
         <translation>Multi Answer آن/آف (☰ میں بھی)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6645"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
         <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
         <translation>بند۔ اسے یہاں سے یا ☰ › Multi Answer سے آن کریں: پھر یہ کارڈ ٹرانسمٹ سلاٹس اور آپ کو کال کرنے والوں کی قطار دکھاتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6673"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6683"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10808"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11070"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7509"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7519"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12089"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12357"/>
         <source>Callsign</source>
         <translation>کال سائن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6673"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7509"/>
         <source>Step</source>
         <translation>مرحلہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6673"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7509"/>
         <source>Tries</source>
         <translation>کوششیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6674"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7510"/>
         <source>Stations in QSO, one per transmit slot · right click: close, repeat, back to the queue</source>
         <translation>QSO میں اسٹیشن، فی ٹرانسمٹ سلاٹ ایک · رائٹ کلک: بند کریں، دہرائیں، قطار میں واپس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6680"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7516"/>
         <source>QUEUE</source>
         <translation>قطار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6688"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7524"/>
         <source>Who calls me, in the order of the options · double click: answer now · Ctrl+click: remove · right click: menu</source>
         <translation>مجھے کون کال کر رہا ہے، آپشنز کی ترتیب سے · ڈبل کلک: ابھی جواب دیں · Ctrl+کلک: ہٹائیں · رائٹ کلک: مینو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6711"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7547"/>
         <source>double click = answer now · Ctrl+click = remove · right click: close, repeat</source>
         <translation>ڈبل کلک = ابھی جواب دیں · Ctrl+کلک = ہٹائیں · رائٹ کلک: بند کریں، دہرائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6734"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7570"/>
         <source>T/R period: red = transmitting, green = my transmit period, grey = receive</source>
         <translation>T/R پیریڈ: سرخ = ٹرانسمٹ، سبز = میرا ٹرانسمٹ پیریڈ، سرمئی = وصولی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6742"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>آخری پیریڈ میں ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6746"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7582"/>
         <source>Sound card in use for receiving</source>
         <translation>وصولی کے لیے استعمال ہو رہا ساؤنڈ کارڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7056"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7902"/>
         <source>Multi Answer slots</source>
         <translation>Multi Answer سلاٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7075"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7925"/>
         <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
         <translation>%1/%2 سلاٹس · قطار %3 · %4 dB/سلاٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7096"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7102"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7946"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7952"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="648"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="709"/>
         <source>report</source>
         <translation>رپورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7097"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7947"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="710"/>
         <source>closing</source>
         <translation>بند ہو رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7200"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8092"/>
         <source>Spectrum · %1</source>
         <translation>اسپیکٹرم · %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7340"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8233"/>
         <source>even min</source>
         <translation>جفت منٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7340"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8233"/>
         <source>odd min</source>
         <translation>طاق منٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7388"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8284"/>
         <source>compact view</source>
         <translation>کمپیکٹ منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7455"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
         <source>Transmitting</source>
         <translation>ٹرانسمٹنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7455"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
         <source>Monitor off</source>
         <translation>مانیٹر بند</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12563"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8359"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13888"/>
         <source>%1 decodes</source>
         <translation>%1 ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7916"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8932"/>
         <source>not available in WSPR</source>
         <translation>WSPR میں دستیاب نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7917"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8933"/>
         <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
         <translation>WSPR میں کمانڈ کارڈ میں Tx پیغامات نہیں: کلاسک ترتیب استعمال ہوتی ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7933"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8949"/>
         <source>does not fit: %1 px of width and %2 px of height missing</source>
         <translation>فٹ نہیں آتا: %1 px چوڑائی اور %2 px اونچائی کم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7934"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8950"/>
         <source>does not fit: %1 px of width missing</source>
         <translation>فٹ نہیں آتا: چوڑائی میں %1 px کم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7935"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8951"/>
         <source>does not fit: %1 px of height missing</source>
         <translation>فٹ نہیں آتا: اونچائی میں %1 px کم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7941"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8957"/>
         <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8374"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9468"/>
         <source>&amp;File</source>
         <translation>&amp;فائل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8375"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9469"/>
         <source>&amp;Configuration</source>
         <translation>&amp;کنفیگریشن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8379"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9473"/>
         <source>&amp;View</source>
         <translation>&amp;منظر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8381"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9475"/>
         <source>&amp;Tools</source>
         <translation>&amp;ٹولز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8382"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9476"/>
         <source>&amp;Help</source>
         <translation>&amp;مدد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8416"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9510"/>
         <source>FT8/FT4</source>
         <translation>FT8/FT4</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8417"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9511"/>
         <source>&amp;Accessories</source>
         <translation>&amp;لوازمات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8420"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14457"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9514"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15799"/>
         <source>EME</source>
         <translation>EME</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8421"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11637"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12947"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9515"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12902"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14278"/>
         <source>Aircraft scatter</source>
         <translation>ہوائی جہاز اسکیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8422"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9516"/>
         <source>Chat &amp;&amp; Cluster</source>
         <translation>چیٹ &amp;&amp; کلسٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8423"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9517"/>
         <source>Windows</source>
         <translation>ونڈوز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8446"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <source>Messages</source>
         <translation>پیغامات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8488"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9582"/>
         <source>Generate standard messages</source>
         <translation>معیاری پیغامات بنائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8605"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9699"/>
         <source>Standard settings</source>
         <translation>معیاری ترتیبات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8606"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9700"/>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8761"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9855"/>
         <source>too low: raise the receiver or sound card level</source>
         <translation>بہت کم: ریسیور یا ساؤنڈ کارڈ کی سطح بڑھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8762"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9856"/>
         <source>low: a little more level would help</source>
         <translation>کم: ذرا زیادہ سطح مدد کرے گی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8763"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10383"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11414"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9857"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11634"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12678"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8764"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9858"/>
         <source>high: lower it a little</source>
         <translation>زیادہ: ذرا کم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8765"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9859"/>
         <source>too high: overload, lower the level</source>
         <translation>بہت زیادہ: اوور لوڈ، سطح کم کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8792"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9905"/>
         <source>CALL3.TXT not found</source>
         <translation>CALL3.TXT نہیں ملی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8809"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9922"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10036"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8868"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
         <source>Worked before since %1 UTC</source>
         <translation>%1 UTC سے پہلے رابطہ ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10074"/>
         <source>LoTW user list: update started</source>
         <translation>LoTW صارفین کی فہرست: اپ ڈیٹ شروع</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8872"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10074"/>
         <source>LoTW user list: already up to date</source>
         <translation>LoTW صارفین کی فہرست: پہلے سے تازہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8874"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10076"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
         <translation>CALL3.TXT: اپ ڈیٹ شروع (ختم ہونے پر الگ خلاصہ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10080"/>
         <source>G7VRD lookup of missing locators: on</source>
         <translation>غائب لوکیٹرز کی G7VRD تلاش: آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8880"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10082"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
         <translation>کلسٹر سے تصحیحات: DX کلسٹر ونڈو کے ساتھ آئیں گی (rc4)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8882"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10084"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
         <translation>ڈبل سلاٹ اور SMSG: آف (یہ Multi Answer کے ساتھ آتے ہیں، rc5)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8930"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10131"/>
         <source>writable folder %1</source>
         <translation>قابل تحریر فولڈر %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8931"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10132"/>
         <source>folder not writable %1</source>
         <translation>فولڈر قابل تحریر نہیں %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8936"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10137"/>
         <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
         <translation>CALL3.TXT غائب (File › Lists and databases سے ڈاؤن لوڈ کریں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8947"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10148"/>
         <source>decoder present: %1</source>
         <translation>ڈی کوڈر موجود: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8948"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10149"/>
         <source>decoder not found or not executable: %1</source>
         <translation>ڈی کوڈر نہیں ملا یا قابل عمل نہیں: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8958"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10160"/>
         <source>%1: TCI audio</source>
         <translation>%1: TCI آڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8961"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10163"/>
         <source>%1: no sound card chosen</source>
         <translation>%1: کوئی ساؤنڈ کارڈ منتخب نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8968"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10170"/>
         <source>%1: «%2» is not connected</source>
         <translation>%1: «%2» جڑا نہیں ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8969"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10171"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
         <translation>%1: «%2» 48 kHz 16 bit قبول نہیں کرتا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8970"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10172"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
         <translation>%1: «%2» 48 kHz 16 bit</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8984"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10186"/>
         <source>no radio chosen (CAT)</source>
         <translation>کوئی ریڈیو منتخب نہیں (CAT)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8985"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10187"/>
         <source>radio: %1</source>
         <translation>ریڈیو: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8991"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10193"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
         <translation>قبولیت ٹیسٹس: %1 ٹھیک، %2 انتباہات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8998"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10200"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
@@ -13424,101 +13447,101 @@ Details are in the verbose log (COLLAUDO lines).</source>
 تفصیلات verbose لاگ میں ہیں (COLLAUDO لائنیں)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9005"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10207"/>
         <source>network: %1 reachable</source>
         <translation>نیٹ ورک: %1 قابل رسائی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9006"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10208"/>
         <source>network: %1 not resolved (%2)</source>
         <translation>نیٹ ورک: %1 حل نہیں ہوا (%2)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9020"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10222"/>
         <source>QLog database</source>
         <translation>QLog ڈیٹا بیس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9021"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10223"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
         <translation>SQLite ڈیٹا بیس (*.db *.sqlite);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9025"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10227"/>
         <source>Log4OM 2 database</source>
         <translation>Log4OM 2 ڈیٹا بیس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9026"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10228"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
         <translation>Log4OM ڈیٹا بیس (*.SQLite *.sqlite *.db);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9030"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10232"/>
         <source>KLog database</source>
         <translation>KLog ڈیٹا بیس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9031"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10233"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
         <translation>KLog ڈیٹا بیس (*.dat *.db *.sqlite);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9035"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
         <source>PyQSO database</source>
         <translation>PyQSO ڈیٹا بیس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9036"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
         <translation>SQLite ڈیٹا بیس (*.db *.sqlite *.pyqso);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9040"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10242"/>
         <source>SQLite logbook</source>
         <translation>SQLite لاگ بک</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9041"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10243"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
         <translation>SQLite ڈیٹا بیس (*.db *.sqlite *.dat);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9049"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10251"/>
         <source>CQRLOG</source>
         <translation>CQRLOG</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9050"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10252"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9058"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10260"/>
         <source>ADIF file</source>
         <translation>ADIF فائل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9059"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10261"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
         <translation>ADIF (*.adi *.adif);;تمام فائلیں (*)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9068"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9073"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10270"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10275"/>
         <source>QSO import</source>
         <translation>QSO درآمد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9069"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
         <source>Import failed:
 %1</source>
         <translation>درآمد ناکام:
 %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9074"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10276"/>
         <source>From %1
 
 QSOs read: %2
@@ -13529,2027 +13552,2032 @@ The source was opened read-only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9077"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10279"/>
         <source>already in the NBMODES log, not written again: %1</source>
         <translation>پہلے سے NBMODES لاگ میں ہے، دوبارہ نہیں لکھا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10290"/>
         <source>Callsign and locator</source>
         <translation>کال سائن اور لوکیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9088"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10290"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
         <translation>General ٹیب میں اپنا کال سائن اور Maidenhead لوکیٹر جانچیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10291"/>
         <source>Sound cards</source>
         <translation>ساؤنڈ کارڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9089"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10291"/>
         <source>Check the input and output sound cards and the sample rate.</source>
         <translation>ان پٹ اور آؤٹ پٹ ساؤنڈ کارڈز اور سیمپل ریٹ جانچیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10292"/>
         <source>Radio and CAT</source>
         <translation>ریڈیو اور CAT</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9090"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10292"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
         <translation>ریڈیو ماڈل، CAT پورٹ اور PTT طریقہ جانچیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10293"/>
         <source>Bands and frequencies</source>
         <translation>بینڈز اور فریکوئنسیاں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9091"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10293"/>
         <source>Check the working frequencies and the bands you use.</source>
         <translation>ورکنگ فریکوئنسیاں اور اپنے استعمال کے بینڈز جانچیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10294"/>
         <source>Advanced (optional)</source>
         <translation>اعلیٰ (اختیاری)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9092"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10294"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
         <translation>اختیاری: اعلیٰ اختیارات — خاص آپریٹنگ سرگرمیاں، ڈی کوڈنگ اور واٹر فال۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Import your log</source>
         <translation>اپنا لاگ درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9093"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9101"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
         <source>Guided reconfiguration — step %1 of %2</source>
         <translation>رہنمائی کے ساتھ دوبارہ ترتیب — مرحلہ %1 از %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10306"/>
         <source>Open settings…</source>
         <translation>ترتیبات کھولیں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9104"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10306"/>
         <source>Import QSOs…</source>
         <translation>QSOs درآمد کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9105"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10307"/>
         <source>Back</source>
         <translation>پیچھے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9106"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Finish</source>
         <translation>مکمل کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9144"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10346"/>
         <source>Welcome to NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM میں خوش آمدید</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9146"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10348"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9150"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10352"/>
         <source>Import from QLog</source>
         <translation>QLog سے درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9151"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10353"/>
         <source>Import from Log4OM</source>
         <translation>Log4OM سے درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9152"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10354"/>
         <source>Import from ADIF file</source>
         <translation>ADIF فائل سے درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9166"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10368"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9170"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10372"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
         <translation>WSJT-X / JTDX / MSHV سے ترتیبات درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9186"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10388"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9191"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10393"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
         <translation>پھر عمومی ترتیبات مکمل کریں: کال سائن، لوکیٹر، ریڈیو (CAT) اور آڈیو۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9195"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10404"/>
         <source>Open settings</source>
         <translation>ترتیبات کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9196"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10405"/>
         <source>Later</source>
         <translation>بعد میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9262"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10471"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
         <translation>کس نے آپ کو کاپی کیا (WSPRnet) · آخری 2 گھنٹے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9265"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10474"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
         <translation>UTC · Receiver · Locator · SNR · km · Az · Drift</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9274"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10483"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9282"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10491"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
         <translation>  (ابھی کچھ نہیں: فہرست آپ کی پہلی ترسیل کے بعد آتی ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9292"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10501"/>
         <source>WSPR cycle · 2 minutes</source>
         <translation>WSPR سائیکل · 2 منٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9323"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9352"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10532"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10561"/>
         <source>Transmission</source>
         <translation>ترسیل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9375"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10584"/>
         <source>TX frequency</source>
         <translation>TX فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9396"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10605"/>
         <source>Upload spots to WSPRnet</source>
         <translation>WSPRnet پر اسپاٹس اپ لوڈ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9397"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10606"/>
         <source>Prefer type 1 messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9398"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10607"/>
         <source>Hide my own decodes</source>
         <translation>میرے اپنے ڈی کوڈز چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9418"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10627"/>
         <source>UTC times</source>
         <translation>UTC اوقات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9425"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10634"/>
         <source>Band hopping active</source>
         <translation>بینڈ ہاپنگ فعال</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9447"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10656"/>
         <source>Transmit next cycle</source>
         <translation>اگلے سائیکل میں ٹرانسمٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9457"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10666"/>
         <source>level</source>
         <translation>سطح</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9485"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9813"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10694"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11022"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="179"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="307"/>
         <source>new grid</source>
         <translation>نیا گرڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9486"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9814"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13484"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10695"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11023"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14816"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="177"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="305"/>
         <source>new DXCC</source>
         <translation>نیا DXCC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9487"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9818"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10696"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11027"/>
         <source>distance record</source>
         <translation>فاصلے کا ریکارڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9488"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10697"/>
         <source>already received (struck)</source>
         <translation>پہلے ہی موصول (کٹا ہوا)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9499"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10708"/>
         <source>WSPR: who copied you (WSPRnet)</source>
         <translation>WSPR: آپ کو کس نے سنا (WSPRnet)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9578"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10787"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
         <translation>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9589"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10798"/>
         <source>WSPR spots · %1</source>
         <translation>WSPR اسپاٹس · %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10811"/>
         <source>transmitting</source>
         <translation>ترسیل جاری</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9602"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10811"/>
         <source>receiving</source>
         <translation>وصول کر رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10812"/>
         <source>decode at 1:54</source>
         <translation>1:54 پر ڈی کوڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9627"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10836"/>
         <source>next TX planned %1</source>
         <translation>اگلا TX منصوبہ %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9630"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10839"/>
         <source>no transmission (0 %)</source>
         <translation>کوئی ترسیل نہیں (0 %)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9631"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10840"/>
         <source> · never two TX in a row</source>
         <translation> · کبھی دو TX لگاتار نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10857"/>
         <source>type 2</source>
         <translation>قسم 2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10857"/>
         <source>types 1 and 3</source>
         <translation>اقسام 1 اور 3</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9648"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10857"/>
         <source>type 1</source>
         <translation>قسم 1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9660"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10869"/>
         <source>in %1: at the radio %2</source>
         <translation>%1 میں: ریڈیو پر %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10924"/>
         <source>night</source>
         <translation>رات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10924"/>
         <source>dawn</source>
         <translation>فجر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10924"/>
         <source>day</source>
         <translation>دن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9669"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9715"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10924"/>
         <source>dusk</source>
         <translation>شام</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9701"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10910"/>
         <source>%1 in the period: %2</source>
         <translation>مدت میں %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9717"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10926"/>
         <source>now: %1</source>
         <translation>اب: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9743"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10952"/>
         <source>  nobody yet in the last 2 hours</source>
         <translation>  پچھلے 2 گھنٹوں میں ابھی تک کوئی نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9751"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10960"/>
         <source>Receiver</source>
         <translation>ریسیور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9758"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10967"/>
         <source>   farthest today</source>
         <translation>   آج سب سے دور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9774"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10983"/>
         <source>%1 (your TX, %2 dBm)</source>
         <translation>%1 (آپ کا TX، %2 dBm)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9930"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
         <source>Real frequency %1</source>
         <translation>حقیقی فریکوئنسی %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9931"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11140"/>
         <source> (radio %1 + transverter)</source>
         <translation> (ریڈیو %1 + ٹرانسورٹر)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9934"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9936"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11143"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11145"/>
         <source>Transmission outside the band limits</source>
         <translation>بینڈ کی حدود سے باہر ترسیل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9940"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
         <translation>%1 کے لیے حدیں: %2 – %3 («Correct limits» سے درست ہو سکتی ہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9942"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11151"/>
         <source>It is only a warning: you decide.</source>
         <translation>یہ صرف انتباہ ہے: فیصلہ آپ کا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9948"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11157"/>
         <source>Transmit anyway</source>
         <translation>پھر بھی ٹرانسمٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9949"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11158"/>
         <source>Correct limits</source>
         <translation>حدیں درست کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9969"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11178"/>
         <source>TX limits for %1</source>
         <translation>%1 کے لیے TX حدیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11182"/>
         <source>Lower limit (MHz)</source>
         <translation>نچلی حد (MHz)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9975"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11184"/>
         <source>Upper limit (MHz)</source>
         <translation>بالائی حد (MHz)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10077"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11320"/>
         <source>Only new DXCC or grids on the band</source>
         <translation>بینڈ پر صرف نئے DXCC یا گرڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10080"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11323"/>
         <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10099"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10107"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11342"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11350"/>
         <source>Filters: DXCC, grids, continents</source>
         <translation>فلٹرز: DXCC، گرڈز، براعظم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10115"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11358"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="294"/>
         <source>Filters on</source>
         <translation>فلٹرز آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10134"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11382"/>
         <source>Applies to</source>
         <translation>کا اطلاق</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10145"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11393"/>
         <source>decodes</source>
         <translation>ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10146"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11394"/>
         <source>cluster</source>
         <translation>کلسٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10147"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11395"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="151"/>
         <source>Wait and Pounce</source>
         <translation>Wait and Pounce</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10148"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11396"/>
         <source>sound alerts</source>
         <translation>آواز کے الرٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10149"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11397"/>
         <source>only new (band)</source>
         <translation>صرف نیا (بینڈ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10154"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11402"/>
         <source>only for W&amp;&amp;P and CQ: First (everything is shown)</source>
         <translation>صرف W&amp;&amp;P اور CQ کے لیے: First (سب کچھ دکھایا جاتا ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10156"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10165"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11413"/>
         <source>Worked:</source>
         <translation>رابطہ ہوا:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10186"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11434"/>
         <source>Continents</source>
         <translation>براعظم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10206"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
         <source>hide my continent</source>
         <translation>میرا براعظم چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10207"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11455"/>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10230"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10268"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11481"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11519"/>
         <source>show only</source>
         <translation>صرف دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10232"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10266"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11483"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11517"/>
         <source>hide</source>
         <translation>چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11488"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10237"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11488"/>
         <source>e.g. Italy, OH, SP</source>
         <translation>مثلاً Italy, OH, SP</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11489"/>
         <source>Grids</source>
         <translation>گرڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10238"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11489"/>
         <source>e.g. JN*, KN05, JO6*</source>
         <translation>مثلاً JN*, KN05, JO6*</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10247"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11498"/>
         <source>Keywords (callsign or words of the message)</source>
         <translation>کلیدی الفاظ (کال سائن یا پیغام کے الفاظ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10258"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11509"/>
         <source>words separated by commas, e.g. TEST, /QRP</source>
         <translation>الفاظ کوما سے الگ، مثلاً TEST, /QRP</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10267"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11518"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10269"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11520"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10270"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11521"/>
         <source>always pass</source>
         <translation>ہمیشہ پاس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11522"/>
         <source>Always pass messages with the following keywords:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10272"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11523"/>
         <source>look only at the callsign of the calling station</source>
         <translation>صرف بلانے والے اسٹیشن کا کال سائن دیکھیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10274"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11525"/>
         <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11554"/>
         <source>Worked and ignored stations</source>
         <translation>رابطہ شدہ اور نظرانداز اسٹیشنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10353"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11560"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11604"/>
         <source>Hide</source>
         <translation>چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10309"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11560"/>
         <source>not on LoTW</source>
         <translation>LoTW پر نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10311"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10354"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11562"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11605"/>
         <source>Highlight</source>
         <translation>نمایاں کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10312"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11563"/>
         <source>whitelist</source>
         <translation>وائٹ لسٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11564"/>
         <source>worked before</source>
         <translation>پہلے رابطہ ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11564"/>
         <source>worked today</source>
         <translation>آج رابطہ ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10313"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11564"/>
         <source>ignore list</source>
         <translation>نظرانداز فہرست</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10324"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11575"/>
         <source>Hide messages</source>
         <translation>پیغامات چھپائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10325"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11576"/>
         <source>free text</source>
         <translation>آزاد متن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10326"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11577"/>
         <source>contest</source>
         <translation>کنٹیسٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10327"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11578"/>
         <source>telemetry</source>
         <translation>ٹیلی میٹری</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10331"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11582"/>
         <source>worked today also counts for yesterday (UTC)</source>
         <translation>آج کا رابطہ کل (UTC) کے لیے بھی شمار ہوتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10333"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
         <source>Hide, ignore and highlight «worked today» use the stations worked today and yesterday (UTC)</source>
         <translation>چھپائیں، نظرانداز اور نمایاں کریں «آج رابطہ شدہ» آج اور کل (UTC) کے رابطہ شدہ اسٹیشنز استعمال کرتے ہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10340"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11591"/>
         <source>Territories</source>
         <translation>علاقے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10362"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11613"/>
         <source>Territory %1</source>
         <translation>علاقہ %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10366"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11617"/>
         <source>Country name (or part of it) as in the DXCC list, e.g. Italy</source>
         <translation>DXCC فہرست کے مطابق ملک کا نام (یا اس کا حصہ)، مثلاً Italy</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10375"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11626"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10547"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
         <source>DX cluster…</source>
         <translation>DX کلسٹر…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10550"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11801"/>
         <source>DX cluster settings…</source>
         <translation>DX کلسٹر سیٹنگز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10556"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11807"/>
         <source>Spot to DX cluster…</source>
         <translation>DX کلسٹر پر اسپاٹ کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10562"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Spot to DXSummit…</source>
         <translation>DXSummit پر اسپاٹ کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10605"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11856"/>
         <source>DX cluster</source>
         <translation>DX کلسٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10609"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11860"/>
         <source>DX cluster (separate window)</source>
         <translation>DX کلسٹر (الگ ونڈو)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10617"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>منقطع</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10626"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11877"/>
         <source>Bands</source>
         <translation>بینڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10646"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13851"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11897"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15187"/>
         <source>Modes</source>
         <translation>موڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10649"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11900"/>
         <source>only new grids/DXCC</source>
         <translation>صرف نئے گرڈز/DXCC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10657"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11908"/>
         <source>Comment</source>
         <translation>تبصرہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10683"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11934"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
         <translation>کلک = QSY اور DX کال · ڈبل کلک = QSY اور کال · قطاروں کے رنگ ڈی کوڈز جیسے (JTDX)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10687"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11938"/>
         <source>Manual spot…</source>
         <translation>دستی اسپاٹ…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10688"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11939"/>
         <source>Cluster command…</source>
         <translation>کلسٹر کمانڈ…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11941"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11951"/>
         <source>Disconnect</source>
         <translation>منقطع کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10690"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10700"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11941"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11951"/>
         <source>Connect</source>
         <translation>جوڑیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10691"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13816"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11942"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15152"/>
         <source>Close</source>
         <translation>بند کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11970"/>
         <source>Cluster command</source>
         <translation>کلسٹر کمانڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10719"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11970"/>
         <source>Command (e.g. sh/dx 20):</source>
         <translation>کمانڈ (مثلاً sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10782"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10784"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
         <source>DX cluster: settings</source>
         <translation>DX کلسٹر: ترتیبات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10795"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
         <source>host:port, e.g. dxspider.example:7300</source>
         <translation>host:port، مثلاً dxspider.example:7300</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10796"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
         <source>Add server…</source>
         <translation>سرور شامل کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
         <source>Add server</source>
         <translation>سرور شامل کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10799"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10836"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
         <source>host:port</source>
         <translation>ہوسٹ:پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10802"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14213"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10813"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
         <translation>صرف سسٹم کی چین میں محفوظ، ترتیبات کی فائل میں کبھی نہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10814"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
         <source>in the system keychain</source>
         <translation>سسٹم کی چین میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10818"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
         <source>this session only (not saved)</source>
         <translation>صرف اس سیشن کے لیے (محفوظ نہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10821"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14217"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>پاس ورڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10826"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
         <source>Startup commands</source>
         <translation>آغاز کی کمانڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10829"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
         <source>automatic reconnection</source>
         <translation>خودکار دوبارہ کنکشن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10833"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
         <source>backup server if the first does not answer</source>
         <translation>پہلا جواب نہ دے تو بیک اپ سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10841"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit اسپاٹنگ فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10843"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10850"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
         <source>Test connection</source>
         <translation>کنکشن ٹیسٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10862"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
         <source>testing…</source>
         <translation>ٹیسٹ جاری…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 جوابات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10866"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✗ %1: %2</source>
         <translation>✗ %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
         <source>Spot to DXSummit</source>
         <translation>DXSummit کو اسپاٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10928"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
         <source>Spot to DX cluster</source>
         <translation>DX کلسٹر کو اسپاٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10946"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
         <translation>سگنل شامل کریں (%1 dB)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
         <source>dxsummit.fi · as %1</source>
         <translation>dxsummit.fi · بطور %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10955"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10956"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11116"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12243"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12403"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12426"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12446"/>
         <source>not set</source>
         <translation>سیٹ نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10956"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12243"/>
         <source>Cluster: %1 · as %2</source>
         <translation>کلسٹر: %1 · بطور %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10971"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12258"/>
         <source>Send spot</source>
         <translation>اسپاٹ بھیجیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10978"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12265"/>
         <source>Spot text preview: %1</source>
         <translation>اسپاٹ متن کا پیش منظر: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12273"/>
         <source>Set your callsign in Settings › General</source>
         <translation>اپنا کال سائن Settings › General میں سیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10992"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12279"/>
         <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
         <translation>کلسٹر Accessories › Chat &amp; Cluster › DX cluster settings… میں منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10993"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12280"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
         <translation>ابھی جڑا نہیں: لاگ ان کے بعد جڑ کر اسپاٹ بھیجتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12297"/>
         <source>DXSummit: spot sent</source>
         <translation>DXSummit: اسپاٹ بھیج دیا گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11010"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11019"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12297"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12306"/>
         <source>DXSummit: spot not sent (%1)</source>
         <translation>DXSummit: اسپاٹ نہیں بھیجا گیا (%1)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11041"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12328"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
         <translation>MSHV-IC8TEM فولڈر (جس میں settings/ms_settings ہو)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11254"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12336"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12541"/>
         <source>Import from MSHV-IC8TEM</source>
         <translation>MSHV-IC8TEM سے درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11049"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12336"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
         <translation>%1 میں MSHV-IC8TEM کی ترتیبات نہیں (settings/ms_settings نہیں ملا)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12360"/>
         <source>valid callsign: importable</source>
         <translation>درست کال سائن: درآمد کے قابل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11073"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12360"/>
         <source>callsign not valid or empty</source>
         <translation>کال سائن غلط یا خالی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>valid locator: importable</source>
         <translation>درست لوکیٹر: درآمد کے قابل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11082"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>locator not valid or empty</source>
         <translation>لوکیٹر غلط یا خالی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12378"/>
         <source>check the model in Settings › Radio before OK</source>
         <translation>OK سے پہلے Settings › Radio میں ماڈل جانچیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11091"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12378"/>
         <source>no radio in MSHV-IC8TEM</source>
         <translation>MSHV-IC8TEM میں کوئی ریڈیو نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11101"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12388"/>
         <source>CAT port</source>
         <translation>CAT پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11106"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12393"/>
         <source>%1 present: importable</source>
         <translation>%1 موجود: درآمد کے قابل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11107"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12394"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
         <translation>%1 اس کمپیوٹر پر نہیں ملا: بعد میں جوڑیں تو ہی درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11113"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12400"/>
         <source>PTT</source>
         <translation>PTT</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11116"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12403"/>
         <source>PTT method: importable</source>
         <translation>PTT طریقہ: درآمد کے قابل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12414"/>
         <source>sound card present: importable</source>
         <translation>ساؤنڈ کارڈ موجود: درآمد کے قابل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11127"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12414"/>
         <source>sound card not found with this name</source>
         <translation>اس نام کا ساؤنڈ کارڈ نہیں ملا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11131"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12418"/>
         <source>Sound card input</source>
         <translation>ساؤنڈ کارڈ ان پٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11132"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12419"/>
         <source>Sound card output</source>
         <translation>ساؤنڈ کارڈ آؤٹ پٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11136"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12423"/>
         <source>FT8 decode depth</source>
         <translation>FT8 ڈی کوڈ کی گہرائی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11139"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12426"/>
         <source>importable</source>
         <translation>درآمد کے قابل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12434"/>
         <source>Transverter offsets</source>
         <translation>ٹرانسورٹر آفسیٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12434"/>
         <source>none</source>
         <translation>کوئی نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11147"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12434"/>
         <source>Settings › Frequencies › Station information</source>
         <translation>Settings › Frequencies › Station information</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12436"/>
         <source>nothing to import</source>
         <translation>درآمد کرنے کو کچھ نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11149"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12436"/>
         <source>to be entered by hand (with the TX offset column)</source>
         <translation>ہاتھ سے درج کرنا ہے (TX آفسیٹ کالم کے ساتھ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11154"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12441"/>
         <source>Network rig server port</source>
         <translation>نیٹ ورک رِگ سرور پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11159"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12446"/>
         <source>importable (rigctld server, Tools)</source>
         <translation>درآمد کے قابل (rigctld سرور، Tools)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11167"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11170"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12454"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12457"/>
         <source>Import from MSHV-IC8TEM item by item</source>
         <translation>MSHV-IC8TEM سے ایک ایک کر کے درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11193"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12480"/>
         <source>Import</source>
         <translation>درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11194"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12481"/>
         <source>Skip</source>
         <translation>چھوڑیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11195"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12482"/>
         <source>Import all the safe ones</source>
         <translation>تمام محفوظ والے درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11206"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12493"/>
         <source>Item %1 of %2</source>
         <translation>آئٹم %1 از %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11255"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12542"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11293"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12587"/>
         <source>Aircraft scatter (ADS-B windows to the DX)</source>
         <translation>ہوائی جہاز اسکیٹر (DX کے لیے ADS-B ونڈوز)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11298"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11307"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
         <translation>ہوائی جہاز اسکیٹر: DX کو ونڈوز بھیجیں (KST)…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11310"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12604"/>
         <source>Aircraft scatter options…</source>
         <translation>ہوائی جہاز اسکیٹر آپشنز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11314"/>
         <source>FT8 Activity (Wednesday)</source>
-        <translation>FT8 ایکٹیویٹی (بدھ)</translation>
+        <translation type="vanished">FT8 ایکٹیویٹی (بدھ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9964"/>
         <source>FT8 Activity on</source>
         <translation>FT8 سرگرمی آن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11324"/>
         <source>FT8 Activity off</source>
-        <translation>FT8 سرگرمی آف</translation>
+        <translation type="vanished">FT8 سرگرمی آف</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11326"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12609"/>
         <source>FT8 Activity options…</source>
         <translation>FT8 ایکٹیویٹی آپشنز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11350"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9972"/>
         <source>FT8 Activity is a Wednesday event</source>
         <translation>FT8 سرگرمی بدھ کا ایونٹ ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11351"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11402"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12666"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12668"/>
         <source>Aircraft source not available</source>
         <translation>طیارے کا ماخذ دستیاب نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11407"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
         <translation>airplanes.live نے 2 منٹ سے جواب نہیں دیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11408"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11415"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12679"/>
         <source>Enter OpenSky credentials</source>
         <translation>OpenSky کی اسناد درج کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11423"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12687"/>
         <source>OpenSky credentials</source>
         <translation>OpenSky کی اسناد</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11428"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12692"/>
         <source>Client ID</source>
         <translation>کلائنٹ ID</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11430"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12694"/>
         <source>Client secret</source>
         <translation>کلائنٹ سیکرٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11432"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12696"/>
         <source>Saved only in the system keychain.</source>
         <translation>صرف سسٹم کی چین میں محفوظ۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11433"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12697"/>
         <source>No system keychain: used for this session only.</source>
         <translation>سسٹم کی چین نہیں: صرف اس سیشن کے لیے استعمال۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11579"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11581"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12844"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12846"/>
         <source>Aircraft scatter: window coming</source>
         <translation>طیارہ اسکیٹر: ونڈو آ رہی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12849"/>
         <source>large</source>
         <translation>بڑا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12849"/>
         <source>small</source>
         <translation>چھوٹا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11584"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12849"/>
         <source>medium</source>
         <translation>درمیانہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11586"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12851"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
         <translation>%1 s میں · %2 (%3، %4) · FL%5 (~%6 m)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11595"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12860"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
         <translation>مشترکہ حجم عبور کرتا ہے %1 – %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11597"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12862"/>
         <source>Start %1 duration ~%2 s</source>
         <translation>آغاز %1 دورانیہ ~%2 s</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11598"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12863"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
         <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11600"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12865"/>
         <source>Rotator %1° el %2°</source>
         <translation>روٹیٹر %1° el %2°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11602"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12867"/>
         <source>Point the rotator</source>
         <translation>روٹیٹر کو گھمائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11603"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12868"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
         <translation>اینٹینا کو طیارے کی طرف موڑیں (ازیمتھ اور ایلیویشن)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11608"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12873"/>
         <source>Rotator: az %1° el %2°</source>
         <translation>روٹیٹر: az %1° el %2°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11611"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12876"/>
         <source>Quiet 10 min</source>
         <translation>10 منٹ خاموش</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11638"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12903"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11643"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11646"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12908"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12911"/>
         <source>Aircraft scatter: send windows to the DX</source>
         <translation>طیارہ اسکیٹر: ونڈوز DX کو بھیجیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11649"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12914"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
         <translation>ON4KST کے لیے پیغام، چیٹ 144 MHz:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11653"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
         <source>include the frequency and the period</source>
         <translation>فریکوئنسی اور مدت شامل کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11664"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12929"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
         <translation>«Send» پیغام کاپی کرتا ہے: اسے KST چیٹ میں پیسٹ کریں (Ctrl+V)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11669"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12934"/>
         <source>Send</source>
         <translation>بھیجیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11670"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12935"/>
         <source>Edit</source>
         <translation>ترمیم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11810"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13075"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13078"/>
         <source>Resources (RAM and CPU)</source>
         <translation>وسائل (RAM اور CPU)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13084"/>
         <source>Process</source>
         <translation>پروسیس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13084"/>
         <source>RAM in use</source>
         <translation>RAM استعمال میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13084"/>
         <source>RAM % of PC</source>
         <translation>RAM % از PC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11819"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13084"/>
         <source>Committed</source>
         <translation>محفوظ شدہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13085"/>
         <source>CPU now (1 core)</source>
         <translation>CPU اب (1 کور)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13085"/>
         <source>CPU % of PC</source>
         <translation>CPU % از PC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13085"/>
         <source>CPU total</source>
         <translation>CPU کل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11820"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13085"/>
         <source>Threads</source>
         <translation>تھریڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11826"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13091"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11872"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13137"/>
         <source>Total</source>
         <translation>کل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13359"/>
         <source>SDR receive source</source>
         <translation>SDR وصولی کا ماخذ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12071"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13361"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
         <translation>ساؤنڈ کارڈ کی بجائے SDR سے وصول کریں (TX ریڈیو پر رہتا ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12075"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13365"/>
         <source>I/Q WAV file (I left, Q right)</source>
         <translation>I/Q WAV فائل (I بائیں، Q دائیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13366"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
         <translation>ExtIO DLL، صرف 64-bit (HDSDR کے زیادہ تر ExtIO 32-bit ہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12077"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
         <translation>IC-7610 براہ راست، [USB 2] I/Q پورٹ (Icom پیکیج سے FTDI D3XX ڈرائیور)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12078"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
         <translation>اسٹیریو ساؤنڈ کارڈ سے I/Q (FUNcube، Softrock، FiFi-SDR؛ ساؤنڈ کارڈ کا نام File یا DLL میں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12079"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13369"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
         <translation>SDRplay RSP (SDRplay API 3.x)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12080"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13370"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
         <translation>TCI I/Q (ExpertSDR، SunSDR؛ پتہ File یا DLL میں، مثلاً localhost:40001)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12081"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13371"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12083"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13373"/>
         <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12086"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13376"/>
         <source>Source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12088"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13378"/>
         <source>Browse…</source>
         <translation>براؤز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12092"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13382"/>
         <source>File or DLL</source>
         <translation>فائل یا DLL</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13384"/>
         <source>SDR source</source>
         <translation>SDR ماخذ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13385"/>
         <source>WAV (*.wav)</source>
         <translation>WAV (*.wav)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13385"/>
         <source>DLL (*.dll)</source>
         <translation>DLL (*.dll)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12103"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13393"/>
         <source>Center frequency (IF)</source>
         <translation>مرکزی فریکوئنسی (IF)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13397"/>
         <source>Sample rate (S/s)</source>
         <translation>سیمپل ریٹ (S/s)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12113"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13403"/>
         <source>Transverter offset (RF − IF)</source>
         <translation>ٹرانسورٹر آفسیٹ (RF − IF)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12118"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13408"/>
         <source>Audio gain</source>
         <translation>آڈیو گین</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12129"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13425"/>
         <source>LNA state</source>
         <translation>LNA کی حالت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12131"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13427"/>
         <source>gain reduction</source>
         <translation>گین میں کمی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12135"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13431"/>
         <source>SDRplay RSP</source>
         <translation>SDRplay RSP</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12136"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13432"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
         <translation>دوسرا چینل (دوہری سماعت؛ ریڈیو بطور مرکزی ریسیور کے ساتھ بھی)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12151"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13447"/>
         <source>Dual listening</source>
         <translation>دوہری سماعت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12152"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12292"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
         <source>MS display, second channel: %1 MHz %2</source>
         <translation>MS ڈسپلے، دوسرا چینل: %1 MHz %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12334"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13641"/>
         <source>Dual listening available</source>
         <translation>دوہری سماعت دستیاب</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12336"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13643"/>
         <source>🎧 Dual listening available</source>
         <translation>🎧 دوہری سماعت دستیاب</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12339"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13646"/>
         <source>I/Q file</source>
         <translation>I/Q فائل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12342"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13649"/>
         <source>the radio</source>
         <translation>ریڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12343"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13650"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
         <translation>پروفائل &lt;b&gt;%1&lt;/b&gt; استعمال کرتا ہے اور ریڈیو &lt;b&gt;%2&lt;/b&gt; بھی موجود ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12344"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13651"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
         <translation>کیا آپ دونوں ماخذ ایک ساتھ ڈی کوڈ کرنا چاہتے ہیں؟ ڈی کوڈز ضم ہو کر S، R یا S+R دکھاتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12347"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13654"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
         <translation>CPU لوڈ تقریباً دگنا (Raspberry Pi: Q65 Deep میں مشورہ نہیں)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12351"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13658"/>
         <source>Enable dual listening</source>
         <translation>دوہری سماعت فعال کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12352"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13659"/>
         <source>One source only</source>
         <translation>صرف ایک ماخذ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13766"/>
         <source>HF wide listening</source>
         <translation>HF وسیع سماعت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12459"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13766"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
         <translation>پہلے SDR منتخب کریں: File › SDR receive source۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12562"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13887"/>
         <source>%1 decodes (%2 shown)</source>
         <translation>%1 ڈی کوڈز (%2 دکھائے گئے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12565"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13890"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
         <translation>%1 · اوسط DT %4 s
 پہنچایا %2 s (اوسط %3 s)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12607"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13932"/>
         <source>avg DT</source>
         <translation>اوسط DT</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12608"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13933"/>
         <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12609"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13934"/>
         <source>not measured</source>
         <translation>ناپا نہیں گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12611"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13936"/>
         <source>not enough decodes</source>
         <translation>کافی ڈی کوڈز نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12613"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13938"/>
         <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12619"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13944"/>
         <source>⚠ Clock ahead %1 s (%2)</source>
         <translation>⚠ گھڑی آگے %1 s (%2)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12620"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13945"/>
         <source>⚠ Clock behind %1 s (%2)</source>
         <translation>⚠ گھڑی پیچھے %1 s (%2)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12621"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13946"/>
         <source>Correct %1 s</source>
         <translation>درست %1 s</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12622"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13947"/>
         <source>NBMODES uses PC time %1 s from now on</source>
         <translation>NBMODES اب سے PC کا وقت %1 s استعمال کرتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12632"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13957"/>
         <source>⏱ corrected %1 s</source>
         <translation>⏱ درست کیا %1 s</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12663"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13988"/>
         <source>Clock correction %1 s: NBMODES now uses PC time %2 s</source>
         <translation>گھڑی کی تصحیح %1 s: NBMODES اب PC وقت %2 s استعمال کرتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12664"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13989"/>
         <source>Clock correction removed: NBMODES uses the PC time as it is</source>
         <translation>گھڑی کی تصحیح ہٹا دی گئی: NBMODES PC کا وقت جوں کا توں استعمال کرتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12675"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14000"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
         <translation>QSO %1 · Mult %2 · اسکور %3</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14005"/>
         <source>Multipliers: —</source>
         <translation>ملٹی پلائرز: —</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12680"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14005"/>
         <source>Multipliers: %1</source>
         <translation>ملٹی پلائرز: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12696"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14021"/>
         <source>Removed from the Wanted list: %1</source>
         <translation>مطلوب فہرست سے ہٹایا گیا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12728"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14053"/>
         <source>Filters off: every station shows</source>
         <translation>فلٹرز آف: ہر اسٹیشن دکھائی دیتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12757"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14082"/>
         <source>FT8 Activity options</source>
         <translation>FT8 سرگرمی کے اختیارات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12759"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12767"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
         <source>Day</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12772"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14097"/>
         <source>Start (UTC)</source>
         <translation>آغاز (UTC)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12773"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14098"/>
         <source>End (UTC)</source>
         <translation>اختتام (UTC)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12774"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14099"/>
         <source>Recommended: Wednesday 17:00–21:00 UTC</source>
         <translation>تجویز: بدھ 17:00–21:00 UTC</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12781"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14106"/>
         <source>Stop FT8 Activity by itself at the end time</source>
         <translation>FT8 سرگرمی کو اختتامی وقت پر خود روکیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12784"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12826"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14163"/>
         <source>FT8 Activity ended (%1–%2 UTC). Session: QSO %3 · Mult %4 · Score %5.</source>
         <translation>FT8 Activity ختم (%1–%2 UTC)۔ سیشن: QSO %3 · Mult %4 · اسکور %5۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12846"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14177"/>
         <source>FT8 Activity ended</source>
         <translation>FT8 سرگرمی ختم ہوئی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12847"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14178"/>
         <source>Do you want the ADIF extract of the log to send?</source>
         <translation>کیا آپ بھیجنے کے لیے لاگ کا ADIF اقتباس چاہتے ہیں؟</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12885"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>لاگ میں FT8 Activity کی شام کے کوئی QSOs نہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12894"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14225"/>
         <source>Save the ADIF extract to send (%1 QSO)</source>
         <translation>بھیجنے کے لیے ADIF اقتباس محفوظ کریں (%1 QSO)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12895"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14226"/>
         <source>ADIF files (*.adi *.adif)</source>
         <translation>ADIF فائلیں (*.adi *.adif)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12901"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14232"/>
         <source>Cannot write &quot;%1&quot;</source>
-        <translation>"%1" لکھا نہیں جا سکتا</translation>
+        <translation>&quot;%1&quot; لکھا نہیں جا سکتا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12916"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14247"/>
         <source>Aircraft scatter options</source>
         <translation>طیارہ اسکیٹر کے اختیارات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12933"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14264"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
         <translation>افق سے نیچے کو مسترد کریں (پروفائل، یا نہ ہو تو ≤ 0°)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12936"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14267"/>
         <source>no limit</source>
         <translation>کوئی حد نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12941"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14272"/>
         <source>Optimal arrival angle (best scatter)</source>
         <translation>بہترین آمد کا زاویہ (بہترین اسکیٹر)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12942"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14273"/>
         <source>Discard if arrival angle &gt;</source>
         <translation>آمد کا زاویہ اس سے زیادہ ہو تو مسترد &gt;</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12943"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14274"/>
         <source>Horizon mask</source>
         <translation>افق ماسک</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12944"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14275"/>
         <source>Maximum aircraft altitude</source>
         <translation>طیارے کی زیادہ سے زیادہ بلندی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12945"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14276"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
         <translation>Fresnel راہداری (IC8TEM–DX محور سے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12946"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14277"/>
         <source>Window lead time</source>
         <translation>ونڈو کا پیشگی وقت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12952"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14283"/>
         <source>rotctld (Hamlib, TCP)</source>
         <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12953"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14284"/>
         <source>PstRotator (UDP)</source>
         <translation>PstRotator (UDP)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12959"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14290"/>
         <source>Test (bearing to DX)</source>
         <translation>ٹیسٹ (DX کی سمت)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12960"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14291"/>
         <source>Protocol</source>
         <translation>پروٹوکول</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12962"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14293"/>
         <source>Host</source>
         <translation>ہوسٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12963"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14294"/>
         <source>Port</source>
         <translation>پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12965"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14296"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12969"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14300"/>
         <source>Rotator</source>
         <translation>روٹیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12979"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14310"/>
         <source>Rotator test: az %1°</source>
         <translation>روٹیٹر ٹیسٹ: az %1°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14392"/>
         <source>Where is jtdx.exe?</source>
         <translation>jtdx.exe کہاں ہے؟</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13061"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14392"/>
         <source>JTDX (jtdx.exe jtdx)</source>
         <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14398"/>
         <source>JTDX in parallel</source>
         <translation>JTDX بیک وقت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13067"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14398"/>
         <source>JTDX could not be started: %1</source>
         <translation>JTDX شروع نہیں ہو سکا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14435"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14452"/>
         <source>MSHV in parallel</source>
         <translation>MSHV بیک وقت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13104"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14435"/>
         <source>Which MSHV?</source>
         <translation>کون سا MSHV؟</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14445"/>
         <source>Where is MSHV?</source>
         <translation>MSHV کہاں ہے؟</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13114"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14445"/>
         <source>MSHV (MSHV*.exe)</source>
         <translation>MSHV (MSHV*.exe)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13121"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14452"/>
         <source>MSHV could not be started: %1</source>
         <translation>MSHV شروع نہیں ہو سکا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13247"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14578"/>
         <source>no operator activity for %1 min</source>
         <translation>%1 منٹ سے آپریٹر کی کوئی سرگرمی نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13253"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14584"/>
         <source>%1 QSOs reached</source>
         <translation>%1 QSOs مکمل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13476"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14808"/>
         <source>Hunt active</source>
         <translation>Hunt فعال</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13480"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14812"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation>ہدف &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (قطار %2 از %3)</translation>
+        <translation>ہدف &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (قطار %2 از %3)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13481"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14813"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation>ہدف &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (%2)</translation>
+        <translation>ہدف &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13485"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14817"/>
         <source>new grid/band</source>
         <translation>نیا گرڈ/بینڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13486"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14818"/>
         <source>farthest</source>
         <translation>سب سے دور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13487"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14819"/>
+        <source>everyone who calls me</source>
+        <translation>مجھے کال کرنے والے سب</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14820"/>
         <source>who calls me</source>
         <translation>مجھے کون بلاتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14821"/>
         <source>next criterion: %1 on %2</source>
         <translation>اگلا معیار: %1 پر %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13488"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14821"/>
         <source>priority queue only</source>
         <translation>صرف ترجیحی قطار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13489"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14822"/>
         <source>QSOs in this session %1 / %2</source>
         <translation>اس سیشن میں QSOs %1 / %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13490"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14823"/>
         <source>Auto CQ %1/%2</source>
         <translation>خودکار CQ %1/%2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13491"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14824"/>
         <source>listening: %1 cycles</source>
         <translation>سن رہا ہے: %1 سائیکل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13492"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14825"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
         <translation>اگر آپ %1 منٹ کچھ نہ دبائیں تو خود رک جاتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13510"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13511"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14844"/>
         <source>—</source>
         <translation>—</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13514"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14847"/>
         <source>%1 · SWR %2</source>
         <translation>%1 · SWR %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13531"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14864"/>
         <source>period %1/%2 s</source>
         <translation>مدت %1/%2 s</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13557"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14890"/>
         <source>Automatic updates…</source>
         <translation>خودکار اپ ڈیٹس…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13586"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14922"/>
         <source>Automatic updates</source>
         <translation>خودکار اپ ڈیٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13588"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14924"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
         <translation>خود اپ ڈیٹ اور ری اسٹارٹ (صرف جب ٹرانسمٹ نہ ہو اور Enable Tx آف ہو)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13595"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14931"/>
         <source>Development builds only (releases tagged -dev)</source>
         <translation>صرف ڈیولپمنٹ بلڈز (ریلیزز ٹیگ -dev)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13598"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14934"/>
         <source>Test versions (drafts, need the token)</source>
         <translation>ٹیسٹ ورژنز (مسودے، ٹوکن چاہیے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14935"/>
         <source>Public versions only</source>
         <translation>صرف عوامی ورژنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13602"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14938"/>
         <source>Versions:</source>
         <translation>ورژنز:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13606"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14942"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
         <translation>سسٹم کی چین میں محفوظ (بدلنے کے لیے نیا لکھیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13607"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14943"/>
         <source>github_pat_…</source>
         <translation>github_pat_…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13608"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14944"/>
         <source>GitHub token:</source>
         <translation>GitHub ٹوکن:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13610"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14946"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13619"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14955"/>
         <source>Installed version: %1
 %2</source>
         <translation>نصب شدہ ورژن: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13625"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14961"/>
         <source>Check now</source>
         <translation>ابھی چیک کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14968"/>
         <source>GitHub token</source>
         <translation>GitHub ٹوکن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13632"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14968"/>
         <source>The system keychain is not available: the token was not saved.</source>
         <translation>سسٹم کی چین دستیاب نہیں: ٹوکن محفوظ نہیں ہوا۔</translation>
     </message>
     <message numerus="yes">
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13703"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15039"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -15557,315 +15585,315 @@ At the end time (or when you close the program) you are asked whether you want t
         </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15043"/>
         <source>today</source>
         <translation>آج</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13707"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15043"/>
         <source>yesterday</source>
         <translation>کل (گزشتہ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13709"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15045"/>
         <source>GFS: %1Z run of %2</source>
         <translation>GFS: %1Z رن از %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13717"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13720"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15053"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15056"/>
         <source>LIVETROPOVHF data found</source>
         <translation>LIVETROPOVHF ڈیٹا ملا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13722"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15058"/>
         <source>permission</source>
         <translation>اجازت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13732"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15068"/>
         <source>In %1 there are:</source>
         <translation>%1 میں ہیں:</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13738"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15074"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
         <translation>کیا میں انہیں طیارہ اسکیٹر کے لیے پڑھ سکتا ہوں؟ &lt;b&gt;صرف پڑھنا&lt;/b&gt;، کچھ نہیں بدلتا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13743"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15079"/>
         <source>Yes, read</source>
         <translation>ہاں، پڑھیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13744"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15080"/>
         <source>Choose folder</source>
         <translation>فولڈر منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13745"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15081"/>
         <source>No, I download</source>
         <translation>نہیں، میں ڈاؤن لوڈ کرتا ہوں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13746"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15082"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13757"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15093"/>
         <source>LIVETROPOVHF Dati folder</source>
         <translation>LIVETROPOVHF Dati فولڈر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13762"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15098"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
         <translation>اس فولڈر میں COP30 ٹائلز یا GFS کیش نہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13793"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13796"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15129"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15132"/>
         <source>SDRangel: start failed</source>
         <translation>SDRangel: آغاز ناکام</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13798"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15134"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
         <translation>SDR ماخذ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13809"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15145"/>
         <source>Log: %1</source>
         <translation>لاگ: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13814"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15150"/>
         <source>Run the script again</source>
         <translation>اسکرپٹ دوبارہ چلائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13815"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15151"/>
         <source>Open log</source>
         <translation>لاگ کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13838"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13841"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15174"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15177"/>
         <source>Mode and band buttons</source>
         <translation>موڈ اور بینڈ کے بٹن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13844"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15180"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
         <source>Bands HF</source>
         <translation>HF بینڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13894"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
         <source>Bands VHF / UHF</source>
         <translation>VHF / UHF بینڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13912"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15248"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13914"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15250"/>
         <source>Apply</source>
         <translation>لاگو کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13989"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15325"/>
         <source>KST chat…</source>
         <translation>KST چیٹ…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13992"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15328"/>
         <source>KST chat settings…</source>
         <translation>KST چیٹ سیٹنگز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14115"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15454"/>
         <source>KST chat</source>
         <translation>KST چیٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14116"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14128"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14173"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14191"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15512"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15530"/>
         <source>connecting…</source>
         <translation>جڑ رہا ہے…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14178"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15517"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
         <translation>روٹیٹر: Tools › Rotator (rotctld)… میں سیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14180"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15519"/>
         <source>Rotator: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>روٹیٹر: az %1°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14201"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15540"/>
         <source>KST chat settings</source>
         <translation>KST چیٹ کی ترتیبات</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14207"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15546"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
         <translation>50 MHz سے اوپر استعمال ہونے والا کمرہ۔ 160 اور 80 m پر چیٹ خود Low Band کمرے میں جاتی ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15551"/>
         <source>saved in the system keychain</source>
         <translation>سسٹم کی چین میں محفوظ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14212"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15551"/>
         <source>for this session only</source>
         <translation>صرف اس سیشن کے لیے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14214"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15554"/>
         <source>Chat group</source>
         <translation>چیٹ گروپ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14215"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15555"/>
         <source>Users command</source>
         <translation>صارف کمانڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15556"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14249"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15591"/>
         <source>EME window…</source>
         <translation>EME ونڈو…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14252"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15594"/>
         <source>Open EME chat (emechat.com)</source>
         <translation>EME چیٹ کھولیں (emechat.com)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14255"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15597"/>
         <source>EME noise temperatures…</source>
         <translation>EME نوائز ٹمپریچرز…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14261"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15603"/>
         <source>Repair Edge / WebView2…</source>
         <translation>Edge / WebView2 کی مرمت کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14262"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15604"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14327"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14338"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14344"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15669"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15680"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15686"/>
         <source>Repair Edge / WebView2</source>
         <translation>Edge / WebView2 کی مرمت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14328"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15670"/>
         <source>Could not write the repair script to the temporary folder.</source>
         <translation>مرمتی اسکرپٹ عارضی فولڈر میں لکھی نہیں جا سکی۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14339"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15681"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14341"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15683"/>
         <source>Could not start the repair (PowerShell not available).</source>
         <translation>مرمت شروع نہیں ہو سکی (PowerShell دستیاب نہیں)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14345"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15687"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
         <translation>یہ مرمت Windows کے لیے ہے (Microsoft Edge / WebView2)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14359"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15701"/>
         <source>EME system noise temperature</source>
         <translation>EME سسٹم کے شور کا درجہ حرارت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14361"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15703"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14458"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
         <source>EME is for 50 MHz and up.</source>
         <translation>EME صرف 50 MHz اور اس سے اوپر کے لیے ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14465"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15807"/>
         <source>EME – common Moon window</source>
         <translation>EME – چاند کی مشترکہ ونڈو</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14469"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15811"/>
         <source>Moon window and degradation on the stations seen on the band</source>
         <translation>بینڈ پر دیکھے گئے اسٹیشنز کے لیے چاند کی ونڈو اور خرابی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Loc</source>
         <translation>Loc</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Az°</source>
         <translation>Az°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>El°</source>
         <translation>El°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>DX El°</source>
         <translation>DX El°</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14477"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Moon</source>
         <translation>چاند</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14489"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15831"/>
         <source>Open EME chat (Edge)</source>
         <translation>EME چیٹ کھولیں (Edge)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14491"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15833"/>
         <source>Refresh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14547"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15889"/>
         <source>both stations see the Moon now</source>
         <translation>دونوں اسٹیشن اب چاند دیکھتے ہیں</translation>
     </message>
@@ -15942,107 +15970,107 @@ Claude کو فائل بھیجیں:
         <translation>لاگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="170"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="171"/>
         <source>Lists and databases</source>
         <translation>فہرستیں اور ڈیٹا بیس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="176"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="177"/>
         <source>Verbose log</source>
         <translation>تفصیلی لاگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="180"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="181"/>
         <source>Keep in the current file</source>
         <translation>موجودہ فائل میں رکھیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="184"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="185"/>
         <source>1 day (older lines are archived)</source>
         <translation>1 دن (پرانی لائنیں آرکائیو ہوتی ہیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="195"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="196"/>
         <source>Keep in the archive</source>
         <translation>آرکائیو میں رکھیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="210"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="211"/>
         <source>Radio CAT in detail (larger log)</source>
         <translation>ریڈیو CAT تفصیل سے (بڑی لاگ)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="213"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="214"/>
         <source>Writes every CAT poll of the radio: only to study a radio problem</source>
         <translation>ریڈیو کی ہر CAT پول لکھتا ہے: صرف ریڈیو کے مسئلے کے مطالعے کے لیے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="221"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="222"/>
         <source>Open the verbose log folder</source>
         <translation>تفصیلی لاگ فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="224"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="225"/>
         <source>Open the archive folder</source>
         <translation>آرکائیو فولڈر کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="228"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="229"/>
         <source>The choices apply from the next start</source>
         <translation>انتخاب اگلے آغاز سے لاگو ہوں گے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="243"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="249"/>
         <source>QSY</source>
         <translation>QSY</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="245"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="251"/>
         <source>Appearance</source>
         <translation>ظاہری شکل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="249"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="255"/>
         <source>Meteor scatter display</source>
         <translation>میٹیور اسکیٹر ڈسپلے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="260"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="266"/>
         <source>AP and averaging</source>
         <translation>AP اور اوسط</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="263"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="269"/>
         <source>PC power</source>
         <translation>PC پاور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="277"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="285"/>
         <source>TX power and SWR</source>
         <translation>TX پاور اور SWR</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="279"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="287"/>
         <source>Servers for other programs</source>
         <translation>دیگر پروگراموں کے لیے سرورز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="281"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="289"/>
         <source>Calibration</source>
         <translation>کیلیبریشن</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="285"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="293"/>
         <source>Tests and comparisons</source>
         <translation>ٹیسٹ اور موازنے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="293"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="301"/>
         <source>Quick start guides</source>
         <translation>فوری آغاز کی گائیڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="296"/>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="304"/>
         <source>Downloads</source>
         <translation>ڈاؤن لوڈز</translation>
     </message>
@@ -16209,108 +16237,108 @@ Click: select · right click: answer now, remove</source>
         <translation>بینڈ شیڈول: %1 پر منتقل</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="435"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="454"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="472"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="499"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="436"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="455"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="500"/>
         <source>Add to CALL3.TXT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="436"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="437"/>
         <source>Please enter a valid grid locator</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="455"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="456"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="497"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="498"/>
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="820"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="822"/>
         <source>Are you sure you want to clear the QSO queues?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="831"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="836"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Free Text Message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="832"/>
-        <location filename="../widgets/mainwindow_slots.cpp" line="835"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Message:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="845"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="891"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="557"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="893"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="894"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="559"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="701"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="555"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="691"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="908"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="910"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="866"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="916"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="850"/>
         <source>Best S+P is available in FT4 while receiving.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="919"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="864"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="921"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="848"/>
         <source>Best S+P is available before starting a QSO.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="926"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="553"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="928"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="549"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="930"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="555"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="551"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="944"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="911"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="946"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="895"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_slots.cpp" line="945"/>
-        <location filename="../BestSPApplicationTestController.cpp" line="913"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="947"/>
+        <location filename="../BestSPApplicationTestController.cpp" line="897"/>
         <source>Best S+P canceled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_qso.cpp" line="269"/>
+        <location filename="../widgets/mainwindow_qso.cpp" line="272"/>
         <source>Warning:  DX Call field is empty.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16319,268 +16347,211 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Hunt W&amp;P+</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
         <source>Confine to a start/end time window</source>
-        <translation>آغاز/اختتام کی وقتی ونڈو تک محدود کریں</translation>
+        <translation type="vanished">آغاز/اختتام کی وقتی ونڈو تک محدود کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
         <source>Start (local)</source>
-        <translation>آغاز (مقامی)</translation>
+        <translation type="vanished">آغاز (مقامی)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
         <source>End (local)</source>
-        <translation>اختتام (مقامی)</translation>
+        <translation type="vanished">اختتام (مقامی)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
-        <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
-At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
-        <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
-Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%H</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Contest</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="11904"/>
-        <source>Error sending log to N1MM</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="11905"/>
-        <source>Write returned &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="14430"/>
-        <source>Network Error</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow.cpp" line="14431"/>
-        <source>Error: %1
-UDP server %2:%3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3476"/>
         <source>Status and decode cards in a separate window</source>
         <translation>حالت اور ڈی کوڈ کارڈز الگ ونڈو میں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3479"/>
         <source>Show the Status, Queues and lists and Decode cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
-        <translation type="unfinished"></translation>
+        <translation>«حالت»، «قطاریں اور فہرستیں» اور «ڈی کوڈ» کارڈز کو ان کی اپنی الگ ونڈو میں دکھائیں، جسے آپ کہیں بھی رکھ سکتے ہیں (کمپیکٹ، MSHV اور JTDX مناظر میں بھی)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5874"/>
         <source>NBMODES - Status and decoding</source>
         <translation>NBMODES - حالت اور ڈی کوڈنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>بدھ FT8 سرگرمی</translation>
+        <translation type="vanished">بدھ FT8 سرگرمی</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9603"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10397"/>
         <source>More radios or more kinds of station? You can run several instances of NBMODES at the same time, one for each radio or setup (for example HF, VHF/UHF, QO-100 with the SDR): each one has its own settings, log and colour. Start each one with --rig-name=NAME, for example from a second desktop shortcut.</source>
-        <translation type="unfinished"></translation>
+        <translation>مزید ریڈیوز یا مزید قسم کے اسٹیشن؟ آپ NBMODES کی کئی انسٹینسز ایک ساتھ چلا سکتے ہیں، ہر ریڈیو یا سیٹ اپ کے لیے ایک (مثلاً HF، VHF/UHF، SDR کے ساتھ QO-100): ہر ایک کی اپنی ترتیبات، لاگ اور رنگ ہوتا ہے۔ ہر ایک کو --rig-name=NAME کے ساتھ شروع کریں، مثلاً دوسرے ڈیسک ٹاپ شارٹ کٹ سے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
         <source>the territories are set in Settings</source>
-        <translation>علاقے Settings میں طے ہوتے ہیں</translation>
+        <translation type="vanished">علاقے Settings میں طے ہوتے ہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
         <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
-        <translation>MSK144 دوہرا ڈی کوڈ (WSJT-X + MSHV) — تجرباتی</translation>
+        <translation type="vanished">MSK144 دوہرا ڈی کوڈ (WSJT-X + MSHV) — تجرباتی</translation>
     </message>
     <message>
-        <source>Whitelist</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>منٹ کے وہ سیکنڈ جن پر میں ٹرانسمٹ کرتا ہوں (Tx even/1st انہیں سیٹ کرتا ہے)</translation>
+        <translation type="vanished">منٹ کے وہ سیکنڈ جن پر میں ٹرانسمٹ کرتا ہوں (Tx even/1st انہیں سیٹ کرتا ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>TX period</source>
-        <translation>TX مدت</translation>
+        <translation type="vanished">TX مدت</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>TX %1 s</source>
-        <translation>TX %1 s</translation>
+        <translation type="vanished">TX %1 s</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
-        <translation>شام کا ADIF اقتباس (%1 QSO): %2</translation>
+        <translation type="vanished">شام کا ADIF اقتباس (%1 QSO): %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Click: turn the filters on or off · Right click: open the filters window</source>
-        <translation>کلک: فلٹرز آن یا آف کریں · دایاں کلک: فلٹرز ونڈو کھولیں</translation>
+        <translation type="vanished">کلک: فلٹرز آن یا آف کریں · دایاں کلک: فلٹرز ونڈو کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="6960"/>
+        <location filename="../widgets/mainwindow.cpp" line="7527"/>
         <source>The decoder did not complete its startup handshake within thirty seconds.</source>
         <translation>ڈی کوڈر نے تیس سیکنڈ میں آغاز کا ہینڈ شیک مکمل نہیں کیا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4511"/>
         <source>Call a Wanted station automatically when it calls CQ (only with Enable Tx already on and no QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>جب کوئی مطلوب اسٹیشن CQ کرے تو اسے خودکار طور پر کال کریں (صرف جب Enable Tx پہلے سے آن ہو اور کوئی QSO جاری نہ ہو)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp" line="141"/>
         <source>Wanted auto-call: no answer, back to CQ</source>
         <translation>مطلوب خودکار کال: جواب نہیں، CQ پر واپس</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp" line="142"/>
         <source>Wanted auto-call: no answer, Tx off</source>
         <translation>مطلوب خودکار کال: جواب نہیں، Tx بند</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmwanted.cpp"/>
+        <location filename="../widgets/mainwindow_nbmwanted.cpp" line="171"/>
         <source>Wanted auto-call: calling %1</source>
         <translation>مطلوب خودکار کال: %1 کو بلا رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1788"/>
+        <location filename="../widgets/mainwindow.cpp" line="1857"/>
         <source>CQ: DXCC+Dist</source>
         <translation>CQ: DXCC+فاصلہ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow.cpp" line="1790"/>
+        <location filename="../widgets/mainwindow.cpp" line="1859"/>
         <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
         <source>Automatic Hound when a Fox is heard</source>
         <translation>Fox سنائی دینے پر خودکار Hound</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="84"/>
         <source>In normal FT8, when a DXpedition Fox is decoded (compound «RR73;» messages) switch to Hound without changing the radio frequency, show the Fox queue with my estimated position and go back to normal FT8 when the QSO with the Fox is over or the Fox is no longer heard. TX is never enabled automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>عام FT8 میں، جب کوئی DXpedition Fox ڈی کوڈ ہو (مرکب «RR73;» پیغامات) تو ریڈیو کی فریکوئنسی بدلے بغیر Hound پر جائیں، Fox کی قطار میرے اندازاً مقام کے ساتھ دکھائیں، اور Fox کے ساتھ QSO ختم ہونے یا Fox کے سنائی نہ دینے پر عام FT8 پر واپس آئیں۔ TX کبھی خودکار طور پر فعال نہیں ہوتا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="100"/>
         <source>Fox queue estimated from the decodes: stations calling the Fox in the last minute, my place among them (from when I started calling), Fox QSO rate in the last 5 minutes. The Fox does not send its real queue.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈز سے اندازہ لگائی گئی Fox کی قطار: پچھلے ایک منٹ میں Fox کو کال کرنے والے اسٹیشن، ان میں میرا مقام (جب سے میں نے کال شروع کی)، پچھلے 5 منٹ میں Fox کی QSO شرح۔ Fox اپنی اصل قطار نہیں بھیجتا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="204"/>
+        <source>SuperFox %1 heard: automatic Hound mode (SuperFox). TX stays off: double-click the Fox to call it.</source>
+        <translation>SuperFox %1 سنائی دیا: خودکار Hound موڈ (SuperFox)۔ TX بند رہتا ہے: بلانے کے لیے Fox پر ڈبل کلک کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="205"/>
         <source>Fox %1 heard: automatic Hound mode. TX stays off: double-click the Fox to call it.</source>
         <translation>Fox %1 سنائی دیا: خودکار Hound موڈ۔ TX بند رہتا ہے: بلانے کے لیے Fox پر ڈبل کلک کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="228"/>
         <source>QSO with Fox %1 complete: back to normal FT8.</source>
         <translation>Fox %1 کے ساتھ QSO مکمل: عام FT8 پر واپس۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="229"/>
         <source>Fox %1 no longer heard: back to normal FT8.</source>
         <translation>Fox %1 اب نہیں سنائی دیتا: عام FT8 پر واپس۔</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="263"/>
         <source>Fox %1: %2 calling</source>
         <translation>Fox %1: %2 بلا رہے ہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="264"/>
         <source>, me ~#%1</source>
         <translation>, me ~#%1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="265"/>
         <source>, me ~#%1 if I call now</source>
         <translation>, me ~#%1 اگر میں اب بلاؤں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="266"/>
         <source>, %1 QSO/min</source>
         <translation>, %1 QSO/منٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_houndauto.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="267"/>
         <source>, wait ~%1 min</source>
         <translation>, ~%1 منٹ انتظار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="18"/>
         <source>Callsign info…</source>
         <translation>کال سائن کی معلومات…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="20"/>
         <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
         <translation>DX کال کے لاگ میں DXCC، زونز، فاصلہ اور QSOs (نیا بولڈ میں)، اور QRZ.com ڈیٹا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1952"/>
         <source>Stations calling me in the last period: click a line to answer (as double click in Band Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>پچھلے پیریڈ میں مجھے کال کرنے والے اسٹیشن: جواب دینے کے لیے کسی لائن پر کلک کریں (جیسے بینڈ کی سرگرمی میں ڈبل کلک)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1956"/>
         <source>Stations calling me under the TX box</source>
         <translation>TX باکس کے نیچے مجھے بلانے والے اسٹیشنز</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1960"/>
         <source>Under «TX 00/30»: the lines of the stations calling me in the last period, click = answer</source>
         <translation>«TX 00/30» کے نیچے: پچھلی مدت میں مجھے بلانے والے اسٹیشنز کی لائنیں، کلک = جواب</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13410"/>
         <source>NB-smart: remove short impulse noise from the I/Q (Linrad style)</source>
         <translation>NB-smart: I/Q سے مختصر امپلس شور ہٹائیں (Linrad انداز)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13412"/>
         <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12120"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13414"/>
         <source>Noise blanker</source>
         <translation>نوائز بلینکر</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8973"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10174"/>
         <source>audio input</source>
         <translation>آڈیو ان پٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8974"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10175"/>
         <source>audio output</source>
         <translation>آڈیو آؤٹ پٹ</translation>
     </message>
@@ -16630,169 +16601,224 @@ UDP server %2:%3</source>
         <location filename="../widgets/NbmUpdater.cpp" line="313"/>
         <source>bin/nbmodes.exe missing</source>
         <translation>bin/nbmodes.exe غائب</translation>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="201"/>
         <source>Call lock off: no longer waiting for %1</source>
         <translation>Aggancio spento: non attendo più %1</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="154"/>
         <source>W&amp;&amp;P</source>
         <translation>W&amp;&amp;P</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6208"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6882"/>
         <source>DXCC…</source>
         <translation>DXCC…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="299"/>
         <source>Largest drift searched</source>
         <translation>تلاش کیا گیا سب سے بڑا ڈرفٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="142"/>
         <source>Wait and Pounce: arm, and the station chosen by «CQ:» among those calling CQ is called (in WSJT-X: right click on Enable Tx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce: تیار کریں، اور CQ کرنے والوں میں سے «CQ:» کا چنا ہوا اسٹیشن کال کیا جاتا ہے (WSJT-X میں: Enable Tx پر دایاں کلک)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_waitpounce.cpp"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Answer to CQ (CQ:).</source>
+        <translation>اسے ☰ › CQ کا جواب (CQ:) میں منتخب کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="88"/>
+        <source>Wait &amp; Pounce: turn Enable Tx off first.</source>
+        <translation>Wait &amp; Pounce: پہلے Enable Tx بند کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="144"/>
         <source>Wait and Pounce: turn on «Enable Wait features» in Settings › General to use it</source>
         <translation>Wait and Pounce: استعمال کے لیے Settings › General میں «Enable Wait features» آن کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
+        <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
+        <translation>جب میں CQ کروں تو سب کو جواب دیں (لاگ میں پہلے سے موجود کو بھی، اس یا دوسرے بینڈز پر)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="200"/>
+        <source>Replies to my CQ are answered even from stations already in the log, on this band or on other bands (the hide/ignore worked-before filters do not drop them). Hunting the CQs of others does not change. Same option as in the Hunt W&amp;P+ options (⚙).</source>
+        <translation>میرے CQ کے جوابات کا جواب دیا جاتا ہے چاہے اسٹیشن پہلے سے لاگ میں ہوں، اس بینڈ پر یا دوسرے بینڈز پر (پہلے رابطہ شدہ کو چھپانے/نظرانداز کرنے والے فلٹرز انہیں نہیں ہٹاتے)۔ دوسروں کے CQ کا شکار نہیں بدلتا۔ یہ Hunt W&amp;P+ کے اختیارات (⚙) والا ہی اختیار ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="249"/>
+        <source>Answer to CQ (CQ:)</source>
+        <translation>CQ کا جواب (CQ:)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="208"/>
         <source>Call lock: waiting for %1, Tx starts as soon as it is decoded</source>
         <translation>کال لاک: %1 کا انتظار، ڈی کوڈ ہوتے ہی Tx شروع</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="212"/>
         <source>Call lock: type a callsign in the DX Call field first, then right-click Enable Tx</source>
         <translation>کال لاک: پہلے DX Call فیلڈ میں کال سائن لکھیں، پھر Enable Tx پر دایاں کلک کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="214"/>
         <source>Type a callsign in the DX Call field first</source>
         <translation>پہلے DX Call فیلڈ میں کال سائن لکھیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="276"/>
         <source>Call lock: %1 decoded, calling (up to %2 transmissions)</source>
         <translation>کال لاک: %1 ڈی کوڈ ہوا، بلا رہا ہے (زیادہ سے زیادہ %2 ترسیلیں)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="284"/>
         <source>Call lock: no answer from %1, Tx off, waiting again</source>
         <translation>کال لاک: %1 سے جواب نہیں، Tx بند، دوبارہ انتظار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
+        <location filename="../widgets/mainwindow_nbmcallarm.cpp" line="298"/>
         <source>Call lock off: QSO with %1 logged</source>
         <translation>کال لاک آف: %1 کے ساتھ QSO لاگ ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
         <source>Waiting for %1</source>
         <translation>%1 کا انتظار</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
         <source>Calling %1 (%2/%3)</source>
         <translation>%1 کو بلا رہا ہے (%2/%3)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
         <source>QSO with %1</source>
         <translation>%1 کے ساتھ QSO</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
-        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmcallarm.cpp"/>
-        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="76"/>
         <source>RX: both periods</source>
         <translation>RX: دونوں مدتیں</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="77"/>
         <source>RX: 1st (odd) only</source>
         <translation>RX: صرف پہلا (طاق)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="78"/>
         <source>RX: 2nd (even) only</source>
         <translation>RX: صرف دوسرا (جفت)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144 اور FSK441: جب ٹرانسمٹ نہ ہو رہا ہو تو صرف ایک T/R پیریڈ میں وصول کریں (بھیڑ والے علاقے، طاقتور ناپسندیدہ اسٹیشن)۔ خارج شدہ پیریڈ میں کچھ ڈی کوڈ نہیں ہوتا اور MS ڈسپلے اسے سرمئی دکھاتا ہے؛ MS ڈسپلے پر کلک اسے پھر بھی ڈی کوڈ کر دیتا ہے۔ Enable Tx آن ہونے پر QSO کی ترتیب فیصلہ کرتی ہے اور دوسرے اسٹیشن کا پیریڈ ہمیشہ وصول ہوتا ہے۔ ہر موڈ کے لیے محفوظ۔</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
         <source>QO-100 wide view</source>
         <translation>QO-100 وسیع منظر</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
         <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
-        <translation type="unfinished"></translation>
+        <translation>وسیع منظر کو SDR سے وصولی درکار ہے: Settings › QO-100 میں «QO-100 استعمال کریں» اور «SDR سے وصول کریں» منتخب کریں۔</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
         <source>split</source>
         <translation>split</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
         <source>split off</source>
         <translation>split بند</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
         <source>Decoding:</source>
         <translation>ڈی کوڈنگ:</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
         <source>FT8 + FT4</source>
         <translation>FT8 + FT4</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
         <source>FT8 only</source>
         <translation>صرف FT8</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
         <source>FT4 only</source>
         <translation>صرف FT4</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
         <source>TX engine:</source>
         <translation>TX انجن:</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
         <source>15 s</source>
         <translation>15 s</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
         <source>7,5 s</source>
         <translation>7,5 s</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
         <source>TX here</source>
         <translation>TX یہاں</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
         <source>listen only · double-click to transmit in %1</source>
         <translation>صرف سنیں · %1 میں ٹرانسمٹ کے لیے ڈبل کلک</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
         <source>TX %1 · radio %2</source>
         <translation>TX %1 · ریڈیو %2</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
         <source> · beacon %1</source>
         <translation> · بیکن %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="41"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>عام FT8 میں SuperFox پہچانیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="46"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. SuperFox messages are shown in Band Activity marked «SuperFox» and are never answered in FT8: double-click one to switch to Hound (SuperFox), or let the automatic Hound do it. Uses some more CPU every 30 seconds.</source>
+        <translation>عام FT8 میں پہلے (جفت) پیریڈز میں SuperFox ڈی کوڈر بھی آزمائیں۔ SuperFox پیغامات بینڈ کی سرگرمی میں «SuperFox» نشان کے ساتھ دکھائے جاتے ہیں اور FT8 میں ان کا کبھی جواب نہیں دیا جاتا: Hound (SuperFox) پر جانے کے لیے کسی ایک پر ڈبل کلک کریں، یا خودکار Hound کو یہ کرنے دیں۔ ہر 30 سیکنڈ میں کچھ زیادہ CPU استعمال کرتا ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="123"/>
+        <source>SuperFox %1 heard in normal FT8: double-click its «SuperFox» line to switch to Hound (SuperFox). TX stays off.</source>
+        <translation>عام FT8 میں SuperFox %1 سنائی دیا: Hound (SuperFox) پر جانے کے لیے اس کی «SuperFox» لائن پر ڈبل کلک کریں۔ TX بند رہتا ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="139"/>
+        <source>SuperFox free text: nothing to answer.</source>
+        <translation>SuperFox آزاد متن: جواب دینے کو کچھ نہیں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_superfox.cpp" line="155"/>
+        <source>Hound (SuperFox) for %1. TX stays off: enable it to call the Fox.</source>
+        <translation>%1 کے لیے Hound (SuperFox)۔ TX بند رہتا ہے: Fox کو کال کرنے کے لیے اسے فعال کریں۔</translation>
     </message>
 </context>
 <context>
@@ -17042,6 +17068,14 @@ UDP server %2:%3</source>
     </message>
 </context>
 <context>
+    <name>NbmIc7300Checkup</name>
+    <message>
+        <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
+        <source>Guided test of the IC-7300 (HF)…</source>
+        <translation>IC-7300 (HF) کا رہنمائی شدہ ٹیسٹ…</translation>
+    </message>
+</context>
+<context>
     <name>NbmImport</name>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="97"/>
@@ -17171,7 +17205,7 @@ UDP server %2:%3</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation>LotW صارفین کی CSV فائل پڑھنے میں ناکام: '%1'</translation>
+        <translation>LotW صارفین کی CSV فائل پڑھنے میں ناکام: &apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
@@ -17459,75 +17493,71 @@ UDP server %2:%3</source>
         <translation>air.</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="216"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="229"/>
         <source>no previous period yet</source>
         <translation>ابھی کوئی پچھلی مدت نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="217"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="230"/>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>آڈیو کا انتظار (MSK144، مانیٹر آن)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="105"/>
+        <location filename="../widgets/NbmHunt.cpp" line="109"/>
         <source>priority queue %1</source>
         <translation>ترجیحی قطار %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="115"/>
+        <location filename="../widgets/NbmHunt.cpp" line="119"/>
         <source>calls me, %1 km</source>
         <translation>مجھے بلا رہا ہے، %1 km</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="115"/>
+        <location filename="../widgets/NbmHunt.cpp" line="119"/>
         <source>calls me</source>
         <translation>مجھے بلا رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="126"/>
+        <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new DXCC</source>
         <translation>نیا DXCC</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="130"/>
+        <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>new grid on the band</source>
         <translation>بینڈ پر نیا گرڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="130"/>
+        <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>new on the band</source>
         <translation>بینڈ پر نیا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="134"/>
+        <location filename="../widgets/NbmHunt.cpp" line="138"/>
         <source>farthest, %1 km</source>
         <translation>سب سے دور، %1 km</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="287"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2788"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
         <source>CPU load</source>
         <translation>CPU لوڈ</translation>
-    </message>
-    <message>
-        <source>OOB</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>coming in the next versions</source>
         <translation>اگلے ورژنز میں آ رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>RX excluded</source>
         <translation>RX خارج</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>پھر بھی ڈی کوڈ کے لیے کلک کریں</translation>
     </message>
@@ -18100,7 +18130,7 @@ Error(%3): %4</source>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
         <translation>SSL/TLS سپورٹ نصب نہیں، حاصل نہیں کر سکتا:
-"%1"</translation>
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
@@ -18330,22 +18360,22 @@ Error(%2): %3</source>
 <context>
     <name>StationDialog</name>
     <message>
-        <location filename="../Configuration.cpp" line="615"/>
+        <location filename="../Configuration.cpp" line="618"/>
         <source>Add Station</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="620"/>
+        <location filename="../Configuration.cpp" line="623"/>
         <source>&amp;Band:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="621"/>
+        <location filename="../Configuration.cpp" line="624"/>
         <source>&amp;Offset (MHz):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Configuration.cpp" line="622"/>
+        <location filename="../Configuration.cpp" line="625"/>
         <source>&amp;Antenna:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -18353,47 +18383,51 @@ Error(%2): %3</source>
 <context>
     <name>StationList::impl</name>
     <message>
-        <location filename="../models/StationList.cpp" line="337"/>
+        <location filename="../models/StationList.cpp" line="347"/>
         <source>Band name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="363"/>
-        <source>Frequency offset</source>
-        <translation type="unfinished"></translation>
+        <location filename="../models/StationList.cpp" line="374"/>
+        <location filename="../models/StationList.cpp" line="405"/>
+        <location filename="../models/StationList.cpp" line="460"/>
+        <source>Transverter offset = rig frequency - displayed frequency.
+Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
+        <translation>ٹرانسورٹر آفسیٹ = ریڈیو فریکوئنسی - دکھائی گئی فریکوئنسی۔
+مثال: 10368 MHz دکھانے کے لیے ریڈیو 144 MHz پر -&gt; آفسیٹ -10224 MHz۔</translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="385"/>
+        <location filename="../models/StationList.cpp" line="397"/>
         <source>= RX</source>
         <translation>= RX</translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="390"/>
+        <location filename="../models/StationList.cpp" line="402"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="413"/>
+        <location filename="../models/StationList.cpp" line="428"/>
         <source>Antenna description</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="435"/>
+        <location filename="../models/StationList.cpp" line="450"/>
         <source>Band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="436"/>
+        <location filename="../models/StationList.cpp" line="451"/>
         <source>Offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="437"/>
+        <location filename="../models/StationList.cpp" line="452"/>
         <source>Antenna Description</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/StationList.cpp" line="438"/>
+        <location filename="../models/StationList.cpp" line="453"/>
         <source>TX offset</source>
         <translation>TX آفسیٹ</translation>
     </message>
@@ -18544,237 +18578,241 @@ Error(%2): %3</source>
 <context>
     <name>TCITransceiver</name>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>ConnectionRefused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>RemoteHostClosed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>HostNotFound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketAccess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketResource</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>SocketTimeout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>DatagramTooLarge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>AddressInUse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>SocketAddressNotAvailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnsupportedSocketOperation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>UnfinishedSocketOperation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyAuthenticationRequired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>SslHandshakeFailed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionRefused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionClosed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyConnectionTimeout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyNotFound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>ProxyProtocol</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>Operation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInternal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
         <source>SslInvalidUserData</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>Temporary</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="203"/>
         <source>UnknownSocket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="340"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="374"/>
         <source>UnknownSocketError</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="341"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="382"/>
         <source>TCI websocket error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="562"/>
         <source>TCI connection closed during startup</source>
         <translation>آغاز کے دوران TCI کنکشن بند ہو گیا</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
         <source>TCI SDR could not be switched on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="521"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
         <source>TCI SDR is not switched on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="529"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
         <source>TCI RX2 could not be enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="537"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="583"/>
         <source>TCI Audio could not be switched on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="560"/>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1638"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="606"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1794"/>
         <source>TCI could not be opened</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="755"/>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="762"/>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1743"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="831"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="838"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1899"/>
         <source>TCI sent an invalid VFO frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1444"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1568"/>
+        <source>TCI: the SDR did not accept the frequency, transmission not started</source>
+        <translation>TCI: SDR نے فریکوئنسی قبول نہیں کی، ترسیل شروع نہیں ہوئی</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1575"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1576"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
         <translation>TCI: SDR پروگرام شروع نہیں (ExpertSDR/Thetis میں Start/Power دبائیں)</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1577"/>
         <source>TCI: the SDR program is not ready yet</source>
         <translation>TCI: SDR پروگرام ابھی تیار نہیں</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1477"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1606"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to set ptt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1485"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1616"/>
         <source>TCI should use PTT via CAT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1517"/>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1525"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1654"/>
         <source>TCI failed set rxfreq</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1726"/>
         <source>TCI failed to enable split</source>
         <translation>TCI split فعال کرنے میں ناکام</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1743"/>
         <source>TCI failed set txfreq</source>
         <translation>TCI txfreq سیٹ کرنے میں ناکام</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1763"/>
         <source>TCI failed to disable split</source>
         <translation>TCI split بند کرنے میں ناکام</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1803"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="1959"/>
         <source>TCI modulator not Idle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1855"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2011"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="1925"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2081"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="2240"/>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="2433"/>
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>ترسیل کے دوران TCI کنکشن ٹوٹ گیا: ترسیل روک دی گئی</translation>
     </message>
@@ -20686,7 +20724,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
         <source>Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیون</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
@@ -22243,42 +22281,42 @@ Right click for insert and delete options.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="148"/>
+        <location filename="../main.cpp" line="161"/>
         <source>Lock file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="154"/>
+        <location filename="../main.cpp" line="167"/>
         <source>Owner process: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="157"/>
+        <location filename="../main.cpp" line="170"/>
         <source>Owner application: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="161"/>
+        <location filename="../main.cpp" line="174"/>
         <source>Owner host: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="166"/>
+        <location filename="../main.cpp" line="179"/>
         <source>Owner information is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="244"/>
+        <location filename="../main.cpp" line="257"/>
         <source>Remove error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="250"/>
+        <location filename="../main.cpp" line="263"/>
         <source>Another instance may be running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="252"/>
+        <location filename="../main.cpp" line="265"/>
         <source>WSJT-X could not lock its temporary instance file. 
 
 If another WSJT-X window is still running, choose No. 
@@ -22289,53 +22327,53 @@ Choose Retry after closing the other instance.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="259"/>
+        <location filename="../main.cpp" line="272"/>
         <source>Remove Lock File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="877"/>
+        <location filename="../main.cpp" line="985"/>
         <source>Unable to remove stale lock file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="878"/>
+        <location filename="../main.cpp" line="986"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="918"/>
+        <location filename="../main.cpp" line="1035"/>
         <source>Failed to create a temporary directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="919"/>
-        <location filename="../main.cpp" line="927"/>
+        <location filename="../main.cpp" line="1036"/>
+        <location filename="../main.cpp" line="1044"/>
         <source>Path: &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="925"/>
+        <location filename="../main.cpp" line="1042"/>
         <source>Failed to create a usable temporary directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="926"/>
+        <location filename="../main.cpp" line="1043"/>
         <source>Another application may be locking the directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="966"/>
+        <location filename="../main.cpp" line="1083"/>
         <source>Failed to create data directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="967"/>
+        <location filename="../main.cpp" line="1084"/>
         <source>path: &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="1092"/>
+        <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -22343,247 +22381,247 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::ApBenchmark</name>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="51"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="53"/>
         <source>Only waiting and doubtful</source>
         <translation>صرف انتظار اور مشکوک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
         <source>Show selected in Band Activity</source>
         <translation>بینڈ کی سرگرمی میں منتخب دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="60"/>
         <source>Always trust the sender (this session)</source>
         <translation>بھیجنے والے پر ہمیشہ بھروسہ کریں (یہ سیشن)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="63"/>
         <source>A-priori benchmark</source>
         <translation>A-priori بینچ مارک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="68"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
         <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
         <source>Hold only a-priori decodes weaker than</source>
         <translation>صرف اس سے کمزور a-priori ڈی کوڈز روکیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="80"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="89"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
         <translation>50 MHz سے اوپر بھی (6 m، 4 m، 2 m اور اوپر)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
         <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
         <translation>بطور طے شدہ آف: 50 MHz سے اوپر a-priori ڈی کوڈز فلٹر کے بغیر کی طرح فوراً دکھائے جاتے ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="94"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>
         <source>Statistics since start</source>
         <translation>آغاز سے اعداد و شمار</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Mode / AP</source>
         <translation>موڈ / AP</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Total</source>
         <translation>کل</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>PSK at once</source>
         <translation>PSK ایک ساتھ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>PSK later</source>
         <translation>PSK بعد میں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="99"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
         <source>Repeated</source>
         <translation>دہرایا گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="101"/>
         <source>QSO</source>
         <translation>QSO</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="101"/>
         <source>Waiting</source>
         <translation>انتظار میں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="101"/>
         <source>Doubtful</source>
         <translation>مشکوک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="100"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="101"/>
         <source>By hand</source>
         <translation>ہاتھ سے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="113"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="114"/>
         <source>Held and doubtful decodes</source>
         <translation>روکے ہوئے اور مشکوک ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>UTC</source>
         <translation>UTC</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Freq</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>AP</source>
         <translation>AP</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="116"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Sender</source>
         <translation>بھیجنے والا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>State</source>
         <translation>حالت</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="118"/>
         <source>Reason</source>
         <translation>وجہ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="128"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
         <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="130"/>
         <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="132"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="133"/>
         <source>Clear statistics</source>
         <translation>اعداد و شمار صاف کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="191"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="192"/>
         <source>A-priori decodes</source>
         <translation>A-priori ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="192"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="193"/>
         <source>Confirmed by PSKReporter (at once + later)</source>
         <translation>PSKReporter سے تصدیق شدہ (فوراً + بعد میں)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="194"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="195"/>
         <source>Confirmed by repetition</source>
         <translation>تکرار سے تصدیق شدہ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="195"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="196"/>
         <source>QSO in progress (not held)</source>
         <translation>QSO جاری (روکا نہیں گیا)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="196"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="197"/>
         <source>Still waiting</source>
         <translation>اب بھی انتظار میں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="197"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="198"/>
         <source>Doubtful (never confirmed)</source>
         <translation>مشکوک (کبھی تصدیق نہیں ہوئی)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="198"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="199"/>
         <source>Shown by hand</source>
         <translation>ہاتھ سے دکھایا گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="199"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="200"/>
         <source>Trusted calls</source>
         <translation>قابل اعتماد کالز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="200"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="201"/>
         <source>Shown at once (filter off or above the level)</source>
         <translation>فوراً دکھایا گیا (فلٹر آف یا سطح سے اوپر)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="218"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="219"/>
         <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
         <translation>PSKReporter: ابھی استفسار نہیں ہوا (استفسار صرف تب شروع ہوتا ہے جب a-priori ڈی کوڈ انتظار میں ہو)۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="224"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="225"/>
         <source> (answer cut at 4 MB)</source>
         <translation> (جواب 4 MB پر کاٹ دیا گیا)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="225"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="226"/>
         <source> (partial list: a missing call is not taken as inactive)</source>
         <translation> (جزوی فہرست: غائب کال کو غیر فعال نہیں سمجھا جاتا)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="226"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="232"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
         <source> · next query allowed from %1 UTC</source>
         <translation> · اگلا استفسار %1 UTC سے مجاز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="234"/>
         <source> · next query allowed now</source>
         <translation> · اگلا استفسار اب مجاز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="235"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="236"/>
         <source> · query in progress</source>
         <translation> · استفسار جاری</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="239"/>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="240"/>
         <source>Trusted for this session: %1</source>
         <translation>اس سیشن کے لیے قابل اعتماد: %1</translation>
     </message>
@@ -22617,52 +22655,265 @@ Choose Retry after closing the other instance.</source>
     </message>
 </context>
 <context>
+    <name>nbm::Call3Updater</name>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: ڈاؤن لوڈ ناکام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: غلط فائل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 نئے)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 نئے)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>ماخذ ناقابل رسائی یا بہت چھوٹے: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>پچھلی CALL3.TXT سے: %1 (+%2 بشمول 6 حروف)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>ہوا پر سیکھے گئے لوکیٹرز: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>مقررہ لوکیٹرز: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT لکھنا ناکام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 کال سائنز — %2۔ پچھلی CALL3.bak میں ہے۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CallInfo</name>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="60"/>
+        <source>Callsign info</source>
+        <translation>کال سائن کی معلومات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="64"/>
+        <source>From cty.dat and the log (new in bold)</source>
+        <translation>cty.dat اور لاگ سے (نئے بولڈ میں)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="158"/>
+        <source>No DX call</source>
+        <translation>کوئی DX کال نہیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="162"/>
+        <source>not configured</source>
+        <translation>ترتیب نہیں دیا گیا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="165"/>
+        <source>searching…</source>
+        <translation>تلاش جاری…</translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation>نیا</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation type="vanished">کبھی رابطہ نہیں</translation>
+    </message>
+    <message>
+        <source>new on %1</source>
+        <translation type="vanished">%1 پر نیا</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <source>not found in cty.dat</source>
+        <translation type="vanished">cty.dat میں نہیں ملا</translation>
+    </message>
+    <message>
+        <source>CQ zone</source>
+        <translation>CQ زون</translation>
+    </message>
+    <message>
+        <source>ITU zone</source>
+        <translation>ITU زون</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>لوکیٹر</translation>
+    </message>
+    <message>
+        <source>Distance, azimuth</source>
+        <translation type="vanished">فاصلہ، ازیمتھ</translation>
+    </message>
+    <message>
+        <source>(from the DXCC centre)</source>
+        <translation type="vanished">(DXCC کے مرکز سے)</translation>
+    </message>
+    <message>
+        <source>QSOs in the log</source>
+        <translation type="vanished">لاگ میں QSOs</translation>
+    </message>
+    <message>
+        <source>Last QSO</source>
+        <translation type="vanished">آخری QSO</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>بینڈز</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>موڈز</translation>
+    </message>
+    <message>
+        <source>Name (log)</source>
+        <translation type="vanished">نام (لاگ)</translation>
+    </message>
+    <message>
+        <source>Not found on QRZ.com</source>
+        <translation type="vanished">QRZ.com پر نہیں ملا</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>پتہ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation type="vanished">ای میل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="70"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com رسائی…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="72"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML سبسکرپشن کا صارف اور پاس ورڈ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="209"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com رسائی</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="211"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>نام، پتہ اور لوکیٹر QRZ.com XML سروس سے آتے ہیں، جس کے لیے QRZ.com XML سبسکرپشن درکار ہے۔ پاس ورڈ سسٹم کی چین میں رکھا جاتا ہے، ترتیبات کی فائل میں کبھی نہیں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="219"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>QRZ.com پر آپ کا کال سائن</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="223"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>محفوظ – رکھنے کے لیے خالی چھوڑیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="223"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com پاس ورڈ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="225"/>
+        <source>User:</source>
+        <translation>صارف:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="226"/>
+        <source>Password:</source>
+        <translation>پاس ورڈ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="231"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>صارف خالی اور Save: QRZ.com رسائی ہٹا دی جاتی ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="232"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>سسٹم کی چین دستیاب نہیں: پاس ورڈ محفوظ نہیں ہو سکتا۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="235"/>
+        <source>Remove access</source>
+        <translation>رسائی ہٹائیں</translation>
+    </message>
+</context>
+<context>
     <name>nbm::ClusterClient</name>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="72"/>
+        <location filename="../widgets/NbmCluster.cpp" line="73"/>
         <source>no answer in %1 s</source>
         <translation>%1 s میں کوئی جواب نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="81"/>
+        <location filename="../widgets/NbmCluster.cpp" line="82"/>
         <source>error: %1</source>
         <translation>خرابی: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="115"/>
+        <location filename="../widgets/NbmCluster.cpp" line="116"/>
         <source>no server</source>
         <translation>کوئی سرور نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="119"/>
+        <location filename="../widgets/NbmCluster.cpp" line="120"/>
         <source>connecting to %1</source>
         <translation>%1 سے جڑ رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="131"/>
-        <location filename="../widgets/NbmCluster.cpp" line="154"/>
+        <location filename="../widgets/NbmCluster.cpp" line="132"/>
+        <location filename="../widgets/NbmCluster.cpp" line="155"/>
         <source>disconnected</source>
         <translation>منقطع</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="142"/>
+        <location filename="../widgets/NbmCluster.cpp" line="143"/>
         <source>connected</source>
         <translation>جڑا ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="165"/>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
+        <location filename="../widgets/NbmCluster.cpp" line="167"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="214"/>
+        <location filename="../widgets/NbmCluster.cpp" line="215"/>
         <source>connected as %1</source>
         <translation>%1 کے طور پر جڑا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmCluster.cpp" line="248"/>
         <location filename="../widgets/NbmCluster.cpp" line="249"/>
+        <location filename="../widgets/NbmCluster.cpp" line="250"/>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>سرور %1 s کے لیے لاگ ان بلاک کرتا ہے: بعد میں دوبارہ کوشش</translation>
     </message>
@@ -22786,6 +23037,43 @@ Choose Retry after closing the other instance.</source>
     </message>
 </context>
 <context>
+    <name>nbm::DxccAlert</name>
+    <message>
+        <source>unknown DXCC</source>
+        <translation type="vanished">نامعلوم DXCC</translation>
+    </message>
+    <message>
+        <source>%1: never worked (ATNO)</source>
+        <translation type="vanished">%1: کبھی رابطہ نہیں (ATNO)</translation>
+    </message>
+    <message>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation type="vanished">%1: %2 پر نیا (%3 پر رابطہ ہوا، LoTW پر تصدیق شدہ)</translation>
+    </message>
+    <message>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation type="vanished">%1: %2 پر نیا (%3 پر رابطہ ہوا، تصدیق نہیں)</translation>
+    </message>
+    <message>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation type="vanished">%1: %2 کو LoTW پر تصدیق شدہ</translation>
+    </message>
+    <message>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation type="vanished">%1: %2 پر رابطہ ہوا، تصدیق نہیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC رابطہ شدہ %1، LoTW پر تصدیق شدہ %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: نیا DXCC</translation>
+    </message>
+</context>
+<context>
     <name>nbm::GridWindow</name>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
@@ -22795,7 +23083,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
@@ -22893,173 +23181,178 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::HuntDialog</name>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
+        <location filename="../widgets/NbmHunt.cpp" line="187"/>
         <source>Hunt W&amp;P+</source>
         <translation>Hunt W&amp;P+</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="186"/>
+        <location filename="../widgets/NbmHunt.cpp" line="190"/>
         <source>opens with ⚙ next to the button</source>
         <translation>بٹن کے ساتھ ⚙ سے کھلتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="211"/>
+        <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Target</source>
         <translation>ہدف</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="212"/>
+        <location filename="../widgets/NbmHunt.cpp" line="216"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
         <translation>QSO ختم ہونے تک کال سائن پر لاک (Pounce)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="215"/>
+        <location filename="../widgets/NbmHunt.cpp" line="219"/>
         <source>Priority queue</source>
         <translation>ترجیحی قطار</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="217"/>
+        <location filename="../widgets/NbmHunt.cpp" line="221"/>
         <source>Ctrl + double click = add</source>
         <translation>Ctrl + ڈبل کلک = شامل کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="227"/>
+        <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Who to call next (Auto Call Next)</source>
         <translation>اگلا کسے بلائیں (Auto Call Next)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="228"/>
+        <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>New DXCC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="229"/>
+        <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>New grid / new band</source>
         <translation>نیا گرڈ / نیا بینڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="230"/>
+        <location filename="../widgets/NbmHunt.cpp" line="234"/>
         <source>Farthest first (distance from my locator)</source>
         <translation>سب سے دور پہلے (میرے لوکیٹر سے فاصلہ)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="231"/>
+        <location filename="../widgets/NbmHunt.cpp" line="235"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
         <translation>جو مجھے بلاتا ہے اسے جواب دیں (میرے CQ کے جوابات پہلے)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="232"/>
+        <location filename="../widgets/NbmHunt.cpp" line="237"/>
+        <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
+        <translation>جب میں CQ کروں تو سب کو جواب دیں (لاگ میں پہلے سے موجود کو بھی، اس یا دوسرے بینڈز پر)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmHunt.cpp" line="239"/>
         <source>LoTW users only</source>
         <translation>صرف LoTW صارفین</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="233"/>
+        <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
         <translation>مجھے پہلے سننے والے اسٹیشنز (PSKReporter) 📶</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="236"/>
+        <location filename="../widgets/NbmHunt.cpp" line="243"/>
         <source>Minimum SNR</source>
         <translation>کم از کم SNR</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="237"/>
+        <location filename="../widgets/NbmHunt.cpp" line="244"/>
         <source> dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="238"/>
+        <location filename="../widgets/NbmHunt.cpp" line="245"/>
         <source>Continents</source>
         <translation>براعظم</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="240"/>
+        <location filename="../widgets/NbmHunt.cpp" line="247"/>
         <source>all</source>
         <translation>سب</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="242"/>
+        <location filename="../widgets/NbmHunt.cpp" line="249"/>
         <source>outside my continent</source>
         <translation>میرے براعظم سے باہر</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="252"/>
+        <location filename="../widgets/NbmHunt.cpp" line="259"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
         <translation>خودکار (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="255"/>
+        <location filename="../widgets/NbmHunt.cpp" line="262"/>
         <source>Auto CQ: calls CQ by itself</source>
         <translation>خودکار CQ: خود CQ بلاتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="256"/>
+        <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source> times</source>
         <translation> بار</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="260"/>
+        <location filename="../widgets/NbmHunt.cpp" line="267"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
         <translation>Auto Answer: فلٹر شدہ اسٹیشنز کو خود جواب دیتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="261"/>
+        <location filename="../widgets/NbmHunt.cpp" line="268"/>
         <source>Alternate CQ and answers</source>
         <translation>CQ اور جوابات باری باری</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="263"/>
+        <location filename="../widgets/NbmHunt.cpp" line="270"/>
         <source>Limits and safety</source>
         <translation>حدیں اور حفاظت</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="266"/>
+        <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>QSOs per session</source>
         <translation>فی سیشن QSOs</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="273"/>
+        <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Listen without TX every</source>
         <translation>بغیر TX کے سنیں ہر</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="274"/>
+        <location filename="../widgets/NbmHunt.cpp" line="281"/>
         <source> QSOs</source>
         <translation> QSOs</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="275"/>
+        <location filename="../widgets/NbmHunt.cpp" line="282"/>
         <source>for</source>
         <translation>برائے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="276"/>
+        <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source> cycles</source>
         <translation> سائیکل</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="280"/>
+        <location filename="../widgets/NbmHunt.cpp" line="287"/>
         <source>Quick RR73 (double click on Tx2)</source>
         <translation>فوری RR73 (Tx2 پر ڈبل کلک)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="283"/>
+        <location filename="../widgets/NbmHunt.cpp" line="290"/>
         <source>Stop if the operator touches nothing for</source>
         <translation>رک جائیں اگر آپریٹر اتنی دیر کچھ نہ چھوئے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="284"/>
+        <location filename="../widgets/NbmHunt.cpp" line="291"/>
         <source> min</source>
         <translation> منٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="288"/>
+        <location filename="../widgets/NbmHunt.cpp" line="295"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
         <translation>TX واچ ڈاگ اور غیر فعالیت پر رکنا ہمیشہ دستیاب رہتے ہیں؛ انہیں بند کیا جا سکتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmHunt.cpp" line="307"/>
+        <location filename="../widgets/NbmHunt.cpp" line="314"/>
         <source>Click to remove %1 from the queue</source>
         <translation>%1 کو قطار سے ہٹانے کے لیے کلک کریں</translation>
     </message>
@@ -23190,6 +23483,101 @@ The PTT goes through CAT.</source>
     </message>
 </context>
 <context>
+    <name>nbm::IcomLanCore</name>
+    <message>
+        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
+        <translation>Icom LAN: صارف اور پاس ورڈ 1-16 ASCII حروف کے ہونے چاہییں</translation>
+    </message>
+    <message>
+        <source>Icom LAN: disconnected</source>
+        <translation>Icom LAN: منقطع</translation>
+    </message>
+    <message>
+        <source>Icom LAN: unknown address %1</source>
+        <translation>Icom LAN: نامعلوم ایڈریس %1</translation>
+    </message>
+    <message>
+        <source>Icom LAN: cannot open UDP sockets</source>
+        <translation>Icom LAN: UDP ساکٹس نہیں کھل سکتے</translation>
+    </message>
+    <message>
+        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
+        <translation>Icom LAN: %1 سے جڑ رہا ہے، پورٹس %2/%3/%4</translation>
+    </message>
+    <message>
+        <source>Icom LAN: %1 - retrying</source>
+        <translation>Icom LAN: %1 - دوبارہ کوشش</translation>
+    </message>
+    <message>
+        <source>Icom LAN: %1</source>
+        <translation>Icom LAN: %1</translation>
+    </message>
+    <message>
+        <source>Icom LAN: %1 - login</source>
+        <translation>Icom LAN: %1 - لاگ ان</translation>
+    </message>
+    <message>
+        <source>stream closed by the radio</source>
+        <translation>ریڈیو نے اسٹریم بند کر دی</translation>
+    </message>
+    <message>
+        <source>the radio rejected user or password</source>
+        <translation>ریڈیو نے صارف یا پاس ورڈ مسترد کر دیا</translation>
+    </message>
+    <message>
+        <source>token renewal rejected</source>
+        <translation>ٹوکن کی تجدید مسترد</translation>
+    </message>
+    <message>
+        <source>Icom LAN: %1 - opening CI-V and audio</source>
+        <translation>Icom LAN: %1 - CI-V اور آڈیو کھل رہے ہیں</translation>
+    </message>
+    <message>
+        <source>the radio released the streams (another client?)</source>
+        <translation>ریڈیو نے اسٹریمز چھوڑ دیں (کوئی اور کلائنٹ؟)</translation>
+    </message>
+    <message>
+        <source>authentication failed</source>
+        <translation>تصدیق ناکام</translation>
+    </message>
+    <message>
+        <source>the radio ended the session</source>
+        <translation>ریڈیو نے سیشن ختم کر دیا</translation>
+    </message>
+    <message>
+        <source>Icom LAN: %1 - radio %2</source>
+        <translation>Icom LAN: %1 - ریڈیو %2</translation>
+    </message>
+    <message>
+        <source>Icom LAN: connected to %1</source>
+        <translation>Icom LAN: %1 سے جڑا</translation>
+    </message>
+    <message>
+        <source>Icom LAN: connected to %1 (%2)</source>
+        <translation>Icom LAN: %1 (%2) سے جڑا</translation>
+    </message>
+    <message>
+        <source>no answer from the radio (address, port, Network Control ON?)</source>
+        <translation>ریڈیو سے جواب نہیں (ایڈریس، پورٹ، Network Control ON؟)</translation>
+    </message>
+    <message>
+        <source>no stream grant (radio busy with another client?)</source>
+        <translation>اسٹریم کی اجازت نہیں (ریڈیو کسی اور کلائنٹ میں مصروف؟)</translation>
+    </message>
+    <message>
+        <source>CI-V/audio streams did not open</source>
+        <translation>CI-V/آڈیو اسٹریمز نہیں کھلیں</translation>
+    </message>
+    <message>
+        <source>the radio stopped answering</source>
+        <translation>ریڈیو نے جواب دینا بند کر دیا</translation>
+    </message>
+    <message>
+        <source>session token expired</source>
+        <translation>سیشن ٹوکن کی میعاد ختم</translation>
+    </message>
+</context>
+<context>
     <name>nbm::JtdxCompanion</name>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="74"/>
@@ -23210,38 +23598,38 @@ The PTT goes through CAT.</source>
 <context>
     <name>nbm::KstChat</name>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="97"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="98"/>
         <source>error: %1</source>
         <translation>خرابی: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="127"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="128"/>
         <source>no server</source>
         <translation>کوئی سرور نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="129"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="130"/>
         <source>connecting to %1</source>
         <translation>%1 سے جڑ رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="139"/>
-        <location filename="../widgets/NbmKstChat.cpp" line="157"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="140"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="158"/>
         <source>disconnected</source>
         <translation>منقطع</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="146"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="147"/>
         <source>connected</source>
         <translation>جڑا ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="210"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="211"/>
         <source>logging in as %1</source>
         <translation>%1 کے طور پر لاگ ان ہو رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstChat.cpp" line="221"/>
+        <location filename="../widgets/NbmKstChat.cpp" line="222"/>
         <source>in chat as %1</source>
         <translation>چیٹ میں بطور %1</translation>
     </message>
@@ -23455,7 +23843,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -23594,24 +23982,16 @@ The PTT goes through CAT.</source>
         <translation>کو: %1 ✕</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
         <source>Chat messages appear here</source>
-        <translation>چیٹ پیغامات یہاں نظر آتے ہیں</translation>
+        <translation type="vanished">چیٹ پیغامات یہاں نظر آتے ہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
-        <source>Call</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Air</source>
-        <translation>ہوا</translation>
+        <translation type="vanished">ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
         <source>Users</source>
-        <translation>صارفین</translation>
+        <translation type="vanished">صارفین</translation>
     </message>
 </context>
 <context>
@@ -23685,7 +24065,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
         <source>LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogBatchUpload.cpp" line="223"/>
@@ -23756,7 +24136,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
@@ -23780,7 +24160,7 @@ The PTT goes through CAT.</source>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="409"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <source>Band</source>
         <translation type="unfinished"></translation>
     </message>
@@ -23923,167 +24303,162 @@ without callsign or date: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="142"/>
-        <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored. Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="166"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="451"/>
         <source>Edit QSO</source>
         <translation>QSO میں ترمیم</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="450"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="168"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="451"/>
         <source>Add QSO manually</source>
         <translation>QSO دستی شامل کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="168"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="169"/>
         <source>Delete selected</source>
         <translation>منتخب حذف کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="169"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="170"/>
         <source>Default sort</source>
         <translation>طے شدہ ترتیب</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="170"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="171"/>
         <source>Close</source>
         <translation>بند کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="177"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="178"/>
         <source>Select one QSO to edit.</source>
         <translation>ترمیم کے لیے ایک QSO منتخب کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="266"/>
         <source>QSOs in the log: %1</source>
         <translation>لاگ میں QSOs: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="265"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="266"/>
         <source> (shown %1)</source>
         <translation> (دکھائے گئے %1)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="305"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="484"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="485"/>
         <source>No QSO selected.</source>
         <translation>کوئی QSO منتخب نہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="307"/>
         <source>Export in ADIF</source>
         <translation>ADIF میں برآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="306"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="307"/>
         <source>ADIF (*.adi)</source>
         <translation>ADIF (*.adi)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="312"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="313"/>
         <source>%1 QSOs exported.</source>
         <translation>%1 QSOs برآمد ہوئے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
         <source>Export in Cabrillo</source>
         <translation>Cabrillo میں برآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="319"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="339"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
         <source>Contest name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="323"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
         <source>Cabrillo (*.log *.cbr)</source>
         <translation>Cabrillo (*.log *.cbr)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="339"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="337"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="346"/>
         <source>Export in EDI</source>
         <translation>EDI میں برآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="336"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="337"/>
         <source>Band:</source>
         <translation>بینڈ:</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="345"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="346"/>
         <source>EDI (*.edi)</source>
         <translation>EDI (*.edi)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="362"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="363"/>
         <source>Duplicate QSOs</source>
         <translation>مکرر QSOs</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="364"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="365"/>
         <source>Duplicates are QSOs with the same callsign, band and mode, and:</source>
         <translation>مکرر وہ QSOs ہیں جن کا کال سائن، بینڈ اور موڈ ایک ہو، اور:</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="365"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="366"/>
         <source>the same start time (identical QSOs)</source>
         <translation>وہی آغاز کا وقت (یکساں QSOs)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="366"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="367"/>
         <source>start within (minutes):</source>
         <translation>اتنے منٹ میں شروع (منٹ):</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="370"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="371"/>
         <source>the same UTC day</source>
         <translation>اسی UTC دن</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="379"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="380"/>
         <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="391"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
         <source>No duplicate QSOs found.</source>
         <translation>کوئی مکرر QSO نہیں ملا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="393"/>
         <source>%1 duplicate QSOs in %2 groups: delete them from the log?
 A copy of the log is kept.</source>
         <translation>%2 گروپس میں %1 مکرر QSOs: انہیں لاگ سے حذف کریں؟
 لاگ کی ایک کاپی رکھی جاتی ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="406"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="407"/>
         <source>Log statistics</source>
         <translation>لاگ کے اعداد و شمار</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
-        <location filename="../widgets/NbmLogWindow.cpp" line="431"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="411"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="432"/>
         <source>Total</source>
         <translation>کل</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="473"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="474"/>
         <source>Callsign and date (YYYYMMDD) are needed.</source>
         <translation>کال سائن اور تاریخ (YYYYMMDD) درکار ہیں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="487"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="488"/>
         <source>Delete %1 QSOs from the log?
 %2
 A copy of the log is kept.</source>
@@ -24092,22 +24467,17 @@ A copy of the log is kept.</source>
 لاگ کی ایک کاپی رکھی جاتی ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="497"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="498"/>
         <source>Start a new empty log? The current one is kept as a copy next to it.</source>
         <translation>نیا خالی لاگ شروع کریں؟ موجودہ کو اس کے ساتھ کاپی کے طور پر رکھا جاتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="501"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="502"/>
         <source>Could not copy the old log: nothing changed.</source>
         <translation>پرانے لاگ کی کاپی نہیں ہو سکی: کچھ تبدیل نہیں ہوا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>Show only the QSOs from this UTC date and time (YYYYMMDDHHmmSS); the log itself is not changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <location filename="../widgets/NbmLogWindow.cpp" line="143"/>
         <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
 Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation type="unfinished"></translation>
@@ -24398,7 +24768,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="100"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation>'نیا' اور 'پہلے رابطہ' کی اسٹیٹس اطلاعات</translation>
+        <translation>&apos;نیا&apos; اور &apos;پہلے رابطہ&apos; کی اسٹیٹس اطلاعات</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="106"/>
@@ -24519,80 +24889,80 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation>لائن کے آخر میں a priori ٹیگ (a1...a9) نہ دکھائیں؛ '?' رہتا ہے</translation>
+        <translation>لائن کے آخر میں a priori ٹیگ (a1...a9) نہ دکھائیں؛ &apos;?&apos; رہتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="189"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="204"/>
         <source>Colour set to edit:</source>
         <translation>ترمیم کے لیے رنگ سیٹ:</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="190"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="205"/>
         <source>light theme</source>
         <translation>روشن تھیم</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="191"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="206"/>
         <source>dark theme</source>
         <translation>تاریک تھیم</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="192"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="207"/>
         <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="194"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
         <source>Default colours</source>
         <translation>طے شدہ رنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="195"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="210"/>
         <source>Back to the standard colours of the chosen set (Cancel discards)</source>
         <translation>منتخب سیٹ کے معیاری رنگوں پر واپس (Cancel رد کرتا ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="205"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>Configuration tips: click a button to choose its colour</source>
         <translation>ترتیب کے مشورے: رنگ منتخب کرنے کے لیے بٹن پر کلک کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="225"/>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="229"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="244"/>
         <source>Transmitted message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="234"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="249"/>
         <source>RR73/73</source>
         <translation>RR73/73</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="238"/>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="253"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ/73 in message</source>
         <translation>پیغام میں CQ/73</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="239"/>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="245"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="254"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>My Call in message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="248"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="255"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="263"/>
         <source>Other standard message</source>
         <translation>دوسرا معیاری پیغام</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="246"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ in message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="277"/>
-        <location filename="../widgets/NbmNotifyPage.cpp" line="285"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="292"/>
+        <location filename="../widgets/NbmNotifyPage.cpp" line="300"/>
         <source>Worked one</source>
         <translation>ایک بار رابطہ</translation>
     </message>
@@ -24633,287 +25003,307 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
 <context>
     <name>nbm::PingDisplay</name>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="264"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="260"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="277"/>
         <source>Meteor scatter display</source>
         <translation>میٹیور اسکیٹر ڈسپلے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="275"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="288"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="286"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="300"/>
         <source>same view for all MS modes, as in MSHV</source>
         <translation>تمام MS موڈز کے لیے وہی منظر، جیسے MSHV میں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="290"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>ZAP carriers</source>
         <translation>ZAP کیریئرز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="291"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="305"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
         <source>NB2 (spares the pings)</source>
         <translation>NB2 (پنگز کو بچاتا ہے)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="294"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
         <source>Auto (neural network)</source>
         <translation>خودکار (نیورل نیٹ ورک)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="302"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="316"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="309"/>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1039"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="323"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1129"/>
         <source>Previous period</source>
         <translation>پچھلی مدت</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="318"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="332"/>
         <source>Main window</source>
         <translation>مرکزی ونڈو</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="357"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="371"/>
         <source>White line level</source>
         <translation>سفید لکیر کی سطح</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="358"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="372"/>
         <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="380"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
         <source>Back to 0 dB</source>
         <translation>0 dB پر واپس</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="403"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="409"/>
         <source>left click: narrow window</source>
         <translation>بایاں کلک: تنگ ونڈو</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="389"/>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="395"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="403"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="409"/>
         <source>right click: double window</source>
         <translation>دایاں کلک: دوہری ونڈو</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="416"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="430"/>
         <source>Tone · Contrast</source>
         <translation>ٹون · کنٹراسٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="439"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="454"/>
         <source>Tone: brighter or darker waterfall (drawing only, decoding does not change)</source>
         <translation>ٹون: واٹر فال زیادہ روشن یا تاریک (صرف ڈرائنگ، ڈی کوڈنگ نہیں بدلتی)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="441"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="456"/>
         <source>Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)</source>
         <translation>کنٹراسٹ: کمزور سگنل کتنی جلدی پیلے ہوں (صرف ڈرائنگ، ڈی کوڈنگ نہیں بدلتی)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="461"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="476"/>
         <source>2D: current period and previous period one under the other</source>
         <translation>2D: موجودہ اور پچھلی مدت ایک کے نیچے ایک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="462"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="477"/>
         <source>1D: one display only, twice as tall (D1 or D2)</source>
         <translation>1D: صرف ایک ڈسپلے، دگنا اونچا (D1 یا D2)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="463"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="478"/>
         <source>D1: with one display, show the current period</source>
         <translation>D1: ایک ڈسپلے کے ساتھ، موجودہ مدت دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="464"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="479"/>
         <source>D2: with one display, show the previous period</source>
         <translation>D2: ایک ڈسپلے کے ساتھ، پچھلی مدت دکھائیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="484"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="499"/>
         <source>Ping decodes</source>
         <translation>Ping ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="487"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="502"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
         <translation>Dec · UTC · t (s) · dB · ms · DF · Message</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="497"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="512"/>
         <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
         <translation>ڈبل کلک: اس پنگ کو ڈی کوڈ کریں (تنگ ونڈو) · دایاں کلک: تنگ یا دوہری ونڈو</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="504"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="519"/>
         <source>Decode this ping (narrow window)</source>
         <translation>اس پنگ کو ڈی کوڈ کریں (تنگ ونڈو)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="505"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="520"/>
         <source>Decode this ping (double window)</source>
         <translation>اس پنگ کو ڈی کوڈ کریں (دوہری ونڈو)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="544"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="559"/>
         <source>Speed</source>
         <translation>رفتار</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="545"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="560"/>
         <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="550"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="565"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="551"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
         <source>Lowest audio frequency shown on the display</source>
         <translation>ڈسپلے پر دکھائی جانے والی کم از کم آڈیو فریکوئنسی</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="552"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="567"/>
         <source>Width</source>
         <translation>چوڑائی</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="553"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
         <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
         <translation>ڈسپلے پر دکھائی جانے والی آڈیو بینڈ وڈتھ (کل 6000 Hz تک)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="581"/>
         <source>Save 1</source>
         <translation>محفوظ 1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="567"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="582"/>
         <source>Save the current period (display 1) as a WAV file in the Save folder</source>
         <translation>موجودہ مدت (ڈسپلے 1) کو Save فولڈر میں WAV فائل کے طور پر محفوظ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="583"/>
         <source>Save 2</source>
         <translation>محفوظ 2</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="569"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="584"/>
         <source>Save the previous period (display 2) as a WAV file in the Save folder</source>
         <translation>پچھلی مدت (ڈسپلے 2) کو Save فولڈر میں WAV فائل کے طور پر محفوظ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="588"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="603"/>
         <source>Meteor scatter mode in reception (choose it with the mode pills)</source>
         <translation>وصولی میں میٹیور اسکیٹر موڈ (mode pills سے منتخب کریں)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="599"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="611"/>
+        <source>Threshold</source>
+        <translation>دہلیز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
+        <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines</source>
+        <translation>FSK441: ڈی کوڈنگ کے لیے شور سے اوپر پنگ کی کم از کم طاقت (MSHV «S dB»: MSHV +1 dB استعمال کرتا ہے، NBMODES -1 dB)۔ کمزور پنگز کے لیے اسے کم کریں (-2 dB تک): زیادہ پنگز ڈی کوڈ ہوتے ہیں، اور زیادہ غلط لائنیں بھی (? یا ⚠ کے ساتھ سرمئی دکھائی جاتی ہیں، یہ Auto-sequence نہیں چلاتیں)۔ اگر شور سے بہت زیادہ لائنیں آئیں تو اسے بڑھائیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="623"/>
+        <source>Partial</source>
+        <translation>جزوی</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>FSK441: short pings (up to 120 ms) also show the piece of message they carry, instead of being discarded</source>
+        <translation>FSK441: مختصر پنگز (120 ms تک) رد کیے جانے کے بجائے اپنے ساتھ لائے گئے پیغام کا ٹکڑا بھی دکھاتے ہیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="648"/>
         <source>Decode all</source>
         <translation>سب ڈی کوڈ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="600"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="649"/>
         <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="604"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="653"/>
         <source>Real time</source>
         <translation>حقیقی وقت</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="605"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="654"/>
         <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="667"/>
         <source>Message being sent or about to be sent</source>
         <translation>پیغام جو بھیجا جا رہا ہے یا بھیجا جانے والا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="938"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1020"/>
         <source>Nothing to save yet: the display is empty</source>
         <translation>ابھی محفوظ کرنے کو کچھ نہیں: ڈسپلے خالی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1042"/>
         <source>Saved: %1</source>
         <translation>محفوظ: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="960"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1042"/>
         <source>Could not save: %1</source>
         <translation>محفوظ نہیں ہو سکا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1035"/>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1121"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1124"/>
         <source>Selected ping</source>
         <translation>منتخب پنگ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1036"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1122"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
         <translation>نیچے کلک کیے گئے علاقے کا زوم (%1–%2 s)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1038"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1124"/>
         <source>click on a ping below</source>
         <translation>نیچے کسی پنگ پر کلک کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1040"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1130"/>
         <source>Whole period</source>
         <translation>پوری مدت</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1041"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1131"/>
         <source>previous</source>
         <translation>پچھلا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1051"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1141"/>
         <source>click</source>
         <translation>کلک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1058"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1148"/>
         <source>(not decoded) · double click to decode</source>
         <translation>(ڈی کوڈ نہیں ہوا) · ڈی کوڈ کے لیے ڈبل کلک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1075"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1165"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1143"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24922,554 +25312,1168 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>اگلے ورژنز میں آ رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
-        <translation>Dec نمبر اسپیکٹرم کی سرخ لکیر سے ملتا ہے؛ ms کالم پنگ کی لمبائی ہے</translation>
+        <translation type="vanished">Dec نمبر اسپیکٹرم کی سرخ لکیر سے ملتا ہے؛ ms کالم پنگ کی لمبائی ہے</translation>
     </message>
     <message>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>آڈیو کا انتظار (MSK144، مانیٹر آن)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>waterfall · power curve · red lines = decodes</source>
-        <translation>واٹر فال · پاور کرو · سرخ لکیریں = ڈی کوڈز</translation>
+        <translation type="vanished">واٹر فال · پاور کرو · سرخ لکیریں = ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>RX خارج</translation>
     </message>
 </context>
 <context>
+    <name>nbm::Qo100Page</name>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="94"/>
+        <source>Frequencies in use (updated while you change the dial or the LO)</source>
+        <translation>استعمال میں فریکوئنسیاں (ڈائل یا LO بدلتے ہوئے اپ ڈیٹ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="100"/>
+        <source>Reception (downlink, dial)</source>
+        <translation>وصولی (ڈاؤن لنک، ڈائل)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="105"/>
+        <source>At the SDR (feed)</source>
+        <translation>SDR پر (فیڈ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="106"/>
+        <source>PSK beacon</source>
+        <translation>PSK بیکن</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="107"/>
+        <source>Transmission (uplink)</source>
+        <translation>ترسیل (اپ لنک)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="111"/>
+        <source>To the radio via CAT</source>
+        <translation>ریڈیو کو CAT کے ذریعے</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="112"/>
+        <source>TX audio</source>
+        <translation>TX آڈیو</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="118"/>
+        <source>Satellite</source>
+        <translation>سیٹلائٹ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="120"/>
+        <source>Use QO-100 (narrowband transponder)</source>
+        <translation>QO-100 استعمال کریں (نیرو بینڈ ٹرانسپونڈر)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="123"/>
+        <source>FT8 and FT4 · %1</source>
+        <translation>FT8 اور FT4 · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="124"/>
+        <source>FT8 only · %1</source>
+        <translation>صرف FT8 · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="125"/>
+        <source>FT4 only · %1</source>
+        <translation>صرف FT4 · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="126"/>
+        <source>Starting dial:</source>
+        <translation>ابتدائی ڈائل:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="128"/>
+        <source>downlink − 8089,500 MHz (fixed)</source>
+        <translation>ڈاؤن لنک − 8089,500 MHz (مقررہ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="130"/>
+        <source>TX conversion:</source>
+        <translation>TX کنورژن:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="136"/>
+        <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
+        <translation>ڈش فیڈ پر LNB کا لوکل آسیلیٹر (عموماً 9750 MHz)۔ «SDR وصولی کا ماخذ» کے ٹرانسورٹر آفسیٹ والی ہی قدر۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="138"/>
+        <source>LNB LO:</source>
+        <translation>LNB LO:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="140"/>
+        <source>external radio, via CAT (split)</source>
+        <translation>بیرونی ریڈیو، CAT کے ذریعے (split)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="142"/>
+        <source>Transmission:</source>
+        <translation>ترسیل:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="144"/>
+        <source>The 2.4 GHz transverter is set as today in Frequencies › Station (13cm band).</source>
+        <translation>2.4 GHz ٹرانسورٹر Frequencies › Station (13cm بینڈ) میں آج کی طرح سیٹ ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="152"/>
+        <source>Beacon alignment</source>
+        <translation>بیکن کی ہم آہنگی</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="154"/>
+        <source>Continuous automatic lock to the PSK beacon %1</source>
+        <translation>PSK بیکن %1 پر مسلسل خودکار لاک</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="158"/>
+        <source>Search within:</source>
+        <translation>میں تلاش کریں:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="163"/>
+        <source>Current correction:</source>
+        <translation>موجودہ تصحیح:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="166"/>
+        <source>keep the last correction</source>
+        <translation>آخری تصحیح رکھیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="167"/>
+        <source>go back to zero</source>
+        <translation>صفر پر واپس جائیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="168"/>
+        <source>Without beacon:</source>
+        <translation>بیکن کے بغیر:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="171"/>
+        <source>Open the wide view…</source>
+        <translation>وسیع منظر کھولیں…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="172"/>
+        <source>Reset the correction</source>
+        <translation>تصحیح ری سیٹ کریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="189"/>
+        <source>Reception with the SDR (the same options as «SDR receive source…»)</source>
+        <translation>SDR سے وصولی («SDR receive source…» جیسے اختیارات)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="192"/>
+        <source>on</source>
+        <translation>آن</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="193"/>
+        <source>Receive from the SDR:</source>
+        <translation>SDR سے وصول کریں:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="196"/>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>نیٹ ورک پر RTL-SDR (rtl_tcp)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="197"/>
+        <source>TCI I/Q</source>
+        <translation>TCI I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="198"/>
+        <source>I/Q sound card</source>
+        <translation>I/Q ساؤنڈ کارڈ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="199"/>
+        <source>IC-7610 I/Q</source>
+        <translation>IC-7610 I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="199"/>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV فائل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="207"/>
+        <source>Engine:</source>
+        <translation>انجن:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="210"/>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="215"/>
+        <source>Device / file:</source>
+        <translation>ڈیوائس / فائل:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="218"/>
+        <source>SDR source</source>
+        <translation>SDR ماخذ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="219"/>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="219"/>
+        <source>DLL (*.dll)</source>
+        <translation>DLL (*.dll)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="226"/>
+        <source>Sample rate:</source>
+        <translation>سیمپل ریٹ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="231"/>
+        <source>Audio gain:</source>
+        <translation>آڈیو گین:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="238"/>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="244"/>
+        <source>SDRplay LNA / GR:</source>
+        <translation>SDRplay LNA / GR:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="246"/>
+        <source>NB-smart (short pulses on the I/Q)</source>
+        <translation>NB-smart (I/Q پر مختصر پلس)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="247"/>
+        <source>Noise blanker:</source>
+        <translation>نوائز بلینکر:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="251"/>
+        <source>SDR center:</source>
+        <translation>SDR مرکز:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="360"/>
+        <source>QO-100 band · %1 list</source>
+        <translation>QO-100 بینڈ · %1 فہرست</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="361"/>
+        <source> and </source>
+        <translation> اور </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="362"/>
+        <source>− LNB LO
+%1
+− drift %2
+→</source>
+        <translation>− LNB LO
+%1
+− ڈرفٹ %2
+→</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="371"/>
+        <source>off</source>
+        <translation>آف</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="372"/>
+        <source>waiting for the SDR</source>
+        <translation>SDR کا انتظار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="373"/>
+        <source>outside the SDR band</source>
+        <translation>SDR بینڈ سے باہر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="374"/>
+        <source>locked</source>
+        <translation>مقفل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="375"/>
+        <source>searching</source>
+        <translation>تلاش جاری</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="378"/>
+        <source>%1 · offset %2 · S/N %3 dB</source>
+        <translation>%1 · آفسیٹ %2 · S/N %3 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="382"/>
+        <source>= reception − 8089,500 MHz</source>
+        <translation>= وصولی − 8089,500 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="383"/>
+        <source>13cm offset
+(Frequencies › Station)
+%1
+→</source>
+        <translation>13cm آفسیٹ
+(Frequencies › Station)
+%1
+→</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="383"/>
+        <source>none</source>
+        <translation>کوئی نہیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="392"/>
+        <source>real TX %1</source>
+        <translation>حقیقی TX %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="393"/>
+        <source>%1 (on the SDR)</source>
+        <translation>%1 (SDR پر)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100Page.cpp" line="394"/>
+        <source>follows the dial (%1 MHz)</source>
+        <translation>ڈائل کے ساتھ چلتا ہے (%1 MHz)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100Plot</name>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="172"/>
+        <source>digital segment</source>
+        <translation>ڈیجیٹل حصہ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="230"/>
+        <source>CW beacon %1</source>
+        <translation>CW بیکن %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="231"/>
+        <source>beacon %1</source>
+        <translation>بیکن %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="232"/>
+        <source>PSK beacon %1</source>
+        <translation>PSK بیکن %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="240"/>
+        <source>measured %1 → %2</source>
+        <translation>ناپا گیا %1 → %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="252"/>
+        <source>RX dial %1</source>
+        <translation>RX ڈائل %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="259"/>
+        <source>waterfall · last 60 s</source>
+        <translation>واٹر فال · آخری 60 s</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Qo100View</name>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="314"/>
+        <source>QO-100 wide view (from the SDR)</source>
+        <translation>QO-100 وسیع منظر (SDR سے)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="336"/>
+        <source>Whole transponder</source>
+        <translation>پورا ٹرانسپونڈر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="337"/>
+        <source>Digital segment</source>
+        <translation>ڈیجیٹل حصہ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="338"/>
+        <source>Around the beacon</source>
+        <translation>بیکن کے اردگرد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="350"/>
+        <source>Reset</source>
+        <translation>ری سیٹ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="351"/>
+        <source>Reset the LNB correction</source>
+        <translation>LNB تصحیح ری سیٹ کریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="357"/>
+        <source>Click in the spectrum = move the RX dial there (only in the digital segment) · wheel = zoom · drag = scroll</source>
+        <translation>اسپیکٹرم میں کلک = RX ڈائل وہاں لے جائیں (صرف ڈیجیٹل حصے میں) · وہیل = زوم · گھسیٹیں = اسکرول</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="360"/>
+        <source>Automatic lock to the beacon</source>
+        <translation>بیکن پر خودکار لاک</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="387"/>
+        <source>Beacon locked</source>
+        <translation>بیکن مقفل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="392"/>
+        <source>Waiting for the SDR</source>
+        <translation>SDR کا انتظار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="392"/>
+        <source>Beacon outside the SDR band</source>
+        <translation>بیکن SDR بینڈ سے باہر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="392"/>
+        <source>Searching for the beacon</source>
+        <translation>بیکن تلاش ہو رہا ہے</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="395"/>
+        <source>LNB offset %1</source>
+        <translation>LNB آفسیٹ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="396"/>
+        <source>S/N %1 dB</source>
+        <translation>S/N %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="396"/>
+        <source>S/N —</source>
+        <translation>S/N —</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmQo100View.cpp" line="397"/>
+        <source>updated %1</source>
+        <translation>اپ ڈیٹ %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::RfPowerControl</name>
+    <message>
+        <source>Power</source>
+        <translation>پاور</translation>
+    </message>
+    <message>
+        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
+        <translation>CAT کے ذریعے ریڈیو RF پاور۔ NBMODES اسے صرف تب بدلتا ہے جب آپ یہ سلائیڈر ہلائیں۔</translation>
+    </message>
+    <message>
+        <source>Radio RF power</source>
+        <translation>ریڈیو RF پاور</translation>
+    </message>
+</context>
+<context>
     <name>nbm::SdrAudioInput</name>
     <message>
-        <location filename="../Audio/NbmSdrInput.cpp" line="291"/>
+        <location filename="../Audio/NbmSdrInput.cpp" line="349"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
         <translation>SDR ان پٹ کو 48 kHz آڈیو راستہ چاہیے (downsample فیکٹر 4)۔</translation>
     </message>
     <message>
-        <location filename="../Audio/NbmSdrInput.cpp" line="305"/>
+        <location filename="../Audio/NbmSdrInput.cpp" line="363"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation>SDR ماخذ "%1" اس کمپیوٹر پر دستیاب نہیں۔</translation>
+        <translation>SDR ماخذ &quot;%1&quot; اس کمپیوٹر پر دستیاب نہیں۔</translation>
     </message>
     <message>
-        <location filename="../Audio/NbmSdrInput.cpp" line="311"/>
+        <location filename="../Audio/NbmSdrInput.cpp" line="369"/>
         <source>Failed to initialize audio sink device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Audio/NbmSdrInput.cpp" line="354"/>
+        <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation>SDR ماخذ "%1": %2</translation>
+        <translation>SDR ماخذ &quot;%1&quot;: %2</translation>
     </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="190"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="193"/>
         <source>Could not copy %1 to %2</source>
         <translation>%1 کو %2 میں کاپی نہیں کر سکا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="209"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="212"/>
         <source>Could not read %1</source>
         <translation>%1 پڑھا نہیں جا سکا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="244"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="247"/>
         <source>Could not write %1</source>
         <translation>%1 لکھا نہیں جا سکا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="280"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="284"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="289"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="283"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="288"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="293"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="289"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>Hardware</source>
         <translation>ہارڈویئر</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="293"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Rig</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="293"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Fake It</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>Region %1</source>
         <translation>علاقہ %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="306"/>
         <source>on</source>
         <translation>آن</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="303"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="306"/>
         <source>off</source>
         <translation>آف</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="387"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="741"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="392"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="829"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="391"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="745"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="396"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="833"/>
         <source>not a valid callsign</source>
         <translation>درست کال سائن نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="398"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="752"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="403"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="840"/>
         <source>Locator</source>
         <translation>لوکیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="402"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="756"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="407"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="844"/>
         <source>not a valid locator</source>
         <translation>درست لوکیٹر نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="413"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="764"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="418"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="852"/>
         <source>IARU region</source>
         <translation>IARU علاقہ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="428"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="433"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="864"/>
         <source>no sound card with this name on this computer</source>
         <translation>اس کمپیوٹر پر اس نام کا کوئی ساؤنڈ کارڈ نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="444"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="449"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="869"/>
         <source>Sound card input</source>
         <translation>ساؤنڈ کارڈ ان پٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="445"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="786"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="450"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="875"/>
         <source>Input channel</source>
         <translation>ان پٹ چینل</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="446"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="782"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="451"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="870"/>
         <source>Sound card output</source>
         <translation>ساؤنڈ کارڈ آؤٹ پٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="447"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="452"/>
         <source>Output channel</source>
         <translation>آؤٹ پٹ چینل</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="798"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="461"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="889"/>
         <source>Radio</source>
         <translation>ریڈیو</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="467"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
         <translation>یہ ماڈل NBMODES کی ریڈیو فہرست میں نہیں: Settings › Radio میں ہاتھ سے منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="468"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="473"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
         <translation>Settings میں OK دبانے پر ریڈیو دوبارہ جڑتا ہے: PTT جانچیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="481"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="822"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="486"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="913"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="957"/>
         <source>CAT port</source>
         <translation>CAT پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="488"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="560"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="493"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="921"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
         <translation>%1 اس کمپیوٹر پر نہیں ملا: صرف جوڑنے کا ارادہ ہو تو منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="491"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="496"/>
         <source>goes with the radio model: check it by hand</source>
         <translation>ریڈیو ماڈل کے ساتھ جاتا ہے: ہاتھ سے جانچیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="502"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="507"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>CAT baud rate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="530"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
         <source>Data bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="532"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="537"/>
         <source>Stop bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="534"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="539"/>
         <source>Handshake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="542"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="858"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="974"/>
         <source>PTT method</source>
         <translation>PTT طریقہ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="862"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="552"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="978"/>
         <source>check the PTT port before transmitting</source>
         <translation>ٹرانسمٹ سے پہلے PTT پورٹ چیک کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="555"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="560"/>
         <source>PTT port</source>
         <translation>PTT پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="571"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="576"/>
         <source>Split operation</source>
         <translation>Split آپریشن</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="585"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="590"/>
         <source>CAT poll interval (s)</source>
         <translation>CAT پول وقفہ (s)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="595"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="894"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="600"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1028"/>
         <source>UDP server</source>
         <translation>UDP سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="599"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="604"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1032"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
         <translation>یہ JTAlert یا GridTracker کی طرف اشارہ کر سکتا ہے: صرف تب منتخب کریں جب NBMODES وہاں بھی بھیجے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="608"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="909"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="613"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1043"/>
         <source>UDP server port</source>
         <translation>UDP سرور پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="613"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="618"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1048"/>
         <source>not a valid port</source>
         <translation>درست پورٹ نہیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="630"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="883"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="635"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1017"/>
         <source>Spot to PSK Reporter</source>
         <translation>PSK Reporter کو اسپاٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="631"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="871"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1001"/>
         <source>on, contests only</source>
         <translation>آن، صرف کنٹیسٹس</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="644"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1001"/>
         <source>on, every QSO</source>
         <translation>آن، ہر QSO</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="647"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="652"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1004"/>
         <source>Log QSO automatically</source>
         <translation>QSO خودکار لاگ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="660"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="665"/>
         <source>Frequency list</source>
         <translation>فریکوئنسی کی فہرست</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="661"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="666"/>
         <source>present</source>
         <translation>موجود</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="668"/>
         <source>not imported: NBMODES keeps its own band plan</source>
         <translation>درآمد نہیں ہوا: NBMODES اپنا بینڈ پلان رکھتا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="669"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="674"/>
         <source>Other configurations</source>
         <translation>دیگر ترتیبات</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="672"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="677"/>
         <source>not read: only the configuration in use is imported</source>
         <translation>پڑھا نہیں: صرف استعمال شدہ ترتیب درآمد ہوتی ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="686"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="691"/>
         <source>Notifications: colours and choices</source>
         <translation>اطلاعات: رنگ اور انتخاب</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="687"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="692"/>
         <source>NBMODES ones</source>
         <translation>NBMODES والے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="693"/>
         <source>%1 colours, %2 choices (%3 set)</source>
         <translation>%1 رنگ، %2 انتخاب (%3 سیٹ)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="694"/>
         <source>dark</source>
         <translation>تاریک</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="689"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="694"/>
         <source>light</source>
         <translation>روشن</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
-        <source>Macros, log uploads, passwords</source>
-        <translation>میکروز، لاگ اپ لوڈز، پاس ورڈز</translation>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="720"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1063"/>
+        <source>Transmission and station</source>
+        <translation>ترسیل اور اسٹیشن</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="699"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="720"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1063"/>
+        <source>Decoder</source>
+        <translation>ڈی کوڈر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="721"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1064"/>
+        <source>Spectrum and waterfall</source>
+        <translation>اسپیکٹرم اور واٹرفال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="721"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1064"/>
+        <source>Main window and operating</source>
+        <translation>مرکزی ونڈو اور آپریٹنگ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Filters by continent</source>
+        <translation>براعظم کے لحاظ سے فلٹرز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1065"/>
+        <source>Log and network</source>
+        <translation>لاگ اور نیٹ ورک</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="723"/>
+        <source>Radio: DTR/RTS, audio source, power, calibration</source>
+        <translation>ریڈیو: DTR/RTS، آڈیو ماخذ، پاور، کیلیبریشن</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/NbmSettingsImport.cpp" line="745"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1087"/>
+        <source>%n setting(s)</source>
+        <translation>
+            <numerusform>%n ترتیب</numerusform>
+            <numerusform>%n ترتیبات</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/NbmSettingsImport.cpp" line="746"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
+        <source>%n different</source>
+        <translation>
+            <numerusform>%n مختلف</numerusform>
+            <numerusform>%n مختلف</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="750"/>
+        <source>DTR/RTS can key the radio: check the PTT before transmitting</source>
+        <translation>DTR/RTS ریڈیو کو ٹرانسمٹ پر ڈال سکتے ہیں: ٹرانسمٹ کرنے سے پہلے PTT جانچیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="751"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1093"/>
+        <source>used from the next start of NBMODES</source>
+        <translation>NBMODES کے اگلے آغاز سے استعمال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="757"/>
+        <source>JTDX values out of range for NBMODES</source>
+        <translation>NBMODES کی حد سے باہر JTDX قدریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="761"/>
+        <source>not imported, NBMODES keeps its own</source>
+        <translation>درآمد نہیں کیے گئے، NBMODES اپنی رکھتا ہے</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="767"/>
+        <source>JTDX settings not yet in NBMODES</source>
+        <translation>JTDX ترتیبات جو ابھی NBMODES میں نہیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="771"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1126"/>
+        <source>not imported: NBMODES has no such function yet (list in the tooltip)</source>
+        <translation>درآمد نہیں کیے گئے: NBMODES میں ابھی یہ فنکشن نہیں (فہرست ٹول ٹپ میں)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="783"/>
+        <source>Window positions, JTDX folders, macros, frequency list, passwords</source>
+        <translation>ونڈوز کی پوزیشنیں، JTDX فولڈرز، میکروز، فریکوئنسی فہرست، پاس ورڈز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1065"/>
+        <source>Meaning not verified in the MSHV code</source>
+        <translation>MSHV کوڈ میں مطلب کی تصدیق نہیں ہوئی</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1100"/>
+        <source>MSHV transverter offsets</source>
+        <translation>MSHV ٹرانسورٹر آفسیٹس</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1106"/>
+        <source>set them by hand in Settings › Frequencies › Station information</source>
+        <translation>انہیں Settings › Frequencies › Station information میں ہاتھ سے سیٹ کریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1112"/>
+        <source>MSHV values not taken by NBMODES</source>
+        <translation>MSHV قدریں جو NBMODES نے نہیں لیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
+        <source>not imported, NBMODES keeps its own (MSK144 F Tol always starts from 500 Hz)</source>
+        <translation>درآمد نہیں کیے گئے، NBMODES اپنی رکھتا ہے (MSK144 F Tol ہمیشہ 500 Hz سے شروع ہوتا ہے)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
+        <source>MSHV settings not yet in NBMODES</source>
+        <translation>MSHV ترتیبات جو ابھی NBMODES میں نہیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1135"/>
+        <source>Window positions, momentary values, log passwords and keys</source>
+        <translation>ونڈوز کی پوزیشنیں، لمحاتی قدریں، لاگ کے پاس ورڈز اور کلیدیں</translation>
+    </message>
+    <message>
+        <source>Macros, log uploads, passwords</source>
+        <translation type="vanished">میکروز، لاگ اپ لوڈز، پاس ورڈز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="784"/>
         <source>Macros, colours, log uploads, passwords</source>
         <translation>میکروز، رنگ، لاگ اپ لوڈز، پاس ورڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="701"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="944"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="786"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1137"/>
         <source>never imported</source>
         <translation>کبھی درآمد نہیں ہوا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="716"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1120"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="801"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1314"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
         <translation>%1 میں MSHV کی ترتیبات نہیں (settings/ms_settings نہیں ملا)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="767"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="855"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
         <translation>MSHV علاقوں کو اپنے انداز میں نمبر دیتا ہے: ہاتھ سے سیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="789"/>
         <source>meaning not verified: set it by hand</source>
-        <translation>مطلب تصدیق شدہ نہیں: ہاتھ سے سیٹ کریں</translation>
+        <translation type="vanished">مطلب تصدیق شدہ نہیں: ہاتھ سے سیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="895"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
         <translation>MSHV کی اپنی ریڈیو فہرست ہے: Settings › Radio میں ماڈل ہاتھ سے منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="809"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="900"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="961"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
         <translation>MSHV کی اپنی ریڈیو فہرست ہے: صرف تب منتخب کریں جب واقعی وہی ماڈل ہو</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="831"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="922"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
         <translation>NBMODES ریڈیو سیریل پورٹ استعمال نہیں کرتا: پہلے ریڈیو ماڈل ہاتھ سے منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="832"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="923"/>
         <source>choose the radio model by hand if it is not the right one</source>
         <translation>اگر ریڈیو ماڈل درست نہیں تو ہاتھ سے منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="887"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1021"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1092"/>
         <source>meaning not verified: tick it only if you are sure</source>
         <translation>مطلب تصدیق شدہ نہیں: صرف یقین ہو تو منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="926"/>
         <source>Network rig server port</source>
         <translation>نیٹ ورک رِگ سرور پورٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="933"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation>rigctld سرور، Tools مینو: فوراً محفوظ (Settings کے ذریعے نہیں)، اگلے آغاز سے استعمال</translation>
+        <translation type="vanished">rigctld سرور، Tools مینو: فوراً محفوظ (Settings کے ذریعے نہیں)، اگلے آغاز سے استعمال</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="942"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation>میکروز، رنگ، MSHV کی دیگر ترتیبات</translation>
+        <translation type="vanished">میکروز، رنگ، MSHV کی دیگر ترتیبات</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1168"/>
         <source>%1 (%2 configurations)</source>
         <translation>%1 (%2 ترتیبات)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="993"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="995"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1186"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1188"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
         <translation>WSJT-X / JTDX / MSHV سے ترتیبات درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1002"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1195"/>
         <source>Other .ini file…</source>
         <translation>دوسری .ini فائل…</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1003"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>MSHV folder…</source>
         <translation>MSHV فولڈر…</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1207"/>
         <source>Parameter</source>
         <translation>پیرامیٹر</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1207"/>
         <source>NBMODES now</source>
         <translation>NBMODES اب</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1207"/>
         <source>Imported</source>
         <translation>درآمد شدہ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1014"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1207"/>
         <source>Note</source>
         <translation>نوٹ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1022"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1215"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1222"/>
         <source>Import selected</source>
         <translation>منتخب درآمد کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1057"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1250"/>
         <source>same value</source>
         <translation>وہی قدر</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1075"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1269"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
         <translation>اس کمپیوٹر پر WSJT-X، JTDX یا MSHV کی ترتیبات نہیں ملیں: فائل یا فولڈر منتخب کریں۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1282"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1102"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1296"/>
         <source>WSJT-X or JTDX settings file</source>
         <translation>WSJT-X یا JTDX کی ترتیبات کی فائل</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1104"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1298"/>
         <source>Settings (*.ini)</source>
         <translation>ترتیبات (*.ini)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1109"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1303"/>
         <source>This is a settings file of NBMODES itself.</source>
         <translation>یہ خود NBMODES کی ترتیبات کی فائل ہے۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1310"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
         <translation>MSHV فولڈر (جس میں settings/ms_settings ہو)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1150"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1344"/>
         <source>Nothing selected: nothing has been changed.</source>
         <translation>کچھ منتخب نہیں: کچھ تبدیل نہیں ہوا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1161"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1355"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
         <translation>NBMODES ترتیبات کی کاپی %1 میں محفوظ نہیں ہو سکی: کچھ درآمد نہیں ہوا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1224"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1442"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1225"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1443"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1228"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1446"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
         <translation>درآمد نہیں ہوا، NBMODES ریڈیو دوسری قسم کا پورٹ استعمال کرتا ہے (پہلے ریڈیو ماڈل منتخب کریں): %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1231"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1449"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
         <translation>فوراً محفوظ، NBMODES کے اگلے آغاز سے استعمال: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1232"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1453"/>
+        <source>Set aside for the next start of NBMODES (close and reopen NBMODES to use them): %1</source>
+        <translation>NBMODES کے اگلے آغاز کے لیے الگ رکھا گیا (استعمال کے لیے NBMODES بند کر کے دوبارہ کھولیں): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1456"/>
+        <source>Could not be saved, nothing changed for: %1</source>
+        <translation>محفوظ نہیں ہو سکا، ان کے لیے کچھ نہیں بدلا: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1457"/>
         <source>Nothing has been changed.</source>
         <translation>کچھ تبدیل نہیں ہوا۔</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1233"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>کاپیاں: %1</translation>
     </message>
@@ -25477,83 +26481,83 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
 <context>
     <name>nbm::TopBars</name>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="82"/>
+        <location filename="../widgets/NbmStrips.cpp" line="86"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
         <translation>نیرو بینڈ ڈیجیٹل موڈز
 از Costantino IC8TEM</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="94"/>
+        <location filename="../widgets/NbmStrips.cpp" line="98"/>
         <source>Open spectrum</source>
         <translation>اسپیکٹرم کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="95"/>
-        <location filename="../widgets/NbmStrips.cpp" line="313"/>
+        <location filename="../widgets/NbmStrips.cpp" line="99"/>
+        <location filename="../widgets/NbmStrips.cpp" line="317"/>
         <source>Open MS display</source>
         <translation>MS ڈسپلے کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="96"/>
+        <location filename="../widgets/NbmStrips.cpp" line="100"/>
         <source>Open the wide spectrum and waterfall window</source>
         <translation>وسیع اسپیکٹرم اور واٹر فال ونڈو کھولیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="97"/>
+        <location filename="../widgets/NbmStrips.cpp" line="101"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
         <translation>میٹیور اسکیٹر ڈسپلے کھولیں (پنگز اور ان کے ڈی کوڈز)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="121"/>
+        <location filename="../widgets/NbmStrips.cpp" line="125"/>
         <source>Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="123"/>
+        <location filename="../widgets/NbmStrips.cpp" line="127"/>
         <source>Band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="181"/>
+        <location filename="../widgets/NbmStrips.cpp" line="185"/>
         <source>%1: coming in the next versions</source>
         <translation>%1: اگلے ورژنز میں آ رہا ہے</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="220"/>
+        <location filename="../widgets/NbmStrips.cpp" line="224"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="259"/>
+        <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="313"/>
+        <location filename="../widgets/NbmStrips.cpp" line="317"/>
         <source>Spot map</source>
         <translation>اسپاٹ میپ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="314"/>
+        <location filename="../widgets/NbmStrips.cpp" line="318"/>
         <source>underlined orange = in the band hopping rotation</source>
         <translation>نارنجی خط کشیدہ = بینڈ ہاپنگ کی گردش میں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="321"/>
+        <location filename="../widgets/NbmStrips.cpp" line="325"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
         <translation>بینڈز: View › VHF / UHF Buttons · فریکوئنسیاں: File › Settings › Frequencies</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="329"/>
+        <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Choose modes and bands</source>
         <translation>موڈز اور بینڈز منتخب کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmStrips.cpp" line="329"/>
+        <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>موڈز: View › Mode buttons</translation>
     </message>
@@ -25586,159 +26590,158 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>لاگو کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="73"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="78"/>
         <source>Whole segment</source>
         <translation>پورا حصہ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="82"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="87"/>
         <source>Fill</source>
         <translation>بھریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>UTC</source>
         <translation>UTC</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>MHz</source>
         <translation>MHz</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Audio Hz</source>
         <translation>آڈیو Hz</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="95"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
-        <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="262"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="97"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="102"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Count</source>
         <translation>تعداد</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>New</source>
         <translation>نیا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="101"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="106"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="126"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="131"/>
         <source>All decodes</source>
         <translation>تمام ڈی کوڈز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="127"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="132"/>
         <source>DX heard</source>
         <translation>DX سنا گیا</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="132"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="137"/>
         <source>Report these decodes to PSK Reporter</source>
         <translation>یہ ڈی کوڈز PSK Reporter کو رپورٹ کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="133"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="138"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="154"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
         <source>not understood: %1</source>
         <translation>سمجھ نہیں آیا: %1</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="228"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="233"/>
         <source>Spot %1 to the DX cluster…</source>
         <translation>%1 کو DX کلسٹر پر اسپاٹ کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="230"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="235"/>
         <source>Spot %1 to DXSummit…</source>
         <translation>%1 کو DXSummit پر اسپاٹ کریں…</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="231"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="236"/>
         <source>Tune the radio there</source>
         <translation>ریڈیو کو وہاں ٹیون کریں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="257"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="262"/>
         <source>band</source>
         <translation>بینڈ</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="326"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="332"/>
         <source>%1 channels, %2</source>
         <translation>%1 چینلز، %2</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="361"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="384"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
         <translation>%1 چینلز، %2 - %3 مدتیں چھوڑی گئیں: اس PC کے لیے بہت زیادہ چینلز</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="529"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="552"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
         <translation>%1 چینلز، %2 · %3 ڈی کوڈز · آخری %4 بر %5 MHz</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="531"/>
+        <location filename="../widgets/NbmWideWatch.cpp" line="554"/>
         <source> · %1 periods skipped</source>
         <translation> · %1 مدتیں چھوڑی گئیں</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
-        <translation>MHz میں کوما سے الگ ڈائل فریکوئنسیاں؛ سب SDR بینڈ کے اندر ہوں</translation>
+        <translation type="vanished">MHz میں کوما سے الگ ڈائل فریکوئنسیاں؛ سب SDR بینڈ کے اندر ہوں</translation>
     </message>
 </context>
 <context>
@@ -25752,804 +26755,6 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>nbm::IcomLanCore</name>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="332"/>
-        <source>Icom LAN: user and password must be 1-16 ASCII characters</source>
-        <translation>Icom LAN: صارف اور پاس ورڈ 1-16 ASCII حروف کے ہونے چاہییں</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="345"/>
-        <source>Icom LAN: disconnected</source>
-        <translation>Icom LAN: منقطع</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="382"/>
-        <source>Icom LAN: unknown address %1</source>
-        <translation>Icom LAN: نامعلوم ایڈریس %1</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="406"/>
-        <source>Icom LAN: cannot open UDP sockets</source>
-        <translation>Icom LAN: UDP ساکٹس نہیں کھل سکتے</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="414"/>
-        <source>Icom LAN: connecting to %1, ports %2/%3/%4</source>
-        <translation>Icom LAN: %1 سے جڑ رہا ہے، پورٹس %2/%3/%4</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
-        <source>Icom LAN: %1 - retrying</source>
-        <translation>Icom LAN: %1 - دوبارہ کوشش</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="466"/>
-        <source>Icom LAN: %1</source>
-        <translation>Icom LAN: %1</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="570"/>
-        <source>Icom LAN: %1 - login</source>
-        <translation>Icom LAN: %1 - لاگ ان</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="594"/>
-        <source>stream closed by the radio</source>
-        <translation>ریڈیو نے اسٹریم بند کر دی</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="726"/>
-        <source>the radio rejected user or password</source>
-        <translation>ریڈیو نے صارف یا پاس ورڈ مسترد کر دیا</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="743"/>
-        <source>token renewal rejected</source>
-        <translation>ٹوکن کی تجدید مسترد</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="769"/>
-        <source>Icom LAN: %1 - opening CI-V and audio</source>
-        <translation>Icom LAN: %1 - CI-V اور آڈیو کھل رہے ہیں</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="776"/>
-        <source>the radio released the streams (another client?)</source>
-        <translation>ریڈیو نے اسٹریمز چھوڑ دیں (کوئی اور کلائنٹ؟)</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="783"/>
-        <source>authentication failed</source>
-        <translation>تصدیق ناکام</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="787"/>
-        <source>the radio ended the session</source>
-        <translation>ریڈیو نے سیشن ختم کر دیا</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="818"/>
-        <source>Icom LAN: %1 - radio %2</source>
-        <translation>Icom LAN: %1 - ریڈیو %2</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="843"/>
-        <source>Icom LAN: connected to %1</source>
-        <translation>Icom LAN: %1 سے جڑا</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="844"/>
-        <source>Icom LAN: connected to %1 (%2)</source>
-        <translation>Icom LAN: %1 (%2) سے جڑا</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="964"/>
-        <source>no answer from the radio (address, port, Network Control ON?)</source>
-        <translation>ریڈیو سے جواب نہیں (ایڈریس، پورٹ، Network Control ON؟)</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="965"/>
-        <source>no stream grant (radio busy with another client?)</source>
-        <translation>اسٹریم کی اجازت نہیں (ریڈیو کسی اور کلائنٹ میں مصروف؟)</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="966"/>
-        <source>CI-V/audio streams did not open</source>
-        <translation>CI-V/آڈیو اسٹریمز نہیں کھلیں</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="976"/>
-        <source>the radio stopped answering</source>
-        <translation>ریڈیو نے جواب دینا بند کر دیا</translation>
-    </message>
-    <message>
-        <location filename="../Audio/NbmIcomLan.cpp" line="1017"/>
-        <source>session token expired</source>
-        <translation>سیشن ٹوکن کی میعاد ختم</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::CallInfo</name>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>Callsign info</source>
-        <translation>کال سائن کی معلومات</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>From cty.dat and the log (new in bold)</source>
-        <translation>cty.dat اور لاگ سے (نئے بولڈ میں)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>No DX call</source>
-        <translation>کوئی DX کال نہیں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>not configured</source>
-        <translation>ترتیب نہیں دیا گیا</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>searching…</source>
-        <translation>تلاش جاری…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>new</source>
-        <translation>نیا</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>never worked</source>
-        <translation>کبھی رابطہ نہیں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>new on %1</source>
-        <translation>%1 پر نیا</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>DXCC</source>
-        <translation>DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>not found in cty.dat</source>
-        <translation>cty.dat میں نہیں ملا</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Continent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>CQ zone</source>
-        <translation>CQ زون</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>ITU zone</source>
-        <translation>ITU زون</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Locator</source>
-        <translation>لوکیٹر</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Distance, azimuth</source>
-        <translation>فاصلہ، ازیمتھ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>(from the DXCC centre)</source>
-        <translation>(DXCC کے مرکز سے)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>QSOs in the log</source>
-        <translation>لاگ میں QSOs</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Last QSO</source>
-        <translation>آخری QSO</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Bands</source>
-        <translation>بینڈز</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Modes</source>
-        <translation>موڈز</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Name (log)</source>
-        <translation>نام (لاگ)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Not found on QRZ.com</source>
-        <translation>QRZ.com پر نہیں ملا</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>Address</source>
-        <translation>پتہ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
-        <source>E-mail</source>
-        <translation>ای میل</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>QRZ.com access…</source>
-        <translation>QRZ.com رسائی…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>User and password of the QRZ.com XML subscription</source>
-        <translation>QRZ.com XML سبسکرپشن کا صارف اور پاس ورڈ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>QRZ.com access</source>
-        <translation>QRZ.com رسائی</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>your callsign on QRZ.com</source>
-        <translation>QRZ.com پر آپ کا کال سائن</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>saved – leave empty to keep it</source>
-        <translation>محفوظ – رکھنے کے لیے خالی چھوڑیں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>QRZ.com password</source>
-        <translation>QRZ.com پاس ورڈ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>User:</source>
-        <translation>صارف:</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>Password:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>Empty user and Save: the QRZ.com access is removed.</source>
-        <translation>صارف خالی اور Save: QRZ.com رسائی ہٹا دی جاتی ہے۔</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>System keychain not available: the password cannot be saved.</source>
-        <translation>سسٹم کی چین دستیاب نہیں: پاس ورڈ محفوظ نہیں ہو سکتا۔</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
-        <source>Remove access</source>
-        <translation>رسائی ہٹائیں</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::RfPowerControl</name>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Power</source>
-        <translation>پاور</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power via CAT. NBMODES changes it only when you move this slider.</source>
-        <translation>CAT کے ذریعے ریڈیو RF پاور۔ NBMODES اسے صرف تب بدلتا ہے جب آپ یہ سلائیڈر ہلائیں۔</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmRfPowerControl.cpp" line="1"/>
-        <source>Radio RF power</source>
-        <translation>ریڈیو RF پاور</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::DxccAlert</name>
-    <message>
-        <location filename="../logbook/NbmDxccStatus.hpp" line="102"/>
-        <source>unknown DXCC</source>
-        <translation>نامعلوم DXCC</translation>
-    </message>
-    <message>
-        <location filename="../logbook/NbmDxccStatus.hpp" line="103"/>
-        <source>%1: never worked (ATNO)</source>
-        <translation>%1: کبھی رابطہ نہیں (ATNO)</translation>
-    </message>
-    <message>
-        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
-        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation>%1: %2 پر نیا (%3 پر رابطہ ہوا، LoTW پر تصدیق شدہ)</translation>
-    </message>
-    <message>
-        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
-        <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation>%1: %2 پر نیا (%3 پر رابطہ ہوا، تصدیق نہیں)</translation>
-    </message>
-    <message>
-        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
-        <source>%1: confirmed on LoTW on %2</source>
-        <translation>%1: %2 کو LoTW پر تصدیق شدہ</translation>
-    </message>
-    <message>
-        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
-        <source>%1: worked on %2, not confirmed</source>
-        <translation>%1: %2 پر رابطہ ہوا، تصدیق نہیں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
-        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
-        <translation>NBMODES — DXCC رابطہ شدہ %1، LoTW پر تصدیق شدہ %2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
-        <source>NBMODES: new DXCC</source>
-        <translation>NBMODES: نیا DXCC</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::Call3Updater</name>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="159"/>
-        <source>%1: download failed</source>
-        <translation>%1: ڈاؤن لوڈ ناکام</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="161"/>
-        <source>%1: invalid file</source>
-        <translation>%1: غلط فائل</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="165"/>
-        <source>%1: %2 (%3 new)</source>
-        <translation>%1: %2 (%3 نئے)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="176"/>
-        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
-        <translation>NBMODES CALL3.TXT: %1 (%2 نئے)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="180"/>
-        <source>sources unreachable or too small: </source>
-        <translation>ماخذ ناقابل رسائی یا بہت چھوٹے: </translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="191"/>
-        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
-        <translation>پچھلی CALL3.TXT سے: %1 (+%2 بشمول 6 حروف)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="210"/>
-        <source>locators learned on the air: %1</source>
-        <translation>ہوا پر سیکھے گئے لوکیٹرز: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="224"/>
-        <source>fixed locators: %1</source>
-        <translation>مقررہ لوکیٹرز: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="331"/>
-        <source>writing CALL3.TXT failed</source>
-        <translation>CALL3.TXT لکھنا ناکام</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmCall3.cpp" line="332"/>
-        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
-        <translation>%1 کال سائنز — %2۔ پچھلی CALL3.bak میں ہے۔</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::Qo100Page</name>
-    <message>
-        <source>Frequencies in use (updated while you change the dial or the LO)</source>
-        <translation>استعمال میں فریکوئنسیاں (ڈائل یا LO بدلتے ہوئے اپ ڈیٹ)</translation>
-    </message>
-    <message>
-        <source>Reception (downlink, dial)</source>
-        <translation>وصولی (ڈاؤن لنک، ڈائل)</translation>
-    </message>
-    <message>
-        <source>At the SDR (feed)</source>
-        <translation>SDR پر (فیڈ)</translation>
-    </message>
-    <message>
-        <source>PSK beacon</source>
-        <translation>PSK بیکن</translation>
-    </message>
-    <message>
-        <source>Transmission (uplink)</source>
-        <translation>ترسیل (اپ لنک)</translation>
-    </message>
-    <message>
-        <source>To the radio via CAT</source>
-        <translation>ریڈیو کو CAT کے ذریعے</translation>
-    </message>
-    <message>
-        <source>TX audio</source>
-        <translation>TX آڈیو</translation>
-    </message>
-    <message>
-        <source>Satellite</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use QO-100 (narrowband transponder)</source>
-        <translation>QO-100 استعمال کریں (نیرو بینڈ ٹرانسپونڈر)</translation>
-    </message>
-    <message>
-        <source>FT8 and FT4 · %1</source>
-        <translation>FT8 اور FT4 · %1</translation>
-    </message>
-    <message>
-        <source>FT8 only · %1</source>
-        <translation>صرف FT8 · %1</translation>
-    </message>
-    <message>
-        <source>FT4 only · %1</source>
-        <translation>صرف FT4 · %1</translation>
-    </message>
-    <message>
-        <source>Starting dial:</source>
-        <translation>ابتدائی ڈائل:</translation>
-    </message>
-    <message>
-        <source>downlink − 8089,500 MHz (fixed)</source>
-        <translation>ڈاؤن لنک − 8089,500 MHz (مقررہ)</translation>
-    </message>
-    <message>
-        <source>TX conversion:</source>
-        <translation>TX کنورژن:</translation>
-    </message>
-    <message>
-        <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>LNB LO:</source>
-        <translation>LNB LO:</translation>
-    </message>
-    <message>
-        <source>external radio, via CAT (split)</source>
-        <translation>بیرونی ریڈیو، CAT کے ذریعے (split)</translation>
-    </message>
-    <message>
-        <source>Transmission:</source>
-        <translation>ترسیل:</translation>
-    </message>
-    <message>
-        <source>The 2.4 GHz transverter is set as today in Frequencies › Station (13cm band).</source>
-        <translation>2.4 GHz ٹرانسورٹر Frequencies › Station (13cm بینڈ) میں آج کی طرح سیٹ ہے۔</translation>
-    </message>
-    <message>
-        <source>Beacon alignment</source>
-        <translation>بیکن کی ہم آہنگی</translation>
-    </message>
-    <message>
-        <source>Continuous automatic lock to the PSK beacon %1</source>
-        <translation>PSK بیکن %1 پر مسلسل خودکار لاک</translation>
-    </message>
-    <message>
-        <source>Search within:</source>
-        <translation>میں تلاش کریں:</translation>
-    </message>
-    <message>
-        <source>Current correction:</source>
-        <translation>موجودہ تصحیح:</translation>
-    </message>
-    <message>
-        <source>keep the last correction</source>
-        <translation>آخری تصحیح رکھیں</translation>
-    </message>
-    <message>
-        <source>go back to zero</source>
-        <translation>صفر پر واپس جائیں</translation>
-    </message>
-    <message>
-        <source>Without beacon:</source>
-        <translation>بیکن کے بغیر:</translation>
-    </message>
-    <message>
-        <source>Open the wide view…</source>
-        <translation>وسیع منظر کھولیں…</translation>
-    </message>
-    <message>
-        <source>Reset the correction</source>
-        <translation>تصحیح ری سیٹ کریں</translation>
-    </message>
-    <message>
-        <source>Reception with the SDR (the same options as «SDR receive source…»)</source>
-        <translation>SDR سے وصولی («SDR receive source…» جیسے اختیارات)</translation>
-    </message>
-    <message>
-        <source>on</source>
-        <translation>آن</translation>
-    </message>
-    <message>
-        <source>Receive from the SDR:</source>
-        <translation>SDR سے وصول کریں:</translation>
-    </message>
-    <message>
-        <source>RTL-SDR via network (rtl_tcp)</source>
-        <translation>نیٹ ورک پر RTL-SDR (rtl_tcp)</translation>
-    </message>
-    <message>
-        <source>TCI I/Q</source>
-        <translation>TCI I/Q</translation>
-    </message>
-    <message>
-        <source>I/Q sound card</source>
-        <translation>I/Q ساؤنڈ کارڈ</translation>
-    </message>
-    <message>
-        <source>IC-7610 I/Q</source>
-        <translation>IC-7610 I/Q</translation>
-    </message>
-    <message>
-        <source>I/Q WAV file</source>
-        <translation>I/Q WAV فائل</translation>
-    </message>
-    <message>
-        <source>Engine:</source>
-        <translation>انجن:</translation>
-    </message>
-    <message>
-        <source>…</source>
-        <translation>…</translation>
-    </message>
-    <message>
-        <source>Device / file:</source>
-        <translation>ڈیوائس / فائل:</translation>
-    </message>
-    <message>
-        <source>SDR source</source>
-        <translation>SDR ماخذ</translation>
-    </message>
-    <message>
-        <source>WAV (*.wav)</source>
-        <translation>WAV (*.wav)</translation>
-    </message>
-    <message>
-        <source>DLL (*.dll)</source>
-        <translation>DLL (*.dll)</translation>
-    </message>
-    <message>
-        <source>Sample rate:</source>
-        <translation>سیمپل ریٹ:</translation>
-    </message>
-    <message>
-        <source>Audio gain:</source>
-        <translation>آڈیو گین:</translation>
-    </message>
-    <message>
-        <source>AGC</source>
-        <translation>AGC</translation>
-    </message>
-    <message>
-        <source>SDRplay LNA / GR:</source>
-        <translation>SDRplay LNA / GR:</translation>
-    </message>
-    <message>
-        <source>NB-smart (short pulses on the I/Q)</source>
-        <translation>NB-smart (I/Q پر مختصر پلس)</translation>
-    </message>
-    <message>
-        <source>Noise blanker:</source>
-        <translation>نوائز بلینکر:</translation>
-    </message>
-    <message>
-        <source>SDR center:</source>
-        <translation>SDR مرکز:</translation>
-    </message>
-    <message>
-        <source>QO-100 band · %1 list</source>
-        <translation>QO-100 بینڈ · %1 فہرست</translation>
-    </message>
-    <message>
-        <source> and </source>
-        <translation> اور </translation>
-    </message>
-    <message>
-        <source>− LNB LO
-%1
-− drift %2
-→</source>
-        <translation>− LNB LO
-%1
-− ڈرفٹ %2
-→</translation>
-    </message>
-    <message>
-        <source>off</source>
-        <translation>آف</translation>
-    </message>
-    <message>
-        <source>waiting for the SDR</source>
-        <translation>SDR کا انتظار</translation>
-    </message>
-    <message>
-        <source>outside the SDR band</source>
-        <translation>SDR بینڈ سے باہر</translation>
-    </message>
-    <message>
-        <source>locked</source>
-        <translation>مقفل</translation>
-    </message>
-    <message>
-        <source>searching</source>
-        <translation>تلاش جاری</translation>
-    </message>
-    <message>
-        <source>%1 · offset %2 · S/N %3 dB</source>
-        <translation>%1 · آفسیٹ %2 · S/N %3 dB</translation>
-    </message>
-    <message>
-        <source>= reception − 8089,500 MHz</source>
-        <translation>= وصولی − 8089,500 MHz</translation>
-    </message>
-    <message>
-        <source>13cm offset
-(Frequencies › Station)
-%1
-→</source>
-        <translation>13cm آفسیٹ
-(Frequencies › Station)
-%1
-→</translation>
-    </message>
-    <message>
-        <source>none</source>
-        <translation>کوئی نہیں</translation>
-    </message>
-    <message>
-        <source>real TX %1</source>
-        <translation>حقیقی TX %1</translation>
-    </message>
-    <message>
-        <source>%1 (on the SDR)</source>
-        <translation>%1 (SDR پر)</translation>
-    </message>
-    <message>
-        <source>follows the dial (%1 MHz)</source>
-        <translation>ڈائل کے ساتھ چلتا ہے (%1 MHz)</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::Qo100View</name>
-    <message>
-        <source>QO-100 wide view (from the SDR)</source>
-        <translation>QO-100 وسیع منظر (SDR سے)</translation>
-    </message>
-    <message>
-        <source>Whole transponder</source>
-        <translation>پورا ٹرانسپونڈر</translation>
-    </message>
-    <message>
-        <source>Digital segment</source>
-        <translation>ڈیجیٹل حصہ</translation>
-    </message>
-    <message>
-        <source>Around the beacon</source>
-        <translation>بیکن کے اردگرد</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reset the LNB correction</source>
-        <translation>LNB تصحیح ری سیٹ کریں</translation>
-    </message>
-    <message>
-        <source>Click in the spectrum = move the RX dial there (only in the digital segment) · wheel = zoom · drag = scroll</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Automatic lock to the beacon</source>
-        <translation>بیکن پر خودکار لاک</translation>
-    </message>
-    <message>
-        <source>Beacon locked</source>
-        <translation>بیکن مقفل</translation>
-    </message>
-    <message>
-        <source>Waiting for the SDR</source>
-        <translation>SDR کا انتظار</translation>
-    </message>
-    <message>
-        <source>Beacon outside the SDR band</source>
-        <translation>بیکن SDR بینڈ سے باہر</translation>
-    </message>
-    <message>
-        <source>Searching for the beacon</source>
-        <translation>بیکن تلاش ہو رہا ہے</translation>
-    </message>
-    <message>
-        <source>LNB offset %1</source>
-        <translation>LNB آفسیٹ %1</translation>
-    </message>
-    <message>
-        <source>S/N %1 dB</source>
-        <translation>S/N %1 dB</translation>
-    </message>
-    <message>
-        <source>S/N —</source>
-        <translation>S/N —</translation>
-    </message>
-    <message>
-        <source>updated %1</source>
-        <translation>اپ ڈیٹ %1</translation>
-    </message>
-</context>
-<context>
-    <name>nbm::Qo100Plot</name>
-    <message>
-        <source>digital segment</source>
-        <translation>ڈیجیٹل حصہ</translation>
-    </message>
-    <message>
-        <source>CW beacon %1</source>
-        <translation>CW بیکن %1</translation>
-    </message>
-    <message>
-        <source>beacon %1</source>
-        <translation>بیکن %1</translation>
-    </message>
-    <message>
-        <source>PSK beacon %1</source>
-        <translation>PSK بیکن %1</translation>
-    </message>
-    <message>
-        <source>measured %1 → %2</source>
-        <translation>ناپا گیا %1 → %2</translation>
-    </message>
-    <message>
-        <source>RX dial %1</source>
-        <translation>RX ڈائل %1</translation>
-    </message>
-    <message>
-        <source>waterfall · last 60 s</source>
-        <translation>واٹر فال · آخری 60 s</translation>
     </message>
 </context>
 </TS>
