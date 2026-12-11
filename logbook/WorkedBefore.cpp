@@ -360,7 +360,7 @@ namespace
     worked_entry shared_entry {entry};
     shared_entry.band_ = share (entry.band_);
     shared_entry.mode_ = share (entry.mode_);
-    auto const result = worked.insert (shared_entry);
+    auto const result = worked.insert (std::move (shared_entry));   // revisione: una copia in meno per QSO
     if (!result.second)
       {
         for (auto const& date : entry.dates_) result.first->add_date (date);
