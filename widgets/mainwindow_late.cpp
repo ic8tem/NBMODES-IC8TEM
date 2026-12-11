@@ -296,13 +296,14 @@ void MainWindow::nbmLateMaybeStart ()
         }
     }
   m_nbmLateBuf.clear ();
-  auto const exe = QDir {QCoreApplication::applicationDirPath ()}.filePath (
+  // IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+  // pacchetti linux»): su macOS il decoder nel bundle si chiama jt9 (CMakeLists.txt, NBM_DECODER_EXE), non
+  // nbmodes-decoder: col nome scritto a mano la fase tardiva sul Mac non partiva mai.
+  QString lateDecName {NBM_DECODER_EXE};
 #ifdef Q_OS_WIN
-    "nbmodes-decoder.exe"
-#else
-    "nbmodes-decoder"
+  lateDecName += ".exe";
 #endif
-    );
+  auto const exe = QDir {QCoreApplication::applicationDirPath ()}.filePath (lateDecName);
   QStringList args {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
   auto const dx = ui->dxCallEntry->text ().trimmed ();
   auto const dxg = ui->dxGridEntry->text ().trimmed ();

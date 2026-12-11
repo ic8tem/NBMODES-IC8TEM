@@ -1,0 +1,411 @@
+# NBMODES-IC8TEM - pacchetti macOS (IC8TEM-Claude, 11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac,
+# pacchetti win 7, win 32-64, pacchetti linux»).
+# Due pacchetti .dmg, uno per architettura, con dentro NBMODES-IC8TEM.app (trascinare in Applicazioni):
+#   - NBMODES-IC8TEM-<ver>-macos-arm64.dmg    Mac con Apple Silicon (M1 e successivi), macOS 11 o piu' nuovo
+#   - NBMODES-IC8TEM-<ver>-macos-x86_64.dmg   Mac con Intel, macOS 10.13 o piu' nuovo
+# Riusa gli script di WSJT-X in .github/scripts (Qt 5.15 compilata con il target minimo, gfortran controllato,
+# Hamlib, libusb, PortAudio, Boost statico, FFTW) come build-macos.yml, ma per NBMODES:
+#   - FFTW anche in doppia precisione (libfftw3): serve ai modi MS di MSHV (CMake/Mshv.cmake);
+#   - NBM_WERROR=OFF (Clang/libc++ non e' mai stato usato su NBMODES: gli avvisi nuovi non fermano la build);
+#   - niente test/pFUnit, niente guida asciidoctor, niente QMAP/MAP65, niente programmi di utilita';
+#   - il bundle installato da CMake (wsjtx.app) diventa NBMODES-IC8TEM.app, firmato ad-hoc (nessun certificato
+#     Apple: al primo avvio macOS chiede conferma, vedi LEGGIMI nel .dmg).
+# I file restano negli artefatti della run (nbmodes-ic8tem-macos-<arch>). Parte col push sul ramo macos-pacchetti
+# oppure a mano (Actions > NBMODES-IC8TEM macOS > Run workflow, se il file e' anche sul ramo principale).
+name: NBMODES-IC8TEM macOS
+
+on:
+  push:
+    branches: [macos-pacchetti]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "versione mostrata dal programma (es. 1.9.0)"
+        default: "1.9.0"
+      hamlib_branch:
+        description: "ramo/etichetta di Hamlib"
+        default: "4.7.2"
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+            target: "11.0"
+          - arch: x86_64
+            runner: macos-15-intel
+            target: "10.13"
+    runs-on: ${{ matrix.runner }}
+    # senza cache la Qt si compila da sorgente: sul runner Intel ci vuole parecchio (vedi build-macos.yml)
+    timeout-minutes: 360
+    env:
+      NBM_VERSION: ${{ inputs.version || '1.9.0' }}
+      HAMLIB_BRANCH: ${{ inputs.hamlib_branch || '4.7.2' }}
+      ARCH: ${{ matrix.arch }}
+      RUNNER: ${{ matrix.runner }}
+      DEPLOYMENT_TARGET: ${{ matrix.target }}
+      APP_NAME: NBMODES-IC8TEM
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Prefisso Homebrew e strumenti
+        run: |
+          set -euo pipefail
+          echo "HOMEBREW_PREFIX=$(brew --prefix)" >> "$GITHUB_ENV"
+          brew install cmake autoconf automake libtool pkg-config || true
+          cmake --version
+
+      # ---------------------------------------------------------------- Qt 5.15 (script di WSJT-X)
+      - name: Chiave della cache di Qt
+        id: qt-key
+        run: |
+          .github/scripts/macos-qt-cache-key.sh \
+            --arch "$ARCH" --runner "$RUNNER" --deployment-target "$DEPLOYMENT_TARGET" --github-output
+
+      - name: Qt dalla cache
+        id: qt-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: qt-prefix
+          key: nbm-${{ steps.qt-key.outputs.key }}
+
+      - name: Compila Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        run: |
+          .github/scripts/build-qt-macos.sh \
+            --arch "$ARCH" --deployment-target "$DEPLOYMENT_TARGET" --prefix "${GITHUB_WORKSPACE}/qt-prefix"
+
+      - name: Salva Qt nella cache
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: qt-prefix
+          key: nbm-${{ steps.qt-key.outputs.key }}
+
+      # ---------------------------------------------------------------- gfortran controllato (script di WSJT-X)
+      - name: gfortran per arm64
+        id: arm-fc
+        if: matrix.arch == 'arm64'
+        run: |
+          .github/scripts/install-r-macos-gfortran.sh \
+            --target "$DEPLOYMENT_TARGET" --arch "$ARCH" \
+            --work-dir "${RUNNER_TEMP}/r-macos-gfortran" \
+            --prefix "${GITHUB_WORKSPACE}/gfortran-prefix" \
+            --github-output
+
+      - name: gfortran per Intel
+        id: intel-fc
+        if: matrix.arch == 'x86_64'
+        run: |
+          .github/scripts/install-xpack-gfortran-macos.sh \
+            --target "$DEPLOYMENT_TARGET" --arch "$ARCH" \
+            --work-dir "${RUNNER_TEMP}/xpack-gfortran" \
+            --prefix "${GITHUB_WORKSPACE}/gfortran-prefix" \
+            --github-output
+
+      - name: Scegli gfortran
+        id: fc
+        run: |
+          {
+            echo "path=${{ steps.arm-fc.outputs.path || steps.intel-fc.outputs.path }}"
+            echo "prefix=${{ steps.arm-fc.outputs.prefix || steps.intel-fc.outputs.prefix }}"
+            echo "original_prefix=${{ steps.arm-fc.outputs.original_prefix || steps.intel-fc.outputs.original_prefix }}"
+            echo "runtime_lib_dir=${{ steps.arm-fc.outputs.runtime_lib_dir || steps.intel-fc.outputs.runtime_lib_dir }}"
+            echo "libgomp=${{ steps.arm-fc.outputs.libgomp || steps.intel-fc.outputs.libgomp }}"
+            echo "fortran_runtime_flags=${{ steps.arm-fc.outputs.fortran_runtime_flags || steps.intel-fc.outputs.fortran_runtime_flags }}"
+            echo "runtime_link_flags=${{ steps.arm-fc.outputs.runtime_link_flags || steps.intel-fc.outputs.runtime_link_flags }}"
+          } >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      # ---------------------------------------------------------------- libusb, PortAudio
+      - name: libusb e PortAudio dalla cache
+        id: usbpa-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            libusb-prefix
+            portaudio-prefix
+          key: nbm-usbpa-macos-${{ matrix.arch }}-${{ matrix.runner }}-1.0.27-19.7.0-min${{ matrix.target }}-${{ hashFiles('.github/scripts/build-libusb-macos.sh', '.github/scripts/build-portaudio-macos.sh') }}
+
+      - name: Compila libusb e PortAudio
+        if: steps.usbpa-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          .github/scripts/build-libusb-macos.sh 1.0.27 "$DEPLOYMENT_TARGET" "${GITHUB_WORKSPACE}/libusb-prefix"
+          .github/scripts/build-portaudio-macos.sh 19.7.0 "$DEPLOYMENT_TARGET" "${GITHUB_WORKSPACE}/portaudio-prefix"
+
+      - name: Salva libusb e PortAudio
+        if: steps.usbpa-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            libusb-prefix
+            portaudio-prefix
+          key: nbm-usbpa-macos-${{ matrix.arch }}-${{ matrix.runner }}-1.0.27-19.7.0-min${{ matrix.target }}-${{ hashFiles('.github/scripts/build-libusb-macos.sh', '.github/scripts/build-portaudio-macos.sh') }}
+
+      # ---------------------------------------------------------------- FFTW singola + doppia precisione
+      - name: Versione di FFTW
+        run: |
+          . .github/scripts/fftw-version.sh
+          echo "FFTW_VERSION=$FFTW_VERSION" >> "$GITHUB_ENV"
+
+      - name: FFTW dalla cache
+        id: fftw-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: fftw-prefix
+          key: nbm-fftw-sd-macos-${{ matrix.arch }}-${{ matrix.runner }}-${{ env.FFTW_VERSION }}-min${{ matrix.target }}-${{ hashFiles('.github/scripts/fftw-version.sh', '.github/scripts/build-fftw-macos.sh') }}
+
+      - name: Compila FFTW (singola e doppia)
+        if: steps.fftw-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          # singola precisione (libfftw3f, decoder di WSJT-X) con lo script di WSJT-X: lascia fftw.tar.gz qui
+          .github/scripts/build-fftw-macos.sh "$DEPLOYMENT_TARGET" "${GITHUB_WORKSPACE}/fftw-prefix"
+          # doppia precisione (libfftw3) nello stesso prefisso, per MSHV (CMake/Mshv.cmake, NBM_FFTW3_DOUBLE_LIBRARY).
+          # NEON di FFTW vale solo in singola precisione: su arm64 la doppia resta senza SIMD esplicito.
+          case "$ARCH" in
+            x86_64) simd="--enable-sse2 --enable-avx" ;;
+            *) simd="" ;;
+          esac
+          rm -rf fftw-double && mkdir fftw-double
+          tar -xzf fftw.tar.gz -C fftw-double
+          cd "fftw-double/fftw-${FFTW_VERSION}"
+          ./configure --prefix="${GITHUB_WORKSPACE}/fftw-prefix" \
+            --enable-threads --enable-shared --disable-static $simd \
+            CFLAGS="-O3 -mmacosx-version-min=${DEPLOYMENT_TARGET}" \
+            LDFLAGS="-mmacosx-version-min=${DEPLOYMENT_TARGET}"
+          make -j"$(sysctl -n hw.ncpu)"
+          make install
+          ls -l "${GITHUB_WORKSPACE}/fftw-prefix/lib"
+
+      - name: Salva FFTW
+        if: steps.fftw-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: fftw-prefix
+          key: nbm-fftw-sd-macos-${{ matrix.arch }}-${{ matrix.runner }}-${{ env.FFTW_VERSION }}-min${{ matrix.target }}-${{ hashFiles('.github/scripts/fftw-version.sh', '.github/scripts/build-fftw-macos.sh') }}
+
+      # ---------------------------------------------------------------- Boost statico
+      - name: Versione di Boost
+        run: |
+          . .github/scripts/boost-version.sh
+          {
+            echo "BOOST_VERSION=$BOOST_VERSION"
+            echo "BOOST_SOURCE_SHA256=$BOOST_SOURCE_SHA256"
+          } >> "$GITHUB_ENV"
+
+      - name: Boost dalla cache
+        id: boost-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: boost-static-prefix
+          key: nbm-boost-macos-${{ matrix.arch }}-${{ matrix.runner }}-${{ env.BOOST_VERSION }}-min${{ matrix.target }}-${{ hashFiles('.github/scripts/boost-version.sh', '.github/scripts/build-boost-macos.sh', '.github/scripts/boost-log-queue.patch') }}
+
+      - name: Compila Boost
+        if: steps.boost-cache.outputs.cache-hit != 'true'
+        run: |
+          .github/scripts/build-boost-macos.sh \
+            "$BOOST_VERSION" "$BOOST_SOURCE_SHA256" "$ARCH" "$DEPLOYMENT_TARGET" "${GITHUB_WORKSPACE}/boost-static-prefix"
+
+      - name: Salva Boost
+        if: steps.boost-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: boost-static-prefix
+          key: nbm-boost-macos-${{ matrix.arch }}-${{ matrix.runner }}-${{ env.BOOST_VERSION }}-min${{ matrix.target }}-${{ hashFiles('.github/scripts/boost-version.sh', '.github/scripts/build-boost-macos.sh', '.github/scripts/boost-log-queue.patch') }}
+
+      # ---------------------------------------------------------------- Hamlib statica
+      - name: Hamlib dalla cache
+        id: hamlib-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: hamlib-prefix
+          key: nbm-hamlib-macos-${{ matrix.arch }}-${{ matrix.runner }}-${{ env.HAMLIB_BRANCH }}-libusb1.0.27-min${{ matrix.target }}-${{ hashFiles('.github/scripts/build-hamlib-macos.sh', '.github/scripts/build-libusb-macos.sh') }}
+
+      - name: Compila Hamlib
+        if: steps.hamlib-cache.outputs.cache-hit != 'true'
+        run: |
+          .github/scripts/build-hamlib-macos.sh \
+            "$HAMLIB_BRANCH" "$DEPLOYMENT_TARGET" "${GITHUB_WORKSPACE}/hamlib-prefix" "${GITHUB_WORKSPACE}/libusb-prefix"
+          test -f "${GITHUB_WORKSPACE}/hamlib-prefix/lib/libhamlib.a"
+
+      - name: Salva Hamlib
+        if: steps.hamlib-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: hamlib-prefix
+          key: nbm-hamlib-macos-${{ matrix.arch }}-${{ matrix.runner }}-${{ env.HAMLIB_BRANCH }}-libusb1.0.27-min${{ matrix.target }}-${{ hashFiles('.github/scripts/build-hamlib-macos.sh', '.github/scripts/build-libusb-macos.sh') }}
+
+      # ---------------------------------------------------------------- NBMODES
+      - name: Configura NBMODES
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          W="${GITHUB_WORKSPACE}"
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$W/qt-prefix;$W/boost-static-prefix;$W/fftw-prefix;$W/libusb-prefix;$W/portaudio-prefix;$W/hamlib-prefix" \
+            -DBoost_USE_STATIC_LIBS=ON \
+            -DBOOST_ROOT="$W/boost-static-prefix" \
+            -DBoost_NO_SYSTEM_PATHS=ON \
+            -DFFTW3_ROOT_DIR="$W/fftw-prefix" \
+            -DCMAKE_Fortran_COMPILER="${{ steps.fc.outputs.path }}" \
+            -DCMAKE_Fortran_FLAGS="${{ steps.fc.outputs.fortran_runtime_flags }}" \
+            -DCMAKE_EXE_LINKER_FLAGS="${{ steps.fc.outputs.runtime_link_flags }}" \
+            -DCMAKE_INSTALL_RPATH="$W/qt-prefix/lib;$W/fftw-prefix/lib;$W/libusb-prefix/lib;$W/portaudio-prefix/lib;$W/hamlib-prefix/lib" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$DEPLOYMENT_TARGET" \
+            -DWSJT_MACOS_LIBGOMP_LIBRARY="${{ steps.fc.outputs.libgomp }}" \
+            -DWSJT_FFTW_VERSION="${FFTW_VERSION}" \
+            -DNBM_VERSION="$NBM_VERSION" \
+            -DNBM_WERROR=OFF \
+            -DWSJT_ENABLE_TESTS=OFF \
+            -DWSJT_GENERATE_DOCS=OFF \
+            -DWSJT_SKIP_MANPAGES=ON \
+            -DWSJT_BUILD_UTILS=OFF \
+            -DWSJT_SKIP_QMAP=ON \
+            -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -Wno-dev 2>&1 | tee configure.log
+
+      - name: Compila NBMODES
+        run: |
+          set -euo pipefail
+          # -k: al primo giro con Clang/libc++ si vogliono tutti gli errori in una volta, non solo il primo
+          cmake --build build -j"$(sysctl -n hw.ncpu)" -- -k 2>&1 | tee build.log
+
+      - name: Registro della compilazione (anche se fallisce)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-compilazione-macos-${{ matrix.arch }}
+          path: |
+            configure.log
+            build.log
+            build/CMakeFiles/CMakeError.log
+            build/CMakeFiles/CMakeOutput.log
+            build/CMakeCache.txt
+          if-no-files-found: ignore
+
+      - name: Controllo architettura
+        run: |
+          set -euo pipefail
+          file build/jt9
+          case " $(lipo -archs build/jt9) " in
+            *" $ARCH "*) ;;
+            *) echo "::error::jt9 non e' $ARCH"; exit 1 ;;
+          esac
+
+      - name: Installa e rinomina il bundle
+        id: stage
+        run: |
+          set -euo pipefail
+          STAGE="${GITHUB_WORKSPACE}/stage"
+          rm -rf "$STAGE"
+          cmake --install build --prefix "$STAGE"
+          # CMake installa nel bundle del progetto (wsjtx.app, CMakeLists.txt: CMAKE_INSTALL_BINDIR); i percorsi
+          # interni sono relativi all'eseguibile, quindi si rinomina la cartella senza toccare altro
+          test -d "$STAGE/wsjtx.app"
+          mv "$STAGE/wsjtx.app" "$STAGE/${APP_NAME}.app"
+          APP="$STAGE/${APP_NAME}.app"
+          # identificatore proprio: permessi del microfono e preferenze di macOS separati da quelli di WSJT-X
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier it.ic8tem.nbmodes" "$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName ${APP_NAME}" "$APP/Contents/Info.plist" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${NBM_VERSION}" "$APP/Contents/Info.plist" || true
+          ls -la "$APP/Contents/MacOS"
+          test -x "$APP/Contents/MacOS/jt9"
+          echo "app=$APP" >> "$GITHUB_OUTPUT"
+
+      - name: Librerie dentro il bundle (script di WSJT-X)
+        run: |
+          set -euo pipefail
+          APP="${{ steps.stage.outputs.app }}"
+          .github/scripts/deploy-macos-app.sh \
+            --app "$APP" \
+            --workspace-prefix "${GITHUB_WORKSPACE}" \
+            --qt-prefix "${GITHUB_WORKSPACE}/qt-prefix" \
+            --boost-prefix "${GITHUB_WORKSPACE}/boost-static-prefix" \
+            --fftw-prefix "${GITHUB_WORKSPACE}/fftw-prefix" \
+            --libusb-prefix "${GITHUB_WORKSPACE}/libusb-prefix" \
+            --portaudio-prefix "${GITHUB_WORKSPACE}/portaudio-prefix" \
+            --fortran-prefix "${{ steps.fc.outputs.prefix }}" \
+            --fortran-original-prefix "${{ steps.fc.outputs.original_prefix }}" \
+            --gcc-lib "${{ steps.fc.outputs.runtime_lib_dir }}" \
+            --homebrew-prefix "${HOMEBREW_PREFIX}"
+          test -f "$APP/Contents/PlugIns/platforms/libqcocoa.dylib"
+          test -f "$APP/Contents/Resources/qt.conf"
+          ls -la "$APP/Contents/Frameworks"
+
+      - name: Firma ad-hoc
+        run: |
+          set -euo pipefail
+          APP="${{ steps.stage.outputs.app }}"
+          ENT="${GITHUB_WORKSPACE}/entitlements.plist"
+          # nessun certificato Apple: firma ad-hoc (obbligatoria su arm64 dopo install_name_tool), dall'interno
+          # verso l'esterno come in build-macos.yml
+          find "$APP/Contents/Frameworks" -type f \( -name "*.dylib" -o -perm +111 \) \
+            -exec codesign --force --options runtime --sign - {} \;
+          find "$APP/Contents/Frameworks" -name "*.framework" -type d | while read -r fw; do
+            codesign --force --options runtime --sign - "$fw"
+          done
+          find "$APP/Contents/PlugIns" -type f -name "*.dylib" \
+            -exec codesign --force --options runtime --sign - {} \; 2>/dev/null || true
+          find "$APP/Contents/MacOS" -type f -perm +111 \
+            -exec codesign --force --options runtime --entitlements "$ENT" --sign - {} \;
+          codesign --force --options runtime --entitlements "$ENT" --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+
+      - name: Pacchetto .dmg
+        run: |
+          set -euo pipefail
+          APP="${{ steps.stage.outputs.app }}"
+          D="${RUNNER_TEMP}/dmg"
+          rm -rf "$D" && mkdir -p "$D" out
+          cp -R "$APP" "$D/"
+          ln -s /Applications "$D/Applications"
+          cat > "$D/LEGGIMI - README.txt" <<EOF
+          NBMODES-IC8TEM ${NBM_VERSION} per macOS (${ARCH}, macOS ${DEPLOYMENT_TARGET} o successivo)
+
+          Installazione: trascina NBMODES-IC8TEM.app nella cartella Applicazioni.
+          Il programma non e' firmato con un certificato Apple: al primo avvio fai clic destro
+          sull'app > Apri > Apri. Se macOS dice che l'app e' danneggiata, dal Terminale:
+            xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app
+
+          Install: drag NBMODES-IC8TEM.app to the Applications folder.
+          The app is not signed with an Apple certificate: the first time, right-click the app
+          > Open > Open. If macOS says the app is damaged, run in Terminal:
+            xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app
+
+          https://github.com/ic8tem/NBMODES-IC8TEM
+          EOF
+          DMG="out/${APP_NAME}-${NBM_VERSION}-macos-${ARCH}.dmg"
+          # hdiutil sui runner a volte risponde «Resource busy»: si riprova
+          for i in 1 2 3 4 5; do
+            if hdiutil create -volname "${APP_NAME} ${NBM_VERSION}" -srcfolder "$D" -ov -format UDZO "$DMG"; then
+              break
+            fi
+            [ "$i" = 5 ] && exit 1
+            sleep 10
+          done
+          hdiutil verify "$DMG"
+          ( cd out && shasum -a 256 *.dmg > "SHA256-macos-${ARCH}.txt" && cat "SHA256-macos-${ARCH}.txt" )
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nbmodes-ic8tem-macos-${{ matrix.arch }}
+          path: out/*
+          if-no-files-found: error
+
+      # controllo dopo il caricamento: se fallisce il .dmg resta comunque negli artefatti per le prove
+      - name: Controllo del target minimo di macOS (script di WSJT-X)
+        run: |
+          .github/scripts/verify-macos-artifacts.sh \
+            --target "$DEPLOYMENT_TARGET" --arch "$ARCH" "${{ steps.stage.outputs.app }}"
