@@ -1,5 +1,13 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 156 (10/12 sera): richieste di IK0NHT (ramo `v156-ik0nht`, cartella `src-v156`)
+
+Richieste arrivate via WhatsApp il 10/12, nessun registro verboso di IK0NHT disponibile.
+- **Brevi, FATTE nella voce 156** (vedi REQUISITI): scheda «Filtri» senza doppioni; frequenza col dito (metà alta = su, metà bassa = giù, clic accanto = si scrive); frequenza e orologio 24 -> 18 pt, TX 15/45 13 -> 11 pt; doppio clic: «CQ DX HC1MD/2» (testo libero) ora si chiama e, quando Abilita TX non si accende, registro e barra di stato dicono il perché. Il doppio clic sulle righe con `<HC1MD/2>` nelle prove a programma avviato abilita sempre la TX (anche con la Multi Answer): per il caso di IK0NHT serve il suo registro verboso (riga «DOPPIO CLIC su ...: Abilita TX non attivata, ...»). Nella sua foto la versione era la 1.6.0.
+- **Lunga, altezza delle decodifiche** (IK0NHT, vocali del 10/12: «la parte bassa ... non è riducibile in altezza», «si vedono pochissime stazioni»): foto della voce 156 a 1366x768, vista normale classica: Attività di banda e Frequenza RX alte ~80 px, la scheda dei comandi ~420 px. Proposta: un divisore verticale fra i pannelli delle decodifiche e la scheda dei comandi (la scheda ha già la barra di scorrimento), memorizzato per vista. Tocca tutte le viste e il calcolo «non entra»: da decidere con IC8TEM. Vista JTDX: «Attività di banda a tutta altezza» nelle foto attuali entra già a 1024x768 (i 51/79 px di IK0NHT erano con la 1.6.0); il W&P della vista JTDX lo fa la voce 162 (`v162-jtdx-plancia`): non toccare il blocco basso senza avvisarla.
+- **Lunga, da diagnosticare col registro:** avviso «La radio non ha accettato via CAT la frequenza di trasmissione (split)» (14,072 con dial 14,074, e anche in 80 m). IK0NHT: «su jtdx non ho mai avuto questo problema». Serve il suo `NBMODES-verbose.log` attorno all'avviso (righe CAT, split Rig/Fake It, modello della radio).
+- Solo informazioni: TO9W in 80 m ricevuto meglio che con JTDX; 9Y4MD in 10 m decodificato da NBMODES e non da JTDX.
+
 ## 1.7.2 consegnata (10/12 sera)
 
 - **Release v1.7.2** su GitHub: https://github.com/ic8tem/NBMODES-IC8TEM/releases/tag/v1.7.2, dall etichetta `v1.7.2` (1ec27ba4d, ramo `rel172`).
