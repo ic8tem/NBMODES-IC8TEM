@@ -90,6 +90,7 @@
 #include <QDateTime>
 #include "NbmImport.hpp"
 #include "NbmSettingsImport.hpp"   // IC8TEM-Claude (4/12, import impostazioni)
+#include "NbmSupportBundle.hpp"    // IC8TEM-Claude (10/12, voce 153): Aiuto › Crea pacchetto per l'assistenza
 #include <QFileDialog>
 #include <memory>
 #include <QFileInfo>
@@ -3886,7 +3887,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         for (auto it = now.cbegin (); it != now.cend (); ++it)
           {
             auto const old = last->value (it.key (), QStringLiteral ("(assente)"));
-            if (old != it.value ())
+            // IC8TEM-Claude (10/12, voce 153, revisione): password, chiavi, utenti ed e-mail non si scrivono nel registro
+            // (il registro finisce nel pacchetto per l'assistenza): si scrive solo che sono cambiati
+            if (old != it.value () && nbm::support::isSecretKey (it.key ()))
+              LOG_INFO ("OPZIONE " << it.key ().toStdString () << ": <removed> (cambiata)");
+            else if (old != it.value ())
               LOG_INFO ("OPZIONE " << it.key ().toStdString () << ": " << old.left (120).toStdString () << " -> " << it.value ().left (120).toStdString ());
           }
         for (auto it = last->cbegin (); it != last->cend (); ++it)
@@ -3913,6 +3918,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     rep->setObjectName (QStringLiteral ("nbmActReport"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (rep, &QAction::triggered, this, [this] {nbmReportProblem ();});
     ui->menuHelp->addAction (rep);
+    // IC8TEM-Claude (10/12, voce 153, IC8TEM: «ok apri sessione e compila»): pacchetto per l'assistenza, un .zip con il
+    // registro verboso, la configurazione senza segreti e la descrizione del PC, da mandare a IC8TEM al posto del
+    // registro mandato a mano. Prima mostra cosa contiene; non invia nulla.
+    auto * bundle = new QAction {tr ("Create support package…"), this};
+    bundle->setObjectName (QStringLiteral ("nbmActSupportBundle"));
+    bundle->setToolTip (tr ("A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. "
+                            "Nothing is sent."));
+    connect (bundle, &QAction::triggered, this, [this] {
+        m_settings->sync ();   // la configurazione com'e' adesso, non quella dell'ultimo salvataggio
+        nbm::support::Inputs in;
+        in.iniPath = m_settings->fileName ();
+        in.dataDir = QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation);   // come WSJTXLogging
+        in.homeDir = QDir::homePath ();
+        in.instance = QCoreApplication::applicationName ();
+        in.testMode = QStandardPaths::isTestModeEnabled ();
+        LOG_INFO ("Pacchetto per l'assistenza: finestra aperta");
+        nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
+      });
+    ui->menuHelp->addAction (bundle);
+    // prova a vista (solo NBM_TEST_GUI): NBM_SUPPORT_GRAB=<png> fotografa la finestra e crea lo zip in NBM_SUPPORT_BUNDLE_DIR
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SUPPORT_GRAB"))
+      QTimer::singleShot (6000, bundle, &QAction::trigger);
     if (qEnvironmentVariableIsSet ("NBM_AUTOTEST"))
       QTimer::singleShot (20000, this, [this] {nbmAutoTestStart (true);});
   }

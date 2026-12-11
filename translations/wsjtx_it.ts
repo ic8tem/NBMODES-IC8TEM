@@ -29968,4 +29968,88 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Collaudo guidato IC-7300 (HF)…</translation>
     </message>
 </context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Create support package…</source>
+        <translation>Crea pacchetto per l&apos;assistenza…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>Un .zip per IC8TEM con il registro verboso, le impostazioni senza password e la descrizione del PC. Non viene inviato nulla.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Non riesco a scrivere %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>impostazioni, senza password, chiavi API, token e indirizzi e-mail</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>versione del programma, Windows, RAM, CPU, schermi, schede audio, radio e porte</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>opzioni del registro verboso</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>registro verboso</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, solo gli ultimi %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Non inclusi: log ADIF, registrazioni WAV, ALL.TXT, database, password e chiavi. La tua cartella utente di Windows è scritta come %USERPROFILE%. Non viene inviato nulla: il file lo mandi tu.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Pacchetto per l&apos;assistenza</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>Un file .zip da mandare a IC8TEM quando qualcosa non va. Conterrà:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>File: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Cambia cartella…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Crea pacchetto</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Cartella per il pacchetto per l&apos;assistenza</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Pronto. Manda questo file a IC8TEM (non è stato inviato nulla):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Apri cartella</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Preparo il pacchetto per l&apos;assistenza…</translation>
+    </message>
+</context>
 </TS>

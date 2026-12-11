@@ -202,8 +202,10 @@ namespace nbm
     put32 (end, quint32 (cd.size ()));
     put32 (end, cdStart);
     put16 (end, 0);
-    bool const good = file_->write (cd) == cd.size () && file_->write (end) == end.size ();
+    // IC8TEM-Claude (10/12, voce 153, revisione): con il disco pieno anche flush e chiusura possono fallire
+    bool good = file_->write (cd) == cd.size () && file_->write (end) == end.size () && file_->flush ();
     file_->close ();
+    good = good && file_->error () == QFileDevice::NoError;
     ok_ = false;
     return good;
   }
