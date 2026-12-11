@@ -11361,7 +11361,26 @@ void MainWindow::handleDecodeSelection(
     if (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
         || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane)
       m_nbmQsoReportFirstCall = (nbmForced && m_nbmFirstTxForce == 2) ? Radio::base_callsign (hiscall) : QString {};
+    bool const nbmAutoBefore = m_auto;
+    m_nbmLastPlanDx = m_nbmLastPlanAuto = false;
     processMessage (message, modifiers, selection_origin);
+    // IC8TEM-Claude (11/12, IK0NHT: «Per avviare la chiamata deve prendere abilita tx (il doppio click non va)», 10/12
+    // HC1MD/2 su 10 m, senza registro): nelle prove a programma avviato il doppio clic su ogni riga con <HC1MD/2> abilita
+    // la TX. Quando non succede il registro e la barra di stato dicono perche', cosi' il prossimo caso in aria si capisce.
+    if (!nbmAutoBefore && !m_auto && m_nbmLastPlanDx && !hiscall.isEmpty () && modifiers != Qt::AltModifier
+        && (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
+            || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane)
+        && (m_mode == "FT8" || m_mode == "FT4") && ui->dxCallEntry->text ().trimmed () == hiscall)
+      {
+        QString why;
+        if (!m_nbmLastPlanAuto) why = m_config.quick_call () ? tr ("not requested for this message")
+                                  : tr ("the option «Double-click on call sets Tx enable» is off (Settings › General)");
+        else if (m_tune || ui->tuneButton->isChecked ()) why = tr ("Tune is on");
+        else if (!m_config.radio_mode_ready ()) why = tr ("the rig mode is not ready yet");
+        else why = tr ("refused (band limits or rig)");
+        LOG_WARN ("DOPPIO CLIC su " << hiscall.toStdString () << ": Abilita TX non attivata, " << why.toStdString ());
+        showStatusMessage (tr ("Double click on %1: Enable TX not switched on, %2").arg (hiscall, why));
+      }
     if (nbmRestoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
     nbmCallToClipboard (hiscall, true);   // IC8TEM-Claude (4/12, da JTDX): il DX appena scelto va negli appunti
     // R12 (1.1.1): se il rotore e' acceso, gira l'antenna verso il DX appena scelto
@@ -11847,7 +11866,16 @@ void MainWindow::processMessage(DecodedText const& message, Qt::KeyboardModifier
   // IC8TEM-Claude (8/12, voce 10): doppio clic su una riga FSK441 (testo libero): chi chiamare e con quale messaggio
   if (nbmFsk441Active () && nbmFsk441Pick (message.string ())) return;
   auto const snapshot = qsoReactionSnapshot(modifiers, selection_origin);
-  applyQsoReactionPlan(DecodedMessageReaction::planProcessMessage(message, snapshot), message);
+  auto const plan = DecodedMessageReaction::planProcessMessage(message, snapshot);
+  // voce 156 (revisione): l'avviso del doppio clic vale solo se il piano ha preso il DX (non per un 73 finale,
+  // un testo libero, una riga che non chiede risposta) e dice se Abilita TX era chiesto
+  m_nbmLastPlanDx = m_nbmLastPlanAuto = false;
+  for (auto const& e : plan.effects)
+    {
+      if (e.kind == DecodedMessageReaction::QsoReactionEffect::Kind::SetDxCall) m_nbmLastPlanDx = true;
+      if (e.kind == DecodedMessageReaction::QsoReactionEffect::Kind::SetAutoEnabled && e.boolValue) m_nbmLastPlanAuto = true;
+    }
+  applyQsoReactionPlan(plan, message);
 }
 
 void MainWindow::processSyntheticMessage(DecodedText const& message)

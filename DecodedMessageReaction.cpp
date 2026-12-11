@@ -351,7 +351,19 @@ namespace
     }
 
     analysis.is73 = analysis.messageWords.filter(QRegularExpression {"^(73|RR73)$"}).size();
-    if (!analysis.is73 && !message.isStandardMessage() && !message.clean_string().contains("<")) {
+    // IC8TEM-Claude (11/12, IK0NHT: «Quando la stazione compare tra <> ... la chiamata con il doppio click non si
+    // avvia», 10/12 HC1MD/2 su 10 m): un nominativo composto non entra nel CQ «diretto» standard, cosi' «CQ DX HC1MD/2»
+    // arriva come testo libero e il doppio clic non faceva nulla. Scelto dall'operatore, un testo libero che e' un CQ
+    // (CQ, eventuale parola di direzione, nominativo valido) si tratta come il CQ della stessa stazione. Vale anche
+    // per la risposta via UDP (JTAlert/GridTracker: e' un clic dell'operatore li'), non per le scelte automatiche.
+    bool freeTextCq = false;
+    if (!message.isStandardMessage() && isExplicitStationSelection(snapshot.selectionOrigin)) {
+      auto const w = message.clean_string().mid(22).split(' ', SkipEmptyParts);
+      freeTextCq = (w.size() == 2 || w.size() == 3) && w.first() == "CQ" && Radio::is_callsign(w.last())
+        && w.last() == analysis.hisCall
+        && (w.size() == 2 || QRegularExpression {"^([A-Z]{1,4}|[0-9]{3})$"}.match(w.at(1)).hasMatch());
+    }
+    if (!analysis.is73 && !freeTextCq && !message.isStandardMessage() && !message.clean_string().contains("<")) {
       analysis.reason = "non-standard free text is not processable";
       return analysis;
     }

@@ -14954,6 +14954,30 @@ Manda a Claude il file:
         <translation>Frequenza non capita: %1</translation>
     </message>
     <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>l'opzione «Doppio clic sul nominativo: abilita il TX» è spenta (Impostazioni › Generale)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>non prevista per questo messaggio</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>Accorda è acceso</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>il modo della radio non è ancora pronto</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>rifiutata (limiti di banda o radio)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Doppio clic su %1: Abilita TX non attivata, %2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1358"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1395"/>
