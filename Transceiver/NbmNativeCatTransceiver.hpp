@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (11/12, voce 41): radio "Icom CI-V (native)", "Kenwood/Elecraft (native)" e
+// "Yaesu NEWCAT (native)" in Impostazioni > Radio. CAT sulla seriale senza Hamlib, con i driver di
+// NbmNativeCat (stesse famiglie che MSHV di LZ2HV pilota da se'). Il modello si riconosce dalla radio.
+//
+// PTT, in ordine di sicurezza:
+//  - CAT: solo il comando del driver (1C 00 01, TX;/TX1;), mai durante avvio, lettura o cambio di frequenza;
+//  - DTR/RTS sulla stessa porta del CAT: la linea si abbassa appena aperta la porta e alla chiusura;
+//  - DTR/RTS su un'altra porta o VOX: il PTT di Hamlib (radio "None") avvolto, come Icom LAN e HRD.
+// Lo split "Rig" non c'e': la fabbrica avvolge sempre in EmulateSplitTransceiver («Fake It»).
+#ifndef NBM_NATIVE_CAT_TRANSCEIVER_HPP__
+#define NBM_NATIVE_CAT_TRANSCEIVER_HPP__
+
+#include <functional>
+#include <memory>
+
+#include "TransceiverFactory.hpp"
+#include "PollingTransceiver.hpp"
+#include "NbmNativeCat.hpp"
+
+class NbmNativeCatTransceiver final
+  : public PollingTransceiver
+{
+  Q_OBJECT;                     // per il contesto delle traduzioni
+
+public:
+  static char const * const icom_name;      // "Icom CI-V (native)"
+  static char const * const kenwood_name;   // "Kenwood/Elecraft (native)"
+  static char const * const yaesu_name;     // "Yaesu NEWCAT (native)"
+  static void register_transceivers (logger_type *, TransceiverFactory::Transceivers *,
+                                     unsigned icom_id, unsigned kenwood_id, unsigned yaesu_id);
+
+  // linea del PTT sulla stessa porta del CAT (DTR o RTS), comandata qui e non da Hamlib
+  enum class PortLine {none, dtr, rts};
+
+  // canale verso la radio; di serie la seriale di params, le prove passano una radio finta
+  class Port : public nbm::nativecat::Link
+  {
+  public:
+    virtual void open () = 0;               // eccezione se la porta non si apre
+    virtual void close () = 0;
+    virtual void set_lines (bool dtr, bool rts) = 0;
+    virtual void set_dtr (bool) = 0;
+    virtual void set_rts (bool) = 0;
+  };
+  using PortMaker = std::function<std::unique_ptr<Port> ()>;
+  static PortMaker serial_port (TransceiverFactory::ParameterPack const&);
+
+  explicit NbmNativeCatTransceiver (logger_type *, nbm::nativecat::Family, PortMaker,
+                                    std::unique_ptr<TransceiverBase> wrapped,
+                                    TransceiverFactory::ParameterPack const&,
+                                    QObject * parent = nullptr);
+  ~NbmNativeCatTransceiver ();
+
+  static PortLine ptt_line_on_cat_port (TransceiverFactory::ParameterPack const&);
+  static MODE to_mode (nbm::nativecat::Mode);
+  static nbm::nativecat::Mode from_mode (MODE);
+
+protected:
+  int do_start () override;
+  void do_stop () override;
+  void do_frequency (Frequency, MODE, bool no_ignore) override;
+  void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
+  void do_mode (MODE) override;
+  void do_ptt (bool on) override;
+  void do_poll () override;
+  bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
+
+private:
+  void key_line (bool on);
+  [[noreturn]] void fail (nbm::nativecat::Error const&);
+
+  nbm::nativecat::Family family_;
+  PortMaker make_port_;
+  std::unique_ptr<Port> port_;
+  std::unique_ptr<nbm::nativecat::Driver> driver_;
+  std::unique_ptr<TransceiverBase> wrapped_;   // PTT di Hamlib su un'altra porta, puo' essere nullo
+  bool cat_ptt_;
+  PortLine line_;
+  bool rear_audio_;
+  bool force_dtr_, dtr_high_, force_rts_, rts_high_, hardware_handshake_;
+  bool keyed_ {false};
+};
+
+#endif

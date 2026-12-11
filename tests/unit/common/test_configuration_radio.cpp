@@ -1,5 +1,6 @@
 #include "wsjtx_config.h"
 #include <QtTest>
+#include "Transceiver/NbmRigCatalog.hpp"   // voce 41
 #include <QTemporaryDir>
 #include <QSemaphore>
 #include <atomic>
@@ -385,6 +386,91 @@ private slots:
     QVERIFY (!dialog ().is_tci_);
     QVERIFY (ui ().tci_audio_check_box->isHidden ());
     QVERIFY (ui ().tci_tx_audio_check_box->isHidden ());
+  }
+
+  // IC8TEM-Claude (11/12, voce 41): elenco radio unico. Le configurazioni salvate con un nome che
+  // c'e' gia' si leggono uguali (e si riscrivono uguali); i nomi di JTDX, di un Hamlib vecchio e di MSHV
+  // vanno sulla voce giusta; i driver nativi ci sono una volta sola e non hanno lo stesso nome di Hamlib.
+  void savedRigNamesReadUnchangedAndAliasesResolve_data ()
+  {
+    QTest::addColumn<QString> ("saved");
+    QTest::addColumn<QString> ("expected");
+    QTest::newRow ("hamlib") << "Icom IC-7300" << "Icom IC-7300";
+    QTest::newRow ("hamlib-kenwood") << "Kenwood TS-590SG" << "Kenwood TS-590SG";
+    QTest::newRow ("none") << "None" << "None";
+    QTest::newRow ("icom-lan") << "Icom LAN" << "Icom LAN";
+    QTest::newRow ("tci") << "TCI-client2" << "TCI-client2";
+    QTest::newRow ("tci-vecchio") << "TCI Client RX1" << "TCI-client1";
+    QTest::newRow ("commander") << "DX Lab Suite Commander" << "DX Lab Suite Commander";
+    QTest::newRow ("hrd") << "Ham Radio Deluxe" << "Ham Radio Deluxe";
+    QTest::newRow ("native") << "Yaesu NEWCAT (native)" << "Yaesu NEWCAT (native)";
+    QTest::newRow ("jtdx-flex") << "Flex-radio 6xxx" << "FlexRadio 6xxx";
+    QTest::newRow ("jtdx-q900") << "Guohe Q900" << "Guohe Q900";     // driver diverso: nessun alias
+    QTest::newRow ("jtdx-thetis") << "Thetis " << "TAPR Thetis";
+    QTest::newRow ("jtdx-1000mp") << "Yaesu MARK-V FT-1000MP" << "Yaesu FT-1000MP MARK-V";
+    QTest::newRow ("simile-non-all-avvio") << "Yaesu FT-DX10" << "Yaesu FT-DX10";   // approssimato solo all'importazione
+    QTest::newRow ("sconosciuta") << "Radio inventata 9000" << "Radio inventata 9000";
+  }
+
+  void savedRigNamesReadUnchangedAndAliasesResolve ()
+  {
+    QFETCH (QString, saved);
+    QFETCH (QString, expected);
+    auto& d = dialog ();
+    settings_->setValue ("Configuration/Rig", saved);
+    d.read_settings ();
+    QCOMPARE (d.rig_params_.rig_name, expected);
+    d.enumerate_rigs ();
+    if (d.transceiver_factory_.supported_transceivers ().contains (expected))
+      QCOMPARE (ui ().rig_combo_box->currentText (), expected);
+    d.write_settings ();
+    QCOMPARE (settings_->value ("Configuration/Rig").toString (), expected);
+  }
+
+  void unifiedRigListHasNoDuplicatesAndShowsEngines ()
+  {
+    auto& d = dialog ();
+    auto const& rigs = d.transceiver_factory_.supported_transceivers ();
+    QSet<QString> seen;
+    QSet<QString> squeezed;
+    for (int i = 0; i < ui ().rig_combo_box->count (); ++i)
+      {
+        auto const text = ui ().rig_combo_box->itemText (i);
+        QVERIFY2 (!seen.contains (text), qPrintable (text));
+        seen.insert (text);
+        QVERIFY2 (rigs.contains (text), qPrintable (text));
+        if (text != "None")
+          QVERIFY2 (!ui ().rig_combo_box->itemData (i, Qt::UserRole + 41).toString ().isEmpty (), qPrintable (text));
+        // native: nessun'altra voce con lo stesso nome a meno di spazi e trattini
+        QString s;
+        for (auto c : text) if (c.isLetterOrNumber ()) s += c.toLower ();
+        if (text.endsWith ("(native)")) QVERIFY2 (!squeezed.contains (s), qPrintable (text));
+        squeezed.insert (s);
+      }
+    QCOMPARE (seen.size (), rigs.size ());
+    // foto della tendina aperta (prova a vista): NBM_GRAB_RIGS=<file.png>
+    auto const grab = qEnvironmentVariable ("NBM_GRAB_RIGS");
+    if (!grab.isEmpty ())
+      {
+        dialog ().show ();
+        ui ().rig_combo_box->setCurrentText ("Icom CI-V (native)");
+        ui ().rig_combo_box->showPopup ();
+        QTest::qWait (300);
+        ui ().rig_combo_box->view ()->window ()->grab ().save (grab);
+        ui ().rig_combo_box->hidePopup ();
+        dialog ().hide ();
+      }
+    for (auto const name : {"Icom CI-V (native)", "Kenwood/Elecraft (native)", "Yaesu NEWCAT (native)"})
+      {
+        QVERIFY2 (rigs.contains (name), name);
+        QCOMPARE (d.transceiver_factory_.CAT_port_type (name), TransceiverFactory::Capabilities::serial);
+        QVERIFY (d.transceiver_factory_.has_CAT_PTT (name));
+      }
+    // ogni alias porta a una voce vera dell'elenco di questo Hamlib
+    int n {0};
+    auto const* a = nbm::rigs::aliases (&n);
+    for (int i = 0; i < n; ++i)
+      QVERIFY2 (rigs.contains (QString::fromLatin1 (a[i].to)), a[i].to);
   }
 
   void baudRatePresetsRemainCanonicalAcrossTranslations ()

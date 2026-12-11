@@ -454,7 +454,8 @@ namespace
     // radio: il nome deve esistere nell'elenco di NBMODES (Hamlib di versioni diverse, JTDX ha il suo)
     QString portType;
     auto const rigSrc = text ("Rig");
-    auto const rig = rigSrc.isEmpty () ? QString {} : config.nbm_rig_lookup (rigSrc, &portType);
+    bool rigExact {false};    // voce 41: alias o nome simile = da controllare, non spuntato
+    auto const rig = rigSrc.isEmpty () ? QString {} : config.nbm_rig_lookup (rigSrc, &portType, &rigExact);
     if (!rigSrc.isEmpty ())
       {
         Item it;
@@ -469,8 +470,9 @@ namespace
         else
           {
             it.newText = rig;
-            it.safe = true;
-            it.note = nbm::SettingsImportDialog::tr ("the radio is reconnected when you press OK in Settings: check the PTT");
+            it.safe = rigExact;
+            it.note = rigExact ? nbm::SettingsImportDialog::tr ("the radio is reconnected when you press OK in Settings: check the PTT")
+              : nbm::SettingsImportDialog::tr ("same radio under another name in NBMODES: check the model, then tick it");
             it.prefillKey = "rig";
             it.prefillValue = rig;
           }

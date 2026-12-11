@@ -424,7 +424,8 @@ public:
   // udp_port, psk_reporter, prompt_to_log, autolog, contesting_only.
   // Nome esatto del modello di radio nell'elenco di NBMODES (vuoto se non c'e') e tipo di porta CAT
   // ("serial", "network", "usb", "tci", "none").
-  QString nbm_rig_lookup (QString const& name, QString * port_type = nullptr) const;
+  // voce 41: *exact = vero solo se il nome c'e' tale e quale (a meno delle maiuscole), non per alias o simili
+  QString nbm_rig_lookup (QString const& name, QString * port_type = nullptr, bool * exact = nullptr) const;
 
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;

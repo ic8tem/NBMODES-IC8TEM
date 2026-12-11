@@ -8,6 +8,7 @@
 #include "DXLabSuiteCommanderTransceiver.hpp"
 #include "HRDTransceiver.hpp"
 #include "IcomLanTransceiver.hpp"   // NBMODES-IC8TEM (voce 68)
+#include "NbmNativeCatTransceiver.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "EmulateSplitTransceiver.hpp"
 
 #if defined (WIN32)
@@ -34,6 +35,10 @@ namespace
       , OmniRigOneId
       , OmniRigTwoId
       , IcomLanId               // NBMODES-IC8TEM (voce 68)
+      // IC8TEM-Claude (11/12, voce 41): CAT nativo senza Hamlib (sempre in coda: i numeri non si spostano)
+      , NativeIcomId
+      , NativeKenwoodId
+      , NativeYaesuId
     };
 }
 
@@ -45,6 +50,7 @@ TransceiverFactory::TransceiverFactory ()
   DXLabSuiteCommanderTransceiver::register_transceivers (&logger_, &transceivers_, CommanderId);
   HRDTransceiver::register_transceivers (&logger_, &transceivers_, HRDId);
   IcomLanTransceiver::register_transceivers (&logger_, &transceivers_, IcomLanId);
+  NbmNativeCatTransceiver::register_transceivers (&logger_, &transceivers_, NativeIcomId, NativeKenwoodId, NativeYaesuId);
   
 #if defined (WIN32)
   // OmniRig is ActiveX/COM server so only on Windows
@@ -183,6 +189,35 @@ std::unique_ptr<Transceiver> TransceiverFactory::create (ParameterPack const& pa
       }
       break;
 
+    // IC8TEM-Claude (11/12, voce 41, IC8TEM: «driver nativi MSHV»): CAT nativo sulla seriale.
+    // PTT via CAT: solo il driver; DTR/RTS sulla porta del CAT: la linea la comanda il driver
+    // (Hamlib non deve riaprire la stessa porta); DTR/RTS su un'altra porta o VOX: Hamlib "None".
+    case NativeIcomId:
+    case NativeKenwoodId:
+    case NativeYaesuId:
+      {
+        auto const model = supported_transceivers ()[params.rig_name].model_number_;
+        auto const family = NativeKenwoodId == model ? nbm::nativecat::Family::Kenwood
+          : NativeYaesuId == model ? nbm::nativecat::Family::Yaesu : nbm::nativecat::Family::IcomCiv;
+        std::unique_ptr<TransceiverBase> basic_transceiver;
+        if (PTT_method_CAT != params.ptt_type
+            && NbmNativeCatTransceiver::PortLine::none == NbmNativeCatTransceiver::ptt_line_on_cat_port (params))
+          {
+            basic_transceiver.reset (new HamlibTransceiver {&logger_, params.ptt_type, params.ptt_port});
+            if (target_thread)
+              {
+                basic_transceiver.get ()->moveToThread (target_thread);
+              }
+          }
+        result.reset (new NbmNativeCatTransceiver {&logger_, family, NbmNativeCatTransceiver::serial_port (params),
+                                                   std::move (basic_transceiver), params});
+        if (target_thread)
+          {
+            result->moveToThread (target_thread);
+          }
+      }
+      break;
+
 #if defined (WIN32)
     case OmniRigOneId:
       {
@@ -238,7 +273,10 @@ std::unique_ptr<Transceiver> TransceiverFactory::create (ParameterPack const& pa
       break;
     }
 
-  if (split_mode_emulate == params.split_mode)
+  // IC8TEM-Claude (11/12, voce 41): le radio native non fanno lo split sulla radio: «Rig» diventa «Fake It»
+  auto const native = supported_transceivers ()[params.rig_name].model_number_ >= NativeIcomId
+    && supported_transceivers ()[params.rig_name].model_number_ <= NativeYaesuId;
+  if (split_mode_emulate == params.split_mode || (native && split_mode_rig == params.split_mode))
     {
       // wrap the Transceiver object instance with a decorator that emulates split mode
       result.reset (new EmulateSplitTransceiver {&logger_, std::move (result)});

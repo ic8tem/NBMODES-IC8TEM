@@ -52,6 +52,9 @@ set (wsjt_qt_CXXSRCS
   Transceiver/HRDTransceiver.cpp
   Transceiver/DXLabSuiteCommanderTransceiver.cpp
   Transceiver/IcomLanTransceiver.cpp
+  Transceiver/NbmNativeCat.cpp
+  Transceiver/NbmNativeCatTransceiver.cpp
+  Transceiver/NbmRigCatalog.cpp
   Audio/NbmIcomLan.cpp
   widgets/NbmIcomLanSettings.cpp
   Network/NetworkMessage.cpp

@@ -200,6 +200,10 @@
 #include <QFont>
 #include <QFontDialog>
 #include <QComboBox>
+#include <QStyledItemDelegate>   // voce 41
+#include <QAbstractItemView>
+#include <QPainter>
+#include <QFontMetrics>
 #include <QSpinBox>
 #include <QScopedValueRollback>
 #include <QScopedPointer>
@@ -249,6 +253,7 @@
 #include "item_delegates/MessageItemDelegate.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "Transceiver/CatAutoDetect.hpp"
+#include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "Transceiver/Transceiver.hpp"
 #include "models/Bands.hpp"
 #include "models/IARURegions.hpp"
@@ -690,6 +695,70 @@ public:
 static bool nbm_is_tci_rig (QString const& name)
 {
   return name.startsWith ("TCI-client", Qt::CaseInsensitive) || name.startsWith ("TCI Client", Qt::CaseInsensitive);
+}
+
+// IC8TEM-Claude (11/12, voce 41, IC8TEM: «Elenco radio = WSJT-X + JTDX + MSHV»): motore di ogni radio,
+// scritto a destra nella tendina Radio. Il testo della voce resta il nome salvato nel .ini (currentText ()
+// e' usato in tutto il dialogo), il motore e' solo disegnato accanto.
+namespace
+{
+  int const nbm_rig_engine_role = Qt::UserRole + 41;
+
+  QString nbm_rig_engine_text (nbm::rigs::Engine e)
+  {
+    switch (e)
+      {
+      case nbm::rigs::Engine::Hamlib: return QCoreApplication::translate ("Configuration", "Hamlib");
+      case nbm::rigs::Engine::Native: return QCoreApplication::translate ("Configuration", "native CAT");
+      case nbm::rigs::Engine::IcomLan: return QCoreApplication::translate ("Configuration", "Icom LAN");
+      case nbm::rigs::Engine::Tci: return QCoreApplication::translate ("Configuration", "TCI");
+      case nbm::rigs::Engine::OmniRig: return QCoreApplication::translate ("Configuration", "OmniRig");
+      case nbm::rigs::Engine::DxLab: return QCoreApplication::translate ("Configuration", "DX Lab");
+      case nbm::rigs::Engine::Hrd: return QCoreApplication::translate ("Configuration", "HRD");
+      default: return {};
+      }
+  }
+
+  class NbmRigEngineDelegate final
+    : public QStyledItemDelegate
+  {
+  public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+
+    void paint (QPainter * painter, QStyleOptionViewItem const& option, QModelIndex const& index) const override
+    {
+      auto const engine = index.data (nbm_rig_engine_role).toString ();
+      if (engine.isEmpty ())
+        {
+          QStyledItemDelegate::paint (painter, option, index);
+          return;
+        }
+      // il nome si accorcia («…») prima di finire sotto la scritta del motore
+      QStyleOptionViewItem opt {option};
+      initStyleOption (&opt, index);
+      auto const room = opt.rect.width () - QFontMetrics {option.font}.horizontalAdvance (engine) - 24;
+      if (room > 0) opt.text = opt.fontMetrics.elidedText (opt.text, Qt::ElideRight, room);
+      auto const * style = opt.widget ? opt.widget->style () : QApplication::style ();
+      style->drawControl (QStyle::CE_ItemViewItem, &opt, painter, opt.widget);
+      painter->save ();
+      auto colour = option.palette.color (option.state & QStyle::State_Selected ? QPalette::HighlightedText : QPalette::Text);
+      colour.setAlpha (150);
+      painter->setPen (colour);
+      auto font = option.font;
+      if (font.pointSizeF () > 1.) font.setPointSizeF (font.pointSizeF () * 0.9);
+      painter->setFont (font);
+      painter->drawText (option.rect.adjusted (0, 0, -10, 0), Qt::AlignRight | Qt::AlignVCenter, engine);
+      painter->restore ();
+    }
+
+    QSize sizeHint (QStyleOptionViewItem const& option, QModelIndex const& index) const override
+    {
+      auto size = QStyledItemDelegate::sizeHint (option, index);
+      auto const engine = index.data (nbm_rig_engine_role).toString ();
+      if (!engine.isEmpty ()) size.rwidth () += QFontMetrics {option.font}.horizontalAdvance (engine) + 24;
+      return size;
+    }
+  };
 }
 
 class Configuration::impl final
@@ -4755,6 +4824,17 @@ void Configuration::impl::read_settings ()
   // NBMODES-IC8TEM: nomi nuovi delle radio TCI e un indirizzo per ciascuna
   if (rig_params_.rig_name == "TCI Client RX1") rig_params_.rig_name = "TCI-client1";
   if (rig_params_.rig_name == "TCI Client RX2") rig_params_.rig_name = "TCI-client2";
+  // IC8TEM-Claude (11/12, voce 41): un nome di JTDX, di un Hamlib vecchio o di MSHV che nell'elenco ha un
+  // altro nome va sulla voce giusta (prima restava «None» nella tendina). Un nome che c'e' gia' non cambia.
+  {
+    auto const resolved = nbm::rigs::resolve (rig_params_.rig_name, transceiver_factory_.supported_transceivers ().keys ());
+    if (!resolved.isEmpty () && resolved != rig_params_.rig_name)
+      {
+        LOG_INFO ("Radio: \"" << rig_params_.rig_name.toStdString () << "\" letta come \"" << resolved.toStdString () << "\" (voce 41)");
+        rig_params_.rig_name = resolved;
+        rig_is_dummy_ = TransceiverFactory::basic_transceiver_name_ == rig_params_.rig_name;
+      }
+  }
   is_tci_ = nbm_is_tci_rig (rig_params_.rig_name);
   tci_ports_[0] = settings_->value ("CATTCIPort1", rig_params_.tci_port).toString ();
   tci_ports_[1] = settings_->value ("CATTCIPort2", rig_params_.tci_port).toString ();
@@ -5358,7 +5438,8 @@ void Configuration::impl::set_rig_invariants ()
     {
       ui_->monitor_last_used_check_box->setEnabled (true);
       ui_->CAT_control_group_box->setEnabled (true);
-      if(!ui_->rig_combo_box->currentText().startsWith("OmniRig") && !ui_->rig_combo_box->currentText().startsWith("DX Lab") &&
+      if(nbm::rigs::Engine::Native != nbm::rigs::engineOf (ui_->rig_combo_box->currentText()) &&
+         !ui_->rig_combo_box->currentText().startsWith("OmniRig") && !ui_->rig_combo_box->currentText().startsWith("DX Lab") &&
          !ui_->rig_combo_box->currentText().startsWith("Ham Radio") && !ui_->rig_combo_box->currentText().startsWith("Kenwood TS-480") &&
          !ui_->rig_combo_box->currentText().startsWith("Kenwood TS-850") &&
          !ui_->rig_combo_box->currentText().startsWith("Kenwood TS-870")) {
@@ -5965,14 +6046,14 @@ void Configuration::impl::nbm_apply_prefill ()
 
 // IC8TEM-Claude (4/12, import impostazioni): nome esatto del modello di radio in questo elenco
 // (Hamlib + TCI + OmniRig...) e tipo di porta CAT, per scegliere la chiave della porta giusta
-QString Configuration::nbm_rig_lookup (QString const& name, QString * port_type) const
+QString Configuration::nbm_rig_lookup (QString const& name, QString * port_type, bool * exact) const
 {
   auto const& rigs = m_->transceiver_factory_.supported_transceivers ();
-  QString found;
-  if (rigs.contains (name)) found = name;
-  else
-    for (auto i = rigs.constBegin (); i != rigs.constEnd (); ++i)
-      if (i.key ().compare (name, Qt::CaseInsensitive) == 0) {found = i.key (); break;}
+  // IC8TEM-Claude (11/12, voce 41): anche gli alias di JTDX e MSHV (nbm::rigs::resolve)
+  // (importazione: anche il confronto senza spazi e trattini, ma allora non si spunta da sola)
+  nbm::rigs::Match how {nbm::rigs::Match::Exact};
+  QString const found = nbm::rigs::resolve (name, rigs.keys (), &how);
+  if (exact) *exact = !found.isEmpty () && nbm::rigs::Match::Exact == how;
   if (port_type && !found.isEmpty ())
     {
       switch (m_->transceiver_factory_.CAT_port_type (found))
@@ -7211,7 +7292,13 @@ void Configuration::impl::on_rig_combo_box_currentIndexChanged (int /* index */)
 {
   set_rig_invariants ();
   check_cat_address ();   // voce 105
-  if(ui_->rig_combo_box->currentText().startsWith("OmniRig") || ui_->rig_combo_box->currentText().startsWith("DX Lab") ||
+  {
+    auto const engine = ui_->rig_combo_box->currentData (nbm_rig_engine_role).toString ();
+    ui_->rig_combo_box->setToolTip (engine.isEmpty () ? QString {} : tr ("Engine: %1").arg (engine));
+  }
+  // voce 41: i driver CAT nativi non leggono potenza e ROS
+  if(nbm::rigs::Engine::Native == nbm::rigs::engineOf (ui_->rig_combo_box->currentText()) ||
+     ui_->rig_combo_box->currentText().startsWith("OmniRig") || ui_->rig_combo_box->currentText().startsWith("DX Lab") ||
      ui_->rig_combo_box->currentText().startsWith("Ham Radio") || ui_->rig_combo_box->currentText().startsWith("Kenwood TS-480") ||
      ui_->rig_combo_box->currentText().startsWith("Kenwood TS-850") ||
      ui_->rig_combo_box->currentText().startsWith("Kenwood TS-870")) {
@@ -9761,6 +9848,25 @@ void Configuration::impl::enumerate_rigs ()
           else ui_->rig_combo_box->addItem (r.key (), r.value ().model_number_);
         }
     }
+
+  // IC8TEM-Claude (11/12, voce 41): il motore accanto al nome (testo, suggerimento e delegato)
+  if (!dynamic_cast<NbmRigEngineDelegate *> (ui_->rig_combo_box->itemDelegate ()))
+    ui_->rig_combo_box->setItemDelegate (new NbmRigEngineDelegate {ui_->rig_combo_box});
+  for (int i = 0; i < ui_->rig_combo_box->count (); ++i)
+    {
+      auto const engine = nbm_rig_engine_text (nbm::rigs::engineOf (ui_->rig_combo_box->itemText (i)));
+      ui_->rig_combo_box->setItemData (i, engine, nbm_rig_engine_role);
+      if (!engine.isEmpty ()) ui_->rig_combo_box->setItemData (i, tr ("Engine: %1").arg (engine), Qt::ToolTipRole);
+    }
+  {
+    // la tendina aperta abbastanza larga per il nome piu' lungo e il suo motore
+    QFontMetrics const fm {ui_->rig_combo_box->view ()->font ()};
+    int widest {0};
+    for (int i = 0; i < ui_->rig_combo_box->count (); ++i)
+      widest = std::max (widest, fm.horizontalAdvance (ui_->rig_combo_box->itemText (i))
+                         + fm.horizontalAdvance (ui_->rig_combo_box->itemData (i, nbm_rig_engine_role).toString ()));
+    ui_->rig_combo_box->view ()->setMinimumWidth (widest + 60);
+  }
 
   ui_->rig_combo_box->setCurrentText (rig_params_.rig_name);
 }
