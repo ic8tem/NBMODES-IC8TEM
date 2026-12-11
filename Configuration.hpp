@@ -353,6 +353,9 @@ public:
   // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate via UDP agli altri programmi
   bool udp_no_low_confidence () const;
   bool udp_cq_and_me_only () const;
+  // IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+  // nome del client UDP «WSJT-X» invece di «NBMODES-IC8TEM», per i programmi di log che accettano solo WSJT-X
+  bool udp_id_wsjtx () const;
   bool clear_dx_on_exit () const;   // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
   bool tci_auto_agc () const;       // IC8TEM-Claude (9/12, voce 91): NBMODES regola il guadagno RX via TCI (NBM/TciAutoAgc)
   bool erase_BandActivity () const;
@@ -582,6 +585,7 @@ public:
   Q_SIGNAL void udp_server_port_changed (port_type server_port) const;
   Q_SIGNAL void udp_TTL_changed (int TTL) const;
   Q_SIGNAL void accept_udp_requests_changed (bool checked) const;
+  Q_SIGNAL void udp_id_wsjtx_changed (bool checked) const;   // IC8TEM-Claude (11/12, IW1DQS, EasyLog)
 
   // signal updates to decode highlighting
   Q_SIGNAL void decode_highlighting_changed (DecodeHighlightingModel const&) const;

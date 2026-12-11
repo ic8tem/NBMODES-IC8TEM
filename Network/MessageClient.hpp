@@ -55,6 +55,11 @@ public:
   // e porta) che ricevono gli stessi messaggi del server UDP principale, quando questo e' impostato
   void set_extra_destinations (QList<QPair<QString, quint16>> const& destinations);
 
+  // IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+  // cambia il nome del client (id) dei messaggi; al vecchio nome si manda Close, cosi' il server lo toglie subito
+  Q_SLOT void set_id (QString const& id);
+  QString id () const;
+
   // change the server port messages are sent to
   Q_SLOT void set_TTL (int TTL);
 

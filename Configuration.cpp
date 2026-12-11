@@ -1431,6 +1431,7 @@ private:
   bool udpWindowRestore_;
   bool udp_no_low_confidence_;   // IC8TEM-Claude (4/12, da JTDX)
   bool udp_cq_and_me_only_;   // IC8TEM-Claude (4/12, da JTDX)
+  bool udp_id_wsjtx_ {false};   // IC8TEM-Claude (11/12, IW1DQS, EasyLog): nome del client UDP «WSJT-X»
   DataMode data_mode_;
   bool bLowSidelobes_;
   bool sortAlphabetically_;
@@ -1685,6 +1686,7 @@ bool Configuration::udpWindowToFront () const {return m_->udpWindowToFront_;}
 bool Configuration::udpWindowRestore () const {return m_->udpWindowRestore_;}
 bool Configuration::udp_no_low_confidence () const {return m_->udp_no_low_confidence_;}
 bool Configuration::udp_cq_and_me_only () const {return m_->udp_cq_and_me_only_;}
+bool Configuration::udp_id_wsjtx () const {return m_->udp_id_wsjtx_;}
 Bands * Configuration::bands () {return &m_->bands_;}
 Bands const * Configuration::bands () const {return &m_->bands_;}
 StationList * Configuration::stations () {return &m_->stations_;}
@@ -3355,6 +3357,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->udpWindowRestore,
     ui_->udp_no_low_confidence_check_box,   // IC8TEM-Claude (4/12, da JTDX)
     ui_->udp_cq_and_me_only_check_box,
+    ui_->udp_id_wsjtx_check_box,   // IC8TEM-Claude (11/12, IW1DQS, EasyLog)
     ui_->enable_n1mm_broadcast_check_box,
     ui_->n1mm_server_name_line_edit,
     ui_->n1mm_server_port_spin_box,
@@ -4562,6 +4565,7 @@ void Configuration::impl::initialize_models ()
   ui_->udpWindowRestore->setChecked(udpWindowRestore_);
   ui_->udp_no_low_confidence_check_box->setChecked (udp_no_low_confidence_);   // IC8TEM-Claude (4/12, da JTDX)
   ui_->udp_cq_and_me_only_check_box->setChecked (udp_cq_and_me_only_);
+  ui_->udp_id_wsjtx_check_box->setChecked (udp_id_wsjtx_);   // IC8TEM-Claude (11/12, IW1DQS, EasyLog)
   ui_->calibration_intercept_spin_box->setValue (calibration_.intercept);
   ui_->calibration_slope_ppm_spin_box->setValue (calibration_.slope_ppm);
   ui_->rbLowSidelobes->setChecked(bLowSidelobes_);
@@ -5159,6 +5163,9 @@ void Configuration::impl::read_settings ()
   udpWindowRestore_ = settings_->value ("udpWindowRestore",false).toBool ();
   udp_no_low_confidence_ = settings_->value ("NBM/UdpNoLowConfidence", false).toBool ();   // IC8TEM-Claude (4/12, da JTDX)
   udp_cq_and_me_only_ = settings_->value ("NBM/UdpCqAndMeOnly", false).toBool ();
+  // IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+  // spenta di serie, cosi' chi usa JTAlert/GridTracker insieme a WSJT-X continua a vedere due programmi distinti
+  udp_id_wsjtx_ = settings_->value ("NBM/UdpIdWsjtx", false).toBool ();
   calibration_.intercept = settings_->value ("CalibrationIntercept", 0.).toDouble ();
   calibration_.slope_ppm = settings_->value ("CalibrationSlopePPM", 0.).toDouble ();
   sortAlphabetically_ = settings_->value("SortAlphabetically",true).toBool ();
@@ -5489,6 +5496,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("udpWindowRestore", udpWindowRestore_);
   settings_->setValue ("NBM/UdpNoLowConfidence", udp_no_low_confidence_);   // IC8TEM-Claude (4/12, da JTDX)
   settings_->setValue ("NBM/UdpCqAndMeOnly", udp_cq_and_me_only_);
+  settings_->setValue ("NBM/UdpIdWsjtx", udp_id_wsjtx_);   // IC8TEM-Claude (11/12, IW1DQS, EasyLog)
   settings_->setValue ("CalibrationIntercept", calibration_.intercept);
   settings_->setValue ("CalibrationSlopePPM", calibration_.slope_ppm);
   settings_->setValue ("SortAlphabetically", sortAlphabetically_);
@@ -6697,6 +6705,12 @@ void Configuration::impl::accept ()
   udpWindowRestore_ = ui_->udpWindowRestore->isChecked ();
   udp_no_low_confidence_ = ui_->udp_no_low_confidence_check_box->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
   udp_cq_and_me_only_ = ui_->udp_cq_and_me_only_check_box->isChecked ();
+  // IC8TEM-Claude (11/12, IW1DQS, EasyLog): il nuovo nome del client vale subito, senza riavviare
+  if (ui_->udp_id_wsjtx_check_box->isChecked () != udp_id_wsjtx_)
+    {
+      udp_id_wsjtx_ = ui_->udp_id_wsjtx_check_box->isChecked ();
+      Q_EMIT self_->udp_id_wsjtx_changed (udp_id_wsjtx_);
+    }
 
   if (macros_.stringList () != next_macros_.stringList ())
     {

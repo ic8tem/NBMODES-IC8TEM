@@ -1181,3 +1181,9 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
+
+Brevi, FATTE il 11/12 sera (ramo `v300-udp-easylog`), segnalazione del tester IW1DQS («flusso di dati su porta 2237 con messa a log automatica non giunge a easylog») e richiesta di IC8TEM («aggiungi l'opzione per presentarsi come WSJT-X sulla UDP»):
+- Analisi: col log automatico (e a mano, Multi Answer, voce 5) `acceptQSO` manda sempre i messaggi 5 (QSOLogged) e 12 (LoggedADIF) al server UDP, come WSJT-X 3.3; la voce 236 non tocca la destinazione principale; il server secondario N1MM c'e' ancora. Differenza rimasta: il nome del client e' «NBMODES-IC8TEM», e un programma di log che accetta solo «WSJT-X» scarta tutto. Seconda causa possibile, da far controllare al tester: «Solo contest» acceso di serie col log automatico (fuori dai contest compare la finestra e, senza OK, non parte niente).
+- Nuova casella **Presentati come WSJT-X sulla UDP** in Impostazioni › Segnalazioni (chiave NBM/UdpIdWsjtx, spenta di serie): il nome del client diventa «WSJT-X» con lo stesso suffisso di --rig-name/--test-mode («WSJT-X - IC7300»). Vale subito: Close col vecchio nome, heartbeat e Status col nuovo (i doppi clic sulle righe gia' mandate continuano a funzionare). Il fumetto avverte di non usarla se anche WSJT-X manda allo stesso server.
+- Nel registro verboso, all'avvio, riga «UDP: client … verso indirizzo:porta» (e ADIF N1MM se acceso), per i log dei tester.
+- Prova: `test_message_client_adif` (slot `udp_client_id_as_wsjtx`, `set_id_switches_logged_qso_to_wsjtx`).
