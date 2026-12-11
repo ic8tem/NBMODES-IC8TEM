@@ -112,6 +112,7 @@
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
+#include "widgets/NbmQ65Eme.hpp"     // IC8TEM-Claude (10/12, voce 190, Q65 EME: RRR e Tx fino al 73)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
@@ -5437,7 +5438,8 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
       && !m_hisCall.isEmpty ())
     {
       // Caccia W&P+ (WSJT-Z): doppio clic su Tx2 = RR73 subito, per lo scambio senza rapporto
-      ui->tx4->setText (m_hisCall + ' ' + m_config.my_callsign () + QStringLiteral (" RR73"));
+      // IC8TEM-Claude (11/12, voce 190, revisione): in Q65 EME RRR anche qui
+      ui->tx4->setText (m_hisCall + ' ' + m_config.my_callsign () + (nbmQ65Eme () ? QStringLiteral (" RRR") : QStringLiteral (" RR73")));
       ui->txb4->click ();
       LOG_INFO ("CACCIA RR73 rapido a " << m_hisCall.toStdString ());
       return true;
@@ -6791,8 +6793,11 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.nfqso=m_wideGraph->rxFreq();
   dec_data.params.nftx = ui->TxFreqSpinBox->value ();
   qint32 depth {m_ndepth};
-  // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4 e FT8 a un solo thread)
-  if (nbmAdaptActive () && !nbmUsesFt8Mtd () && ("FT4" == m_mode || "FT8" == m_mode))
+  // IC8TEM-Claude (11/12, voce 191): il livello misurato in un altro modo non vale qui, si riparte da 0
+  if (m_nbmLoad.follow_mode (m_mode + '/' + QString::number (m_TRperiod)))
+    LOG_INFO ("NBM decode load: nuovo modo " << m_mode.toStdString () << " " << m_TRperiod << " s, livello 0");
+  // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4, FT8 a un solo thread e, dalla voce 191, Q65)
+  if (nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ()))
     depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
   if (!ui->actionInclude_averaging->isVisible ()) depth &= ~16;
   if (!ui->actionInclude_correlation->isVisible ()) depth &= ~32;
@@ -9864,13 +9869,13 @@ void MainWindow::guiUpdate()
       if (endLog == nbm::logguard::EndLog::MaHandles) {}
       else if (endLog == nbm::logguard::EndLog::AutoAtRr73)
         {
-        if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
+        if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
         scheduleLogQso (true, true);
         }
       else if (endLog == nbm::logguard::EndLog::Upstream)
         {
-        if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
+        if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         if (m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint()) {}
         // IC8TEM-Claude (8/12, voce 0, IC8TEM: «A fine periodo di TX»): RR73/73 messo in aria a periodo iniziato
         // dalla fase tardiva: si registra quando la TX finisce (stopTx), un Halt prima della fine lo annulla
@@ -9901,7 +9906,9 @@ void MainWindow::guiUpdate()
       if(m_nextCall!="") {
         useNextCall();
       } else {
-        if(m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65")) {
+        // IC8TEM-Claude (11/12, voce 190, revisione): «Disabilita Tx dopo l'invio 73» dell'operatore vale anche in EME
+        if(nbm::q65eme::repeatAfter73 (nbmQ65Eme (), m_config.repeat_Tx (), m_config.disable_TX_on_73 ())
+           && (m_mode=="MSK144" or m_mode=="Q65")) {
            if (!repeatRr73) startWaitRetry(true, int(20000.0*m_TRperiod), m_dateTimeSeqStart, false);  // send RR73 up to 10 times
         } else {
           {
@@ -11116,7 +11123,7 @@ void MainWindow::on_txrb4_toggled (bool status)
 
 void MainWindow::on_txrb4_doubleClicked ()
 {
-  set_rr73_tx4 (!send_rr73_for_tx4 ());
+  set_rr73_tx4 (nbm::q65eme::rr73Toggled (nbmQ65Eme (), m_send_RR73, send_rr73_for_tx4 ()));   // voce 190
 }
 
 void MainWindow::on_txrb5_toggled (bool status)
@@ -11160,7 +11167,7 @@ void MainWindow::on_txb1_doubleClicked()
 
 void MainWindow::on_txb4_doubleClicked()
 {
-  set_rr73_tx4 (!send_rr73_for_tx4 ());
+  set_rr73_tx4 (nbm::q65eme::rr73Toggled (nbmQ65Eme (), m_send_RR73, send_rr73_for_tx4 ()));   // voce 190
 }
 
 
@@ -11477,7 +11484,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.autoSequenceEnabled = nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled() && ui->cbAutoSeq->isChecked();
   snapshot.quickCall = m_config.quick_call();
-  snapshot.repeatTx = m_config.repeat_Tx();
+  snapshot.repeatTx = nbmRepeatTx ();
   if (m_qsoCompletion) {
     snapshot.completion.phase = m_qsoCompletion->phase;
     snapshot.completion.call = m_qsoCompletion->call;
@@ -11974,8 +11981,22 @@ bool MainWindow::rr73_tx4_allowed () const
 
 bool MainWindow::send_rr73_for_tx4 () const
 {
-  return rr73_tx4_allowed () && ("FT4" == m_mode || m_send_RR73
-                                  || (!m_nbmRr73Partner.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmRr73Partner));
+  // IC8TEM-Claude (10/12, voce 190, guida W7GJ p.2: «NEVER use RR73 on EME»): in Q65 EME sempre RRR, anche con
+  // RR73 scelto o col partner che chiude con «R <locatore>» (voce 81)
+  return nbm::q65eme::sendRr73 (nbmQ65Eme (), rr73_tx4_allowed () && ("FT4" == m_mode || m_send_RR73
+                                  || (!m_nbmRr73Partner.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmRr73Partner)));
+}
+
+bool MainWindow::nbmQ65Eme () const
+{
+  return nbm::q65eme::active (m_mode, m_config.enable_VHF_features (), m_config.decode_at_52s ());
+}
+
+// IC8TEM-Claude (10/12, voce 190, guida W7GJ p.2): in EME l'RRR si ripete finche' arriva il 73 dell'altro;
+// senza «Tx fino alla ricezione di 73» il QSO si chiudeva dopo il primo RRR. Il valore salvato in Impostazioni non cambia.
+bool MainWindow::nbmRepeatTx () const
+{
+  return nbm::q65eme::repeatTx (nbmQ65Eme (), m_config.repeat_Tx ());
 }
 
 void MainWindow::set_rr73_tx4 (bool enabled)
@@ -11987,6 +12008,9 @@ void MainWindow::set_rr73_tx4 (bool enabled)
     return;
   }
 
+  // IC8TEM-Claude (10/12, voce 190): in Q65 EME la scelta resta salvata ma Tx4 manda sempre RRR (guida W7GJ p.2)
+  if (enabled && nbmQ65Eme ())
+    showStatusMessage (tr ("Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME"));
   if (enabled != m_send_RR73) endQsoRepeat (QsoRepeatEnd::ActivityChanged);
   m_send_RR73 = enabled;
   if ("FT4" == m_mode) m_send_RR73 = true;
@@ -19907,13 +19931,16 @@ bool MainWindow::nbmUsesFt8Mtd () const
 void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod)
 {
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
-  if (mode != m_mode || ("FT8" != mode && "FT4" != mode)) return;
+  if (mode != m_mode || !nbm::adapt_mode (mode)) return;   // voce 191: anche Q65
   bool const mtd = nbmUsesFt8Mtd ();
   // IC8TEM-Claude (5/12, D11): gradini dei candidati solo con la riduzione Automatica
   int const thinSteps = nbm::ft8_thin_steps (m_settings->value ("NBM/CandThin", 0).toInt ());
+  bool const q65 = "Q65" == mode;
+  // IC8TEM-Claude (11/12, voce 191, revisione): Q65 con tempo per rispondere puntuale e niente riduzioni in EME
   int const maxLevel = mtd ? nbm::ft8_max_level (m_nFT8Cycles, m_ft8Sensitivity, thinSteps)
+                     : q65 ? nbm::q65_max_level (m_ndepth & 7, nbmQ65Eme ())
                            : nbm::depth_max_level (m_ndepth & 7);
-  auto const budget = nbm::decode_budget_ms (trPeriod);
+  auto const budget = q65 ? nbm::q65_budget_ms (trPeriod) : nbm::decode_budget_ms (trPeriod);
   int const before = m_nbmLoad.level ();
   if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0)) return;
   int const level = m_nbmLoad.level ();
@@ -19935,6 +19962,14 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   else if (level > before) msg = tr ("PC at its limit (decode %1 s of %2 s available): decoder reduced to %3")
                                    .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
   else msg = tr ("Headroom available (decode %1 s): decoder raised to %2").arg (secs, what);
+  // IC8TEM-Claude (11/12, voce 191): in Q65 il regolatore toglie solo profondita'; se il PC resta al limite conviene
+  // che l'operatore guardi F Tol e Max Drift, che costano di piu' e che il regolatore non tocca mai
+  if (q65 && level > before)
+    {
+      int const hints = nbm::q65_hints (ui->sbFtol->value (), ui->sbMaxDrift->value ());
+      if (hints & nbm::Q65HintFtol) msg += tr (" · F Tol %1 Hz: 100 Hz decodes faster").arg (ui->sbFtol->value ());
+      if (hints & nbm::Q65HintDrift) msg += tr (" · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)").arg (ui->sbMaxDrift->value ());
+    }
   qInfo () << "NBM decode load level" << before << "->" << level << "elapsedMs:" << elapsedMs << "budgetMs:" << budget;
   showStatusMessage (msg);
 }

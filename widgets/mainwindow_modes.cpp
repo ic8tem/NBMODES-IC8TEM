@@ -4,6 +4,7 @@
 #include "fastgraph.h"
 #include "echograph.h"
 #include "qt_helpers.hpp"
+#include "Logger.hpp"
 #include "activeStations.h"
 #include "Detector/Detector.hpp"
 #include "Modulator/Modulator.hpp"
@@ -781,6 +782,21 @@ void MainWindow::setupQ65()
   }
   if (m_config.decode_at_52s() && m_config.auto_astro() && !ui->actionAstronomical_data->isChecked())
     ui->actionAstronomical_data->setChecked (true);
+  // IC8TEM-Claude (10/12, voce 190, guida W7GJ p.2): in EME l'RRR e il 73 si ripetono finche' l'altro li copia;
+  // RRR e «Tx fino al 73» li impone nbmQ65Eme (), «Disabilita TX dopo il 73» resta all'operatore: solo un avviso
+  if (nbmQ65Eme ())
+    {
+      LOG_INFO ("Q65 EME: Tx4 RRR e Tx fino al 73 attivi (Decode after EME delay)"
+                << (m_config.disable_TX_on_73 () ? "; Disabilita Tx dopo il 73 acceso" : ""));
+      // revisione: l'avviso una volta sola per avvio (setupQ65 riparte anche a ogni OK delle Impostazioni)
+      static bool warned {false};
+      if (m_config.disable_TX_on_73 () && !warned)
+        {
+          warned = true;
+          showStatusMessage (tr ("Q65 EME: RRR and Tx until 73 is received are on. \"Disable Tx after sending 73\" is on: "
+                                 "on EME the 73 may need to be sent more than once"));
+        }
+    }
   setTxFirstModeEnabled (true);
   statusChanged();
 }

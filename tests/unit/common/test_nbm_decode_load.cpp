@@ -99,6 +99,57 @@ private slots:
     for (int p = 0; p < 200; ++p) g.observe (1000, nbm::decode_budget_ms (15.), 7);
     QCOMPARE (g.level (), 0);
   }
+
+  // IC8TEM-Claude (11/12, voce 191): Q65 adattato con la profondita', come FT4 e FT8 a un thread
+  void q65AdaptsByDepth ()
+  {
+    QVERIFY (nbm::adapt_mode ("Q65"));
+    QVERIFY (nbm::adapt_by_depth ("Q65", false));
+    QVERIFY (nbm::adapt_by_depth ("Q65", true));     // il multithread dell'FT8 non c'entra
+    QVERIFY (!nbm::adapt_by_depth ("FT8", true));
+    QVERIFY (nbm::adapt_by_depth ("FT8", false));
+    QVERIFY (!nbm::adapt_mode ("JT65"));
+    QVERIFY (!nbm::adapt_mode ("MSK144"));
+    // Q65-60 su PC lento fuori dall'EME: 9 s con Deep (8 s per rispondere puntuale) -> Medium, poi Quick, mai sotto
+    nbm::DecodeLoadGovernor g;
+    QCOMPARE (nbm::q65_budget_ms (60.), qint64 (8000));
+    QCOMPARE (nbm::q65_budget_ms (15.), qint64 (4000));
+    QCOMPARE (nbm::q65_budget_ms (300.), qint64 (15000));
+    QVERIFY (g.observe (9000, nbm::q65_budget_ms (60.), nbm::q65_max_level (3, false)));
+    QCOMPARE (nbm::depth_at (3, g.level ()), 2);
+    g.observe (20000, nbm::q65_budget_ms (60.), nbm::q65_max_level (3, false));
+    QCOMPARE (nbm::depth_at (3, g.level ()), 1);
+    g.observe (20000, nbm::q65_budget_ms (60.), nbm::q65_max_level (3, false));
+    QCOMPARE (nbm::depth_at (3, g.level ()), 1);
+    // in EME la profondita' (iterazioni e spread Doppler della lista) non si tocca
+    nbm::DecodeLoadGovernor e;
+    QVERIFY (!e.observe (30000, nbm::q65_budget_ms (60.), nbm::q65_max_level (3, true)));
+    QCOMPARE (e.level (), 0);
+  }
+
+  void modeChangeResetsLevel ()
+  {
+    nbm::DecodeLoadGovernor g;
+    QVERIFY (!g.follow_mode ("FT8"));                 // primo modo: niente da azzerare
+    g.observe (9000, nbm::decode_budget_ms (15.), 7);
+    QVERIFY (g.level () > 0);
+    QVERIFY (!g.follow_mode ("FT8"));                 // stesso modo: il livello resta
+    QVERIFY (g.level () > 0);
+    QVERIFY (g.follow_mode ("Q65"));                  // livello dell'FT8 multithread non vale nel Q65
+    QCOMPARE (g.level (), 0);
+    g.observe (40000, nbm::q65_budget_ms (300.), 2);
+    QVERIFY (g.level () > 0);
+    QVERIFY (g.follow_mode ("Q65/15"));               // anche un altro periodo riparte da 0
+    QCOMPARE (g.level (), 0);
+  }
+
+  void q65Hints ()
+  {
+    QCOMPARE (nbm::q65_hints (100, 0), int (nbm::Q65HintNone));
+    QCOMPARE (nbm::q65_hints (200, 0), int (nbm::Q65HintFtol));
+    QCOMPARE (nbm::q65_hints (50, 50), int (nbm::Q65HintDrift));
+    QCOMPARE (nbm::q65_hints (300, 10), int (nbm::Q65HintFtol | nbm::Q65HintDrift));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmDecodeLoad)

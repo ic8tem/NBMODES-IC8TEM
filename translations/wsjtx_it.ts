@@ -11292,6 +11292,16 @@ Auto Seq si bloccherebbe in un ciclo infinito.</translation>
         <translation>RR73 non è disponibile in %1. Tx4 utilizza RRR in questa modalità.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (decodifica dopo il ritardo EME): Tx4 resta RRR, in EME non si usa RR73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR e «Tx fino alla ricezione di 73» attivi. «Disabilita Tx dopo l&apos;invio 73» è acceso: in EME il 73 può servire più volte</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="11567"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
@@ -13326,6 +13336,14 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <location filename="../widgets/mainwindow.cpp" line="18846"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
         <translation>C&apos;è margine (decodifica %1 s): decoder rialzato a %2</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: con 100 Hz la decodifica è più veloce</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: usa 0 se il segnale non deriva (aircraft scatter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18877"/>
