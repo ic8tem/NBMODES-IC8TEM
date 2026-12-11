@@ -11127,6 +11127,16 @@ Auto Seq si bloccherebbe in un ciclo infinito.</translation>
         <translation>RR73 non è disponibile in %1. Tx4 utilizza RRR in questa modalità.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (decodifica dopo il ritardo EME): Tx4 resta RRR, in EME non si usa RR73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR e «Tx fino alla ricezione di 73» attivi. «Disabilita Tx dopo l&apos;invio 73» è acceso: in EME il 73 può servire più volte</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="11567"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>

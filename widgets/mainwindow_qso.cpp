@@ -58,7 +58,7 @@ bool MainWindow::repeatContextIsCurrent (std::shared_ptr<QsoCompletion> const& c
   auto const signoff = m_mode == "Q65" && !send_rr73_for_tx4 () ? "RRR" : "RR73";
   return context && context == m_qsoCompletion
     && context->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod)
-    && !m_tune && m_config.repeat_Tx () && m_ntx == 4
+    && !m_tune && nbmRepeatTx () && m_ntx == 4
     && signoffPayload (m_currentMessage.split (' ', SkipEmptyParts), m_hisCall, m_baseCall, signoff)
     && signoffPayload (ui->tx4->text ().split (' ', SkipEmptyParts), m_hisCall, m_baseCall, signoff);
 }
@@ -66,7 +66,7 @@ bool MainWindow::repeatContextIsCurrent (std::shared_ptr<QsoCompletion> const& c
 bool MainWindow::updateRepeatTransmission (QStringList const& words)
 {
   bool const eligible = (m_mode == "MSK144" || m_mode == "Q65")
-    && m_config.repeat_Tx () && m_auto && !m_tune && !m_hisCall.isEmpty ()
+    && nbmRepeatTx () && m_auto && !m_tune && !m_hisCall.isEmpty ()
     && m_ntx == 4 && signoffPayload (words, m_hisCall, m_baseCall);
   if (m_qsoCompletion && (!m_qsoCompletion->matches (
         m_hisCall, m_mode, nominalRxBand (), m_TRperiod)
@@ -317,7 +317,7 @@ void MainWindow::applyLogCompletionEffects (QsoLogRequest const& request)
     bool const nbmMaSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
     if (!context->defersClear () && !nbmMaSlots) {
       DecodedMessageReaction::applyAutoTxStopAfterLogging (
-        m_mode, m_config.repeat_Tx (), send_rr73_for_tx4 (), [this] {
+        m_mode, nbmRepeatTx (), send_rr73_for_tx4 (), [this] {
           if (m_specOp == SpecOp::NA_VHF && m_mode == "FT4" && m_config.NCCC_Sprint ())
             QTimer::singleShot (int (850.0 * m_TRperiod), this, [this] {cease_auto_Tx_after_QSO ();});
           else cease_auto_Tx_after_QSO ();

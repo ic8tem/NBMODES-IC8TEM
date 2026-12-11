@@ -112,6 +112,7 @@
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
+#include "widgets/NbmQ65Eme.hpp"     // IC8TEM-Claude (10/12, voce 190, Q65 EME: RRR e Tx fino al 73)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
@@ -5432,7 +5433,8 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
       && !m_hisCall.isEmpty ())
     {
       // Caccia W&P+ (WSJT-Z): doppio clic su Tx2 = RR73 subito, per lo scambio senza rapporto
-      ui->tx4->setText (m_hisCall + ' ' + m_config.my_callsign () + QStringLiteral (" RR73"));
+      // IC8TEM-Claude (11/12, voce 190, revisione): in Q65 EME RRR anche qui
+      ui->tx4->setText (m_hisCall + ' ' + m_config.my_callsign () + (nbmQ65Eme () ? QStringLiteral (" RRR") : QStringLiteral (" RR73")));
       ui->txb4->click ();
       LOG_INFO ("CACCIA RR73 rapido a " << m_hisCall.toStdString ());
       return true;
@@ -9859,13 +9861,13 @@ void MainWindow::guiUpdate()
       if (endLog == nbm::logguard::EndLog::MaHandles) {}
       else if (endLog == nbm::logguard::EndLog::AutoAtRr73)
         {
-        if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
+        if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
         scheduleLogQso (true, true);
         }
       else if (endLog == nbm::logguard::EndLog::Upstream)
         {
-        if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
+        if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         if (m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint()) {}
         // IC8TEM-Claude (8/12, voce 0, IC8TEM: «A fine periodo di TX»): RR73/73 messo in aria a periodo iniziato
         // dalla fase tardiva: si registra quando la TX finisce (stopTx), un Halt prima della fine lo annulla
@@ -9896,7 +9898,9 @@ void MainWindow::guiUpdate()
       if(m_nextCall!="") {
         useNextCall();
       } else {
-        if(m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65")) {
+        // IC8TEM-Claude (11/12, voce 190, revisione): «Disabilita Tx dopo l'invio 73» dell'operatore vale anche in EME
+        if(nbm::q65eme::repeatAfter73 (nbmQ65Eme (), m_config.repeat_Tx (), m_config.disable_TX_on_73 ())
+           && (m_mode=="MSK144" or m_mode=="Q65")) {
            if (!repeatRr73) startWaitRetry(true, int(20000.0*m_TRperiod), m_dateTimeSeqStart, false);  // send RR73 up to 10 times
         } else {
           {
@@ -11111,7 +11115,7 @@ void MainWindow::on_txrb4_toggled (bool status)
 
 void MainWindow::on_txrb4_doubleClicked ()
 {
-  set_rr73_tx4 (!send_rr73_for_tx4 ());
+  set_rr73_tx4 (nbm::q65eme::rr73Toggled (nbmQ65Eme (), m_send_RR73, send_rr73_for_tx4 ()));   // voce 190
 }
 
 void MainWindow::on_txrb5_toggled (bool status)
@@ -11155,7 +11159,7 @@ void MainWindow::on_txb1_doubleClicked()
 
 void MainWindow::on_txb4_doubleClicked()
 {
-  set_rr73_tx4 (!send_rr73_for_tx4 ());
+  set_rr73_tx4 (nbm::q65eme::rr73Toggled (nbmQ65Eme (), m_send_RR73, send_rr73_for_tx4 ()));   // voce 190
 }
 
 
@@ -11472,7 +11476,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.autoSequenceEnabled = nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled() && ui->cbAutoSeq->isChecked();
   snapshot.quickCall = m_config.quick_call();
-  snapshot.repeatTx = m_config.repeat_Tx();
+  snapshot.repeatTx = nbmRepeatTx ();
   if (m_qsoCompletion) {
     snapshot.completion.phase = m_qsoCompletion->phase;
     snapshot.completion.call = m_qsoCompletion->call;
@@ -11969,8 +11973,22 @@ bool MainWindow::rr73_tx4_allowed () const
 
 bool MainWindow::send_rr73_for_tx4 () const
 {
-  return rr73_tx4_allowed () && ("FT4" == m_mode || m_send_RR73
-                                  || (!m_nbmRr73Partner.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmRr73Partner));
+  // IC8TEM-Claude (10/12, voce 190, guida W7GJ p.2: «NEVER use RR73 on EME»): in Q65 EME sempre RRR, anche con
+  // RR73 scelto o col partner che chiude con «R <locatore>» (voce 81)
+  return nbm::q65eme::sendRr73 (nbmQ65Eme (), rr73_tx4_allowed () && ("FT4" == m_mode || m_send_RR73
+                                  || (!m_nbmRr73Partner.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmRr73Partner)));
+}
+
+bool MainWindow::nbmQ65Eme () const
+{
+  return nbm::q65eme::active (m_mode, m_config.enable_VHF_features (), m_config.decode_at_52s ());
+}
+
+// IC8TEM-Claude (10/12, voce 190, guida W7GJ p.2): in EME l'RRR si ripete finche' arriva il 73 dell'altro;
+// senza «Tx fino alla ricezione di 73» il QSO si chiudeva dopo il primo RRR. Il valore salvato in Impostazioni non cambia.
+bool MainWindow::nbmRepeatTx () const
+{
+  return nbm::q65eme::repeatTx (nbmQ65Eme (), m_config.repeat_Tx ());
 }
 
 void MainWindow::set_rr73_tx4 (bool enabled)
@@ -11982,6 +12000,9 @@ void MainWindow::set_rr73_tx4 (bool enabled)
     return;
   }
 
+  // IC8TEM-Claude (10/12, voce 190): in Q65 EME la scelta resta salvata ma Tx4 manda sempre RRR (guida W7GJ p.2)
+  if (enabled && nbmQ65Eme ())
+    showStatusMessage (tr ("Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME"));
   if (enabled != m_send_RR73) endQsoRepeat (QsoRepeatEnd::ActivityChanged);
   m_send_RR73 = enabled;
   if ("FT4" == m_mode) m_send_RR73 = true;

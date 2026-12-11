@@ -970,6 +970,8 @@ private:
   void nbmUpdateTx1Tip ();
   bool rr73_tx4_allowed () const;
   bool send_rr73_for_tx4 () const;
+  bool nbmQ65Eme () const;    // IC8TEM-Claude (10/12, voce 190): Q65 con «Decode after EME delay»
+  bool nbmRepeatTx () const;  // IC8TEM-Claude (10/12, voce 190): «Tx fino al 73», sempre acceso in Q65 EME
   void set_rr73_tx4 (bool enabled);
   void scheduleLogQso (bool automatic = true, bool noDialog = false);   // noDialog: voce 5, log all'RR73
   void showNextLogQso ();

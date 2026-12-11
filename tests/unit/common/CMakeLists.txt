@@ -1154,3 +1154,10 @@ target_include_directories (test_nbm_air_checkup PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_air_checkup Qt5::Test)
 add_test (NAME test_nbm_air_checkup COMMAND test_nbm_air_checkup)
 set_tests_properties (test_nbm_air_checkup PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (10/12, voce 190): Q65 EME, RRR e Tx fino al 73
+add_executable (test_nbm_q65_eme test_nbm_q65_eme.cpp)
+target_include_directories (test_nbm_q65_eme PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_q65_eme Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_q65_eme COMMAND test_nbm_q65_eme)
+set_tests_properties (test_nbm_q65_eme PROPERTIES TIMEOUT 30)
