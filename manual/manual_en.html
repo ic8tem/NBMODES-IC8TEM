@@ -729,6 +729,34 @@ a <strong>TCI server</strong> (ws://127.0.0.1:41001) for other programs:
 <strong>Tools › Servers for other programs</strong>. It is better than a
 port splitter: if NBMODES sees replies meant for another program on its
 CAT port, it tells you in the Status card («CAT: missing replies»).</p>
+<h3 id="yaesu-ftx-1-main-and-sub-with-two-nbmodes"><a name="yaesu-ftx-1-main-and-sub-with-two-nbmodes"></a><span
+class="header-section-number">8.1.2</span> Yaesu FTX-1: MAIN and SUB
+with two NBMODES</h3>
+<p>With the Yaesu FTX-1 you can follow two bands at once (MAIN and SUB
+receivers) with <strong>two NBMODES</strong>, one per receiver. You need
+the <strong>ftx1_rigwrap</strong> proxy by Takeshi Mishima, JK1VUZ
+(github.com/takeshi-mishima/ftx1_rigwrap): it is not part of NBMODES;
+download and start it separately, following its own instructions.</p>
+<ul>
+<li>The proxy talks to the radio through Hamlib <code>rigctld</code>
+(model 1051, the “Enhanced” COM port, usually on port 4534) and offers
+two ports: one for MAIN (usually 4535) and one for SUB (usually 4536).
+Check the numbers in the proxy’s guide.</li>
+<li>Start two instances with different names:
+<code>nbmodes --rig-name=MAIN</code> and
+<code>nbmodes --rig-name=SUB</code> (each has its own settings, log and
+folders).</li>
+<li>In each, <strong>Settings › Radio</strong>: rig <strong>Hamlib NET
+rigctl</strong>, server <code>127.0.0.1:4535</code> (MAIN) or
+<code>127.0.0.1:4536</code> (SUB); PTT <strong>CAT</strong>; mode
+<strong>Data/Pkt</strong>; Split <strong>None</strong> or <strong>Fake
+It</strong> (never “Rig”).</li>
+<li>Only the instance on the radio’s operating band transmits; the other
+one listens. Do not turn on Enable TX in both.</li>
+<li>Audio: each instance uses its own channel; the proxy comes with the
+<code>ftx1_audio_swap</code> tool and its guide explains how to split
+the channels with Equalizer APO.</li>
+</ul>
 <h2 id="audio"><a name="audio"></a><span class="header-section-number">8.2</span> Audio</h2>
 <p>As in WSJT-X. In addition, the Status card has an input level
 indicator and reports missing audio. The <strong>Vol RX</strong> and
@@ -1590,16 +1618,36 @@ Credits</h1>
 <p>NBMODES-IC8TEM is free software (GPL-3.0) by <strong>IC8TEM</strong>,
 based on:</p>
 <ul>
-<li><strong>WSJT-X</strong> by K1JT, K9AN, G4WJS and the WSJT team;</li>
-<li><strong>JTDX</strong> (colors, filters, auto-sequence,
-translations);</li>
-<li><strong>MSHV</strong> by LZ2HV (Multi Answer, meteor scatter modes,
-FT8/FT4 decoders);</li>
-<li><strong>Decodium</strong> (third decoder of the late phase);</li>
-<li><strong>WSJT-Z</strong> and its forks (Hunt W&amp;P+);</li>
-<li><strong>VU2CPL</strong> (ideas for the common base);</li>
-<li><strong>MadModem</strong> by IZ6NNH (drift recovery).</li>
+<li><strong>WSJT-X 3.3.0-beta8</strong> by K1JT, K9AN, G4WJS and the
+WSJT Development Group (GPLv3); FT8 and FT4 protocols by K9AN, G4WJS and
+K1JT (QEX, July/August 2020);</li>
+<li><strong>JTDX</strong> by UA3DJY, ES1JA and the JTDX team (GPLv3):
+multithreaded FT8 decoder, colors, filters, auto-sequence,
+translations;</li>
+<li><strong>MSHV</strong> by LZ2HV (GPLv3, folder <code>mshv/</code>):
+meteor scatter modes, FT8/FT4 decoder of the SDR channels, Multi Answer
+idea and limits;</li>
+<li><strong>Decodium 4.0</strong> by IU8LMC (GPLv3): superldpc and third
+decoder of the late phase;</li>
+<li><strong>MadModem</strong> by IZ6NNH (GPLv3): drift recovery;</li>
+<li><strong>WSJT-Z</strong> by SQ9FVE and its forks (GPLv3): ideas of
+the Hunt W&amp;P+, rewritten;</li>
+<li><strong>VU2CPL</strong> (mshv-macos-port and jtdx-vu, GPLv3): ideas
+for the common base;</li>
+<li><strong>ic7610ftdi</strong> by DF7CB (MIT): IC-7610 I/Q;</li>
+<li><strong>FSK441-PLUS</strong> by GW4WND and <strong>Club Log
+Universal Listener</strong> by IK2JUB (MIT): ideas rewritten (items 150
+and 152);</li>
+<li>libraries and data: Qt, Hamlib, FFTW, Boost, QCustomPlot,
+QDarkStyleSheet, Inter fonts, cty.dat (AD1C), CALL3.TXT, G7VRD
+locators.</li>
 </ul>
+<p>Everything else is the work of <strong>IC8TEM</strong> (written with
+the help of Claude, Anthropic): Multi Answer with simultaneous slots,
+late phase, Hunt W&amp;P+, views, filters, TCI, themes, SDR reception,
+FT8 Activity, automatic Hound, call arming and much more. The full
+file-by-file list, with licences, is in <code>docs/PROVENIENZA.md</code>
+of the source.</p>
 <p>Special thanks to the <strong>beta testers</strong>:</p>
 <ul>
 <li><strong>Pierluigi, IK0NHT</strong></li>

@@ -4,6 +4,8 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 5/12/2026, dopo la 1.3.20-local (609417ae1)** (1.3.0: build collaudo run 47169155004).
 
+- **Brevi, FATTE il 11/12 (1.8.0, ramo `rel180`)**: IC8TEM: «mi serve comunque che ci sia un installatore con versione 1.7.3 o 1.8.0 che inglobi tutto il lavoro della notte». Il ramo `rel180` parte da `lavoro-locale` (1.7.3) e unisce i rami della notte 10-11/12: v148, v149, v150, v152, v153-154, v155, v162+180, v174, v175, v178, v182 (WAV MSK144), v190-191, v200-204, v181-185 (sBITX), v41, v34 seguito, v156 (IK0NHT), v211-213, v210, v177 (traduzioni), v160 (1-2 di 6), v11, v13. Conflitti risolti tenendo entrambe le parti; nella coda della Multi Answer prima il punteggio con l'andamento dell'SNR (182), a pari punteggio la tratta piu' aperta (200), poi chi chiama da piu' tempo. Manuale it/en rigenerato. Non ancora provato in aria.
+
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
 
