@@ -5,6 +5,7 @@
 
 #include <QHash>
 #include <algorithm>
+#include <memory>
 #include <vector>
 #include <QString>
 #include <QDate>
@@ -33,6 +34,8 @@ namespace
   // NBMODES-IC8TEM: elenco compatto nominativo -> data dell'ultimo upload a LoTW.
   // Circa 200.000 nominativi: con QHash<QString, QDate> servivano ~20 MB, così ~3 MB
   // (hash a 64 bit del nominativo + giorno giuliano, vettore ordinato).
+  // IC8TEM-Claude (11/12, voce 180 = T1 #12): la voce {quint64, qint32} occupava 16 byte (4 di riempimento):
+  // ora due vettori paralleli, 12 byte a nominativo (238.810 righe del CSV di oggi: da 3,6 a 2,7 MB).
   class dictionary
   {
   public:
@@ -51,24 +54,32 @@ namespace
       out.reserve (v_.size ());
       for (auto const& e : v_)
         if (!out.empty () && out.back ().k == e.k) out.back () = e; else out.push_back (e);
-      out.shrink_to_fit ();
-      v_.swap (out);
+      std::vector<E> {}.swap (v_);   // la lista di caricamento non serve piu'
+      keys_.reserve (out.size ());
+      days_.reserve (out.size ());
+      for (auto const& e : out) {keys_.push_back (e.k); days_.push_back (e.jd);}
     }
-    int size () const {return int (v_.size ());}
+    int size () const {return int (keys_.size ());}
     QDate find (QString const& call) const
     {
       auto const k = key (call);
-      auto it = std::lower_bound (v_.begin (), v_.end (), k, [] (E const& e, quint64 x) {return e.k < x;});
-      return it != v_.end () && it->k == k ? QDate::fromJulianDay (it->jd) : QDate {};
+      auto it = std::lower_bound (keys_.begin (), keys_.end (), k);
+      return it != keys_.end () && *it == k ? QDate::fromJulianDay (days_[std::size_t (it - keys_.begin ())]) : QDate {};
     }
   private:
     struct E {quint64 k; qint32 jd;};
-    std::vector<E> v_;
+    std::vector<E> v_;              // solo durante il caricamento (nel thread del caricatore)
+    std::vector<quint64> keys_;     // ordinati
+    std::vector<qint32> days_;      // giorno giuliano, stesso indice di keys_
   };
 
+  // IC8TEM-Claude (11/12, voce 180 = T1 #12): il QFuture del caricatore tiene una copia del risultato finche' non
+  // parte il caricamento dopo: con l'elenco dentro load_result c'erano due elenchi interi in memoria. Ora il
+  // risultato porta un puntatore condiviso: la copia nel QFuture e quella in uso sono lo stesso elenco.
+  using shared_dictionary = std::shared_ptr<dictionary const>;
   struct load_result
   {
-    dictionary users;
+    shared_dictionary users;
     QString error;
   };
 
@@ -78,6 +89,7 @@ namespace
     load_result result;
     try
       {
+        auto users = std::make_shared<dictionary> ();
         QFile f {lotw_csv_file};
         if (!f.open (QFile::ReadOnly | QFile::Text))
           {
@@ -93,9 +105,10 @@ namespace
             auto const date_field = date_end < 0 ? l.mid (pos + 1) : l.mid (pos + 1, date_end - pos - 1);
             auto const call = l.left (pos).trimmed ();
             auto const date = QDate::fromString (date_field.trimmed (), "yyyy-MM-dd");
-            if (!call.isEmpty () && date.isValid ()) result.users.add (call, date);
+            if (!call.isEmpty () && date.isValid ()) users->add (call, date);
           }
-        result.users.finalize ();
+        users->finalize ();
+        result.users = std::move (users);
         if (f.error () != QFileDevice::NoError)
           {
             result.error = QObject::tr ("Failed to read LotW users CSV file: '%1'").arg (f.fileName ());
@@ -154,8 +167,8 @@ public:
       if (result.error.isEmpty ())
         {
           last_uploaded_ = std::move (result.users);
-          LOG_INFO (QString {"LotWUsers: Loaded %1 records from %2"}.arg (last_uploaded_.size ()).arg (active_file_));
-          Q_EMIT owner->progress (QString {"Loaded %1 records from LotW."}.arg (last_uploaded_.size ()));
+          LOG_INFO (QString {"LotWUsers: Loaded %1 records from %2"}.arg (last_uploaded_->size ()).arg (active_file_));
+          Q_EMIT owner->progress (QString {"Loaded %1 records from LotW."}.arg (last_uploaded_->size ()));
         }
       else
         {
@@ -262,7 +275,7 @@ public:
   quint64 active_generation_ {0};
   QString active_file_;
   QString pending_file_;
-  dictionary last_uploaded_;
+  shared_dictionary last_uploaded_;   // vuoto finche' non c'e' un caricamento riuscito
   qint64 age_constraint_;       // days
   FileDownload lotw_downloader_;
   bool connected_;
@@ -298,9 +311,9 @@ void LotWUsers::set_age_constraint (qint64 uploaded_since_days)
 
 bool LotWUsers::user (QString const& call) const
 {
-  if (m_->last_uploaded_.size ())
+  if (m_->last_uploaded_ && m_->last_uploaded_->size ())
     {
-      auto const d = m_->last_uploaded_.find (call);
+      auto const d = m_->last_uploaded_->find (call);
       if (d.isValid ())
         {
           auto const age = d.daysTo (QDateTime::currentDateTimeUtc ().date ());
@@ -312,5 +325,5 @@ bool LotWUsers::user (QString const& call) const
 
 int LotWUsers::size () const
 {
-  return m_->last_uploaded_.size ();
+  return m_->last_uploaded_ ? m_->last_uploaded_->size () : 0;
 }
