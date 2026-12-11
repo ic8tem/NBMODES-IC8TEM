@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "NbmLocatorVote.hpp"
+#include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (10/12, voce 148)
 #include "ui_mainwindow.h"
 #include "logqso.h"
 #include "MessageBox.hpp"
@@ -212,7 +213,8 @@ QsoLogData MainWindow::captureLogQso ()
   data.call = m_hisCall;
   data.grid = grid;
   // IC8TEM-Claude (8/12, voce 10): ADIF MODE FSK441; 10/12, voce 146: anche JT6M (il modo del display MS)
-  data.mode = nbmFsk441Active () ? m_nbmPing->msMode () : m_mode;
+  // 10/12, voce 148: ISCAT-A/B e MSKMS non sono modi ADIF; vanno come ISCAT e MSK144 (nbm::fsk441::adifMode)
+  data.mode = nbmFsk441Active () ? nbm::fsk441::adifMode (m_nbmPing->msMode ()) : m_mode;
   data.rptSent = m_rptSent;
   data.rptRcvd = m_rptRcvd;
   data.dateTimeOn = m_dateTimeQSOOn;

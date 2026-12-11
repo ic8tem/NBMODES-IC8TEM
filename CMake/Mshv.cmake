@@ -41,6 +41,11 @@ add_executable (nbm_ms_gen EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms
 target_include_directories (nbm_ms_gen PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (nbm_ms_gen mshvms Qt5::Core)
 set_target_properties (nbm_ms_gen PROPERTIES CXX_EXTENSIONS ON)
+# IC8TEM-Claude (10/12, voce 148): andata e ritorno dei messaggi TX anche su Windows, su richiesta
+add_executable (nbm_ms_txgen_prova EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/prova_txgen.cpp)
+target_include_directories (nbm_ms_txgen_prova PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (nbm_ms_txgen_prova mshvms Qt5::Core)
+set_target_properties (nbm_ms_txgen_prova PROPERTIES CXX_EXTENSIONS ON)
 add_executable (nbm_ms_ndecode EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ms_ndecode.cpp)
 target_include_directories (nbm_ms_ndecode PRIVATE ${CMAKE_SOURCE_DIR}/mshv ${CMAKE_SOURCE_DIR})
 target_link_libraries (nbm_ms_ndecode mshvms Qt5::Core)

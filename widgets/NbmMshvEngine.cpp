@@ -84,10 +84,11 @@ namespace nbm
         int df = 0;
         if (l.size () > mi + 1)
           {
-            auto d = at (l.size () - 1);
-            d.remove ('*');
-            df = d.trimmed ().toInt ();
-            if (mode_ != "JT6M" && mode_ != "MSK144") df = at (mi + 1).remove ('*').trimmed ().toInt ();
+            // revisione voce 148: in MSK144/MSKMS l'ultima colonna e' «<ident> <frequenza>» e ident puo' essere «*»,
+            // «^» o «$» (decodermsk144.cpp): con «^ 1500» toInt dava 0; si prende l'ultimo pezzo
+            df = at (l.size () - 1).remove ('*').section (' ', -1, -1, QString::SectionSkipEmpty).toInt ();
+            // voce 148: MSKMS ha le colonne dell'MSK144 (frequenza in fondo), non quelle di FSK441
+            if (mode_ != "JT6M" && mode_ != "MSK144" && mode_ != "MSKMS") df = at (mi + 1).remove ('*').trimmed ().toInt ();
           }
         // IC8TEM-Claude (10/12, voce 110): colonna 8 di FSK441/FSK315 = "p" per un ping corto accettato come parziale
         bool const partial = (mode_ == "FSK441" || mode_ == "FSK315") && at (8) == QLatin1String ("p");
@@ -103,7 +104,20 @@ namespace nbm
             ms = int (std::lround (at (2).toDouble () * 1000.0));
             if (at (6).startsWith ('*')) tag = QStringLiteral ("*");
           }
-        Q_EMIT decoded (at (0), at (1).toDouble (), ms, at (3).toInt (), df, msg, picking_, tag);
+        double t = at (1).toDouble ();
+        int db = at (3).toInt ();
+        // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»): le righe ISCAT di
+        // MSHV (decoderiscat.cpp) hanno altre colonne: 1 sincronismo, 2 dB, 3 tempo, 4 DF, 6 messaggio, 10 durata
+        // analizzata (tana, s). Prima si leggevano come FSK441: durata = dB, dB = tempo, tempo = sincronismo.
+        // MSKMS (MSK144 v1) da' gia' durata in ms (colonna 2) e dB (3) come FSK441.
+        if (mode_.startsWith (QLatin1String ("ISCAT")))
+          {
+            t = at (3).toDouble ();
+            db = at (2).toInt ();
+            df = at (4).toInt ();
+            ms = int (std::lround (at (10).toDouble () * 1000.0));
+          }
+        Q_EMIT decoded (at (0), t, ms, db, df, msg, picking_, tag);
       }, Qt::QueuedConnection);
     // IC8TEM-Claude (5/12, T3 multimodo): le righe FT8/FT4/FT2 fanno due passi in coda (sotto-decoder -> DecoderMs
     // nel thread principale -> qui), la fine del periodo uno solo. Con il thread principale occupato la fine
