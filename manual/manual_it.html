@@ -382,16 +382,16 @@ DXCC…</strong> è in tutte le viste (nella JTDX come «DXCC…»). Nel menu
 Pounce</strong> (con la spunta) e <strong>Locatori e DXCC…</strong>;
 nella barra dei menu stanno in <strong>Accessori › FT8/FT4</strong> e
 <strong>Accessori › Finestre</strong>. Nel menu ci sono anche le caselle
-che prima stavano solo nella scheda Decodifica della vista normale:
-<strong>Decodifica › Noise blanker NB2</strong>, <strong>Recupero del
-drift</strong>, <strong>Drift massimo cercato</strong>, <strong>AP
-storico</strong>; <strong>Strumenti › Filtri accesi</strong> e
-<strong>Lavorato = tutto il gruppo di bande</strong>. I modi MS di MSHV
-(MSKMS, FSK441, JTMS, ISCAT, JT6M) ed EME sono anche in
-<strong>Decodifica › Modo</strong>, la durata di Accorda anche in
-<strong>Strumenti › Potenza TX e ROS › Durata di Accorda</strong>.
-<strong>File › Log › Log…</strong> apre la finestra Log. Elenco completo
-in <code>docs/MENU-VERIFICA-99.md</code>.</li>
+che prima stavano solo nella scheda Opzioni ascolto (prima «Decodifica»)
+della vista normale: <strong>Decodifica › Noise blanker NB2</strong>,
+<strong>Recupero del drift</strong>, <strong>Drift massimo
+cercato</strong>, <strong>AP storico</strong>; <strong>Strumenti ›
+Filtri accesi</strong> e <strong>Lavorato = tutto il gruppo di
+bande</strong>. I modi MS di MSHV (MSKMS, FSK441, JTMS, ISCAT, JT6M) ed
+EME sono anche in <strong>Decodifica › Modo</strong>, la durata di
+Accorda anche in <strong>Strumenti › Potenza TX e ROS › Durata di
+Accorda</strong>. <strong>File › Log › Log…</strong> apre la finestra
+Log. Elenco completo in <code>docs/MENU-VERIFICA-99.md</code>.</li>
 <li><strong>Collaudo di W&amp;P e dell’aggancio</strong> (voce 101): la
 scelta <strong>«CQ:»</strong> (chi chiamare fra quelli che fanno CQ) è
 anche nel menu, accanto a Wait and Pounce: <strong>☰ › Risposta ai CQ
@@ -609,9 +609,10 @@ clic su una riga = rispondi, come il doppio clic su quella riga in
 Attività di banda. Restano finché arriva il periodo dopo, o al massimo 2
 periodi.</li>
 <li><strong>Colonna di destra</strong>: le schede comprimibili
-<strong>Stato</strong>, <strong>Code e liste</strong>,
-<strong>Decodifica</strong>, FT8 Activity e Filtri. Trascina la striscia
-sul bordo per allargarla o stringerla; doppio clic per tornare alla
+<strong>Stato</strong>, <strong>Code e liste</strong>, <strong>Opzioni
+ascolto</strong> (filtri e la tendina <strong>Decoder</strong> con i
+decoder e il loro carico CPU) e FT8 Activity. Trascina la striscia sul
+bordo per allargarla o stringerla; doppio clic per tornare alla
 larghezza automatica.</li>
 <li><strong>Pillole dei modi e delle bande</strong>: in alto oppure a
 destra in colonna (<strong>Vista › Bande e modi a destra</strong>). Con
@@ -658,9 +659,10 @@ frequenza, ora UTC, periodo TX, livello audio e stato CAT.</li>
 <p>L’Attività di banda prende tutta l’altezza a sinistra; a destra
 restano Frequenza Rx, la scheda dei comandi e sotto <strong>Multi
 Answer</strong> (spento: un riquadro piccolo con
-<strong>Accendi</strong>). Le schede Stato, Code e liste e Decodifica,
-la legenda e le pillole spariscono. In WSPR la colonna delle schede
-resta. Ripremi Ctrl+Maiusc+P per tornare alla finestra completa.</p>
+<strong>Accendi</strong>). Le schede Stato, Code e liste e Opzioni
+ascolto, la legenda e le pillole spariscono. In WSPR la colonna delle
+schede resta. Ripremi Ctrl+Maiusc+P per tornare alla finestra
+completa.</p>
 <p>Sugli schermi più piccoli di 1600×900, in <strong>Impostazioni ›
 Generale › Schermo</strong> c’è la voce <strong>Schermo
 piccolo</strong>: pulsanti e campi più sottili e carattere MS Shell Dlg
@@ -907,9 +909,10 @@ sei.</p>
 Drift (da 144 MHz)</h2>
 <p>Sulle bande VHF e superiori, quando il DX (o un segnale vicino alla
 tua frequenza RX) non viene decodificato, NBMODES cerca un <strong>drift
-lineare</strong> fino a ±5 Hz/s (regolabile da ±2 a ±6 nella scheda
-Decodifica), lo corregge e riprova. Le righe recuperate così finiscono
-con <strong>d</strong>. Metodo MadModem di IZ6NNH.</p>
+lineare</strong> fino a ±5 Hz/s (regolabile da ±2 a ±6 in
+<strong>Decodifica › Drift massimo cercato</strong>), lo corregge e
+riprova. Le righe recuperate così finiscono con <strong>d</strong>.
+Metodo MadModem di IZ6NNH.</p>
 <h2 id="decodifiche-a-priori-ap-e-filtro-a-priori"><a name="decodifiche-a-priori-ap-e-filtro-a-priori"></a><span
 class="header-section-number">9.4</span> Decodifiche a priori (AP) e
 filtro a priori</h2>
@@ -1219,13 +1222,13 @@ MSK144</h2>
 <li><strong>Tutti i ping</strong>: ogni ping con il suo SNR, come
 MSHV.</li>
 <li><strong>Decoder MSK144</strong> (<em>Decodifica › Decoder
-MSK144</em>): <strong>Automatico</strong> (di serie) usa WSJT-X e MSHV
-insieme sui PC veloci e solo MSHV su quelli lenti (2 core o meno, o
-decoder di WSJT-X oltre il 35% del tempo: riga «Decoder MSK144» nel
-registro); si può anche scegliere WSJT-X + MSHV, solo WSJT-X o solo
-MSHV. Con tutti e due le righe sono marcate <strong>(W)</strong>,
-<strong>(M)</strong> o <strong>(WM)</strong> se le trovano entrambi. I
-dB di MSHV sono riportati sulla scala di WSJT-X.</li>
+MSK144</em>): <strong>Automatico</strong> (di serie) usa sempre WSJT-X e
+MSHV insieme, anche sui PC lenti (la riga «Decoder MSK144» nel registro
+dice solo se il PC è giudicato lento); si può anche scegliere WSJT-X +
+MSHV, solo WSJT-X o solo MSHV. Con tutti e due le righe sono marcate
+<strong>(W)</strong>, <strong>(M)</strong> o <strong>(WM)</strong> se le
+trovano entrambi. I dB di MSHV sono riportati sulla scala di
+WSJT-X.</li>
 <li><strong>File WAV</strong>: con «Salva le decodificate» un WAV corto
 per ogni ping decodificato (0,5 s prima e 1,5 s dopo), non il periodo
 intero.</li>
@@ -1274,11 +1277,37 @@ FSK315 e MSKMS</h2>
 dentro NBMODES, in ricezione e trasmissione. Il modo si sceglie nel
 display MS. Le righe vanno in Attività di banda e in ALL.TXT col nome
 del modo. Il decoder di MSHV mostra già tutti i ping.</p>
+<p><strong>Secondo decoder FSK441 (N)</strong>, opzionale e spento di
+serie: casella <strong>2° decoder (N)</strong> nella riga FSK441 del
+display MS, oppure <strong>Impostazioni › Generale › Secondo decoder
+FSK441 (N), opzionale</strong> (le due caselle sono la stessa
+impostazione). Lavora dopo MSHV sullo stesso audio, cerca i ping solo
+sui 4 toni e scarta gli impulsi; le righe che trova solo lui escono con
+<strong>(N)</strong> nella colonna delle annotazioni, quelle già date da
+MSHV non si ripetono. Le righe (N) si mostrano e vanno nel registro, ma
+non fanno avanzare l’auto-sequenza e non contano come DX sentito. CPU:
+circa 20 ms per periodo da 30 s su un PC recente. Nel registro verboso:
+«FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».</p>
+<p><strong>No impulsi</strong> (riga FSK441 del display MS, acceso di
+serie): i clic a larga banda più corti di circa 25 ms e senza i 4 toni
+FSK441 si scartano prima della decodifica, in MSHV e in N. Nel registro:
+«IMPULSO SCARTATO».</p>
 <h2 id="hot-spot"><a name="hot-spot"></a><span class="header-section-number">15.4</span> Hot
 spot</h2>
 <p>Sulle righe dei modi MS compaiono gli <strong>angoli degli hot
 spot</strong> A e B (azimut diretto ± δ, tabella AMS), come in MSHV.</p>
 <h1 id="eme"><a name="eme"></a><span class="header-section-number">16</span> EME</h1>
+<blockquote>
+<p><strong>Q65 e JT65 sono spenti di serie</strong> (dalla 1.9.0): non
+sono ancora stati collaudati in aria con NBMODES. Le voci si vedono, con
+un lucchetto e in grigio; al clic una finestra spiega perché e offre
+<strong>Abilita comunque (sperimentale)</strong>. Lo sblocco resta
+salvato e si toglie o rimette in <em>Impostazioni › Generale › Modi non
+ancora collaudati in aria</em>. Se all’avvio il modo salvato è bloccato,
+NBMODES parte in FT8. Le prove in aria sono benvenute: scrivi a
+ic8tem@gmail.com o sostieni il progetto su <a
+href="https://ko-fi.com/ic8tem">Ko-fi</a>.</p>
+</blockquote>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Decodifica › Q65 Pile-up
 (DXpedition EME)</em>): elenco dei chiamanti nella scheda Q65, clic =

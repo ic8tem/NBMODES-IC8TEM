@@ -368,15 +368,15 @@ Operating, there are <strong>Wait and Pounce</strong> (with its check
 mark) and <strong>Locators and DXCC…</strong>; in the menu bar they are
 in <strong>Accessories › FT8/FT4</strong> and <strong>Accessories ›
 Windows</strong>. The menu also has the check boxes that were only in
-the Decode card of the normal view: <strong>Decode › Noise blanker
-NB2</strong>, <strong>Drift recovery</strong>, <strong>Largest drift
-searched</strong>, <strong>AP history</strong>; <strong>Tools › Filters
-on</strong> and <strong>Worked = whole band group</strong>. The MSHV MS
-modes (MSKMS, FSK441, JTMS, ISCAT, JT6M) and EME are also in
-<strong>Decode › Mode</strong>, the Tune duration also in <strong>Tools
-› TX power and SWR › Tune duration</strong>. <strong>File › Log ›
-Log…</strong> opens the Log window. Full list in
-<code>docs/MENU-VERIFICA-99.md</code>.</li>
+the Receive options card (formerly «Decode») of the normal view:
+<strong>Decode › Noise blanker NB2</strong>, <strong>Drift
+recovery</strong>, <strong>Largest drift searched</strong>, <strong>AP
+history</strong>; <strong>Tools › Filters on</strong> and <strong>Worked
+= whole band group</strong>. The MSHV MS modes (MSKMS, FSK441, JTMS,
+ISCAT, JT6M) and EME are also in <strong>Decode › Mode</strong>, the
+Tune duration also in <strong>Tools › TX power and SWR › Tune
+duration</strong>. <strong>File › Log › Log…</strong> opens the Log
+window. Full list in <code>docs/MENU-VERIFICA-99.md</code>.</li>
 <li><strong>W&amp;P and call lock check-up</strong> (item 101): the
 <strong>«CQ:»</strong> choice (which CQ caller to answer) is also in the
 menu, next to Wait and Pounce: <strong>☰ › Answer to CQ (CQ:)</strong>
@@ -580,9 +580,10 @@ on a line = answer, like a double click on that line in Band Activity.
 They stay until the next period arrives, or at most 2 periods.</li>
 <li><strong>Right column</strong>: the collapsible cards
 <strong>Status</strong>, <strong>Queues and lists</strong>,
-<strong>Decode</strong>, FT8 Activity and Filters. Drag the strip on the
-edge to widen or narrow it; double-click to return to the automatic
-width.</li>
+<strong>Receive options</strong> (filters and the
+<strong>Decoders</strong> drop-down with the decoders and their CPU
+load) and FT8 Activity. Drag the strip on the edge to widen or narrow
+it; double-click to return to the automatic width.</li>
 <li><strong>Mode and band pills</strong>: at the top or on the right in
 a column (<strong>View › Bands and modes on the right</strong>). With
 <strong>View › Mode and band buttons…</strong> you choose which pills to
@@ -625,9 +626,9 @@ frequency, UTC time, TX period, audio level and CAT status.</li>
 <p>Band Activity takes the full height on the left; on the right stay Rx
 Frequency, the command card and below it <strong>Multi Answer</strong>
 (when off: a small card with <strong>Turn on</strong>). The Status,
-Queues and lists and Decode cards, the legend and the pills disappear.
-In WSPR the card column stays. Press Ctrl+Shift+P again to return to the
-full window.</p>
+Queues and lists and Receive options cards, the legend and the pills
+disappear. In WSPR the card column stays. Press Ctrl+Shift+P again to
+return to the full window.</p>
 <p>On screens smaller than 1600×900, <strong>Settings › General ›
 Screen</strong> has the <strong>Small screen</strong> item: slimmer
 buttons and fields and the MS Shell Dlg 2 font at 8 points. With
@@ -854,9 +855,10 @@ you are on.</p>
 class="header-section-number">9.3</span> Drift (from 144 MHz)</h2>
 <p>On VHF and higher bands, when the DX (or a signal near your RX
 frequency) is not decoded, NBMODES looks for a <strong>linear
-drift</strong> up to ±5 Hz/s (adjustable from ±2 to ±6 in the Decode
-tab), corrects it and tries again. Lines recovered this way end with
-<strong>d</strong>. MadModem method by IZ6NNH.</p>
+drift</strong> up to ±5 Hz/s (adjustable from ±2 to ±6 in <strong>Decode
+› Largest drift searched</strong>), corrects it and tries again. Lines
+recovered this way end with <strong>d</strong>. MadModem method by
+IZ6NNH.</p>
 <h2 id="a-priori-ap-decodes-and-the-a-priori-filter"><a name="a-priori-ap-decodes-and-the-a-priori-filter"></a><span
 class="header-section-number">9.4</span> A-priori (AP) decodes and the
 a-priori filter</h2>
@@ -1160,13 +1162,12 @@ MSK144</h2>
 <li><strong>All pings</strong>: every ping with its own SNR, as in
 MSHV.</li>
 <li><strong>MSK144 decoders</strong> (<em>Decode › MSK144
-decoders</em>): <strong>Automatic</strong> (the default) uses WSJT-X and
-MSHV together on fast PCs and MSHV only on slow ones (2 cores or fewer,
-or the WSJT-X decoder above 35% of the time: «Decoder MSK144» line in
-the log); you can also choose WSJT-X + MSHV, WSJT-X only or MSHV only.
-With both, lines are marked <strong>(W)</strong>, <strong>(M)</strong>
-or <strong>(WM)</strong> if both find them. MSHV dB values are converted
-to the WSJT-X scale.</li>
+decoders</em>): <strong>Automatic</strong> (the default) always uses
+WSJT-X and MSHV together, on slow PCs too (the «Decoder MSK144» line in
+the log only says whether the PC is judged slow); you can also choose
+WSJT-X + MSHV, WSJT-X only or MSHV only. With both, lines are marked
+<strong>(W)</strong>, <strong>(M)</strong> or <strong>(WM)</strong> if
+both find them. MSHV dB values are converted to the WSJT-X scale.</li>
 <li><strong>WAV files</strong>: with «Save decoded», one short WAV per
 decoded ping (0.5 s before and 1.5 s after), not the whole period.</li>
 <li><strong>ZAP and NB2</strong>: they remove steady carriers and short
@@ -1214,11 +1215,37 @@ FSK315 and MSKMS</h2>
 inside NBMODES, in receive and transmit. The mode is chosen in the MS
 display. Lines go to Band Activity and ALL.TXT with the mode name. The
 MSHV decoder already shows all pings.</p>
+<p><strong>Second FSK441 decoder (N)</strong>, optional and off by
+default: the <strong>2nd decoder (N)</strong> check box in the FSK441
+row of the MS display, or <strong>Settings › General › Second FSK441
+decoder (N), optional</strong> (both boxes are the same setting). It
+runs after MSHV on the same audio, looks for pings on the 4 tones only
+and discards clicks; lines only it finds come out with
+<strong>(N)</strong> in the annotation column, lines MSHV already gave
+are not repeated. (N) lines are shown and logged, but they do not
+advance the auto-sequence and do not count as the DX heard. CPU: about
+20 ms per 30 s period on a recent PC. In the verbose log: «FSK441-N
+periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».</p>
+<p><strong>No clicks</strong> (FSK441 row of the MS display, on by
+default): wideband clicks shorter than about 25 ms and without the 4
+FSK441 tones are discarded before decoding, in MSHV and in N. In the
+verbose log: «IMPULSO SCARTATO».</p>
 <h2 id="hot-spots"><a name="hot-spots"></a><span class="header-section-number">15.4</span> Hot
 spots</h2>
 <p>On MS mode lines the <strong>hot spot angles</strong> A and B appear
 (direct azimuth ± δ, AMS table), as in MSHV.</p>
 <h1 id="eme"><a name="eme"></a><span class="header-section-number">16</span> EME</h1>
+<blockquote>
+<p><strong>Q65 and JT65 are off by default</strong> (since 1.9.0): they
+have not been tested on the air with NBMODES yet. Their entries are
+visible, greyed out with a padlock; a click opens a window that explains
+why and offers <strong>Enable anyway (experimental)</strong>. The choice
+is saved and can be undone or redone in <em>Settings › General › Modes
+not yet tested on the air</em>. If the saved mode is locked at startup,
+NBMODES starts in FT8. On-air tests are welcome: write to
+ic8tem@gmail.com or support the project on <a
+href="https://ko-fi.com/ic8tem">Ko-fi</a>.</p>
+</blockquote>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Decode › Q65 Pile-up (EME
 DXpedition)</em>): list of callers in the Q65 card, click = call, # =
