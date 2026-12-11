@@ -1623,6 +1623,11 @@ private:
   void nbmTxGapNote (DecodedText const&);
   void nbmTxGapUpdateButton ();
   void nbmTxGapApply ();
+  QAction * m_nbmCarrierMaskAct {nullptr};   // voce 185
+  QTimer * m_nbmCarrierMaskTimer {nullptr};
+  QString m_nbmCarrierMaskSaved;
+  void nbmCarrierMaskSet (bool on);
+  void nbmCarrierMaskSave (bool log);
   nbm::SwrGuard m_nbmSwrGuard;               // voce 184: SWR sopra soglia per N secondi -> TX fermata
   QTimer * m_nbmSwrTimer {nullptr};
   void nbmSwrGuardArm (int holdMs);

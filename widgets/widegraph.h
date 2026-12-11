@@ -33,6 +33,7 @@ public:
   bool nbmEmbedded () const {return m_nbmHost;}
   Q_SIGNAL void nbmShowMain ();
   void setGpuRendering (bool on);   // NBMODES-IC8TEM
+  CPlotter * nbmPlotter () const;   // IC8TEM-Claude (10/12, voce 185): maschera delle portanti fisse
   bool gpuRendering () const;
 
 public:

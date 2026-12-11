@@ -839,6 +839,9 @@ void WideGraph::nbmSetHost (QWidget * host, bool reopen)
   else if (m_nbmWasVisible && reopen) showNormal ();
 }
 
+// IC8TEM-Claude (10/12, voce 185): accesso al disegno per la maschera delle portanti fisse (MainWindow la accende)
+CPlotter * WideGraph::nbmPlotter () const {return ui->widePlot;}
+
 void WideGraph::nbmSetControlsVisible (bool on)
 {
   m_settings->setValue ("NBM/SpectrumControls", on);

@@ -42,6 +42,7 @@ namespace {
 
 void MainWindow::writeSettings()
 {
+  nbmCarrierMaskSave (true);   // IC8TEM-Claude (10/12, voce 185): la maschera imparata resta fra un avvio e l'altro
   m_settings->beginGroup("MainWindow");
   if (ui->actionSWL_Mode->isChecked ())
     {

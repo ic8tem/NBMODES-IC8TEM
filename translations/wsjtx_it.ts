@@ -30022,6 +30022,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
         <translation>Chi ha chiamato CQ e non è nel log su quella banda: nominativo, banda, ultimo SNR, quante volte sentito, da quanto tempo. Raccoglie solo mentre la finestra è aperta.</translation>
     </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Nascondi le portanti fisse (maschera imparata)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Impara le frequenze audio con una portante fissa (resta anche cambiando la frequenza della radio) e le disegna al livello del rumore nella cascata. Solo il disegno: ai decoder arriva l&apos;audio invariato. La maschera si spegne da sola quando la portante sparisce e resta fra un avvio e l&apos;altro.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::MultiAnswerDialog</name>

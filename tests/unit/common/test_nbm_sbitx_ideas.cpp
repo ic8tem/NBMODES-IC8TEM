@@ -12,6 +12,7 @@
 #include "widgets/NbmTxGap.hpp"
 #include "widgets/NbmMissedCq.hpp"
 #include "widgets/NbmSwrGuard.hpp"
+#include "widgets/NbmCarrierMask.hpp"
 
 namespace
 {
@@ -203,6 +204,151 @@ private slots:
     QVERIFY (g.feed (100, 300, true, 250, 0));
   }
 
+  // --- voce 185: maschera delle portanti fisse (solo disegno) --------------------------------------
+
+  void carrierMaskLearnsAndForgets ()
+  {
+    nbm::CarrierMask m;
+    double const start = 0.0, hzpp = 2.93;     // 1 bin per pixel
+    int const n = 1700;                        // fino a ~5000 Hz
+    // portante fissa a 1000 Hz: dopo abbastanza righe e' mascherata
+    int lines = 0;
+    while (!m.isMasked (px (1000.0)) && lines < 1000)
+      {
+        auto v = line (n, start, hzpp, {1000.0}, 20.f, quint32 (lines + 7));
+        m.process (v.data (), n, start, hzpp, true);
+        ++lines;
+      }
+    QVERIFY2 (m.isMasked (px (1000.0)), qPrintable (QStringLiteral ("righe %1").arg (lines)));
+    QVERIFY (lines >= 150 && lines <= 250);
+    // il pixel mascherato si disegna al livello del rumore, gli altri restano com'erano
+    auto v = line (n, start, hzpp, {1000.0, 2000.0}, 20.f, 99);
+    auto const before = v;
+    int const lowered = m.process (v.data (), n, start, hzpp, false);
+    QVERIFY (lowered >= 1);
+    QVERIFY (v[int (1000.0 / hzpp)] < 2.f);
+    QCOMPARE (v[int (2000.0 / hzpp)], before[int (2000.0 / hzpp)]);
+    // salvata e ripresa (fra un avvio e l'altro)
+    nbm::CarrierMask r;
+    r.restore (m.save ());
+    QVERIFY (r.isMasked (px (1000.0)));
+    QCOMPARE (r.maskedCount (), m.maskedCount ());
+    // la portante sparisce: la maschera si spegne da sola
+    lines = 0;
+    while (m.isMasked (px (1000.0)) && lines < 1000)
+      {
+        auto w = line (n, start, hzpp, {}, 20.f, quint32 (5000 + lines));
+        m.process (w.data (), n, start, hzpp, true);
+        ++lines;
+      }
+    QVERIFY (!m.isMasked (px (1000.0)));
+    QVERIFY (lines <= 200);
+  }
+
+  void carrierMaskIgnoresFt8Signals ()
+  {
+    // un segnale acceso 13 s su 15 a ogni periodo (come il Fox) non viene mai mascherato; ~5 righe al secondo
+    nbm::CarrierMask m;
+    double const hzpp = 2.93;
+    int const n = 1700;
+    for (int k = 0; k < 3000; ++k)
+      {
+        bool const on = (k % 75) < 63;
+        auto v = line (n, 0.0, hzpp, on ? std::vector<double> {1500.0} : std::vector<double> {}, 20.f, quint32 (k));
+        m.process (v.data (), n, 0.0, hzpp, true);
+        QVERIFY (!m.isMasked (px (1500.0)));
+      }
+    // la riga di confine fra due periodi (valori 1e30) non si tocca
+    std::vector<float> b (n, 1.0e30f);
+    QCOMPARE (m.process (b.data (), n, 0.0, hzpp, true), 0);
+    QCOMPARE (b[100], 1.0e30f);
+  }
+
+  void carrierMaskQsyEvidence ()
+  {
+    // portante a 800 Hz e segnale a 1800 Hz accesi da 120 righe (non ancora mascherati); la radio cambia frequenza:
+    // la portante resta (stesso audio), il segnale no -> la portante passa sopra la soglia, il segnale scende
+    nbm::CarrierMask m;
+    double const hzpp = 2.93;
+    int const n = 1700;
+    for (int k = 0; k < 140; ++k)
+      {
+        auto v = line (n, 0.0, hzpp, {800.0, 1800.0}, 20.f, quint32 (k));
+        m.process (v.data (), n, 0.0, hzpp, true);
+      }
+    QVERIFY (!m.isMasked (px (800.0)) && !m.isMasked (px (1800.0)));
+    int const s800 = m.score (px (800.0)), s1800 = m.score (px (1800.0));
+    m.noteDialChange ();
+    for (int k = 0; k < nbm::CarrierMask::kQsyLines; ++k)
+      {
+        auto v = line (n, 0.0, hzpp, {800.0}, 20.f, quint32 (900 + k));
+        m.process (v.data (), n, 0.0, hzpp, true);
+      }
+    QVERIFY (m.score (px (800.0)) > s800 + 50);
+    QVERIFY (m.score (px (1800.0)) < s1800 - 50);
+    QVERIFY (m.isMasked (px (800.0)));
+  }
+
+  void carrierMaskRadioFilter ()
+  {
+    // 11/12, revisione: filtro della radio da 2,7 kHz, fuori banda 25 dB piu' in basso. Con la mediana di tutta la
+    // riga la banda passante intera risultava «accesa» e veniva mascherata; col rumore locale solo la portante
+    nbm::CarrierMask m;
+    double const hzpp = 2.93;
+    int const n = 1700;
+    for (int k = 0; k < 600; ++k)
+      {
+        auto v = line (n, 0.0, hzpp, {1000.0}, 45.f, quint32 (k));
+        for (int i = 0; i < n; ++i)
+          {
+            double const hz = i * hzpp;
+            if (hz >= 200.0 && hz <= 2900.0 && v[i] < 40.f) v[i] += 25.f;    // banda passante
+          }
+        m.process (v.data (), n, 0.0, hzpp, true);
+      }
+    QVERIFY (m.isMasked (px (1000.0)));
+    for (double hz : {300.0, 1500.0, 2500.0, 2890.0, 210.0, 3200.0, 100.0})
+      QVERIFY2 (!m.isMasked (hz), qPrintable (QString::number (hz)));
+    QVERIFY (m.maskedCount () <= 3);
+  }
+
+  void carrierMaskWideSignalEveryPeriod ()
+  {
+    // un tratto occupato a ogni periodo (stazioni diverse, segnale largo 50 Hz) non e' una portante: mai mascherato
+    nbm::CarrierMask m;
+    double const hzpp = 2.93;
+    int const n = 1700;
+    for (int k = 0; k < 2000; ++k)
+      {
+        auto v = line (n, 0.0, hzpp, {}, 20.f, quint32 (k));
+        for (int i = 0; i < n; ++i)
+          if (i * hzpp >= 1500.0 && i * hzpp <= 1550.0) v[i] = 18.f;
+        m.process (v.data (), n, 0.0, hzpp, true);
+      }
+    QCOMPARE (m.maskedCount (), 0);
+  }
+
+  void carrierMaskCost ()
+  {
+    // costo per riga con 1700 pixel (cascata larga, 1 bin per pixel), come su un PC vecchio la parte che conta:
+    // una mediana e due giri sui pixel. Si stampa per il resoconto; il limite largo serve solo a vedere un errore grosso.
+    nbm::CarrierMask m;
+    int const n = 1700;
+    std::vector<std::vector<float>> rows;
+    for (int k = 0; k < 16; ++k) rows.push_back (line (n, 0.0, 2.93, {700.0, 1234.0}, 20.f, quint32 (k)));
+    QElapsedTimer t;
+    t.start ();
+    int const N = 2000;
+    for (int k = 0; k < N; ++k)
+      {
+        auto v = rows[k % rows.size ()];
+        m.process (v.data (), n, 0.0, 2.93, true);
+      }
+    double const usPerLine = t.nsecsElapsed () / 1000.0 / N;
+    qInfo ("MASCHERA PORTANTI: %.1f us per riga (%d pixel, copia della riga compresa)", usPerLine, n);
+    QVERIFY (usPerLine < 2000.0);
+  }
 };
+
 QTEST_GUILESS_MAIN (TestNbmSbitxIdeas)
 #include "test_nbm_sbitx_ideas.moc"

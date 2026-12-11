@@ -22,6 +22,7 @@
 #include "DecodedMessageReaction.hpp"
 #include "Decoder/decodedtext.h"
 #include "widgets/NbmMissedCqWindow.hpp"
+#include "widgets/widegraph.h"
 
 // ---------------------------------------------------------------------------------------------
 // voce 182: andamento dell'SNR nella coda di Multi Answer e Caccia
@@ -218,6 +219,58 @@ void MainWindow::nbmTxGapApply ()
 }
 
 // ---------------------------------------------------------------------------------------------
+// voce 185: maschera delle portanti fisse (Vista › Aspetto › Disegno della cascata), spenta di serie
+
+void MainWindow::nbmCarrierMaskSet (bool on)
+{
+  m_settings->setValue ("NBM/CarrierMask", on);
+  auto * plot = m_wideGraph ? m_wideGraph->nbmPlotter () : nullptr;
+  if (!plot) return;
+  if (on && !plot->nbmCarrierMaskOn ())
+    {
+      m_nbmCarrierMaskSaved = m_settings->value ("NBM/CarrierMaskScores").toString ();
+      plot->nbmCarrierMask ().restore (m_nbmCarrierMaskSaved);
+      LOG_INFO ("MASCHERA PORTANTI accesa: " << plot->nbmCarrierMask ().maskedCount () << " tratti da 4 Hz gia' mascherati dall'avvio precedente");
+    }
+  if (!on && plot->nbmCarrierMaskOn ())
+    {
+      nbmCarrierMaskSave (true);
+      LOG_INFO ("MASCHERA PORTANTI spenta");
+    }
+  plot->nbmSetCarrierMask (on);
+  if (on)
+    {
+      if (!m_nbmCarrierMaskTimer)
+        {
+          m_nbmCarrierMaskTimer = new QTimer {this};
+          connect (m_nbmCarrierMaskTimer, &QTimer::timeout, this, [this] {nbmCarrierMaskSave (false);});
+        }
+      m_nbmCarrierMaskTimer->start (60000);   // salvataggio ogni minuto, solo se e' cambiata
+    }
+  else if (m_nbmCarrierMaskTimer) m_nbmCarrierMaskTimer->stop ();
+}
+
+void MainWindow::nbmCarrierMaskSave (bool log)
+{
+  auto * plot = m_wideGraph ? m_wideGraph->nbmPlotter () : nullptr;
+  if (!plot || !plot->nbmCarrierMaskOn ()) return;
+  auto const st = plot->nbmCarrierMask ().save ();
+  bool const changed = st != m_nbmCarrierMaskSaved;
+  if (changed)
+    {
+      m_settings->setValue ("NBM/CarrierMaskScores", st);
+      m_nbmCarrierMaskSaved = st;
+    }
+  if (log || changed)
+    {
+      qint64 lines = 0, ns = 0;
+      plot->nbmTakeMaskCost (&lines, &ns);
+      LOG_INFO ("MASCHERA PORTANTI: " << plot->nbmCarrierMask ().maskedCount () << " tratti da 4 Hz mascherati; costo "
+                << (lines ? QString::number (ns / 1000.0 / lines, 'f', 1).toStdString () : std::string {"-"})
+                << " us per riga (" << lines << " righe)");
+    }
+}
+
 // ---------------------------------------------------------------------------------------------
 
 void MainWindow::nbmSbitxSetup ()
@@ -265,4 +318,18 @@ void MainWindow::nbmSbitxSetup ()
           if (a->isCheckable ()) a->setChecked (a->text () == cur);
       });
 
+  // voce 185: maschera delle portanti fisse, spenta di serie
+  {
+    m_nbmCarrierMaskAct = new QAction {tr ("Hide fixed carriers (learned mask)"), this};
+    m_nbmCarrierMaskAct->setObjectName (QStringLiteral ("nbmActCarrierMask"));
+    m_nbmCarrierMaskAct->setCheckable (true);
+    m_nbmCarrierMaskAct->setToolTip (tr ("Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) "
+                                         "and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. "
+                                         "The mask turns off by itself when the carrier goes away and is kept between starts."));
+    m_nbmCarrierMaskAct->setChecked (m_settings->value ("NBM/CarrierMask", false).toBool ());
+    connect (m_nbmCarrierMaskAct, &QAction::toggled, this, &MainWindow::nbmCarrierMaskSet);
+    if (auto * wf = findChild<QMenu *> (QStringLiteral ("nbmMenuWfDraw"))) {wf->addSeparator (); wf->addAction (m_nbmCarrierMaskAct);}
+    else ui->menuView->addAction (m_nbmCarrierMaskAct);
+    if (m_nbmCarrierMaskAct->isChecked ()) nbmCarrierMaskSet (true);
+  }
 }
