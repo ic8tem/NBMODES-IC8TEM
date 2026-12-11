@@ -76,7 +76,9 @@ VIAddVersionKey /LANG=0 \"FileVersion\" \"v@NBM_VERSION@\""
     )
   # IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
   # pacchetti linux»): attiva in NSIS.template.in il controllo di ucrtbase.dll (Windows 7 senza KB2999226).
-  if ("@NBM_NEEDS_UCRT@")
+  # (STREQUAL "ON": NBM_NEEDS_UCRT in CMakeLists.txt vale solo ON oppure OFF; confronto esplicito, non la
+  # regola di if() sulle stringhe tra virgolette)
+  if ("@NBM_NEEDS_UCRT@" STREQUAL "ON")
     string (APPEND CPACK_NSIS_EXTRA_DEFINES "\n!define NBM_NEEDS_UCRT")
   endif ()
 endif ()

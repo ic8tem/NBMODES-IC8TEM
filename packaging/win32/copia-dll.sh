@@ -5,14 +5,22 @@
 #
 # Uso: copia-dll.sh <cartella installata> <sysroot MXE, es. mxe/usr/i686-w64-mingw32.shared> [<prefisso Hamlib>]
 # Copia in <cartella>/bin le DLL importate (ricorsivamente) dagli .exe e .dll trovati, prese dal sysroot MXE,
-# da Qt (qt5/bin) e da Hamlib; copia i plugin Qt in <cartella>/bin/<tipo>: senza fixup non si scrive qt.conf
-# (bundle_fixup/CMakeLists.txt), e Qt cerca comunque i plugin nella cartella di nbmodes.exe.
+# da Qt (qt5/bin), dal runtime di gcc e da Hamlib; copia i plugin Qt in <cartella>/bin/<tipo>: senza fixup non
+# si scrive qt.conf (bundle_fixup/CMakeLists.txt), e Qt cerca comunque i plugin nella cartella di nbmodes.exe.
 # Le DLL di sistema di Windows (kernel32, user32, msvcrt, ...) non si trovano nel sysroot e restano fuori.
+# IC8TEM-Claude (11/12, revisione della voce 290): esce con errore se manca una DLL lib*, Qt5* o icu* (sono
+# sempre di MXE, mai di Windows): prima lo script lo stampava soltanto e l'installatore usciva senza la DLL.
 set -euo pipefail
 D="${1:?cartella installata}"; S="${2:?sysroot MXE}"; H="${3:-}"
 OD="${OBJDUMP:-objdump}"
 BIN="$D/bin"; mkdir -p "$BIN"
 dirs=("$S/bin" "$S/qt5/bin" "$S/lib")
+# runtime di gcc (libgcc_s, libstdc++, libgfortran, libgomp, libquadmath): MXE li sposta in $S/bin
+# (src/gcc.mk), ma qualche versione li lascia in <MXE>/usr/lib/gcc/<target>[/<versione>]
+T="$(basename "$S")"; P="$(dirname "$S")"
+for g in "$P/lib/gcc/$T" "$P/lib/gcc/$T/lib" "$P/lib/gcc/$T"/*/; do
+  [ -d "$g" ] && dirs+=("${g%/}")
+done
 [ -n "$H" ] && dirs+=("$H/bin" "$H/lib")
 
 # plugin Qt usati da NBMODES (finestre, stili, immagini, audio, SQL per il registro)
@@ -55,5 +63,14 @@ while [ ${#coda[@]} -gt 0 ]; do
     fi
   done < <("$OD" -p "$f" 2>/dev/null | sed -n 's/^[[:space:]]*DLL Name: //p' | tr -d '\r')
 done
-echo "DLL non trovate nel sysroot (dovrebbero essere di Windows):"
-printf '  %s\n' "${mancanti[@]}" | sort -u
+rc=0
+if [ ${#mancanti[@]} -gt 0 ]; then
+  echo "DLL non trovate nel sysroot (dovrebbero essere di Windows):"
+  printf '  %s\n' "${mancanti[@]}" | sort -u
+  for n in "${mancanti[@]}"; do
+    case "${n,,}" in
+      lib*|qt5*|icu*) echo "ERRORE: manca $n (cercata in: ${dirs[*]})" >&2; rc=1 ;;
+    esac
+  done
+fi
+exit $rc
