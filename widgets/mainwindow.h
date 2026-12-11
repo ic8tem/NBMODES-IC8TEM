@@ -75,6 +75,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "ReferenceSpectrum.hpp"
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
+#include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -1398,6 +1399,7 @@ private:
     bool rFirst {false};
     bool tx1 {false};  // 6/12 (IC8TEM): messo in coda dal clic dell'operatore e non mi chiamava: si parte dal Tx1
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
+    int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1601,6 +1603,12 @@ private:
   bool m_nbmHuntLastCq {false};
   qint64 m_nbmHuntHoldUntil {0};
   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH, codice riscritto (mainwindow_sbitx.cpp)
+  QString m_nbmSnrTrendKey;                  // 11/12, voce 182: banda|modo|periodo dei campioni
+  nbm::ma::SnrTrend m_nbmSnrTrend;           // voce 182: andamento dell'SNR per la coda di MA e Caccia
+  qint64 nbmTrendPeriodNow () const;
+  void nbmSnrTrendNote (DecodedText const&);
+  int nbmMaTrendAdj (QString const& call) const;
+  void nbmMaTrendRefresh ();
   void nbmSbitxSetup ();
   nbm::txgap::History m_nbmTxGap;            // voce 181: frequenze delle decodifiche degli ultimi 4 periodi
   QString m_nbmTxGapBand;

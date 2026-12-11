@@ -23,6 +23,7 @@ namespace nbm
     bool unlock {false};           // sblocco degli slot TX (MSHV-IC8TEM)
     bool followAnswer {true};      // W2: l'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)
     bool cqFreeSlot {false};       // IC8TEM-Claude (5/12): CQ in uno slot libero mentre gli altri fanno QSO (come MSHV)
+    bool snrTrend {true};          // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX): bonus a chi sale, malus a chi cala
 
     void load (QSettings *);
     void save (QSettings *) const;

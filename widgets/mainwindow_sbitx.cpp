@@ -23,6 +23,60 @@
 #include "Decoder/decodedtext.h"
 
 // ---------------------------------------------------------------------------------------------
+// voce 182: andamento dell'SNR nella coda di Multi Answer e Caccia
+
+qint64 MainWindow::nbmTrendPeriodNow () const
+{
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  return nbm::ma::periodIndex (now, int ((now / 1000) % 86400), m_TRperiod);
+}
+
+// ogni riga decodificata: SNR del mittente nel suo periodo. Solo con MA o Caccia accese e l'opzione accesa
+// (PC vecchi: niente lavoro se non serve); memoria limitata dentro SnrTrend (4 passaggi, 1000 stazioni)
+void MainWindow::nbmSnrTrendNote (DecodedText const& d)
+{
+  bool const wanted = (m_nbmMaOn && m_nbmMa.snrTrend && m_nbmMa.order != 2) || (m_nbmHuntOn && m_nbmHunt.snrTrend);
+  if (!wanted)
+    {
+      if (m_nbmSnrTrend.size ()) m_nbmSnrTrend.clear ();
+      return;
+    }
+  if (d.isLowConfidence () || m_TRperiod <= 0) return;
+  // IC8TEM-Claude (11/12, voce 182, revisione): banda, modo o periodo nuovi: gli SNR vecchi non dicono piu' niente
+  // (da FT4 a FT8 gli indici dei periodi si dimezzano e la pulizia si bloccava)
+  auto const key = m_currentBandPeriod + QLatin1Char ('|') + m_mode + QLatin1Char ('|') + QString::number (m_TRperiod);
+  if (key != m_nbmSnrTrendKey)
+    {
+      m_nbmSnrTrend.clear ();
+      m_nbmSnrTrendKey = key;
+    }
+  QString call, grid;
+  d.deCallAndGrid (call, grid);
+  call = call.trimmed ().remove ('<').remove ('>');
+  if (call.isEmpty ()) return;
+  m_nbmSnrTrend.note (call, nbm::ma::periodIndex (QDateTime::currentMSecsSinceEpoch (), d.timeInSeconds (), m_TRperiod), d.snr ());
+}
+
+// bonus/malus in unita' del punteggio della coda MA: dB con «il piu' forte», km/50 con «novita' poi il piu'
+// lontano»; niente con «in ordine di arrivo» (l'operatore ha scelto l'ordine d'arrivo)
+int MainWindow::nbmMaTrendAdj (QString const& call) const
+{
+  if (!m_nbmMa.snrTrend || m_nbmMa.order == 2) return 0;
+  return nbm::ma::trendAdjust (m_nbmSnrTrend.trend (call, nbmTrendPeriodNow ()), m_nbmMa.order == 0 ? 10 : 1);
+}
+
+void MainWindow::nbmMaTrendRefresh ()
+{
+  for (auto& e : m_nbmMaQueue)
+    {
+      int const adj = nbmMaTrendAdj (e.call);
+      if (adj != e.trendAdj)
+        LOG_INFO ("MULTI ANSWER andamento SNR " << e.call.toStdString () << ": " << (adj > 0 ? "sale" : adj < 0 ? "cala" : "stabile")
+                  << " (" << adj << " sul punteggio " << e.score << ")");
+      e.trendAdj = adj;
+    }
+}
+
 // ---------------------------------------------------------------------------------------------
 // ---------------------------------------------------------------------------------------------
 // ---------------------------------------------------------------------------------------------

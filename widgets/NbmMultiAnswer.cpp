@@ -31,6 +31,7 @@ namespace nbm
     unlock = s->value ("Unlock", unlock).toBool ();
     followAnswer = s->value ("FollowAnswer", followAnswer).toBool ();
     cqFreeSlot = s->value ("CqFreeSlot", cqFreeSlot).toBool ();
+    snrTrend = s->value ("SnrTrend", snrTrend).toBool ();   // voce 182
     s->endGroup ();
   }
 
@@ -46,6 +47,7 @@ namespace nbm
     s->setValue ("Unlock", unlock);
     s->setValue ("FollowAnswer", followAnswer);
     s->setValue ("CqFreeSlot", cqFreeSlot);
+    s->setValue ("SnrTrend", snrTrend);   // voce 182
     s->endGroup ();
   }
 
@@ -105,6 +107,10 @@ namespace nbm
     order->setCurrentIndex (s_->order);
     connect (order, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {s_->order = i; Q_EMIT changed ();});
     row (tr ("Queue order"), order);
+    // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX)
+    check (tr ("In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)"), &s_->snrTrend)
+      ->setToolTip (tr ("Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. "
+                        "Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival»."));
     auto * tries = new QSpinBox {this};
     tries->setRange (1, 20);
     tries->setValue (s_->tries);

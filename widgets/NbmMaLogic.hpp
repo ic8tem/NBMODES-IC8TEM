@@ -13,6 +13,7 @@
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
+#include <QVector>
 #include <algorithm>
 #include <iterator>
 #include <limits>
@@ -72,13 +73,23 @@ namespace nbm
     // ordine della coda: prima il gruppo (6/12: DL5EAG mi mandava R+16 da quattro periodi ma con l'ordine per
     // distanza passavano davanti EX8ABQ e UK8APK, cliccati, a 4500 km; il suo QSO restava senza RR73), poi
     // punteggio piu' alto, a pari punteggio chi chiama da piu' tempo
+    // IC8TEM-Claude (10/12, voce 182): il bonus/malus dell'andamento dell'SNR (trendAdj, vedi SnrTrend) vale
+    // solo DENTRO il gruppo: «rispondi subito» > a meta' QSO > punteggio restano come prima. Il gruppo
+    // «rispondi subito» (punteggio massimo) non lo somma mai (niente traboccamento dell'int).
+    template <class Entry>
+    int rankedScore (Entry const& e)
+    {
+      return queueRank (e) == 2 ? e.score : e.score + e.trendAdj;
+    }
+
     template <class Entry>
     bool better (QList<Entry> const& q, int i, int best)
     {
       if (best < 0) return true;
       int const ri = queueRank (q[i]), rb = queueRank (q[best]);
       if (ri != rb) return ri > rb;
-      return q[i].score > q[best].score || (q[i].score == q[best].score && q[i].ms < q[best].ms);
+      int const si = rankedScore (q[i]), sb = rankedScore (q[best]);
+      return si > sb || (si == sb && q[i].ms < q[best].ms);
     }
 
     // il migliore della coda tra quelli ammessi (-1 se nessuno)
@@ -89,6 +100,96 @@ namespace nbm
       for (int i = 0; i < q.size (); ++i)
         if (allowed (q[i]) && better (q, i, best)) best = i;
       return best;
+    }
+
+    // IC8TEM-Claude (10/12, voce 182, IC8TEM: «ok apri sessione e compila»): andamento dell'SNR di ogni stazione.
+    // IDEA presa dal firmware sBITX di VU3EXH (FEATURES.md di github.com/vroOoms/sbitx-vu3exh: punteggio = SNR +
+    // bonus a chi sale, malus a chi cala); codice riscritto da zero. Si ricordano al massimo 4 passaggi per
+    // stazione (uno per periodo, il piu' forte), solo quelli degli ultimi kTrendMaxAge periodi; l'ultimo
+    // confrontato con la media dei precedenti: almeno +3 dB sale, almeno -3 dB cala (le variazioni normali
+    // dell'FT8 sono di 1-2 dB). Memoria limitata: al massimo kTrendMaxCalls stazioni.
+    constexpr int kTrendSamples = 4;
+    constexpr qint64 kTrendMaxAge = 8;      // periodi (2 minuti in FT8): chi chiama ogni 30 s ha 4 passaggi
+    constexpr int kTrendDb = 3;
+    constexpr int kTrendMaxCalls = 1000;
+
+    // indice del periodo di una riga: giorno UTC di nowMs e secondi della riga (hhmmss); una riga di poco prima
+    // della mezzanotte letta dopo la mezzanotte appartiene al giorno prima
+    inline qint64 periodIndex (qint64 nowMs, int lineSecOfDay, double trPeriod)
+    {
+      if (trPeriod <= 0.0) return 0;
+      qint64 const daySec = 86400;
+      qint64 const nowSec = nowMs / 1000;
+      qint64 day = nowSec / daySec;
+      if (lineSecOfDay > nowSec % daySec + 3600) --day;
+      return qint64 ((day * daySec + lineSecOfDay) / trPeriod);
+    }
+
+    class SnrTrend
+    {
+    public:
+      struct Sample {qint64 period; int snr;};
+
+      void note (QString const& call, qint64 period, int snr)
+      {
+        if (call.isEmpty ()) return;
+        // IC8TEM-Claude (11/12, voce 182, revisione): un indice molto piu' basso dell'ultimo (da FT4 a FT8: gli
+        // indici FT4 sono il doppio) bloccava la pulizia e teneva i vecchi SNR FT4 come «ultimi»: si riparte da zero
+        if (period < lastPrune_ - kTrendMaxAge) clear ();
+        if (period > lastPrune_) {prune (period); lastPrune_ = period;}
+        auto it = calls_.find (call);
+        if (it == calls_.end ())
+          {
+            if (calls_.size () >= kTrendMaxCalls) return;   // banda piena: i nuovi aspettano la pulizia
+            it = calls_.insert (call, {});
+          }
+        auto& v = it.value ();
+        for (auto& s : v)
+          if (s.period == period) {s.snr = std::max (s.snr, snr); return;}   // piu' passate dello stesso periodo
+        v.append ({period, snr});
+        std::sort (v.begin (), v.end (), [] (Sample const& a, Sample const& b) {return a.period < b.period;});
+        while (v.size () > kTrendSamples) v.removeFirst ();
+      }
+
+      // +1 sale, -1 cala, 0 stabile o non noto (meno di 2 passaggi recenti)
+      int trend (QString const& call, qint64 period) const
+      {
+        auto const it = calls_.constFind (call);
+        if (it == calls_.cend ()) return 0;
+        int n = 0, sum = 0, last = 0;
+        bool haveLast = false;
+        for (int i = it.value ().size () - 1; i >= 0; --i)
+          {
+            auto const& s = it.value ()[i];
+            if (period - s.period > kTrendMaxAge) break;
+            if (!haveLast) {last = s.snr; haveLast = true;}
+            else {sum += s.snr; ++n;}
+          }
+        if (!n) return 0;
+        // confronto in decimi di dB per non perdere la media
+        int const delta10 = last * 10 - sum * 10 / n;
+        return delta10 >= kTrendDb * 10 ? 1 : delta10 <= -kTrendDb * 10 ? -1 : 0;
+      }
+
+      void prune (qint64 period)
+      {
+        for (auto it = calls_.begin (); it != calls_.end ();)
+          it = it.value ().isEmpty () || period - it.value ().last ().period > kTrendMaxAge ? calls_.erase (it) : std::next (it);
+      }
+
+      int size () const {return calls_.size ();}
+      void clear () {calls_.clear (); lastPrune_ = 0;}
+
+    private:
+      QHash<QString, QVector<Sample>> calls_;
+      qint64 lastPrune_ {0};
+    };
+
+    // bonus +3, malus -5 (come l'idea di VU3EXH: chi cala e' peggio di chi sale e' meglio), in unita' del
+    // punteggio: scale 1 se il punteggio e' in dB, 10 se e' in km/50 (+30 = 1500 km, -50 = 2500 km)
+    inline int trendAdjust (int trend, int scale)
+    {
+      return trend > 0 ? 3 * scale : trend < 0 ? -5 * scale : 0;
     }
 
     // chi richiama ed e' gia' in coda resta al suo posto: si aggiornano solo i dati volatili e vale il
@@ -103,6 +204,7 @@ namespace nbm
             x.sent.clear (); x.rcvd.clear (); x.grid.clear (); x.rFirst = false;
             x.tx1 = e.tx1;   // 6/12: vale l'ultimo messaggio (se ora mi chiama, niente piu' Tx1)
             x.qso = e.qso;   // 6/12: idem per «a meta' QSO» (R+rapporto o RRR)
+            x.trendAdj = e.trendAdj;   // 10/12, voce 182
             return true;
           }
       return false;

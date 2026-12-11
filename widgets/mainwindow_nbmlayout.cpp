@@ -14726,6 +14726,8 @@ void MainWindow::nbmHuntComplete ()
           c.heardMe = nbm::pskHeardMe ().contains (facts.sender);
           c.continent = facts.entity ? AD1CCty::continent (facts.entity->continent) : QString {};
           c.callsMe = callsMe;
+          // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH): andamento dell'SNR negli ultimi passaggi
+          if (m_nbmHunt.snrTrend) c.trend = m_nbmSnrTrend.trend (facts.sender, nbmTrendPeriodNow ());
           {
             QString dc, dg;
             d.deCallAndGrid (dc, dg);

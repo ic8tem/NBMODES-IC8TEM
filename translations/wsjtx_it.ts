@@ -30009,9 +30009,21 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 </context>
 <context>
     <name>nbm::MultiAnswerDialog</name>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>Nella coda, un piccolo bonus a chi sta salendo e un malus a chi sta calando (andamento dell&apos;SNR)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Ultimi 4 passaggi di ogni stazione: +3 dB o più sale, -3 dB o meno cala. Solo dentro lo stesso gruppo: «rispondi subito» e i QSO a metà restano davanti. Non con «in ordine di arrivo».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HuntDialog</name>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Piccolo bonus a chi sta salendo, malus a chi sta calando (andamento dell&apos;SNR)</translation>
+    </message>
 </context>
 <context>
     <name>Configuration::impl</name>
@@ -30019,8 +30031,16 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>nbm::MissedCqWindow</name>
     <message>
+        <source>Call</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Banda</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
     </message>
 </context>
 </TS>
