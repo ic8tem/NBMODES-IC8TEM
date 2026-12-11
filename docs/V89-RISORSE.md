@@ -299,3 +299,32 @@ impegnati, toccati solo i campioni scritti).
 - Riserva di heap di 512 MB nel collegamento (`-Wl,--heap,0x20000000`, CMakeLists.txt:1417): solo spazio di
   indirizzi riservato, non impegnato: non pesa, si può lasciare.
 - Il resto dell'exe (`.text` 19 MB, risorse Qt 25 MB in sola lettura) è condiviso e non conta come privato.
+
+## Voce 160 (11/12): proposte 1-6 del piano OTTIMIZZAZIONE-CPU-RAM-10dic e MSK144 di sottofondo
+
+Ramo `v160-ottimizza` (base lavoro-locale 49b333cac). Misura con gli strumenti di `studi/ottim-strumenti`
+(`caso.sh`, `mon.ps1`): `--test-mode`, `NBM_TEST_GUI=1`, 40 s di avvio scartati, 90 s di misura; prima = exe della
+base, dopo = exe del ramo (bb71cdc9b), alternati caso per caso. Il PC era al 100% per le build di altre sessioni: valgono
+i rapporti, non i valori assoluti. CPU in % di un core dell'i7, memoria in MB (processo nbmodes; il decoder non cambia).
+
+| Caso | CPU media prima / dopo | CPU picco prima / dopo | privata prima / dopo | WS prima / dopo |
+|---|---|---|---|---|
+| FT8 a riposo | 5,1 / 3,6 | 41,7 / 8,7 | 325 / 325 | 141 / 142 |
+| FT8 a riposo, 14 bande nascoste (HiddenBands dell'operatore), 3 giri | 5,1-7,2-4,6 / 6,9-6,4-5,3 | 9-79 / 12-69 | 316-326 / 325-326 | 140-144 / 137-143 |
+| MSK144 a riposo, display MS | **20,8 / 7,9** | 49,1 / 21,4 | **300 / 237** | 169 / 128 |
+| MSK144, display MS, audio di banda vero (WAV FT8) | 232,8 / 236,1 | 279,5 / 296,6 | **312 / 249** | 177 / 136 |
+| **JT6M dal display MS, audio di banda vero** | **111,1 / 9,7** | 267,8 / 61,6 | **392 / 327** | 182 / 139 |
+
+- MSK144 a riposo: -62% di CPU (proposte 1 e 2: ricerca dei ping e ridisegno a strisce del display MS).
+- JT6M: -91% di CPU. E' la decisione di IC8TEM dell' 11/12: in JT6M il decoder MSK144 di sottofondo (mskrtd) non gira
+  piu'; in FSK441, JTMS e ISCAT gira solo con la casella «Anche MSK144».
+- MSK144 con audio di banda vero: invariato. Il costo e' mskrtd sull'audio vero (54 thread) e la decodifica automatica
+  dei ping: sono le proposte 7, 8 e 11 del piano, non fatte qui.
+- Privata in MSK144 e JT6M: circa -63 MB. Circa 41 MB sono il buffer `clean` di ZAP e NB2 (proposta 4); il resto e'
+  probabilmente lo heap lasciato dalle allocazioni ripetute della vecchia pingSegments (non misurato a parte).
+- Decodifiche: i 6 WAV MSK144 decodificati da file con ZAP e NB2 accesi danno le stesse 173 righe di ALL.TXT prima e dopo
+  (SNR, DT, frequenza audio, messaggio; cambia solo la colonna della frequenza della radio di prova).
+- Bande nascoste (proposta 3): nessuna differenza misurabile, dentro il rumore del PC carico. Le 14 bande nascoste
+  dell'operatore sono quasi tutte VHF/UHF, fuori dal gruppo di bande attivo in FT8 HF: il guadagno c'e' solo per le
+  bande nascoste del gruppo attivo.
+- Proposta 5 (GPU sotto i 6 GB) non entra in questa misura: in `--test-mode` la cascata e' sempre raster.
