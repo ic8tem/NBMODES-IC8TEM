@@ -3373,6 +3373,10 @@ void MainWindow::nbmApplyQ65Preset (QString const& id)
       showStatusMessage (tr ("Q65 preset not applied: mode locked or transmitting"));
       return;
     }
+  // IC8TEM-Claude (11/12, unione 1.9.0, IC8TEM: «q65 jt65, questi modi restano spenti, e si avvisa con fumetto e popup»):
+  // le preimpostazioni Q65 per uso (voce 193: menu Decodifica, Aircraft scatter) passano al Q65 da sole: con il Q65
+  // non ancora sbloccato prima il popup della voce 270, altrimenti niente
+  if (m_mode != "Q65" && !nbmExpEnsureUnlocked (QStringLiteral ("Q65"))) return;
   auto apply = [this, p, id] {
       if (m_mode != "Q65") return;
       if (p->emeDelay != m_config.decode_at_52s ())
