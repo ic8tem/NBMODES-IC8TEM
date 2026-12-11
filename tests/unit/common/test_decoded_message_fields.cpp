@@ -13,6 +13,7 @@ private slots:
   void classifiesReceivedHashedMessages_data();
   void classifiesReceivedHashedMessages();
   void lateMarkerInAnnotationColumn ();
+  void fsk441NMarkerInAnnotationColumn ();
 };
 
 void TestDecodedMessageFields::parsesMessage_data()
@@ -142,6 +143,20 @@ void TestDecodedMessageFields::lateMarkerInAnnotationColumn ()
   auto const short4 = DecoderAnnotations::late_marked ("0605 -10  0.3 1500 +  CQ K1ABC FN42");
   QCOMPARE (short4.indexOf ("(L)"), 22 + 38);
   QVERIFY (DecodedText {short4}.isStandardMessage ());
+}
+
+// IC8TEM-Claude (11/12, voce 210): riga FSK441 del secondo motore con «(N)» nella stessa colonna di «(L)»; il testo resta
+// quello del messaggio (doppio clic, normalizzazione per UDP)
+void TestDecodedMessageFields::fsk441NMarkerInAnnotationColumn ()
+{
+  QString const raw = QString::asprintf ("%06d%4d%5.1f%5d &  ", 120030, 4, 12.3, -40) + QString {"IC8TEM OH5K 26"}.leftJustified (37);
+  auto const n = DecoderAnnotations::column_marked (raw, "(N)");
+  QCOMPARE (n.indexOf ("(N)"), 22 + 2 + 38);
+  DecodedText const d {n};
+  QCOMPARE (d.message (), QString {"IC8TEM OH5K 26"});
+  QCOMPARE (DecoderAnnotations::normalized_message ("IC8TEM OH5K 26                       (N)"), QString {"IC8TEM OH5K 26"});
+  QCOMPARE (DecoderAnnotations::late_marked ("0605 -10  0.3 1500 +  CQ K1ABC FN42"),
+            DecoderAnnotations::column_marked ("0605 -10  0.3 1500 +  CQ K1ABC FN42", "(L)"));
 }
 
 QTEST_GUILESS_MAIN (TestDecodedMessageFields)

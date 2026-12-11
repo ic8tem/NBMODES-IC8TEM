@@ -71,7 +71,8 @@ namespace
   // Trailing #? matches Q65's "copied last Tx" flag marker (e.g. "q3#"),
   // appended after the usual AP-type/averaging-count qualifier.
   // IC8TEM-Claude (6/12): "(L)" della fase tardiva, da sola o dopo la sigla ("a7 (L)"), nella stessa colonna
-  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\s\(L\))?|\(L\))$)"};
+  // IC8TEM-Claude (11/12, voce 210): anche "(N)" del secondo motore FSK441 (NbmFsk441N)
+  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\s\([LN]\))?|\([LN]\))$)"};
   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32 di userState);
   // il blocco di testo ne diventa proprietario
   struct NbmMarkData final : QTextBlockUserData
@@ -1375,7 +1376,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
-  if (ap_pos > 0 && message.mid (ap_pos).trimmed () == QLatin1String ("(L)"))
+  if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")))
     {
       static QRegularExpression const apBeforeLate {R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9*]?#?)\s$)"};
       auto const apStart = message.left (ap_pos).lastIndexOf (apBeforeLate);
@@ -1390,6 +1391,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         {
           if (tag.startsWith ('?')) extra += QStringLiteral ("? ");
           if (tag.endsWith (QLatin1String ("(L)"))) extra += QStringLiteral ("(L) ");   // 6/12: la tardiva resta segnata
+          if (tag.endsWith (QLatin1String ("(N)"))) extra += QStringLiteral ("(N) ");   // voce 210: secondo motore FSK441
         }
       message = message.left (ap_pos).trimmed ();
     }
