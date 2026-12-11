@@ -9318,6 +9318,15 @@ bool MainWindow::nbmTxTooLate (double fTR) const
     && fTR * m_TRperiod > nbmTxLateLimitS ();
 }
 
+// IC8TEM-Claude (11/12, voce 180 = T1 #19, piano T1 secondo giro): nel blocco «una volta al secondo» di guiUpdate la
+// barra del periodo, lo stato TX e il watchdog ricevevano setStyleSheet a ogni secondo anche con lo stesso stile.
+// Qt non controlla se lo stile e' uguale: rifa' ogni volta il calcolo dello stile del widget e lo ridisegna.
+// Ora lo stile si cambia solo quando cambia davvero (come gia' fanno l'orologio e il riquadro TX).
+static void nbmSetStyleSheet (QWidget & w, QString const& css)
+{
+  if (w.styleSheet () != css) w.setStyleSheet (css);
+}
+
 void MainWindow::guiUpdate()
 {
   if (jttyDrainInProgress()) return;
@@ -10264,13 +10273,13 @@ void MainWindow::guiUpdate()
           watchdog_label.setText (" HWD:2m ");
         }
         if(tHound >= 240 and tHound < 300) {
-          watchdog_label.setStyleSheet ("QLabel{color: #000000; background-color: #ffff00}");
+          nbmSetStyleSheet (watchdog_label, "QLabel{color: #000000; background-color: #ffff00}");
           watchdog_label.setText (" HWD:1m ");
         }
         if(tHound >= 300) {
           auto_tx_mode(false);
           statusUpdate ();
-          watchdog_label.setStyleSheet ("QLabel{color: #ffffff; background-color: #ff0000}");
+          nbmSetStyleSheet (watchdog_label, "QLabel{color: #ffffff; background-color: #ff0000}");
           watchdog_label.setText (" HWD:0m ");
         }
       }
@@ -10281,43 +10290,43 @@ void MainWindow::guiUpdate()
     if(m_config.progressBar_red()) {
       if(m_transmitting) {
         if (m_useDarkStyle) {
-          progressBar.setStyleSheet(QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #ff0000;}"));
+          nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #ff0000;}"));
           progressBar.setFormat ("%v/%m");
           } else {
 #ifdef WIN32
             if(m_TRperiod > 99) {
-              progressBar.setStyleSheet(QString("QProgressBar {color: #000000; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}"));
               progressBar.setFormat ("%v/%m ");
             } else {
-              progressBar.setStyleSheet(QString("QProgressBar {color: #000000; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}"));
               progressBar.setFormat ("%v/%m  ");
             }
 #else
-            progressBar.setStyleSheet(QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}"));
+            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}"));
             progressBar.setFormat ("%v/%m");
 #endif
           }
       } else {
 #ifdef __APPLE__
         if (m_useDarkStyle) {
-          progressBar.setStyleSheet(QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #1464A0;}"));   // for macOS
+          nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #1464A0;}"));   // for macOS
         } else {
-          progressBar.setStyleSheet(QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #96C9F6;}"));   // for macOS
+          nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #96C9F6;}"));   // for macOS
         }
 #else
-        progressBar.setStyleSheet("");
+        nbmSetStyleSheet (progressBar, "");
 #endif
         progressBar.setFormat ("%v/%m");
       }
     } else {
 #ifdef __APPLE__
       if (m_useDarkStyle) {
-        progressBar.setStyleSheet(QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #1464A0;}"));   // for macOS
+        nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #1464A0;}"));   // for macOS
       } else {
-        progressBar.setStyleSheet(QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #96C9F6;}"));   // for macOS
+        nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #96C9F6;}"));   // for macOS
       }
 #else
-      progressBar.setStyleSheet("");
+      nbmSetStyleSheet (progressBar, "");
 #endif
       progressBar.setFormat ("%v/%m");
     }
@@ -10354,11 +10363,11 @@ void MainWindow::guiUpdate()
       m_nsendingsh=0;
       if(s[4]==64) m_nsendingsh=1;
       if(m_nsendingsh==1 or m_currentMessageType==7) {
-        tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #66ffff}");
+        nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #66ffff}");
       } else if(m_nsendingsh==-1 or m_currentMessageType==6) {
-        tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #ffccff}");
+        nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #ffccff}");
       } else {
-        tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #ffff33}");
+        nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #ffff33}");
       }
       if(m_tune) {
         tx_status_label.setText("Tx: TUNE");
@@ -10385,7 +10394,7 @@ void MainWindow::guiUpdate()
       update_generated_message_error ();
     } else if(m_monitoring) {
       if (!m_tx_watchdog && m_config.radio_mode_ready ()) {
-        tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #00ff00}");
+        nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #00ff00}");
         auto t = tr ("Receiving");
         // switching tx_status_label text and color when filters are enabled
         if (((SpecOp::NONE==m_specOp or SpecOp::HOUND==m_specOp) && !m_config.filters_for_Wait_and_Pounce_only() &&
@@ -10399,34 +10408,34 @@ void MainWindow::guiUpdate()
           tx_status_label.setMinimumSize (QSize  {120, 18});
           if (ui->cbBypass->isChecked()) {
             if (ui->cbCQonly->isChecked()) {
-              tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ffff}");
+              nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #00ffff}");
               t = tr (" Receiving, Filters On ");
             } else {
-              tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ff00}");
+              nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #00ff00}");
               t = tr (" Receiving, Filters bypassed ");
             }
           } else {
-            tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ffff}");
+            nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #00ffff}");
             t = tr (" Receiving, Filters On ");
           }
         } else {
           tx_status_label.setMinimumSize (QSize  {100, 18});
-          tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ff00}");
+          nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #00ff00}");
         }
         if(m_mode=="MSK144") {
           int npct=int(100.0*m_fCPUmskrtd/0.298667);
-          if(npct>90) tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #ff0000}");
+          if(npct>90) nbmSetStyleSheet (tx_status_label, "QLabel{color: #000000; background-color: #ff0000}");
           t += QString {"   %1%"}.arg (npct, 2);
         }
         tx_status_label.setText (t);
       }
       transmitDisplay(false);
     } else if (!m_diskData && !m_tx_watchdog && m_config.radio_mode_ready ()) {
-      tx_status_label.setStyleSheet("");
+      nbmSetStyleSheet (tx_status_label, "");
       tx_status_label.setText(m_mode == "JTTY" ? tr("Stopped") : QString{});
     }
     if (m_tx_inhibited && !m_tx_watchdog && !m_generated_message_error) {
-      tx_status_label.setStyleSheet (
+      nbmSetStyleSheet (tx_status_label, 
         "QLabel{color: #ffffff; background-color: #cc0000; font-weight: bold}");
       tx_status_label.setText (tr ("TX inhibited"));
     }
