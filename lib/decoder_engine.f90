@@ -123,6 +123,7 @@ module decoder_engine
      integer(c_int) :: tolerance_hz=0,depth=0,submode=0,min_sync=0,passes=0,trials=0,aggressiveness=0
      integer(c_int) :: single_decode=0,vhf=0,averaging=0,auto_clear=0,deep_search=0,ap_enabled=0
      character(c_char) :: mycall(12)=' ',hiscall(12)=' ',hisgrid(6)=' '
+     integer(c_int) :: max_decodes=0   ! IC8TEM-Claude (11/12, voce MSHV 233): 0 = nessun limite, altrimenti 4/8/16/32
   end type
   type, bind(C) :: engine_jt65_call
      character(c_char) :: call(12),grid(4)
@@ -835,6 +836,8 @@ contains
          any([options%single_decode,options%vhf,options%averaging,options%auto_clear, &
          options%deep_search,options%ap_enabled]>1)) then
        problem=option_problem('flags','0 or 1')
+    else if(all(options%max_decodes/=[0,4,8,16,32])) then
+       problem=option_problem('max_decodes','0, 4, 8, 16 or 32')
     endif
   end function
 
@@ -878,6 +881,7 @@ contains
     kernel_options%auto_clear=options%auto_clear/=0
     kernel_options%deep_search=options%deep_search/=0
     kernel_options%ap=options%ap_enabled/=0
+    kernel_options%max_decodes=options%max_decodes   ! voce MSHV 233
     kernel_options%mycall=transfer(options%mycall,kernel_options%mycall)
     kernel_options%hiscall=transfer(options%hiscall,kernel_options%hiscall)
     kernel_options%hisgrid=transfer(options%hisgrid,kernel_options%hisgrid)
@@ -1595,6 +1599,10 @@ contains
        request%jt65%aggressiveness=params%naggressive
        request%jt65%single_decode=merge(1,0,iand(params%nexp_decode,32)/=0)
        request%jt65%vhf=merge(1,0,iand(params%nexp_decode,64)/=0)
+! IC8TEM-Claude (11/12, voce MSHV 233): bit 16-18 di nexp_decode = codice 1..4 -> 4/8/16/32 decodifiche al massimo
+       request%jt65%max_decodes=0
+       if(iand(ishft(params%nexp_decode,-16),7)>=1 .and. iand(ishft(params%nexp_decode,-16),7)<=4) &
+            request%jt65%max_decodes=2**(iand(ishft(params%nexp_decode,-16),7)+1)
        request%jt65%averaging=merge(1,0,iand(params%ndepth,16)/=0)
        request%jt65%auto_clear=merge(1,0,iand(params%ndepth,128)/=0)
        request%jt65%deep_search=merge(1,0,iand(params%ndepth,32)/=0)

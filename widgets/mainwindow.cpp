@@ -2591,6 +2591,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
     nbmSbitxSetup ();   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH (dopo il riordino dei menu)
+    nbmMshvSetSetup ();   // IC8TEM-Claude (11/12, voci 220-234): impostazioni prese da MSHV (dopo il riordino dei menu)
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
@@ -3980,6 +3981,9 @@ void MainWindow::fastSink(qint64 frames)
   if (m_nbmPing && m_mode == "MSK144")
     {
       m_nbmPing->feed (dec_data.d2, k, QString::asprintf ("%06d", nutc0), m_TRperiod);
+      // IC8TEM-Claude (11/12, voce 222): periodo in TX. Solo dopo 1 s di periodo: m_transmitting si spegne 100-200 ms dopo
+      // il confine e il primo blocco del periodo RX dopo risultava «in TX» (revisione)
+      if ((m_transmitting || m_tune) && k > 12000) nbmMsNoDecodeNote (nutc0, true);
       if (line[0] != 0) m_nbmPing->addDecodeLine (QString::fromLatin1 (line));
     }
 
@@ -4129,6 +4133,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       bool ok = false;
       int const hms = message.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
       if (ok && !nbmRxPeriodOk (hms, false, "righe dei decoder", true)) return;
+    }
+  // IC8TEM-Claude (11/12, voce 222): il periodo ha una riga. Contano anche quelle che passano come secondo canale (motore
+  // N di FSK441, revisione): al massimo una riga «nessuna decodifica» in meno, mai una falsa
+  if (m_mode == "MSK144")
+    {
+      bool ok = false;
+      int const hms = message.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
+      if (ok) nbmMsNoDecodeNote (hms, false);
     }
   // doppia passata MSK144: invece di mostrare subito, si bufferizza il periodo e si fondono le righe
   // W/M a tolleranza (una riga per ping, marcatore (W)/(M)/(WM)). Il flush rientra qui con
@@ -7114,6 +7126,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   // IC8TEM-Claude (10/12, voce 117): prova SuperFox in FT8 normale (bit 25, lib/nbm_sfprobe.f90), solo nell'ultima
   // decodifica del periodo: con l'FT8 MTD il periodo finisce a nzhsym 48, 49 o 50 (Inizio decodifica), non sempre a 50
   if(nbmSuperFoxProbeWanted () && dec_data.params.nzhsym == m_hsymStop) dec_data.params.nexp_decode |= (1 << 25);
+  // IC8TEM-Claude (11/12, voce MSHV 233): JT65, massimo di decodifiche per periodo (bit 16-18; Decodifica › JT65)
+  if(m_mode == "JT65") dec_data.params.nexp_decode |= nbmJt65CapBits ();
   dec_data.params.max_drift=ui->sbMaxDrift->value();
   QString hisGrid;
   hisGrid=ui->dxGridEntry->text ();
@@ -11456,9 +11470,11 @@ void MainWindow::doubleClickOnCall2(QString const& line, QString const& word,
 {
   Q_UNUSED (word);
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): nuovo doppio clic, le ripetizioni ripartono da capo
+  auto const dxBefore = ui->dxCallEntry->text ();   // IC8TEM-Claude (11/12, voce 229): avviso solo se il DX cambia
   handleDecodeSelection(line, modifiers,
                         DecodedMessageReaction::SelectionOrigin::ManualLeftPane,
                         clicked_token);
+  nbmDupeWarn (dxBefore);
 }
 
 void MainWindow::doubleClickOnCall(QString const& line, QString const& word,
@@ -11467,9 +11483,11 @@ void MainWindow::doubleClickOnCall(QString const& line, QString const& word,
 {
   Q_UNUSED (word);
   nbmRepeatReset ();
+  auto const dxBefore = ui->dxCallEntry->text ();   // IC8TEM-Claude (11/12, voce 229): avviso solo se il DX cambia
   handleDecodeSelection(line, modifiers,
                         DecodedMessageReaction::SelectionOrigin::ManualRightPane,
                         clicked_token);
+  nbmDupeWarn (dxBefore);
 }
 
 void MainWindow::handleDecodeSelection(
@@ -11739,6 +11757,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.sentReport = m_bSentReport;
   snapshot.shortMessages = m_bShMsgs;
   snapshot.sendRr73 = send_rr73_for_tx4 ();
+  snapshot.skip73AfterRr73 = nbmSkip73AfterRr73 ();   // IC8TEM-Claude (11/12, voce 225)
   snapshot.transmitting = m_transmitting;
   snapshot.tuning = m_tune;
   snapshot.transmittingSignoff = m_transmitting
@@ -14705,6 +14724,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   if (swr_label.styleSheet () != style) swr_label.setStyleSheet (style);
   swr_label.setText (swr ? tr ("SWR: %1").arg (swr / 100., 0, 'f', swr < 1000 ? 2 : 1)
                         : QString {});
+  nbmPowerWarnFeed (s);   // IC8TEM-Claude (11/12, voce 224): avvisi ALC e potenza
 }
 
 bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fresh)

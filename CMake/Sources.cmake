@@ -335,6 +335,8 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_sbitx.cpp
+  widgets/mainwindow_mshvset.cpp
+  widgets/NbmCrashReport.cpp
   widgets/mainwindow_txswitch.cpp
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp

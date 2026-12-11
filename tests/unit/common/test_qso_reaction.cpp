@@ -345,6 +345,79 @@ private slots:
     QVERIFY(effectIndex(plan, static_cast<Effect::Kind>(expectedEffect)) >= 0);
   }
 
+  // IC8TEM-Claude (11/12, voce 225): «Invia 73 dopo RR73» spento: all'RR73 dopo il mio R+rapporto si registra, l'auto TX
+  // si spegne e si torna a Tx6 senza il 73; acceso (di serie) resta il 73 di sempre
+  void skip73AfterRr73_data()
+  {
+    QTest::addColumn<bool>("skip");
+    QTest::addColumn<bool>("loggingEnabled");
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<int>("expectedTx");
+    QTest::addColumn<bool>("transmitting");
+    QTest::newRow("usual-73") << false << true << "K1ABC W1AW RR73" << 5 << false;
+    QTest::newRow("skip-log") << true << true << "K1ABC W1AW RR73" << 6 << false;
+    QTest::newRow("skip-nolog") << true << false << "K1ABC W1AW RR73" << 6 << false;
+    QTest::newRow("skip-rrr-unchanged") << true << true << "K1ABC W1AW RRR" << 5 << false;
+    QTest::newRow("skip-in-tx-stops") << true << true << "K1ABC W1AW RR73" << 6 << true;
+    QTest::newRow("usual-in-tx") << false << true << "K1ABC W1AW RR73" << 5 << true;
+  }
+
+  void skip73AfterRr73()
+  {
+    QFETCH(bool, skip);
+    QFETCH(bool, loggingEnabled);
+    QFETCH(QString, payload);
+    QFETCH(int, expectedTx);
+    QFETCH(bool, transmitting);
+    auto snapshot = baseSnapshot();
+    snapshot.transmitting = transmitting;
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.loggingEnabled = loggingEnabled;
+    snapshot.skip73AfterRr73 = skip;
+    auto const plan = DecodedMessageReaction::planProcessMessage(decode(payload), snapshot);
+    auto const state = finalState(plan, snapshot);
+    QCOMPARE(state.txMessage, expectedTx);
+    QCOMPARE(state.progress, QsoProgress::Signoff);
+    bool const skipped = expectedTx == 6;
+    QCOMPARE(effectIndex(plan, Effect::Kind::RequestLogQso) >= 0, skipped && loggingEnabled);
+    // Abilita TX spento (anche con Auto Seq spento) e TX in aria fermata solo nel caso skip
+    int const off = effectIndex(plan, Effect::Kind::SetAutoEnabled);
+    QCOMPARE(off >= 0 && !plan.effects.at(off).boolValue, skipped);
+    QCOMPARE(effectIndex(plan, Effect::Kind::StopTx) >= 0, skipped && transmitting);
+  }
+
+  // IC8TEM-Claude (11/12, voce MSHV 232, «riconosci il periodo» di MSHV): il doppio clic su una riga dei modi MS (anche
+  // FSK441/JTMS/ISCAT/JT6M, che entrano in Attivita' di banda sotto MSK144) sceglie 1st/2nd dall'ora della riga
+  void msPeriodFromDoubleClick_data()
+  {
+    QTest::addColumn<int>("hms");
+    QTest::addColumn<double>("period");
+    QTest::addColumn<bool>("txFirst");
+    QTest::newRow("15s-second") << 120015 << 15.0 << true;
+    QTest::newRow("15s-first") << 120030 << 15.0 << false;
+    QTest::newRow("30s-second") << 120030 << 30.0 << true;
+    QTest::newRow("30s-first") << 120100 << 30.0 << false;
+  }
+
+  void msPeriodFromDoubleClick()
+  {
+    QFETCH(int, hms);
+    QFETCH(double, period);
+    QFETCH(bool, txFirst);
+    auto snapshot = baseSnapshot();
+    snapshot.mode = "MSK144";
+    snapshot.trPeriod = period;
+    snapshot.dxCall.clear();
+    snapshot.hisCall.clear();
+    snapshot.doubleClicked = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualRightPane;
+    DecodedText const line {QString::asprintf("%06d%4d%5.1f%5d &  ", hms, 3, 4.2, 12) + "CQ W1AW FN31"};
+    auto const plan = DecodedMessageReaction::planProcessMessage(line, snapshot);
+    int const i = effectIndex(plan, Effect::Kind::SetTxFirst);
+    QVERIFY(i >= 0);
+    QCOMPARE(plan.effects.at(i).boolValue, txFirst);
+  }
+
   void sharedTailRequestsRestartQuickCallAndRegeneration()
   {
     auto snapshot = baseSnapshot();

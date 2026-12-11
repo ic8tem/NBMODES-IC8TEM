@@ -3,12 +3,14 @@
 #include "lib/nbm_pingfeatures.hpp"
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
 #include "NbmNetLearn.hpp"
+#include "NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 220)
 
 #include <algorithm>
 #include <cmath>
 #include <complex>
 #include <vector>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDataStream>
 #include <QDir>
 #include <QFile>
@@ -76,14 +78,28 @@ namespace nbm
         }
     }
 
-    QRgb colour (float v)   // 0 = rumore (blu del bozzetto), 1 = segnale forte (giallo)
+    // IC8TEM-Claude (11/12, voce MSHV 234, come le tavolozze di MSHV): 0 = blu del bozzetto (di serie), 1 = grigi (dal nero al
+    // bianco), 2 = classica (nero, blu, verde, giallo, rosso). Solo il disegno: la decodifica non cambia
+    QRgb colour (float v, int palette = 0)   // 0 = rumore, 1 = segnale forte
     {
       v = std::max (0.f, std::min (1.f, v));
-      QColor const a {0x22, 0x34, 0xa8}, b {0x5c, 0xb8, 0x7a}, c {0xf6, 0xe0, 0x5a};
       auto mix = [] (QColor const& x, QColor const& y, float t) {
           return qRgb (int (x.red () + (y.red () - x.red ()) * t), int (x.green () + (y.green () - x.green ()) * t),
                        int (x.blue () + (y.blue () - x.blue ()) * t));
         };
+      if (palette == 1)
+        {
+          int const g = int (v * 255.f + 0.5f);
+          return qRgb (g, g, g);
+        }
+      if (palette == 2)
+        {
+          static QColor const k[] {{0x00, 0x00, 0x00}, {0x10, 0x30, 0xc0}, {0x10, 0xb0, 0x40}, {0xf0, 0xe0, 0x20}, {0xf0, 0x30, 0x20}};
+          float const s = v * 4.f;
+          int const i = std::min (3, int (s));
+          return mix (k[i], k[i + 1], s - i);
+        }
+      QColor const a {0x22, 0x34, 0xa8}, b {0x5c, 0xb8, 0x7a}, c {0xf6, 0xe0, 0x5a};   // blu del bozzetto, verde, giallo
       return v < 0.5f ? mix (a, b, v * 2) : mix (b, c, (v - 0.5f) * 2);
     }
 
@@ -207,7 +223,7 @@ namespace nbm
             p.drawText (QRect {x - 20, 0, 40, axisH - 5}, Qt::AlignCenter, QString::number (t, 'g', 3));
         }
       QRect const wf {left, wfTop, right - left, wfH};
-      p.fillRect (wf, QColor {0x22, 0x34, 0xa8});
+      p.fillRect (wf, QColor::fromRgb (colour (0.f, owner_->palette_)));   // voce MSHV 234: fondo della tavolozza scelta
       if (per.columns > 0 && !per.waterfall.isNull ())
         {
           int const c0 = std::max (0, int (a * 100)), c1 = std::min (per.columns, int (b * 100));
@@ -288,6 +304,24 @@ namespace nbm
               p.fillPath (fill, QColor {0x1e, 0x3a, 0x8a, 200});
               p.setPen (QPen {Qt::white, 1.2});
               p.drawPath (path);
+            }
+        }
+      // IC8TEM-Claude (11/12, voce MSHV 234, come il marcatore RX di MSHV): riga orizzontale verde della frequenza Rx (centro
+      // della finestra F Tol) dentro la banda mostrata; si spegne col pulsante «Rx» della colonna a destra. Revisione: niente
+      // riga Tx (nei modi MS veloci la TX e' fissa a 1000 Hz, la riga copriva la Rx senza dire nulla); stessa scala delle
+      // righe della cascata (lo..hi bin, tagliata a 6000 Hz)
+      if (owner_->rxTxLines_ && wfH > 4 && owner_->rxHz_ >= 0)
+        {
+          double const binHz = 12000.0 / PingDisplay::kFft;
+          int const lo = std::max (0, std::min (PingDisplay::kBinsAll - 1, int (owner_->startHz_ / binHz)));
+          int const hi = std::max (lo + 1, std::min (PingDisplay::kBinsAll, int (std::ceil ((owner_->startHz_ + owner_->bandHz_) / binHz))));
+          double const top = hi * binHz, bottom = lo * binHz;
+          int const hz = owner_->rxHz_;
+          if (hz >= bottom && hz <= top)
+            {
+              p.setPen (QPen {QColor {0x3c, 0xd0, 0x6e}, 1, Qt::DashLine});
+              int const y = int (wfTop + (top - hz) / (top - bottom) * wfH + 0.5);
+              p.drawLine (left, y, right, y);
             }
         }
       // decodifiche: linee rosse tratteggiate e "Dec N"
@@ -605,6 +639,39 @@ namespace nbm
             QSettings {}.setValue ("NBM/PingDisplay/SecondDisplay", bD2_->isChecked ());
             applyPanels ();
           });
+      // IC8TEM-Claude (11/12, voce MSHV 234, come «Palette» e i marcatori RX/TX di MSHV): tavolozza del display e righe della
+      // frequenza Rx/Tx (solo disegno)
+      palette_ = qBound (0, st.value ("NBM/PingDisplay/Palette", 0).toInt (), 2);
+      rxTxLines_ = st.value ("NBM/PingDisplay/RxTxLines", true).toBool ();
+      {
+        auto * pal = new QComboBox {side_};
+        pal->setObjectName ("nbmPingPalette");
+        pal->addItems ({tr ("Blue"), tr ("Grey"), tr ("Classic")});
+        pal->setCurrentIndex (palette_);
+        pal->setToolTip (tr ("Colours of the meteor scatter display (drawing only, decoding does not change)"));
+        connect (pal, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {
+            palette_ = qBound (0, i, 2);
+            QSettings {}.setValue ("NBM/PingDisplay/Palette", palette_);
+            rebuildImage (current_);
+            rebuildImage (previous_);
+            full_->update ();
+            prev_->update ();
+            if (zoom_) zoom_->update ();
+          });
+        sv->addWidget (pal);
+        auto * lines = new QPushButton {tr ("Rx"), side_};
+        lines->setObjectName ("nbmPingSideBtn");
+        lines->setCheckable (true);
+        lines->setChecked (rxTxLines_);
+        lines->setToolTip (tr ("Green line of the Rx audio frequency (centre of the F Tol window) on the display"));
+        connect (lines, &QPushButton::toggled, this, [this] (bool on) {
+            rxTxLines_ = on;
+            QSettings {}.setValue ("NBM/PingDisplay/RxTxLines", on);
+            full_->update ();
+            prev_->update ();
+          });
+        sv->addWidget (lines);
+      }
       side_->setStyleSheet (QStringLiteral ("QPushButton#nbmPingSideBtn {padding: 2px 4px;}"
                                             "QPushButton#nbmPingSideBtn:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
       side_->hide ();
@@ -792,6 +859,33 @@ namespace nbm
         connect (fskNoClicks_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT fskNoClicksChanged (on);});
       }
       h->addWidget (fskBox_);
+      // IC8TEM-Claude (11/12, voce 220, «S Limit» di MSHV): soglia del ping per JTMS, ISCAT («Sync») e JT6M. In FSK441 c'e'
+      // gia' «Soglia» qui sopra; in MSK144 MSHV non la usa
+      sLimitBox_ = new QWidget {status_};
+      {
+        auto * sh = new QHBoxLayout {sLimitBox_};
+        sh->setContentsMargins (0, 0, 0, 0);
+        sh->setSpacing (4);
+        sLimitLab_ = new QLabel {sLimitBox_};
+        sLimitLab_->setObjectName ("nbmMuted");
+        sLimitSpin_ = new QSpinBox {sLimitBox_};
+        sLimitSpin_->setObjectName ("nbmMsSLimit");
+        sLimitSpin_->setSuffix (QStringLiteral (" dB"));
+        auto const tip = tr ("Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). "
+                             "Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. "
+                             "Saved separately for JTMS, ISCAT and JT6M");
+        sLimitSpin_->setToolTip (tip);
+        sLimitLab_->setToolTip (tip);
+        sh->addWidget (sLimitLab_);
+        sh->addWidget (sLimitSpin_);
+        connect (sLimitSpin_, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int db) {
+            auto const key = nbm::mshvset::sLimitKey (msMode_);
+            if (key.isEmpty ()) return;
+            QSettings {}.setValue (key, db);
+            Q_EMIT sLimitChanged (msMode_, db);
+          });
+      }
+      h->addWidget (sLimitBox_);
       updateFskBox ();
       // IC8TEM-Claude (11/12, voce 160, IC8TEM: «in JT6M mi serve solo JT6M. in FSK441 mi metti opzionale con tickbox
       // sulla GUI il decoder MSK144», «anche per JTMS ISCAT»): con il display MS in un modo di MSHV la radio resta in
@@ -958,6 +1052,17 @@ namespace nbm
     fskEngineN_->setChecked (on);
   }
 
+  // IC8TEM-Claude (11/12, voce MSHV 234): si ridisegna solo se cambia (la finestra principale lo chiama a ogni giro)
+  void PingDisplay::setRxTxHz (int rxHz, int txHz)
+  {
+    if (rxHz == rxHz_ && txHz == txHz_) return;
+    rxHz_ = rxHz;
+    txHz_ = txHz;
+    if (full_) full_->update ();
+    if (prev_) prev_->update ();
+    if (zoom_) zoom_->update ();
+  }
+
   void PingDisplay::setSked (bool on, int minutes, int minutesLeft)
   {
     if (!skedBtn_ || !skedMin_) return;
@@ -1004,6 +1109,19 @@ namespace nbm
     if (fskBox_) fskBox_->setVisible (msMode_ == "FSK441" || msMode_ == "FSK315");
     if (fskEngineN_) fskEngineN_->setVisible (msMode_ == "FSK441");   // voce 210: il motore N e' solo FSK441
     if (fskNoClicks_) fskNoClicks_->setVisible (msMode_ == "FSK441");   // voce 210: lo scarto impulsi e' solo FSK441
+    // voce 220: «S Limit» del modo, coi limiti e il valore salvato di quel modo
+    if (sLimitBox_ && sLimitSpin_ && sLimitLab_)
+      {
+        auto const s = nbm::mshvset::sLimitSpec (msMode_);
+        sLimitBox_->setVisible (s.valid);
+        if (s.valid)
+          {
+            QSignalBlocker b {sLimitSpin_};
+            sLimitLab_->setText (s.sync ? tr ("Sync") : tr ("S Limit"));
+            sLimitSpin_->setRange (s.min, s.max);
+            sLimitSpin_->setValue (nbm::mshvset::clampSLimit (msMode_, QSettings {}.value (nbm::mshvset::sLimitKey (msMode_), s.def).toInt ()));
+          }
+      }
   }
 
   void PingDisplay::setMode (QString const& mode)
@@ -1148,7 +1266,7 @@ namespace nbm
     if (p.waterfall.isNull ())
       {
         p.waterfall = QImage {total, kBinsAll, QImage::Format_RGB32};
-        p.waterfall.fill (colour (0.f));
+        p.waterfall.fill (colour (0.f, palette_));
         p.power.fill (-200.f, total);
         p.rel.fill (-100.f, total * kBinsAll);
       }
@@ -1195,7 +1313,7 @@ namespace nbm
   {
     float const offset = 3.f - (tone_ - 50) * 0.3f;
     float const scale = 22.f * std::pow (2.f, (50 - contrast_) / 25.f);
-    return colour ((rel - offset) / scale);
+    return colour ((rel - offset) / scale, palette_);
   }
 
   void PingDisplay::rebuildImage (PingPeriod & p) const
@@ -1205,6 +1323,9 @@ namespace nbm
       {
         auto * line = reinterpret_cast<QRgb *> (p.waterfall.scanLine (kBinsAll - 1 - b));
         for (int c = 0; c < p.columns; ++c) line[c] = mapColour (p.rel[c * kBinsAll + b]);
+        // voce MSHV 234 (revisione): le colonne non ancora arrivate prendono il fondo della tavolozza scelta
+        QRgb const bg = colour (0.f, palette_);
+        for (int c = p.columns; c < p.waterfall.width (); ++c) line[c] = bg;
       }
   }
 

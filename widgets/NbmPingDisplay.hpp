@@ -101,6 +101,11 @@ namespace nbm
     void setSked (bool on, int minutes, int minutesLeft);
     Q_SIGNAL void skedChanged (bool on, int minutes);
     Q_SIGNAL void fskNoClicksChanged (bool on);   // voce 210: scarto degli impulsi
+    // IC8TEM-Claude (11/12, voce 220): «S Limit» di MSHV per JTMS, ISCAT e JT6M (nella riga del modo, salvato per modo in
+    // NBM/MsSLimit/<modo>); la finestra principale lo passa al motore di MSHV
+    Q_SIGNAL void sLimitChanged (QString const& mode, int db);
+    // IC8TEM-Claude (11/12, voce MSHV 234): frequenze Rx e Tx (Hz audio) per le righe sul display; -1 = non mostrare
+    void setRxTxHz (int rxHz, int txHz);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
     void setAuto (bool on);
@@ -217,6 +222,12 @@ namespace nbm
     QPushButton * skedBtn_ {nullptr};   // voce 178
     QSpinBox * skedMin_ {nullptr};
     void updateFskBox ();
+    QWidget * sLimitBox_ {nullptr};   // voce 220
+    QLabel * sLimitLab_ {nullptr};
+    QSpinBox * sLimitSpin_ {nullptr};
+    int palette_ {0};                 // voce MSHV 234: 0 blu (di serie), 1 grigi, 2 classica
+    bool rxTxLines_ {true};           // voce MSHV 234: righe della frequenza Rx (verde) e Tx (rossa)
+    int rxHz_ {-1}, txHz_ {-1};
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};
     int tone_ {50};

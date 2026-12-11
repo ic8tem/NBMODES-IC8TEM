@@ -19792,6 +19792,34 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>blocked: band rotation listening (RX only)</source>
         <translation>bloccata: ascolto a rotazione di banda (solo RX)</translation>
     </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Preimpostazioni Q65 per uso</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, sottomodo %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. La frequenza della radio non cambia.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, decodifica dopo il ritardo EME</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Preimpostazione Q65: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · la media richiede «Abilita le funzioni VHF e sottomodalità» in Impostazioni &gt; Generale</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Preimpostazione Q65 non applicata: modo bloccato o in trasmissione</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 per aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -20332,6 +20360,136 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Trasponder invertente: la salita va trasmessa in LSB (Impostazioni › Radio › Modo su «Nessuno» e VFO di TX in LSB/LSB-D sulla radio), altrimenti i toni FT8 arrivano capovolti.</translation>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: massimo di decodifiche per periodo</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>Il JT65 si ferma dopo questo numero di decodifiche in un periodo (come «Max decoded signals» di MSHV): sui PC lenti il decoder finisce in tempo. Tutte = nessun limite</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: riga per i periodi senza decodifiche</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>In Attività di banda una riga tratteggiata «nessuna decodifica» segna ogni periodo di ricezione senza decodifiche (come MSHV). Non nei periodi di TX né in quelli esclusi dalla ricezione</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Avvisa se chiami una stazione già collegata (banda e modo)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Dopo il doppio clic su una decodifica, la barra di stato dice se il nominativo è già nel log su questa banda e modo. Solo un avviso: la chiamata va avanti come sempre</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Copia giornaliera del log (ultimi 14 giorni)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Ogni giorno, e poi ogni ora, il log ADIF e wsjtx.log si copiano nella cartella log-copies (una cartella per giorno, si tengono le ultime 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Apri la cartella delle copie del log</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Apri la cartella dei rapporti di crash</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Esporta le impostazioni di NBMODES in un file…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Scrive tutte le impostazioni in un file .ini, senza password e chiavi dei servizi</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importa le impostazioni di NBMODES da un file…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Legge un file fatto con «Esporta le impostazioni di NBMODES»: i valori valgono dal prossimo avvio</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Avvisa se l&apos;ALC resta sopra metà scala</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>In TX, se l&apos;ALC della radio resta sopra il 50% per 3 secondi la barra di stato avvisa una volta per trasmissione: abbassa Vol TX (nei modi digitali l&apos;ALC non deve lavorare). Servono potenza e ROS dal CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Avvisa se la potenza scende sotto la metà</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>In TX, se la potenza letta dalla radio resta sotto la metà di quella della trasmissione precedente su questa banda per 3 secondi, la barra di stato avvisa una volta: controlla antenna, amplificatore e cavi</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Invia 73 dopo RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Acceso (come sempre): dopo il mio R+rapporto e l&apos;RR73 del DX si manda un 73. Spento (come MSHV): il QSO si registra all&apos;RR73 e la trasmissione si ferma senza il 73. FT8, FT4, FT2 e Q65; non con le attività speciali o il Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>L&apos;ultima volta NBMODES si è chiuso per un crash: rapporto salvato (File › Log › Apri la cartella dei rapporti di crash)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>nessuna decodifica</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Esporta le impostazioni di NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Impostazioni (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Impossibile scrivere %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Impostazioni esportate: %1 valori (password e chiavi lasciate fuori)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importa le impostazioni di NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>Nessuna impostazione trovata in %1</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 valori saranno applicati al prossimo avvio di NBMODES (password, posizioni delle finestre, altre configurazioni, cartelle, porte della radio, schede audio, nominativo e locatore restano come sono). Continuare?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Chiudi e riapri NBMODES per applicare le impostazioni.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC al %1%: abbassa Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Potenza %1 W, sotto la metà della trasmissione prima (%2 W): controlla antenna e cavi</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 è già nel log su %2 %3</translation>
     </message>
 </context>
 <context>
@@ -29869,6 +30027,42 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <source>RX excluded</source>
         <translation>RX escluso</translation>
     </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blu</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Grigi</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Classica</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Colori del display meteor scatter (solo il disegno, la decodifica non cambia)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Riga verde della frequenza audio Rx (centro della finestra F Tol) sul display</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Forza minima del ping per decodificare in questo modo («S Limit» di MSHV; ISCAT: «Sync»). Abbassala per i ping deboli (più decodifiche e più righe false), alzala se il rumore dà troppe righe. Salvata a parte per JTMS, ISCAT e JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
+    </message>
 </context>
 <context>
     <name>nbm::Qo100Page</name>
@@ -32737,37 +32931,6 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
         <translation>F Tol %1 Hz è larga per questo PC: la decodifica dura di più, di solito bastano 100-200 Hz</translation>
-    </message>
-</context>
-<context>
-    <name>MainWindow</name>
-    <message>
-        <source>Q65 presets by use</source>
-        <translation>Preimpostazioni Q65 per uso</translation>
-    </message>
-    <message>
-        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
-        <translation>Q65 %1 s, sottomodo %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. La frequenza della radio non cambia.</translation>
-    </message>
-    <message>
-        <source>, Decode after EME delay</source>
-        <translation>, decodifica dopo il ritardo EME</translation>
-    </message>
-    <message>
-        <source>Q65 preset: %1</source>
-        <translation>Preimpostazione Q65: %1</translation>
-    </message>
-    <message>
-        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
-        <translation> · la media richiede «Abilita le funzioni VHF e sottomodalità» in Impostazioni &gt; Generale</translation>
-    </message>
-    <message>
-        <source>Q65 preset not applied: mode locked or transmitting</source>
-        <translation>Preimpostazione Q65 non applicata: modo bloccato o in trasmissione</translation>
-    </message>
-    <message>
-        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
-        <translation>Q65 per aircraft scatter (15B, Max Drift 50)</translation>
     </message>
 </context>
 </TS>

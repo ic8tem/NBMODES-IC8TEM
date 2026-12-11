@@ -11,6 +11,7 @@ module jt65_decode
     integer :: submode=0,min_sync=0,passes=2,trials=1000,aggressiveness=0,effort=1,qso_progress=0
     logical :: repeat=.false.,single_decode=.false.,vhf=.false.,average=.false.
     logical :: auto_clear=.false.,deep_search=.false.,ap=.false.
+    integer :: max_decodes=0   ! IC8TEM-Claude (11/12, voce MSHV 233): 0 = nessun limite, altrimenti 4/8/16/32
     character(len=12) :: mycall='',hiscall=''
     character(len=6) :: hisgrid=''
   end type
@@ -142,7 +143,7 @@ contains
     integer, intent(in) :: sample_count
     type(jt65_options), intent(in) :: options
     integer(c_int64_t), intent(in) :: input_id
-    integer :: n,depth,flags
+    integer :: n,depth,flags,k
     call this%initialize()
     if(.not.allocated(this%workspace%audio)) allocate(this%workspace%audio(NZMAX))
     n=min(sample_count,size(samples),NZMAX)
@@ -157,6 +158,9 @@ contains
     flags=0
     if(options%single_decode) flags=ior(flags,32)
     if(options%vhf) flags=ior(flags,64)
+    do k=1,4   ! voce MSHV 233: 4/8/16/32 -> codice 1..4 nei bit 16-18
+       if(options%max_decodes==2**(k+1)) flags=ior(flags,ishft(k,16))
+    enddo
     call decode(this,callback,this%workspace%audio,min(n,52*12000),.true.,options%utc, &
          options%low_frequency,options%high_frequency,options%receive_frequency,options%tolerance, &
          options%submode,options%min_sync,options%repeat,options%passes,.false.,options%trials, &
@@ -206,6 +210,7 @@ contains
     end type accepted_decode
     type(accepted_decode) dec(50)
     logical :: first_time,prtavg,single_decode,bVHF
+    integer nmaxdec
 
     integer h0(0:11),d0(0:11)
     real r0(0:11)
@@ -243,6 +248,11 @@ contains
     ndecoded0=0
     single_decode=iand(nexp_decode,32).ne.0 .or. nagain
     bVHF=iand(nexp_decode,64).ne.0
+! IC8TEM-Claude (11/12, voce MSHV 233, come «Max 4/8/16/32 Decoded Signals» di MSHV): bit 16-18 di nexp_decode
+! = codice 1..4 -> al massimo 4, 8, 16, 32 decodifiche per periodo (0 = nessun limite; widgets/NbmMshvSettings.hpp)
+    nmaxdec=0
+    if(iand(ishft(nexp_decode,-16),7).ge.1 .and. iand(ishft(nexp_decode,-16),7).le.4)                 &
+         nmaxdec=2**(iand(ishft(nexp_decode,-16),7)+1)
     width=0.
     if(jt65_work%submode/=nsubmode.or.jt65_work%profile/=merge(1,0,bVHF)) call this%clear_averages()
     jt65_work%submode=nsubmode
@@ -484,6 +494,7 @@ contains
              freq0=freq
              if(decoded0.eq.'                      ') decoded0='*'
              if(single_decode .and. ndecoded.gt.0) go to 900
+             if(nmaxdec.gt.0 .and. ndecoded.ge.nmaxdec) go to 900   ! voce MSHV 233
           endif
        enddo   ! icand
        if(ipass.gt.1 .and. ndecoded.eq.ndecoded0) exit

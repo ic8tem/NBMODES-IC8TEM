@@ -10,6 +10,7 @@
 #include "NbmApPskQuery.hpp"
 #include "NbmPskConfirm.hpp"
 #include "NbmFsk441Rx.hpp"
+#include "NbmMshvSettings.hpp"
 // per ultimo: l'intestazione di MSHV porta la macro I dei complessi C99
 #include "HvDecoderMs/decoderms.h"
 #undef I
@@ -19,6 +20,34 @@ namespace nbm
   int MshvEngine::fskThresholdDb_ {1};   // IC8TEM-Claude (10/12, voce 110)
   bool MshvEngine::fskPartial_ {false};
   bool MshvEngine::fskAccum_ {true};   // IC8TEM-Claude (10/12, voce 150)
+  int MshvEngine::sLimitJtms_ {1};    // IC8TEM-Claude (11/12, voce 220): valori di serie di NbmMshvSettings.hpp
+  int MshvEngine::sLimitIscat_ {1};
+  int MshvEngine::sLimitJt6m_ {1};
+  bool MshvEngine::mskShort_ {false}; // voce MSHV 231
+  bool MshvEngine::mskSwl_ {false};
+
+  void MshvEngine::setSLimit (QString const& mode, int db)
+  {
+    auto const s = mshvset::sLimitSpec (mode);
+    if (!s.valid) return;
+    int const v = mshvset::clampSLimit (mode, db);
+    if (s.family == QLatin1String ("JTMS")) sLimitJtms_ = v;
+    else if (s.family == QLatin1String ("ISCAT")) sLimitIscat_ = v;
+    else sLimitJt6m_ = v;
+  }
+
+  int MshvEngine::sLimit (QString const& mode)
+  {
+    auto const s = mshvset::sLimitSpec (mode);
+    if (!s.valid) return fsk441rx::kThresholdMshv;
+    return s.family == QLatin1String ("JTMS") ? sLimitJtms_ : s.family == QLatin1String ("ISCAT") ? sLimitIscat_ : sLimitJt6m_;
+  }
+
+  void MshvEngine::setMskRx (bool shortMsgs, bool swl)
+  {
+    mskShort_ = shortMsgs;
+    mskSwl_ = swl;
+  }
 
   MshvEngine::MshvEngine (QObject * parent) : QObject {parent} {}
   MshvEngine::~MshvEngine () {release ();}
@@ -188,7 +217,20 @@ namespace nbm
     if (!dec_) return;
     bool const fsk = mode_ == "FSK441" || mode_ == "FSK315";
     // F Tol sempre al massimo del modo (400 Hz, il valore di MSHV); fuori dai modi FSK i valori di MSHV
-    dec_->SetDfSdb (fsk ? fskThresholdDb_ : fsk441rx::kThresholdMshv, fsk441rx::kDfTolMax);
+    // IC8TEM-Claude (11/12, voce 220): JTMS, ISCAT e JT6M col loro «S Limit»; gli altri modi col valore di MSHV
+    dec_->SetDfSdb (fsk ? fskThresholdDb_ : sLimit (mode_), fsk441rx::kDfTolMax);
+    // IC8TEM-Claude (11/12, voce MSHV 231): MSK144 di MSHV, «Sh» e «SWL» come le caselle della scheda MSK144 (messaggi
+    // brevi, ascolto degli altri QSO). Si danno a ogni periodo, a thread fermo (startDecode). I messaggi brevi del mio QSO
+    // (<MIO SUO> R+06) si riconoscono solo con gli hash dei due nominativi: senza DX nessun hash (posti vuoti = "FALSE").
+    // In MSHV SWL vale solo insieme a Sh. Revisione: l'equalizzazione Rx (voce 221) MSHV la usa solo nella decodifica in
+    // tempo reale, che qui non gira: tolta
+    if (mode_ == QLatin1String ("MSK144") || mode_ == QLatin1String ("MSKMS"))
+      {
+        dec_->SetShOpt (mskShort_);
+        dec_->SetSwlOpt (mskSwl_);
+        bool const qso = mskShort_ && !qsoMy_.isEmpty () && !qsoHis_.isEmpty ();
+        dec_->nbm_SetMsk40Qso (qso ? qsoMy_ : QString {}, qso ? qsoHis_ : QString {});
+      }
     // statici di DecoderMs: valgono anche per il secondo canale SDR in FSK441 (stessa scelta dell'operatore)
     DecoderMs::nbm_fsk_partial = fsk && fskPartial_;
     DecoderMs::nbm_fsk_min_width_ms = fsk && fskPartial_ ? fsk441rx::kPartialMinWidthMs : fsk441rx::kMshvMinWidthMs;

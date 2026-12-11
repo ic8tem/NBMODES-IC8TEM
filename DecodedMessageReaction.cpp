@@ -682,6 +682,22 @@ namespace DecodedMessageReaction
             if (word3.contains(leadingRReport) && progress != QsoProgress::RogerReport) {
               if (rogerGrid) appendEffect(plan, QsoReactionEffect::Kind::ForceRr73ForPartner);
               selectMessage(plan, 4);
+            } else if (snapshot.skip73AfterRr73 && progress == QsoProgress::RogerReport && word3 == "RR73") {
+              // IC8TEM-Claude (11/12, voce 225): il QSO e' completo, il 73 non si manda. Si registra (come dopo RRR) e
+              // Abilita TX si spegne subito, anche con Auto Seq spento (CeaseAutoTx agisce solo con Auto Seq: dopo un
+              // doppio clic sull'RR73 partiva il CQ di Tx6). Revisione: se la TX e' gia' in aria (RR73 decodificato tardi,
+              // riga della fase tardiva) si ferma: altrimenti il cambio di messaggio a meta' periodo mandava in aria il CQ
+              if (snapshot.loggingEnabled) {
+                appendEffect(plan, QsoReactionEffect::Kind::RequestLogQso);
+              }
+              QsoReactionEffect off;
+              off.kind = QsoReactionEffect::Kind::SetAutoEnabled;
+              off.boolValue = false;
+              plan.effects.append(off);
+              if (snapshot.transmitting) {
+                appendEffect(plan, QsoReactionEffect::Kind::StopTx);
+              }
+              selectMessage(plan, 6);
             } else if ((progress > QsoProgress::Calling && progress < QsoProgress::Rogers)
                        || word3.contains(rogerAck)) {
               selectMessage(plan, 5);
