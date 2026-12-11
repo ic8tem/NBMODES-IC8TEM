@@ -142,7 +142,7 @@ jobs:
           key: ${{ steps.qtcache.outputs.cache-primary-key }}
       - name: makepkg
         env:
-          NBM_VERSION: ${{ inputs.version || '1.7.2' }}
+          NBM_VERSION: ${{ inputs.version || '1.9.0' }}
           IMAGE: ${{ matrix.image }}
           PLATFORM: ${{ matrix.platform }}
           KEYRING: ${{ matrix.keyring }}
