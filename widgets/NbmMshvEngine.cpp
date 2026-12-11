@@ -166,8 +166,8 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 180 = T1 #9): ~DecoderMs ora libera anche i sotto-decoder, che il thread di MSHV
     // legge mentre decodifica: con il thread ancora in corsa (display MS rimesso su MSK144 a meta' decodifica)
     // si cancellava l'oggetto sotto i piedi del thread. Ora il decoder si stacca subito dal motore (niente piu'
-    // righe ne' fine) e si cancella dopo, a thread fermo in due controlli di fila a 200 ms: anche se sembra fermo,
-    // dopo thred_busy = false il thread fa ancora pthread_detach sull'oggetto. Senza bloccare la GUI.
+    // righe ne' fine) e si cancella dopo, a thread fermo per 2 s di fila (10 controlli a 200 ms; anche se sembra fermo,
+    // dopo thred_busy = false il thread fa ancora pthread_detach sull'oggetto, e su un PC carico puo' restare sospeso). Senza bloccare la GUI.
     {
         DecoderMs * const old = dec_;
         disconnect (old, nullptr, this, nullptr);
@@ -177,7 +177,7 @@ namespace nbm
           static void check (DecoderMs * d, int tries, int idle)
           {
             idle = d->nbmThreadBusy () ? 0 : idle + 1;
-            if (idle >= 2) {delete d; return;}
+            if (idle >= 10) {delete d; return;}
             if (tries >= 300)   // 60 s: il thread non finisce, meglio lasciarlo in memoria che cancellarlo sotto di lui
               {
                 LOG_WARN ("Modi MS di MSHV: thread ancora occupato dopo 60 s, decoder lasciato in memoria");
