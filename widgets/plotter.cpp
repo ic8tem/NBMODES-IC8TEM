@@ -244,7 +244,12 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
   int waterfallWidth = m_WaterfallPixmap.width();
   if(waterfallWidth<1) return;
   if(bScroll and !m_bReplot) {
-    m_WaterfallPixmap.scroll(0,1,0,0,waterfallWidth,m_h1);
+    // IC8TEM-Claude (11/12, voce 180 = T1 #16, piano T1 secondo giro): lo storico e' largo 2048 px (capacita' di
+    // plotsave/m_swide) ma se ne mostrano solo m_scale.width () (paintTo). Prima a ogni riga si spostava tutto
+    // lo storico; ora solo la parte visibile. Le colonne oltre non si vedono mai: a ogni ridimensionamento la
+    // cascata si rifa' da capo (resizeEvent: pixmap nuovo + drawSavedWaterfall). La larghezza dello storico resta
+    // 2048 perche' plotsave conserva le righe a quella larghezza.
+    m_WaterfallPixmap.scroll(0,1,0,0,std::min(waterfallWidth, std::max(1, m_scale.width())),m_h1);
     m_jttyRows.prepend ({m_pendingJttyRow,
         m_pendingJttyRow.reception && m_jttyRowsSinceTimestamp >= fontMetrics ().height ()});
     if (m_jttyRows.front ().timestamp) m_jttyRowsSinceTimestamp = 0;
