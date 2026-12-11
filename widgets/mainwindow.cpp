@@ -10500,12 +10500,23 @@ void MainWindow::guiUpdate()
                                                               armBlocked, m_nbmCallArm.armed (),
                                                               nbm::CallArm::sameCall (dxField, m_nbmCallArm.call ()));
             bool const wait = action == nbm::jtdxseq::NotHeardAction::Wait;
+            bool const keep = action == nbm::jtdxseq::NotHeardAction::KeepArm;
             LOG_INFO ("TX: " << hc.dx.toStdString () << " non decodificato per " << hc.maxPeriods
                       << " periodi di fila: TX fermata (voce 250, DX non decodificato)");
-            QTimer::singleShot (0, this, [this, wait, dxField] {
+            QTimer::singleShot (0, this, [this, wait, keep, dxField] {
                 requestTxStop (TxEvidence::TxStopReason::Watchdog);
                 if (m_auto) auto_tx_mode (false);
-                if (!wait) return;
+                if (!wait && !keep) return;
+                // revisione di rel1100: aggancio gia' armato su di lui (a mano o dalla voce 250): resta com'e', senza
+                // riarmo (niente limiti della voce 250 su un aggancio dell'operatore, conto dei richiami intatto)
+                if (m_nbmCallArm.armed () && nbm::CallArm::sameCall (dxField, m_nbmCallArm.call ()))
+                  {
+                    LOG_INFO ("AGGANCIO: gia' armato su " << m_nbmCallArm.call ().toStdString ()
+                              << (m_nbmCallArmAuto ? " (dalla voce 250)" : " (dall'operatore)") << ", resta com'e'");
+                    nbmCallArmDecorate ();
+                    return;
+                  }
+                if (keep) return;   // nel frattempo disarmato (Halt, tasto destro): niente attesa nuova
                 if (m_nbmCallArm.arm (dxField))
                   {
                     m_nbmCallArmAuto = true;

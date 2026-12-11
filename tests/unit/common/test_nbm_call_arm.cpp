@@ -220,7 +220,7 @@ private slots:
     QCOMPARE (notHeardAction (false, false, false, false), NotHeardAction::Stop);   // casella spenta (di serie): come prima
     QCOMPARE (notHeardAction (false, false, true, true), NotHeardAction::Stop);
     QCOMPARE (notHeardAction (true, false, false, false), NotHeardAction::Wait);    // casella accesa: attesa del DX
-    QCOMPARE (notHeardAction (true, false, true, true), NotHeardAction::Wait);      // gia' in attesa di lui: si riarma
+    QCOMPARE (notHeardAction (true, false, true, true), NotHeardAction::KeepArm);   // gia' armato su di lui: resta com'e'
     QCOMPARE (notHeardAction (true, false, true, false), NotHeardAction::Stop);     // attesa di un altro: non la si ruba
     QCOMPARE (notHeardAction (true, true, false, false), NotHeardAction::Stop);     // Caccia/MA/Fox: lo scatto non c'e'
   }
@@ -254,6 +254,30 @@ private slots:
         QCOMPARE (a.fires (), call);
         QCOMPARE (autoWaitExhausted (a.fires ()), call == 3);
       }
+  }
+
+  // revisione di rel1100: aggancio messo a mano su K1ABC, lui risponde (InQso) poi sparisce: la voce 250 ferma la TX,
+  // ma l'aggancio resta quello dell'operatore (niente riarmo: niente limite dei 3 richiami, conto intatto)
+  void notHeardKeepsOperatorArm ()
+  {
+    using nbm::jtdxseq::notHeardAction;
+    using nbm::jtdxseq::NotHeardAction;
+    CallArm a;
+    QVERIFY (a.arm (QStringLiteral ("K1ABC")));   // tasto destro dell'operatore
+    a.offerDecode (QStringLiteral ("IC8TEM K1ABC -10"), QStringLiteral ("IC8TEM"), 0);
+    QCOMPARE (a.onDecodeComplete (ctx (1, false)), CallArmAction::Fire);
+    CallArmContext inQso = ctx (3, true);
+    inQso.qsoAdvanced = true;
+    QCOMPARE (a.onDecodeComplete (inQso), CallArmAction::None);
+    QCOMPARE (a.state (), CallArmState::InQso);
+    int const firesBefore = a.fires ();
+    auto const action = notHeardAction (true, false, a.armed (), CallArm::sameCall (QStringLiteral ("k1abc"), a.call ()));
+    QCOMPARE (action, NotHeardAction::KeepArm);
+    // la finestra non chiama arm (): stato e conto restano; con la TX spenta si torna in attesa come sempre
+    QCOMPARE (a.fires (), firesBefore);
+    QCOMPARE (a.onDecodeComplete (ctx (5, false)), CallArmAction::Resume);
+    QCOMPARE (a.state (), CallArmState::Waiting);
+    QCOMPARE (a.call (), QStringLiteral ("K1ABC"));
   }
 
   // il caso intero: chiamo K1ABC, sparisce per 2 periodi, TX fermata e attesa; ricompare con un CQ e si richiama
