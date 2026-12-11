@@ -198,6 +198,9 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
   if (plan.refreshWidegraph) m_wideGraph->setRxBand (state.band);
   if (plan.bandChanged) m_band_changed = true;
   if (plan.rxBandChanged) nbmFsk441BandChanged (state.rxBand);   // IC8TEM-Claude (11/12, voce 178): periodo FSK441
+  // IC8TEM-Claude (11/12, voce 256): con «Consenti a NBMODES di regolare l'AGC» (TCI) il guadagno torna a quello
+  // lasciato su questa banda
+  if (plan.rxBandChanged && !state.band.isEmpty ()) m_config.transceiver_rx_gain_band (state.band);
   if (plan.setSkedFrequency && m_astroWidget)
     {
       m_astroWidget->setSkedFreq (state.dial * 0.000001);

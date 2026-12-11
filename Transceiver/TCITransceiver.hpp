@@ -2,6 +2,7 @@
 #define TCI_TRANSCEIVER_HPP__
 
 #include <algorithm>
+#include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (11/12, voce 256): BandMemory
 #include <array>
 #include <cmath>
 #include <memory>
@@ -113,7 +114,8 @@ public slots:
   void enqueue_jtty_pcm (QByteArray const& samples, TxAudioQueueEpoch epoch,
                          qint64 enqueueId) noexcept override;
   void clear_jtty_pcm (TxAudioQueueEpoch epoch) noexcept override;
-  void rx_gain_step (int step_db) override;   // IC8TEM-Claude (voce 91): agc_gain, un passo deciso da nbm::tciagc
+  void rx_gain_step (int step_db) override;
+  void rx_gain_band (QString const& band) override;   // IC8TEM-Claude (11/12, voce 256): guadagno per banda   // IC8TEM-Claude (voce 91): agc_gain, un passo deciso da nbm::tciagc
   void rx_gain_restore () override;          // voce 91: torna al guadagno trovato all avvio
   void query_rf_power () override;           // voce 120: potenza dell SDR (drive) sul cursore Potenza
   void set_rf_power (int percent) override;  // voce 120: solo quando l operatore muove il cursore
@@ -303,7 +305,8 @@ private:
   bool agc_gain_changed_ {false}; // NBMODES lo ha cambiato: da rimettere a posto allo spegnimento
   int agc_gain_pending_ {0};      // passo chiesto prima della prima lettura
   bool agc_gain_await_echo_ {false}; // il prossimo agc_gain è la risposta al nostro comando (la radio può limitarlo)
-  bool agc_gain_manual_ {false};  // l operatore ha girato la manopola: NBMODES non regola più fino a spunta spenta o radio chiusa
+  bool agc_gain_manual_ {false};
+  nbm::tciagc::BandMemory agc_band_memory_;   // voce 256: guadagno lasciato su ogni banda (sessione)  // l operatore ha girato la manopola: NBMODES non regola più fino a spunta spenta o radio chiusa
   bool requested_split_;
   bool split_;
   bool started_split_;

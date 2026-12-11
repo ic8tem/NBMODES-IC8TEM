@@ -181,6 +181,7 @@
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
 #include <QFormLayout>
+#include "widgets/NbmQsyMsg.hpp"   // IC8TEM-Claude (11/12, voce 260)
 #include <QDoubleSpinBox>
 #include <QScrollArea>
 #include <QFileDialog>
@@ -3786,6 +3787,51 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setToolTip (tr ("Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair."));
     connect (act, &QAction::triggered, this, &MainWindow::nbmCrossbandOpenDialog);
     ui->menuTools->addAction (act);
+  }
+
+  // IC8TEM-Claude (11/12, voce 260, IC8TEM: «poi anche 256 260 261», JTDX rc9 «QSY message creator»): compone il
+  // testo libero «QSY 14080 FT4» e lo mette in Tx5; non trasmette (l'operatore sceglie lui quando mandarlo)
+  {
+    auto * act = new QAction {tr ("QSY message..."), this};
+    act->setObjectName (QStringLiteral ("nbmActQsyMsg"));
+    act->setToolTip (tr ("Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5."));
+    connect (act, &QAction::triggered, this, [this] {
+      QDialog dlg {this};
+      dlg.setWindowTitle (tr ("QSY message"));
+      auto * form = new QFormLayout {&dlg};
+      auto * freq = new QDoubleSpinBox {&dlg};
+      freq->setRange (1., 99999999.);
+      freq->setDecimals (1);
+      freq->setSuffix (tr (" kHz"));
+      freq->setValue (m_operatingFrequency.rx () ? m_operatingFrequency.rx () / 1000. : 14080.);
+      auto * mode = new QComboBox {&dlg};
+      mode->setEditable (true);
+      mode->addItems ({QString {}, QStringLiteral ("FT8"), QStringLiteral ("FT4"), QStringLiteral ("FT2"),
+                       QStringLiteral ("Q65"), QStringLiteral ("MSK"), QStringLiteral ("SSB"), QStringLiteral ("CW")});
+      mode->setCurrentText (m_mode == QLatin1String ("MSK144") ? QStringLiteral ("MSK") : m_mode);
+      auto * preview = new QLabel {&dlg};
+      auto update = [=] {
+        auto const t = nbm::qsymsg::compose (freq->value (), mode->currentText ());
+        preview->setText (t.isEmpty () ? tr ("(too long)") : t);
+      };
+      connect (freq, QOverload<double>::of (&QDoubleSpinBox::valueChanged), &dlg, update);
+      connect (mode, &QComboBox::currentTextChanged, &dlg, update);
+      update ();
+      form->addRow (tr ("New frequency:"), freq);
+      form->addRow (tr ("Mode:"), mode);
+      form->addRow (tr ("Message:"), preview);
+      auto * buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+      connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+      connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+      form->addRow (buttons);
+      if (dlg.exec () != QDialog::Accepted) return;
+      auto const text = nbm::qsymsg::compose (freq->value (), mode->currentText ());
+      if (text.isEmpty () || !MainWindow::message_alphabet.exactMatch (text)) return;
+      ui->tx5->setCurrentText (text);
+      ui->txrb5->setChecked (true);
+      LOG_INFO ("QSY (voce 260): messaggio libero «" << text << "» messo in Tx5");
+    });
+    ui->menuTools->addAction (act);
     QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false); nbmQo100Setup ();});
   }
 
@@ -4468,6 +4514,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("FASE TARDIVA " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
       });
     ui->menuDecode->addAction (m_nbmLateAct);
+    // IC8TEM-Claude (11/12, voce 253, IC8TEM: «da 250 a 255», JTDX 2.2.160 «Use Rig Rx bw info»)
+    {
+      auto * rxbw = new QAction {tr ("FT8/FT4: decode only inside the radio RX filter"), this};
+      rxbw->setObjectName (QStringLiteral ("nbmActRigRxBw"));
+      rxbw->setCheckable (true);
+      rxbw->setToolTip (tr ("FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, "
+                            "ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by "
+                            "default: with a narrow filter the stations outside it are not decoded. Without a filter from the "
+                            "radio (Hamlib CAT gives only the width, not where it sits) it decodes as before."));
+      rxbw->setChecked (m_settings->value ("NBM/UseRigRxBw", false).toBool ());
+      connect (rxbw, &QAction::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/UseRigRxBw", on);
+          LOG_INFO ("Decodifica solo dentro il filtro RX della radio " << (on ? "accesa" : "spenta") << " (voce 253)");
+        });
+      ui->menuDecode->addAction (rxbw);
+    }
     // solo per le prove senza radio: NBM_LATE_SELFTEST=<wav FT8> fa girare la fase tardiva su quel periodo
     if (qEnvironmentVariableIsSet ("NBM_LATE_SELFTEST"))
       QTimer::singleShot (1500, this, [this] {
@@ -12101,6 +12163,11 @@ void MainWindow::nbmFilterDialog ()
       if (m_nbmHideFreeText) wg->addWidget (pill (m_nbmHideFreeText, tr ("free text"), who), r, 1);
       if (m_nbmHideContest) wg->addWidget (pill (m_nbmHideContest, tr ("contest"), who), r, 2);
       if (m_nbmHideTelemetry) wg->addWidget (pill (m_nbmHideTelemetry, tr ("telemetry"), who), r, 3);
+      ++r;
+      // voce 252 (JTDX rc9)
+      if (m_nbmHideHashCall) wg->addWidget (pill (m_nbmHideHashCall, tr ("<...> calls"), who), r, 1);
+      if (m_nbmHideUnknownDxcc) wg->addWidget (pill (m_nbmHideUnknownDxcc, tr ("unknown DXCC"), who), r, 2);
+      if (m_nbmOnlyCqEnds) wg->addWidget (pill (m_nbmOnlyCqEnds, tr ("only CQ/RR73/73"), who), r, 3);
       ++r;
     }
     // dalla linguetta di WSJT-X: «lavorati oggi» vale anche per ieri (TwoDays)

@@ -138,6 +138,13 @@ namespace DecodeOutputPlan
     bool hideFreeText {false};
     bool hideContest {false};
     bool hideTelemetry {false};
+    // IC8TEM-Claude (11/12, voce 252, IC8TEM: «da 250 a 255», filtri di JTDX 2.2.160 rc9): nominativo non risolto «<...>»
+    // (non si puo' rispondere), DXCC sconosciuto (cty.dat non lo trova: spesso decodifica falsa), solo CQ e chiusure
+    // RR73/73 (chi e' libero o sta per esserlo). Non toccano i messaggi col mio nominativo, il DX in corso, «Scavalca».
+    bool hideHashCall {false};
+    bool hideUnknownDxcc {false};
+    bool onlyCqAndEnds {false};
+    bool involvesCurrentDx {false};   // la riga contiene il DX in corso (casella DX Call o QSO aperto)
     bool hideWorkedToday {false};
     bool includeYesterday {false};
     QString txLog;
@@ -155,6 +162,10 @@ namespace DecodeOutputPlan
     bool filtered {false};
     QString reason;
   };
+
+  // voce 252: motivo (vuoto = passa) dei tre filtri di JTDX; chiamata solo se uno e' acceso
+  QString moreFiltersReason (DecodedText const& message, QString const& deCall,
+                             VisibilityFilterContext const& context);
 
   struct ExperimentalFilterContext
   {

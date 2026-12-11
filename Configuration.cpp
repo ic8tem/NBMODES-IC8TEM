@@ -246,6 +246,7 @@
 #include "qt_helpers.hpp"
 #include "MetaDataRegistry.hpp"
 #include "SettingsGroup.hpp"
+#include "Transceiver/NbmTciOptions.hpp"   // IC8TEM-Claude (11/12, voce 254)
 #include "widgets/FrequencyLineEdit.hpp"
 #include "widgets/FrequencyDeltaLineEdit.hpp"
 #include "item_delegates/CandidateKeyFilter.hpp"
@@ -1076,6 +1077,7 @@ private:
   Q_SIGNAL void rf_power_query () const;          // NBMODES (voce 47)
   Q_SIGNAL void rf_power_set (int percent) const; // NBMODES (voce 47)
   Q_SIGNAL void rx_gain_step (int step_db) const; // NBMODES (voce 91)
+  Q_SIGNAL void rx_gain_band (QString const& band) const; // IC8TEM-Claude (11/12, voce 256)
   Q_SIGNAL void rx_gain_restore () const;         // NBMODES (voce 91)
   Q_SIGNAL void receive_drain (quint64 requestId) const;
 
@@ -1176,6 +1178,9 @@ private:
   QSpinBox * nbm_swr_hold_ {nullptr};          // IC8TEM-Claude (10/12, voce 184): secondi sopra soglia (NBM/SwrHoldS)
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
+  QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
+  QCheckBox * nbm_hold_dx_busy_ {nullptr};         // voce 251: NBM/HoldWhenDxBusy
+  QCheckBox * nbm_strict_directed_cq_ {nullptr};   // voce 251: NBM/StrictDirectedCq
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
@@ -1436,7 +1441,9 @@ private:
   // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita (ClearCallGridExit)
   bool clear_dx_on_exit_;
   bool tci_auto_agc_ {false};               // IC8TEM-Claude (9/12, voce 91, IZ0JNY): NBM/TciAutoAgc
-  QCheckBox * tci_agc_check_box_ {nullptr};  // pagina Radio, sotto il riquadro CAT, solo con TCI
+  QCheckBox * tci_agc_check_box_ {nullptr};
+  QWidget * tci_sr_row_ {nullptr};                 // IC8TEM-Claude (11/12, voce 254): ritardo dell'audio TX TCI
+  QSpinBox * tci_tx_buffer_spin_ {nullptr};        // NBM/TciTxBufferMs  // pagina Radio, sotto il riquadro CAT, solo con TCI
   bool erase_BandActivity_;
   bool set_RXtoTX_;
   bool alert_CQ_;
@@ -1987,6 +1994,11 @@ void Configuration::transceiver_agc_off ()
 }
 
 // NBMODES (voce 91): guadagno RX via TCI, un passo deciso dal regolatore lento della finestra principale
+void Configuration::transceiver_rx_gain_band (QString const& band)
+{
+  if (m_->rig_active_ && m_->is_tci_ && m_->tci_auto_agc_) Q_EMIT m_->rx_gain_band (band);   // voce 256
+}
+
 void Configuration::transceiver_rx_gain_step (int step_db)
 {
   if (m_->rig_active_ && m_->is_tci_ && m_->tci_auto_agc_) Q_EMIT m_->rx_gain_step (step_db);
@@ -2927,6 +2939,28 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
     cat_layout->insertWidget (2, tci_agc_check_box_);
   tci_agc_check_box_->setVisible (false);
+  // IC8TEM-Claude (11/12, voce 254, IC8TEM: «da 250 a 255», JTDX 2.2.160 rc4): ritardo dell'audio TX TCI
+  {
+    tci_sr_row_ = new QWidget {ui_->CAT_control_group_box};
+    auto * h = new QHBoxLayout {tci_sr_row_};
+    h->setContentsMargins (0, 0, 0, 0);
+    tci_tx_buffer_spin_ = new QSpinBox {tci_sr_row_};
+    tci_tx_buffer_spin_->setRange (0, 500);
+    tci_tx_buffer_spin_->setSingleStep (10);
+    tci_tx_buffer_spin_->setSuffix (tr (" ms"));
+    tci_tx_buffer_spin_->setSpecialValueText (tr ("SDR default"));
+    tci_tx_buffer_spin_->setToolTip (tr ("TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). "
+                                         "0 = do not send it, the SDR program keeps its own value. Do not use it to correct "
+                                         "the RX delay: the DT of your TX signal would get wrong."));
+    auto * lbl = new QLabel {tr ("TX audio buffer:"), tci_sr_row_};
+    lbl->setBuddy (tci_tx_buffer_spin_);
+    h->addWidget (lbl);
+    h->addWidget (tci_tx_buffer_spin_);
+    h->addStretch (1);
+    if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
+      cat_layout->insertWidget (3, tci_sr_row_);
+    tci_sr_row_->setVisible (false);
+  }
 
   // IC8TEM-Claude (4/12): ricerca automatica delle impostazioni CAT, accanto a «Test CAT»
   cat_auto_detect_button_ = new QPushButton {tr ("Find CAT settings"), this};
@@ -4032,6 +4066,35 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_fsk441_n_->setToolTip (tr ("Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
     ui_->gridLayout_8->addWidget (nbm_fsk441_n_, ui_->gridLayout_8->rowCount (), 0, 1, -1);
   }
+  // IC8TEM-Claude (11/12, voci 250-251, IC8TEM: «da 250 a 255», da JTDX 2.2.160 rc9): una riga sotto il watchdog
+  if (auto * grid = qobject_cast<QGridLayout *> (ui_->TxWatchdog_Layout->parent ()))
+    {
+      auto * row = new QHBoxLayout;
+      nbm_dx_not_decoded_ = new QSpinBox;
+      nbm_dx_not_decoded_->setRange (0, 20);
+      nbm_dx_not_decoded_->setSpecialValueText (tr ("never"));
+      // revisione 11/12: 1 non si usa (vedi nbm::jtdxseq::onTxStartHeard): dalle frecce 0 <-> 2
+      connect (nbm_dx_not_decoded_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_dx_not_decoded_, [this] (int v) {
+          static int last = 0;
+          if (v == 1) nbm_dx_not_decoded_->setValue (last >= 2 ? 0 : 2);
+          else last = v;
+        });
+      nbm_dx_not_decoded_->setToolTip (tr ("FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from \"Repeats without answer\": this one notices a DX that faded out or went QRT."));
+      auto * lbl = new QLabel {tr ("Stop TX if the DX is not decoded for:")};
+      lbl->setBuddy (nbm_dx_not_decoded_);
+      nbm_hold_dx_busy_ = new QCheckBox {tr ("Pause while the DX works another station")};
+      nbm_hold_dx_busy_->setToolTip (tr ("While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it."));
+      nbm_strict_directed_cq_ = new QCheckBox {tr ("Directed CQ only if for me")};
+      nbm_strict_directed_cq_->setToolTip (tr ("Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free."));
+      row->addWidget (lbl);
+      row->addWidget (nbm_dx_not_decoded_);
+      row->addSpacing (12);
+      row->addWidget (nbm_hold_dx_busy_);
+      row->addSpacing (12);
+      row->addWidget (nbm_strict_directed_cq_);
+      row->addStretch (1);
+      grid->addLayout (row, grid->rowCount (), 1, 1, 3);
+    }
 
   //
   // colours and highlighting setup
@@ -4548,6 +4611,9 @@ void Configuration::impl::initialize_models ()
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
   if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
+  if (nbm_dx_not_decoded_) nbm_dx_not_decoded_->setValue (qBound (0, settings_->value ("NBM/DxNotDecodedPeriods", 0).toInt (), 20));
+  if (nbm_hold_dx_busy_) nbm_hold_dx_busy_->setChecked (settings_->value ("NBM/HoldWhenDxBusy", true).toBool ());
+  if (nbm_strict_directed_cq_) nbm_strict_directed_cq_->setChecked (settings_->value ("NBM/StrictDirectedCq", true).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
   if (nbm_exp_jt65_) nbm_exp_jt65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JT65"), false).toBool ());
@@ -4565,6 +4631,11 @@ void Configuration::impl::initialize_models ()
   ui_->cbClearDXgrid->setChecked(clear_DXgrid_);
   ui_->cbClearDxOnExit->setChecked (clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
   if (tci_agc_check_box_) tci_agc_check_box_->setChecked (tci_auto_agc_);   // voce 91
+  if (tci_tx_buffer_spin_)   // voce 254
+    {
+      nbm::tciopt::txBufferMs = qBound (0, settings_->value ("NBM/TciTxBufferMs", 0).toInt (), 500);
+      tci_tx_buffer_spin_->setValue (nbm::tciopt::txBufferMs);
+    }
   ui_->cbEraseBandActivity->setChecked(erase_BandActivity_);
   ui_->cbRxToTxAfterQSO->setChecked(set_RXtoTX_);
   ui_->cbCQ->setChecked(alert_CQ_);
@@ -5534,6 +5605,7 @@ void Configuration::impl::set_rig_invariants ()
   ui_->tci_tx_audio_check_box->setVisible(is_tci_);
   ui_->TCI_spin_box->setVisible(is_tci_);
   if (tci_agc_check_box_) tci_agc_check_box_->setVisible (is_tci_);   // voce 91
+  if (tci_sr_row_) tci_sr_row_->setVisible (is_tci_);   // voce 254
 //  ui_->refresh_push_button->setVisible(is_tci_);
   if (is_tci_ && (tci_audio_ || tci_tx_audio_)) {
     find_audio_devices ();
@@ -6669,6 +6741,9 @@ void Configuration::impl::accept ()
   if (nbm_swr_limit_) settings_->setValue ("NBM/SwrLimit", unsigned (nbm_swr_limit_->value () * 100. + 0.5));   // voce 184
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
   if (nbm_fsk441_n_) settings_->setValue ("NBM/Fsk441MotoreN", nbm_fsk441_n_->isChecked ());
+  if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
+  if (nbm_hold_dx_busy_) settings_->setValue ("NBM/HoldWhenDxBusy", nbm_hold_dx_busy_->isChecked ());
+  if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270
   if (nbm_exp_jt65_) settings_->setValue (nbm::expmodes::settingsKey ("JT65"), nbm_exp_jt65_->isChecked ());
@@ -6695,6 +6770,11 @@ void Configuration::impl::accept ()
       bool const was = tci_auto_agc_;
       tci_auto_agc_ = tci_agc_check_box_->isChecked ();
       if (was && !tci_auto_agc_ && rig_active_ && is_tci_) Q_EMIT rx_gain_restore ();
+    }
+  if (tci_tx_buffer_spin_)   // voce 254: vale al prossimo avvio dell'audio TCI
+    {
+      nbm::tciopt::txBufferMs = tci_tx_buffer_spin_->value ();
+      settings_->setValue ("NBM/TciTxBufferMs", tci_tx_buffer_spin_->value ());
     }
   erase_BandActivity_ = ui_->cbEraseBandActivity->isChecked();
   set_RXtoTX_ = ui_->cbRxToTxAfterQSO->isChecked();
@@ -9043,6 +9123,8 @@ bool Configuration::impl::open_rig (bool force)
                                        rig.get (), &Transceiver::set_rf_power);
           rig_connections_ << connect (this, &Configuration::impl::rx_gain_step,      // voce 91
                                        rig.get (), &Transceiver::rx_gain_step);
+          rig_connections_ << connect (this, &Configuration::impl::rx_gain_band,      // voce 256
+                                       rig.get (), &Transceiver::rx_gain_band);
           rig_connections_ << connect (this, &Configuration::impl::rx_gain_restore,
                                        rig.get (), &Transceiver::rx_gain_restore);
           rig_connections_ << connect (rig.get (), &Transceiver::rf_power_level,

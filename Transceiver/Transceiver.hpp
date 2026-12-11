@@ -291,6 +291,8 @@ public:
   // Predefinito: non supportato (solo il TCI lo fa).
   Q_SLOT virtual void rx_gain_step (int /* step_db */) {}
   Q_SLOT virtual void rx_gain_restore () {}
+  // IC8TEM-Claude (11/12, voce 256): guadagno RX ricordato per banda (TCI); band = nome della banda («20m»)
+  Q_SLOT virtual void rx_gain_band (QString const& /* band */) {}
   // NBMODES (voce 47): potenza RF 0-100 % via CAT. query_rf_power legge e risponde con
   // rf_power_level; set_rf_power la cambia (solo su richiesta dell'operatore) e rilegge.
   // Di serie la radio non la offre: available = false.

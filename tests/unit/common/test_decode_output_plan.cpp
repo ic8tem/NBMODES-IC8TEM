@@ -847,6 +847,55 @@ private slots:
               DecodedText {"060500 -10  0.3 1500 ~  W9XYZ K1ABC 579 WI"}, context).filtered);
   }
 
+  // IC8TEM-Claude (11/12, voce 252): filtri di JTDX 2.2.160 rc9
+  void jtdxRc9FiltersVoce252()
+  {
+    DecodeOutputPlan::VisibilityFilterContext context;
+    context.myCall = "IC8TEM";
+    DecodedText const hash {"060500 -10  0.3 1500 ~  K1ABC <...> -10"};
+    DecodedText const hashToMe {"060500 -10  0.3 1500 ~  IC8TEM <...> -10"};
+    DecodedText const cq {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
+    DecodedText const report {"060500 -10  0.3 1500 ~  W1AW K1ABC -10"};
+    DecodedText const rr73 {"060500 -10  0.3 1500 ~  W1AW K1ABC RR73"};
+    DecodedText const end73 {"060500 -10  0.3 1500 ~  W1AW K1ABC 73"};
+    DecodedText const toMe {"060500 -10  0.3 1500 ~  IC8TEM K1ABC R-12"};
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(hash, context).filtered);
+    context.hideHashCall = true;
+    auto d = DecodeOutputPlan::decideVisibilityFilter(hash, context);
+    QVERIFY(d.filtered);
+    QCOMPARE(d.reason, QString {"unresolved-hash filter"});
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(hashToMe, context).filtered);
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(cq, context).filtered);
+    context.bypass = true;
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(hash, context).filtered);
+    context.bypass = false;
+    context.involvesCurrentDx = true;
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(hash, context).filtered);
+    context.involvesCurrentDx = false;
+    context.hideHashCall = false;
+
+    context.onlyCqAndEnds = true;
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(cq, context).filtered);
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(rr73, context).filtered);
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(end73, context).filtered);
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(toMe, context).filtered);
+    d = DecodeOutputPlan::decideVisibilityFilter(report, context);
+    QVERIFY(d.filtered);
+    QCOMPARE(d.reason, QString {"CQ/RR73/73-only filter"});
+    QVERIFY(DecodeOutputPlan::decideVisibilityFilter(
+              DecodedText {"060500 -10  0.3 1500 ~  TNX QSO 73 GL"}, context).filtered);   // libero: non e' una chiusura
+    context.onlyCqAndEnds = false;
+
+    context.hideUnknownDxcc = true;
+    context.countryName = [] (QString const& call) {return call == "K1ABC" ? QString {"United States"} : QString {};};
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(report, context).filtered);
+    d = DecodeOutputPlan::decideVisibilityFilter(DecodedText {"060500 -10  0.3 1500 ~  W1AW Q9QQQ -10"}, context);
+    QVERIFY(d.filtered);
+    QCOMPARE(d.reason, QString {"unknown-DXCC filter"});
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(DecodedText {"060500 -10  0.3 1500 ~  IC8TEM Q9QQQ -10"},
+                                                      context).filtered);
+  }
+
   void geographyAndRecentLogFiltersAreCharacterized()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};

@@ -2764,6 +2764,46 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>for</source>
         <translation>per</translation>
     </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>valore dell&apos;SDR</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>Tempo di buffer dell&apos;audio TX TCI mandato al programma SDR (tx_stream_audio_buffering). 0 = non si manda, resta il valore del programma SDR. Non usarlo per correggere il ritardo in RX: il DT del tuo segnale in TX diventerebbe sbagliato.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>Buffer audio TX:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>Sequenza automatica FT8/FT4/FT2: smette di trasmettere (Abilita TX spento, il nominativo del DX resta) quando la stazione che chiami non viene decodificata per niente, nemmeno verso altre stazioni, per questo numero di periodi di ricezione di fila (0 = mai). Diverso da &quot;Ripetizioni senza risposta&quot;: questo si accorge di un DX sparito nel QSB o andato QRT.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Ferma la TX se il DX non è decodificato per:</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Pausa mentre il DX lavora un&apos;altra stazione</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Mentre chiami il DX (Tx1/Tx2) e lui sta lavorando un&apos;altra stazione, NBMODES non trasmette (Abilita TX resta acceso) e riprende da solo quando quel QSO finisce (RR73/73/CQ), o dopo 4 periodi senza sentirlo.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>CQ direzionali solo se per me</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Le risposte automatiche ai CQ (Wait and Pounce, CQ: First/Max Dist...) saltano i CQ direzionali non per te: un altro continente (CQ NA dall&apos;Europa), CQ DX dal tuo stesso continente, CQ con una frequenza (CQ 145). Il doppio clic resta sempre libero.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -19820,6 +19860,163 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
         <translation>Q65 per aircraft scatter (15B, Max Drift 50)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Controllo della stazione…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Controllo che legge soltanto: porte COM, schede audio, altri programmi radio, orologio di Windows, UDP verso il log, e cosa è cambiato da una sessione che funzionava</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>TX bloccata: l&apos;istanza «%1» del gruppo di blocco «%2» sta trasmettendo. La TX parte quando finisce, se è ancora in tempo, altrimenti nel prossimo periodo di TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>TX fermata: un&apos;altra istanza del gruppo di blocco «%1» ha preso il turno mentre questa era bloccata.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Blocco della TX fra istanze</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Per due o più istanze di NBMODES (avviate con --rig-name) che condividono un&apos;antenna, un amplificatore o una banda: un&apos;istanza non comincia mai a trasmettere mentre un&apos;altra istanza dello stesso gruppo di blocco sta trasmettendo. Accendilo in ogni istanza che deve partecipare. Se un&apos;istanza si chiude male il blocco si libera subito; se si blocca, dopo %1 s. Solo su questo PC, niente rete.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blocca la TX se un&apos;altra istanza sta trasmettendo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Si bloccano a vicenda solo le istanze con lo stesso gruppo (maiuscole e spazi ai lati non contano)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Gruppo di blocco:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Adesso: il blocco non è disponibile su questo PC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Adesso: nessuna istanza del gruppo «%1» sta trasmettendo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Adesso: questa istanza sta trasmettendo (gruppo «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Adesso: «%1» sta trasmettendo (gruppo «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Blocco della TX fra istanze…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Le istanze di NBMODES dello stesso gruppo di blocco non trasmettono mai insieme</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Attenzione: il blocco della TX fra istanze non è disponibile su questo PC: questa istanza non controlla le altre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>TX in attesa: è il turno dell&apos;istanza %1 del gruppo di blocco «%2», questa ha trasmesso per ultima.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Nascondi i messaggi con nominativo sconosciuto &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Nasconde i messaggi con un nominativo non risolto (&lt;...&gt;): non puoi rispondere. I messaggi con il tuo nominativo restano sempre visibili.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Nascondi DXCC sconosciuti</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Nasconde i messaggi di un nominativo che non appartiene a nessuna entità DXCC di cty.dat (spesso una falsa decodifica). I messaggi con il tuo nominativo e il DX in corso restano sempre visibili.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Mostra solo CQ, RR73 e 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Mostra solo CQ/QRZ e i messaggi che chiudono un QSO (RR73, 73): chi è libero adesso o fra poco. I messaggi con il tuo nominativo e il DX in corso restano sempre visibili; «Bypass» mostra tutto.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>Messaggio QSY...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Compone un messaggio libero di QSY (per esempio QSY 14080 FT4) e lo mette in Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>Messaggio QSY</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(troppo lungo)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Nuova frequenza:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modo:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: decodifica solo dentro il filtro RX della radio</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 cercano i segnali solo dentro il filtro RX comunicato dalla radio (radio TCI: SunSDR, ExpertSDR...): niente candidati dove la radio non fa passare nulla, meno CPU sui PC lenti. Spento di serie: con un filtro stretto le stazioni fuori non vengono decodificate. Se la radio non comunica il filtro (il CAT Hamlib dà solo la larghezza, non dove si trova) decodifica come prima.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>nominativi &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>DXCC sconosciuti</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>solo CQ/RR73/73</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32245,6 +32442,34 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>Accesso a HamQTH rifiutato: %1</translation>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: nuovo in %2 (lavorato in %3, non confermato)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: confermato su LoTW in %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: lavorato in %2, non confermato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC lavorati %1, confermati su LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: DXCC nuovo</translation>
     </message>
 </context>
 <context>

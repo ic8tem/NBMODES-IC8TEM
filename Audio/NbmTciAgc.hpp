@@ -17,6 +17,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <map>
+#include <optional>
+#include <string>
 
 namespace nbm
 {
@@ -106,6 +109,30 @@ namespace nbm
       if (minGain > maxGain) std::swap (minGain, maxGain);
       long const v = long (currentGain) + stepDb;
       return int (std::max (long (minGain), std::min (long (maxGain), v)));
+    }
+
+    // IC8TEM-Claude (11/12, voce 256, IC8TEM: «da 250 a 255, poi anche 256», JTDX 2.2.160 rc4 «AGC value saved and
+    // restored per band»): guadagno RX ricordato per banda (solo nella sessione, solo con la regolazione automatica).
+    // Al cambio di banda si salva il guadagno della banda lasciata e, se la nuova e' gia' stata visitata, si ritorna
+    // il suo (entro i limiti di sempre); altrimenti si resta dove si e' e la regolazione lenta fa il resto.
+    struct BandMemory
+    {
+      std::string band;                    // banda attuale
+      std::map<std::string, int> gain;     // guadagno lasciato su ogni banda
+    };
+
+    inline std::optional<int> switchBand (BandMemory & m, std::string const& newBand, bool known, bool manual,
+                                          int currentGain, int minGain, int maxGain)
+    {
+      if (newBand == m.band) return std::nullopt;
+      if (known && !manual && !m.band.empty ()) m.gain[m.band] = currentGain;
+      m.band = newBand;
+      if (!known || manual || newBand.empty ()) return std::nullopt;
+      auto const it = m.gain.find (newBand);
+      if (it == m.gain.end ()) return std::nullopt;
+      int const v = applyStep (it->second, 0, minGain, maxGain);
+      if (v == currentGain) return std::nullopt;
+      return v;
     }
   }
 }

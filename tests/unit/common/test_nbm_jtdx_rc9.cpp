@@ -1,0 +1,230 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (11/12, voci 250-255, da JTDX 2.2.160 rc9): DX non decodificato per N periodi, pausa se il DX lavora
+// un altro, CQ direzionali non per me (widgets/NbmJtdxSeq.hpp), filtro RX della radio (253), STATE (255), AGC per banda (256), QSY (260)
+#include <QtTest>
+#include "widgets/NbmJtdxSeq.hpp"
+#include "Transceiver/NbmRigPassband.hpp"
+#include "logbook/NbmAdifState.hpp"
+#include "Audio/NbmTciAgc.hpp"
+#include "widgets/NbmQsyMsg.hpp"
+
+namespace
+{
+  QString baseOf (QString const& c)
+  {
+    auto const parts = c.split ('/');
+    QString best;
+    for (auto const& p : parts) if (p.size () > best.size ()) best = p;
+    return best;
+  }
+  constexpr double T = 15.;           // FT8
+  constexpr qint64 P = 15000;         // un periodo in ms
+}
+
+class TestNbmJtdxRc9 : public QObject
+{
+  Q_OBJECT
+private slots:
+  void sender ()
+  {
+    using nbm::jtdxseq::sender;
+    QCOMPARE (sender ("CQ K1ABC FN42"), QString {"K1ABC"});
+    QCOMPARE (sender ("CQ W1AW FN31"), QString {"W1AW"});
+    QCOMPARE (sender ("CQ DX K1ABC FN42"), QString {"K1ABC"});
+    QCOMPARE (sender ("CQ NA IC8TEM JN70"), QString {"IC8TEM"});
+    QCOMPARE (sender ("CQ 145 K1ABC FN42"), QString {"K1ABC"});
+    QCOMPARE (sender ("W9XYZ K1ABC -10"), QString {"K1ABC"});
+    QCOMPARE (sender ("<PA3XYZ/P> K1ABC RR73"), QString {"K1ABC"});
+    QCOMPARE (sender ("W9XYZ <K1ABC/P> R-10"), QString {"K1ABC/P"});
+    QCOMPARE (sender ("TNX"), QString {});
+    QCOMPARE (sender ("K1ABC RR73; W9XYZ KH7Z -10"), QString {"KH7Z"});   // Fox (le < > gia' tolte da message ())
+  }
+
+  void notDecodedStopsAfterN ()
+  {
+    using namespace nbm::jtdxseq;
+    HeardContext c;
+    c.maxPeriods = 3; c.txEnabled = true; c.autoSeq = true; c.mode = "FT8"; c.ntx = 2; c.dx = "K1ABC";
+    HeardState s;
+    qint64 t = 1000000;
+    QString const tx {"K1ABC IC8TEM -10"};
+    QVERIFY (!onTxStartHeard (c, tx, t, T, s));             // prima TX: non si giudica
+    t += 2 * P; QVERIFY (!onTxStartHeard (c, tx, t, T, s));  // 1 periodo senza di lui
+    t += 2 * P; QVERIFY (!onTxStartHeard (c, tx, t, T, s));  // 2
+    noteDecode (s, "W9XYZ K1ABC -12", "K1ABC", baseOf, t + 5000);   // sentito mentre lavora un altro
+    t += 2 * P; QVERIFY (!onTxStartHeard (c, tx, t, T, s));  // conto da capo
+    QCOMPARE (s.missed, 0);
+    t += 2 * P; QVERIFY (!onTxStartHeard (c, tx, t, T, s));  // 1
+    t += 2 * P; QVERIFY (!onTxStartHeard (c, tx, t, T, s));  // 2
+    t += 2 * P; QVERIFY (onTxStartHeard (c, tx, t, T, s));   // 3: TX fermata
+    QCOMPARE (s.missed, 0);
+  }
+
+  void notDecodedLateLineCountsNextWindow ()
+  {
+    // una riga della fase tardiva arriva dopo l'inizio della TX: vale per la finestra dopo, mai una fermata in piu'
+    using namespace nbm::jtdxseq;
+    HeardContext c;
+    c.maxPeriods = 1; c.txEnabled = true; c.autoSeq = true; c.mode = "FT8"; c.ntx = 3; c.dx = "K1ABC";
+    HeardState s;
+    qint64 t = 1000000;
+    QString const tx {"K1ABC IC8TEM R-10"};
+    QVERIFY (!onTxStartHeard (c, tx, t, T, s));
+    noteDecode (s, "IC8TEM K1ABC -10", "K1ABC", baseOf, t + 2000);   // tardiva del periodo prima
+    t += 2 * P; QVERIFY (!onTxStartHeard (c, tx, t, T, s));
+  }
+
+  void notDecodedNotApplicable ()
+  {
+    using namespace nbm::jtdxseq;
+    HeardContext c;
+    c.maxPeriods = 1; c.txEnabled = true; c.autoSeq = true; c.mode = "FT8"; c.ntx = 2; c.dx = "K1ABC";
+    HeardState s;
+    qint64 t = 1000000;
+    auto twice = [&] (HeardContext const& cc, QString const& m) {
+        s = HeardState {};
+        bool a = onTxStartHeard (cc, m, t, T, s);
+        bool b = onTxStartHeard (cc, m, t + 2 * P, T, s);
+        bool d = onTxStartHeard (cc, m, t + 4 * P, T, s);   // N vale almeno 2 (revisione 11/12)
+        return a || b || d;
+      };
+    QVERIFY (twice (c, "K1ABC IC8TEM -10"));
+    // N = 1 vale 2: dopo due TX senza il DX non si ferma ancora
+    s = HeardState {};
+    QVERIFY (!onTxStartHeard (c, "K1ABC IC8TEM -10", t, T, s));
+    QVERIFY (!onTxStartHeard (c, "K1ABC IC8TEM -10", t + 2 * P, T, s));
+    auto off = c; off.maxPeriods = 0; QVERIFY (!twice (off, "K1ABC IC8TEM -10"));
+    auto ma = c; ma.multiAnswer = true; QVERIFY (!twice (ma, "K1ABC IC8TEM -10"));
+    auto cq = c; cq.ntx = 6; QVERIFY (!twice (cq, "CQ IC8TEM JN70"));
+    auto msk = c; msk.mode = "MSK144"; QVERIFY (!twice (msk, "K1ABC IC8TEM -10"));
+    auto arm = c; arm.callArmCalling = true; QVERIFY (!twice (arm, "K1ABC IC8TEM -10"));
+    auto nodx = c; nodx.dx.clear (); QVERIFY (!twice (nodx, "K1ABC IC8TEM -10"));
+    // pausa lunga fra due TX: si riparte da capo
+    s = HeardState {};
+    QVERIFY (!onTxStartHeard (c, "K1ABC IC8TEM -10", t, T, s));
+    QVERIFY (!onTxStartHeard (c, "K1ABC IC8TEM -10", t + 10 * P, T, s));
+  }
+
+  void busyHoldAndResume ()
+  {
+    using namespace nbm::jtdxseq;
+    BusyState s;
+    qint64 t = 1000000;
+    auto hold = [&] (int ntx, qint64 now) {
+        return holdTx (s, true, "K1ABC", ntx, true, true, false, false, "FT8", now, T);
+      };
+    noteBusy (s, "CQ K1ABC FN42", "K1ABC", "IC8TEM", baseOf, t);
+    QVERIFY (!hold (1, t + 1000));
+    noteBusy (s, "W9XYZ K1ABC -10", "K1ABC", "IC8TEM", baseOf, t + P);     // lavora W9XYZ
+    QVERIFY (hold (1, t + P + 1000));
+    QVERIFY (hold (2, t + P + 1000));
+    QVERIFY (!hold (3, t + P + 1000));                                     // dal Tx3 il QSO con me e' avviato
+    QCOMPARE (s.other, QString {"W9XYZ"});
+    QVERIFY (!holdTx (s, false, "K1ABC", 1, true, true, false, false, "FT8", t + P + 1000, T));   // spento
+    QVERIFY (!holdTx (s, true, "K1ABC", 1, true, true, true, false, "FT8", t + P + 1000, T));     // Multi Answer
+    QVERIFY (!holdTx (s, true, "G4XYZ", 1, true, true, false, false, "FT8", t + P + 1000, T));    // altro DX
+    noteBusy (s, "W9XYZ K1ABC RR73", "K1ABC", "IC8TEM", baseOf, t + 3 * P); // ha chiuso
+    QVERIFY (!hold (1, t + 3 * P + 1000));
+    noteBusy (s, "W9XYZ K1ABC R-05", "K1ABC", "IC8TEM", baseOf, t + 5 * P);
+    QVERIFY (hold (2, t + 5 * P + 1000));
+    QVERIFY (!hold (2, t + 9 * P + 1000));                                // 4 periodi senza sentirlo con l'altro
+    noteBusy (s, "IC8TEM K1ABC -11", "K1ABC", "IC8TEM", baseOf, t + 6 * P); // risponde a me
+    QVERIFY (!hold (2, t + 6 * P + 1000));
+    noteBusy (s, "W9XYZ <K1ABC/P> -10", "K1ABC", "IC8TEM", baseOf, t + 7 * P); // portatile, fra < >
+    QVERIFY (hold (1, t + 7 * P + 1000));
+    noteBusy (s, "W9XYZ K1ABC -10", "", "IC8TEM", baseOf, t + 8 * P);        // DX Call vuota
+    QVERIFY (!hold (1, t + 8 * P + 1000));
+  }
+
+  void directedCq ()
+  {
+    using nbm::jtdxseq::directedCqNotForMe;
+    QVERIFY (!directedCqNotForMe ("CQ K1ABC FN42", "EU", "NA"));
+    QVERIFY (directedCqNotForMe ("CQ NA K1ABC FN42", "EU", "NA"));
+    QVERIFY (!directedCqNotForMe ("CQ EU K1ABC FN42", "EU", "NA"));
+    QVERIFY (directedCqNotForMe ("CQ DX DL1ABC JO62", "EU", "EU"));
+    QVERIFY (!directedCqNotForMe ("CQ DX K1ABC FN42", "EU", "NA"));
+    QVERIFY (directedCqNotForMe ("CQ 145 DL1ABC JO62", "EU", "EU"));
+    QVERIFY (!directedCqNotForMe ("CQ POTA K1ABC FN42", "EU", "NA"));
+    QVERIFY (!directedCqNotForMe ("CQ TEST K1ABC FN42", "EU", "NA"));
+    QVERIFY (!directedCqNotForMe ("CQ NA K1ABC FN42", "", "NA"));         // il mio continente non si sa
+    QVERIFY (!directedCqNotForMe ("CQ DX K1ABC FN42", "NA", ""));
+    QVERIFY (!directedCqNotForMe ("K1ABC IC8TEM -10", "EU", "NA"));
+  }
+
+  void rigPassband ()   // voce 253
+  {
+    using nbm::rigpassband::clamp;
+    int a = 200, b = 4000;
+    clamp (a, b, 100, 2500);                 // filtro SSB 2,4 kHz
+    QCOMPARE (a, 200); QCOMPARE (b, 2600);
+    a = 200; b = 4000;
+    clamp (a, b, 0, 0);                      // non si sa: come prima
+    QCOMPARE (a, 200); QCOMPARE (b, 4000);
+    a = 200; b = 4000;
+    clamp (a, b, 1400, 1600);                // filtro CW 200 Hz: resterebbero meno di 500 Hz, non si tocca
+    QCOMPARE (a, 200); QCOMPARE (b, 4000);
+    a = 200; b = 4000;
+    clamp (a, b, 300, 5000);                 // filtro piu' largo della cascata: niente da cambiare
+    QCOMPARE (a, 200); QCOMPARE (b, 4000);
+    a = 500; b = 3000;
+    clamp (a, b, 1000, 2800);
+    QCOMPARE (a, 900); QCOMPARE (b, 2900);
+    nbm::rigpassband::set (100, 50);         // valori strani: si azzera
+    QCOMPARE (int (nbm::rigpassband::highHz), 0);
+    nbm::rigpassband::set (-2800, -100);     // LSB: non si usa
+    QCOMPARE (int (nbm::rigpassband::highHz), 0);
+    nbm::rigpassband::set (100, 3100);
+    QCOMPARE (int (nbm::rigpassband::lowHz), 100);
+    QCOMPARE (int (nbm::rigpassband::highHz), 3100);
+    nbm::rigpassband::clear ();
+  }
+
+  void adifUsState ()   // voce 255
+  {
+    QByteArray const rec {"<call:5>K1ABC <gridsquare:4>FN42"};
+    QCOMPARE (nbm::adifWithUsState (rec, "K", "MA"), QByteArray {"<call:5>K1ABC <gridsquare:4>FN42 <state:2>MA"});
+    QCOMPARE (nbm::adifWithUsState (rec, "KL", "AK"), QByteArray {rec + " <state:2>AK"});
+    QCOMPARE (nbm::adifWithUsState (rec, "I", "MA"), rec);          // non USA
+    QCOMPARE (nbm::adifWithUsState (rec, "K", "KS-MO"), rec);       // quadrato a cavallo: non si sa
+    QCOMPARE (nbm::adifWithUsState (rec, "K", "**"), rec);
+    QCOMPARE (nbm::adifWithUsState (rec, "K", ""), rec);
+    QByteArray const rtty {"<call:5>K1ABC <STATE:2>CT"};
+    QCOMPARE (nbm::adifWithUsState (rtty, "K", "MA"), rtty);        // gia' scritto dal contest
+  }
+
+  void agcBandMemory ()   // voce 256
+  {
+    using namespace nbm::tciagc;
+    BandMemory m;
+    QVERIFY (!switchBand (m, "20m", true, false, 10, -10, 30));    // prima banda: niente da rimettere
+    QVERIFY (!switchBand (m, "40m", true, false, 14, -10, 30));    // 20m = 14, 40m mai vista
+    auto v = switchBand (m, "20m", true, false, 5, -10, 30);       // 40m = 5, torna il 14 dei 20m
+    QVERIFY (v && *v == 14);
+    v = switchBand (m, "40m", true, false, 14, -10, 30);
+    QVERIFY (v && *v == 5);
+    QVERIFY (!switchBand (m, "40m", true, false, 5, -10, 30));     // stessa banda
+    QVERIFY (!switchBand (m, "20m", true, true, 5, -10, 30));      // a mano: NBMODES non tocca
+    m = BandMemory {};
+    switchBand (m, "6m", true, false, 0, -10, 50);
+    switchBand (m, "2m", true, false, 40, -10, 50);                  // 6m lasciata a 40
+    v = switchBand (m, "6m", true, false, 0, -10, 30);             // limiti cambiati: si resta dentro
+    QVERIFY (v && *v == 30);
+    QVERIFY (!switchBand (m, "2m", false, false, 0, -10, 30));     // guadagno non ancora letto
+  }
+
+  void qsyMessage ()   // voce 260
+  {
+    using nbm::qsymsg::compose;
+    QCOMPARE (compose (14080., "FT4"), QString {"QSY 14080 FT4"});
+    QCOMPARE (compose (7056., "ft8"), QString {"QSY 7056 FT8"});
+    QCOMPARE (compose (14080., ""), QString {"QSY 14080"});
+    QCOMPARE (compose (144174., "FT8"), QString {"QSY 144174"});      // il modo non ci sta: via
+    QCOMPARE (compose (50313.5, ""), QString {"QSY 50313.5"});
+    QCOMPARE (compose (10368100.5, "FT8"), QString {"QSY 10368101"});  // 13 caratteri: decimali via
+    QCOMPARE (compose (0., "FT8"), QString {});
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmJtdxRc9)
+#include "test_nbm_jtdx_rc9.moc"

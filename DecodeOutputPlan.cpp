@@ -380,6 +380,29 @@ namespace DecodeOutputPlan
     return MessageKind::Normal;
   }
 
+  QString moreFiltersReason (DecodedText const& message, QString const& deCall,
+                             VisibilityFilterContext const& context)
+  {
+    auto const words = message.message ().split (' ', SkipEmptyParts);
+    if (words.isEmpty ()) return {};
+    // revisione 11/12: message () ha gia' tolto le < >, «<...>» resta solo nella riga intera
+    if (context.hideHashCall && message.clean_string ().contains (QLatin1String ("<...>")))
+      return QStringLiteral ("unresolved-hash filter");
+    if (context.onlyCqAndEnds)
+      {
+        bool const cq = words.front () == QLatin1String ("CQ") || words.front () == QLatin1String ("QRZ");
+        auto const& last = words.back ();
+        bool const end = message.isStandardMessage ()
+          && (last == QLatin1String ("RR73") || last == QLatin1String ("73"));
+        if (!cq && !end) return QStringLiteral ("CQ/RR73/73-only filter");
+      }
+    if (context.hideUnknownDxcc && context.countryName && !deCall.isEmpty ()
+        && !deCall.startsWith ('<') && !deCall.contains (QLatin1String ("..."))
+        && context.countryName (deCall).isEmpty ())
+      return QStringLiteral ("unknown-DXCC filter");
+    return {};
+  }
+
   VisibilityFilterDecision decideVisibilityFilter(DecodedText const& message,
                                                   VisibilityFilterContext const& context)
   {
@@ -421,6 +444,21 @@ namespace DecodeOutputPlan
           {
             decision.filtered = true;
             if (decision.reason.isEmpty()) decision.reason = "message-kind filter";
+          }
+      }
+    // voce 252 (JTDX rc9: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly)
+    if (!context.bypass && !context.alwaysPassed && !context.involvesCurrentDx
+        && (context.hideHashCall || context.hideUnknownDxcc || context.onlyCqAndEnds)
+        && !(context.myCall.size ()
+             && (' ' + message.message ().remove ('<').remove ('>') + ' ').contains (' ' + context.myCall + ' '))
+        && !(context.myCall.contains ('/')
+             && (' ' + message.message ().remove ('<').remove ('>') + ' ').contains (' ' + Radio::base_callsign (context.myCall) + ' ')))
+      {
+        auto const why = moreFiltersReason (message, deCall, context);
+        if (!why.isEmpty ())
+          {
+            decision.filtered = true;
+            if (decision.reason.isEmpty ()) decision.reason = why;
           }
       }
     if (!context.bypass && context.hideWorkedToday) {

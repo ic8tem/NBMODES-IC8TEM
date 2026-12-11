@@ -226,6 +226,7 @@ class Cloudlog;
 #include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
+#include "widgets/NbmJtdxSeq.hpp"   // IC8TEM-Claude (11/12, voci 250-251, da JTDX rc9)
 
 #ifdef WIN32
 class MMTTYIF;
@@ -1378,6 +1379,9 @@ private:
   QAction * m_nbmHideFreeText {nullptr};
   QAction * m_nbmHideContest {nullptr};
   QAction * m_nbmHideTelemetry {nullptr};
+  QAction * m_nbmHideHashCall {nullptr};     // voce 252 (JTDX rc9)
+  QAction * m_nbmHideUnknownDxcc {nullptr};
+  QAction * m_nbmOnlyCqEnds {nullptr};
   // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
   QPointer<QLabel> m_nbmStatLabel;
   // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio nella testata e correzione dell'ora del programma
@@ -2301,6 +2305,13 @@ private:
   QString m_nbmMsHeardCall;      // ultimo corrispondente sentito e quando
   qint64 m_nbmMsHeardMs {0};
   void nbmRepeatNoteDecode (QString const& message);
+  // IC8TEM-Claude (11/12, voci 250-251, da JTDX rc9): DX non decodificato per N periodi, pausa se il DX lavora un altro,
+  // CQ direzionali non per me (regole in widgets/NbmJtdxSeq.hpp)
+  nbm::jtdxseq::HeardState m_nbmDxHeard;
+  nbm::jtdxseq::BusyState m_nbmDxBusy;
+  qint64 m_nbmDxBusyLoggedMs {0};
+  void nbmJtdxSeqNoteDecode (QString const& message);
+  bool nbmDirectedCqNotForMe (QString const& message);
 
   static constexpr QsoProgress CALLING {QsoProgress::Calling};
   static constexpr QsoProgress REPLYING {QsoProgress::Replying};
