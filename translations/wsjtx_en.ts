@@ -17303,6 +17303,8 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <location filename="../widgets/NbmGpu.cpp" line="229"/>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

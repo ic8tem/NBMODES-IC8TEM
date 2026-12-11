@@ -17856,6 +17856,9 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>zīmē CPU: mazāk nekā 3 GB RAM</translation>
+        <location filename="../widgets/NbmGpu.cpp" line="229"/>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>zīmē CPU: mazāk nekā 6 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

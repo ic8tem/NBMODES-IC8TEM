@@ -18309,6 +18309,9 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>a CPU rajzolja: kevesebb mint 3 GB RAM</translation>
+        <location filename="../widgets/NbmGpu.cpp" line="229"/>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>a CPU rajzolja: kevesebb mint 6 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

@@ -185,6 +185,17 @@ private Q_SLOTS:
     QSettings::setPath (QSettings::IniFormat, QSettings::UserScope, dir_.path ());
   }
 
+  // voce 160: un periodo azzerato non tiene le zone della rete N1 del periodo prima (ne' le toglie al periodo copiato)
+  void clear_drops_auto_zones ()
+  {
+    nbm::PingPeriod p;
+    p.autoZones << nbm::PingPeriod::Auto {1.0, 1.5, 0, 0.9f};
+    nbm::PingPeriod const previous = p;
+    p.clear ();
+    QVERIFY (p.autoZones.isEmpty ());
+    QCOMPARE (previous.autoZones.size (), 1);
+  }
+
   void window_2d_30s () {run (false, false, 30, 9);}
   void window_2d_15s_speed4 () {run (false, false, 15, 4);}
   void embedded_2d_30s () {run (true, false, 30, 9);}

@@ -29,7 +29,7 @@ namespace nbm
 
   enum class GpuWaterfall {Auto = 0, On = 1, Off = 2};
   GpuWaterfall gpuWaterfallSetting (QSettings *);
-  // Decisione all'avvio: OpenGL funzionante, non software, RAM >= 3 GB, GPU non gia' oltre il 70%.
+  // Decisione all'avvio: OpenGL funzionante, non software, GPU non gia' oltre il 70%; in «Auto» anche RAM >= 6 GB (voce 160).
   bool gpuWaterfallWanted (QSettings *, QString * why = nullptr);
 }
 #endif

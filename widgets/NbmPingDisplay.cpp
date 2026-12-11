@@ -36,6 +36,18 @@ namespace nbm
 {
   namespace
   {
+    // voce 160: famiglia del modo MS per la casella «Anche MSK144» (vuota = niente casella: MSK144, MSKMS, JT6M)
+    QString msk144Family (QString const& mode)
+    {
+      if (mode == "FSK441" || mode == "FSK315") return QStringLiteral ("FSK441");
+      if (mode == "JTMS") return mode;
+      if (mode.startsWith ("ISCAT")) return QStringLiteral ("ISCAT");
+      return {};
+    }
+  }
+
+  namespace
+  {
     void fft (std::vector<std::complex<float>> & a)
     {
       int const n = int (a.size ());
@@ -111,6 +123,9 @@ namespace nbm
     segColumns = -1;
     // voce 160: assegnazione e non clear (): dopo previous_ = current_ i dati sono condivisi e clear () li copierebbe
     pingCols = QVector<PingColumn> {};
+    // IC8TEM-Claude (11/12, voce 160, revisione): le zone della rete N1 restavano del periodo prima: con «Auto» il pannello
+    // del periodo nuovo le mostrava finche' runAuto di fine periodo non le rifaceva
+    autoZones = QList<Auto> {};
   }
 
   // ---------------------------------------------------------------- pannello (ingrandimento o periodo intero)
@@ -391,6 +406,7 @@ namespace nbm
             msMode_ = QString {m} == "ISCAT" ? QString {"ISCAT-B"} : QString {m};
             if (modeLab_) modeLab_->setText (msMode_);
             updateFskBox ();
+            updateMskAlso ();
             Q_EMIT msModeChanged (msMode_);
           });
         // IC8TEM-Claude (6/12): pillole dei modi con i colori del tema (come la striscia dei modi), non piu' blu fisso
@@ -768,6 +784,21 @@ namespace nbm
       }
       h->addWidget (fskBox_);
       updateFskBox ();
+      // IC8TEM-Claude (11/12, voce 160, IC8TEM: «in JT6M mi serve solo JT6M. in FSK441 mi metti opzionale con tickbox
+      // sulla GUI il decoder MSK144», «anche per JTMS ISCAT»): con il display MS in un modo di MSHV la radio resta in
+      // MSK144 e il decoder MSK144 di WSJT-X girava sempre sullo stesso audio (in JT6M circa 85 dei 110 punti di CPU
+      // della misura del 10/12). Ora a scelta, per modo; in JT6M mai
+      mskAlso_ = new QCheckBox {tr ("Also MSK144"), status_};
+      mskAlso_->setObjectName ("nbmPingMsk144Also");
+      mskAlso_->setToolTip (tr ("Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode "
+                                "(MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. "
+                                "Saved for each mode; in JT6M it never runs"));
+      connect (mskAlso_, &QCheckBox::toggled, this, [this] (bool on) {
+          auto const fam = msk144Family (msMode_);
+          if (!fam.isEmpty ()) QSettings {}.setValue ("NBM/PingDisplay/Msk144Also/" + fam, on);
+        });
+      h->addWidget (mskAlso_);
+      updateMskAlso ();
       auto toggle = [this, h] (QString const& text, QString const& tip, bool on) {
           auto * b = new QPushButton {text, status_};
           b->setCheckable (true);
@@ -926,6 +957,22 @@ namespace nbm
     if (minutes > 0) skedMin_->setValue (minutes);
     skedMin_->setEnabled (!on);
     skedBtn_->setText (on ? tr ("Sked %1'").arg (minutesLeft) : tr ("Sked"));
+  }
+
+  void PingDisplay::updateMskAlso ()
+  {
+    if (!mskAlso_) return;
+    auto const fam = msk144Family (msMode_);
+    QSignalBlocker block {mskAlso_};
+    mskAlso_->setChecked (!fam.isEmpty () && QSettings {}.value ("NBM/PingDisplay/Msk144Also/" + fam, false).toBool ());
+    mskAlso_->setVisible (!fam.isEmpty ());
+  }
+
+  bool PingDisplay::msk144Also () const
+  {
+    if (msMode_ == "MSK144" || msMode_ == "MSKMS") return true;
+    if (msk144Family (msMode_).isEmpty ()) return false;   // JT6M
+    return mskAlso_ && mskAlso_->isChecked ();
   }
 
   void PingDisplay::updateFskBox ()

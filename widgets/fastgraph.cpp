@@ -70,6 +70,21 @@ void FastGraph::plotSpec(bool diskData, int UTCdisk)
   ui->fastPlot->draw();
 }
 
+void FastGraph::trackSpec(bool diskData, int UTCdisk)
+{
+  ui->fastPlot->m_diskData=diskData;
+  ui->fastPlot->m_UTCdisk=UTCdisk;
+  ui->fastPlot->track();
+}
+
+// IC8TEM-Claude (10/12, voce 160): a finestra nascosta il disegno non si aggiorna (MainWindow::fastSink chiama
+// trackSpec): quando si riapre (anche da nbmRestoreFamilyWindows) si ridisegna tutto con lo stato corrente
+void FastGraph::showEvent(QShowEvent * e)
+{
+  ui->fastPlot->redraw();
+  QDialog::showEvent(e);
+}
+
 void FastGraph::on_gainSlider_valueChanged(int value)
 {
   ui->fastPlot->setPlotGain(value);

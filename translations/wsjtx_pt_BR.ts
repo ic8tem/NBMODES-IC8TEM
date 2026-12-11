@@ -17991,6 +17991,9 @@ No horário de fim (ou ao fechar o programa) você será perguntado se quer o ex
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>desenhado pela CPU: menos de 3 GB de RAM</translation>
+        <location filename="../widgets/NbmGpu.cpp" line="229"/>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>desenhado pela CPU: menos de 6 GB de RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

@@ -17989,6 +17989,9 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>joonistab CPU: vähem kui 3 GB RAM-i</translation>
+        <location filename="../widgets/NbmGpu.cpp" line="229"/>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>joonistab CPU: vähem kui 6 GB RAM-i</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

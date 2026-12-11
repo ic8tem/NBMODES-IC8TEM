@@ -1347,3 +1347,9 @@ add_executable (nbm_n2_features EXCLUDE_FROM_ALL nbm_n2_features.cpp
 target_include_directories (nbm_n2_features PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (nbm_n2_features wsjt_qt wsjt_cxx wsjt_fort_common
   Boost::log_setup Qt5::Network Qt5::Widgets Qt5::WebSockets Qt5::Test)
+# NBMODES-IC8TEM, voce 160: Fast Graph nascosta (track) e riaperta (redraw) come se fosse stata disegnata sempre
+add_executable (test_nbm_fastplot test_nbm_fastplot.cpp ${CMAKE_SOURCE_DIR}/widgets/fastplot.cpp)
+target_include_directories (test_nbm_fastplot PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_fastplot Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_fastplot COMMAND test_nbm_fastplot)
+set_tests_properties (test_nbm_fastplot PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

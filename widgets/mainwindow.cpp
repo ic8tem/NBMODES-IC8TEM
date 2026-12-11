@@ -3788,7 +3788,12 @@ void MainWindow::fastSink(qint64 frames)
     {
       static QVector<short> clean;
       static int done = 0;
-      if (clean.size () != int (sizeof dec_data.d2 / sizeof dec_data.d2[0])) clean.resize (int (sizeof dec_data.d2 / sizeof dec_data.d2[0]));
+      // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): la copia pulita era
+      // grande quanto dec_data.d2 (circa 43 MB, azzerati al primo uso) ma MSK144 ne usa al massimo un periodo (30 s:
+      // oltre, hspec non legge piu'). Ora 60 s: hspec legge il primo blocco di ogni chiamata senza confrontarlo con k,
+      // e con blocchi audio piu' corti del suo passo (512) potrebbe arrivare fino a circa 1,8 volte k; mai meno di k,
+      // perche' con un file (diskData) il pulitore scrive fino a k. Circa 41 MB di RAM in meno con ZAP o NB2 accesi.
+      if (clean.size () < k) clean.resize (qMax (k, 60 * 12000));
       if (k < done) {done = 0; nbm_mscleaner_reset ();}
       if (k > done)
         {
@@ -3808,6 +3813,22 @@ void MainWindow::fastSink(qint64 frames)
   // IC8TEM-Claude (6/12, voce 9c): con «solo MSHV» il decoder in tempo reale di WSJT-X (mskrtd dentro hspec) non
   // gira; lo spettro si calcola lo stesso. MSHV decodifica il periodo dal display MS.
   bool bmskRt = bmsk144 && !m_nbmMsk144MshvOnly;
+  // IC8TEM-Claude (11/12, voce 160, IC8TEM: «in JT6M mi serve solo JT6M. in FSK441 mi metti opzionale con tickbox sulla
+  // GUI il decoder MSK144», «anche per JTMS ISCAT»): col display MS in un modo di MSHV la radio resta in MSK144 (D5) e
+  // mskrtd girava a ogni blocco audio (in JT6M circa 85 dei 110 punti di CPU, misura del 10/12). Ora in JT6M mai, in
+  // FSK441/FSK315, JTMS e ISCAT solo con la casella «Anche MSK144» del display MS
+  if (bmsk144 && m_nbmPing)
+    {
+      bool const also = m_nbmPing->msk144Also ();
+      static QString lastMs;
+      QString const ms = m_nbmPing->msMode () + (also ? QStringLiteral (" +MSK144") : QString {});
+      if (ms != lastMs)
+        {
+          lastMs = ms;
+          LOG_INFO ("Display MS " << m_nbmPing->msMode () << ": decoder MSK144 in tempo reale " << (also ? "acceso" : "spento"));
+        }
+      if (!also) bmskRt = false;
+    }
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
   hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,
@@ -3820,7 +3841,10 @@ void MainWindow::fastSink(qint64 frames)
   t = t.asprintf(" Rx noise: %5.1f ",px);
   ui->signal_meter_widget->setValue(rmsNoGain,pxmax); // Update thermometer
   nbmLevel (rmsNoGain, pxmax);   // NBMODES: barra MS stile MSHV
-  m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
+  // IC8TEM-Claude (10/12, voce 160): con la finestra FastGraph chiusa si aggiorna solo lo stato (ore, colonna): niente
+  // disegno su un pixmap che nessuno vede; alla riapertura showEvent la ridisegna da fast_s/fast_s2
+  if (m_fastGraph->isVisible ()) m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
+  else m_fastGraph->trackSpec(m_diskData,m_UTCdisk);
   // NBMODES (G3): display meteor scatter del bozzetto PingMS
   if (m_nbmPing && m_mode == "MSK144")
     {
@@ -18647,36 +18671,48 @@ void MainWindow::check_button_color()
         set_style_sheet_if_changed(ui->tx4, "");
         if (!keepTx5) set_style_sheet_if_changed(ui->tx5, "");
     }
+    // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): qui, ogni 100 ms, i
+    // pulsanti del gruppo di bande attivo si mostravano tutti e quelli nascosti dall'operatore venivano rinascosti subito
+    // dopo (TopBars::setHiddenBands in fondo e la rete di sicurezza di TopBars::eventFilter): per ogni banda nascosta
+    // 10 ridisposizioni della finestra al secondo, invisibili ma pagate (IC8TEM ne nasconde 14). Ora una banda nascosta
+    // non si mostra proprio; a schermo non cambia nulla. La rete di sicurezza resta.
+    QStringList const nbmHiddenBands = [this] {
+        auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+        return tb ? tb->hiddenBands () : QStringList {};
+      } ();
+    auto const nbmShowBand = [&nbmHiddenBands] (QPushButton * b, bool on) {
+        b->setVisible (on && !nbmHiddenBands.contains (b->objectName ()));
+      };
     if (ui->actionBand_Buttons->isChecked()) {
       QString band=m_config.bands()->find(m_operatingFrequency.rx ());
       if (ui->actionVHF_UHF_Buttons->isChecked()) {
-          ui->pb160->setVisible(false);
-          ui->pb80->setVisible(false);
-          ui->pb60->setVisible(false);
-          ui->pb40->setVisible(false);
-          ui->pb30->setVisible(false);
-          ui->pb20->setVisible(false);
-          ui->pb17->setVisible(false);
-          ui->pb15->setVisible(false);
-          ui->pb12->setVisible(false);
-          ui->pb10->setVisible(false);
-          ui->pb8->setVisible(true);
-          ui->pb6->setVisible(false);
-          ui->pb2->setVisible(false);
-          ui->pb70->setVisible(false);
-          ui->pb50->setVisible(true);
-          ui->pb4->setVisible(true);
-          ui->pb144->setVisible(true);
-          ui->pb220->setVisible(true);
-          ui->pb432->setVisible(true);
-          ui->pb902->setVisible(true);
-          ui->pb23->setVisible(true);
-          ui->pb13->setVisible(true);
-          ui->pbQO100->setVisible(true);   // IC8TEM-Claude (9/12, QO-100)
-          ui->pb9->setVisible(true);
-          ui->pb5G->setVisible(true);
-          ui->pb10G->setVisible(true);
-          ui->pb24G->setVisible(true);
+          nbmShowBand (ui->pb160, false);
+          nbmShowBand (ui->pb80, false);
+          nbmShowBand (ui->pb60, false);
+          nbmShowBand (ui->pb40, false);
+          nbmShowBand (ui->pb30, false);
+          nbmShowBand (ui->pb20, false);
+          nbmShowBand (ui->pb17, false);
+          nbmShowBand (ui->pb15, false);
+          nbmShowBand (ui->pb12, false);
+          nbmShowBand (ui->pb10, false);
+          nbmShowBand (ui->pb8, true);
+          nbmShowBand (ui->pb6, false);
+          nbmShowBand (ui->pb2, false);
+          nbmShowBand (ui->pb70, false);
+          nbmShowBand (ui->pb50, true);
+          nbmShowBand (ui->pb4, true);
+          nbmShowBand (ui->pb144, true);
+          nbmShowBand (ui->pb220, true);
+          nbmShowBand (ui->pb432, true);
+          nbmShowBand (ui->pb902, true);
+          nbmShowBand (ui->pb23, true);
+          nbmShowBand (ui->pb13, true);
+          nbmShowBand (ui->pbQO100, true);   // IC8TEM-Claude (9/12, QO-100)
+          nbmShowBand (ui->pb9, true);
+          nbmShowBand (ui->pb5G, true);
+          nbmShowBand (ui->pb10G, true);
+          nbmShowBand (ui->pb24G, true);
           if (band=="8m") {
             set_style_sheet_if_changed(ui->pb8, g_nbmSel);
           } else {
@@ -18797,34 +18833,34 @@ void MainWindow::check_button_color()
               }
           }
       } else {
-        ui->pb160->setVisible(true);
-        ui->pb80->setVisible(true);
-        ui->pb60->setVisible(true);
-        ui->pb40->setVisible(true);
-        ui->pb30->setVisible(true);
-        ui->pb20->setVisible(true);
-        ui->pb17->setVisible(true);
-        ui->pb15->setVisible(true);
-        ui->pb12->setVisible(true);
-        ui->pb10->setVisible(true);
-        ui->pb8->setVisible(true);   // NBMODES (1/12): 8 m anche con i pulsanti HF
-        ui->pb6->setVisible(true);
-        ui->pb2->setVisible(true);
-        ui->pb70->setVisible(true);
-        ui->pb50->setVisible(false);
-        ui->pb4->setVisible(true);   // NBMODES (1/12): 4 m anche con i pulsanti HF
-        ui->pb144->setVisible(false);
-        ui->pb220->setVisible(false);
-        ui->pb432->setVisible(false);
-        ui->pb902->setVisible(false);
-        ui->pb23->setVisible(false);
-        ui->pb13->setVisible(false);
-        ui->pbQO100->setVisible(nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
+        nbmShowBand (ui->pb160, true);
+        nbmShowBand (ui->pb80, true);
+        nbmShowBand (ui->pb60, true);
+        nbmShowBand (ui->pb40, true);
+        nbmShowBand (ui->pb30, true);
+        nbmShowBand (ui->pb20, true);
+        nbmShowBand (ui->pb17, true);
+        nbmShowBand (ui->pb15, true);
+        nbmShowBand (ui->pb12, true);
+        nbmShowBand (ui->pb10, true);
+        nbmShowBand (ui->pb8, true);   // NBMODES (1/12): 8 m anche con i pulsanti HF
+        nbmShowBand (ui->pb6, true);
+        nbmShowBand (ui->pb2, true);
+        nbmShowBand (ui->pb70, true);
+        nbmShowBand (ui->pb50, false);
+        nbmShowBand (ui->pb4, true);   // NBMODES (1/12): 4 m anche con i pulsanti HF
+        nbmShowBand (ui->pb144, false);
+        nbmShowBand (ui->pb220, false);
+        nbmShowBand (ui->pb432, false);
+        nbmShowBand (ui->pb902, false);
+        nbmShowBand (ui->pb23, false);
+        nbmShowBand (ui->pb13, false);
+        nbmShowBand (ui->pbQO100, nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
         set_style_sheet_if_changed(ui->pbQO100, m_config.bands ()->find (m_operatingFrequency.rx ()) == "QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-        ui->pb9->setVisible(false);
-        ui->pb5G->setVisible(false);
-        ui->pb10G->setVisible(false);
-        ui->pb24G->setVisible(false);
+        nbmShowBand (ui->pb9, false);
+        nbmShowBand (ui->pb5G, false);
+        nbmShowBand (ui->pb10G, false);
+        nbmShowBand (ui->pb24G, false);
         // IC8TEM-Claude (9/12, QO-100): con i pulsanti HF le bande solo VHF/UHF (1,25 m, 33 cm, 23 cm, 13 cm ... 1,25 cm)
         // restavano sempre nascoste, anche se accese in Vista › Pulsanti dei modi e delle bande. Ora compaiono
         // quando la scelta delle bande e' stata fatta (NBM/HiddenBands salvata) e le include; di serie come prima
@@ -18838,7 +18874,7 @@ void MainWindow::check_button_color()
                                     V {ui->pb9, "9cm"}, V {ui->pb5G, "6cm"}, V {ui->pbQO100, "QO-100"}, V {ui->pb10G, "3cm"}, V {ui->pb24G, "1.25cm"}})
                 {
                   if (hidden.contains (v.b->objectName ())) continue;
-                  v.b->setVisible (true);
+                  nbmShowBand (v.b, true);
                   set_style_sheet_if_changed (v.b, band == QLatin1String {v.band} ? g_nbmSel
                                               : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
                 }
@@ -18973,34 +19009,34 @@ void MainWindow::check_button_color()
         }
       }
     } else {
-      ui->pb160->setVisible(false);
-      ui->pb80->setVisible(false);
-      ui->pb60->setVisible(false);
-      ui->pb40->setVisible(false);
-      ui->pb30->setVisible(false);
-      ui->pb20->setVisible(false);
-      ui->pb17->setVisible(false);
-      ui->pb15->setVisible(false);
-      ui->pb12->setVisible(false);
-      ui->pb10->setVisible(false);
-      ui->pb8->setVisible(false);
-      ui->pb6->setVisible(false);
-      ui->pb2->setVisible(false);
-      ui->pb70->setVisible(false);
-      ui->pb50->setVisible(false);
-      ui->pb4->setVisible(false);
-      ui->pb144->setVisible(false);
-      ui->pb220->setVisible(false);
-      ui->pb432->setVisible(false);
-      ui->pb902->setVisible(false);
-      ui->pb23->setVisible(false);
-      ui->pb13->setVisible(false);
-      ui->pbQO100->setVisible(nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
+      nbmShowBand (ui->pb160, false);
+      nbmShowBand (ui->pb80, false);
+      nbmShowBand (ui->pb60, false);
+      nbmShowBand (ui->pb40, false);
+      nbmShowBand (ui->pb30, false);
+      nbmShowBand (ui->pb20, false);
+      nbmShowBand (ui->pb17, false);
+      nbmShowBand (ui->pb15, false);
+      nbmShowBand (ui->pb12, false);
+      nbmShowBand (ui->pb10, false);
+      nbmShowBand (ui->pb8, false);
+      nbmShowBand (ui->pb6, false);
+      nbmShowBand (ui->pb2, false);
+      nbmShowBand (ui->pb70, false);
+      nbmShowBand (ui->pb50, false);
+      nbmShowBand (ui->pb4, false);
+      nbmShowBand (ui->pb144, false);
+      nbmShowBand (ui->pb220, false);
+      nbmShowBand (ui->pb432, false);
+      nbmShowBand (ui->pb902, false);
+      nbmShowBand (ui->pb23, false);
+      nbmShowBand (ui->pb13, false);
+      nbmShowBand (ui->pbQO100, nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
       set_style_sheet_if_changed(ui->pbQO100, m_config.bands ()->find (m_operatingFrequency.rx ()) == "QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-      ui->pb9->setVisible(false);
-      ui->pb5G->setVisible(false);
-      ui->pb10G->setVisible(false);
-      ui->pb24G->setVisible(false);
+      nbmShowBand (ui->pb9, false);
+      nbmShowBand (ui->pb5G, false);
+      nbmShowBand (ui->pb10G, false);
+      nbmShowBand (ui->pb24G, false);
     }
     static QString const monitor_button_style {
       "QPushButton {border: 1px solid palette(mid); border-radius: 5px; padding: 3px; "

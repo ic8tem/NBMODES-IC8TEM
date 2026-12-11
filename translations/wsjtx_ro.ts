@@ -17456,8 +17456,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>desenat de CPU: mai puțin de 3 GB de RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>desenat de CPU: mai puțin de 6 GB de RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>
