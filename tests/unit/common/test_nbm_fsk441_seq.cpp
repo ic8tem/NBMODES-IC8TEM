@@ -74,22 +74,66 @@ private Q_SLOTS:
   // letta come 0 e il rapporto restava «26»); la forza sulla scala dei dB di MSHV, soglie 5/11/15 del suo rapporto FSK441
   void reportJt6m ()
   {
-    QCOMPARE (report (14160, 32, true), QStringLiteral ("39"));  // ALL.TXT di MSHV 10/12 20:06:30, 14.16 s 32 dB
-    QCOMPARE (report (3990, 13, true), QStringLiteral ("28"));   // pezzo da 3.99 s a 13 dB
-    QCOMPARE (report (0, 18, true), QStringLiteral ("26"));   // senza durata resta 26 (il difetto della voce 146)
-    QCOMPARE (report (1, 18, true), QStringLiteral ("29"));   // anche un ping brevissimo misurato conta
+    QCOMPARE (report (14160, 32, Scale::Jt6m), QStringLiteral ("39"));  // ALL.TXT di MSHV 10/12 20:06:30, 14.16 s 32 dB
+    QCOMPARE (report (3990, 13, Scale::Jt6m), QStringLiteral ("28"));   // pezzo da 3.99 s a 13 dB
+    QCOMPARE (report (0, 18, Scale::Jt6m), QStringLiteral ("26"));   // senza durata resta 26 (il difetto della voce 146)
+    QCOMPARE (report (1, 18, Scale::Jt6m), QStringLiteral ("29"));   // anche un ping brevissimo misurato conta
     QCOMPARE (report (1, 18), QStringLiteral ("28"));         // la stessa riga sulla scala FSK441
-    QCOMPARE (report (300, 2, true), QStringLiteral ("26"));
-    QCOMPARE (report (300, 5, true), QStringLiteral ("27"));
-    QCOMPARE (report (300, 10, true), QStringLiteral ("27"));
-    QCOMPARE (report (300, 11, true), QStringLiteral ("28"));
-    QCOMPARE (report (300, 14, true), QStringLiteral ("28"));
-    QCOMPARE (report (300, 15, true), QStringLiteral ("29"));
-    QCOMPARE (report (300, 20, true), QStringLiteral ("29"));
+    QCOMPARE (report (300, 2, Scale::Jt6m), QStringLiteral ("26"));
+    QCOMPARE (report (300, 5, Scale::Jt6m), QStringLiteral ("27"));
+    QCOMPARE (report (300, 10, Scale::Jt6m), QStringLiteral ("27"));
+    QCOMPARE (report (300, 11, Scale::Jt6m), QStringLiteral ("28"));
+    QCOMPARE (report (300, 14, Scale::Jt6m), QStringLiteral ("28"));
+    QCOMPARE (report (300, 15, Scale::Jt6m), QStringLiteral ("29"));
+    QCOMPARE (report (300, 20, Scale::Jt6m), QStringLiteral ("29"));
     QCOMPARE (report (300, 20), QStringLiteral ("28"));         // con le soglie FSK441 il 9 non arrivava mai
-    QCOMPARE (report (6000, 12, true), QStringLiteral ("38"));
-    QCOMPARE (report (300, -99, true), QStringLiteral ("26"));  // forza non misurata
-    QCOMPARE (messages (kMy, QStringLiteral ("IV3KKW"), report (400, 16, true)).tx[2], QStringLiteral ("IV3KKW IC8TEM 29"));
+    QCOMPARE (report (6000, 12, Scale::Jt6m), QStringLiteral ("38"));
+    QCOMPARE (report (300, -99, Scale::Jt6m), QStringLiteral ("26"));  // forza non misurata
+    QCOMPARE (messages (kMy, QStringLiteral ("IV3KKW"), report (400, 16, Scale::Jt6m)).tx[2], QStringLiteral ("IV3KKW IC8TEM 29"));
+  }
+
+  // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»). MSKMS: rapporti che
+  // MSHV stesso scrive in colonna 4 (banco nbm_ms_txgen_prova, ping di 0.6 e 0.8 s: 580 ms 0 dB -> 36, 640 ms 8 dB ->
+  // 37, 640 ms 20 dB -> 39, uguali col guadagno dell'audio da 0.1 a 30)
+  void reportMskms ()
+  {
+    QCOMPARE (scaleFor (QStringLiteral ("MSKMS")), Scale::Mskms);
+    QCOMPARE (report (580, 0, Scale::Mskms), QStringLiteral ("36"));
+    QCOMPARE (report (640, 8, Scale::Mskms), QStringLiteral ("37"));
+    QCOMPARE (report (640, 20, Scale::Mskms), QStringLiteral ("39"));
+    QCOMPARE (report (640, 20), QStringLiteral ("28"));          // con la scala FSK441 sarebbe stato 28
+    QCOMPARE (report (499, 20, Scale::Mskms), QStringLiteral ("29"));
+    QCOMPARE (report (1000, 20, Scale::Mskms), QStringLiteral ("49"));
+    QCOMPARE (report (5000, 20, Scale::Mskms), QStringLiteral ("59"));
+    QCOMPARE (report (0, 20, Scale::Mskms), QStringLiteral ("26"));   // senza durata misurata
+    QCOMPARE (cleanTx (QStringLiteral ("IV3KKW IC8TEM +02"), QStringLiteral ("MSKMS")), QStringLiteral ("IV3KKW IC8TEM +02"));
+    QCOMPARE (adifMode (QStringLiteral ("MSKMS")), QStringLiteral ("MSK144"));
+  }
+
+  // ISCAT: dB = segnale mediato del decoder ISCAT di MSHV (colonna 2), indipendente dal livello; durata = tempo
+  // analizzato (colonna 10). Banco nbm_ms_gen ISCAT-B, rumore 300: ampiezza 300 -> -7 dB, 1000 -> -3/-2, 3000 -> -1/0,
+  // 10000 -> +1/+2
+  void reportIscat ()
+  {
+    QCOMPARE (scaleFor (QStringLiteral ("ISCAT-B")), Scale::Iscat);
+    QCOMPARE (scaleFor (QStringLiteral ("ISCAT-A")), Scale::Iscat);
+    QCOMPARE (scaleFor (QStringLiteral ("FSK441")), Scale::Fsk441);
+    QCOMPARE (scaleFor (QStringLiteral ("JT6M")), Scale::Jt6m);
+    QCOMPARE (report (1100, -7, Scale::Iscat), QStringLiteral ("26"));
+    QCOMPARE (report (2200, -3, Scale::Iscat), QStringLiteral ("27"));
+    QCOMPARE (report (4500, 0, Scale::Iscat), QStringLiteral ("28"));
+    QCOMPARE (report (14500, 2, Scale::Iscat), QStringLiteral ("39"));
+    QCOMPARE (report (14500, 2), QStringLiteral ("36"));          // con la scala FSK441 sarebbe stato 36
+    QCOMPARE (report (0, 2, Scale::Iscat), QStringLiteral ("26"));
+    // geniscat: 0-9 A-Z spazio / . ? -; il resto andava in aria come spazio
+    QCOMPARE (cleanTx (QStringLiteral ("iv3kkw ic8tem +02"), QStringLiteral ("ISCAT-B")), QStringLiteral ("IV3KKW IC8TEM 02"));
+    QCOMPARE (cleanTx (QStringLiteral ("CQ IC8TEM/P JN70-1?"), QStringLiteral ("ISCAT-A")), QStringLiteral ("CQ IC8TEM/P JN70-1?"));
+    QCOMPARE (cleanTx (QStringLiteral ("A,B#C$"), QStringLiteral ("ISCAT-B")), QStringLiteral ("A B C"));
+    QCOMPARE (cleanTx (QStringLiteral ("A,B#C$-"), QStringLiteral ("JT6M")), QStringLiteral ("A,B#C$"));
+    QCOMPARE (cleanTx (QStringLiteral ("A-B"), QStringLiteral ("FSK441")), QStringLiteral ("A-B"));
+    QCOMPARE (adifMode (QStringLiteral ("ISCAT-B")), QStringLiteral ("ISCAT"));
+    QCOMPARE (adifMode (QStringLiteral ("JT6M")), QStringLiteral ("JT6M"));
+    QCOMPARE (adifMode (QStringLiteral ("FSK441")), QStringLiteral ("FSK441"));
   }
 
   // IC8TEM-Claude (10/12, voce 148): livello fisso dell'audio JT6M prima di decoder6m (NbmJt6mLevel.hpp). Il rumore si

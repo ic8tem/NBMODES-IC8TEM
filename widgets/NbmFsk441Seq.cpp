@@ -88,11 +88,68 @@ namespace nbm
       return 9;
     }
 
-    QString report (int maxPingMs, int maxPingDb, bool jt6m)
+    // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»): il dB delle righe
+    // ISCAT di MSHV (decoderiscat.cpp, colonna 2) e' il segnale mediato sul rumore, non dipende dal livello dell'audio.
+    // Banco offline (nbm_ms_gen ISCAT-B «IV3KKW IC8TEM 26», rumore 300): ampiezza 300 -> -7 dB (al limite della
+    // decodifica), 1000 -> -3/-2, 3000 -> -1/0, 10000 -> +1/+2. Soglie sulla stessa scala: -6 / -2 / +1
+    int strengthDigitIscat (int db)
+    {
+      if (db < -6) return 6;
+      if (db < -2) return 7;
+      if (db < 1) return 8;
+      return 9;
+    }
+
+    // IC8TEM-Claude (10/12, voce 148): MSKMS di MSHV (MSK144 v1) mette in colonna 4 il suo rapporto, calcolato da
+    // GetStandardRPT con la durata in colonna 2 e i dB in colonna 3 (banco: 640 ms 20 dB -> 39). Stesse soglie qui,
+    // cosi' il rapporto di NBMODES coincide con quello che MSHV mostra all'altro operatore
+    int durationDigitMsk (int pingMs)
+    {
+      if (pingMs < 500) return 2;
+      if (pingMs < 1000) return 3;
+      if (pingMs < 5000) return 4;
+      return 5;
+    }
+
+    Scale scaleFor (QString const& msMode)
+    {
+      if (msMode == QLatin1String ("JT6M")) return Scale::Jt6m;
+      if (msMode == QLatin1String ("MSKMS")) return Scale::Mskms;
+      if (msMode.startsWith (QLatin1String ("ISCAT"))) return Scale::Iscat;
+      return Scale::Fsk441;
+    }
+
+    QString report (int maxPingMs, int maxPingDb, Scale scale)
     {
       if (maxPingMs <= 0) return QStringLiteral ("26");
-      return QString::number (durationDigit (maxPingMs))
-        + QString::number (jt6m ? strengthDigitJt6m (maxPingDb) : strengthDigit (maxPingDb));
+      int const s = (scale == Scale::Jt6m || scale == Scale::Mskms) ? strengthDigitJt6m (maxPingDb)
+        : scale == Scale::Iscat ? strengthDigitIscat (maxPingDb) : strengthDigit (maxPingDb);
+      int const d = scale == Scale::Mskms ? durationDigitMsk (maxPingMs) : durationDigit (maxPingMs);
+      return QString::number (d) + QString::number (s);
+    }
+
+    QString cleanTx (QString const& text, QString const& msMode)
+    {
+      if (msMode == QLatin1String ("JT6M")) return clean (text);
+      if (!msMode.startsWith (QLatin1String ("ISCAT"))) return text;
+      // geniscat di MSHV: alfabeto 0-9 A-Z spazio / . ? @ - (l'@ e' l'inizio del messaggio); il resto va in aria
+      // come spazio
+      QString out;
+      for (QChar c : text.toUpper ())
+        {
+          ushort const u = c.unicode ();
+          bool const ok = (u >= '0' && u <= '9') || (u >= 'A' && u <= 'Z') || u == ' ' || u == '/' || u == '.'
+            || u == '?' || u == '-';
+          out += ok ? c : QChar {' '};
+        }
+      return out.simplified ();
+    }
+
+    QString adifMode (QString const& msMode)
+    {
+      if (msMode.startsWith (QLatin1String ("ISCAT"))) return QStringLiteral ("ISCAT");
+      if (msMode == QLatin1String ("MSKMS")) return QStringLiteral ("MSK144");
+      return msMode;
     }
 
     QString baseCall (QString const& call)

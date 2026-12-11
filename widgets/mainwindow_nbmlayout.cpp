@@ -5613,7 +5613,9 @@ void MainWindow::nbmEnsurePingDisplay ()
           // rimisura coi ping del modo nuovo. Un rapporto gia' inviato resta quello (IARU: non cambia nel QSO)
           // (revisione: solo se la scala cambia davvero, JT6M <-> gli altri; FSK441 -> MSK144 -> FSK441 la tiene)
           static QString lastScaleMode;
-          bool const scaleChanged = !lastScaleMode.isEmpty () && ((lastScaleMode == "JT6M") != (mode == "JT6M"));
+          // voce 148, ISCAT e MSKMS: ognuno ha la sua scala (nbm::fsk441::scaleFor); MSK144 resta con FSK441
+          bool const scaleChanged = !lastScaleMode.isEmpty ()
+            && nbm::fsk441::scaleFor (lastScaleMode) != nbm::fsk441::scaleFor (mode);
           lastScaleMode = mode;
           if (scaleChanged && m_nbmFskRptSent.isEmpty () && (m_nbmFskPingMs > 0 || m_nbmFskPingDb > -99))
             {
@@ -13159,14 +13161,18 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
   // IC8TEM-Claude (10/12, voce 148; foto della voce 146: Tx2 JT6M «IV3KKW IC8TEM +02»): gen6m di MSHV conosce solo
   // 0-9 A-Z spazio . , / # ? $ e per un altro carattere (il «+» o il «-» di un rapporto scritto a mano) ripete il
   // codice di quello prima: in aria usciva un carattere sbagliato. Gli altri si tolgono, come nei messaggi generati
-  if (m_nbmPing->msMode () == "JT6M")
+  // 10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»: anche geniscat di ISCAT ha il suo
+  // alfabeto (0-9 A-Z spazio / . ? -) e il resto va in aria come spazio (nbm::fsk441::cleanTx)
+  auto const msMode = m_nbmPing->msMode ();
+  if (msMode == "JT6M" || msMode.startsWith (QLatin1String ("ISCAT")))
     {
-      QByteArray const ok = nbm::fsk441::clean (QString::fromLatin1 (text)).toLatin1 ();
-      if (ok != text) LOG_INFO ("TX MS JT6M: \"" << text.constData () << "\" -> \"" << ok.constData ()
-                                << "\" (caratteri che JT6M non trasmette tolti)");
-      // revisione: un messaggio fatto solo di caratteri non validi (es. «+++») resterebbe vuoto e gen6m manderebbe
-      // 30 s di spazi; si lascia com'era (come prima della voce 148) e lo si segnala
-      if (ok.isEmpty () && !text.isEmpty ()) LOG_WARN ("TX MS JT6M: \"" << text.constData () << "\" senza caratteri JT6M, lasciato com'era");
+      QByteArray const ok = nbm::fsk441::cleanTx (QString::fromLatin1 (text), msMode).toLatin1 ();
+      if (ok != text) LOG_INFO ("TX MS " << msMode << ": \"" << text.constData () << "\" -> \"" << ok.constData ()
+                                << "\" (caratteri che il modo non trasmette tolti)");
+      // revisione: un messaggio fatto solo di caratteri non validi (es. «+++») resterebbe vuoto e il generatore
+      // manderebbe 30 s di spazi; si lascia com'era (come prima della voce 148) e lo si segnala
+      if (ok.isEmpty () && !text.isEmpty ())
+        LOG_WARN ("TX MS " << msMode << ": \"" << text.constData () << "\" senza caratteri validi, lasciato com'era");
       else text = ok;
     }
   std::vector<float> w;
@@ -13194,7 +13200,10 @@ bool MainWindow::nbmFsk441Active () const
 {
   if (m_mode != "MSK144" || !m_nbmPing) return false;
   auto const ms = m_nbmPing->msMode ();
-  return ms == "FSK441" || ms == "JT6M";
+  // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»): messaggi liberi
+  // IARU, rapporto dai ping e auto-sequenza anche in ISCAT (A e B) e MSKMS. Il periodo T/R della voce 110 resta solo
+  // FSK441 (nbmFsk441Period guarda il modo da se')
+  return ms == "FSK441" || ms == "JT6M" || ms.startsWith (QLatin1String ("ISCAT")) || ms == "MSKMS";
 }
 
 void MainWindow::nbmFsk441GenMsgs ()
@@ -13210,9 +13219,10 @@ void MainWindow::nbmFsk441GenMsgs ()
       m_nbmFskPingDb = -99;
       m_nbmFskLogged.clear ();
     }
-  // IC8TEM-Claude (10/12, voce 148): in JT6M la forza va sulla scala dei dB di JT6M (strengthDigitJt6m)
-  bool const jt6m = m_nbmPing && m_nbmPing->msMode () == "JT6M";
-  QString const rpt = m_nbmFskRptSent.isEmpty () ? nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb, jt6m) : m_nbmFskRptSent;
+  // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»): ogni modo del
+  // display MS ha la sua scala di durata e dB (nbm::fsk441::scaleFor)
+  auto const scale = nbm::fsk441::scaleFor (m_nbmPing ? m_nbmPing->msMode () : QString {});
+  QString const rpt = m_nbmFskRptSent.isEmpty () ? nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb, scale) : m_nbmFskRptSent;
   auto const m = nbm::fsk441::messages (m_config.my_callsign (), his, rpt);
   ui->tx1->setText (m.tx[1]);
   ui->tx2->setText (m.tx[2]);
@@ -13287,7 +13297,7 @@ void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const&
   // il rapporto si fissa alla prima TX che lo porta (IARU: non cambia durante il QSO)
   if ((ntx == 2 || ntx == 3) && m_nbmFskRptSent.isEmpty ())
     m_nbmFskRptSent = nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb,
-                                           m_nbmPing && m_nbmPing->msMode () == "JT6M");   // voce 148
+                                           nbm::fsk441::scaleFor (m_nbmPing ? m_nbmPing->msMode () : QString {}));   // voce 148
   nbmFsk441GenMsgs ();
   if (ntx) setTxMsg (ntx);
   LOG_INFO ("FSK441 auto-sequenza: \"" << line << "\" -> " << why << (ntx ? QStringLiteral (" (Tx%1)").arg (ntx) : QString {})

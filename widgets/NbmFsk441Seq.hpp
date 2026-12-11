@@ -35,10 +35,26 @@ namespace nbm
 
     int durationDigit (int pingMs);   // 2..5
     int strengthDigit (int pingDb);   // 6..9
-    // IC8TEM-Claude (10/12, voce 148): forza in JT6M (6..9), sulla scala del decoder JT6M di MSHV (0..20 dB)
+    // IC8TEM-Claude (10/12, voce 148): forza in JT6M e MSKMS (6..9), soglie 5/11/15 dB del rapporto di MSHV
     int strengthDigitJt6m (int pingDb);
-    // es. "26"; senza ping misurati (ms <= 0) "26"; jt6m: forza con strengthDigitJt6m
-    QString report (int maxPingMs, int maxPingDb, bool jt6m = false);
+    // MSKMS: cifra della durata di GetStandardRPT di MSHV (decodermsk144.cpp), sotto 0.5 s 2, 1 s 3, 5 s 4, poi 5
+    int durationDigitMsk (int pingMs);
+    // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»): forza in ISCAT (6..9)
+    int strengthDigitIscat (int db);
+
+    // scala del rapporto del modo del display MS: FSK441/FSK315 (IARU, picco del ping), JT6M (durata IARU, forza
+    // strengthDigitJt6m), MSKMS (tutto come GetStandardRPT di MSHV: durata 0.5/1/5 s, forza 5/11/15 dB), ISCAT
+    // (durata IARU sul tempo analizzato, forza strengthDigitIscat)
+    enum class Scale {Fsk441, Jt6m, Mskms, Iscat};
+    Scale scaleFor (QString const& msMode);
+    // es. "26"; senza ping misurati (ms <= 0) "26"
+    QString report (int maxPingMs, int maxPingDb, Scale scale = Scale::Fsk441);
+
+    // caratteri che il generatore del modo trasmette: JT6M come FSK441 (clean); ISCAT 0-9 A-Z spazio / . ? -;
+    // gli altri (FSK441 ha gia' i messaggi puliti, MSKMS impacchetta come JT65) invariati
+    QString cleanTx (QString const& text, QString const& msMode);
+    // modo per il log ADIF: ISCAT-A/B -> ISCAT, MSKMS (MSK144 v1 di MSHV) -> MSK144, gli altri invariati
+    QString adifMode (QString const& msMode);
 
     QString baseCall (QString const& call);   // nominativo senza prefisso o suffisso «/»
     bool looksLikeCall (QString const& token);
