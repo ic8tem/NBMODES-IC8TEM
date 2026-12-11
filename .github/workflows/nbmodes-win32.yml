@@ -317,8 +317,13 @@ jobs:
           set -euo pipefail
           export PATH="$PWD/mxe/usr/bin:$PATH"
           export NBM_MXE_SYSROOT="$PWD/mxe/usr/$MXE_TARGET" OBJDUMP="$MXE_TARGET-objdump"
+          # IC8TEM-Claude (11/12, run Win32 #6, prima volta arrivati fin qui: «Cannot find NSIS compiler makensis»):
+          # si controlla che makensis ci sia e si passa a cpack il percorso intero, invece di lasciarlo cercare.
+          command -v makensis >/dev/null || sudo apt-get install -y --no-install-recommends nsis
+          MAKENSIS="$(command -v makensis)"
+          echo "makensis: $MAKENSIS $("$MAKENSIS" -VERSION)"
           cd build
-          cpack -G NSIS \
+          cpack -G NSIS -D CPACK_NSIS_EXECUTABLE="$MAKENSIS" \
             -D CPACK_PRE_BUILD_SCRIPTS="$GITHUB_WORKSPACE/packaging/win32/cpack-pre-build.cmake" \
             -D CPACK_PACKAGE_FILE_NAME="NBMODES-IC8TEM-$NBM_VERSION-windows-x86-setup"
           mkdir -p ../out
