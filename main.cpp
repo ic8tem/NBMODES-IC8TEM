@@ -67,6 +67,7 @@
 #include "L10nLoader.hpp"
 #include "widgets/NbmStationCheck.hpp"   // IC8TEM-Claude (10/12, voce 211)
 #include "widgets/NbmViewCfg.hpp"   // IC8TEM-Claude (11/12, voce 310): testo di --view-cfg
+#include "widgets/NbmConsoleOut.hpp"   // IC8TEM-Claude (11/12, voce 310): risposte su file o pipe se l'uscita e' rediretta
 #include <QSerialPortInfo>
 #include "SettingsGroup.hpp"
 //#include "TraceFile.hpp"
@@ -579,7 +580,9 @@ int main(int argc, char *argv[])
       if (!parser.parse (a.arguments ()))
         {
 #if defined (Q_OS_WIN)
-          MessageBox::critical_message (nullptr, "Command line error", parser.errorText ());
+          // IC8TEM-Claude (11/12, voce 310): con l'uscita di errore rediretta (2> errore.txt) il testo va li', senza finestra
+          if (!nbm::console::writeIfRedirected (parser.errorText (), true))
+            MessageBox::critical_message (nullptr, "Command line error", parser.errorText ());
 #else
           std::cerr << parser.errorText ().toLocal8Bit ().constData () << std::endl;
 #endif
@@ -592,7 +595,9 @@ int main(int argc, char *argv[])
             {
 #if defined (Q_OS_WIN)
               // Windows keeps the boxes: the release build (WSJT_CREATE_WINMAIN) has no console
-              MessageBox::information_message (nullptr, "Command line help", parser.helpText ());
+              // IC8TEM-Claude (11/12, voce 310): uscita rediretta (> aiuto.txt, | findstr, script) -> testo li', senza finestra
+              if (!nbm::console::writeIfRedirected (parser.helpText ()))
+                MessageBox::information_message (nullptr, "Command line help", parser.helpText ());
 #else
               std::cout << parser.helpText ().toLocal8Bit ().constData () << std::flush;
 #endif
@@ -604,7 +609,9 @@ int main(int argc, char *argv[])
 #if defined (Q_OS_WIN)
               // IC8TEM-Claude (11/12, voce 310, IC8TEM: «--version / -v: solo la versione, per esempio YA-ROT 0.7.3»):
               // nome e versione, non solo il numero
-              MessageBox::information_message (nullptr, "Application version", QStringLiteral (NBM_APP_LABEL " ") + a.applicationVersion ());
+              // con l'uscita rediretta (> versione.txt) la riga va li': la prova dell'installatore si fa da uno script
+              if (!nbm::console::writeIfRedirected (QStringLiteral (NBM_APP_LABEL " ") + a.applicationVersion ()))
+                MessageBox::information_message (nullptr, "Application version", QStringLiteral (NBM_APP_LABEL " ") + a.applicationVersion ());
 #else
               std::cout << (QStringLiteral (NBM_APP_LABEL " ") + a.applicationVersion ()).toLocal8Bit ().constData ()
                         << std::endl;
@@ -888,7 +895,8 @@ int main(int argc, char *argv[])
           L10nLoader l10n {&a, locale, language};
           QString const text = nbm::viewcfg::text (in);
 #if defined (Q_OS_WIN)
-          MessageBox::information_message (nullptr, QCoreApplication::translate ("NbmViewCfg", "Configuration paths"), text);
+          if (!nbm::console::writeIfRedirected (text))   // voce 310: > percorsi.txt scrive li', senza finestra
+            MessageBox::information_message (nullptr, QCoreApplication::translate ("NbmViewCfg", "Configuration paths"), text);
 #else
           std::cout << text.toLocal8Bit ().constData () << std::endl;
 #endif
