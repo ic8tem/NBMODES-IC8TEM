@@ -716,6 +716,13 @@ struct MainWindow::NbmMockup
   // voce 60c (9/12): mezzo schermo 1366x768. Larghezza della colonna nella finestra larga (316 px o di piu') e in
   // quella stretta (sotto 900 px: la piu' piccola dove Tx1-Tx6 e i pulsanti stanno interi); pulsanti su 4 o 3 colonne
   int g19FullW {316}, g19NarrowW {0};
+  // IC8TEM-Claude (10/12, voce 149, IC8TEM: «vista compatta mi piacerebbe allargarla di più» -> «Colonna destra»):
+  // larghezza scelta trascinando il divisore (0 = quella di serie); NBM/Layout/CompactRightW, per istanza
+  int g19UserW {0}, g19UserWNarrow {0};    // finestra larga / stretta (sotto 900 px): NBM/Layout/CompactRightWNarrow
+  bool g19DragHooked {false};
+  QPointer<QTimer> g19SaveTimer;           // scrive le due larghezze a trascinamento finito
+  QList<int> g19Split;                     // misure del divisore prima della vista compatta (si rimettono uscendo)
+  bool g19SplitRight {false};              // disposizione (mk.qsoRight) di quelle misure
   QPointer<QWidget> g19Buttons;
   int g19BtnCols {4};
   // scheda Multi Answer della vista compatta
@@ -5085,6 +5092,26 @@ void MainWindow::nbmApplyTooltips ()
                 m_wideGraph->resize (w, sh);
               }
           });
+        // IC8TEM-Claude (10/12, voce 149): solo per le prove, NBM_GRAB_DRAG=<px> trascina col mouse (eventi finti) la
+        // maniglia fra Attivita' di banda e la colonna destra (negativo = verso sinistra), 1,5 s prima della foto
+        if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_DRAG"))
+          QTimer::singleShot (std::max (0, grabAt - 1500), this, [this] {
+              auto * sp = ui->decodes_splitter;
+              auto * hd = sp->count () == 2 ? sp->handle (1) : nullptr;
+              if (!hd) return;
+              int const dx = qEnvironmentVariableIntValue ("NBM_GRAB_DRAG");
+              QPoint const a {hd->width () / 2, hd->height () / 2}, b {a.x () + dx, a.y ()};
+              auto send = [hd] (QEvent::Type t, QPoint p, Qt::MouseButtons bs) {
+                  QMouseEvent e {t, p, hd->mapTo (hd->window (), p), hd->mapToGlobal (p), Qt::LeftButton, bs, Qt::NoModifier};
+                  QCoreApplication::sendEvent (hd, &e);
+                };
+              auto const before = sp->sizes ();
+              send (QEvent::MouseButtonPress, a, Qt::LeftButton);
+              send (QEvent::MouseMove, b, Qt::LeftButton);
+              send (QEvent::MouseButtonRelease, b, Qt::NoButton);
+              LOG_INFO ("Prova NBM_GRAB: divisore trascinato di " << dx << " px, colonna destra " << before.value (1)
+                        << " -> " << sp->sizes ().value (1) << " px");
+            });
         QTimer::singleShot (grabAt, this, [this] {
             auto const file = qEnvironmentVariable ("NBM_GRAB");
             auto const ok = grab ().save (file);
@@ -6275,6 +6302,17 @@ void MainWindow::nbmBuildCompact ()
           m_settings->setValue ("NBM/Layout/Jtdx", false);
           nbmApplyJtdxLayout (false);
         }
+      // IC8TEM-Claude (10/12, voce 149, revisione): misure del divisore della vista di prima, prese qui (prima del
+      // carattere e della fascia della compatta, che le cambiano: 256/812 invece di 435/270 a 1130 px) e rimesse
+      // uscendo, cosi' la colonna allargata nella compatta non resta larga nella vista normale. All'avvio gia' in
+      // vista compatta non ci sono: uscendo decide la disposizione, come prima
+      if (on && m_nbmMock && !m_nbmMock->g19)
+        {
+          m_nbmMock->g19Split = ui->decodes_splitter->sizes ();
+          m_nbmMock->g19SplitRight = m_nbmMock->qsoRight;
+          LOG_INFO ("Vista compatta: divisore delle decodifiche della vista di prima " << m_nbmMock->g19Split.value (0)
+                    << "/" << m_nbmMock->g19Split.value (1));
+        }
       // IC8TEM-Claude (7/12): carattere della vista compatta (MS Shell Dlg 2) acceso/spento con la vista
       applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
       nbmApplyCompact (on);
@@ -6470,10 +6508,18 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   if (changed)
     {
       if (on) mk.mshvSplit = ui->decodes_splitter->sizes ();
-      ui->decodes_splitter->setProperty ("nbmMshv", on);
+      // voce 149 (revisione): con la vista compatta accesa le misure restano della vista (non si salvano)
+      ui->decodes_splitter->setProperty ("nbmMshv", on || mk.g19);
       QTimer::singleShot (300, this, [this, on] {
           if (!m_nbmMock || m_nbmMock->mshvView != on) return;
           auto& m = *m_nbmMock;
+          // compatta accesa uscendo dalla MSHV: le misure di prima si rimettono all'uscita dalla compatta
+          if (!on && m.g19)
+            {
+              if (m.mshvSplit.size () == 2) {m.g19Split = m.mshvSplit; m.g19SplitRight = m.qsoRight;}
+              m.mshvSplit.clear ();
+              return;
+            }
           auto * sp = ui->decodes_splitter;
           if (on)
             {
@@ -7146,7 +7192,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           band->setMinimumSize (mk.bandMin);
           band->setMaximumSize (mk.bandMax);
         }
-      sp->setProperty ("nbmMshv", mk.mshvView);
+      sp->setProperty ("nbmMshv", mk.mshvView || mk.g19);
       if (mk.jtdxSplit.size () == 2 && mk.jtdxSplit[0] > 0 && mk.jtdxSplit[1] > 0)
         {
           auto const split = mk.jtdxSplit;
@@ -7773,7 +7819,53 @@ void MainWindow::nbmApplyCompactSide (bool on)
         mk.g19RightMin = mk.rightCol->minimumSize ();
         mk.g19RightMax = mk.rightCol->maximumSize ();
         mk.rightCol->setMinimumWidth (w);
-        mk.rightCol->setMaximumWidth (w);
+        // voce 149: la colonna ha un minimo (Tx1-Tx6 e pulsanti interi) ma non un massimo: IC8TEM la allarga
+        // trascinando il divisore verso sinistra. La finestra che cresce o cala cambia solo Attivita' di banda
+        // (fattori 1/0: fuori dalla vista erano 0/1, la colonna prendeva il di piu')
+        mk.rightCol->setMaximumWidth (QWIDGETSIZE_MAX);
+        sp->setStretchFactor (0, 1);
+        sp->setStretchFactor (1, 0);
+        // due scelte: finestra larga e finestra stretta (sotto 900 px, mezzo schermo 1366: due istanze affiancate),
+        // cosi' la colonna allargata a schermo intero non lascia Attivita' di banda a 150 px a mezzo schermo
+        mk.g19UserW = std::max (0, m_settings->value ("NBM/Layout/CompactRightW", 0).toInt ());
+        mk.g19UserWNarrow = std::max (0, m_settings->value ("NBM/Layout/CompactRightWNarrow", 0).toInt ());
+        if (!mk.g19DragHooked)
+          {
+            mk.g19DragHooked = true;
+            // splitterMoved arriva solo dal mouse sulla maniglia (non da setSizes ne' da restoreState)
+            connect (sp, &QSplitter::splitterMoved, this, [this] (int, int) {
+                if (!m_nbmMock || !m_nbmMock->g19 || !m_nbmMock->rightCol) return;
+                auto & m = *m_nbmMock;
+                auto * s = ui->decodes_splitter;
+                auto const sz = s->sizes ();
+                int const now = sz.value (1);
+                int & user = width () < 900 ? m.g19UserWNarrow : m.g19UserW;
+                // banda gia' al minimo e colonna sotto la scelta: e' la finestra che non basta (un clic sulla maniglia
+                // non deve perdere la larghezza scelta, che torna quando la finestra si riallarga)
+                QWidget * const band = s->widget (0);
+                int const bandMin = !band ? 0 : band->minimumWidth () > 0 ? band->minimumWidth () : band->minimumSizeHint ().width ();
+                if (now < user && sz.value (0) <= bandMin) return;
+                // riportata al minimo (o quasi): torna la larghezza di serie, che segue finestra e carattere
+                int const v = now > m.rightCol->minimumWidth () + 4 ? now : 0;
+                if (v == user) return;
+                user = v;
+                // nel .ini una volta sola a trascinamento finito (il divisore e' opaco: un segnale a ogni pixel)
+                if (!m.g19SaveTimer)
+                  {
+                    m.g19SaveTimer = new QTimer {this};
+                    m.g19SaveTimer->setSingleShot (true);
+                    m.g19SaveTimer->setInterval (600);
+                    connect (m.g19SaveTimer.data (), &QTimer::timeout, this, [this] {
+                        if (!m_nbmMock) return;
+                        m_settings->setValue ("NBM/Layout/CompactRightW", m_nbmMock->g19UserW);
+                        m_settings->setValue ("NBM/Layout/CompactRightWNarrow", m_nbmMock->g19UserWNarrow);
+                        LOG_INFO ("Vista compatta G19: colonna destra scelta dall'operatore " << m_nbmMock->g19UserW
+                                  << " px (finestra stretta " << m_nbmMock->g19UserWNarrow << " px; 0 = di serie)");
+                      });
+                  }
+                m.g19SaveTimer->start ();
+              });
+          }
         // testi a capo della scheda MA: altezza fissata per la larghezza vera, se no la finestra si stringe
         // sotto il dovuto e i pulsanti finiscono sopra Tx3-Tx6
         for (QLabel * l : {mk.maOffText.data (), mk.maFoot.data ()})
@@ -7787,11 +7879,11 @@ void MainWindow::nbmApplyCompactSide (bool on)
               l->setSizePolicy (sp);
             }
         if (mk.maSlots) mk.maSlots->setMinimumHeight (mk.maSlots->header ()->sizeHint ().height () + mk.maSlots->fontMetrics ().height () + 8);
+        // voce 149: le misure del divisore le mette nbmFitMainArrangement (minimo stretto o largo, scelta
+        // dell'operatore, minimo di Attivita' di banda); qui si rifanno i conti dopo che la vista si e' assestata
         for (int ms : {0, 300})
-          QTimer::singleShot (ms, this, [this, w] {
-              if (!m_nbmMock || !m_nbmMock->g19) return;
-              auto * s = ui->decodes_splitter;
-              s->setSizes ({std::max (s->width () - s->handleWidth () - w, 100), w});
+          QTimer::singleShot (ms, this, [this] {
+              if (m_nbmMock && m_nbmMock->g19) nbmFitMainArrangementSoon ();
             });
       }
       // Attivita' di banda puo' stringersi (barra orizzontale per il resto): due istanze anche su 1366 px di larghezza
@@ -7801,8 +7893,8 @@ void MainWindow::nbmApplyCompactSide (bool on)
           band->setMinimumWidth (150);
         }
       sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
-      LOG_INFO ("Vista compatta G19: colonna destra di " << mk.rightCol->maximumWidth () << " px, "
-                << mk.g19Borrowed.size () << " widget prestati");
+      LOG_INFO ("Vista compatta G19: colonna destra di " << mk.rightCol->minimumWidth () << " px, "
+                << mk.g19Borrowed.size () << " widget prestati, scelta dall'operatore " << mk.g19UserW << " px");
     }
   else
     {
@@ -7863,6 +7955,21 @@ void MainWindow::nbmApplyCompactSide (bool on)
       mk.qsoCard->setVisible (mk.qsoWant);
       mk.rightCol->setMinimumSize (mk.g19RightMin);
       mk.rightCol->setMaximumSize (mk.g19RightMax);
+      sp->setStretchFactor (0, 0);   // voce 149: come li mette la costruzione del divisore
+      sp->setStretchFactor (1, 1);
+      // voce 149 (revisione): tornano le misure di prima (come la vista MSHV), dopo che la disposizione si e' assestata
+      QTimer::singleShot (300, this, [this] {
+          if (!m_nbmMock || m_nbmMock->g19) return;
+          auto & m = *m_nbmMock;
+          auto const st = m.g19Split;
+          m.g19Split.clear ();
+          if (st.size () != 2 || st[0] <= 0 || st[1] <= 0) return;
+          if (m.qsoRight == m.g19SplitRight) ui->decodes_splitter->setSizes (st);
+          else (m.g19SplitRight ? m.sizesRight : m.sizesLeft) = st;   // valgono quando si torna a quella disposizione
+          LOG_INFO ("Vista compatta G19: divisore delle decodifiche rimesso " << st.value (0) << "/" << st.value (1)
+                    << (m.qsoRight == m.g19SplitRight ? "" : " (per l'altra disposizione)") << ", ora "
+                    << ui->decodes_splitter->sizes ().value (0) << "/" << ui->decodes_splitter->sizes ().value (1));
+        });
       if (auto * band = sp->widget (0))
         if (mk.g19BandMin >= 0) band->setMinimumWidth (mk.g19BandMin);
       mk.g19BandMin = -1;
@@ -8582,10 +8689,11 @@ void MainWindow::nbmFitMainArrangement ()
                                : std::max (mk.g19FullW, need4);
           int const cols = need4 <= want ? 4 : 3;
           if (cols == 3) want = std::max (want, needCols (3));
-          if (mk.rightCol->minimumWidth () != want || mk.rightCol->maximumWidth () != want)
+          // voce 149: «want» e' il minimo della colonna; il massimo resta libero (divisore trascinabile)
+          if (mk.rightCol->minimumWidth () != want || mk.rightCol->maximumWidth () != QWIDGETSIZE_MAX)
             {
               mk.rightCol->setMinimumWidth (want);
-              mk.rightCol->setMaximumWidth (want);
+              mk.rightCol->setMaximumWidth (QWIDGETSIZE_MAX);
               // testi a capo della scheda MA: l'altezza fissata in nbmApplyCompactSide vale per la larghezza nuova
               for (QLabel * l : {mk.maOffText.data (), mk.maFoot.data ()})
                 if (l) l->setMinimumHeight (l->heightForWidth (want - 24));
@@ -8608,10 +8716,19 @@ void MainWindow::nbmFitMainArrangement ()
                   for (int i = c; i < btns.size (); i += cols) m = std::max (m, textW (btns[i]));
                 if (bg->columnMinimumWidth (c) != m) bg->setColumnMinimumWidth (c, m);
               }
+          // voce 149: la colonna va alla larghezza scelta dall'operatore (o al minimo), ma Attivita' di banda tiene
+          // il suo minimo: nella finestra stretta la colonna cede, e torna larga quando la finestra si riallarga
           int const w = mk.rightCol->minimumWidth ();
           auto const s = sp->sizes ();
-          if (w > 0 && mk.rightCol->maximumWidth () == w && s.size () == 2 && s[1] != w)
-            sp->setSizes ({std::max (s[0] + s[1] - w, 100), w});
+          if (w > 0 && s.size () == 2)
+            {
+              int const tot = s[0] + s[1];
+              QWidget * const band = sp->widget (0);
+              int const bandMin = !band ? 100 : band->minimumWidth () > 0 ? band->minimumWidth () : band->minimumSizeHint ().width ();
+              int const user = narrowWin ? mk.g19UserWNarrow : mk.g19UserW;
+              int const fit = std::max (w, std::min (std::max (w, user), tot - bandMin));
+              if (s[1] != fit) sp->setSizes ({std::max (tot - fit, 100), fit});
+            }
         }
       return;
     }
