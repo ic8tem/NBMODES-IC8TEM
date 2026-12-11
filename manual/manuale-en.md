@@ -24,6 +24,8 @@ In short, compared with WSJT-X you get:
 
 This manual also opens inside the program: **Help › NBMODES manual…** shows a window with a clickable index, search (Ctrl+F) and the **Open PDF** button to print it.
 
+> **Dedicated Wait and Pounce manual.** The W&P button, the «CQ:» choice, the call lock with the right click on Enable Tx, Wanted and Hunt W&P+ are explained step by step, with examples and FAQ, in the **[Wait and Pounce manual](manual_wp-en.html)** (in the source: `manual/manuale-wp-en.md` and `manual/NBMODES-manuale-wp-en.pdf`).
+
 > **About names.** In this manual commands are written as they appear in English: *Menu › Submenu › Item*. If you use another language the names change but the position stays the same. The language is chosen in *Settings › General › Interface language* (or with `--language <code>`): 37 languages (Arabic, Hebrew and Urdu right to left), with Qt's standard buttons and dialogs (OK, Cancel, Yes/No) translated where Qt has them. In Arabic, Czech, Korean, Hebrew, Greek, Hindi, Indonesian, Icelandic, Lithuanian, Norwegian, Dutch, Romanian, Slovak, Thai and Urdu only the main menus and the compact view are translated for now; the rest and the manual stay in English.
 
 # What is new in 1.7.0
@@ -374,6 +376,8 @@ Without unlock, several slots are allowed only on HF more than 4 kHz away from t
 - Multi Answer stops only with Halt Tx, the watchdog or an error. Every choice is in the log (`MULTI ANSWER` lines).
 
 # Hunt W&P+
+
+> All of Wait and Pounce (W&P button, «CQ:», call lock, Wanted and Hunt W&P+) is in the **[Wait and Pounce manual](manual_wp-en.html)**.
 
 **Hunt W&P+** (from the WSJT-Z forks) looks for interesting stations and calls them by itself. Switch it on with the **Hunt W&P+** button in the QSO card; the ⚙ button opens the options.
 

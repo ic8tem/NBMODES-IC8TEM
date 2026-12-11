@@ -4,6 +4,7 @@
 #   manual_<lingua>.html  -> dentro l'eseguibile (nbm_manual.qrc), mostrato nella finestra Manuale
 #   NBMODES-manuale-<lingua>.pdf -> dentro l'eseguibile, aperto col lettore PDF da quella finestra
 # Serve: pandoc e un Chrome/Chromium per la stampa in PDF. Uso: sh manual/build-manual.sh [it en ...]
+# Manuale dedicato al Wait and Pounce (voce 340): sh manual/build-manual.sh wp-it wp-en
 set -e
 cd "$(dirname "$0")"
 CHROME=${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)}
@@ -35,6 +36,11 @@ done
     [ -f NBMODES-manuale-$L.pdf ] || continue
     echo "  <file>$H</file>"
     echo "  <file>NBMODES-manuale-$L.pdf</file>"
+  done
+  # IC8TEM-Claude (11/12, voce 340, IC8TEM: «un manuale dedicato al wait and pounce»): le schermate del manuale W&P
+  # (manuale-wp-<lingua>.md -> manual_wp-<lingua>.html), che il manuale generale apre con un collegamento
+  for P in wp-img/*.png; do
+    [ -f "$P" ] && echo "  <file>$P</file>"
   done
   echo '</qresource>'
   echo '</RCC>'

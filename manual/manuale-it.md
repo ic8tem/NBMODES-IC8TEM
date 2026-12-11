@@ -24,6 +24,8 @@ In breve, rispetto a WSJT-X trovi:
 
 Questo manuale si apre anche dentro il programma: **Aiuto › Manuale NBMODES…** mostra una finestra con l'indice cliccabile, la ricerca (Ctrl+F) e il pulsante **Apri il PDF** per stamparlo.
 
+> **Manuale dedicato al Wait and Pounce.** Il pulsante W&P, la scelta «CQ:», l'aggancio col tasto destro su Abilita TX, i Ricercati e la Caccia W&P+ sono spiegati passo per passo, con esempi e domande frequenti, nel **[Manuale Wait and Pounce](manual_wp-it.html)** (nel sorgente: `manual/manuale-wp-it.md` e `manual/NBMODES-manuale-wp-it.pdf`).
+
 > **Nota sui nomi.** In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Se usi un'altra lingua i nomi cambiano ma la posizione resta la stessa. La lingua si sceglie in *Impostazioni › Generale › Lingua dell'interfaccia* (o con `--language <codice>`): 37 lingue (arabo, ebraico e urdu da destra a sinistra), con pulsanti e finestre standard di Qt (OK, Annulla, Sì/No) tradotti dove Qt li ha. In arabo, ceco, coreano, ebraico, greco, hindi, indonesiano, islandese, lituano, norvegese, olandese, rumeno, slovacco, thailandese e urdu per ora sono tradotti i menu principali e la vista compatta; il resto e il manuale restano in inglese.
 
 # Novità della 1.7.0
@@ -377,6 +379,8 @@ Senza sblocco, più slot sono permessi solo in HF a oltre 4 kHz dalle frequenze 
 - Il Multi Answer si ferma solo con Ferma TX, il watchdog o un errore. Ogni scelta è nel registro (righe `MULTI ANSWER`).
 
 # Caccia W&P+
+
+> Tutto il Wait and Pounce (pulsante W&P, «CQ:», aggancio, Ricercati e Caccia W&P+) è nel **[Manuale Wait and Pounce](manual_wp-it.html)**.
 
 La **Caccia W&P+** (dai fork di WSJT-Z) cerca e chiama da sola le stazioni interessanti. Si accende col pulsante **Caccia W&P+** nella scheda QSO; il pulsante ⚙ apre le opzioni.
 

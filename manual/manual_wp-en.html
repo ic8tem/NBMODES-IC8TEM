@@ -1,0 +1,917 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES-IC8TEM — Wait and Pounce</p>
+<p class="sottotitolo">Dedicated manual · version 1.9.0 · December
+2026</p>
+<div class="indice">
+<ul>
+<li><a href="#what-wait-and-pounce-is"
+id="toc-what-wait-and-pounce-is"><span
+class="toc-section-number">1</span> What Wait and Pounce is</a></li>
+<li><a href="#before-you-start" id="toc-before-you-start"><span
+class="toc-section-number">2</span> Before you start</a></li>
+<li><a href="#the-wp-button" id="toc-the-wp-button"><span
+class="toc-section-number">3</span> The W&amp;P button</a>
+<ul>
+<li><a href="#where-it-is" id="toc-where-it-is"><span
+class="toc-section-number">3.1</span> Where it is</a></li>
+<li><a href="#how-to-use-it-step-by-step"
+id="toc-how-to-use-it-step-by-step"><span
+class="toc-section-number">3.2</span> How to use it, step by
+step</a></li>
+<li><a href="#what-the-click-does-case-by-case"
+id="toc-what-the-click-does-case-by-case"><span
+class="toc-section-number">3.3</span> What the click does, case by
+case</a></li>
+<li><a href="#what-turns-wp-off" id="toc-what-turns-wp-off"><span
+class="toc-section-number">3.4</span> What turns W&amp;P off</a></li>
+</ul></li>
+<li><a href="#the-choice-the-cq-drop-down"
+id="toc-the-choice-the-cq-drop-down"><span
+class="toc-section-number">4</span> The choice: the «CQ:» drop-down</a>
+<ul>
+<li><a href="#lines-wp-never-takes" id="toc-lines-wp-never-takes"><span
+class="toc-section-number">4.1</span> Lines W&amp;P never takes</a></li>
+</ul></li>
+<li><a href="#options-that-work-with-wp"
+id="toc-options-that-work-with-wp"><span
+class="toc-section-number">5</span> Options that work with W&amp;P</a>
+<ul>
+<li><a href="#enable-wait-features" id="toc-enable-wait-features"><span
+class="toc-section-number">5.1</span> Enable Wait features</a></li>
+<li><a href="#directed-cq-only-if-for-me"
+id="toc-directed-cq-only-if-for-me"><span
+class="toc-section-number">5.2</span> Directed CQ only if for
+me</a></li>
+<li><a href="#pause-while-the-dx-works-another-station"
+id="toc-pause-while-the-dx-works-another-station"><span
+class="toc-section-number">5.3</span> Pause while the DX works another
+station</a></li>
+<li><a href="#stop-tx-if-the-dx-is-not-decoded-for"
+id="toc-stop-tx-if-the-dx-is-not-decoded-for"><span
+class="toc-section-number">5.4</span> Stop TX if the DX is not decoded
+for</a></li>
+<li><a href="#repeats-without-answer"
+id="toc-repeats-without-answer"><span
+class="toc-section-number">5.5</span> Repeats without answer</a></li>
+<li><a href="#tx-watchdog" id="toc-tx-watchdog"><span
+class="toc-section-number">5.6</span> Tx watchdog</a></li>
+<li><a href="#disable-tx-after-sending-73"
+id="toc-disable-tx-after-sending-73"><span
+class="toc-section-number">5.7</span> Disable Tx after sending
+73</a></li>
+</ul></li>
+<li><a href="#the-other-wait-and-pounce-commands"
+id="toc-the-other-wait-and-pounce-commands"><span
+class="toc-section-number">6</span> The other «Wait and Pounce»
+commands</a>
+<ul>
+<li><a href="#call-lock-right-click-on-enable-tx"
+id="toc-call-lock-right-click-on-enable-tx"><span
+class="toc-section-number">6.1</span> Call lock: right click on Enable
+Tx</a></li>
+<li><a href="#wanted-automatic-call"
+id="toc-wanted-automatic-call"><span
+class="toc-section-number">6.2</span> Wanted: automatic call</a></li>
+<li><a href="#hunt-wp" id="toc-hunt-wp"><span
+class="toc-section-number">6.3</span> Hunt W&amp;P+</a></li>
+<li><a href="#jtdx-view-command-names"
+id="toc-jtdx-view-command-names"><span
+class="toc-section-number">6.4</span> JTDX view: command names</a></li>
+</ul></li>
+<li><a href="#qso-examples" id="toc-qso-examples"><span
+class="toc-section-number">7</span> QSO examples</a>
+<ul>
+<li><a href="#wp-with-cq-first-in-ft8"
+id="toc-wp-with-cq-first-in-ft8"><span
+class="toc-section-number">7.1</span> 1. W&amp;P with «CQ: First», in
+FT8</a></li>
+<li><a href="#cq-max-dist-with-several-cqs-in-the-same-period"
+id="toc-cq-max-dist-with-several-cqs-in-the-same-period"><span
+class="toc-section-number">7.2</span> 2. «CQ: Max Dist» with several CQs
+in the same period</a></li>
+<li><a href="#directed-cqs" id="toc-directed-cqs"><span
+class="toc-section-number">7.3</span> 3. Directed CQs</a></li>
+<li><a href="#the-dx-works-another-station-pause-on"
+id="toc-the-dx-works-another-station-pause-on"><span
+class="toc-section-number">7.4</span> 4. The DX works another station
+(pause on)</a></li>
+<li><a href="#no-answer" id="toc-no-answer"><span
+class="toc-section-number">7.5</span> 5. No answer</a></li>
+</ul></li>
+<li><a href="#common-mistakes-and-faq"
+id="toc-common-mistakes-and-faq"><span
+class="toc-section-number">8</span> Common mistakes and FAQ</a></li>
+</ul>
+</div>
+<h1 id="what-wait-and-pounce-is"><a name="what-wait-and-pounce-is"></a><span
+class="header-section-number">1</span> What Wait and Pounce is</h1>
+<p><strong>Wait and Pounce</strong> (W&amp;P) means: you listen to the
+band, wait for an interesting station to call <strong>CQ</strong> and
+answer it at once. It is the way of working of those who hunt DX and new
+countries instead of calling CQ.</p>
+<p>NBMODES-IC8TEM 1.9.0 has four commands that work this way. They look
+alike, but they are not the same thing:</p>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it waits for</th>
+<th>Enable Tx</th>
+<th>Modes</th>
+<th>How many times</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W&amp;P</strong> (button)</td>
+<td>the first suitable CQ, chosen by <strong>«CQ:»</strong></td>
+<td>must be <strong>off</strong></td>
+<td>FT8, FT4, FST4, Q65, MSK144 (and the MSHV MS modes), JT65, JT9</td>
+<td><strong>once</strong>: after the choice it turns off</td>
+</tr>
+<tr>
+<td><strong>Call lock</strong> (right click on Enable Tx)</td>
+<td><strong>one</strong> given callsign, the one written in DX Call</td>
+<td>turns on by itself when it fires</td>
+<td>those where the double click works</td>
+<td>stays armed until the QSO is logged</td>
+</tr>
+<tr>
+<td><strong>Wanted</strong> (automatic call)</td>
+<td>the CQ of a station in your Wanted lists</td>
+<td>must be <strong>already on</strong></td>
+<td>FT8, FT4</td>
+<td>every time a Wanted station calls CQ</td>
+</tr>
+<tr>
+<td><strong>Hunt W&amp;P+</strong></td>
+<td>the CQs worth most (DXCC, grid, band…), plus whoever answers your
+CQ</td>
+<td>it turns it on and off itself</td>
+<td>FT8, FT4</td>
+<td>continuously, up to the QSO limit</td>
+</tr>
+</tbody>
+</table>
+<p>This manual explains mainly the <strong>W&amp;P button</strong>, then
+the options that go with it, and at the end the other three
+commands.</p>
+<blockquote>
+<p><strong>Do not mix up W&amp;P and Multi Answer.</strong>
+<strong>Multi Answer</strong> is for when <strong>you call CQ</strong>
+and many answer: it queues them and works them one after the other (or
+together, in slots). W&amp;P is the opposite: <strong>the other
+station</strong> calls CQ and you answer. Hunt W&amp;P+ and Multi Answer
+cannot be on together: turning one on turns the other off.</p>
+</blockquote>
+<blockquote>
+<p><strong>A note on names.</strong> Commands are written as they appear
+in English: <em>Menu › Submenu › Item</em>. In another language the
+names change but the position stays the same. The general manual is in
+<strong>Help › NBMODES manual…</strong>.</p>
+</blockquote>
+<h1 id="before-you-start"><a name="before-you-start"></a><span class="header-section-number">2</span>
+Before you start</h1>
+<p>Check these settings once. The default value is in brackets.</p>
+<ol style="list-style-type: decimal">
+<li>Station <strong>callsign and locator</strong> in the Settings.
+Without a callsign the Tx1–Tx6 messages cannot be composed; without a
+locator distances («CQ: Max Dist», «DXCC+Dist») cannot be computed.</li>
+<li><strong>Settings › General › Enable Wait features</strong>
+(<em>on</em>). When off, the W&amp;P button turns grey and cannot be
+turned on; if it was on, it turns off.</li>
+<li><strong>Auto Seq</strong> on (in the JTDX view it is called
+<strong>AutoTX</strong>). Without Auto Seq the <strong>«CQ:»</strong>
+drop-down disappears and W&amp;P chooses nobody.</li>
+<li><strong>«CQ:»</strong> other than <em>CQ: None</em> (<em>CQ:
+None</em>). It is the rule W&amp;P uses to choose whom to call: see the
+chapter «The choice: the CQ: drop-down».</li>
+<li><strong>Tx watchdog</strong> (<em>6 minutes</em>), in
+<strong>Settings › General</strong> and, in the normal view, in the
+command row at the bottom. It stops transmitting if you touch nothing
+for that time.</li>
+<li>Optional, also in <strong>Settings › General</strong>, in the row
+below the watchdog: <strong>Stop TX if the DX is not decoded
+for</strong> (<em>never</em>), <strong>Pause while the DX works another
+station</strong> (<em>off</em>), <strong>Directed CQ only if for
+me</strong> (<em>on</em>). They are explained in the chapter «Options
+that work with W&amp;P».</li>
+</ol>
+<p>In 1.9.0 <strong>Q65 and JT65 are off by default</strong> (not yet
+tested on the air): to use them, W&amp;P included, unlock them in
+<em>Settings › General › Modes not yet tested on the air</em>.</p>
+<h1 id="the-wp-button"><a name="the-wp-button"></a><span class="header-section-number">3</span> The
+W&amp;P button</h1>
+<h2 id="where-it-is"><a name="where-it-is"></a><span class="header-section-number">3.1</span>
+Where it is</h2>
+<p>It is a single command: the button is the same in every view and the
+menu item has the same check mark. On in one view, it is on
+everywhere.</p>
+<ul>
+<li><strong>Normal view</strong>: bottom right, in the command row, just
+before <strong>Hunt W&amp;P+</strong> and its ⚙.</li>
+<li><strong>Compact view</strong> and <strong>MSHV view</strong>: in the
+top strip.</li>
+<li><strong>JTDX view</strong>: to the right of
+<strong>SkipTx1</strong>, together with <strong>DXCC…</strong>; if the
+window is narrow the two buttons move below the button grid.</li>
+<li><strong>Menu</strong>: in the <strong>☰</strong> menu, after Multi
+Answer and Hunt W&amp;P+, and in <strong>Accessories › FT8/FT4 › Wait
+and Pounce</strong>. Next to it is the <strong>Answer to CQ
+(CQ:)</strong> choice, useful in the compact, MSHV and JTDX views, where
+the «CQ:» drop-down is not visible.</li>
+</ul>
+<p>The button exists only in the modes with automatic answer to CQ:
+<strong>FT8, FT4, FST4, Q65, MSK144</strong> (also the MSHV MS modes:
+MSKMS, FSK441, JTMS, ISCAT, JT6M), <strong>JT65, JT9</strong>. In WSPR,
+FST4W, Echo and JT4 it is hidden.</p>
+<div class="float">
+<img src="wp-img/wp-scelto-normale.png" width="640"
+alt="Normal view, right after the choice: W&amp;P (green) next to Hunt W&amp;P+ and its ⚙; W&amp;P took the CQ of F5RXL from the WSJT-X sample file, Tx1 is ready and Enable Tx is red. Taken in test mode, without transmitting (Italian interface)." />
+<div class="figcaption">Normal view, right after the choice: W&amp;P
+(green) next to Hunt W&amp;P+ and its ⚙; W&amp;P took the CQ of F5RXL
+from the WSJT-X sample file, Tx1 is ready and Enable Tx is red. Taken in
+test mode, without transmitting (Italian interface).</div>
+</div>
+<div class="float">
+<img src="wp-img/wp-menu.png" width="420"
+alt="The ☰ menu: at the top Multi Answer, Hunt W&amp;P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface)." />
+<div class="figcaption">The ☰ menu: at the top Multi Answer, Hunt
+W&amp;P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and
+Locators and DXCC… (Italian interface).</div>
+</div>
+<div class="float">
+<img src="wp-img/wp-vista-jtdx.png" width="640"
+alt="JTDX view: W&amp;P and DXCC… to the right of SkipTx1; higher up the Wanted box (Hunt W&amp;P+) and AutoTX; on the left 1 QSO and Ans. B4 (Italian interface)." />
+<div class="figcaption">JTDX view: W&amp;P and DXCC… to the right of
+SkipTx1; higher up the Wanted box (Hunt W&amp;P+) and AutoTX; on the
+left 1 QSO and Ans. B4 (Italian interface).</div>
+</div>
+<h2 id="how-to-use-it-step-by-step"><a name="how-to-use-it-step-by-step"></a><span
+class="header-section-number">3.2</span> How to use it, step by
+step</h2>
+<ol style="list-style-type: decimal">
+<li><strong>Turn Enable Tx off.</strong> W&amp;P arms only with TX
+off.</li>
+<li>Choose <strong>«CQ:»</strong> (for example <em>CQ: First</em>).</li>
+<li>Press <strong>W&amp;P</strong>. The button turns
+<strong>green</strong> and <strong>Enable Tx</strong> turns
+<strong>orange</strong>: W&amp;P is armed and waiting.</li>
+<li>As soon as a suitable CQ is decoded (according to «CQ:» and the
+filters), NBMODES does what a double click on the line would do: it puts
+the callsign in <strong>DX Call</strong>, prepares the messages, moves
+the Rx frequency to that station and <strong>turns Enable Tx on</strong>
+(red). It transmits in the right period, as with the double click.</li>
+<li>About <strong>3 seconds</strong> after the choice W&amp;P
+<strong>turns itself off</strong>. In those 3 seconds, with the «Max
+Dist», «Max dB», «Min dB» and «DXCC+Dist» rules, a better CQ from the
+same decoding round can still take the place of the first one.</li>
+<li>If the DX <strong>answers you</strong>, the QSO goes on with the
+normal auto-sequence, up to the log.</li>
+<li>If the DX <strong>does not answer</strong>, after about <strong>6.2
+periods</strong> (in FT8 about 93 seconds, i.e. 3 or 4 calls: the wait
+starts when the CQ has been decoded, and a transmission already started
+still ends normally) Enable Tx turns itself off. The watchdog, or
+<strong>Repeats without answer</strong> if shorter, can stop it
+earlier.</li>
+</ol>
+<div class="float">
+<img src="wp-img/wp-armato-compatta.png" width="520"
+alt="Compact view with W&amp;P armed: W&amp;P button green at the top right, Enable Tx orange (Italian interface)." />
+<div class="figcaption">Compact view with W&amp;P armed: W&amp;P button
+green at the top right, Enable Tx orange (Italian interface).</div>
+</div>
+<p>W&amp;P is <strong>single-shot</strong>: it answers one CQ and then
+turns off. To wait for the next one, press <strong>W&amp;P</strong>
+again (with Enable Tx off).</p>
+<h2 id="what-the-click-does-case-by-case"><a name="what-the-click-does-case-by-case"></a><span
+class="header-section-number">3.3</span> What the click does, case by
+case</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Situation at the click</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«CQ: None»</td>
+<td>stays off; a tooltip asks you to choose another «CQ:» item. In the
+views where the drop-down is not visible, the warning appears on the
+W&amp;P button and in the status bar, with the menu path (<strong>☰ ›
+Answer to CQ (CQ:)</strong>)</td>
+</tr>
+<tr>
+<td>Enable Tx on</td>
+<td>stays off; warning «Wait &amp; Pounce: turn Enable Tx off
+first.»</td>
+</tr>
+<tr>
+<td>Enable Wait features off, or Fox mode</td>
+<td>button grey, it does not turn on</td>
+</tr>
+<tr>
+<td>W&amp;P already on</td>
+<td>it turns off</td>
+</tr>
+<tr>
+<td>Everything in order</td>
+<td>it turns on (green); if <strong>Best S+P</strong> (FT4) was armed,
+it is cancelled</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-turns-wp-off"><a name="what-turns-wp-off"></a><span
+class="header-section-number">3.4</span> What turns W&amp;P off</h2>
+<ul>
+<li>a second click on the button or on the menu item;</li>
+<li>the choice of a station (3 seconds later, see above);</li>
+<li><strong>Halt Tx</strong>, or switching Enable Tx off;</li>
+<li>turning <strong>Enable Tx</strong> on by hand (here too after 3
+seconds);</li>
+<li>a <strong>double click</strong> on a line: your choice wins over
+W&amp;P’s;</li>
+<li>typing by hand in the <strong>DX Call</strong> box;</li>
+<li>a click on one of the <strong>Tx1–Tx6</strong> messages or on the
+radio buttons next to them;</li>
+<li><strong>Alt+G</strong> (generate messages) or
+<strong>Ctrl+L</strong> (log lookup) with a DX Call typed;</li>
+<li><strong>Stop</strong> of the receiver (Monitor off);</li>
+<li>a line selected by another program through UDP (for example
+JTAlert);</li>
+<li>switching <strong>Enable Wait features</strong> off.</li>
+</ul>
+<p>The <strong>right click on Enable Tx</strong>, which armed W&amp;P in
+WSJT-X 3.3, is the <strong>call lock</strong> in NBMODES (see below).
+W&amp;P turns on only with its button or from the menu.</p>
+<h1 id="the-choice-the-cq-drop-down"><a name="the-choice-the-cq-drop-down"></a><span
+class="header-section-number">4</span> The choice: the «CQ:»
+drop-down</h1>
+<p>The <strong>«CQ:»</strong> drop-down (in the normal view next to Auto
+Seq; in the other views in <strong>☰ › Answer to CQ (CQ:)</strong> and
+<strong>Accessories › FT8/FT4 › Answer to CQ (CQ:)</strong>) tells
+W&amp;P <strong>which</strong> CQ to take. <strong>Alt+C</strong> also
+changes it, moving to the next item.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Whom W&amp;P chooses</th>
+<th>Whom it skips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CQ: None</strong></td>
+<td>nobody: W&amp;P does not turn on</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>CQ: First</strong></td>
+<td>the first decoded CQ that passes the filters</td>
+<td>only those hidden or ignored by the filters (a station worked before
+is <strong>not</strong> skipped)</td>
+</tr>
+<tr>
+<td><strong>CQ: Max Dist</strong></td>
+<td>among the CQs with a locator, the farthest one</td>
+<td>those already in the log; those calling CQ without a locator</td>
+</tr>
+<tr>
+<td><strong>CQ: Max dB</strong></td>
+<td>the strongest signal</td>
+<td>those already in the log</td>
+</tr>
+<tr>
+<td><strong>CQ: Min dB</strong></td>
+<td>the weakest signal</td>
+<td>those already in the log</td>
+</tr>
+<tr>
+<td><strong>CQ: DXCC+Dist</strong></td>
+<td>first a new DXCC, then a new DXCC on the band, then a callsign new
+on the band; on a tie the farthest</td>
+<td>those already in the log</td>
+</tr>
+</tbody>
+</table>
+<p>«Already in the log» here means that the callsign appears in the
+program’s QSO log (<code>wsjtx.log</code>), on any band. The check is on
+the text of the log: a callsign contained in a longer one counts as
+already in the log (K1AB is skipped if K1ABC is in the log). With
+<strong>Multi Answer</strong> on, «DXCC+Dist» works like «First».</p>
+<p>The same drop-down also applies when <strong>you call CQ</strong>
+with Auto Seq: if several stations answer in the same period, it picks
+whom to answer with the same rule.</p>
+<h2 id="lines-wp-never-takes"><a name="lines-wp-never-takes"></a><span
+class="header-section-number">4.1</span> Lines W&amp;P never takes</h2>
+<ul>
+<li>lines <strong>hidden</strong> by the filters
+(<strong>Filters</strong> window, <em>Hide</em> rows). To avoid calling
+stations already worked on the band, turn on <strong>Hide stations
+worked before on band</strong>. <strong>Note:</strong> the
+<em>Ignore</em> rows (worked before on band, worked today, ignored) for
+now affect W&amp;P only in <strong>MSK144</strong>; in FT8, FT4 and the
+other modes they do not change the choice. The same goes for the
+<strong>Ans. B4</strong> button of the JTDX view, which is the opposite
+of <em>Ignore stations worked before on band</em>;</li>
+<li><strong>directed CQs not for you</strong>, if <em>Directed CQ only
+if for me</em> is on (it is by default);</li>
+<li>lines of the <strong>late phase</strong> (with <strong>(L)</strong>
+in the annotation column): they arrive when the period has already begun
+and only drive the QSO in progress;</li>
+<li>doubtful meteor scatter lines (with <strong>?</strong> or
+<strong>*</strong>) and FSK441 free-text messages;</li>
+<li>in <strong>SWL mode</strong> (listening only) W&amp;P stays
+asleep;</li>
+<li>in <strong>Full Duplex</strong>, while you are transmitting.</li>
+</ul>
+<h1 id="options-that-work-with-wp"><a name="options-that-work-with-wp"></a><span
+class="header-section-number">5</span> Options that work with
+W&amp;P</h1>
+<p>All in <strong>Settings › General</strong>, unless written
+otherwise.</p>
+<h2 id="enable-wait-features"><a name="enable-wait-features"></a><span
+class="header-section-number">5.1</span> Enable Wait features</h2>
+<p><em>On by default.</em> It is the main switch of the WSJT-X «Wait»
+features (Wait &amp; Pounce, Wait &amp; Call, Wait &amp; Reply). Off:
+W&amp;P does not turn on and, if it was on, it turns off.</p>
+<h2 id="directed-cq-only-if-for-me"><a name="directed-cq-only-if-for-me"></a><span
+class="header-section-number">5.2</span> Directed CQ only if for me</h2>
+<p><em>On by default</em> (since 1.9.0, an idea from JTDX). W&amp;P,
+Hunt W&amp;P+ and the automatic answer to CQ skip the CQs that are not
+for you:</p>
+<ul>
+<li><strong>CQ to a continent other than yours</strong>: «CQ NA …» if
+you are in Europe;</li>
+<li><strong>CQ DX from your own continent</strong>: «CQ DX …» from a
+European, if you are European;</li>
+<li><strong>CQ with a frequency</strong>: «CQ 145 …» (the other station
+listens elsewhere).</li>
+</ul>
+<p>If the continent is not known, the rule does not block. Other words
+after CQ (POTA, TEST, country prefixes…) do not block. The
+<strong>double click</strong> is always free: you can call whoever you
+want. In the verbose log: «W&amp;P: “CQ NA …” e’ un CQ direzionale non
+per me».</p>
+<h2 id="pause-while-the-dx-works-another-station"><a name="pause-while-the-dx-works-another-station"></a><span
+class="header-section-number">5.3</span> Pause while the DX works
+another station</h2>
+<p><em>Off by default</em> (since 1.9.0, an idea from JTDX). On: while
+you call the DX (Tx1 or Tx2, he has not answered you yet) and he sends a
+message to another station, you <strong>do not transmit</strong> in that
+period; <strong>Enable Tx stays on</strong> and you resume by yourself
+when he ends that QSO (RR73, 73 or a new CQ) or after 4 periods without
+hearing him with the other station.</p>
+<ul>
+<li>It works only in <strong>FT8, FT4 and FT2</strong>, with Auto Seq
+on, without Multi Answer and outside special operations (Fox/Hound,
+contests…).</li>
+<li>With a DX working <strong>in multiple slots</strong> (MSHV Multi
+Answer, «A RR73; B <DX> -nn» messages, or two different stations in the
+same period) the pause does not fire for 9 periods: otherwise you would
+hardly ever transmit.</li>
+<li>With W&amp;P, every skipped period <strong>extends</strong> the wait
+for the answer by two periods, so the pause does not take calls away
+from you. Hunt W&amp;P+ and Wanted also do not count the skipped period
+as a call.</li>
+</ul>
+<h2 id="stop-tx-if-the-dx-is-not-decoded-for"><a name="stop-tx-if-the-dx-is-not-decoded-for"></a><span
+class="header-section-number">5.4</span> Stop TX if the DX is not
+decoded for</h2>
+<p><em>Default «never».</em> In FT8/FT4/FT2 with Auto Seq: if the DX you
+are calling is not decoded at all (not even towards others) for that
+many receive periods in a row, Enable Tx turns off and the callsign
+stays. The smallest useful value is 2 (the arrows jump from «never» to
+2). It differs from <em>Repeats without answer</em>: this one notices a
+DX that has vanished (QSB, QSY, QRT).</p>
+<h2 id="repeats-without-answer"><a name="repeats-without-answer"></a><span
+class="header-section-number">5.5</span> Repeats without answer</h2>
+<p><em>4 by default; «then CQ» off.</em> Only in FT8/FT4/FT2 with Auto
+Seq, without Multi Answer and outside special activities (Fox/Hound,
+contests). After that many repeats of the same message without an answer
+the TX stops (with <strong>then CQ</strong> on: the DX is cleared and it
+goes back to CQ). 0 = never.</p>
+<h2 id="tx-watchdog"><a name="tx-watchdog"></a><span class="header-section-number">5.6</span> Tx
+watchdog</h2>
+<p><em>6 minutes by default.</em> It stops transmitting if you touch
+nothing for that time; 0 = off. It can also be set in the command row of
+the normal view.</p>
+<h2 id="disable-tx-after-sending-73"><a name="disable-tx-after-sending-73"></a><span
+class="header-section-number">5.7</span> Disable Tx after sending
+73</h2>
+<p>When on, the TX turns off after the 73 (or a free text). In the JTDX
+view it is the <strong>1 QSO</strong> button.</p>
+<h1 id="the-other-wait-and-pounce-commands"><a name="the-other-wait-and-pounce-commands"></a><span
+class="header-section-number">6</span> The other «Wait and Pounce»
+commands</h1>
+<h2 id="call-lock-right-click-on-enable-tx"><a name="call-lock-right-click-on-enable-tx"></a><span
+class="header-section-number">6.1</span> Call lock: right click on
+Enable Tx</h2>
+<p>To wait for <strong>one</strong> given station (for example a
+DXpedition you cannot hear yet):</p>
+<ol style="list-style-type: decimal">
+<li>write the callsign in <strong>DX Call</strong>;</li>
+<li><strong>right click on Enable Tx</strong> (in every view). The
+button gets an <strong>orange border</strong> and «Waiting for …»
+appears at the bottom. With the box empty a tooltip asks for the
+callsign first.</li>
+<li>As soon as that callsign is decoded <strong>as the sender</strong>
+(even if the filters hide it), the call is prepared as with the double
+click and the TX starts.</li>
+<li>If it does not answer, it calls at most for the
+<strong>watchdog</strong> time (with 6 minutes in FT8: 12
+transmissions), then turns the TX off and <strong>goes back to
+waiting</strong>: it stays armed. While the call lock is calling,
+<em>Repeats without answer</em> do not count.</li>
+<li>If it answers, the QSO goes on with the auto-sequence.</li>
+</ol>
+<p>It turns off when the QSO with that callsign is logged, with
+<strong>Halt Tx</strong> or with another right click. With Fox/Hound,
+Multi Answer or Hunt W&amp;P+ on, firing does not touch their TX: it
+keeps waiting.</p>
+<h2 id="wanted-automatic-call"><a name="wanted-automatic-call"></a><span
+class="header-section-number">6.2</span> Wanted: automatic call</h2>
+<p><strong>Accessories › FT8/FT4 › Wanted (W&amp;P) and DXpedition
+lists…</strong>: lists of callsigns, prefixes (with <code>*</code>),
+DXCC entities and locators; matching lines get their color. The
+<strong>Call a Wanted station automatically when it calls CQ (only with
+Enable Tx already on and no QSO in progress)</strong> box (<em>off by
+default</em>) makes NBMODES answer the CQ of a wanted station, like the
+JTDX autocall:</p>
+<ul>
+<li>only in <strong>FT8/FT4</strong>, only with <strong>Enable Tx
+already on</strong> (it never turns it on: the opposite of the W&amp;P
+button), with no QSO in progress, while you call CQ or call nobody;</li>
+<li>never with Hunt W&amp;P+ or Multi Answer on;</li>
+<li>among several wanted stations calling CQ in the same period it
+chooses the strongest; a station already worked on the band is not
+called; directed CQs are respected (CQ DX only from another continent,
+CQ with a continent only from yours; POTA, SOTA, WWFF, IOTA and QRP are
+fine);</li>
+<li>at most 3 calls (fewer if the watchdog is shorter); if it does not
+answer, or answers someone else, it is dropped, it goes back to CQ (or
+turns the TX off) and it is not called again for 10 minutes.</li>
+</ul>
+<p>With the <strong>Remove an entry from the Wanted list when its QSO is
+logged</strong> box (<em>on by default</em>) a worked wanted station is
+removed by itself (prefixes with <code>*</code> stay).</p>
+<h2 id="hunt-wp"><a name="hunt-wp"></a><span class="header-section-number">6.3</span> Hunt
+W&amp;P+</h2>
+<p><strong>Hunt W&amp;P+</strong> (ideas from the WSJT-Z forks,
+rewritten) is W&amp;P «always on»: it chooses by itself whom to call
+among the CQs, calls it, answers who calls you, calls CQ when nobody is
+there, counts the QSOs. It works <strong>only in FT8 and
+FT4</strong>.</p>
+<ul>
+<li>It is turned on with the <strong>Hunt W&amp;P+</strong> button
+(normal view, next to W&amp;P; green dot = on), from <strong>☰ › Hunt
+W&amp;P+</strong>, and in the JTDX view with the <strong>Wanted</strong>
+box.</li>
+<li>Options: the <strong>⚙</strong> button next to it, or <strong>☰ ›
+Hunt W&amp;P+ options…</strong>.</li>
+<li>While it is on, a status line shows the target, the criterion, the
+QSOs of the session, Auto CQ and listening.</li>
+</ul>
+<div class="float">
+<img src="wp-img/caccia-opzioni.png" width="420"
+alt="The Hunt W&amp;P+ options (⚙). In the picture «When I call CQ, answer everyone» is on for the test: by default it is off (Italian interface)." />
+<div class="figcaption">The Hunt W&amp;P+ options (⚙). In the picture
+«When I call CQ, answer everyone» is on for the test: by default it is
+off (Italian interface).</div>
+</div>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lock on a callsign until the QSO ends (Pounce)</strong></td>
+<td>on</td>
+<td>stays on the target up to 8 calls without answer (off: 3), anyway
+one call before the watchdog fires; then moves on and does not call it
+again for 10 minutes</td>
+</tr>
+<tr>
+<td><strong>Priority queue</strong></td>
+<td>on</td>
+<td>Ctrl+double click on a line puts it in the queue (▶ n at the end of
+the line); the queue comes before everything. Click the callsign in the
+⚙ window to remove it</td>
+</tr>
+<tr>
+<td><strong>New DXCC</strong></td>
+<td>on</td>
+<td>calls new DXCCs</td>
+</tr>
+<tr>
+<td><strong>New grid / new band</strong></td>
+<td>on</td>
+<td>calls new grids on the band and callsigns new on the band</td>
+</tr>
+<tr>
+<td><strong>Farthest first</strong></td>
+<td>off</td>
+<td>orders by distance instead of signal; on its own it also calls
+stations that are not new</td>
+</tr>
+<tr>
+<td><strong>Same score: first the path most open now</strong></td>
+<td>on</td>
+<td>only a tie-break (UTC time, band, distance, day/night at both
+ends)</td>
+</tr>
+<tr>
+<td><strong>Answer who calls me</strong></td>
+<td>on</td>
+<td>whoever answers your CQ comes right after the queue, without the
+continent and novelty filters</td>
+</tr>
+<tr>
+<td><strong>When I call CQ, answer everyone (also already in the log, on
+this or other bands)</strong></td>
+<td>off</td>
+<td>whoever answers your CQ is served even if already in the log; the
+«worked before» and «worked today» filters do not drop the answer.
+Hunting the CQs of others does not change. Same item in
+<strong>☰</strong> and <strong>Accessories › FT8/FT4</strong></td>
+</tr>
+<tr>
+<td><strong>LoTW users only</strong></td>
+<td>off</td>
+<td>calls only LoTW users</td>
+</tr>
+<tr>
+<td><strong>Only DXCC not confirmed on LoTW</strong></td>
+<td>off</td>
+<td>confirmations read from the log; if the log has none, the filter
+does not apply</td>
+</tr>
+<tr>
+<td><strong>Stations hearing me first (PSKReporter) 📶</strong></td>
+<td>on</td>
+<td>whoever heard you on PSK Reporter moves forward</td>
+</tr>
+<tr>
+<td><strong>Small bonus to who is getting stronger, malus to who is
+fading</strong></td>
+<td>on</td>
+<td>only between equals: +3 dB to the rising one, −5 to the fading
+one</td>
+</tr>
+<tr>
+<td><strong>Minimum SNR</strong></td>
+<td>−18 dB</td>
+<td>below it there is no call (who calls you is not filtered)</td>
+</tr>
+<tr>
+<td><strong>Continents</strong></td>
+<td>all</td>
+<td>one continent, all, or «outside my continent»</td>
+</tr>
+<tr>
+<td><strong>Auto CQ: calls CQ by itself</strong></td>
+<td>on, 10 times</td>
+<td>with no targets it calls CQ; after 10 CQs without answer it turns
+the TX off</td>
+</tr>
+<tr>
+<td><strong>Auto Answer: answers the filtered stations by
+itself</strong></td>
+<td>on</td>
+<td>calls the CQs of others that pass the filters</td>
+</tr>
+<tr>
+<td><strong>Alternate CQ and answers</strong></td>
+<td>off</td>
+<td>one round of CQ, one round of answers</td>
+</tr>
+<tr>
+<td><strong>QSOs per session</strong></td>
+<td>20</td>
+<td>when the limit is reached the Hunt turns off</td>
+</tr>
+<tr>
+<td><strong>Listen without TX every … QSOs for … cycles</strong></td>
+<td>10 QSOs, 2 cycles</td>
+<td>listening-only pauses</td>
+</tr>
+<tr>
+<td><strong>Quick RR73 (double click on Tx2)</strong></td>
+<td>on</td>
+<td>with the Hunt on, a double click on Tx2 sends the RR73 at once
+(exchange without report)</td>
+</tr>
+<tr>
+<td><strong>Stop if the operator touches nothing for</strong></td>
+<td>on, 10 min</td>
+<td>the Hunt turns off and the TX stops</td>
+</tr>
+</tbody>
+</table>
+<p>Fixed rules of the Hunt: never the same station twice on the band
+(except «answer everyone» for who calls you); it never turns back on a
+TX stopped by Halt, watchdog or an error; if you are calling a station
+of your own choice it does not step in; it skips directed CQs not for
+you. Every choice is in the verbose log (<code>CACCIA</code> lines).
+Hunt and Multi Answer are never on together, and FT8 Activity turns the
+Hunt off.</p>
+<h2 id="jtdx-view-command-names"><a name="jtdx-view-command-names"></a><span
+class="header-section-number">6.4</span> JTDX view: command names</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>In the JTDX view</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W&amp;P</strong></td>
+<td>the W&amp;P button</td>
+</tr>
+<tr>
+<td><strong>DXCC…</strong></td>
+<td>the <strong>Locators and DXCC</strong> window (grids and countries
+worked and confirmed on the map)</td>
+</tr>
+<tr>
+<td><strong>Wanted</strong> (box)</td>
+<td>turns <strong>Hunt W&amp;P+</strong> on and off</td>
+</tr>
+<tr>
+<td><strong>AutoTX</strong></td>
+<td><strong>Auto Seq</strong></td>
+</tr>
+<tr>
+<td><strong>SkipTx1</strong></td>
+<td>starts from Tx2, without Tx1 (like a double click on Tx1)</td>
+</tr>
+<tr>
+<td><strong>1 QSO</strong></td>
+<td><em>Disable Tx after sending 73</em></td>
+</tr>
+<tr>
+<td><strong>Ans. B4</strong></td>
+<td>the opposite of <em>Ignore stations worked before on band</em> (for
+now it counts only in MSK144)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="qso-examples"><a name="qso-examples"></a><span class="header-section-number">7</span> QSO
+examples</h1>
+<p>In the examples your station is <strong>IZ0TST</strong> in
+<strong>JN61</strong>; the callsigns are made up. «←» is what you
+receive, «→» what you transmit.</p>
+<h2 id="wp-with-cq-first-in-ft8"><a name="wp-with-cq-first-in-ft8"></a><span
+class="header-section-number">7.1</span> 1. W&amp;P with «CQ: First», in
+FT8</h2>
+<p>Enable Tx off, «CQ: First», press <strong>W&amp;P</strong> (green;
+Enable Tx orange).</p>
+<pre><code>150000 ← CQ DL1ABC JO62          W&amp;P chooses DL1ABC, Enable Tx turns on
+150015 → DL1ABC IZ0TST JN61      Tx1; 3 s after the choice W&amp;P turns off
+150030 ← IZ0TST DL1ABC -12       answers: the wait for the answer is cancelled
+150045 → DL1ABC IZ0TST R-08      Tx3
+150100 ← IZ0TST DL1ABC RR73
+150115 → DL1ABC IZ0TST 73        Tx5, the QSO is logged as usual</code></pre>
+<p>With <strong>SkipTx1</strong> (or the double click on Tx1) the first
+transmission is already the report (Tx2: «DL1ABC IZ0TST -10»).</p>
+<h2 id="cq-max-dist-with-several-cqs-in-the-same-period"><a name="cq-max-dist-with-several-cqs-in-the-same-period"></a><span
+class="header-section-number">7.2</span> 2. «CQ: Max Dist» with several
+CQs in the same period</h2>
+<pre><code>150000 ← CQ EA1XYZ IN73          about 1500 km
+150000 ← CQ JA1ABC PM95          about 9600 km
+150000 ← CQ W1AW                 no locator: skipped
+150000 ← CQ LZ1ABC KN22          already in the log: skipped</code></pre>
+<p>W&amp;P first takes EA1XYZ, then in the same decoding round JA1ABC
+replaces it because it is farther: <strong>JA1ABC</strong> is called.
+The replacement only happens if both lines arrive in the same decoder
+pass, within 3 seconds of the first choice.</p>
+<h2 id="directed-cqs"><a name="directed-cqs"></a><span class="header-section-number">7.3</span> 3.
+Directed CQs</h2>
+<p>You are in Europe, <em>Directed CQ only if for me</em> on:</p>
+<pre><code>150000 ← CQ NA K1ABC FN42        CQ for North America: skipped
+150000 ← CQ DX F1ABC JN18        CQ DX from a European: skipped
+150000 ← CQ DX JA1ABC PM95       CQ DX from another continent: called</code></pre>
+<h2 id="the-dx-works-another-station-pause-on"><a name="the-dx-works-another-station-pause-on"></a><span
+class="header-section-number">7.4</span> 4. The DX works another station
+(pause on)</h2>
+<pre><code>150015 → JA1ABC IZ0TST JN61      Tx1
+150030 ← OH1XYZ JA1ABC -15       the DX answers someone else
+150045   (you do not transmit: Enable Tx stays on, the wait gets longer)
+150100 ← OH1XYZ JA1ABC RR73      he has finished with the other station
+150115 → JA1ABC IZ0TST JN61      you call again</code></pre>
+<h2 id="no-answer"><a name="no-answer"></a><span class="header-section-number">7.5</span> 5. No
+answer</h2>
+<pre><code>150015 → DL1ABC IZ0TST JN61
+150045 → DL1ABC IZ0TST JN61
+150115 → DL1ABC IZ0TST JN61
+         after about 93 s (3 or 4 calls) without answer Enable Tx turns off</code></pre>
+<p>W&amp;P was already off (it turns off after the choice): to wait for
+another CQ press <strong>W&amp;P</strong> again.</p>
+<h1 id="common-mistakes-and-faq"><a name="common-mistakes-and-faq"></a><span
+class="header-section-number">8</span> Common mistakes and FAQ</h1>
+<p><strong>I press W&amp;P and it stays off.</strong> Check, in this
+order: «CQ:» must not be <em>CQ: None</em>; <strong>Enable Tx</strong>
+must be off; <strong>Enable Wait features</strong> on; you must not be
+in <strong>Fox</strong> mode. The tooltip and the status bar say which
+one is missing.</p>
+<p><strong>I cannot see the W&amp;P button.</strong> You are in a mode
+without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there it is
+hidden. The command is back in the <strong>☰</strong> menu when you
+return to FT8/FT4.</p>
+<p><strong>W&amp;P is green but calls nobody.</strong> - <strong>Auto
+Seq</strong> off: the «CQ:» drop-down disappears and no choice is made.
+- The CQs you hear are <strong>hidden</strong> by the filters (or
+<strong>ignored</strong>, in MSK144), or <strong>already in the
+log</strong> (with the rules other than «First»). - With «Max Dist» the
+CQs <strong>without a locator</strong> do not count. - They are
+<strong>directed CQs</strong> not for you. - You are in <strong>SWL
+mode</strong>.</p>
+<p><strong>W&amp;P turned itself off.</strong> That is normal: after
+choosing a station it turns off (about 3 seconds later). It also turns
+off with Halt Tx, with Stop, with a double click on a line, with a click
+on Tx1–Tx6 or if you type by hand in DX Call.</p>
+<p><strong>It called a station I had already worked.</strong> With «CQ:
+First» a station worked before is not skipped. Use another «CQ:» item or
+turn on <strong>Hide stations worked before on band</strong> (Filters
+window). <em>Ignore stations worked before on band</em> and <strong>Ans.
+B4</strong> for now count only in MSK144.</p>
+<p><strong>Enable Tx is orange.</strong> It means W&amp;P is armed and
+waiting. It turns red when it chooses a station and transmits.</p>
+<p><strong>The right click on Enable Tx no longer arms W&amp;P.</strong>
+That is intended: the right click is the <strong>call lock</strong> of
+the callsign written in DX Call. W&amp;P has its own button.</p>
+<p><strong>I want to answer the same DX every time, even after a
+while.</strong> Use the <strong>call lock</strong> (right click on
+Enable Tx): it stays armed even after the watchdog. W&amp;P instead
+takes any CQ, once.</p>
+<p><strong>I want NBMODES to hunt by itself for an hour.</strong> Use
+<strong>Hunt W&amp;P+</strong> (FT8/FT4 only), with the QSO limit and
+the inactivity stop on. Staying at the radio remains the operator’s
+responsibility.</p>
+<p><strong>Can I keep W&amp;P and Hunt on together?</strong> They are
+two separate commands and the Hunt does not touch W&amp;P. It is better
+to turn on only one, so you know who is deciding the call.</p>
+<p><strong>Does W&amp;P call CQ?</strong> No. W&amp;P answers the CQs of
+others. The one that calls CQ by itself is <strong>Hunt
+W&amp;P+</strong> (Auto CQ). When you call CQ yourself, whoever answers
+you is handled by the auto-sequence with «CQ:», or by <strong>Multi
+Answer</strong>.</p>
+<p><strong>Where do I see what the program decided?</strong> In the
+verbose log <code>NBMODES-verbose.log</code> (data folder
+<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>, times in UTC): lines «Wait
+and Pounce…», «W&amp;P: …», «TX: …», «CACCIA …» and «CQ DXCC+Dist:
+scelto …». It is the first thing to send when something goes wrong.</p>
+</body>
+</html>

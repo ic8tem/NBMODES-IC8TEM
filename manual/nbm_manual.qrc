@@ -40,9 +40,18 @@
   <file>NBMODES-manuale-tr.pdf</file>
   <file>manual_uk.html</file>
   <file>NBMODES-manuale-uk.pdf</file>
+  <file>manual_wp-en.html</file>
+  <file>NBMODES-manuale-wp-en.pdf</file>
+  <file>manual_wp-it.html</file>
+  <file>NBMODES-manuale-wp-it.pdf</file>
   <file>manual_zh.html</file>
   <file>NBMODES-manuale-zh.pdf</file>
   <file>manual_zh_TW.html</file>
   <file>NBMODES-manuale-zh_TW.pdf</file>
+  <file>wp-img/caccia-opzioni.png</file>
+  <file>wp-img/wp-armato-compatta.png</file>
+  <file>wp-img/wp-menu.png</file>
+  <file>wp-img/wp-scelto-normale.png</file>
+  <file>wp-img/wp-vista-jtdx.png</file>
 </qresource>
 </RCC>
