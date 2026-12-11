@@ -12862,6 +12862,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   m_messageClient->logged_ADIF (ADIF);
 
   // L7 (1.1.1): invio del QSO a QRZ Logbook e Club Log, se acceso (credenziali nel portachiavi)
+  // IC8TEM-Claude (10/12, voce 152, revisione): il nominativo per Club Log si legge a ogni QSO (prima solo all'avvio:
+  // dopo un cambio nelle Impostazioni Club Log rifiutava ogni QSO col nominativo vecchio)
+  if (m_nbmLogUpload) m_nbmLogUpload->setMyCall (m_config.my_callsign ());
   if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
 
   // Log to N1MM Logger

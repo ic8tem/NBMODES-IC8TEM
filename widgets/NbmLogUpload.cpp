@@ -1,18 +1,33 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (10/12, voce 152): invio a ritmo, stop sulle credenziali rifiutate, blocchi e timer di nuovo
+// tentativo; idee di «Club Log Universal Listener» di IK2JUB (licenza MIT, Copyright (c) 2026 IK2JUB), vedi
+// widgets/NbmLogUpload.hpp e widgets/NbmLogUploadPolicy.hpp.
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
+#include "widgets/NbmLogBatchUpload.hpp"
+#include <QCryptographicHash>
 #include <QFile>
+#include <QFileInfo>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
 #include <QUrlQuery>
+#include <algorithm>
+#include <climits>
 #include "Logger.hpp"
 #include "moc_NbmLogUpload.cpp"
 
 namespace nbm
 {
+  namespace
+  {
+    QString serviceName (LogUpload::Service s) {return s == LogUpload::Service::Qrz ? QStringLiteral ("QRZ") : QStringLiteral ("Club Log");}
+    QString oneLine (QString const& text) {return text.simplified ().left (160);}
+  }
+
   LogUpload::LogUpload (QNetworkAccessManager * nam, QString const& queueFile, QObject * parent)
     : QObject {parent}, nam_ {nam}, queueFile_ {queueFile}
   {
@@ -23,9 +38,96 @@ namespace nbm
           if (l.startsWith ("QRZ\t")) queueQrz_ << l.mid (4);
           else if (l.startsWith ("CLUB\t")) queueClub_ << l.mid (5);
         }
+    clock_.start ();
+    // la coda rimasta dalla volta scorsa riparte dopo 30 s, non mentre il programma si apre
+    qrz_.state.notBeforeMs = club_.state.notBeforeMs = uploadpolicy::kStartDelayMs;
+    timer_.setSingleShot (true);
+    connect (&timer_, &QTimer::timeout, this, &LogUpload::pump);
   }
 
-  void LogUpload::setEnabled (Service s, bool on) {(s == Service::Qrz ? qrzOn_ : clubOn_) = on;}
+  void LogUpload::setEnabled (Service s, bool on)
+  {
+    (s == Service::Qrz ? qrzOn_ : clubOn_) = on;
+    if (on)
+      {
+        // riacceso dall'operatore (con le credenziali appena rimesse): si riparte da uno stop
+        auto& l = lane (s);
+        l.state.stopped = false;
+        l.stoppedForCredentials = false;
+        l.state.retryAtMs = 0;
+        l.state.rejectedInARow = 0;
+        l.state.tooManyRejected = false;
+      }
+    pump ();
+  }
+
+  void LogUpload::setMyCall (QString const& call)
+  {
+    if (call == myCall_) return;
+    bool const first = myCall_.isEmpty ();
+    myCall_ = call;
+    if (first) return;
+    for (auto s : {Service::Qrz, Service::ClubLog})
+      {
+        auto& st = lane (s).state;
+        if (st.stopped && st.tooManyRejected)
+          {
+            LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": nominativo cambiato, la coda riparte");
+            st.stopped = st.tooManyRejected = false;
+            st.rejectedInARow = 0;
+          }
+      }
+  }
+
+  bool LogUpload::credentialsRefused (Service s) const
+  {
+    auto const& l = s == Service::Qrz ? qrz_ : club_;
+    return l.state.stopped && l.stoppedForCredentials;
+  }
+
+  LogUpload::Creds LogUpload::credentials (Service s) const
+  {
+    Creds c;
+    if (QStandardPaths::isTestModeEnabled ())
+      {
+        // --test-mode: mai il portachiavi vero, solo credenziali finte (email|password|api|chiave QRZ)
+        auto const parts = qEnvironmentVariable ("NBM_TEST_UPLOAD_CRED").split ('|');
+        if (s == Service::Qrz) c.a = parts.value (3);
+        else {c.a = parts.value (0); c.b = parts.value (1); c.c = parts.value (2);}
+      }
+    else if (s == Service::Qrz) c.a = keychain::load (service (s), "api-key");
+    else
+      {
+        c.a = keychain::load (service (s), "email");
+        c.b = keychain::load (service (s), "password");
+        c.c = keychain::load (service (s), "api-key");
+      }
+    c.complete = s == Service::Qrz ? !c.a.isEmpty () : !c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ();
+    return c;
+  }
+
+  QByteArray LogUpload::print (Creds const& c)
+  {
+    return QCryptographicHash::hash ((c.a + '\n' + c.b + '\n' + c.c).toUtf8 (), QCryptographicHash::Sha256);
+  }
+
+  QString LogUpload::url (Service s, bool batch) const
+  {
+    if (QStandardPaths::isTestModeEnabled ())
+      {
+        // --test-mode: solo un server finto locale (NBM_TEST_UPLOAD_URL, es. http://127.0.0.1:8765); senza,
+        // una porta chiusa di questo PC: l'invio fallisce come senza rete, niente esce verso Club Log o QRZ
+        auto base = qEnvironmentVariable ("NBM_TEST_UPLOAD_URL", QStringLiteral ("http://127.0.0.1:1"));
+        QUrl const u {base};
+        if (u.scheme () != QLatin1String ("http") || u.host () != QLatin1String ("127.0.0.1") || !u.userInfo ().isEmpty ()
+            || !u.path ().isEmpty ())
+          base = QStringLiteral ("http://127.0.0.1:1");
+        return base + (s == Service::Qrz ? QStringLiteral ("/qrz-api") : batch ? QStringLiteral ("/putlogs.php")
+                                                                                : QStringLiteral ("/realtime.php"));
+      }
+    if (s == Service::Qrz) return QStringLiteral ("https://logbook.qrz.com/api");
+    return batch ? QStringLiteral ("https://clublog.org/putlogs.php") : QStringLiteral ("https://clublog.org/realtime.php");
+  }
 
   void LogUpload::saveQueue ()
   {
@@ -37,6 +139,15 @@ namespace nbm
     for (auto const& r : queueClub_) ts << "CLUB\t" << r << '\n';
   }
 
+  // QSO che il servizio non vuole (400, RESULT=FAIL): fuori dalla coda ma non persi, accanto alla coda
+  void LogUpload::saveRejected (Service s, QString const& record, QString const& reason)
+  {
+    QFile f {QFileInfo {queueFile_}.absolutePath () + QStringLiteral ("/uploads-rifiutati.adi")};
+    if (!f.open (QIODevice::Append | QIODevice::Text)) return;
+    QTextStream ts {&f};
+    ts << (s == Service::Qrz ? "QRZ\t" : "CLUB\t") << record << '\t' << oneLine (reason) << '\n';
+  }
+
   void LogUpload::submit (QString const& adifRecord)
   {
     auto const rec = QString {adifRecord}.replace ('\n', ' ').trimmed ();
@@ -44,69 +155,169 @@ namespace nbm
     if (qrzOn_) queueQrz_ << rec;
     if (clubOn_) queueClub_ << rec;
     saveQueue ();
-    retryQueued ();
+    for (auto s : {Service::Qrz, Service::ClubLog})
+      {
+        if (!enabled (s)) continue;
+        auto& l = lane (s);
+        uploadpolicy::newQso (l.state);
+        // fermo per le credenziali: riparte solo se nel portachiavi adesso ce ne sono altre
+        if (l.state.stopped && l.stoppedForCredentials)
+          {
+            auto const c = credentials (s);
+            if (c.complete && uploadpolicy::resumeOnCredentials (l.state, true, l.refusedPrint, print (c)))
+              {
+                LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": credenziali cambiate, la coda riparte");
+                l.state.stopped = false;
+                l.stoppedForCredentials = false;
+              }
+          }
+      }
+    pump ();
   }
 
-  void LogUpload::retryQueued ()
+  void LogUpload::retryQueued () {pump ();}
+
+  void LogUpload::pump ()
   {
-    if (qrzOn_) for (auto const& r : queueQrz_) send (Service::Qrz, r);
-    if (clubOn_) for (auto const& r : queueClub_) send (Service::ClubLog, r);
+    qint64 wait = -1;
+    for (auto s : {Service::Qrz, Service::ClubLog})
+      {
+        if (!enabled (s)) continue;
+        auto& l = lane (s);
+        auto const st = uploadpolicy::nextStep (l.state, queue (s).size (), now (), s == Service::ClubLog);
+        switch (st.action)
+          {
+          case uploadpolicy::Action::Idle: break;
+          case uploadpolicy::Action::Wait: wait = wait < 0 ? st.waitMs : std::min (wait, st.waitMs); break;
+          case uploadpolicy::Action::SendOne:
+          case uploadpolicy::Action::SendBatch:
+            {
+              auto const c = credentials (s);
+              if (!c.complete) {stop (s, true, print (c), tr ("credentials missing")); break;}
+              if (st.action == uploadpolicy::Action::SendBatch) sendBatch (s, c, st.count);
+              else sendOne (s, c);
+            }
+            break;
+          }
+      }
+    // un solo timer, e solo se qualcosa aspetta: a coda vuota, fermo o con la richiesta in viaggio niente timer
+    if (wait >= 0) timer_.start (int (std::min<qint64> (wait + 1, INT_MAX)));
+    else timer_.stop ();
   }
 
-  void LogUpload::send (Service s, QString const& record)
+  void LogUpload::sendOne (Service s, Creds const& c)
   {
-    auto const tag = QString::number (int (s)) + '\t' + record;
-    if (inflight_.contains (tag)) return;   // gia' in viaggio
+    auto const record = queue (s).first ();
     QUrlQuery q;
-    QNetworkRequest req;
-    QString name;
     if (s == Service::Qrz)
       {
-        auto const key = keychain::load (service (s), "api-key");
-        if (key.isEmpty ()) {Q_EMIT result ("QRZ", false, tr ("API key missing")); return;}
-        req.setUrl (QUrl {"https://logbook.qrz.com/api"});
-        q.addQueryItem ("KEY", key);
+        q.addQueryItem ("KEY", c.a);
         q.addQueryItem ("ACTION", "INSERT");
         q.addQueryItem ("ADIF", record);
-        name = "QRZ";
       }
     else
       {
         // Club Log realtime.php: e-mail, password dell'applicazione, nominativo, record e chiave API dell'applicazione
-        auto const email = keychain::load (service (s), "email");
-        auto const pass = keychain::load (service (s), "password");
-        auto const api = keychain::load (service (s), "api-key");
-        if (email.isEmpty () || pass.isEmpty () || api.isEmpty ()) {Q_EMIT result ("Club Log", false, tr ("credentials missing")); return;}
-        req.setUrl (QUrl {"https://clublog.org/realtime.php"});
-        q.addQueryItem ("email", email);
-        q.addQueryItem ("password", pass);
+        q.addQueryItem ("email", c.a);
+        q.addQueryItem ("password", c.b);
         q.addQueryItem ("callsign", myCall_);
         q.addQueryItem ("adif", record);
-        q.addQueryItem ("api", api);
-        name = "Club Log";
+        q.addQueryItem ("api", c.c);
       }
+    QNetworkRequest req {QUrl {url (s, false)}};
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
-    inflight_.insert (tag);
+    req.setTransferTimeout (30000);   // senza, una linea appesa lascerebbe la coda ferma per sempre
+    lane (s).state.busy = true;
+    auto const sent = print (c);
     auto * reply = nam_->post (req, q.query (QUrl::FullyEncoded).toUtf8 ());
-    connect (reply, &QNetworkReply::finished, this, [this, reply, s, name, record, tag] {
+    connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent] {
         reply->deleteLater ();
-        inflight_.remove (tag);
         auto const body = QString::fromUtf8 (reply->readAll ()).trimmed ();
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
-        bool ok = false;
-        if (s == Service::Qrz) ok = body.contains ("RESULT=OK") || body.contains ("RESULT=REPLACE")
-                                   || body.contains ("duplicate", Qt::CaseInsensitive);
-        else ok = http == 200 || body.contains ("Dupe", Qt::CaseInsensitive);
-        // nel registro non vanno chiavi o password: solo esito e risposta del servizio (senza i campi inviati)
-        LOG_INFO ("INVIO LOG " << name.toStdString () << ": " << (ok ? "ok" : "non riuscito") << " (HTTP " << http << ") "
-                  << body.left (160).toStdString ());
-        if (ok)
+        auto const o = s == Service::Qrz ? uploadpolicy::qrzOutcome (http, body) : uploadpolicy::clubLogOutcome (http, body);
+        finish (s, 1, o, http, http ? body : reply->errorString (), false, sent);
+      });
+  }
+
+  void LogUpload::sendBatch (Service s, Creds const& c, int count)
+  {
+    auto const records = queue (s).mid (0, count);
+    LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": blocco di " << records.size () << " QSO (putlogs.php)");
+    lane (s).state.busy = true;
+    auto const sent = print (c);
+    auto * reply = LogBatchUpload::postClubLog (nam_, QUrl {url (s, true)}, c.a, c.b, c.c, myCall_, records);
+    connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent, count] {
+        reply->deleteLater ();
+        auto const body = QString::fromUtf8 (reply->readAll ()).trimmed ();
+        int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+        finish (s, count, uploadpolicy::clubLogBatchOutcome (http, body), http, http ? body : reply->errorString (), true, sent);
+      });
+  }
+
+  void LogUpload::finish (Service s, int count, uploadpolicy::Outcome o, int http, QString const& body, bool batch,
+                          QByteArray const& sentPrint)
+  {
+    using uploadpolicy::Outcome;
+    auto& l = lane (s);
+    auto& q = queue (s);
+    auto const name = serviceName (s);
+    uploadpolicy::apply (l.state, o, now (), batch, http > 0);
+    // nel registro non vanno chiavi o password: solo esito e risposta del servizio (senza i campi inviati)
+    LOG_INFO ("INVIO LOG " << name.toStdString () << (batch ? " (blocco)" : "") << ": esito " << int (o) << " (HTTP " << http
+              << ") " << oneLine (body).toStdString () << " - in coda " << q.size ());
+    switch (o)
+      {
+      case Outcome::Sent:
+        {
+          // i QSO mandati sono i primi della coda: nel frattempo se ne possono essere aggiunti solo in fondo
+          int const n = std::min (count, int (q.size ()));
+          q.erase (q.begin (), q.begin () + n);
+          saveQueue ();
+          Q_EMIT result (name, true, batch ? tr ("%1 QSOs accepted (Club Log processes them within a minute)").arg (n)
+                                           : oneLine (body));
+        }
+        break;
+      case Outcome::Rejected:
+        if (!q.isEmpty ())
           {
-            (s == Service::Qrz ? queueQrz_ : queueClub_).removeAll (record);
+            saveRejected (s, q.takeFirst (), body);
             saveQueue ();
           }
-        Q_EMIT result (name, ok, body.left (160));
-      });
+        LOG_WARN ("INVIO LOG " << name.toStdString () << ": QSO rifiutato, tolto dalla coda (uploads-rifiutati.adi)");
+        Q_EMIT result (name, false, tr ("QSO refused, set aside in uploads-rifiutati.adi: %1").arg (oneLine (body)));
+        if (l.state.tooManyRejected)
+          stop (s, false, {}, tr ("%1 QSOs refused in a row, check callsign and settings (last answer: %2)")
+                .arg (uploadpolicy::kMaxRejectedInARow).arg (oneLine (body)));
+        break;
+      case Outcome::RetryLater:
+        // un solo messaggio per serie di errori, non uno ogni volta che il timer riprova
+        if (l.state.attempts == 1)
+          Q_EMIT result (name, false, tr ("no answer (%1), the queue retries by itself").arg (oneLine (body)));
+        break;
+      case Outcome::CredentialsRefused:
+        stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
+        break;
+      case Outcome::Stop:
+        if (l.state.stopped)
+          stop (s, false, {}, tr ("the service asked to stop (HTTP %1: %2)").arg (http).arg (oneLine (body)));
+        else
+          LOG_WARN ("INVIO LOG " << name.toStdString () << ": blocco non accettato, si continua uno per uno");
+        break;
+      }
+    pump ();
+  }
+
+  void LogUpload::stop (Service s, bool forCredentials, QByteArray const& sentPrint, QString const& detail)
+  {
+    auto& l = lane (s);
+    l.state.stopped = true;
+    l.state.busy = false;
+    l.stoppedForCredentials = forCredentials;
+    l.refusedPrint = sentPrint;
+    LOG_WARN ("INVIO LOG " << serviceName (s).toStdString () << ": invio FERMATO, " << detail.toStdString () << " - "
+              << queue (s).size () << " QSO restano in coda");
+    // spento dall'operatore mentre la risposta era in viaggio: niente avviso (riaccendendo si riparte comunque)
+    if (enabled (s)) Q_EMIT stopped (serviceName (s), detail);
   }
 }

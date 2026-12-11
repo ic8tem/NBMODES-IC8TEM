@@ -92,13 +92,10 @@ namespace nbm
       }
   }
 
-  void LogBatchUpload::clubLog (QStringList const& records, QString const& myCall, QWidget * dialog)
+  QNetworkReply * LogBatchUpload::postClubLog (QNetworkAccessManager * nam, QUrl const& url, QString const& email,
+                                               QString const& password, QString const& api, QString const& myCall,
+                                               QStringList const& records)
   {
-    auto const svc = LogUpload::service (LogUpload::Service::ClubLog);
-    auto const email = secret (svc, "email", tr ("Club Log e-mail:"), false, dialog);
-    auto const pass = email.isEmpty () ? QString {} : secret (svc, "password", tr ("Club Log password:"), true, dialog);
-    auto const api = pass.isEmpty () ? QString {} : secret (svc, "api-key", tr ("Club Log application API key:"), true, dialog);
-    if (api.isEmpty ()) {Q_EMIT finished (name (Target::ClubLog), false, tr ("credentials missing")); return;}
     auto * multi = new QHttpMultiPart {QHttpMultiPart::FormDataType};
     auto add = [multi] (QString const& key, QByteArray const& value, QString const& file = {}) {
         QHttpPart part;
@@ -110,14 +107,26 @@ namespace nbm
         multi->append (part);
       };
     add ("email", email.toUtf8 ());
-    add ("password", pass.toUtf8 ());
+    add ("password", password.toUtf8 ());
     add ("callsign", myCall.toUtf8 ());
     add ("api", api.toUtf8 ());
     add ("file", adif (records).toUtf8 (), "nbmodes.adi");
-    QNetworkRequest req {QUrl {"https://clublog.org/putlogs.php"}};
+    QNetworkRequest req {url};
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
-    auto * reply = nam_->post (req, multi);
+    req.setTransferTimeout (120000);   // IC8TEM-Claude (10/12, voce 152): una linea appesa non blocca la coda
+    auto * reply = nam->post (req, multi);
     multi->setParent (reply);
+    return reply;
+  }
+
+  void LogBatchUpload::clubLog (QStringList const& records, QString const& myCall, QWidget * dialog)
+  {
+    auto const svc = LogUpload::service (LogUpload::Service::ClubLog);
+    auto const email = secret (svc, "email", tr ("Club Log e-mail:"), false, dialog);
+    auto const pass = email.isEmpty () ? QString {} : secret (svc, "password", tr ("Club Log password:"), true, dialog);
+    auto const api = pass.isEmpty () ? QString {} : secret (svc, "api-key", tr ("Club Log application API key:"), true, dialog);
+    if (api.isEmpty ()) {Q_EMIT finished (name (Target::ClubLog), false, tr ("credentials missing")); return;}
+    auto * reply = postClubLog (nam_, QUrl {"https://clublog.org/putlogs.php"}, email, pass, api, myCall, records);
     connect (reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater ();
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();

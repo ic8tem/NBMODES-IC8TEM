@@ -13,6 +13,8 @@
 #include <QStringList>
 
 class QNetworkAccessManager;
+class QNetworkReply;
+class QUrl;
 class QSettings;
 class QWidget;
 
@@ -29,6 +31,11 @@ namespace nbm
     static QString name (Target t);
     // il file ADIF da inviare (intestazione NBMODES e record); extraHeader per eQSL
     static QString adif (QStringList const& records, QString const& extraHeader = {});
+    // IC8TEM-Claude (10/12, voce 152): la richiesta putlogs.php (multipart) anche per la coda dell'invio in tempo reale
+    // (NbmLogUpload, a blocchi quando la coda e' lunga): url = .../putlogs.php; la risposta resta al chiamante
+    static QNetworkReply * postClubLog (QNetworkAccessManager * nam, QUrl const& url, QString const& email,
+                                        QString const& password, QString const& api, QString const& myCall,
+                                        QStringList const& records);
     Q_SIGNAL void finished (QString target, bool ok, QString detail);
   private:
     QString secret (QString const& service, QString const& account, QString const& prompt, bool password, QWidget * dialog);
