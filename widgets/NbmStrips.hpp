@@ -44,6 +44,9 @@ namespace nbm
     // pulsanti dei modi scelti dall'utente (come i Mode Switcher Buttons di MSHV): nomi da nascondere
     QStringList modeNames () const {return modeOrder_;}
     void setHiddenModes (QStringList const& hidden);
+    // IC8TEM-Claude (11/12, voce 270): pillola di un modo non ancora collaudato in aria (Q65, JT65): grigia e
+    // tratteggiata (proprieta' nbmLocked del tema), fumetto che lo spiega; il clic resta (porta al popup)
+    void setModeLocked (QString const& name, bool locked, QString const& tip);
     void addModeHint ();
     // IC8TEM-Claude (7/12, voce 17): pillola che si accende e si spegne (non un modo: non entra nei modi nascosti
     // ne' nella tendina dei modi), in un gruppo suo

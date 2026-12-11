@@ -1168,6 +1168,22 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Modi non ancora collaudati in aria</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Non ancora provati in aria con NBMODES: spenti di serie. Con la spunta il modo si può scegliere (sperimentale). Le segnalazioni a ic8tem@gmail.com sono benvenute.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Abilita Q65 (sperimentale)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Abilita JT65 (sperimentale)</translation>
+    </message>
+    <message>
         <source>Engine: %1</source>
         <translation>Motore: %1</translation>
     </message>
@@ -6551,6 +6567,34 @@ Errore (%2):%3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: non ancora collaudato in aria con NBMODES, per ora è spento. Clicca per saperne di più e abilitarlo comunque (sperimentale).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 non è ancora collaudato in aria ed è spento: puoi abilitarlo dal menu Modo o in Impostazioni › Generale</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 non ancora collaudato in aria</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; non è ancora stato provato in aria con NBMODES, per questo per ora resta spento.&lt;/p&gt;&lt;p&gt;Ti chiedo un po' di pazienza: sarà abilitato appena avrà superato il collaudo in aria. Se vuoi collaborare, provalo e manda le tue segnalazioni (cosa va, cosa non va, il registro verboso) a &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, e sostieni il progetto su &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Grazie!&lt;/p&gt;&lt;p&gt;Puoi abilitarlo comunque come modo sperimentale. Resta abilitato; lo puoi spegnere di nuovo in Impostazioni › Generale.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Abilita comunque (sperimentale)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 è di nuovo spento (Impostazioni › Generale): passato a FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 non è ancora collaudato in aria ed è spento: avvio in %2. Puoi abilitarlo dal menu Modo o in Impostazioni › Generale.</translation>
+    </message>
     <message>
         <source>FSK441: QSY to %1 MHz (%2)</source>
         <translation>FSK441: QSY a %1 MHz (%2)</translation>

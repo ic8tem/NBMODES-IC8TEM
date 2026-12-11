@@ -425,6 +425,20 @@ public:
 private:
   enum class FrequencyChangeIntent {Observation, NominalRequest, BandSelection};
   void requestModeChange (ModeEntry::Request, std::function<void()> setup = {});
+  // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti, e si avvisa con fumetto e popup»):
+  // Q65 e JT65 bloccati finche' l'operatore non li sblocca (widgets/NbmExperimentalModes.hpp, mainwindow_expmodes.cpp)
+  bool nbmExpModeAllowed (QString const& mode);          // guardia di requestModeChange
+  bool nbmExpEnsureUnlocked (QString const& mode);       // popup se bloccato; vero = si puo' passare al modo
+  bool nbmExpAskUnlock (QString const& mode);            // popup «Abilita comunque (sperimentale)» / «Annulla»
+  void nbmExpRefresh (bool leaveLocked);                 // lucchetti, fumetti, pillole; leaveLocked: torna a FT8
+  void nbmExpLoad ();                                    // rilegge NBM/ModiSperimentali/* dal .ini
+  bool nbmExpLocked (QString const& mode) const;
+  QString nbmExpLockedTip (QString const& mode) const;
+  void nbmExpRecheckCurrentMode ();
+  bool m_nbmExpQ65 {false};                              // sbloccato (copia di NBM/ModiSperimentali/Q65)
+  bool m_nbmExpJT65 {false};                             // sbloccato (copia di NBM/ModiSperimentali/JT65)
+  int m_nbmExpQuiet {0};                                 // >0: richieste di programmi/automatismi, niente popup
+  QString m_nbmExpStartupNote;                           // avvio in FT8 al posto di un modo bloccato
   void scheduleModeRefresh (int, QString const&, std::function<void()>);
   void configureHound (bool, ModeEntry::RetunePolicy);
   void applyRemoteConfiguration (quint32 frequency_tolerance, QString const& submode,

@@ -4374,6 +4374,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * act = new QAction {tr ("Q65 Pile-up (EME DXpedition)"), this};
     act->setObjectName (QStringLiteral ("nbmActQ65Pileup"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {
+        // IC8TEM-Claude (11/12, voce 270): con Q65 bloccato prima il popup; annullato, il Pile-up non si accende
+        if (!nbmExpEnsureUnlocked (QStringLiteral ("Q65"))) return;
         if (m_specOp != SpecOp::Q65_PILEUP)
           {
             m_q65PileupCopiedLastRxCall.clear ();
@@ -8508,7 +8510,14 @@ void MainWindow::nbmSetEmeView (bool on, bool byOperator)
         }
       if (byOperator) m_settings->setValue ("NBM/EmeView/PrevAS", as && as->isChecked ());
       if (as && as->isChecked ()) as->setChecked (false);   // -> NBM/AS/On falso, timer fermo
-      if (m_mode != "Q65" && m_mode != "JT65" && ui->actionQ65->isEnabled ()) ui->actionQ65->trigger ();
+      // IC8TEM-Claude (11/12, voce 270): Q65 bloccato -> popup solo se la pillola l'ha accesa l'operatore; all'avvio
+      // (byOperator falso) solo la barra di stato
+      if (m_mode != "Q65" && m_mode != "JT65" && ui->actionQ65->isEnabled ())
+        {
+          if (!byOperator) ++m_nbmExpQuiet;
+          ui->actionQ65->trigger ();
+          if (!byOperator) --m_nbmExpQuiet;
+        }
     }
   else
     {
@@ -8573,7 +8582,16 @@ void MainWindow::nbmFillCompactCombos (bool force)
       {
         QSignalBlocker blk {cb};
         cb->clear ();
-        for (int i = 0; i < list.size (); ++i) cb->addItem (sig[i], QVariant::fromValue<QObject *> (list[i]));
+        for (int i = 0; i < list.size (); ++i)
+          {
+            cb->addItem (sig[i], QVariant::fromValue<QObject *> (list[i]));
+            // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 non collaudati, lucchetto e fumetto anche nella tendina
+            if (!list[i]->icon ().isNull ())
+              {
+                cb->setItemIcon (i, list[i]->icon ());
+                cb->setItemData (i, list[i]->toolTip (), Qt::ToolTipRole);
+              }
+          }
         mk.compactModeSig = sig;
       }
     // un modo MS di MSHV acceso vale piu' di MSK144 (la radio e' in MSK144 anche allora)

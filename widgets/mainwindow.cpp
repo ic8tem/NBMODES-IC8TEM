@@ -2020,6 +2020,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
   set_mode (m_mode);
   ui->sbSubmode->setValue (vhf || m_mode == "Q65" ? m_nSubMode : 0);
+  // IC8TEM-Claude (11/12, voce 270): lucchetti e fumetti di Q65 e JT65 quando pillole e tendine esistono gia'
+  QTimer::singleShot (0, this, [this] {nbmExpRefresh (false);});
 
   if(m_mode=="MSK144") {
     if (m_tci_tx_audio) {
@@ -4776,6 +4778,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     // con l'audio di ricezione passato al TCI, riavvia a parte l'I/Q della banda larga (stopAudioInputStream l'aveva
     // chiuso con la scheda audio). Con la scheda audio e le stesse impostazioni SDR non riavvia niente.
     nbmApplySdrConfig (false);
+    // IC8TEM-Claude (11/12, voce 270): caselle «Abilita Q65/JT65 (sperimentale)» in Generale: lucchetti e fumetti
+    // rifatti; se l'operatore ha rimesso il blocco sul modo in uso si torna a FT8
+    nbmExpRefresh (true);
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
@@ -5353,7 +5358,13 @@ void MainWindow::statusChanged()
     m_q65PileupCopiedLastRxCall.clear();
     m_q65PileupCopiedCallers.clear();
   }
-  if (m_specOp==SpecOp::Q65_PILEUP && m_mode != "Q65") on_actionQ65_triggered();
+  // IC8TEM-Claude (11/12, voce 270): Q65 Pile-up scelto nelle Impostazioni con Q65 ancora bloccato: niente popup a
+  // ogni aggiornamento dello stato, solo la barra di stato (il popup arriva al clic su Q65)
+  if (m_specOp==SpecOp::Q65_PILEUP && m_mode != "Q65") {
+    ++m_nbmExpQuiet;
+    on_actionQ65_triggered();
+    --m_nbmExpQuiet;
+  }
   QTimer::singleShot (50, this, &MainWindow::refreshWaitFeatureControls);
   statusUpdate ();
   writeStatusFiles ();
@@ -12658,7 +12669,9 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
      ui->EraseButton->clearFocus();
   }
   if(ui->q65Button->hasFocus() && (event->button() & Qt::RightButton)
-     && (event->modifiers() & Qt::ControlModifier)) {                          // Ctrl+right-click: switch to Q65_Pileup mode
+     && (event->modifiers() & Qt::ControlModifier)
+     && nbmExpEnsureUnlocked ("Q65")) {                                       // Ctrl+right-click: switch to Q65_Pileup mode
+      // IC8TEM-Claude (11/12, voce 270): con Q65 bloccato prima il popup, il Pile-up si accende solo dopo lo sblocco
       if (m_specOp != SpecOp::Q65_PILEUP) {
         m_q65PileupCopiedLastRxCall.clear();
         m_q65PileupCopiedCallers.clear();
@@ -17975,7 +17988,10 @@ void MainWindow::remote_configure (QString const& mode, quint32 frequency_tolera
     {
       auto const target = mode.isEmpty () ? m_mode : mode;
       auto const policy = mode.isEmpty () ? ModeEntry::RetunePolicy::Preserve : ModeEntry::RetunePolicy::Working;
+      // IC8TEM-Claude (11/12, voce 270): un programma via UDP non apre il popup di Q65/JT65 bloccati (barra di stato)
+      ++m_nbmExpQuiet;
       requestModeChange ({target, policy}, std::move (apply));
+      --m_nbmExpQuiet;
       return;
     }
   apply ();
@@ -18605,6 +18621,7 @@ void MainWindow::check_button_color()
              set_style_sheet_if_changed(ui->msk144Button, g_nbmIdle);
           }
       }
+      // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 bloccati, pulsanti grigi e tratteggiati (vedi sotto)
       if (m_mode=="Q65") {
           set_style_sheet_if_changed(ui->q65Button, g_nbmSel);
       } else {
@@ -18623,6 +18640,13 @@ void MainWindow::check_button_color()
              set_style_sheet_if_changed(ui->jt65Button, g_nbmIdle);
           }
       }
+      // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti, e si avvisa con fumetto»):
+      // bloccati = scritta grigia e bordo tratteggiato sopra lo stile a riposo; il clic resta (porta al popup)
+      for (auto const& lockedButton : {qMakePair (QStringLiteral ("Q65"), ui->q65Button),
+                                       qMakePair (QStringLiteral ("JT65"), ui->jt65Button)})
+        if (m_mode != lockedButton.first && nbmExpLocked (lockedButton.first))
+          set_style_sheet_if_changed (lockedButton.second, (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle)
+                                      + QStringLiteral (" QPushButton {color: #8c8c8c; border-style: dashed;}"));
       if (m_mode=="Echo" && nbm::shown (ui->echoButton)) {
           set_style_sheet_if_changed(ui->echoButton, g_nbmSel);
       } else {

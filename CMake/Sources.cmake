@@ -341,6 +341,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_bandhopping.cpp
   widgets/mainwindow_rxhop.cpp
   widgets/mainwindow_slots.cpp
+  widgets/mainwindow_expmodes.cpp
   widgets/RoundRobinSelection.cpp
   main.cpp
   Network/wsprnet.cpp
