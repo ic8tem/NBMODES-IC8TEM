@@ -553,7 +553,11 @@ DecoderSFox::DecoderSFox()
     //f_otp_sfox_msg = false;   
 }
 DecoderSFox::~DecoderSFox()
-{}
+{
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9): i generatori creati nel costruttore (prima restavano in memoria)
+    delete TGenSFox;
+    delete TGenFt8;
+}
 /*void DecoderSFox::SetSFoxRxMsg(bool f)
 {
 	f_otp_sfox_msg = f; //qDebug()<<"RX f_otp_sfox_msg="<<f_otp_sfox_msg;

@@ -123,7 +123,10 @@ DecoderFt8::DecoderFt8(int id)
     band8 = 200;
 }
 DecoderFt8::~DecoderFt8()
-{}
+{
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9): il generatore creato nel costruttore (prima restava in memoria)
+    delete TGenFt8;
+}
 bool DecoderFt8::f_multi_answer_mod8 = false;
 void DecoderFt8::SetStMultiAnswerMod(bool f)
 {
