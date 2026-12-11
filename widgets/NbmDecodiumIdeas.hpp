@@ -358,7 +358,24 @@ namespace nbm
       QStringList out;
       static QRegularExpression const sep {QStringLiteral ("[\\s,;&+]+")};
       static QRegularExpression const ok {QStringLiteral ("^[A-Z0-9]+(/[A-Z0-9]+)*$")};
-      for (auto c : e.call.split (sep, Qt::SkipEmptyParts))
+      // IC8TEM-Claude (11/12, Decodium 235, test dxcalParses): NG3K scrive «Bouvet (3Y0K/3Y0Z)» per due nominativi
+      // alternativi; la barra divide solo se ogni parte e' un nominativo intero (>= 4 caratteri, cifra e lettera,
+      // finale in lettera), cosi' VP8/G3ABC e W1AW/P restano interi.
+      auto whole = [] (QString const& p) {
+        if (p.size () < 4 || !p.back ().isLetter ()) return false;
+        bool d = false, l = false;
+        for (QChar ch : p) {d |= ch.isDigit (); l |= ch.isLetter ();}
+        return d && l;
+      };
+      QStringList parts;
+      for (auto const& t : e.call.split (sep, Qt::SkipEmptyParts))
+        {
+          auto const sub = t.toUpper ().split (QLatin1Char ('/'), Qt::SkipEmptyParts);
+          bool all = sub.size () > 1;
+          for (auto const& x : sub) all = all && whole (x);
+          if (all) parts << sub; else parts << t;
+        }
+      for (auto c : parts)
         {
           c = c.toUpper ();
           if (c.size () < 3 || c.size () > 15 || !ok.match (c).hasMatch ()) continue;
