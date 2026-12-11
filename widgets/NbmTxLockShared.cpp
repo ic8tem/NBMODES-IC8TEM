@@ -15,7 +15,7 @@
 #include <windows.h>
 #include <sddl.h>
 #else
-#include <QElapsedTimer>
+#include <time.h>
 #include <QSharedMemory>
 #include <cerrno>
 #include <signal.h>
@@ -111,7 +111,12 @@ namespace nbm
 #ifdef Q_OS_WIN
       return quint32 (GetTickCount64 () / 100u);   // Vista e seguenti: va bene su Windows 7, comune a tutti i processi
 #else
-      return quint32 (QElapsedTimer::msecsSinceReference () / 100);
+      // IC8TEM-Claude (11/12, CI Linux e macOS della 1.9.0: «cannot call member function msecsSinceReference»):
+      // msecsSinceReference () non e' statica. Serve un orologio monotono uguale per tutti i processi:
+      // CLOCK_MONOTONIC (Linux; macOS dalla 10.12, il pacchetto Intel parte dalla 10.13).
+      struct timespec ts;
+      clock_gettime (CLOCK_MONOTONIC, &ts);
+      return quint32 ((quint64 (ts.tv_sec) * 1000u + quint64 (ts.tv_nsec) / 1000000u) / 100u);
 #endif
     }
 

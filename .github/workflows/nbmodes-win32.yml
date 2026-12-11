@@ -184,6 +184,23 @@ jobs:
           set -euo pipefail
           export PATH="$PWD/mxe/usr/bin:$PATH"
           S="$PWD/mxe/usr/$MXE_TARGET"
+          # IC8TEM-Claude (11/12, prima run della 1.9.0: «The CMAKE_C_COMPILER: .../mxe/usr/x86_64-pc-linux-gnu/bin/
+          # i686-w64-mingw32.shared-gcc is not a full path to an existing compiler tool»): la toolchain di MXE punta ai
+          # wrapper di ccache, che la pulizia della cache (rm mxe/.ccache) lascia senza ccache. Se un wrapper manca o
+          # non parte, lo si rifa' verso il compilatore vero in mxe/usr/bin (quello che usa anche Hamlib qui sopra).
+          B="$PWD/mxe/usr/x86_64-pc-linux-gnu/bin"
+          mkdir -p "$B"
+          for t in gcc g++ c++ cpp; do
+            real="$PWD/mxe/usr/bin/$MXE_TARGET-$t"
+            w="$B/$MXE_TARGET-$t"
+            [ -x "$real" ] || continue
+            if ! "$w" --version >/dev/null 2>&1; then
+              rm -f "$w"
+              printf '#!/bin/sh\nexec "%s" "$@"\n' "$real" > "$w"
+              chmod +x "$w"
+              echo "wrapper rifatto: $w"
+            fi
+          done
           # _WIN32_WINNT 0x0601: niente API di Windows 8+ (controlla-win7.sh lo verifica sul pacchetto)
           W="-D_WIN32_WINNT=0x0601 -DWINVER=0x0601"
           # IC8TEM-Claude (11/12, revisione della voce 290): opzioni per l'incrocio, ognuna per un arresto di CMake:
