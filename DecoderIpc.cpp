@@ -443,9 +443,20 @@ bool publishRequest (shared_dec_data_t& shared, dec_data_t const& payload,
   copySamples = copySamples || contextChanged;
   if (copySamples)
     {
-      std::memcpy (shared.payload.ss, payload.ss, sizeof payload.ss);
-      std::memcpy (shared.payload.savg, payload.savg, sizeof payload.savg);
-      std::memcpy (shared.payload.sred, payload.sred, sizeof payload.sred);
+      // IC8TEM-Claude (11/12, voce 180 = T1 #20, piano T1 secondo giro): nel decoder lo spettro ss (5 MB) lo legge
+      // solo JT9 (multimode_decoder_core, nmode 9 e 9+65); savg e sred non li legge nessuno. Prima si copiavano
+      // tutti e tre a ogni richiesta anche in FT4, Q65, FST4, JT65... (5 MB di memcpy e di pagine condivise
+      // toccate). Ora si saltano solo nei modi che sicuramente non li usano; ogni altro modo li copia come prima.
+      // Un cambio di modo ricopia (contextChanged), quindi JT9 non trova mai lo spettro di un altro modo.
+      int const m = params.nmode;
+      bool const noSpectra = m == 8 || m == 5 || m == 66 || m == 65 || m == 4 || m == 144
+        || m == 240 || m == 241 || m == 242;
+      if (!noSpectra)
+        {
+          std::memcpy (shared.payload.ss, payload.ss, sizeof payload.ss);
+          std::memcpy (shared.payload.savg, payload.savg, sizeof payload.savg);
+          std::memcpy (shared.payload.sred, payload.sred, sizeof payload.sred);
+        }
       std::memcpy (shared.payload.d2, payload.d2,
                    sampleCountToCopy (params.ntrperiod) * sizeof payload.d2[0]);
     }
