@@ -17287,8 +17287,8 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>ritas av CPU:n: mindre än 3 GB RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>ritas av CPU:n: mindre än 6 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

@@ -17420,8 +17420,8 @@ UDP server %2:%3</source>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>מצויר על ידי ה-CPU: פחות מ-3 GB של RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>מצויר על ידי ה-CPU: פחות מ-6 GB של RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

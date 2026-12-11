@@ -19499,8 +19499,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>disegnato dalla CPU: meno di 3 GB di RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>disegnato dalla CPU: meno di 6 GB di RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

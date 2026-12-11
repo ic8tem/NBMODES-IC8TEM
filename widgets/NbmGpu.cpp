@@ -227,14 +227,23 @@ namespace nbm
   bool gpuWaterfallWanted (QSettings * s, QString * why)
   {
     auto const set = gpuWaterfallSetting (s);
-    auto const& g = detectGpu ();
     auto say = [why] (QString const& t) { if (why) *why = t; };
     if (set == GpuWaterfall::Off) {say (QObject::tr ("drawn by the CPU (your choice)")); return false;}
+    // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): in «Auto» la cascata
+    // si disegna con la GPU solo da 6 GB di RAM in su (prima 3 GB). Il driver OpenGL dentro il processo costa da 30 a
+    // 75 MB di RAM e circa 100 MB di memoria impegnata (75 misurati col driver Intel di IC8TEM); con Qt 5 anche tutta la
+    // finestra passa da OpenGL. Sui PC da 4 GB conviene il disegno raster di WSJT-X. Il controllo viene prima di
+    // detectGpu (), che qui non serve (la sonda gira comunque all'avvio per HostProfile::key, di solito in un processo
+    // a parte). La scelta esplicita «GPU» non cambia.
+    if (set == GpuWaterfall::Auto)
+      {
+        auto const ram = totalRamMB ();
+        if (ram > 0 && ram < 6000) {say (QObject::tr ("drawn by the CPU: less than 6 GB of RAM")); return false;}
+      }
+    auto const& g = detectGpu ();
     if (!g.glOk) {say (QObject::tr ("drawn by the CPU: OpenGL not available")); return false;}
     if (set == GpuWaterfall::On) {say (QObject::tr ("drawn by the GPU (your choice)")); return true;}
     if (g.software) {say (QObject::tr ("drawn by the CPU: only a software graphics driver is present")); return false;}
-    auto const ram = totalRamMB ();
-    if (ram > 0 && ram < 3000) {say (QObject::tr ("drawn by the CPU: less than 3 GB of RAM")); return false;}
     auto const load = gpuLoadPercent ();
     if (load > 70) {say (QObject::tr ("drawn by the CPU: the GPU is already %1% busy").arg (load)); return false;}
     say (QObject::tr ("drawn by the GPU (OpenGL)"));

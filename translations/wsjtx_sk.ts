@@ -17422,8 +17422,8 @@ UDP server %2:%3</source>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>kreslené CPU: menej ako 3 GB RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>kreslené CPU: menej ako 6 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

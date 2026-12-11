@@ -18362,8 +18362,8 @@ At the end time (or when you close the program) you are asked whether you want t
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>由 CPU 绘制：内存少于 3 GB</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>由 CPU 绘制：内存少于 6 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

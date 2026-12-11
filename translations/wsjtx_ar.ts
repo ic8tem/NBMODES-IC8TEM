@@ -17428,8 +17428,8 @@ UDP server %2:%3</source>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>يرسمه المعالج: أقل من 3 GB من الذاكرة</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>يرسمه المعالج: أقل من 6 GB من الذاكرة</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

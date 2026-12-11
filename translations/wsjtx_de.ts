@@ -17862,8 +17862,8 @@ Zum Endzeitpunkt (oder beim Schließen des Programms) wirst du gefragt, ob du de
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>von der CPU gezeichnet: weniger als 3 GB RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>von der CPU gezeichnet: weniger als 6 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

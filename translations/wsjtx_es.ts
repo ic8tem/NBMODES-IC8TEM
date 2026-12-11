@@ -18610,8 +18610,8 @@ A la hora de fin (o al cerrar el programa) se te pregunta si quieres el extracto
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>dibujado por la CPU: menos de 3 GB de RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>dibujado por la CPU: menos de 6 GB de RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

@@ -15448,7 +15448,7 @@ Click: select · right click: answer now, remove</source>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

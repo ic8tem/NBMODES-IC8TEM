@@ -18598,8 +18598,8 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>tegnet af CPU&apos;en: mindre end 3 GB RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>tegnet af CPU&apos;en: mindre end 6 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

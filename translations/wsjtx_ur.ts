@@ -17420,8 +17420,8 @@ UDP server %2:%3</source>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>CPU سے بنایا گیا: 3 GB سے کم RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>CPU سے بنایا گیا: 6 GB سے کم RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>

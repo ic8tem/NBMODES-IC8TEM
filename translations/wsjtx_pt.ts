@@ -17298,8 +17298,8 @@ At the end time (or when you close the program) you are asked whether you want t
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>desenhado pela CPU: menos de 3 GB de RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>desenhado pela CPU: menos de 6 GB de RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>

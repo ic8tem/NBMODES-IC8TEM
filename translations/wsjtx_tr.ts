@@ -17296,8 +17296,8 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
-        <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation>CPU ile çiziliyor: 3 GB&apos;tan az RAM</translation>
+        <source>drawn by the CPU: less than 6 GB of RAM</source>
+        <translation>CPU ile çiziliyor: 6 GB&apos;tan az RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>
