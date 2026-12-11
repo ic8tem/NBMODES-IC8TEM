@@ -29653,6 +29653,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Wavelog: upload failed, %1 QSO queued — %2</source>
         <translation>Wavelog: invio non riuscito, %1 QSO in coda — %2</translation>
     </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>bloccata: ascolto a rotazione di banda (solo RX)</translation>
+    </message>
 </context>
 <context>
     <name>NbmAddressCheck</name>

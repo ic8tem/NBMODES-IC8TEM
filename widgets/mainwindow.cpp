@@ -18295,6 +18295,9 @@ void MainWindow::check_button_color()
     }
     // IC8TEM-Claude (9/12, voce 89): il fumetto ha gia' in coda quello dell'aggancio (voce 90): un solo setToolTip,
     // e solo se cambia (prima due per giro di guiUpdate, ogni 100 ms); la descrizione accessibile resta quella base
+    // IC8TEM-Claude (11/12, voce 202, prova nell'app): con l'ascolto a rotazione il fumetto dice perche' e' spento
+    if (nbm::rxhop::txBlocked (m_nbmRxHopOn))
+      autoButtonToolTip = tr ("Band rotation listening (RX only): transmission blocked");
     if (ui->autoButton->toolTip() != autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ())
       ui->autoButton->setToolTip(autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ());
     ui->DX_Call_Button->setAccessibleDescription(ui->DX_Call_Button->toolTip());

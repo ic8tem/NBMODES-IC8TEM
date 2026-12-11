@@ -5338,6 +5338,12 @@ void MainWindow::nbmRefreshMockup ()
     {
       QString text = tr ("delay %1 ms").arg (qRound (m_config.txDelay () * 1000.));
       if (m_nbmAlc) text += QString {" · ALC %1 %"}.arg (m_nbmAlc / 10);
+      // IC8TEM-Claude (11/12, voce 202, IC8TEM: «prova la rotazione nell'app e fammi la foto dei pulsanti»): nel
+      // layout NBMODES la barra di stato e' nascosta e la scritta «trasmissione bloccata» non si vedeva; qui, nella
+      // riga TX del riquadro Stato, si vede sempre
+      if (nbm::rxhop::txBlocked (m_nbmRxHopOn))
+        text = QStringLiteral ("<span style='color:#d93025'>●</span> ")
+          + tr ("blocked: band rotation listening (RX only)").toHtmlEscaped ();
       if (mk.statusTx->text () != text) mk.statusTx->setText (text);
     }
   if (mk.statusNet)
