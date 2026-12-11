@@ -6200,6 +6200,21 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>Macro MS (come MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Macro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>Macro dei modi MS, come in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="10150"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
         <translation>Doppio clic: inizia i QSO col Tx1 (suo nominativo, mio nominativo e mio locatore) o direttamente col rapporto (Tx2). Con nominativi composti o non standard il Tx1 non si può saltare.</translation>
@@ -18970,6 +18985,117 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="1"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 e FSK441: ricevi in un solo periodo quando non trasmetti (zone affollate, stazioni forti non desiderate). Nel periodo escluso non si decodifica niente e il display MS lo mostra in grigio; un clic sul display MS lo decodifica lo stesso. Con Abilita TX acceso decide la sequenza e il periodo del corrispondente si riceve sempre. Salvato per ogni modo.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>Macro MS (come MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Macro per regione:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Regione %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>Tipo di macro per JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Rapporto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ e numero progressivo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mio nominativo = %M   Suo nominativo = %T   Rapporto (RST o RSQ) = %R
+Locatore di 4 caratteri = %G4   Locatore di 6 caratteri = %G6
+QRG d&apos;ascolto = %QRG   Numero progressivo = %N
+Mio suffisso = %O   Suo suffisso = %H
+Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Macro di serie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Macro per JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>Macro per MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Valori usati dalle macro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R con «RSQ e numero progressivo»: comprensibilità 1-5, forza e qualità 1-9 (come MSHV, di serie 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>RSQ inviato:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, inviato con 3 cifre (001); sale di uno a ogni QSO registrato con «RSQ e numero progressivo».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Numero progressivo:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: le 3 cifre dei kHz dove ascolti (es. 370 per 144.370). Vuoto: le cifre dei kHz della frequenza attuale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES ha sei righe Tx: la Tx7 (CQ con la QRG, come in MSHV) resta qui; per chiamare CQ con la QRG metti quella macro in Tx6. L&apos;auto-sequenza di NBMODES segue i messaggi di queste macro (rapporto, RSQ o locatore).</translation>
     </message>
 </context>
 <context>

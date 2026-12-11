@@ -322,6 +322,162 @@ private Q_SLOTS:
     s = pick (QStringLiteral ("CQ DX OH5K"), kMy);
     QCOMPARE (s.hisCall, QStringLiteral ("OH5K"));
   }
+
+  // IC8TEM-Claude (11/12, voce 148, IC8TEM: «per i modi MSKMS JT6M ISCAT JTMS prendi da MSHV il sistema delle
+  // macro»): macro di serie di MSHV (hvmakros.cpp), espansione come DecodeMacros di MSHV, sequenza coi loro messaggi
+  void macroDefaultsAsMshv ()
+  {
+    QCOMPARE (defaultMacrosA (0, MacroReport), (QStringList {"%T %M", "%T %M %R %R", "%T %M R%R R%R", "RRRR RRRR %M",
+                                                             "73 %M", "CQ %M", "CQ %QRG %M"}));
+    QCOMPARE (defaultMacrosA (1, MacroReport).value (2), QStringLiteral ("R%R"));
+    QCOMPARE (defaultMacrosA (2, MacroReport).value (3), QStringLiteral ("RRR"));
+    QCOMPARE (defaultMacrosA (0, MacroGrid).value (2), QStringLiteral ("%T %M RR %G4"));
+    QCOMPARE (defaultMacrosA (1, MacroGrid).value (2), QStringLiteral ("RR %G4"));
+    QCOMPARE (defaultMacrosA (2, MacroContest).value (1), QStringLiteral ("%T %M %R %N %G6"));
+    QCOMPARE (defaultMacrosB ().value (3), QStringLiteral ("%T %M RR73"));
+    QVERIFY (macroGroupA (QStringLiteral ("JTMS")));
+    QVERIFY (macroGroupA (QStringLiteral ("ISCAT-B")));
+    QVERIFY (!macroGroupA (QStringLiteral ("MSKMS")));
+    // senza impostazioni: Regione 1, rapporto, RSQ 599, numero 1, QRG dalla radio
+    auto const m = loadMacros (nullptr);
+    QCOMPARE (m.a, defaultMacrosA (0, MacroReport));
+    QCOMPARE (m.b, defaultMacrosB ());
+    QCOMPARE (m.rsq, QStringLiteral ("599"));
+    QCOMPARE (m.serial, 1);
+    QVERIFY (m.qrg.isEmpty ());
+  }
+
+  void macroExpand ()
+  {
+    MacroFields f;
+    f.myCall = kMy;
+    f.hisCall = QStringLiteral ("lz2hv/p");
+    f.report = QStringLiteral ("27");
+    f.myGrid = QStringLiteral ("JN70CN");
+    f.qrg = QStringLiteral ("370");
+    f.serial = QStringLiteral ("001");
+    QCOMPARE (expandMacro (QStringLiteral ("%T %M %R %R"), f), QStringLiteral ("LZ2HV/P IC8TEM 27 27"));
+    QCOMPARE (expandMacro (QStringLiteral ("%T %M R%R R%R"), f), QStringLiteral ("LZ2HV/P IC8TEM R27 R27"));
+    QCOMPARE (expandMacro (QStringLiteral ("RRRR RRRR %M"), f), QStringLiteral ("RRRR RRRR IC8TEM"));
+    QCOMPARE (expandMacro (QStringLiteral ("CQ %QRG %M"), f), QStringLiteral ("CQ 370 IC8TEM"));
+    QCOMPARE (expandMacro (QStringLiteral ("%T %M %G4"), f), QStringLiteral ("LZ2HV/P IC8TEM JN70"));
+    QCOMPARE (expandMacro (QStringLiteral ("%T %M %R %N %G6"), f), QStringLiteral ("LZ2HV/P IC8TEM 27 001 JN70CN"));
+    // suffissi come DetectCallSufix di MSHV
+    QCOMPARE (expandMacro (QStringLiteral ("%O %SO %H %SH"), f), QStringLiteral ("TEM 8TEM HV/P 2HV/P"));
+    f.hisCall = QStringLiteral ("OE/LZ2HV");
+    QCOMPARE (expandMacro (QStringLiteral ("%H"), f), QStringLiteral ("HV"));
+    // gruppo B: %G6 tagliato a 4 come MSHV
+    f.grid6 = false;
+    QCOMPARE (expandMacro (QStringLiteral ("%G6"), f), QStringLiteral ("JN70"));
+    // senza corrispondente le macro col suo nominativo restano vuote, le altre no
+    f.hisCall.clear ();
+    QVERIFY (expandMacro (QStringLiteral ("%T %M"), f).isEmpty ());
+    QVERIFY (expandMacro (QStringLiteral ("%SH"), f).isEmpty ());
+    QCOMPARE (expandMacro (QStringLiteral ("CQ %M"), f), QStringLiteral ("CQ IC8TEM"));
+    auto const tx = messagesFromMacros (defaultMacrosA (0, MacroReport), f);
+    QVERIFY (tx.tx[1].isEmpty ());
+    QCOMPARE (tx.tx[4], QStringLiteral ("RRRR RRRR IC8TEM"));
+    QCOMPARE (tx.tx[7], QStringLiteral ("CQ 370 IC8TEM"));
+  }
+
+  void macroFieldsByKind ()
+  {
+    Macros m;
+    m.a = defaultMacrosA (0, MacroContest);
+    m.b = defaultMacrosB ();
+    m.kind = MacroContest;
+    m.rsq = QStringLiteral ("559");
+    m.serial = 7;
+    auto f = macroFields (m, QStringLiteral ("FSK441"), kMy, kHis, QStringLiteral ("JN70CN"), QStringLiteral ("27"),
+                          144370000);
+    QCOMPARE (f.report, QStringLiteral ("559"));   // RSQ al posto del rapporto dai ping
+    QCOMPARE (f.serial, QStringLiteral ("007"));
+    QCOMPARE (f.qrg, QStringLiteral ("370"));       // dalle cifre dei kHz della radio
+    QCOMPARE (messagesFromMacros (m.a, f).tx[2], QStringLiteral ("OH5K IC8TEM 559 007 JN70CN"));
+    // MSKMS (gruppo B): sempre il rapporto dai ping, niente RSQ
+    f = macroFields (m, QStringLiteral ("MSKMS"), kMy, kHis, QStringLiteral ("JN70CN"), QStringLiteral ("27"), 0);
+    QCOMPARE (f.report, QStringLiteral ("27"));
+    QVERIFY (f.qrg.isEmpty ());
+    QVERIFY (!f.grid6);
+    m.qrg = QStringLiteral ("215");
+    QCOMPARE (macroFields (m, QStringLiteral ("JT6M"), kMy, kHis, {}, {}, 50230000).qrg, QStringLiteral ("215"));
+    QVERIFY (scaleFor (QStringLiteral ("JTMS")) == Scale::Mskms);
+    QCOMPARE (exchangeFor (m, QStringLiteral ("ISCAT-A")), int (MacroContest));
+    QCOMPARE (exchangeFor (m, QStringLiteral ("MSKMS")), int (MacroReport));   // JTMS: rapporto con le soglie di MSHV
+    QCOMPARE (cleanTx (QStringLiteral ("K1ABC IC8TEM +26"), QStringLiteral ("JTMS")), QStringLiteral ("K1ABC IC8TEM 26"));
+  }
+
+  // QSO con le macro di serie della Regione 1 (rapporto doppio, RRRR RRRR, 73 col nominativo)
+  void macroRegion1QsoFollows ()
+  {
+    auto s = next (6, QStringLiteral ("IC8TEM OH5K IC8TEM OH5K"), kMy, {});
+    QCOMPARE (s.ntx, 2);
+    s = next (2, QStringLiteral ("IC8TEM OH5K R27 R27"), kMy, kHis);
+    QCOMPARE (s.ntx, 4);
+    s = next (4, QStringLiteral ("73 OH5K 73 OH5K"), kMy, kHis);
+    QVERIFY (s.log);
+    QVERIFY (s.stopTx);
+    s = next (3, QStringLiteral ("RRRR RRRR OH5K"), kMy, kHis);
+    QCOMPARE (s.ntx, 5);
+    QVERIFY (s.log);
+  }
+
+  // macro col locatore: il locatore fa da rapporto, «RR <locatore>» da R+rapporto
+  void macroGridQsoFollows ()
+  {
+    auto s = next (1, QStringLiteral ("IC8TEM OH5K KP20"), kMy, kHis, MacroGrid);
+    QCOMPARE (s.ntx, 3);
+    QVERIFY (s.reportRcvd.isEmpty ());              // un locatore non e' un rapporto per il log
+    s = next (2, QStringLiteral ("IC8TEM OH5K RR KP20"), kMy, kHis, MacroGrid);
+    QCOMPARE (s.ntx, 4);
+    s = next (2, QStringLiteral ("RR KP20 RR KP20"), kMy, kHis, MacroGrid);   // Regioni 2 e 3: «RR %G4» senza nominativi
+    QCOMPARE (s.ntx, 4);
+    s = next (6, QStringLiteral ("IC8TEM OH5K KP20"), kMy, {}, MacroGrid);
+    QCOMPARE (s.ntx, 3);
+    QCOMPARE (s.hisCall, QStringLiteral ("OH5K"));
+    // un CQ col locatore non e' una risposta; RR73 non e' un locatore
+    s = next (1, QStringLiteral ("CQ OH5K KP20"), kMy, kHis, MacroGrid);
+    QCOMPARE (s.ntx, 0);
+    QVERIFY (parse (QStringLiteral ("IC8TEM OH5K RR73"), kMy, kHis, MacroGrid).grid.isEmpty ());
+    // revisione: senza le macro del locatore (gruppo B di MSKMS: Tx1 «%T %M %G4») il locatore della chiamata non e'
+    // un rapporto: alla chiamata si risponde col rapporto (Tx2), non con R+rapporto
+    s = next (6, QStringLiteral ("IC8TEM OH5K KP20"), kMy, {});
+    QCOMPARE (s.ntx, 2);
+    s = next (1, QStringLiteral ("IC8TEM OH5K KP20"), kMy, kHis);
+    QCOMPARE (s.ntx, 2);
+    // nominativi speciali con la forma di un locatore (DL75AB) restano nominativi
+    auto const r = parse (QStringLiteral ("IC8TEM DL75AB JN58"), kMy, QStringLiteral ("DL75AB"), MacroGrid);
+    QVERIFY (r.hasHis);
+    QCOMPARE (r.grid, QStringLiteral ("JN58"));
+  }
+
+  // macro dei contest: RSQ a 3 cifre e numero progressivo
+  void macroContestQsoFollows ()
+  {
+    auto s = next (1, QStringLiteral ("IC8TEM OH5K 559 012 KP20AB"), kMy, kHis, MacroContest);
+    QCOMPARE (s.ntx, 3);
+    QCOMPARE (s.reportRcvd, QStringLiteral ("559"));
+    s = next (2, QStringLiteral ("IC8TEM OH5K R559 012 KP20AB"), kMy, kHis, MacroContest);
+    QCOMPARE (s.ntx, 4);
+    QCOMPARE (s.reportRcvd, QStringLiteral ("559"));
+    // «CQ 155 OH5K»: 155 e' la QRG, non un RSQ
+    QVERIFY (parse (QStringLiteral ("CQ 155 OH5K"), kMy, {}, MacroContest).report.isEmpty ());
+    // revisione: senza il tipo contest tre cifre (rumore che incolla «26» e «6») non sono un RSQ
+    QVERIFY (parse (QStringLiteral ("IC8TEM OH5K 266"), kMy, kHis).report.isEmpty ());
+  }
+
+  // macro di serie di MSKMS (gruppo B): RR73 vale RRR + 73
+  void macroMskmsRr73 ()
+  {
+    auto s = next (3, QStringLiteral ("IC8TEM OH5K RR73"), kMy, kHis);
+    QCOMPARE (s.ntx, 5);
+    QVERIFY (s.log);
+    s = next (4, QStringLiteral ("IC8TEM OH5K RR73"), kMy, kHis);
+    QVERIFY (s.log);
+    QVERIFY (s.stopTx);
+    s = next (4, QStringLiteral ("IC8TEM OH5K 73"), kMy, kHis);
+    QVERIFY (s.stopTx);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmFsk441Seq)

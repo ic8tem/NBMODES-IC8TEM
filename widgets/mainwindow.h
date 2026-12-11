@@ -1916,6 +1916,8 @@ private:
                        QString const& why, QString const& line);
   QString m_nbmFskRptSent;                          // rapporto inviato, fisso dopo la prima TX con rapporto
   QString m_nbmFskRptCall;                          // corrispondente a cui si riferiscono rapporto e ping
+  // IC8TEM-Claude (11/12, voce 148): funzioni VHF accese, o JT65 con sottomodo B/C o messaggi short
+  bool nbmJt65Vhf () const;
   int m_nbmFskPingMs {0}, m_nbmFskPingDb {-99};     // ping piu' lungo e piu' forte del corrispondente
   int m_nbmFskLastMs {0}, m_nbmFskLastDb {-99};     // ping della riga in arrivo (dal motore MSHV)
   QString m_nbmFskLogged;                           // corrispondente gia' registrato in questo QSO

@@ -248,6 +248,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmApBenchmark.cpp
   widgets/NbmKstChat.cpp
   widgets/NbmKstDialog.cpp
+  widgets/NbmMsMacrosDialog.cpp
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp

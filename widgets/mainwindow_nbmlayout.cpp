@@ -26,6 +26,7 @@
 #include "Network/MessageClient.hpp"
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
 #include "revision_utils.hpp"
+#include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
@@ -2384,6 +2385,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         detach (w);
         w->setParent (more);
         row2->addWidget (w);
+        if (w == ui->genStdMsgsPushButton)
+          {
+            // IC8TEM-Claude (11/12, voce 148, IC8TEM: «una furbata potrebbe essere una finestra diversa dalle
+            // impostazioni generali, con un bottone macro»): «Macro» accanto a «Genera messaggi std», acceso in
+            // MSK144 (dove vivono i modi MS del display: FSK441, JTMS, ISCAT, JT6M, MSKMS); apre Strumenti › Macro MS
+            auto * mb = new QPushButton {tr ("Macros"), more};
+            mb->setObjectName (QStringLiteral ("nbmMsMacrosButton"));
+            mb->setToolTip (tr ("Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)"));
+            connect (mb, &QPushButton::clicked, this, [this] {
+                if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActMsMacros"))) a->trigger ();
+              });
+            mb->setEnabled (m_mode == "MSK144");
+            row2->addWidget (mb);
+          }
       }
     row2->addStretch (1);
     {
@@ -4281,6 +4296,36 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     ui->menuTools->addMenu (menu);
     nbmApplyMskDecoders ("avvio");
+  }
+
+  // IC8TEM-Claude (11/12, voce 148, IC8TEM: «per i modi MSKMS JT6M ISCAT JTMS prendi da MSHV il sistema delle macro»):
+  // Strumenti › Macro MS, la finestra Macros di MSHV. Dopo OK Tx1-Tx6 si rifanno subito se il display MS e' attivo
+  {
+    auto * act = new QAction {tr ("MS macros (as MSHV)…"), this};
+    act->setObjectName (QStringLiteral ("nbmActMsMacros"));
+    connect (act, &QAction::triggered, this, [this] {
+        NbmMsMacrosDialog dlg {m_settings, this};
+        if (dlg.exec () != QDialog::Accepted) return;
+        auto const m = nbm::fsk441::loadMacros (m_settings);
+        LOG_INFO ("Macro MS: regione " << m.region + 1 << ", tipo " << m.kind << ", JTMS/FSK441/ISCAT/JT6M \""
+                  << m.a.join (QStringLiteral (" | ")) << "\", MSKMS \"" << m.b.join (QStringLiteral (" | ")) << "\"");
+        if (nbmFsk441Active ()) nbmFsk441GenMsgs ();
+      });
+    ui->menuTools->addAction (act);
+    // prova a vista: NBM_TEST_GUI e NBM_MS_MACROS_GRAB=foto.png aprono la finestra e la fotografano
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MS_MACROS_GRAB"))
+      QTimer::singleShot (8000, this, [this] {
+          auto * d = new NbmMsMacrosDialog {m_settings, this};
+          d->setAttribute (Qt::WA_DeleteOnClose);
+          d->show ();
+          QTimer::singleShot (1500, d, [this, d] {
+              auto const file = qEnvironmentVariable ("NBM_MS_MACROS_GRAB");
+              LOG_INFO ("Macro MS: foto della finestra " << file << " " << (d->grab ().save (file) ? "fatta" : "NON fatta"));
+              if (auto * b = findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")))
+                LOG_INFO ("Macro MS: pulsante " << (b->isVisible () ? "visibile" : "nascosto") << ", " << (b->isEnabled () ? "acceso" : "spento"));
+              d->close ();
+            });
+        });
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -6876,6 +6921,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       auto * gen = new QHBoxLayout;
       gen->setSpacing (6);
       if (borrow (ui->genStdMsgsPushButton)) gen->addWidget (ui->genStdMsgsPushButton);
+      // voce 148: il pulsante Macro accanto a «Genera messaggi std» anche nella vista JTDX
+      if (borrow (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton"))))
+        gen->addWidget (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")));
       if (borrow (ui->comboBoxCQ)) gen->addWidget (ui->comboBoxCQ);
       if (borrow (ui->cbCQTx)) gen->addWidget (ui->cbCQTx);
       {
@@ -13056,7 +13104,7 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
   // 10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»: anche geniscat di ISCAT ha il suo
   // alfabeto (0-9 A-Z spazio / . ? -) e il resto va in aria come spazio (nbm::fsk441::cleanTx)
   auto const msMode = m_nbmPing->msMode ();
-  if (msMode == "JT6M" || msMode.startsWith (QLatin1String ("ISCAT")))
+  if (msMode == "JT6M" || msMode.startsWith (QLatin1String ("ISCAT")) || msMode == "JTMS")   // voce 148: anche JTMS
     {
       QByteArray const ok = nbm::fsk441::cleanTx (QString::fromLatin1 (text), msMode).toLatin1 ();
       if (ok != text) LOG_INFO ("TX MS " << msMode << ": \"" << text.constData () << "\" -> \"" << ok.constData ()
@@ -13088,6 +13136,13 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
 // «IV3KKW IC8TEM +02», il rapporto dei modi a 77 bit): JT6M come in MSHV usa gli stessi messaggi IARU in testo libero
 // di FSK441 («IV3KKW IC8TEM 26», «R26», «RRR», «73»), col rapporto automatico dai ping e la stessa auto-sequenza.
 // Il periodo T/R suo (voce 110) resta solo di FSK441; nel registro il modo e' quello del display (JT6M)
+// IC8TEM-Claude (11/12, voce 148, IC8TEM: «mi raccomando in JT65 mi devi permettere A B C ed i messaggi short»):
+// i punti che WSJT-X lega a «Abilita funzioni VHF/UHF/Microonde» valgono anche per il JT65 con B, C o short
+bool MainWindow::nbmJt65Vhf () const
+{
+  return m_config.enable_VHF_features () || (m_mode == "JT65" && (m_nSubMode > 0 || m_bShMsgs));
+}
+
 bool MainWindow::nbmFsk441Active () const
 {
   if (m_mode != "MSK144" || !m_nbmPing) return false;
@@ -13095,7 +13150,9 @@ bool MainWindow::nbmFsk441Active () const
   // IC8TEM-Claude (10/12, voce 148, IC8TEM: «anche iscat e mskms hanno i rapporti come fsk441»): messaggi liberi
   // IARU, rapporto dai ping e auto-sequenza anche in ISCAT (A e B) e MSKMS. Il periodo T/R della voce 110 resta solo
   // FSK441 (nbmFsk441Period guarda il modo da se')
-  return ms == "FSK441" || ms == "JT6M" || ms.startsWith (QLatin1String ("ISCAT")) || ms == "MSKMS";
+  // IC8TEM-Claude (11/12, voce 148, IC8TEM: «per i modi MSKMS JT6M ISCAT JTMS prendi da MSHV il sistema delle
+  // macro»): anche JTMS, con le macro e il rapporto calcolato come MSHV
+  return ms == "FSK441" || ms == "JT6M" || ms.startsWith (QLatin1String ("ISCAT")) || ms == "MSKMS" || ms == "JTMS";
 }
 
 void MainWindow::nbmFsk441GenMsgs ()
@@ -13115,14 +13172,23 @@ void MainWindow::nbmFsk441GenMsgs ()
   // display MS ha la sua scala di durata e dB (nbm::fsk441::scaleFor)
   auto const scale = nbm::fsk441::scaleFor (m_nbmPing ? m_nbmPing->msMode () : QString {});
   QString const rpt = m_nbmFskRptSent.isEmpty () ? nbm::fsk441::report (m_nbmFskPingMs, m_nbmFskPingDb, scale) : m_nbmFskRptSent;
-  auto const m = nbm::fsk441::messages (m_config.my_callsign (), his, rpt);
+  // IC8TEM-Claude (11/12, voce 148, IC8TEM: «per i modi MSKMS JT6M ISCAT JTMS prendi da MSHV il sistema delle
+  // macro»): Tx1-Tx6 dalle macro di Strumenti › Macro MS (gruppo JTMS/FSK441/ISCAT/JT6M o MSKMS, come MSHV); di serie
+  // quelle di MSHV per la Regione 1 col rapporto («K1ABC IC8TEM 26 26», «RRRR RRRR IC8TEM», «73 IC8TEM»). Col tipo
+  // «RSQ e numero progressivo» il rapporto inviato e' l'RSQ delle macro. La Tx7 di MSHV (CQ con la QRG) resta nella
+  // finestra delle macro: qui le righe Tx sono sei
+  auto const msMode = m_nbmPing ? m_nbmPing->msMode () : QString {};
+  auto const mac = nbm::fsk441::loadMacros (m_settings);
+  auto const f = nbm::fsk441::macroFields (mac, msMode, m_config.my_callsign (), his, m_config.my_grid (), rpt,
+                                           qint64 (m_operatingFrequency.rx ()));
+  auto const m = nbm::fsk441::messagesFromMacros (nbm::fsk441::macroGroupA (msMode) ? mac.a : mac.b, f);
   ui->tx1->setText (m.tx[1]);
   ui->tx2->setText (m.tx[2]);
   ui->tx3->setText (m.tx[3]);
   ui->tx4->setText (m.tx[4]);
   ui->tx5->lineEdit ()->setText (m.tx[5]);
   ui->tx6->setText (m.tx[6]);
-  if (!his.isEmpty ()) m_rptSent = rpt;
+  if (!his.isEmpty ()) m_rptSent = f.report;
   m_gen_message_is_cq = false;
 }
 
@@ -13145,7 +13211,9 @@ bool MainWindow::nbmFsk441Decode (QString const& line)
   QString const msg = nbmFsk441Text (line);
   QString const my = m_config.my_callsign ();
   QString const his = ui->dxCallEntry->text ().trimmed ().toUpper ();
-  auto const r = nbm::fsk441::parse (msg, my, his);
+  // voce 148: locatori e RSQ contano solo col tipo di macro scelto (Strumenti › Macro MS)
+  int const exch = nbm::fsk441::exchangeFor (nbm::fsk441::loadMacros (m_settings), m_nbmPing->msMode ());
+  auto const r = nbm::fsk441::parse (msg, my, his, exch);
   if (r.hasHis && nbm::fsk441::baseCall (his) == m_nbmFskRptCall)
     {
       // rapporto automatico: il ping piu' lungo e il piu' forte del corrispondente
@@ -13154,7 +13222,7 @@ bool MainWindow::nbmFsk441Decode (QString const& line)
       if (m_nbmFskRptSent.isEmpty ()) nbmFsk441GenMsgs ();
     }
   if (!nbm::shown (ui->cbAutoSeq) || !ui->cbAutoSeq->isChecked () || !m_auto) return true;
-  auto const s = nbm::fsk441::next (m_ntx, msg, my, his);
+  auto const s = nbm::fsk441::next (m_ntx, msg, my, his, exch);
   if (s.ntx || s.log || s.stopTx)
     nbmFsk441Apply (s.ntx, s.hisCall, s.reportRcvd, s.log, s.stopTx, s.why, msg);
   else if (!s.why.isEmpty ())
@@ -13166,7 +13234,8 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
 {
   if (!nbmFsk441Active ()) return false;
   QString const msg = nbmFsk441Text (line);
-  auto const s = nbm::fsk441::pick (msg, m_config.my_callsign ());
+  auto const s = nbm::fsk441::pick (msg, m_config.my_callsign (),
+                                    nbm::fsk441::exchangeFor (nbm::fsk441::loadMacros (m_settings), m_nbmPing->msMode ()));
   if (!s.ntx) return true;   // niente nominativo da chiamare: come WSJT-X, il doppio clic non cambia niente
   m_nbmFskLastMs = 0;        // il ping della riga cliccata non e' noto: il rapporto si fa coi prossimi
   m_nbmFskLastDb = -99;
