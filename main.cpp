@@ -66,6 +66,8 @@
 #include "qt_helpers.hpp"
 #include "L10nLoader.hpp"
 #include "widgets/NbmStationCheck.hpp"   // IC8TEM-Claude (10/12, voce 211)
+#include "widgets/NbmViewCfg.hpp"   // IC8TEM-Claude (11/12, voce 310): testo di --view-cfg
+#include <QSerialPortInfo>
 #include "SettingsGroup.hpp"
 //#include "TraceFile.hpp"
 #include "WSJTXLogging.hpp"
@@ -451,7 +453,8 @@ int main(int argc, char *argv[])
         "Nothing is deleted.");
       parser.addOption (nbm_force_setup_option);
       QCommandLineOption nbm_view_cfg_option (QStringList {} << "view-cfg",
-        "Show where this instance keeps its settings (.ini), log, data and WAV folders, then exit. "
+        "Show where this instance keeps its settings (.ini), logs, error reports, CALL3.TXT, data and WAV folders, "
+        "the radio, callsign and locator set, whether the first-run setup is done and the serial ports found, then exit. "
         "Use it with --rig-name=<name> for another instance.");
       parser.addOption (nbm_view_cfg_option);
       // IC8TEM-Claude (10/12, voce 153): pacchetto per l'assistenza dalla riga di comando, accanto a --view-cfg
@@ -599,9 +602,11 @@ int main(int argc, char *argv[])
           else if (parser.isSet (version_option))
             {
 #if defined (Q_OS_WIN)
-              MessageBox::information_message (nullptr, "Application version", a.applicationVersion ());
+              // IC8TEM-Claude (11/12, voce 310, IC8TEM: «--version / -v: solo la versione, per esempio YA-ROT 0.7.3»):
+              // nome e versione, non solo il numero
+              MessageBox::information_message (nullptr, "Application version", QStringLiteral (NBM_APP_LABEL " ") + a.applicationVersion ());
 #else
-              std::cout << (a.applicationName () + ' ' + a.applicationVersion ()).toLocal8Bit ().constData ()
+              std::cout << (QStringLiteral (NBM_APP_LABEL " ") + a.applicationVersion ()).toLocal8Bit ().constData ()
                         << std::endl;
 #endif
               process_bootstrap.cancel ();
@@ -854,43 +859,36 @@ int main(int argc, char *argv[])
       // ferma prima del registro (che all'avvio riordina NBMODES-verbose.log, magari di un'istanza in aria), prima di
       // MultiSettings (che con -c <nome> sposta davvero la configurazione attiva nel .ini) e prima del blocco
       // dell'istanza. Non crea file ne' cartelle: un'istanza mai avviata e' segnalata come tale.
+      // IC8TEM-Claude (11/12, voce 310, IC8TEM: l'elenco di YA-ROT): ora anche log giornalieri, errori, CALL3.TXT, radio,
+      // nominativo e locatore, primo avvio e porte COM, nella lingua dell'operatore (il testo e' in nbm::viewcfg). Le
+      // porte si elencano soltanto (QSerialPortInfo, nessuna porta aperta), come in --check.
       if (nbm_view_cfg)
         {
           QDir const cfgDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
-          auto const ini = cfgDir.absoluteFilePath (a.applicationName () + ".ini");
-          bool const iniExists = QFileInfo::exists (ini);
-          QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
-          QString config {QStringLiteral ("Default")}, adif, saveDir {data.absoluteFilePath ("save")};
-          if (iniExists)
+          nbm::viewcfg::Inputs in;
+          in.label = QStringLiteral (NBM_APP_LABEL);
+          in.version = a.applicationVersion ();
+          in.instance = a.applicationName ();
+          in.iniPath = cfgDir.absoluteFilePath (a.applicationName () + ".ini");
+          in.dataDir = QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation);
+          in.tempDir = QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}.absoluteFilePath (a.applicationName ());
+          in.programDir = QCoreApplication::applicationDirPath ();
+          if (parser.isSet (cfg_option)) in.configAsked = parser.value (cfg_option);
+          for (auto const& p : QSerialPortInfo::availablePorts ()) in.serialPorts << p.portName ();
+          auto language = parser.value (lang_option);
+          if (!parser.isSet (lang_option))
             {
-              QSettings const st {ini, QSettings::IniFormat};   // solo lettura: nessun setValue, niente da scrivere
-              config = st.value ("MultiSettings/CurrentName", config).toString ();
-              adif = st.value ("Configuration/AdifLogFile").toString ().trimmed ();
-              saveDir = st.value ("Configuration/SaveDir", saveDir).toString ();
+              if (QFileInfo::exists (in.iniPath))
+                {
+                  QSettings const st {in.iniPath, QSettings::IniFormat};   // solo lettura
+                  language = st.value ("MultiSettings/UiLanguage").toString ();
+                }
+              if (!L10nLoader::available_languages ().contains (language)) language.clear ();
             }
-          adif = adif.isEmpty () ? data.absoluteFilePath ("nbmodes_log.adi") : QDir::cleanPath (data.absoluteFilePath (adif));
-          auto const native = [] (QString const& p, bool exists) {
-              return QDir::toNativeSeparators (p) + (exists ? QString {} : QStringLiteral ("  (not created yet)"));
-            };
-          QStringList lines {
-              QStringLiteral (NBM_APP_LABEL " %1").arg (a.applicationVersion ()),
-              QString {},
-              QStringLiteral ("Instance: %1").arg (a.applicationName ()),
-              QStringLiteral ("Configuration in use: %1").arg (config)};
-          if (parser.isSet (cfg_option) && parser.value (cfg_option) != config)
-            lines << QStringLiteral ("Configuration asked with --config: %1 (not applied by --view-cfg)").arg (parser.value (cfg_option));
-          lines << QStringLiteral ("Settings file (.ini): %1").arg (native (ini, iniExists))
-                << QStringLiteral ("Data folder (ALL.TXT, cty.dat, database): %1").arg (native (data.absolutePath (), data.exists ()))
-                << QStringLiteral ("ADIF log: %1").arg (native (adif, QFileInfo::exists (adif)))
-                << QStringLiteral ("Verbose log: %1").arg (native (data.absoluteFilePath ("NBMODES-verbose.log"), QFileInfo::exists (data.absoluteFilePath ("NBMODES-verbose.log"))))
-                << QStringLiteral ("WAV save folder: %1").arg (native (saveDir, QFileInfo::exists (saveDir)))
-                << QStringLiteral ("Temporary folder (while running): %1").arg (QDir::toNativeSeparators (QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}.absoluteFilePath (a.applicationName ())))
-                << QStringLiteral ("Program folder: %1").arg (QDir::toNativeSeparators (QCoreApplication::applicationDirPath ()));
-          if (!iniExists)
-            lines << QString {} << QStringLiteral ("This instance has never been started: nothing has been created.");
-          QString const text = lines.join (QLatin1Char {'\n'});
+          L10nLoader l10n {&a, locale, language};
+          QString const text = nbm::viewcfg::text (in);
 #if defined (Q_OS_WIN)
-          MessageBox::information_message (nullptr, "Configuration paths", text);
+          MessageBox::information_message (nullptr, QCoreApplication::translate ("NbmViewCfg", "Configuration paths"), text);
 #else
           std::cout << text.toLocal8Bit ().constData () << std::endl;
 #endif

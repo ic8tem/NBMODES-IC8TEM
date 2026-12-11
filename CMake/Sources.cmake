@@ -310,6 +310,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp
   widgets/NbmStationCheck.cpp
+  widgets/NbmViewCfg.cpp
   widgets/mainwindow_station.cpp
   widgets/NbmTxLockShared.cpp
   widgets/mainwindow_txlock.cpp

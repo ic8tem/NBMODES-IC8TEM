@@ -32699,6 +32699,159 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
 </context>
 <context>
+    <name>NbmViewCfg</name>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Percorsi della configurazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(non ancora creato)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Istanza: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration in use: %1</source>
+        <translation>Configurazione in uso: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Configurazione chiesta con --config: %1 (non applicata da --view-cfg)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Cartella del programma: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>File delle impostazioni (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Cartella dei dati (ALL.TXT, cty.dat, database): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>Log ADIF: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Registro verboso: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Copie giornaliere del registro verboso: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Copie vecchie del registro verboso: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Rapporti di errore (crash): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>Cartella dei WAV salvati: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Cartella temporanea (mentre il programma è aperto): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Nominativo: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Locatore: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>non impostato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Radio (CAT): nessuna, senza controllo CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Radio (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>Indirizzo TCI: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>Porta seriale del CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>Indirizzo di rete del CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Prima configurazione fatta: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>sì</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Porte seriali trovate: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>nessuna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Questa istanza non è mai stata avviata: non è stato creato niente.</translation>
+    </message>
+</context>
+<context>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
