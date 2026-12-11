@@ -19,13 +19,15 @@
 #include <QStringList>
 #include <QtGlobal>
 
+class QSettings;
+
 namespace nbm
 {
   namespace fsk441
   {
     struct Messages
     {
-      QString tx[7];   // tx[1]..tx[6], tx[0] non usato
+      QString tx[8];   // tx[1]..tx[7], tx[0] non usato (tx[7]: CQ con la frequenza, solo dalle macro)
     };
 
     // messaggi Tx1..Tx6; senza nominativo del corrispondente restano vuoti Tx1..Tx3 (Tx4, Tx5, Tx6 sempre pieni)
@@ -51,7 +53,7 @@ namespace nbm
     // es. "26"; senza ping misurati (ms <= 0) "26"
     QString report (int maxPingMs, int maxPingDb, Scale scale = Scale::Fsk441);
 
-    // caratteri che il generatore del modo trasmette: JT6M come FSK441 (clean); ISCAT 0-9 A-Z spazio / . ? -;
+    // caratteri che il generatore del modo trasmette: JT6M come FSK441 (clean); ISCAT e JTMS 0-9 A-Z spazio / . ? -;
     // gli altri (FSK441 ha gia' i messaggi puliti, MSKMS impacchetta come JT65) invariati
     QString cleanTx (QString const& text, QString const& msMode);
     // modo per il log ADIF: ISCAT-A/B -> ISCAT, MSKMS (MSK144 v1 di MSHV) -> MSK144, gli altri invariati
@@ -70,8 +72,12 @@ namespace nbm
       bool rReport {false};    // era "R26"
       bool rrr {false};        // RRR o RRRR
       bool s73 {false};        // 73
+      QString grid;            // voce 148: locatore («JN70», «JN70CN»), solo se la riga e' per me o e' «RR JN70»
+      bool rGrid {false};      // preceduto da «RR» o «R»
     };
-    Received parse (QString const& text, QString const& myCall, QString const& hisCall);
+    // exchange (voce 148): MacroReport / MacroGrid / MacroContest, il tipo delle macro del modo (exchangeFor);
+    // locatori e RSQ a 3 cifre contano solo coi tipi MacroGrid e MacroContest
+    Received parse (QString const& text, QString const& myCall, QString const& hisCall, int exchange = 0);
 
     struct Step
     {
@@ -91,11 +97,11 @@ namespace nbm
     //  Tx4 (RRR):          «73» -> log e fine delle TX; «RRR» -> Tx5 e log
     //  Tx5 (73):           nessun cambio
     // Una riga per me da un altro nominativo durante un QSO non cambia niente (why lo dice).
-    Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall);
+    Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall, int exchange = 0);
 
     // doppio clic su una riga: chi chiamare e con quale messaggio
     //  «IC8TEM K1ABC [26|R26]» -> come la risposta a un CQ; «CQ K1ABC», «CQ 370 K1ABC», «K1ABC G4XYZ 27» -> G4XYZ (chi trasmette), Tx1
-    Step pick (QString const& text, QString const& myCall);
+    Step pick (QString const& text, QString const& myCall, int exchange = 0);
 
     // ---- IC8TEM-Claude (11/12, voce 178: proposte FSK441 5, 7, 14, 17) ----
 
@@ -139,6 +145,50 @@ namespace nbm
     // messaggi pronti per KST (si mandano solo col clic dell'operatore)
     QString kstQrvText (QString const& mode, qint64 dialHz, bool txFirst);   // «QRV FSK441 144.370 1st»
     QString kstTnxText (QString const& mode);   // «TNX QSO FSK441 73» (diretto al corrispondente)
+
+    // IC8TEM-Claude (11/12, voce 148, IC8TEM: «per i modi MSKMS JT6M ISCAT JTMS prendi da MSHV il sistema delle
+    // macro»): le macro della finestra Macros di MSHV (HvMakros). Due gruppi di 7 come in MSHV: A per JTMS, FSK441,
+    // FSK315, ISCAT-A/B, JT6M (regione IARU 1/2/3 e tipo rapporto / locatore / RSQ e numero progressivo), B per MSKMS
+    // (il gruppo MSK di MSHV). Segnaposto: %M mio nominativo, %T suo, %R rapporto, %G4 %G6 mio locatore, %QRG
+    // frequenza d'ascolto, %N numero progressivo, %O %H suffisso mio/suo, %SO %SH cifra + suffisso mio/suo.
+    enum MacroKind {MacroReport = 0, MacroGrid = 1, MacroContest = 2};
+    QStringList defaultMacrosA (int region, int kind);   // region 0..2 = Regione 1..3
+    QStringList defaultMacrosB ();
+    bool macroGroupA (QString const& msMode);           // false per MSKMS
+
+    struct Macros
+    {
+      int region {0};
+      int kind {MacroReport};
+      QStringList a;   // 7 macro, gruppo JTMS/FSK441/ISCAT/JT6M
+      QStringList b;   // 7 macro, MSKMS
+      QString rsq {QStringLiteral ("599")};   // TX RSQ del tipo MacroContest (MSHV: «TX RSQ», di serie 599)
+      int serial {1};  // %N, numero progressivo (sale a ogni QSO registrato col tipo MacroContest)
+      QString qrg;     // %QRG, 3 cifre dei kHz dove si ascolta; vuoto = quelle della frequenza della radio
+    };
+    // NBM/MsMacros/...; senza chiavi (o con macro vuote) quelle di serie di MSHV: Regione 1, rapporto
+    Macros loadMacros (QSettings * settings);
+    void saveMacros (QSettings * settings, Macros const& m);
+
+    struct MacroFields
+    {
+      QString myCall;
+      QString hisCall;
+      QString report;   // "26", o RSQ "559" col tipo MacroContest
+      QString myGrid;   // 4 o 6 caratteri
+      QString qrg;      // "370"
+      QString serial;   // "001"
+      bool grid6 {true};   // %G6 di 6 caratteri (gruppo A); nel gruppo B MSHV lo taglia a 4
+    };
+    // i campi delle macro dal modo del display e dalle impostazioni: rapporto dai ping o RSQ, numero a 3 cifre,
+    // QRG dalle impostazioni o dalle cifre dei kHz della frequenza (dialHz)
+    MacroFields macroFields (Macros const& m, QString const& msMode, QString const& myCall, QString const& hisCall,
+                             QString const& myGrid, QString const& pingReport, qint64 dialHz);
+    QString expandMacro (QString const& macro, MacroFields const& f);
+    // tipo di scambio per parse/next/pick: quello scelto per il gruppo A, sempre MacroReport per MSKMS
+    int exchangeFor (Macros const& m, QString const& msMode);
+    // Tx1..Tx7 dalle 7 macro; senza nominativo del corrispondente le macro con %T (e i suoi suffissi) restano vuote
+    Messages messagesFromMacros (QStringList const& macros, MacroFields const& f);
   }
 }
 

@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
@@ -2019,7 +2020,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->cbFast9->setChecked(m_bFast9 or m_bFastMode);
 
   set_mode (m_mode);
-  ui->sbSubmode->setValue (vhf || m_mode == "Q65" ? m_nSubMode : 0);
+  ui->sbSubmode->setValue (vhf || m_mode == "Q65" || m_mode == "JT65" ? m_nSubMode : 0);   // voce 148: JT65 B/C senza VHF
 
   if(m_mode=="MSK144") {
     if (m_tci_tx_audio) {
@@ -4734,7 +4735,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     if (rigFailed or operatingBand ().isEmpty ()) displayDialFrequency ();   // reset frequency only when needed
     bool vhf {m_config.enable_VHF_features()};
     m_wideGraph->setVHF(vhf);
-    if (!vhf && m_mode != "Q65") ui->sbSubmode->setValue (0);
+    if (!vhf && m_mode != "Q65" && m_mode != "JT65") ui->sbSubmode->setValue (0);   // voce 148: JT65 B/C senza VHF
 
     setup_status_bar (vhf);
     bool b = vhf && (m_mode=="JT4" or m_mode=="JT65" or
@@ -5391,7 +5392,7 @@ void MainWindow::statusChanged()
   if (m_specOp==SpecOp::FOX) {
     if (m_config.superFox()) ui->comboBoxCQ->setCurrentIndex(0);    // No directional calls supported yet for SuperFox mode
   }
-  if (m_config.enable_VHF_features() && (m_mode=="JT4" or m_mode=="Q65" or m_mode=="JT65")) {
+  if (nbmJt65Vhf () && (m_mode=="JT4" or m_mode=="Q65" or m_mode=="JT65")) {   // voce 148
     ui->actionInclude_averaging->setVisible(true);
     ui->actionAuto_Clear_Avg->setVisible(true);
   } else {
@@ -6953,7 +6954,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.nexp_decode |= q65PileupDecodeFlag;
   }
   if(m_config.single_decode()) dec_data.params.nexp_decode += 32;
-  if(m_config.enable_VHF_features()) dec_data.params.nexp_decode += 64;
+  if(nbmJt65Vhf ()) dec_data.params.nexp_decode += 64;   // voce 148: JT65 B, C o short = decodifica VHF
   if(m_mode.startsWith("FST4")) dec_data.params.nexp_decode += 256*(ui->sbNB->value()+3);
   // IC8TEM-Claude (7/12): compensazione AGC del FT8 (bit 24, letto in ft8_engine_kernel)
   if(m_mode=="FT8" && m_nbmAgcc && m_nbmAgcc->isChecked()) dec_data.params.nexp_decode |= (1 << 24);
@@ -9090,7 +9091,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         }
       }
       if ((m_mode == "JT65" || m_mode == "JT4") && m_auto
-          && m_config.enable_VHF_features() && ui->cbShMsgs->isChecked()
+          && nbmJt65Vhf () && ui->cbShMsgs->isChecked()   // voce 148: anche JT65 senza funzioni VHF
           && ui->cbAutoSeq->isChecked()) {
         auto shortMessageSnapshot = qsoReactionSnapshot();
         shortMessageSnapshot.rxFrequency = m_wideGraph->rxFreq();
@@ -12203,7 +12204,7 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
   auto is_type_one = !is77BitMode () && is_compound && shortList (my_callsign);
   auto const& my_grid = m_config.my_grid ().left (4);
   auto const& hisBase = Radio::base_callsign (hisCall);
-  auto eme_short_codes = m_config.enable_VHF_features () && ui->cbShMsgs->isChecked ()
+  auto eme_short_codes = nbmJt65Vhf () && ui->cbShMsgs->isChecked ()   // voce 148
       && m_mode == "JT65";
 
   bool bMyCall=stdCall(my_callsign);
@@ -12516,7 +12517,7 @@ void MainWindow::msgtype(QString t, QLineEdit* tx)               //msgtype()
   if(itype==6) text=true;
 
 //### Check this stuff ###
-  if(itype==7 and m_config.enable_VHF_features() and m_mode=="JT65") shortMsg=true;
+  if(itype==7 and nbmJt65Vhf () and m_mode=="JT65") shortMsg=true;   // voce 148
   if(m_mode=="MSK144" and t.mid(0,1)=="<") text=false;
   if((m_mode=="MSK144" or m_mode=="FT8" or m_mode=="FT4" || "Q65" == m_mode) and
      SpecOp::NA_VHF==m_specOp) {
@@ -13003,6 +13004,19 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
             << " modo " << mode.toStdString ()
             << " rapporto inviato " << rpt_sent.toStdString () << " ricevuto " << rpt_received.toStdString ()
             << " automatico " << (m_logDlg->isHidden () ? "si" : "no"));
+  // IC8TEM-Claude (11/12, voce 148, revisione): macro MS col tipo «RSQ e numero progressivo»: il numero %N sale
+  // qui, a QSO registrato davvero (come AddToLog di MSHV), non alla richiesta di log che l'operatore puo' annullare
+  if (nbmFsk441Active () && nbm::fsk441::macroGroupA (m_nbmPing->msMode ()))
+    {
+      auto mac = nbm::fsk441::loadMacros (m_settings);
+      if (mac.kind == nbm::fsk441::MacroContest)
+        {
+          mac.serial = mac.serial >= 999 ? 1 : mac.serial + 1;
+          nbm::fsk441::saveMacros (m_settings, mac);
+          LOG_INFO ("Macro MS: QSO registrato, prossimo numero progressivo " << mac.serial);
+          QTimer::singleShot (0, this, [this] {if (nbmFsk441Active ()) nbmFsk441GenMsgs ();});
+        }
+    }
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
   nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
   nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
@@ -13201,6 +13215,8 @@ void MainWindow::applyModeUiState(ModeUiState state)
   ui->labDXped->setVisible(visible(ModeUiControl::DxpedLabel));
   ui->cbRxAll->setVisible(visible(ModeUiControl::RxAll));
   ui->cbCQonly->setVisible(visible(ModeUiControl::CqOnly));
+  // IC8TEM-Claude (11/12, voce 148): pulsante Macro acceso solo in MSK144 (i modi MS del display di MSHV)
+  if (auto * mb = findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton"))) mb->setEnabled (m_mode == "MSK144");
   ui->sbTR_FST4W->setVisible(visible(ModeUiControl::Fst4wTrPeriod));
 
   auto const showLowFrequency = visible(ModeUiControl::LowFrequency);
@@ -15340,7 +15356,7 @@ QChar MainWindow::current_submode () const
 {
   QChar submode {0};
   if (m_mode.contains (QRegularExpression {R"(^(JT65|JT9|JT4|Q65)$)"})
-      && (m_config.enable_VHF_features () || "JT4" == m_mode || "Q65" == m_mode))
+      && (nbmJt65Vhf () || "JT4" == m_mode || "Q65" == m_mode))   // voce 148: JT65 B/C anche senza VHF
     {
       submode = m_nSubMode + 65;
     }
@@ -15381,6 +15397,7 @@ void MainWindow::on_sbSubmode_valueChanged(int n)
     if(m_bFast9) ui->TxFreqSpinBox->setValue(700);
   }
   if(m_transmitting and m_bFast9 and m_nSubMode>=4) transmit (99.0);
+  if (m_mode == "JT65") VHF_features_enabled (nbmJt65Vhf ());   // voce 148: medie e AP del JT65 VHF anche con B/C
   if (m_mode !="Q65") ui->TxFreqSpinBox->setStyleSheet("");
   statusUpdate ();
   check_button_color();
@@ -15411,6 +15428,7 @@ void MainWindow::on_cbShMsgs_toggled(bool b)
 {
   ui->cbTx6->setEnabled(b);
   m_bShMsgs=b;
+  if (m_mode == "JT65") VHF_features_enabled (nbmJt65Vhf ());   // voce 148
   if(b) ui->cbSWL->setChecked(false);
   if(m_bShMsgs and (m_mode=="MSK144")) ui->rptSpinBox->setValue(1);
   int it0=itone[0];
@@ -18664,7 +18682,7 @@ void MainWindow::check_button_color()
     } else {
         ui->echoButton->setVisible (false);
     }
-    if (m_mode=="JT65" && m_config.enable_VHF_features() && ui->cbShMsgs->isChecked()) {
+    if (m_mode=="JT65" && nbmJt65Vhf () && ui->cbShMsgs->isChecked()) {   // voce 148
         set_style_sheet_if_changed(ui->tx3, "color: #000000; background-color: #66ffff");
         set_style_sheet_if_changed(ui->tx4, "color: #000000; background-color: #66ffff");
         if (!keepTx5) set_style_sheet_if_changed(ui->tx5, "color: #000000; background-color: #66ffff");

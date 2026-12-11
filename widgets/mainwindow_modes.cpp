@@ -657,7 +657,15 @@ void MainWindow::setupJT65()
   if(m_config.decode_at_52s()) m_hsymStop=183;
   m_toneSpacing=0.0;
   ui->actionJT65->setChecked(true);
-  VHF_features_enabled(bVHF);
+  // IC8TEM-Claude (11/12, voce 148, IC8TEM: «mi raccomando in JT65 mi devi permettere A B C ed i messaggi short»):
+  // sottomodo A/B/C e messaggi short anche senza «Abilita funzioni VHF/UHF/Microonde». JT65A senza short resta il
+  // JT65 HF di prima; con B, C o short NBMODES decodifica e trasmette come il JT65 VHF di WSJT-X (nbmJt65Vhf)
+  if (!bVHF)
+    {
+      m_nSubMode = m_settings->value ("SubMode_JT65", 0).toInt ();
+      m_bShMsgs = m_settings->value ("ShMsgs_JT65", false).toBool ();
+    }
+  VHF_features_enabled(nbmJt65Vhf ());
   m_wideGraph->setPeriod(m_TRperiod,m_nsps);
   m_wideGraph->setMode(m_mode);
   m_wideGraph->setRxFreq(ui->RxFreqSpinBox->value());
@@ -676,7 +684,11 @@ void MainWindow::setupJT65()
     m_bShMsgs=m_settings->value("ShMsgs_JT65",false).toBool();
     ui->cbShMsgs->setChecked(m_bShMsgs);
   } else {
-    ui->sbSubmode->setValue(0);
+    // voce 148: il sottomodo e gli short salvati, non piu' sempre A
+    ui->sbFtol->setValue (m_settings->value ("Ftol_JT65", 50).toInt());
+    ui->sbSubmode->setValue(m_nSubMode);
+    scheduleModeRefresh (50, QStringLiteral ("JT65"), [=] {on_sbSubmode_valueChanged(ui->sbSubmode->value());});
+    ui->cbShMsgs->setChecked(m_bShMsgs);
     setDecodeTitles(tr ("Band Activity"), tr ("Rx Frequency"));
   }
   if(bVHF) {
@@ -695,7 +707,10 @@ void MainWindow::setupJT65()
                       ModeUiControl::AutoSequence, ModeUiControl::CopyRxToTx,
                       ModeUiControl::CopyTxToRx, ModeUiControl::HoldTxFrequency,
                       ModeUiControl::DecodeDepth, ModeUiControl::Respond,
-                      ModeUiControl::CqOnly});
+                      ModeUiControl::CqOnly,
+                      // voce 148: A/B/C, short e tolleranza (la usa la decodifica VHF di B, C e short)
+                      ModeUiControl::Submode, ModeUiControl::ShortMessages,
+                      ModeUiControl::FrequencyTolerance});
   }
   fast_config(false);
 //  if(ui->cbShMsgs->isChecked()) {

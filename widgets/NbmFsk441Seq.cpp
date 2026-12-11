@@ -4,6 +4,7 @@
 
 #include <QHash>
 #include <QRegularExpression>
+#include <QSettings>
 
 namespace nbm
 {
@@ -13,6 +14,10 @@ namespace nbm
     {
       QRegularExpression const kReport {QStringLiteral ("^(R?)([2-5][6-9])$")};
       QRegularExpression const kRrr {QStringLiteral ("^RRRR?$")};
+      // IC8TEM-Claude (11/12, voce 148): con le macro di MSHV arrivano anche locatori («K1ABC IC8TEM JN70»,
+      // «RR JN70») e l'RSQ a 3 cifre dei contest («559 001 JN70CN»)
+      QRegularExpression const kRsq {QStringLiteral ("^(R?)([1-5][1-9][1-9])$")};
+      QRegularExpression const kGrid {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
 
       QStringList words (QString const& text)
       {
@@ -114,7 +119,9 @@ namespace nbm
     Scale scaleFor (QString const& msMode)
     {
       if (msMode == QLatin1String ("JT6M")) return Scale::Jt6m;
-      if (msMode == QLatin1String ("MSKMS")) return Scale::Mskms;
+      // IC8TEM-Claude (11/12, voce 148): il JTMS di MSHV calcola il rapporto (colonna 4, decoderms.cpp) con le
+      // stesse soglie di MSKMS: durata 0.5/1/5 s, picco 5/11/15 dB
+      if (msMode == QLatin1String ("MSKMS") || msMode == QLatin1String ("JTMS")) return Scale::Mskms;
       if (msMode.startsWith (QLatin1String ("ISCAT"))) return Scale::Iscat;
       return Scale::Fsk441;
     }
@@ -131,9 +138,9 @@ namespace nbm
     QString cleanTx (QString const& text, QString const& msMode)
     {
       if (msMode == QLatin1String ("JT6M")) return clean (text);
-      if (!msMode.startsWith (QLatin1String ("ISCAT"))) return text;
+      if (!msMode.startsWith (QLatin1String ("ISCAT")) && msMode != QLatin1String ("JTMS")) return text;
       // geniscat di MSHV: alfabeto 0-9 A-Z spazio / . ? @ - (l'@ e' l'inizio del messaggio); il resto va in aria
-      // come spazio
+      // come spazio. Voce 148 (11/12): il JTMS (cc_JTMS_TX) ha lo stesso alfabeto, con «_» e «@» riservati
       QString out;
       for (QChar c : text.toUpper ())
         {
@@ -176,10 +183,11 @@ namespace nbm
       return digit && letter && b.size () >= 3;
     }
 
-    Received parse (QString const& text, QString const& myCall, QString const& hisCall)
+    Received parse (QString const& text, QString const& myCall, QString const& hisCall, int exchange)
     {
       Received r;
       auto const w = words (text);
+      bool const cq = w.contains (QStringLiteral ("CQ")) || w.contains (QStringLiteral ("QRZ"));
       for (int i = 0; i < w.size (); ++i)
         {
           auto const& t = w[i];
@@ -195,7 +203,21 @@ namespace nbm
               r.hasHis = true;
               continue;
             }
-          auto const m = kReport.match (t);
+          // voce 148: locatore (non RR73), «RR» o «R» davanti = locatore confermato (Tx3 delle macro col locatore)
+          if (exchange == MacroGrid && t != QLatin1String ("RR73") && kGrid.match (t).hasMatch ())
+            {
+              bool const rr = i > 0 && (w[i - 1] == QLatin1String ("RR") || w[i - 1] == QLatin1String ("R"));
+              if (r.grid.isEmpty () || (rr && !r.rGrid))
+                {
+                  r.grid = t;
+                  r.rGrid = rr;
+                }
+              continue;
+            }
+          auto m = kReport.match (t);
+          // «CQ 155 K1ABC»: 155 e' una frequenza, non un RSQ; RSQ solo col tipo di macro «RSQ e numero progressivo»
+          // (revisione: in FSK441 il rumore incolla cifre, «266» non deve diventare un rapporto)
+          if (!m.hasMatch () && !cq && exchange == MacroContest) m = kRsq.match (t);
           if (m.hasMatch ())
             {
               // a parita' vince la R (chi la manda ha gia' ricevuto il mio rapporto)
@@ -208,15 +230,26 @@ namespace nbm
             }
           if (kRrr.match (t).hasMatch ()) r.rrr = true;
           else if (t == QLatin1String ("73")) r.s73 = true;
+          // voce 148: le macro di serie di MSKMS (gruppo MSK di MSHV) mandano «K1ABC IC8TEM RR73» = RRR e 73
+          else if (t == QLatin1String ("RR73")) r.rrr = r.s73 = true;
         }
       if (!r.other.isEmpty () && sameCall (r.other, hisCall)) r.hasHis = true;
+      // un locatore conta come risposta solo se la riga e' per me o e' «RR <locatore>», mai in un CQ
+      if (cq || !(r.hasMy || r.rGrid))
+        {
+          r.grid.clear ();
+          r.rGrid = false;
+        }
       return r;
     }
 
-    Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall)
+    Step next (int curNtx, QString const& text, QString const& myCall, QString const& hisCall, int exchange)
     {
       Step s;
-      auto const r = parse (text, myCall, hisCall);
+      auto const r = parse (text, myCall, hisCall, exchange);
+      // voce 148: con le macro del locatore il locatore fa da rapporto («RR <locatore>» da R+rapporto)
+      bool const rep = !r.report.isEmpty () || !r.grid.isEmpty ();
+      bool const rRep = (!r.report.isEmpty () && r.rReport) || r.rGrid;
       s.reportRcvd = r.report;
       bool const inQso = !hisCall.trimmed ().isEmpty () && curNtx >= 1 && curNtx <= 5;
       // per me ma da un altro: durante un QSO non si cambia corrispondente da soli
@@ -234,18 +267,18 @@ namespace nbm
         {
         case 1:
           if (!r.hasHis) break;
-          if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
-          else if (!r.report.isEmpty ()) go (3, QStringLiteral ("rapporto ricevuto: R+rapporto"));
+          if (rRep) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
+          else if (rep) go (3, QStringLiteral ("rapporto ricevuto: R+rapporto"));
           else if (r.hasMy) go (2, QStringLiteral ("risponde con i nominativi: rapporto"));
           break;
         case 2:
           if (r.rrr) {go (5, QStringLiteral ("RRR ricevuto: 73 e log")); s.log = true;}
-          else if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
-          else if (!r.report.isEmpty () && r.hasHis) go (3, QStringLiteral ("rapporto ricevuto: R+rapporto"));
+          else if (rRep) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
+          else if (rep && r.hasHis) go (3, QStringLiteral ("rapporto ricevuto: R+rapporto"));
           break;
         case 3:
           if (r.rrr || (r.s73 && r.hasHis)) {go (5, QStringLiteral ("%1 ricevuto: 73 e log").arg (r.rrr ? "RRR" : "73")); s.log = true;}
-          else if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
+          else if (rRep) go (4, QStringLiteral ("R+rapporto ricevuto: RRR"));
           break;
         case 4:
           if (r.s73) {s.log = true; s.stopTx = true; s.why = QStringLiteral ("73 ricevuto: QSO completo, log e fine delle TX");}
@@ -257,8 +290,8 @@ namespace nbm
           if (r.hasMy && !r.other.isEmpty ())
             {
               s.hisCall = r.other;
-              if (!r.report.isEmpty () && r.rReport) go (4, QStringLiteral ("risposta con R+rapporto: RRR"));
-              else if (!r.report.isEmpty ()) go (3, QStringLiteral ("risposta con rapporto: R+rapporto"));
+              if (rRep) go (4, QStringLiteral ("risposta con R+rapporto: RRR"));
+              else if (rep) go (3, QStringLiteral ("risposta con rapporto: R+rapporto"));
               else go (2, QStringLiteral ("risposta al CQ: rapporto"));
             }
           break;
@@ -267,9 +300,9 @@ namespace nbm
       return s;
     }
 
-    Step pick (QString const& text, QString const& myCall)
+    Step pick (QString const& text, QString const& myCall, int exchange)
     {
-      auto s = next (6, text, myCall, {});
+      auto s = next (6, text, myCall, {}, exchange);
       if (s.ntx) return s;
       auto const w = words (text);
       // Il testo FSK441 arriva ripetuto e spesso con pezzi rovinati dal rumore
@@ -482,6 +515,143 @@ namespace nbm
     QString kstTnxText (QString const& mode)
     {
       return QStringLiteral ("TNX QSO %1 73").arg (mode).simplified ();
+    }
+
+    // ---- voce 148: macro come MSHV (hvmakros.cpp, SetDefaultMacrosRep/Grid/Contest e SetDefaultMacros_b) ----
+    QStringList defaultMacrosA (int region, int kind)
+    {
+      bool const r1 = region <= 0 || region > 2;
+      if (kind == MacroGrid)
+        {
+          if (r1)
+            return {"%T %M", "%T %M %G4", "%T %M RR %G4", "RRRR RRRR %M", "73 %M %G4", "CQ %M", "CQ %QRG %M"};
+          return {"%T %M", "%T %M %G4", "RR %G4", "RRR", "73", "CQ %M", "CQ %QRG %M"};
+        }
+      if (kind == MacroContest)   // in MSHV uguali per le tre regioni
+        return {"%T %M", "%T %M %R %N %G6", "%T %M R%R %N %G6", "RRRR RRRR %M", "73 %M", "CQ TEST %M", "CQ TEST %QRG %M"};
+      if (r1)
+        return {"%T %M", "%T %M %R %R", "%T %M R%R R%R", "RRRR RRRR %M", "73 %M", "CQ %M", "CQ %QRG %M"};
+      return {"%T %M", "%T %M %R", "R%R", "RRR", "73", "CQ %M", "CQ %QRG %M"};
+    }
+
+    QStringList defaultMacrosB ()
+    {
+      // «Standard» di MSHV per MSK, FT, Q65, JT65
+      return {"%T %M %G4", "%T %M %R", "%T %M R%R", "%T %M RR73", "%T %M 73", "CQ %M %G4", "CQ %QRG %M %G4"};
+    }
+
+    bool macroGroupA (QString const& msMode)
+    {
+      return msMode != QLatin1String ("MSKMS");
+    }
+
+    Macros loadMacros (QSettings * settings)
+    {
+      Macros m;
+      if (settings)
+        {
+          m.region = qBound (0, settings->value (QStringLiteral ("NBM/MsMacros/Region"), 0).toInt (), 2);
+          m.kind = qBound (0, settings->value (QStringLiteral ("NBM/MsMacros/Kind"), int (MacroReport)).toInt (), 2);
+          m.a = settings->value (QStringLiteral ("NBM/MsMacros/A")).toStringList ();
+          m.b = settings->value (QStringLiteral ("NBM/MsMacros/B")).toStringList ();
+          m.rsq = settings->value (QStringLiteral ("NBM/MsMacros/Rsq"), m.rsq).toString ().trimmed ();
+          m.serial = qBound (1, settings->value (QStringLiteral ("NBM/MsMacros/Serial"), 1).toInt (), 999);
+          m.qrg = settings->value (QStringLiteral ("NBM/MsMacros/Qrg")).toString ().trimmed ();
+        }
+      // RSQ come lo controlla MSHV: R 1-5, S e Q almeno 1
+      if (!QRegularExpression {QStringLiteral ("^[1-5][1-9][1-9]$")}.match (m.rsq).hasMatch ()) m.rsq = QStringLiteral ("599");
+      if (!QRegularExpression {QStringLiteral ("^[0-9]{3}$")}.match (m.qrg).hasMatch ()) m.qrg.clear ();
+      // una lista incompleta (chiave rovinata a mano) si completa con quelle di serie, riga per riga
+      auto complete = [] (QStringList & l, QStringList const& def) {
+          while (l.size () < 7) l << QString {};
+          while (l.size () > 7) l.removeLast ();
+          for (int i = 0; i < 7; ++i)
+            if (l[i].trimmed ().isEmpty ()) l[i] = def[i];
+        };
+      complete (m.a, defaultMacrosA (m.region, m.kind));
+      complete (m.b, defaultMacrosB ());
+      return m;
+    }
+
+    void saveMacros (QSettings * settings, Macros const& m)
+    {
+      if (!settings) return;
+      settings->setValue (QStringLiteral ("NBM/MsMacros/Region"), m.region);
+      settings->setValue (QStringLiteral ("NBM/MsMacros/Kind"), m.kind);
+      settings->setValue (QStringLiteral ("NBM/MsMacros/A"), m.a);
+      settings->setValue (QStringLiteral ("NBM/MsMacros/B"), m.b);
+      settings->setValue (QStringLiteral ("NBM/MsMacros/Rsq"), m.rsq);
+      settings->setValue (QStringLiteral ("NBM/MsMacros/Serial"), m.serial);
+      settings->setValue (QStringLiteral ("NBM/MsMacros/Qrg"), m.qrg);
+    }
+
+    namespace
+    {
+      // %O/%H e %SO/%SH come DetectCallSufix di MSHV (hvtxw.cpp): la parte dopo la prima cifra del nominativo
+      // (IC8TEM -> «TEM», con la cifra «8TEM»; LZ2HV/P -> «HV/P»; OE/LZ2HV -> «HV»; S51A -> «1A», come MSHV)
+      QString suffixOf (QString const& call, bool withDigit)
+      {
+        QString c = call;
+        int const slash = c.indexOf ('/');
+        if (slash >= 0 && slash < c.size () - 1 - slash) c = c.mid (slash + 1);   // «OE/LZ2HV»: via il prefisso
+        for (int i = 0; i < c.size (); ++i)
+          if (c[i].isDigit ()) return c.mid (withDigit ? i : i + 1);
+        return {};
+      }
+    }
+
+    QString expandMacro (QString const& macro, MacroFields const& f)
+    {
+      QString t = macro.toUpper ();
+      QString const my = f.myCall.trimmed ().toUpper ();
+      QString const his = f.hisCall.trimmed ().toUpper ();
+      if (his.isEmpty () && (t.contains (QLatin1String ("%T")) || t.contains (QLatin1String ("%H"))
+                             || t.contains (QLatin1String ("%SH"))))
+        return {};
+      QString const grid = f.myGrid.trimmed ().toUpper ();
+      // prima i segnaposto lunghi, poi quelli corti che ne sono l'inizio (%SO prima di %O, %G6 e %G4 prima di nessuno)
+      t.replace (QLatin1String ("%QRG"), f.qrg.trimmed ());
+      t.replace (QLatin1String ("%G6"), f.grid6 ? grid.left (6) : grid.left (4));   // MSHV: 6 solo nel gruppo A
+      t.replace (QLatin1String ("%G4"), grid.left (4));
+      t.replace (QLatin1String ("%SO"), suffixOf (my, true));
+      t.replace (QLatin1String ("%SH"), suffixOf (his, true));
+      t.replace (QLatin1String ("%O"), suffixOf (my, false));
+      t.replace (QLatin1String ("%H"), suffixOf (his, false));
+      t.replace (QLatin1String ("%M"), my);
+      t.replace (QLatin1String ("%T"), his);
+      t.replace (QLatin1String ("%R"), f.report.trimmed ());
+      t.replace (QLatin1String ("%N"), f.serial.trimmed ());
+      return t.simplified ();
+    }
+
+    Messages messagesFromMacros (QStringList const& macros, MacroFields const& f)
+    {
+      Messages m;
+      for (int i = 1; i <= 7; ++i) m.tx[i] = expandMacro (macros.value (i - 1), f);
+      return m;
+    }
+
+    MacroFields macroFields (Macros const& m, QString const& msMode, QString const& myCall, QString const& hisCall,
+                             QString const& myGrid, QString const& pingReport, qint64 dialHz)
+    {
+      MacroFields f;
+      bool const a = macroGroupA (msMode);
+      f.myCall = myCall;
+      f.hisCall = hisCall;
+      f.myGrid = myGrid;
+      f.grid6 = a;
+      // MSHV: col tipo «RSQ e numero progressivo» (solo gruppo A) %R e' l'RSQ scritto dall'operatore
+      f.report = a && m.kind == MacroContest ? m.rsq : pingReport;
+      f.serial = QStringLiteral ("%1").arg (qBound (1, m.serial, 999), 3, 10, QLatin1Char {'0'});
+      // MSHV: %QRG = le 3 cifre del campo QRG, o quelle dei kHz della radio (SetQrgFromRig)
+      f.qrg = !m.qrg.isEmpty () ? m.qrg
+        : dialHz > 0 ? QStringLiteral ("%1").arg (int ((dialHz / 1000) % 1000), 3, 10, QLatin1Char {'0'}) : QString {};
+      return f;
+    }
+
+    int exchangeFor (Macros const& m, QString const& msMode)
+    {
+      return macroGroupA (msMode) ? m.kind : int (MacroReport);
     }
   }
 }
