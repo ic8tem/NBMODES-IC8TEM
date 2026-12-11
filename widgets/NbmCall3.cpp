@@ -48,6 +48,25 @@ namespace
     return digit && letter;
   }
 
+  // IC8TEM-Claude (11/12, voce 180 = T1 #11, piano T1 secondo giro): le righe di un file una alla volta, come gli
+  // elementi di QString::fromLatin1 (bytes).split ('\n') (anche l'ultimo pezzo, vuoto se il file finisce con a capo).
+  // Prima l'aggiornamento giornaliero faceva per ogni file (CALL3.TXT ~21 MB, ~300.000 righe) una copia UTF-16
+  // intera (~42 MB) e una QStringList con tutte le righe: picco grosso 30 s dopo l'avvio, insieme al logbook e
+  // a LoTW. Ora resta in memoria una riga alla volta.
+  template<typename F> void for_each_line (QByteArray const& bytes, F && f)
+  {
+    int const n = bytes.size ();
+    int start = 0;
+    for (;;)
+      {
+        int e = bytes.indexOf ('\n', start);
+        if (e < 0) e = n;
+        f (QString::fromLatin1 (bytes.constData () + start, e - start));
+        if (e >= n) break;
+        start = e + 1;
+      }
+  }
+
   // CALL3.TXT: CALL,LOCATORE,... con righe di commento //
   bool parse_line (QString const& raw, QString& call, QString& grid)
   {
@@ -64,8 +83,7 @@ namespace
   {
     QList<QPair<QString, QString>> r;
     QString call, grid;
-    for (auto const& raw : QString::fromLatin1 (bytes).split ('\n'))
-      if (parse_line (raw, call, grid)) r << qMakePair (call, grid);
+    for_each_line (bytes, [&] (QString const& raw) {if (parse_line (raw, call, grid)) r << qMakePair (call, grid);});
     return r;
   }
 
@@ -121,21 +139,21 @@ namespace nbm
     enum {Head, Manual, Fixed, Cluster, Body} where = Head;
     bool marked = previous.contains (kManual) || previous.contains (kBody);
     QString call, grid;
-    for (auto raw : QString::fromLatin1 (previous).split ('\n'))
+    for_each_line (previous, [&] (QString raw)   // IC8TEM-Claude (11/12, voce 180 = T1 #11): riga per riga
       {
         if (raw.endsWith ('\r')) raw.chop (1);
         auto const t = raw.trimmed ();
         // IC8TEM-Claude (8/12): i segnaposto di LIVETROPOVHF hanno una spiegazione dopo («// [LIVETROPOVHF-MANUALI] voci
         // inserite a mano...»): prima il confronto esatto non li riconosceva e il file precedente si perdeva
-        if (t.startsWith (kManual)) {where = Manual; continue;}
-        if (t.startsWith (kFixed)) {where = Fixed; continue;}   // si rifa' dal CALL3.TXT installato col programma
-        if (t.startsWith (kCluster)) {where = Cluster; continue;}
-        if (t.startsWith (kBody)) {where = Body; continue;}
-        if (!parse_line (raw, call, grid)) continue;
+        if (t.startsWith (kManual)) {where = Manual; return;}
+        if (t.startsWith (kFixed)) {where = Fixed; return;}   // si rifa' dal CALL3.TXT installato col programma
+        if (t.startsWith (kCluster)) {where = Cluster; return;}
+        if (t.startsWith (kBody)) {where = Body; return;}
+        if (!parse_line (raw, call, grid)) return;
         if (marked && where == Manual) {manual << t; pinned << call;}
         else if (marked && where == Cluster) {cluster << t; pinned << call;}
         else if (!marked || where == Body) prev.insert (call, grid);
-      }
+      });
     // locatori fissi: sotto le voci a mano, sopra cluster e fonti
     QMap<QString, QString> fixedMap;
     for (auto const& e : parse_call3 (fixed))
@@ -308,9 +326,13 @@ namespace nbm
             QFile f {installed};
             if (f.open (QIODevice::ReadOnly)) installedBytes = f.readAll ();
             bool in = false;
-            for (auto const& l : installedBytes.split ('\n'))
+            // IC8TEM-Claude (11/12, voce 180 = T1 #11): riga per riga, senza la lista di tutte le righe (split)
+            for (int start = 0, n = installedBytes.size (); start <= n; )
               {
-                auto const t = l.trimmed ();
+                int e = installedBytes.indexOf ('\n', start);
+                if (e < 0) e = n;
+                auto const t = QByteArray::fromRawData (installedBytes.constData () + start, e - start).trimmed ();
+                start = e + 1;
                 if (t.startsWith (kFixed)) {in = true; continue;}
                 if (t.startsWith ("// [")) in = false;
                 if (in) {fixed += t; fixed += '\n';}

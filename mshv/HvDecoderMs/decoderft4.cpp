@@ -64,7 +64,10 @@ DecoderFt4::DecoderFt4(int id)
     //////////end AP7//////////////////
 }
 DecoderFt4::~DecoderFt4()
-{}
+{
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9): il generatore creato nel costruttore (prima restava in memoria)
+    delete TGenFt4;
+}
 static double s_nftx4 = 1200.0;
 void DecoderFt4::SetStTxFreq(double f)
 {

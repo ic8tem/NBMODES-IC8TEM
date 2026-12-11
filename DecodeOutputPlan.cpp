@@ -1,5 +1,6 @@
 #include "DecodeOutputPlan.hpp"
 #include "NbmCallLists.hpp"
+#include "widgets/NbmTxLogIndex.hpp"
 
 #include "MessageFilter.hpp"
 #include "qt_helpers.hpp"
@@ -462,10 +463,10 @@ namespace DecodeOutputPlan
           }
       }
     if (!context.bypass && context.hideWorkedToday) {
-      QRegularExpression const today {context.today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + deCall + ","};
-      QRegularExpression const yesterday {context.yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + deCall + ","};
-      if (context.txLog.contains(today)
-          || (context.includeYesterday && context.txLog.contains(yesterday))) {
+      // IC8TEM-Claude (11/12, voce 180 = T1 #21): indice di wsjtx.log (NbmTxLogIndex.hpp) al posto di due regex
+      // compilate e cercate in tutto il log per ogni riga decodificata
+      if (nbm::txLogWorkedOn (context.txLog, context.today, deCall)
+          || (context.includeYesterday && nbm::txLogWorkedOn (context.txLog, context.yesterday, deCall))) {
         decision.filtered = true;
         if (decision.reason.isEmpty()) decision.reason = "recently-worked filter";
       }

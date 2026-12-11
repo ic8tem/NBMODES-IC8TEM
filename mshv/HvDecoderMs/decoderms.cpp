@@ -256,11 +256,31 @@ DecoderMs::~DecoderMs()
 {
     //qDebug()<<"DELETE";
     // IC8TEM-Claude T1 (4/12): libera solo le tabelle MSK144/JT65 diventate allocazioni separate (prima erano
-    // dentro l'oggetto e sparivano con lui). I sotto-decoder restano come prima (punto #9, non fatto qui).
+    // dentro l'oggetto e sparivano con lui).
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9, piano T1 secondo giro): prima i sotto-decoder (FT8/FT4/FT2 ~19 MB
+    // ciascuno, Q65, SuperFox) e i generatori Gen65/GenMsk creati con new restavano in memoria per sempre: ogni
+    // MshvEngine::release () (display MS che torna su MSK144 col solo WSJT-X, fase tardiva FT8 -> FT4) li perdeva.
+    // Si liberano qui. Chi distrugge un DecoderMs deve farlo a thread fermo (MshvEngine::release aspetta
+    // nbmThreadBusy () == false); per gli altri (strumenti, prove) si aspetta qui al massimo 5 s e, se il thread
+    // gira ancora, i sotto-decoder restano in memoria (meglio una perdita che un crash nel thread).
+    for (int i = 0; i < 250 && thred_busy; ++i) usleep(20000);
+    bool const nbm_can_free_sub = !thred_busy;
     // IC8TEM-Claude (4/12, T1 misura): una riga nel verboso con cio' che si libera davvero
     if (nbm_log)
     {
         QStringList freed;
+        // IC8TEM-Claude (11/12, voce 180): anche i sotto-decoder, con la dimensione fissa degli oggetti
+        double sub = 0.0;
+        for (DecoderFt8 * p : {DecFt8_0, DecFt8_1, DecFt8_2, DecFt8_3, DecFt8_4, DecFt8_5}) if (p) sub += sizeof(DecoderFt8);
+        for (DecoderFt4 * p : {DecFt4_0, DecFt4_1, DecFt4_2, DecFt4_3, DecFt4_4, DecFt4_5}) if (p) sub += sizeof(DecoderFt4);
+        for (DecoderFt2 * p : {DecFt2_0, DecFt2_1, DecFt2_2, DecFt2_3, DecFt2_4, DecFt2_5}) if (p) sub += sizeof(DecoderFt2);
+        if (DecQ65) sub += sizeof(DecoderQ65);
+        if (DecSFox) sub += sizeof(DecoderSFox);
+        sub += sizeof(Gen65) + sizeof(GenMsk);
+        if (nbm_can_free_sub)
+            freed << QString("sotto-decoder e generatori (%1 MB)").arg(sub/1048576.0,0,'f',1);
+        else
+            freed << QString("NON i sotto-decoder (%1 MB): thread ancora occupato dopo 5 s").arg(sub/1048576.0,0,'f',1);
         if (h_msk144_2 || s_corrs || s_corrd)
             freed << QString("tabelle MSK144 (%1 MB)").arg(3.0*sizeof(double complex)*524500/1048576.0,0,'f',1);
         if (s1save_jt65_ || s3save_jt65_ || cw_jt65)
@@ -274,6 +294,15 @@ DecoderMs::~DecoderMs()
     free(s1save_jt65_);
     free(s3save_jt65_);
     free(cw_jt65);
+    if (!nbm_can_free_sub) return;
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9): sotto-decoder e generatori (vedi sopra)
+    for (DecoderFt8 * p : {DecFt8_0, DecFt8_1, DecFt8_2, DecFt8_3, DecFt8_4, DecFt8_5}) delete p;
+    for (DecoderFt4 * p : {DecFt4_0, DecFt4_1, DecFt4_2, DecFt4_3, DecFt4_4, DecFt4_5}) delete p;
+    for (DecoderFt2 * p : {DecFt2_0, DecFt2_1, DecFt2_2, DecFt2_3, DecFt2_4, DecFt2_5}) delete p;
+    delete DecQ65;
+    delete DecSFox;
+    delete TGen65;
+    delete TGenMsk;
 }
 // IC8TEM-Claude T1 (4/12): tabelle MSK144 create solo quando serve (prima: 12,6 MB scritti nel costruttore di
 // ogni DecoderMs, 25,2 MB prenotati). Chiamata da setMode(0/12) PRIMA di cambiare s_mode, cosi' il thread di

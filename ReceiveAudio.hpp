@@ -41,18 +41,27 @@ inline std::atomic<quint64>& receiveAudioEpochCounter ()
   return counter;
 }
 
+// IC8TEM-Claude (11/12, voce 180 = T1 #14, piano T1 secondo giro): il produttore usa solo l'audio (d2) e il
+// numero di campioni (params.kin). Prima teneva un dec_data_t intero: ss e savg (5,0 MB) prenotati per niente,
+// per ogni sorgente (scheda audio e TCI). Stessi nomi dei campi, cosi' Detector e TCITransceiver non cambiano.
+struct ReceiveAudioStaging
+{
+  short int d2[NTMAX*RX_SAMPLE_RATE];
+  struct { int kin; } params;
+};
+
 // Producer methods are called under dec_data_mutex. Each receive backend owns
 // independent staging storage; queued blocks retain source freshness state.
 class ReceiveAudioProducer
 {
 public:
   ReceiveAudioProducer ()
-    : data_ {nbm::lazy_zero_new<dec_data_t> ()}
+    : data_ {nbm::lazy_zero_new<ReceiveAudioStaging> ()}
     , source_ {std::make_shared<ReceiveAudioSourceState> ()}
   {
   }
 
-  dec_data_t& data () { return *data_; }
+  ReceiveAudioStaging& data () { return *data_; }
   int frames () const { return source_->frames; }
   int capturedEnd () const { return capturedEnd_; }
 
@@ -97,7 +106,7 @@ public:
   }
 
 private:
-  std::unique_ptr<dec_data_t, nbm::LazyDelete<dec_data_t>> data_;
+  std::unique_ptr<ReceiveAudioStaging, nbm::LazyDelete<ReceiveAudioStaging>> data_;
   std::shared_ptr<ReceiveAudioSourceState> source_;
   int capturedEnd_ = 0;
   int dirtyEnd_ = 0;     // fin dove d2 puo' contenere audio vecchio

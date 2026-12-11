@@ -86,6 +86,8 @@ DecoderQ65::DecoderQ65(QString p)
 }
 DecoderQ65::~DecoderQ65()
 {//qDebug()<<"DELETE";
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9): il generatore creato nel costruttore (prima restava in memoria)
+    delete TGenQ65;
 }
 #include <QFile>
 void DecoderQ65::ReadList()

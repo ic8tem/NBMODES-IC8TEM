@@ -183,7 +183,10 @@ private:
   qint32  m_timestamp;
 
   QPixmap m_DialOverlayPixmap;
-  QPixmap m_HoverOverlayPixmap;
+  // IC8TEM-Claude (11/12, voce 180 = T1 #15): al posto di m_HoverOverlayPixmap (strato trasparente grande quanto il
+  // plotter con due linee bianche, fuso a ogni ridisegno col mouse sopra) bastano la distanza e il fondo delle linee
+  int m_hoverWidthPx {-1};      // -1 = niente linee (barre spente o non ancora calcolate)
+  int m_hoverBottomPx {0};
   QPixmap m_WaterfallPixmap;
   bool m_nbmMaskOn {false};          // voce 185
   nbm::CarrierMask m_nbmMask;

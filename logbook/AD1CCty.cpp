@@ -7,6 +7,8 @@
 #include <bitset>
 #include <cmath>
 #include <optional>
+#include <utility>
+#include <vector>
 #include <boost/multi_index_container.hpp>
 #include <boost/multi_index/hashed_index.hpp>
 #include <boost/multi_index/ordered_index.hpp>
@@ -176,8 +178,14 @@ QString gridState [maxPrefix] [maxIndex];   //NJ0A
 // NBMODES-IC8TEM (30/11): stati USA dal file state_data.bin di JTDX (team JTDX, GPLv3): 92058 locatori
 // a 6 caratteri con lo stato esatto e 696 quadrati a 4 caratteri, anche con piu' stati («KS-MO»).
 // Formato: qCompress di un QHash<QString,QString> (QDataStream). In memoria: codice del locatore ->
-// indice dello stato, circa 2 MB.
-QHash<quint32, quint8> jtdxStateByGrid;
+// indice dello stato.
+// IC8TEM-Claude (11/12, voce 180 = T1 #13, piano T1 secondo giro): era un QHash<quint32, quint8> (un nodo da
+// ~24 byte + intestazione del malloc per ognuna delle 92.754 voci, ~4,5 MB) e all'avvio si leggeva prima tutto
+// in un QHash<QString, QString> (12-16 MB per un attimo). Ora due vettori ordinati (codici e indici, 5 byte a
+// voce, ~0,45 MB) e le coppie si leggono una alla volta dal QDataStream (stesso formato di Qt 5 per QHash:
+// quint32 numero di voci, poi chiave e valore).
+std::vector<quint32> jtdxStateCodes;   // ordinati
+std::vector<quint8> jtdxStateIdx;      // indice in jtdxStateNames, stesso posto di jtdxStateCodes
 QStringList jtdxStateNames;
 namespace
 {
@@ -190,6 +198,13 @@ namespace
     c = c * 100 + (u[2].unicode () - '0') * 10 + (u[3].unicode () - '0');
     if (u.size () >= 6) c = (c * 24 + (u[4].unicode () - 'A')) * 24 + (u[5].unicode () - 'A') + 1u * 32400 * 1000;
     return c + 1;
+  }
+
+  // IC8TEM-Claude (11/12, voce 180 = T1 #13): ricerca nei vettori ordinati, -1 se il locatore non c'e'
+  int jtdxStateFind (quint32 code)
+  {
+    auto const it = std::lower_bound (jtdxStateCodes.cbegin (), jtdxStateCodes.cend (), code);
+    return it != jtdxStateCodes.cend () && *it == code ? jtdxStateIdx[std::size_t (it - jtdxStateCodes.cbegin ())] : -1;
   }
 }
 int gridNumPrefix;          //NJ0A
@@ -825,20 +840,36 @@ AD1CCty::AD1CCty (Configuration const * configuration)
     auto const sdPath = writable_override_or_installed_file_path (configuration->writeable_data_dir (),
                                                                   configuration->data_dir (), "state_data.bin");
     QFile sd {sdPath};
-    if (jtdxStateByGrid.isEmpty () && sd.open (QFile::ReadOnly))
+    if (jtdxStateCodes.empty () && sd.open (QFile::ReadOnly))
       {
         auto const raw = qUncompress (sd.readAll ());
         QDataStream ds {raw};
-        QHash<QString, QString> h;
-        ds >> h;
-        for (auto it = h.cbegin (); it != h.cend (); ++it)
+        quint32 n = 0;
+        ds >> n;
+        std::vector<std::pair<quint32, quint8>> pairs;
+        pairs.reserve (qMin (n, quint32 (200000)));
+        bool ok = ds.status () == QDataStream::Ok;
+        for (quint32 i = 0; ok && i < n; ++i)
           {
-            if (it.key ().size () != 4 && it.key ().size () != 6) continue;
-            int idx = jtdxStateNames.indexOf (it.value ());
-            if (idx < 0) {idx = jtdxStateNames.size (); jtdxStateNames << it.value ();}
-            if (idx < 255) jtdxStateByGrid.insert (jtdxGridCode (it.key ()), quint8 (idx));
+            QString key, value;
+            ds >> key >> value;
+            // come operator>> di Qt per QHash: a lettura sbagliata l'elenco si butta tutto
+            if (ds.status () != QDataStream::Ok) {ok = false; break;}
+            if (key.size () != 4 && key.size () != 6) continue;
+            int idx = jtdxStateNames.indexOf (value);
+            if (idx < 0) {idx = jtdxStateNames.size (); jtdxStateNames << value;}
+            if (idx < 255) pairs.emplace_back (jtdxGridCode (key), quint8 (idx));
           }
-        LOG_INFO ("Stati USA da state_data.bin (JTDX): " << jtdxStateByGrid.size () << " locatori, " << jtdxStateNames.size () << " stati o gruppi");
+        if (!ok) {pairs.clear (); jtdxStateNames.clear ();}
+        // a parita' di codice (stesso locatore in maiuscolo e minuscolo) vale l'ultima voce letta, come insert ()
+        std::stable_sort (pairs.begin (), pairs.end (), [] (auto const& a, auto const& b) {return a.first < b.first;});
+        std::size_t kept = 0;
+        for (std::size_t i = 0; i < pairs.size (); ++i)
+          if (kept && pairs[kept - 1].first == pairs[i].first) pairs[kept - 1] = pairs[i]; else pairs[kept++] = pairs[i];
+        jtdxStateCodes.reserve (kept);
+        jtdxStateIdx.reserve (kept);
+        for (std::size_t i = 0; i < kept; ++i) {jtdxStateCodes.push_back (pairs[i].first); jtdxStateIdx.push_back (pairs[i].second);}
+        LOG_INFO ("Stati USA da state_data.bin (JTDX): " << jtdxStateCodes.size () << " locatori, " << jtdxStateNames.size () << " stati o gruppi");
       }
   }
 
@@ -978,16 +1009,16 @@ auto AD1CCty::version () const -> QString
 // NJ0A
 auto AD1CCty::findState ( QString const& grid) const -> QString
 {
-  if (!jtdxStateByGrid.isEmpty () && grid.size () >= 4)
+  if (!jtdxStateCodes.empty () && grid.size () >= 4)
     {
       // prima il locatore a 6 caratteri (stato esatto), poi il quadrato a 4 (anche «KS-MO»)
       if (grid.size () >= 6)
         {
-          auto const it = jtdxStateByGrid.constFind (jtdxGridCode (grid.left (6)));
-          if (it != jtdxStateByGrid.cend ()) return jtdxStateNames.value (it.value ());
+          int const i6 = jtdxStateFind (jtdxGridCode (grid.left (6)));
+          if (i6 >= 0) return jtdxStateNames.value (i6);
         }
-      auto const it = jtdxStateByGrid.constFind (jtdxGridCode (grid.left (4)));
-      if (it != jtdxStateByGrid.cend ()) return jtdxStateNames.value (it.value ());
+      int const i4 = jtdxStateFind (jtdxGridCode (grid.left (4)));
+      if (i4 >= 0) return jtdxStateNames.value (i4);
     }
 
 

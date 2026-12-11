@@ -343,7 +343,24 @@ namespace
   // dates to that one.
   void insert_worked (worked_before_database_type& worked, worked_entry const& entry)
   {
-    auto const result = worked.insert (entry);
+    // IC8TEM-Claude (11/12, voce 180 = T1 #10, solo la parte sicura del punto): banda e modo arrivano dall'ADIF come
+    // stringhe nuove per ogni QSO (~50 byte di memoria ciascuna anche per «20m» o «FT8»). Una copia condivisa per
+    // valore (QString e' a condivisione implicita, il contatore e' atomico): stessi confronti e stessi indici, meno
+    // memoria. Un insieme solo, con un mutex: il caricamento gira in un thread a parte, i QSO nuovi nel thread
+    // della GUI (niente thread_local: con MinGW/winpthreads i distruttori a fine thread sono delicati). Poche decine
+    // di voci.
+    static QMutex shared_mutex;
+    static QSet<QString> shared_texts;
+    auto const share = [] (QString const& s) {
+      QMutexLocker lock {&shared_mutex};
+      auto it = shared_texts.constFind (s);
+      if (it == shared_texts.cend ()) it = shared_texts.insert (s);
+      return *it;
+    };
+    worked_entry shared_entry {entry};
+    shared_entry.band_ = share (entry.band_);
+    shared_entry.mode_ = share (entry.mode_);
+    auto const result = worked.insert (std::move (shared_entry));   // revisione: una copia in meno per QSO
     if (!result.second)
       {
         for (auto const& date : entry.dates_) result.first->add_date (date);

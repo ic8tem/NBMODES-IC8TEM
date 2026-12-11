@@ -62,7 +62,10 @@ DecoderFt2::DecoderFt2(int id)
     //////////end AP7//////////////////
 }
 DecoderFt2::~DecoderFt2()
-{}
+{
+    // IC8TEM-Claude (11/12, voce 180 = T1 #9): il generatore creato nel costruttore (prima restava in memoria)
+    delete TGenFt2;
+}
 static bool s_use_avg = false;//100% ok, by default in Main -> is ON=true In Dcoder need to be =false
 void DecoderFt2::AvgDecodeChanged(bool f)
 {

@@ -3704,7 +3704,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                             .arg (ntp->server ()).arg (ntp->offsetSeconds (), 0, 'f', 3)
                                          : tr ("NTP server %1: %2").arg (ntp->server (), ntp->error ().isEmpty () ? tr ("waiting") : ntp->error ()));
       });
-    clockTick->start (250);
+    // IC8TEM-Claude (11/12, voce 180 = T1 #19): l'etichetta mostra solo lo scarto NTP (misurato ogni 10 minuti) e la
+    // correzione: un controllo al secondo basta, prima erano 4 risvegli al secondo della GUI
+    clockTick->start (1000);
     ntp->start (10 * 60 * 1000);
     ui->verticalLayout_6->addWidget (legend);
     mk.legendNormal = legend;
