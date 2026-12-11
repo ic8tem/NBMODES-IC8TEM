@@ -95,6 +95,9 @@ public:
   // quanti elementi diversi (locatori, DXCC...) per banda: FT8, FT4, altri, tutti; chiave "" = tutte le bande
   QMap<QString, QVector<int>> distinct_counts (CountKind, bool confirmed_only) const;
   bool has_confirmations () const;   // almeno un QSO confermato su LoTW nel log o nel rapporto LoTW
+  // IC8TEM-Claude (10/12, voce 201): nomi DXCC (cty.dat, in maiuscolo) con almeno un QSO confermato su LoTW,
+  // su una banda qualsiasi; una scansione sola del log (il chiamante la tiene finche' il log non si ricarica)
+  QSet<QString> confirmed_dxcc () const;
 
   Q_SIGNAL void finished_loading (int worked_before_record_count, QString const, QString const& error) const;
   Q_SIGNAL void loading_started () const;

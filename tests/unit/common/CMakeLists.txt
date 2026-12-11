@@ -1205,3 +1205,20 @@ target_include_directories (test_nbm_q65_eme PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_q65_eme Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_q65_eme COMMAND test_nbm_q65_eme)
 set_tests_properties (test_nbm_q65_eme PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): DXCC non confermati su LoTW (coda MA e Caccia)
+add_executable (test_nbm_lotw_unconfirmed test_nbm_lotw_unconfirmed.cpp
+  ${CMAKE_SOURCE_DIR}/Radio.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.hpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmMultiAnswer.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMultiAnswer.hpp)
+target_include_directories (test_nbm_lotw_unconfirmed PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets ${CMAKE_BINARY_DIR})
+target_compile_definitions (test_nbm_lotw_unconfirmed PRIVATE _USE_MATH_DEFINES UDP_STATIC_DEFINE)
+target_link_libraries (test_nbm_lotw_unconfirmed Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_lotw_unconfirmed COMMAND test_nbm_lotw_unconfirmed)
+set_tests_properties (test_nbm_lotw_unconfirmed PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (10/12, voce 202, idea di sq5wbw/BANDHOPPER): ascolto a rotazione delle bande, solo RX
+add_executable (test_nbm_rxhop test_nbm_rxhop.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmRxHop.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmRxHop.hpp)
+target_include_directories (test_nbm_rxhop PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_rxhop Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_rxhop COMMAND test_nbm_rxhop)
+set_tests_properties (test_nbm_rxhop PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

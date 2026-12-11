@@ -200,6 +200,16 @@ Con un tema NBMODES (*Vista › Tema*) la finestra prende lo stile del resto del
 
 NBMODES offre un **server rigctld** (127.0.0.1:4532) e un **server TCI** (ws://127.0.0.1:41001) per gli altri programmi: **Strumenti › Server per altri programmi**. È meglio di un ripartitore di porte: se NBMODES vede risposte destinate a un altro programma sulla sua porta CAT, te lo segnala nella scheda Stato («CAT: risposte mancanti»).
 
+### Yaesu FTX-1: MAIN e SUB con due NBMODES
+
+Con lo Yaesu FTX-1 si possono seguire due bande insieme (ricevitore MAIN e SUB) con **due NBMODES**, uno per ricevitore. Serve il proxy **ftx1_rigwrap** di Takeshi Mishima, JK1VUZ (github.com/takeshi-mishima/ftx1_rigwrap): non fa parte di NBMODES, va scaricato e avviato a parte seguendo le sue istruzioni.
+
+- Il proxy parla con la radio attraverso `rigctld` di Hamlib (modello 1051, porta COM «Enhanced», di solito sulla porta 4534) e offre due porte: una per MAIN (di solito 4535) e una per SUB (di solito 4536). Controlla i numeri nella guida del proxy.
+- Avvia due istanze con nomi diversi: `nbmodes --rig-name=MAIN` e `nbmodes --rig-name=SUB` (ognuna ha impostazioni, log e cartelle sue).
+- In ciascuna, **Impostazioni › Radio**: radio **Hamlib NET rigctl**, server `127.0.0.1:4535` (MAIN) oppure `127.0.0.1:4536` (SUB); PTT **CAT**; modo **Data/Pkt**; Split **Nessuno** o **Simula** (mai «Rig»).
+- Trasmette solo l'istanza della banda operativa della radio; l'altra resta in ascolto. Non accendere Abilita TX in tutte e due.
+- Audio: ogni istanza usa il suo canale; il proxy porta lo strumento `ftx1_audio_swap` e la guida spiega come dividere i canali con Equalizer APO.
+
 ## Audio
 
 Come in WSJT-X. In più, nella scheda Stato una spia indica il livello di ingresso e la mancanza di audio. I volumi **Vol RX** e **Vol TX** sono nella fila dei pulsanti grandi; il valore in dB si può scrivere a mano.

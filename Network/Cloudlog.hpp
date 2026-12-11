@@ -132,6 +132,9 @@ public:
   };
 
   void logQso (QByteArray ADIF);
+  // IC8TEM-Claude (10/12, voce 203): false = nessuna finestra d'errore dopo un invio non riuscito (NBMODES lo
+  // scrive nella barra di stato e mette il QSO in coda, NbmWavelogQueue)
+  void setUploadWarningsShown (bool shown);
   void updateRadio (RadioState const& state);
   Q_SLOT void checkConnection (ConnectionCheckRequest const& request);
 

@@ -30,6 +30,7 @@
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
+#include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmLogBatchUpload.hpp"
@@ -14954,6 +14955,7 @@ void MainWindow::nbmHuntQsoLogged ()
 void MainWindow::nbmHuntComplete ()
 {
   if (!m_nbmHuntOn) return;
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return;   // voce 202: solo ascolto, la Caccia non sceglie e non chiama
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   // IC8TEM-Claude (4/12, log IK0NHT): nel log di 3 sessioni la Caccia non ha mai scritto il motivo per cui non agiva.
   // Ogni uscita anticipata ora lascia una riga, al massimo una ogni 5 minuti per motivo (e per nominativo).
@@ -15080,6 +15082,7 @@ void MainWindow::nbmHuntComplete ()
   // scelta del prossimo
   DecodedText const * best = nullptr;
   int bestScore = -1;
+  int bestPath = 0;   // voce 200: tratta del migliore, per lo spareggio
   QString bestReason;
   bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
@@ -15128,10 +15131,21 @@ void MainWindow::nbmHuntComplete ()
             d.deCallAndGrid (dc, dg);
             auto const grid = facts.grid.isEmpty () ? dg : facts.grid;
             c.km = nbm::gridDistanceKm (m_config.my_grid (), grid);
+            // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): spareggio della tratta aperta adesso
+            if (m_nbmHunt.pathTieBreak) c.path = nbmPathScoreNow (grid);
           }
+          // IC8TEM-Claude (10/12, voce 201): conferme LoTW lette dal log (vuoto = nessuna conferma, filtro spento)
+          if (m_nbmHunt.lotwUnconfirmed)
+            {
+              c.lotwKnown = !nbmLotwConfirmedDxcc ().isEmpty ();
+              c.dxccUnconfirmed = nbmDxccUnconfirmed (facts);
+            }
           QString reason;
           int const sc = nbm::huntScore (m_nbmHunt, c, &reason);
-          if (sc > bestScore) {bestScore = sc; best = &d; bestReason = reason;}
+          if (sc > bestScore || (sc >= 0 && nbm::ma::pathBreaksTie (sc, c.path, bestScore, bestPath)))
+            {
+              bestScore = sc; bestPath = c.path; best = &d; bestReason = reason;
+            }
         }
     }
   if (best && bestScore >= 0)
@@ -15144,7 +15158,8 @@ void MainWindow::nbmHuntComplete ()
       m_nbmHuntCq = 0;
       m_nbmHuntLastCq = false;
       m_nbmHuntReason = bestReason;
-      LOG_INFO ("CACCIA chiamo " << call.toStdString () << " (" << bestReason.toStdString () << ", " << best->snr () << " dB)");
+      LOG_INFO ("CACCIA chiamo " << call.toStdString () << " (" << bestReason.toStdString () << ", " << best->snr () << " dB"
+                << (m_nbmHunt.pathTieBreak ? ", tratta " + std::to_string (bestPath) : std::string {}) << ")");
       {
         QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
         processSyntheticMessage (*best, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);

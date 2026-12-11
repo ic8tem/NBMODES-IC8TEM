@@ -26,11 +26,13 @@ namespace nbm
     newDxcc = s->value ("NewDxcc", newDxcc).toBool ();
     newGridBand = s->value ("NewGridBand", newGridBand).toBool ();
     lotwOnly = s->value ("LotwOnly", lotwOnly).toBool ();
+    lotwUnconfirmed = s->value ("LotwUnconfirmed", lotwUnconfirmed).toBool ();
     pskFirst = s->value ("PskFirst", pskFirst).toBool ();
     minSnr = s->value ("MinSnr", minSnr).toInt ();
     continents = s->value ("Continents", continents).toString ();
     if (continents == "AF AS NA SA OC AN") continents = "!MY";   // «fuori Europa» diventa «fuori dal mio continente»
     farthest = s->value ("Farthest", farthest).toBool ();
+    pathTieBreak = s->value ("PathTieBreak", pathTieBreak).toBool ();
     answerCallers = s->value ("AnswerCallers", answerCallers).toBool ();
     answerAllCallers = s->value ("AnswerAllCallers", answerAllCallers).toBool ();
     autoCq = s->value ("AutoCq", autoCq).toBool ();
@@ -55,10 +57,12 @@ namespace nbm
     s->setValue ("NewDxcc", newDxcc);
     s->setValue ("NewGridBand", newGridBand);
     s->setValue ("LotwOnly", lotwOnly);
+    s->setValue ("LotwUnconfirmed", lotwUnconfirmed);
     s->setValue ("PskFirst", pskFirst);
     s->setValue ("MinSnr", minSnr);
     s->setValue ("Continents", continents);
     s->setValue ("Farthest", farthest);
+    s->setValue ("PathTieBreak", pathTieBreak);
     s->setValue ("AnswerCallers", answerCallers);
     s->setValue ("AnswerAllCallers", answerAllCallers);
     s->setValue ("AutoCq", autoCq);
@@ -121,6 +125,11 @@ namespace nbm
       }
     if (c.snr < s.minSnr) return -1;
     if (s.lotwOnly && !c.lotw) return -1;
+    // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot, GPL-3, codice riscritto): «solo DXCC non
+    // confermati su LoTW». Le conferme sono quelle del log (ADIF o rapporto LoTW): se il log non ne ha nessuna il
+    // filtro non vale (non si sa niente). Chi mi chiama dopo il mio CQ e' gestito sopra e non e' filtrato.
+    bool const unconfirmedOnly = s.lotwUnconfirmed && c.lotwKnown;
+    if (unconfirmedOnly && !c.dxccUnconfirmed) return -1;
     if (s.continents == QLatin1String ("!MY"))
       {
         if (!s.myContinent.isEmpty () && c.continent == s.myContinent) return -1;
@@ -232,11 +241,15 @@ namespace nbm
     check (tr ("New DXCC"), &s_->newDxcc);
     check (tr ("New grid / new band"), &s_->newGridBand);
     check (tr ("Farthest first (distance from my locator)"), &s_->farthest);
+    // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): solo spareggio fra due candidati con lo stesso punteggio
+    check (tr ("Same score: first the path most open now (UTC time, band, distance, day/night at both ends)"), &s_->pathTieBreak);
     check (tr ("Answer who calls me (replies to my CQ come first)"), &s_->answerCallers);
     // voce 133: anche i gia' a log (stessa voce nel menu: Accessori › FT8/FT4 e ☰)
     check (tr ("When I call CQ, answer everyone (also already in the log, on this or other bands)"), &s_->answerAllCallers)
       ->setObjectName (QStringLiteral ("nbmHuntAnswerAll"));
     check (tr ("LoTW users only"), &s_->lotwOnly);
+    // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): conferme lette dal log, nessuna credenziale nuova
+    check (tr ("Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)"), &s_->lotwUnconfirmed);
     check (tr ("Stations hearing me first (PSKReporter) 📶"), &s_->pskFirst);
     {
       auto * row = new QHBoxLayout;

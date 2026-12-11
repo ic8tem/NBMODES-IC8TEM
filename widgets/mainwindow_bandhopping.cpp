@@ -95,6 +95,7 @@ void MainWindow::bandHoppingTimer()
 void MainWindow::bandHopping(bool user_requested)
 {
   if (!ui->pbBandHopping->isChecked()) return;
+  if (m_nbmRxHopOn) return;   // IC8TEM-Claude (10/12, voce 202): cambia banda l'ascolto a rotazione
   bool const schedule_blocked = ui->autoButton->isChecked() || ui->tuneButton->isChecked ();
 
   static int startIndex = 0;
@@ -259,6 +260,7 @@ void MainWindow::nbmBandScheduleTick ()
                                  m_transmitting || m_auto || ui->autoButton->isChecked () || ui->tuneButton->isChecked (),
                                  m_QSOProgress, ui->dxCallEntry->text ());
   if (!m_nbmBandSched.on || m_mode != "FT8") return;
+  if (m_nbmRxHopOn) return;   // IC8TEM-Claude (10/12, voce 202): cambia banda l'ascolto a rotazione
 
   // IC8TEM-Claude (4/12, JTDX-2): il minuteTimer gira libero e può scattare fino a ~1 s prima
   // del minuto; se sono in anticipo aspetto il confine (WaitBoundary), così leggo l'ora nuova

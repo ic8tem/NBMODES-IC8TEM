@@ -113,6 +113,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "QsoProgress.hpp"
 #include "widgets/NbmMultiAnswer.hpp"
 #include "widgets/NbmBandSchedule.hpp"
+#include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
@@ -148,6 +149,7 @@ namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUploa
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
+namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace Ui {
 class MainWindow;
@@ -1399,6 +1401,7 @@ private:
     bool rFirst {false};
     bool tx1 {false};  // 6/12 (IC8TEM): messo in coda dal clic dell'operatore e non mi chiamava: si parte dal Tx1
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
+    int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1433,6 +1436,13 @@ private:
   void nbmMaSet (bool on);
   void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda
   void nbmMaServeInPeriod (QString const& linePeriod, QString const& call);   // 6/12: entro 3 s, coda vuota
+  int nbmPathScoreNow (QString const& hisGrid) const;   // 10/12 (voce 200): tratta aperta adesso, 0-100
+  // 10/12 (voce 201): DXCC confermati su LoTW nel log (maiuscolo), letti alla prima richiesta e tenuti finche'
+  // il log non si ricarica; vuoto = il log non ha conferme (il filtro allora non vale)
+  QSet<QString> const& nbmLotwConfirmedDxcc ();
+  bool nbmDxccUnconfirmed (DecodeClassification const& facts);
+  QSet<QString> m_nbmLotwConfirmed;
+  bool m_nbmLotwConfirmedValid {false};
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
   void nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
@@ -1514,6 +1524,20 @@ private:
   int m_nbmBandSchedWarnHour {-1};     // ora UTC per cui ho già scritto «rinviato» nel log
   qint64 m_nbmBandSchedBusyMs {0};     // ultima volta (ms UTC) che ho visto TX abilitato o in corso
   QString m_nbmBandSchedLastQso;        // stato QSO + nominativo DX visti al minuto precedente
+  // IC8TEM-Claude (10/12, voce 202, idea di sq5wbw/BANDHOPPER): ascolto a rotazione delle bande, SOLO RX
+  // (mainwindow_rxhop.cpp). Acceso = TX bloccata. Non si salva: a ogni avvio parte spento.
+  void nbmRxHopSetup ();
+  void nbmRxHopSet (bool on);
+  void nbmRxHopApplyLock ();
+  void nbmRxHopComplete ();
+  nbm::rxhop::Settings m_nbmRxHop;
+  bool m_nbmRxHopOn {false};
+  int m_nbmRxHopPeriods {0};           // periodi ascoltati sulla banda attuale
+  int m_nbmRxHopPart {-1};             // parte del giorno vista l'ultima volta (solar::DayPart), -1 = nessuna
+  QStringList m_nbmRxHopSkipped;       // bande rifiutate dalla radio o senza frequenza in questa sessione
+  QAction * m_nbmRxHopAct {nullptr};
+  QList<QPair<bool, QString>> m_nbmRxHopSaved;   // Abilita TX, Tune, CQ: abilitato e suggerimento prima del blocco
+  QLabel * m_nbmRxHopLabel {nullptr};  // scritta «TX bloccata» nella barra di stato, creata al primo uso
   QPointer<QListWidget> m_nbmMaList;
   // slot simultanei (come il Fox): uno stato di QSO per slot, un'onda sola con tutti i messaggi
   struct NbmMaSlot
@@ -1714,6 +1738,7 @@ private:
   nbm::TropoAlert * m_nbmTropo {nullptr};
   QPointer<nbm::Rotator> m_nbmRotator;
   QPointer<nbm::LogUpload> m_nbmLogUpload;
+  QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};
   QPointer<QDialog> m_nbmClusterWin;

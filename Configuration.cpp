@@ -454,6 +454,10 @@ namespace
         )
       )", QRegularExpression::CaseInsensitiveOption | QRegularExpression::ExtendedPatternSyntaxOption};
 
+  // IC8TEM-Claude (10/12, voce 203): portachiavi del sistema, impostato da main.cpp (Configuration::set_secret_store)
+  Configuration::SecretLoad g_secret_load {nullptr};
+  Configuration::SecretStore g_secret_store {nullptr};
+
   // Magic numbers for file validation
   constexpr quint32 qrg_magic {0xadbccbdb};
   constexpr quint32 qrg_version {101}; // M.mm
@@ -1227,6 +1231,8 @@ private:
   QString hamlib_backed_up_;
   QString cloudLogApiUrl_;
   QString cloudLogApiKey_;
+  QString cloudLogApiKeyStored_;   // voce 203: ultima chiave scritta nel portachiavi
+  bool cloudLogApiKeyInKeychain_ {false};   // voce 203: vero solo se la chiave attuale e' davvero nel portachiavi
   QString cloudLogRadioName_;
   QDir voice_directory_;
   bool send_to_eqsl_;
@@ -1395,6 +1401,12 @@ private:
 
 
 // delegate to implementation class
+void Configuration::set_secret_store (SecretLoad load, SecretStore store)
+{
+  g_secret_load = load;
+  g_secret_store = store;
+}
+
 Configuration::Configuration (QNetworkAccessManager * network_manager, QDir const& temp_directory,
                               QSettings * settings, LogBook * logbook, QWidget * parent)
   : m_ {this, network_manager, temp_directory, settings, logbook, parent}
@@ -4826,7 +4838,33 @@ void Configuration::impl::read_settings ()
   bSpecialOp_ = settings_->value("SpecialOpActivity",false).toBool ();
   bCloudLog_ = settings_->value("CloudLog",false).toBool ();
   cloudLogApiUrl_ = settings_->value ("CloudLogApiUrl", QString {}).toString ();
-  cloudLogApiKey_ = settings_->value ("CloudLogApiKey", QString {}).toString ();
+  // IC8TEM-Claude (10/12, voce 203): la chiave API sta nel portachiavi del sistema; una chiave rimasta nel .ini
+  // (versioni prima della 203) si sposta nel portachiavi e si toglie dal .ini, se il portachiavi la accetta
+  {
+    auto const iniKey = settings_->value ("CloudLogApiKey", QString {}).toString ();
+    if (g_secret_load)
+      {
+        // una chiave nel .ini e' sempre la piu' recente (con il portachiavi che funziona NBMODES non la scrive
+        // piu' li'): vince lei, cosi' non si perde quella di un'altra Configurazione o messa a mano
+        if (!iniKey.isEmpty ())
+          {
+            cloudLogApiKey_ = iniKey;
+            cloudLogApiKeyInKeychain_ = g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), iniKey);
+            if (cloudLogApiKeyInKeychain_) settings_->remove ("CloudLogApiKey");
+          }
+        else
+          {
+            cloudLogApiKey_ = g_secret_load (QStringLiteral ("wavelog-api-key"));
+            cloudLogApiKeyInKeychain_ = true;
+          }
+        cloudLogApiKeyStored_ = cloudLogApiKey_;
+      }
+    else
+      {
+        cloudLogApiKey_ = iniKey;
+        cloudLogApiKeyInKeychain_ = false;
+      }
+  }
   cloudLogStationID_ = settings_->value("CloudLogStationID",1).toInt ();
   cloudLogRadioEnabled_ = settings_->value ("CloudLogRadioEnabled", false).toBool ();
   cloudLogRadioName_ = settings_->value ("CloudLogRadioName", QStringLiteral ("NBMODES-IC8TEM")).toString ();
@@ -5154,7 +5192,23 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("SpecialOpActivity", bSpecialOp_);
   settings_->setValue ("CloudLog", bCloudLog_);
   settings_->setValue ("CloudLogApiUrl", cloudLogApiUrl_);
-  settings_->setValue ("CloudLogApiKey", cloudLogApiKey_);
+  // IC8TEM-Claude (10/12, voce 203): nel portachiavi (solo se cambiata: su Linux e macOS ogni scrittura apre un
+  // processo), mai nel .ini. Portachiavi assente o che rifiuta: nel .ini come prima, per non perdere la chiave
+  if (g_secret_store && cloudLogApiKeyInKeychain_ && cloudLogApiKey_ == cloudLogApiKeyStored_)
+    {
+      // gia' nel portachiavi: nulla da scrivere
+    }
+  else if (g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), cloudLogApiKey_))
+    {
+      cloudLogApiKeyStored_ = cloudLogApiKey_;
+      cloudLogApiKeyInKeychain_ = true;
+      settings_->remove ("CloudLogApiKey");
+    }
+  else
+    {
+      cloudLogApiKeyInKeychain_ = false;
+      settings_->setValue ("CloudLogApiKey", cloudLogApiKey_);
+    }
   settings_->setValue ("CloudLogStationID", cloudLogStationID_);
   settings_->setValue ("CloudLogRadioEnabled", cloudLogRadioEnabled_);
   settings_->setValue ("CloudLogRadioName", cloudLogRadioName_);

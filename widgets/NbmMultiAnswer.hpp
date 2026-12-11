@@ -23,6 +23,8 @@ namespace nbm
     bool unlock {false};           // sblocco degli slot TX (MSHV-IC8TEM)
     bool followAnswer {true};      // W2: l'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)
     bool cqFreeSlot {false};       // IC8TEM-Claude (5/12): CQ in uno slot libero mentre gli altri fanno QSO (come MSHV)
+    bool pathTieBreak {true};      // IC8TEM-Claude (10/12, voce 200): a pari punteggio prima la tratta piu' aperta
+    bool lotwUnconfirmed {false};  // IC8TEM-Claude (10/12, voce 201): avanti in coda i DXCC non confermati su LoTW
 
     void load (QSettings *);
     void save (QSettings *) const;

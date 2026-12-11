@@ -270,6 +270,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
   widgets/NbmLogUpload.cpp
+  widgets/NbmWavelogQueue.cpp
   widgets/NbmLogWindow.cpp
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmWhoHearsMe.cpp
@@ -287,6 +288,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
   widgets/NbmBandSchedule.cpp
+  widgets/NbmRxHop.cpp
   widgets/NbmCollaudo.cpp
   widgets/NbmSupportBundle.cpp
   widgets/NbmAirCheckupWindow.cpp
@@ -320,6 +322,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp
+  widgets/mainwindow_rxhop.cpp
   widgets/mainwindow_slots.cpp
   widgets/RoundRobinSelection.cpp
   main.cpp

@@ -41,6 +41,7 @@ void MainWindow::nbmWantedCollect (DecodedText const& d)
 
 void MainWindow::nbmWantedComplete ()
 {
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return;   // voce 202: solo ascolto
   auto & st = m_nbmWanted;
   bool const enabled = m_settings->value ("NBM/WantedAutoCall", false).toBool ();
   if (st.target.isEmpty () && (!enabled || nbm::wantedList ().entries.isEmpty () || !m_auto)) return;

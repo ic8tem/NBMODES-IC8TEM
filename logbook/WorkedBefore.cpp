@@ -2124,3 +2124,12 @@ bool WorkedBefore::has_confirmations () const
   for (auto const& e : m_->worked_) if (e.confirmed_) return true;
   return false;
 }
+
+QSet<QString> WorkedBefore::confirmed_dxcc () const
+{
+  QSet<QString> out;
+  for (auto const& e : m_->worked_)
+    if (e.confirmed_ && !e.dxcc_country_.isEmpty () && e.dxcc_country_ != QLatin1String ("--"))
+      out.insert (e.dxcc_country_.toUpper ());
+  return out;
+}
