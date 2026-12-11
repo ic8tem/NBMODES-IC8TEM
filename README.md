@@ -4,9 +4,9 @@
 
 NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamatore (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR e altri), a cura di **Costantino Cerrotta • IC8TEM**.
 
-> **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore e ai collaboratori del repository; l'aggiornamento silenzioso le offre solo a chi ha salvato un token GitHub (Aiuto › Aggiornamenti automatici).
+> **Versione 1.9.0 (11/12/2026): prima release ufficiale.** Si scarica dalla pagina [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases): Windows 64 bit (anche Windows 7 SP1), Windows 32 bit, macOS (Apple Silicon e Intel) e Linux (deb e AppImage). I pacchetti diversi da Windows 64 bit sono i primi e vanno ancora provati.
 >
-> **Avanzamento al 30/11/2026: circa 65%** delle funzioni richieste (collaudo 1.0.0-rc4m). Dettaglio per area e funzioni mancanti in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md#avanzamento-al-3011-sera-stima-della-compilazione-delle-funzioni-rc4m).
+> **Q65 e JT65** ci sono ma sono spenti di serie, perché non ancora collaudati in aria: si sbloccano dopo un avviso. Chi vuole collaborare può scrivere a ic8tem@gmail.com o sostenere il progetto su [Ko-fi](https://ko-fi.com/ic8tem).
 
 ## Versione modificata di WSJT-X
 
@@ -83,9 +83,9 @@ ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.c
 
 NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR and more), by **Costantino Cerrotta • IC8TEM**.
 
-> **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and the repository collaborators, offered by the silent updater only to those who saved a GitHub token (Help › Automatic updates).
+> **Version 1.9.0 (11 Dec 2026): first official release.** Download it from the [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) page: Windows 64-bit (Windows 7 SP1 too), Windows 32-bit, macOS (Apple Silicon and Intel) and Linux (deb and AppImage). The packages other than Windows 64-bit are the first ones and still need testing.
 >
-> **Progress on 30 Nov 2026: about 65%** of the requested features (test build 1.0.0-rc4m); details per area in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) (Italian).
+> **Q65 and JT65** are included but off by default, because they are not yet tested on the air: they unlock after a warning. To help, write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
 
 ### A modified version of WSJT-X
 
