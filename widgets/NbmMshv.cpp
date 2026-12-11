@@ -26,6 +26,23 @@ namespace nbm
   {
     QString const kInstance {QStringLiteral ("NBMCOLLAUDO")};
 
+#ifdef Q_OS_WIN
+    // IC8TEM-Claude (11/12, CI Win32 della 1.9.0: «invalid user-defined conversion ... to 'WNDENUMPROC'»): a 32 bit
+    // WNDENUMPROC e' __stdcall e una lambda senza cattura si converte solo nella convenzione predefinita (cdecl);
+    // a 64 bit le due coincidono e non se ne accorgeva nessuno. Funzione libera con CALLBACK, valida per entrambi.
+    BOOL CALLBACK restoreIconicMshv (HWND w, LPARAM p)
+    {
+      DWORD owner = 0;
+      GetWindowThreadProcessId (w, &owner);
+      if (owner == DWORD (p) && IsWindowVisible (w) && GetWindow (w, GW_OWNER) == nullptr && IsIconic (w))
+        {
+          ShowWindow (w, SW_RESTORE);
+          LOG_INFO ("MSHV parallelo: finestra di MSHV ridotta a icona riportata sullo schermo");
+        }
+      return TRUE;
+    }
+#endif
+
     QString localAppData ()
     {
       auto v = QProcessEnvironment::systemEnvironment ().value (QStringLiteral ("LOCALAPPDATA"));
@@ -205,16 +222,7 @@ namespace nbm
       QTimer::singleShot (ms, this, [this] {
           if (!running ()) return;
           DWORD const pid = DWORD (proc_->processId ());
-          EnumWindows ([] (HWND w, LPARAM p) -> BOOL {
-              DWORD owner = 0;
-              GetWindowThreadProcessId (w, &owner);
-              if (owner == DWORD (p) && IsWindowVisible (w) && GetWindow (w, GW_OWNER) == nullptr && IsIconic (w))
-                {
-                  ShowWindow (w, SW_RESTORE);
-                  LOG_INFO ("MSHV parallelo: finestra di MSHV ridotta a icona riportata sullo schermo");
-                }
-              return TRUE;
-            }, LPARAM (pid));
+          EnumWindows (restoreIconicMshv, LPARAM (pid));
         });
 #endif
     LOG_INFO ("MSHV parallelo: avviato " << copyExe.toStdString () << " (copia di " << exe.toStdString () << ", pid " << proc_->processId () << ")");
