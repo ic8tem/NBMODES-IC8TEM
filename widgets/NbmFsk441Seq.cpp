@@ -363,7 +363,7 @@ namespace nbm
     // ---- IC8TEM-Claude (11/12, voce 178): proposte FSK441 5, 7, 14, 17 (vedi NbmFsk441Seq.hpp) ----
     namespace
     {
-      QRegularExpression const kGrid {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
+      // unione 1.9.0: kGrid e' gia' definita in cima al file (voce 148), qui solo kKHz
       QRegularExpression const kKHz {QStringLiteral ("^[0-9]{3}$")};
     }
 
