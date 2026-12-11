@@ -44,6 +44,7 @@ namespace nbm
     bool rr73 {true};
     bool idleStop {true};
     int idleMinutes {10};
+    bool snrTrend {true};          // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX)
 
     void load (QSettings * s);
     void save (QSettings * s) const;
@@ -66,6 +67,7 @@ namespace nbm
     int km {-1};                   // distanza dal mio locatore, -1 se non nota
     int path {0};                  // 10/12 (voce 200): tratta aperta 0-100, solo spareggio (0 = spento)
     QString continent;
+    int trend {0};                 // voce 182: +1 SNR in salita, -1 in calo, 0 stabile o non noto
   };
 
   // posizione nella coda (0 = primo) o -1; punteggio per gli altri (piu' alto = prima); <0 = da scartare

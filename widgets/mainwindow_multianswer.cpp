@@ -195,6 +195,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
       e.score += nbm::ma::kLotwUnconfirmedBonus;
       e.tag = e.tag.isEmpty () ? tr ("not confirmed on LoTW") : e.tag + QStringLiteral (", ") + tr ("not confirmed on LoTW");
     }
+  e.trendAdj = nbmMaTrendAdj (sender);   // IC8TEM-Claude (10/12, voce 182)
   // ripete la chiamata: resta al suo posto e vale il messaggio nuovo (revisione 4/12; nbm::ma::queueRefresh)
   if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
     {
@@ -330,6 +331,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
       e.score += nbm::ma::kLotwUnconfirmedBonus;
       e.tag = e.tag.isEmpty () ? tr ("not confirmed on LoTW") : e.tag + QStringLiteral (", ") + tr ("not confirmed on LoTW");
     }
+  e.trendAdj = nbmMaTrendAdj (call);   // IC8TEM-Claude (10/12, voce 182)
   // gia' in coda: aggiorno i dati volatili e lo lascio al suo posto (come nbmMaCollect)
   if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
     {
@@ -595,6 +597,7 @@ bool MainWindow::nbmMaComplete ()
       return false;
     }
   // il prossimo della coda
+  nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   int const best = nbm::ma::pickBest (m_nbmMaQueue, [this] (NbmMaEntry const& q) {
       return !(q.call == m_hisCall && !m_nbmMaTarget.isEmpty ());
     });
@@ -874,6 +877,7 @@ bool MainWindow::nbmMaMultiStep ()
   auto const answerable = [this] (NbmMaEntry const& q) {
       return nbm::ma::answerable (q.first, ui->txFirstCheckBox->isChecked ());
     };
+  nbmMaTrendRefresh ();   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR aggiornato prima della scelta
   if (m_nbmMaSlots.isEmpty () && !m_nbmMaQueue.isEmpty ()
       && std::none_of (m_nbmMaQueue.cbegin (), m_nbmMaQueue.cend (), answerable))
     {

@@ -45,6 +45,7 @@ namespace nbm
     rr73 = s->value ("Rr73", rr73).toBool ();
     idleStop = s->value ("IdleStop", idleStop).toBool ();
     idleMinutes = s->value ("IdleMinutes", idleMinutes).toInt ();
+    snrTrend = s->value ("SnrTrend", snrTrend).toBool ();   // voce 182
     s->endGroup ();
   }
 
@@ -75,6 +76,7 @@ namespace nbm
     s->setValue ("Rr73", rr73);
     s->setValue ("IdleStop", idleStop);
     s->setValue ("IdleMinutes", idleMinutes);
+    s->setValue ("SnrTrend", snrTrend);   // voce 182
     s->endGroup ();
   }
 
@@ -115,7 +117,10 @@ namespace nbm
           }
       }
     // ordine fra pari: il piu' lontano (se scelto) oppure il piu' forte
-    int const order = s.farthest ? qBound (0, c.km, 20000) / 50 : qBound (-30, c.snr, 30);
+    // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX): piu' 3 dB a chi sale, meno 5 a chi cala
+    // (x10 con i km: 1500 e 2500 km); solo fra pari, la coda di priorita' e chi mi chiama restano davanti
+    int const trendAdj = !s.snrTrend ? 0 : c.trend > 0 ? (s.farthest ? 30 : 3) : c.trend < 0 ? (s.farthest ? -50 : -5) : 0;
+    int const order = (s.farthest ? qBound (0, c.km, 20000) / 50 : qBound (-30, c.snr, 30)) + trendAdj;
     if (c.callsMe)
       {
         // chi mi chiama dopo il mio CQ: subito dopo la coda, senza i filtri di continente e novita'
@@ -150,7 +155,9 @@ namespace nbm
     if (s.farthest && c.km >= 0 && reason && !reason->contains (QStringLiteral ("km"))) *reason += QStringLiteral (", %1 km").arg (c.km);
     if (s.pskFirst && c.heardMe) score += 450;
     score += order;
-    return score;
+    // IC8TEM-Claude (11/12, voce 182, revisione): il malus di chi cala non deve portare sotto 0 (<0 = da scartare):
+    // con «il piu' lontano» e niente di nuovo, 1200 km e SNR in calo davano -26 e la stazione spariva del tutto
+    return qMax (0, score);
   }
 
   namespace
@@ -251,6 +258,8 @@ namespace nbm
     // IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): conferme lette dal log, nessuna credenziale nuova
     check (tr ("Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)"), &s_->lotwUnconfirmed);
     check (tr ("Stations hearing me first (PSKReporter) 📶"), &s_->pskFirst);
+    // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX)
+    check (tr ("Small bonus to who is getting stronger, malus to who is fading (SNR trend)"), &s_->snrTrend);
     {
       auto * row = new QHBoxLayout;
       row->addWidget (new QLabel {tr ("Minimum SNR"), this});

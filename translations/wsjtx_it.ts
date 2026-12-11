@@ -30457,4 +30457,158 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>QSO scartato: %1</translation>
     </message>
 </context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ persi: quel CQ è stato sentito in %1, ora il modo è %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ persi: quel CQ è stato sentito in %1, ora la banda è %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX nel buco libero: non durante la trasmissione</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX nel buco libero: solo in FT8 e FT4 (non da Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX nel buco libero: ancora nessuna decodifica su questa banda</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX nel buco libero: nessun tratto libero di almeno %1 Hz, la TX resta a %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>TX %1 Hz: centro del tratto libero %2-%3 Hz (decodifiche degli ultimi %4 periodi)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX nel buco libero più largo</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Porta la frequenza TX al centro del tratto libero più largo fra 250 e 2950 Hz, guardando le decodifiche degli ultimi 4 periodi (FT8, FT4). Solo quando lo chiedi tu: mai da sola.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>TX nel buco libero più largo (Ctrl+Maiusc+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>TX nel buco libero più largo</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ persi…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Chi ha chiamato CQ e non è nel log su quella banda: nominativo, banda, ultimo SNR, quante volte sentito, da quanto tempo. Raccoglie solo mentre la finestra è aperta.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Nascondi le portanti fisse (maschera imparata)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Impara le frequenze audio con una portante fissa (resta anche cambiando la frequenza della radio) e le disegna al livello del rumore nella cascata. Solo il disegno: ai decoder arriva l&apos;audio invariato. La maschera si spegne da sola quando la portante sparisce e resta fra un avvio e l&apos;altro.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MultiAnswerDialog</name>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>Nella coda, un piccolo bonus a chi sta salendo e un malus a chi sta calando (andamento dell&apos;SNR)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Ultimi 4 passaggi di ogni stazione: +3 dB o più sale, -3 dB o meno cala. Solo dentro lo stesso gruppo: «rispondi subito» e i QSO a metà restano davanti. Non con «in ordine di arrivo».</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HuntDialog</name>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Piccolo bonus a chi sta salendo, malus a chi sta calando (andamento dell&apos;SNR)</translation>
+    </message>
+</context>
+<context>
+    <name>Configuration::impl</name>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Ferma la TX se il ROS resta sopra</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Serve «Leggere e visualizzare PWR e SWR» (Hamlib) o una radio TCI. Durante una trasmissione, se il ROS resta sopra la soglia per i secondi indicati, NBMODES ferma la TX, avvisa e scrive il motivo nel log verboso. Spenta sulle bande con transverter. Spenta di serie.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>Soglia del ROS (lo stesso valore di Strumenti › Potenza TX e ROS › Ferma la TX oltre il ROS)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 letture</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Per quanto il ROS deve restare sopra la soglia (0 = due letture alte di fila, come prima)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>per</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>CQ persi</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Chi ha chiamato CQ e non è nel log su quella banda (raccolti solo mentre questa finestra è aperta, al massimo %1). Doppio clic: lo chiami, come con il doppio clic sulla riga decodificata.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Sentito</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Ultima volta</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Svuota</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n stazione</numerusform>
+            <numerusform>%n stazioni</numerusform>
+        </translation>
+    </message>
+</context>
 </TS>

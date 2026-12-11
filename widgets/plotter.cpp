@@ -9,6 +9,8 @@
 #include <QMenu>
 #include <QPainter>
 #include <QDateTime>
+#include <QElapsedTimer>
+#include <cmath>
 #include <QPen>
 #include <QMouseEvent>
 #include <QDebug>
@@ -293,6 +295,18 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
   float *swidePlot = m_swideDisplay.data();
   if(swidePlot[0]<1.e29 and izVisible>0) {
     flat4_(swidePlot,&izVisible,&m_Flatten);
+  }
+  // IC8TEM-Claude (10/12, voce 185, idea di VU3EXH dal firmware sBITX): portanti fisse al livello del rumore.
+  // Solo sulla copia che si disegna (m_swideDisplay): swide, plotsave_ e l'audio dei decoder restano com'erano.
+  // IC8TEM-Claude (11/12, voce 185, revisione): non in FreqCal ne' in Echo, dove la portante a frequenza audio fissa
+  // (taratura, eco a 1500 Hz) e' proprio quella da guardare: il cambio di frequenza la farebbe mascherare subito
+  if (m_nbmMaskOn && drawWaterfall && swidePlot[0] < 1.e29 && izVisible > 0 && m_mode != "JTTY" && m_mode != "FreqCal"
+      && m_mode != "Echo") {
+    bool const learn = bScroll && !m_bReplot;
+    QElapsedTimer t;
+    t.start ();
+    m_nbmMask.process (swidePlot, izVisible, m_scale.startHz (), m_scale.binsPerPixel () * m_scale.fftBinWidthHz (), learn);
+    if (learn) {++m_nbmMaskLines; m_nbmMaskNs += t.nsecsElapsed ();}
   }
 
   m_savgDisplay.clear();
@@ -1285,6 +1299,8 @@ int CPlotter::Fmax()
 
 void CPlotter::setDialFreq(double d)
 {
+  // IC8TEM-Claude (10/12, voce 185): cambio di frequenza della radio = prova per la maschera delle portanti
+  if (m_nbmMaskOn && m_dialFreq > 0.0 && std::abs (d - m_dialFreq) > 0.0002) m_nbmMask.noteDialChange ();
   m_dialFreq=d;
   DrawOverlay();
   refresh ();

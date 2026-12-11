@@ -29,6 +29,7 @@ namespace
     bool tx1 {false};
     bool qso {false};
     int path {0};
+    int trendAdj {0};
   };
 
   struct Slot
@@ -244,6 +245,94 @@ private slots:
     QVERIFY (!q[1].qso);
     QVERIFY (nbm::ma::qsoInProgress ("R+16") && nbm::ma::qsoInProgress ("R-07") && nbm::ma::qsoInProgress ("RRR"));
     QVERIFY (!nbm::ma::qsoInProgress ("-07") && !nbm::ma::qsoInProgress ("RR73") && !nbm::ma::qsoInProgress ("JO31"));
+  }
+
+  // --- voce 182 (10/12, idea di VU3EXH dal firmware sBITX): andamento dell'SNR -----------------
+
+  void snrTrendRisingFallingFlat ()
+  {
+    nbm::ma::SnrTrend t;
+    // chi chiama ogni 2 periodi: -18, -15, -12 -> sale; -5, -9, -12 -> cala; -10, -11, -10 -> stabile
+    for (auto const& [p, snr] : std::initializer_list<std::pair<qint64, int>> {{100, -18}, {102, -15}, {104, -12}})
+      t.note ("UP1", p, snr);
+    for (auto const& [p, snr] : std::initializer_list<std::pair<qint64, int>> {{100, -5}, {102, -9}, {104, -12}})
+      t.note ("DN1", p, snr);
+    for (auto const& [p, snr] : std::initializer_list<std::pair<qint64, int>> {{100, -10}, {102, -11}, {104, -10}})
+      t.note ("FL1", p, snr);
+    t.note ("ONE", 104, -20);
+    QCOMPARE (t.trend ("UP1", 104), 1);
+    QCOMPARE (t.trend ("DN1", 104), -1);
+    QCOMPARE (t.trend ("FL1", 104), 0);
+    QCOMPARE (t.trend ("ONE", 104), 0);        // un passaggio solo: non si sa
+    QCOMPARE (t.trend ("NONE", 104), 0);
+    // stesso periodo letto da piu' passate del decoder: vale il piu' forte, non un passaggio in piu'
+    t.note ("ONE", 104, -14);
+    QCOMPARE (t.trend ("ONE", 104), 0);
+    // passaggi vecchi (oltre 8 periodi) non contano: UP1 non si sente da 10 periodi
+    QCOMPARE (t.trend ("UP1", 114), 0);
+    t.note ("X", 120, -10);                     // un periodo nuovo pulisce le stazioni sparite
+    QCOMPARE (t.size (), 1);
+    // al massimo 4 passaggi: i vecchi escono
+    for (int i = 0; i < 6; ++i) t.note ("LONG", 200 + 2 * i, i < 4 ? -20 : -10);
+    QCOMPARE (t.trend ("LONG", 210), 1);
+  }
+
+  void snrTrendPeriodIndex ()
+  {
+    // FT8: 15 s; la riga 235945 letta alle 00:00:02 del giorno dopo appartiene al giorno prima
+    qint64 const midnight = 1765411200000;     // 11/12/2025 00:00:00 UTC
+    qint64 const a = nbm::ma::periodIndex (midnight + 2000, 23 * 3600 + 59 * 60 + 45, 15.0);
+    qint64 const b = nbm::ma::periodIndex (midnight + 16000, 0, 15.0);
+    QCOMPARE (b - a, qint64 (1));
+    QCOMPARE (nbm::ma::periodIndex (midnight + 20000, 15, 15.0) - b, qint64 (1));
+  }
+
+  void snrTrendModeChangeRestarts ()
+  {
+    // 11/12, revisione: da FT4 (indici ~doppi) a FT8 i campioni FT4 sembravano «nel futuro», la pulizia si fermava e i
+    // campioni FT8 nuovi venivano buttati. Ora un indice molto piu' basso riparte da zero
+    nbm::ma::SnrTrend t;
+    t.note ("K1ABC", 2000, -20);
+    t.note ("K1ABC", 2002, -10);
+    QCOMPARE (t.trend ("K1ABC", 2002), 1);
+    t.note ("K1ABC", 1001, -5);        // FT8: indice dimezzato
+    t.note ("K1ABC", 1002, -15);
+    QCOMPARE (t.trend ("K1ABC", 1002), -1);   // solo i campioni FT8
+    QCOMPARE (t.size (), 1);
+  }
+
+  void snrTrendInsideGroupsOnly ()
+  {
+    QCOMPARE (nbm::ma::trendAdjust (1, 1), 3);
+    QCOMPARE (nbm::ma::trendAdjust (-1, 1), -5);
+    QCOMPARE (nbm::ma::trendAdjust (0, 10), 0);
+    QCOMPARE (nbm::ma::trendAdjust (-1, 10), -50);
+    auto const all = [] (Entry const&) {return true;};
+    // ordine «il piu' forte» (punteggio = SNR): -10 che cala (-15) perde con -12 che sale (-9)
+    QList<Entry> q {entry ("DOWN", -10, kT0), entry ("UP", -12, kT0 + 1000)};
+    QCOMPARE (nbm::ma::pickBest (q, all), 0);
+    q[0].trendAdj = nbm::ma::trendAdjust (-1, 1);
+    q[1].trendAdj = nbm::ma::trendAdjust (1, 1);
+    QCOMPARE (nbm::ma::pickBest (q, all), 1);
+    // ma le precedenze restano sopra: chi e' a meta' QSO (anche se cala) passa davanti a chi sale
+    q[0].qso = true;
+    QCOMPARE (nbm::ma::pickBest (q, all), 0);
+    // e «rispondi subito» resta davanti a tutti, senza sommare niente al punteggio massimo
+    q << entry ("NOW", 0, kT0 + 2000);
+    q[2].trendAdj = -50;
+    nbm::ma::promoteToTop (q, 2, kT0 + 3000);
+    QCOMPARE (q[nbm::ma::pickBest (q, all)].call, QString {"NOW"});
+    QCOMPARE (nbm::ma::rankedScore (q[0]), std::numeric_limits<int>::max ());
+    // una novita' (3000) non viene scavalcata da un bonus (al massimo +30 con i km)
+    QList<Entry> r {entry ("DXCC", 3000 + 10, kT0), entry ("NEAR", 2500 + 390, kT0 + 1000)};
+    r[0].trendAdj = nbm::ma::trendAdjust (-1, 10);
+    r[1].trendAdj = nbm::ma::trendAdjust (1, 10);
+    QCOMPARE (nbm::ma::pickBest (r, all), 0);
+    // richiamata: l'andamento nuovo vale (queueRefresh)
+    auto again = entry ("NEAR", 2890, kT0 + 9000);
+    again.trendAdj = -50;
+    QVERIFY (nbm::ma::queueRefresh (r, again));
+    QCOMPARE (r[1].trendAdj, -50);
   }
 
   void queueOnlyOppositePeriod ()

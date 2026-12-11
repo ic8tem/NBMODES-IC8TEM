@@ -18,6 +18,7 @@
 
 #include "WaterfallScale.hpp"
 #include "JttySpectrum.hpp"
+#include "widgets/NbmCarrierMask.hpp"   // IC8TEM-Claude (10/12, voce 185)
 
 #define VERT_DIVS 7	//specify grid screen divisions
 
@@ -111,6 +112,12 @@ public:
   bool scaleOK () const {return m_bScaleOK;}
   void setDarkStyle(bool b);
   void setJttyRow (JttyWaterfallRow const& row) { m_pendingJttyRow = row; }
+  // IC8TEM-Claude (10/12, voce 185, idea di VU3EXH dal firmware sBITX): maschera delle portanti fisse, solo disegno
+  void nbmSetCarrierMask (bool on) {m_nbmMaskOn = on;}
+  bool nbmCarrierMaskOn () const {return m_nbmMaskOn;}
+  nbm::CarrierMask& nbmCarrierMask () {return m_nbmMask;}
+  // costo misurato: righe imparate e nanosecondi spesi (si azzera a ogni lettura)
+  void nbmTakeMaskCost (qint64 * lines, qint64 * ns) {*lines = m_nbmMaskLines; *ns = m_nbmMaskNs; m_nbmMaskLines = m_nbmMaskNs = 0;}
   void setJttySpectrum (std::array<float, JttySpectrumFrame::BinCount> const& cumulative,
                         std::array<float, JttySpectrumFrame::BinCount> const& linearAverage);
 
@@ -175,6 +182,10 @@ private:
   QPixmap m_DialOverlayPixmap;
   QPixmap m_HoverOverlayPixmap;
   QPixmap m_WaterfallPixmap;
+  bool m_nbmMaskOn {false};          // voce 185
+  nbm::CarrierMask m_nbmMask;
+  qint64 m_nbmMaskLines {0};
+  qint64 m_nbmMaskNs {0};
   QImage m_rowImage;            // NBMODES-IC8TEM: una riga di waterfall
   QWidget * m_glView {nullptr}; // NBMODES-IC8TEM: vista OpenGL (null = disegno CPU)
   QPixmap m_2DPixmap;

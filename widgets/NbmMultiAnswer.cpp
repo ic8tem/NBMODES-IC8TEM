@@ -33,6 +33,7 @@ namespace nbm
     cqFreeSlot = s->value ("CqFreeSlot", cqFreeSlot).toBool ();
     pathTieBreak = s->value ("PathTieBreak", pathTieBreak).toBool ();
     lotwUnconfirmed = s->value ("LotwUnconfirmed", lotwUnconfirmed).toBool ();
+    snrTrend = s->value ("SnrTrend", snrTrend).toBool ();   // voce 182
     s->endGroup ();
   }
 
@@ -50,6 +51,7 @@ namespace nbm
     s->setValue ("CqFreeSlot", cqFreeSlot);
     s->setValue ("PathTieBreak", pathTieBreak);
     s->setValue ("LotwUnconfirmed", lotwUnconfirmed);
+    s->setValue ("SnrTrend", snrTrend);   // voce 182
     s->endGroup ();
   }
 
@@ -111,6 +113,10 @@ namespace nbm
     row (tr ("Queue order"), order);
     // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): solo spareggio, le precedenze restano sopra
     check (tr ("Same score: first the path most open now (UTC time, band, distance, day/night at both ends)"), &s_->pathTieBreak);
+    // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX)
+    check (tr ("In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)"), &s_->snrTrend)
+      ->setToolTip (tr ("Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. "
+                        "Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival»."));
     auto * tries = new QSpinBox {this};
     tries->setRange (1, 20);
     tries->setValue (s_->tries);

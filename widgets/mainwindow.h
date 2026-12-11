@@ -75,6 +75,9 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "ReferenceSpectrum.hpp"
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
+#include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
+#include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
+#include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -151,6 +154,7 @@ namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, 
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
+namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace Ui {
 class MainWindow;
 }
@@ -1402,6 +1406,7 @@ private:
     bool tx1 {false};  // 6/12 (IC8TEM): messo in coda dal clic dell'operatore e non mi chiamava: si parte dal Tx1
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
     int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
+    int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1625,6 +1630,33 @@ private:
   int m_nbmHuntListen {0};
   bool m_nbmHuntLastCq {false};
   qint64 m_nbmHuntHoldUntil {0};
+  // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH, codice riscritto (mainwindow_sbitx.cpp)
+  QString m_nbmSnrTrendKey;                  // 11/12, voce 182: banda|modo|periodo dei campioni
+  nbm::ma::SnrTrend m_nbmSnrTrend;           // voce 182: andamento dell'SNR per la coda di MA e Caccia
+  qint64 nbmTrendPeriodNow () const;
+  void nbmSnrTrendNote (DecodedText const&);
+  int nbmMaTrendAdj (QString const& call) const;
+  void nbmMaTrendRefresh ();
+  QPointer<nbm::MissedCqWindow> m_nbmMissedCq;   // voce 183: «CQ persi», creata al primo uso
+  void nbmMissedCqOpen ();
+  void nbmMissedCqNote (DecodedText const&);
+  void nbmMissedCqLogged (QString const& call, QString const& band);
+  void nbmSbitxSetup ();
+  nbm::txgap::History m_nbmTxGap;            // voce 181: frequenze delle decodifiche degli ultimi 4 periodi
+  QString m_nbmTxGapBand;
+  QPushButton * m_nbmTxGapBtn {nullptr};
+  QAction * m_nbmTxGapAct {nullptr};
+  void nbmTxGapNote (DecodedText const&);
+  void nbmTxGapUpdateButton ();
+  void nbmTxGapApply ();
+  QAction * m_nbmCarrierMaskAct {nullptr};   // voce 185
+  QTimer * m_nbmCarrierMaskTimer {nullptr};
+  QString m_nbmCarrierMaskSaved;
+  void nbmCarrierMaskSet (bool on);
+  void nbmCarrierMaskSave (bool log);
+  nbm::SwrGuard m_nbmSwrGuard;               // voce 184: SWR sopra soglia per N secondi -> TX fermata
+  QTimer * m_nbmSwrTimer {nullptr};
+  void nbmSwrGuardArm (int holdMs);
   QMap<QString, int> m_nbmStatBy;
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};
@@ -2541,7 +2573,7 @@ private:
                               quint32 expiries, quint32 invalid);
   void startTxAudioAfterPttDelay ();
   void updateRigMeters (Transceiver::TransceiverState const&);
-  bool stopForHighSWR (Transceiver::TransceiverState const&);
+  bool stopForHighSWR (Transceiver::TransceiverState const&, bool fresh = true);   // fresh: voce 184
   void showHighSWRWarning (unsigned swr);
   void updateStatusBar();
   void updateMainWindowAccessibility();

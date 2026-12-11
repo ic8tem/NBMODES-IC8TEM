@@ -754,6 +754,14 @@ target_link_libraries (test_nbm_multianswer_sim Qt5::Test)
 add_test (NAME test_nbm_multianswer_sim COMMAND test_nbm_multianswer_sim)
 set_tests_properties (test_nbm_multianswer_sim PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (10/12, voci 181, 183, 184, 185): idee dal firmware sBITX di VU3EXH, funzioni pure scritte da zero
+# (TX nel buco libero, CQ persi, protezione SWR con valori finti, maschera delle portanti con il suo costo per riga)
+add_executable (test_nbm_sbitx_ideas test_nbm_sbitx_ideas.cpp)
+target_include_directories (test_nbm_sbitx_ideas PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_sbitx_ideas Qt5::Test)
+add_test (NAME test_nbm_sbitx_ideas COMMAND test_nbm_sbitx_ideas)
+set_tests_properties (test_nbm_sbitx_ideas PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (5/12, S4): sorgente SDR rtl_tcp con un finto server rtl_tcp su 127.0.0.1 (niente chiavetta)
 add_executable (test_nbm_rtltcp test_nbm_rtltcp.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
