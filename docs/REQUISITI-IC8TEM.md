@@ -1005,3 +1005,18 @@ Brevi, FATTE l'11/12 (voce 61 annullata), IC8TEM: «la voce che chiede qt6 la ca
 - la voce 61 «Portare NBMODES a Qt6» esce da COMMIT-MANCANTI (Parte D, annullata): Qt6 non gira su Windows 7 e gli utenti hanno PC vecchi; NBMODES resta su Qt 5.15, anche su Linux (Qt 5.15 portata nel pacchetto);
 - i commit Qt6 su `origin/cloud-dev` restano dove sono.
 Prova: nessuna (solo documenti).
+
+Brevi, FATTE l'11/12 (voce 180, ramo `v180-t1-secondo-giro` da lavoro-locale 28040c859, non unito), T1 secondo giro, punti ancora aperti di `docs/note-lavoro/T1-piano-secondo-giro.md` (#1-#7 gia' in 3ff27d41c; #8 e #18 non si fanno), un commit per punto con le misure prima/dopo (programmi di prova sulle copie dei file veri: 55.960 QSO, 238.810 utenti LoTW, CALL3.TXT):
+- #9 sotto-decoder MSHV liberati con il decoder (distruttore che aspetta il thread al massimo 5 s; release() che cancella a thread fermo): prima +25,8 MB prenotati e +6,6 MB veri a ogni ciclo FT8+FT4, dopo 0;
+- #10 solo la parte sicura: banda e modo condivisi fra i QSO, 6,41 -> 0,86 MB; i 15 indici restano (troppe ricerche da riscrivere, rischio medio);
+- #11 CALL3 letto riga per riga senza la lista di tutte le righe: picco dell'aggiornamento 703 -> 596 MB (-107 MB), stesso file risultante; il resto del picco e' nelle mappe della fusione (giro successivo);
+- #12 utenti LoTW in vettori ordinati e una sola copia, 7,29 -> 2,73 MB;
+- #13 stati JTDX per locatore in vettori ordinati, 13,06 -> 0,71 MB, picco all'avvio +21 -> +0,7 MB, risultato identico su 92.754 voci;
+- #14 produttore audio senza dec_data_t intero, -4,84 MB prenotati per sorgente;
+- #15 linee del mouse della cascata senza pixmap, 0,213 -> 0,018 ms a ridisegno, -2,4 MB;
+- #16 la cascata sposta solo la parte visibile, 0,133 -> 0,038 ms a riga (1000 px); larghezza 2048 lasciata (serve a plotsave);
+- #19 stili rifatti solo se cambiano (0,421 -> 0,004 ms/s), orologio NTP da 250 ms a 1 s; tick di 200 ms, pillole delle bande e bozzetto non toccati;
+- #20 niente copia di ss/savg/sred nei modi che non li leggono (-0,95 ms e 4,8 MB di pagine a richiesta);
+- #21 «lavorato oggi/ieri» con un indice invece di due regex, 19,38 -> 0,106 ms a periodo, stessi risultati.
+Lasciati, con il motivo: #17 (limitare la fase tardiva perde decodifiche: serve la decisione di IC8TEM e una misura sul PC lento); #22 (casi rari, solo se usati); rilascio del motore della fase tardiva al cambio FT8<->FT4 (si perderebbero i nominativi hash); `lib/jt65_host_support.f90` resta a 10.000 righe come WSJT-X (con 296.000 nominativi salirebbero CPU e decodifiche false).
+Prova: test_nbm_txlog_index (nuova) verde; tutti i file toccati passano il controllo di sintassi con i flag della build (-Werror); revisione avversaria (nessun difetto grave, tre minori corretti). Build completa e ctest: partiti l'11/12 alle 9.20 a -j 1 con 17 build di altre sessioni, sospesi alle 12.28 per la 1.9.0, da finire dopo (`bash build-v180.sh ctest`): la T1 entra nella versione dopo la 1.9.0.
