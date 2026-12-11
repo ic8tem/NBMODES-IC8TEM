@@ -105,7 +105,7 @@ contains
 
   subroutine check_q65_drift_compensation()
     use q65, only: q65_dec0,q65_select,q65_work,q65_state, &
-         s1a,s1w,iseq,iz0,j0,NSTEP,df,ncw,max_drift,drift
+         s1a,s1w,iseq,iz0,jz0,j0,NSTEP,df,ncw,max_drift,drift
     type(q65_state), pointer :: previous_state
     integer, parameter :: drift_cases(3)=[-50,0,50]
     integer :: case_number,want_drift,k,i,j,peak_min,peak_max,dat4(13),idec
@@ -115,6 +115,14 @@ contains
     call run_direct_decode(decoder,iwave,0,0)
     previous_state=>q65_work
     call q65_select(decoder%state)
+    ! IC8TEM-Claude (11/12, voce 194): senza media (ndepth senza bit 16) il decoder non tiene s1a;
+    ! qui si prova la media, quindi la si accende e si crea s1a come farebbe una decodifica con media.
+    q65_work%avg_on=.true.
+    if(.not.associated(s1a)) then
+       allocate(s1a(iz0,jz0,0:1))
+       s1a=0.
+       q65_work%s1a=>s1a
+    endif
     ncw=0
     max_drift=50
     do case_number=1,size(drift_cases)
