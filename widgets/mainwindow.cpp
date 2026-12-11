@@ -2508,6 +2508,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       nbmApplyWorkedStyle ();
       nbmApplyLogFilter ();
     }
+    nbmStationCheckSetup ();   // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
@@ -5924,6 +5925,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
     writeSettings ();
   }
+  nbmStationReferenceAtClose ();   // IC8TEM-Claude (10/12, voce 211): prima chiusura regolare, impronta di riferimento
   // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
   if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ())) m_nbmG7->flushNow ();
   nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori

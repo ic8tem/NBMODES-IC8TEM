@@ -1528,6 +1528,13 @@ bool Configuration::footswitch_port_clash () const
                                         serial_CAT ? m_->rig_params_.serial_port : QString {},
                                         m_->rig_params_.ptt_type, m_->rig_params_.ptt_port);
 }
+int Configuration::nbm_cat_port_type () const
+{
+  // IC8TEM-Claude (11/12, revisione voce 211): radio non piu' fra quelle conosciute (modello Hamlib rinominato):
+  // «non noto» (-1), non «nessuna radio» (la mappa const darebbe Capabilities {} = none)
+  if (!m_->transceiver_factory_.supported_transceivers ().contains (m_->rig_params_.rig_name)) return -1;
+  return static_cast<int> (m_->transceiver_factory_.CAT_port_type (m_->rig_params_.rig_name));
+}
 bool Configuration::TX_messages () const {return m_->TX_messages_;}
 bool Configuration::enable_VHF_features () const {return m_->enable_VHF_features_;}
 bool Configuration::decode_at_52s () const {return m_->decode_at_52s_;}

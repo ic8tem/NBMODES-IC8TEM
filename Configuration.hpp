@@ -246,6 +246,7 @@ public:
   QString footswitch_port () const;
   int footswitch_pin () const;  // 0=CTS 1=DSR 2=DCD 3=RI
   bool footswitch_port_clash () const; // footswitch port is also the CAT or PTT port
+  int nbm_cat_port_type () const;   // IC8TEM-Claude (10/12, voce 211): TransceiverFactory::Capabilities::PortType della radio scelta
   bool TX_messages () const;
   bool split_mode () const;
   bool enable_VHF_features () const;
