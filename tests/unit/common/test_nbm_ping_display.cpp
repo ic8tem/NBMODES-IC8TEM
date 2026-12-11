@@ -1,0 +1,196 @@
+// IC8TEM-Claude (10/12, voce 160): il pannello del periodo del display MS si ridisegna solo nella striscia delle colonne
+// nuove (widgets/NbmPingDisplay.cpp). Qui si controlla, pixel per pixel, che quello che resta sullo schermo dopo una
+// sequenza di ridisegni parziali (immagine della finestra presa dal backing store del QPA offscreen) sia uguale a quello
+// che resta dopo un ridisegno completo dello stesso stato (repaint ()), anche con QT_SCALE_FACTOR 1,25, 1,5 e 2: display in finestra e incorporato, 2D e 1D, T/R 15 e 30 s, Velocita'
+// 9 e 4 (pannello aggiornato ogni blocco o ogni 6), con velo «RX escluso» acceso e spento a meta' periodo, una decodifica e la riga bianca spostata.
+#include <QtTest>
+#include <QApplication>
+#include <QBackingStore>
+#include <QPushButton>
+#include <QSettings>
+#include <QTemporaryDir>
+#include <cmath>
+#include <random>
+#include <vector>
+#include "widgets/NbmPingDisplay.hpp"
+
+namespace
+{
+  struct PaintCounter : QObject
+  {
+    int full {0}, partial {0};
+    QSize size;
+    bool eventFilter (QObject * o, QEvent * e) override
+    {
+      if (e->type () == QEvent::Paint)
+        {
+          auto const r = static_cast<QPaintEvent *> (e)->rect ();
+          if (r.size () == static_cast<QWidget *> (o)->size ()) ++full; else ++partial;
+        }
+      return false;
+    }
+  };
+
+  std::vector<short> audio (double seconds, unsigned seed)
+  {
+    std::mt19937 rng {seed};
+    std::normal_distribution<double> g {0.0, 300.0};
+    std::uniform_real_distribution<double> u {0.0, 1.0};
+    std::vector<short> x (std::size_t (seconds * 12000));
+    for (auto & v : x) v = short (std::lround (g (rng)));
+    for (int i = 0; i < int (seconds); ++i)
+      {
+        double const t0 = u (rng) * (seconds - 2), f = 600 + u (rng) * 1800, amp = 500 + u (rng) * 8000, len = 0.05 + u (rng) * 0.8;
+        for (int k = 0; k < int (len * 12000); ++k)
+          {
+            std::size_t const at = std::size_t (t0 * 12000) + std::size_t (k);
+            if (at >= x.size ()) break;
+            double const t = k / 12000.0;
+            x[at] = short (std::max (-32767.0, std::min (32767.0, x[at] + amp * std::min (1.0, t / 0.005) * std::exp (-3 * t / len)
+                                                                    * std::sin (2 * M_PI * f * t))));
+          }
+      }
+    return x;
+  }
+}
+
+class TestNbmPingDisplay : public QObject
+{
+  Q_OBJECT
+
+  QTemporaryDir dir_;
+
+  // il pannello com'e' sullo schermo: immagine del backing store della finestra (QPA offscreen: un QImage in pixel del
+  // dispositivo, anche con QT_SCALE_FACTOR diverso da 1, dove grabWindow non segue la scala)
+  static QImage onScreen (QWidget * panel)
+  {
+    auto * win = panel->window ();
+    QPoint const at = panel->mapTo (win, QPoint {0, 0});
+    qreal const dpr = panel->devicePixelRatioF ();
+    auto * dev = win->backingStore () ? win->backingStore ()->paintDevice () : nullptr;
+    if (!dev || dev->devType () != QInternal::Image) return {};
+    return static_cast<QImage *> (dev)->copy (qRound (at.x () * dpr), qRound (at.y () * dpr), qRound (panel->width () * dpr),
+                                              qRound (panel->height () * dpr)).convertToFormat (QImage::Format_RGB32);
+  }
+
+  // differenze fra cio' che i ridisegni parziali hanno lasciato sullo schermo e lo schermo dopo un ridisegno completo
+  // (repaint (), sincrono) dello stesso stato: stessa strada di disegno, cambia solo la zona ridisegnata
+  static int differences (QWidget * panel, QString * where)
+  {
+    QCoreApplication::processEvents ();
+    QImage const screen = onScreen (panel);
+    panel->repaint ();
+    QImage const ref = onScreen (panel);
+    if (screen.isNull () || ref.isNull ()) {*where = "backing store non raster"; return -1;}
+    if (!qEnvironmentVariableIsEmpty ("NBM_TEST_SAVE"))   // per guardare le differenze: <cartella>/<pannello>-schermo.png e -disegno.png
+      {
+        screen.save (qEnvironmentVariable ("NBM_TEST_SAVE") + "/" + panel->objectName () + "-schermo.png");
+        ref.save (qEnvironmentVariable ("NBM_TEST_SAVE") + "/" + panel->objectName () + "-disegno.png");
+      }
+    int n = 0, xa = 1 << 30, xb = -1, ya = 1 << 30, yb = -1;
+    for (int y = 0; y < ref.height (); ++y)
+      {
+        auto const * a = reinterpret_cast<QRgb const *> (screen.constScanLine (y));
+        auto const * b = reinterpret_cast<QRgb const *> (ref.constScanLine (y));
+        for (int x = 0; x < ref.width (); ++x)
+          if (a[x] != b[x])
+            {
+              if (!n) *where = QString {"primo pixel diverso (%1,%2): schermo %3 disegno %4"}.arg (x).arg (y)
+                                 .arg (a[x], 8, 16, QLatin1Char ('0')).arg (b[x], 8, 16, QLatin1Char ('0'));
+              ++n;
+              xa = std::min (xa, x); xb = std::max (xb, x); ya = std::min (ya, y); yb = std::max (yb, y);
+            }
+      }
+    if (n) *where += QString {", riquadro x %1-%2 y %3-%4 (pixel del dispositivo)"}.arg (xa).arg (xb).arg (ya).arg (yb);
+    return n;
+  }
+
+  void run (bool embedded, bool oneDisplay, double T, int speed)
+  {
+    {
+      QSettings st;
+      st.clear ();
+      st.setValue ("NBM/PingDisplay/Speed", speed);
+      st.setValue ("NBM/PingDisplay/OneDisplay", oneDisplay);
+      st.setValue ("NBM/PingDisplay/Live", false);   // niente clic automatici: qui conta solo il disegno
+      st.setValue ("NBM/PingDisplay/CurveLevelDb", speed == 4 ? 6 : 0);   // riga bianca alzata in due casi
+    }
+    nbm::PingDisplay d;
+    bool excluded = false;
+    // come nel programma il velo dipende dal periodo: qui solo il secondo (utc 1200xx con xx = T)
+    QString const excludedUtc = QString::asprintf ("1200%02d", int (T));
+    d.rxExcluded = [&excluded, excludedUtc] (QString const& utc) {return excluded && utc == excludedUtc;};
+    d.setEmbedded (embedded);
+    if (embedded) d.setEmbeddedPanelHeight (150);
+    d.resize (1000, embedded ? 520 : 760);
+    d.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&d));
+    auto * full = d.findChild<QWidget *> ("nbmPingFull");
+    auto * prev = d.findChild<QWidget *> ("nbmPingPrev");
+    QVERIFY (full && prev);
+    PaintCounter count;
+    full->installEventFilter (&count);
+    auto const x = audio (2 * T + 3, unsigned (T * 10 + speed));
+    int const per = int (T * 12000);
+    int checks = 0, feeds = 0;
+    int const every = std::max (1, 10 - speed);   // come PingDisplay::feed: il pannello si aggiorna ogni 10-Velocita' blocchi
+    for (int period = 0; period < 2; ++period)
+      {
+        QString const utc = QString::asprintf ("1200%02d", int (period * T));
+        for (int k = 3584; ; k += 3584)
+          {
+            int const kk = std::min (k, per);
+            // i cambi di stato arrivano prima del blocco: con Velocita' < 9 dopo un blocco lo schermo e' indietro di proposito
+            if (period == 1 && kk >= per / 3 && kk < per / 3 + 3584) excluded = true;          // velo acceso
+            if (period == 1 && kk >= 2 * per / 3 && kk < 2 * per / 3 + 3584) excluded = false; // e spento
+            if (period == 1 && kk >= per / 2 && kk < per / 2 + 3584)
+              d.addDecodeLine (QString::asprintf ("%s%4d%5.1f%5d%-4s%s", qPrintable (utc), -5, kk / 12000.0 - 1.0, 120, " &", "IK1ABC IZ8XYZ JN70"));
+            d.feed (x.data () + period * per, kk, utc, T);
+            ++feeds;
+            QCoreApplication::processEvents ();
+            // si confronta solo dopo un blocco che ha aggiornato il pannello: negli altri lo schermo e' indietro di proposito
+            // (come prima della voce 160), mentre il ridisegno completo disegna lo stato di adesso
+            if (feeds % every == 0 && (every > 1 || (k / 3584) % 4 == 0 || kk == per))
+              {
+                QString where;
+                int const diff = differences (full, &where);
+                if (diff)
+                  QFAIL (qPrintable (QString {"T %1 velocita' %2 %3 %4, periodo %5, k %6: %7 pixel diversi, %8"}
+                                     .arg (T).arg (speed).arg (embedded ? "incorporato" : "finestra").arg (oneDisplay ? "1D" : "2D")
+                                     .arg (period).arg (kk).arg (diff).arg (where)));
+                ++checks;
+              }
+            if (kk == per) break;
+          }
+      }
+    if (prev->isVisible ())
+      {
+        QString where;
+        QCOMPARE (differences (prev, &where), 0);
+      }
+    qInfo () << "controlli" << checks << "ridisegni completi" << count.full << "parziali" << count.partial;
+    QVERIFY (checks > 10);
+    // con Velocita' 9 quasi tutti i ridisegni sono parziali; con 4 sono pochi e pesano quelli completi (periodo nuovo,
+    // velo, decodifica, controlli di questo test)
+    QVERIFY2 (speed == 9 ? count.partial > count.full : count.partial > 0, "la striscia nuova non e' stata usata");
+  }
+
+private Q_SLOTS:
+  void initTestCase ()
+  {
+    QVERIFY (dir_.isValid ());
+    QCoreApplication::setOrganizationName ("NBMODES-test");
+    QCoreApplication::setApplicationName ("test_nbm_ping_display");
+    QSettings::setDefaultFormat (QSettings::IniFormat);
+    QSettings::setPath (QSettings::IniFormat, QSettings::UserScope, dir_.path ());
+  }
+
+  void window_2d_30s () {run (false, false, 30, 9);}
+  void window_2d_15s_speed4 () {run (false, false, 15, 4);}
+  void embedded_2d_30s () {run (true, false, 30, 9);}
+  void embedded_1d_15s () {run (true, true, 15, 9);}
+  void embedded_1d_30s_speed4 () {run (true, true, 30, 4);}
+};
+
+QTEST_MAIN (TestNbmPingDisplay)
+#include "test_nbm_ping_display.moc"
