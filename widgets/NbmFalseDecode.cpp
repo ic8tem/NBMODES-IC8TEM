@@ -290,7 +290,9 @@ namespace nbm
     static QStringList const keys {"CQ", "QRZ", "RRR", "RR73", "RO", "73"};
     auto const toks = message.toUpper ().split (' ', Qt::SkipEmptyParts);
     if (toks.isEmpty ()) return true;
-    auto const isKey = [&] (QString const& t) {return keys.contains (t) || msRepRe.match (t).hasMatch ();};
+    // IC8TEM-Claude (11/12, voce 11, righe JT6M vere del 10/12 con DH8BQA e IZ8DSX): «RRRR», «RRRRR» valgono RRR
+    static QRegularExpression const manyRRe {R"(^R{3,}$)"};
+    auto const isKey = [&] (QString const& t) {return keys.contains (t) || msRepRe.match (t).hasMatch () || manyRRe.match (t).hasMatch ();};
     bool shortOnly = true;
     for (auto const& t : toks)
       if (!isKey (t) || t == QLatin1String ("CQ") || t == QLatin1String ("QRZ")) shortOnly = false;
@@ -313,7 +315,13 @@ namespace nbm
             for (auto const& c : {my, dx})
               if (alnum && c.size () > b.size () && c.endsWith (b)) call = true;   // «TEM» di IC8TEM
           }
-        if (call && !calls.contains (b)) calls << b;
+        // IC8TEM-Claude (11/12, voce 11, righe JT6M vere del 10/12: «TKG13R?117ZR/UDH8BQA RRRR», «4YJJIC8TEM4EA3N...»): il mio
+        // nominativo o quello del DX intero dentro un pezzo rovinato conta come quel nominativo (una volta sola)
+        QString name = b;
+        if (!call && b.size () >= 5)
+          for (auto const& c : {my, dx})
+            if (c.size () >= 4 && b.contains (c)) {call = true; name = c;}
+        if (call && !calls.contains (name)) calls << name;
       }
     return calls.size () < (key ? 1 : 2);
   }

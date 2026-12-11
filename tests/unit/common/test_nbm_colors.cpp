@@ -73,6 +73,12 @@ private slots:
     QVERIFY (!s ("RRR DL5WP"));
     QVERIFY (!s ("X1X27 DM5KM IC8TEM R27 DM5KM IC8TEM R27 DM5KM"));   // FSK441 ripetuto con un pezzo rovinato
     QVERIFY (s ("RRR TE"));                                    // pezzo troppo corto
+    // IC8TEM-Claude (11/12, voce 11): righe JT6M vere del 10/12 (registro dell'operatore)
+    QVERIFY (!s ("IZ8DSX RRRR RRRR"));                         // «RRRR» vale RRR
+    QVERIFY (!nbm::n5MsSuspect ("TKG13R?117ZR/UDH8BQA RRRR RRRR DH8BQU", "IC8TEM", "DH8BQA"));   // DX dentro un pezzo
+    QVERIFY (!s ("4YJJIC8TEM4EA3N.XYS12XAK$8X?FM IV3KKW"));    // il mio nominativo dentro un pezzo, piu' un altro
+    QVERIFY (s ("4YJJIC8TEM4EA3N.XYS12XAK$8X?FM"));            // solo il mio nominativo nel pezzo: uno, senza RRR/rapporto
+    QVERIFY (s ("E0 TJ1J,KNDJYAE89?GK7HDPR26"));               // spazzatura vera resta segnata
     QVERIFY (nbm::n5MsSuspect ("RRR TEM"));                    // senza il mio nominativo «TEM» non conta
     // modi
     QVERIFY (nbm::n5MsTextMode ("FSK441"));
