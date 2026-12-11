@@ -1183,6 +1183,7 @@ private:
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
+  QCheckBox * nbm_dx_not_decoded_wait_ {nullptr};  // IC8TEM-Claude (11/12, IK0NHT): poi attendi il DX (NBM/DxNotDecodedWait)
   QCheckBox * nbm_hold_dx_busy_ {nullptr};         // voce 251: NBM/HoldWhenDxBusy
   QCheckBox * nbm_strict_directed_cq_ {nullptr};   // voce 251: NBM/StrictDirectedCq
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
@@ -4098,6 +4099,18 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       row->addWidget (nbm_strict_directed_cq_);
       row->addStretch (1);
       grid->addLayout (row, grid->rowCount (), 1, 1, 3);
+      // IC8TEM-Claude (11/12, IK0NHT via IC8TEM: «se io ti chiamo per x volte senza averti decodificato nbmode si dovrebbe
+      // mettere in waiting anziche' necessariamente fermarsi»): una riga sua sotto, per non allargare la finestra
+      auto * waitRow = new QHBoxLayout;
+      nbm_dx_not_decoded_wait_ = new QCheckBox {tr ("then wait for the DX and call again when decoded")};
+      nbm_dx_not_decoded_wait_->setObjectName (QStringLiteral ("nbm_dx_not_decoded_wait_check_box"));
+      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
+      waitRow->addSpacing (24);
+      waitRow->addWidget (nbm_dx_not_decoded_wait_);
+      waitRow->addStretch (1);
+      grid->addLayout (waitRow, grid->rowCount (), 1, 1, 3);
+      auto const followWait = [this] (int v) {nbm_dx_not_decoded_wait_->setEnabled (v > 0);};
+      connect (nbm_dx_not_decoded_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_dx_not_decoded_wait_, followWait);
     }
 
   //
@@ -4632,6 +4645,11 @@ void Configuration::impl::initialize_models ()
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
   if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
   if (nbm_dx_not_decoded_) nbm_dx_not_decoded_->setValue (qBound (0, settings_->value ("NBM/DxNotDecodedPeriods", 0).toInt (), 20));
+  if (nbm_dx_not_decoded_wait_)
+    {
+      nbm_dx_not_decoded_wait_->setChecked (settings_->value ("NBM/DxNotDecodedWait", false).toBool ());
+      nbm_dx_not_decoded_wait_->setEnabled (!nbm_dx_not_decoded_ || nbm_dx_not_decoded_->value () > 0);
+    }
   // IC8TEM-Claude (11/12, revisione 1.9.0): spenta di serie per la prima release ufficiale (con un DX a slot multipli la
   // TX restava in pausa); chi la vuole la accende qui
   if (nbm_hold_dx_busy_) nbm_hold_dx_busy_->setChecked (settings_->value ("NBM/HoldWhenDxBusy", false).toBool ());
@@ -6765,6 +6783,7 @@ void Configuration::impl::accept ()
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
   if (nbm_fsk441_n_) settings_->setValue ("NBM/Fsk441MotoreN", nbm_fsk441_n_->isChecked ());
   if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
+  if (nbm_dx_not_decoded_wait_) settings_->setValue ("NBM/DxNotDecodedWait", nbm_dx_not_decoded_wait_->isChecked ());
   if (nbm_hold_dx_busy_) settings_->setValue ("NBM/HoldWhenDxBusy", nbm_hold_dx_busy_->isChecked ());
   if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());

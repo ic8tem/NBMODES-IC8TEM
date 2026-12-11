@@ -10452,11 +10452,36 @@ void MainWindow::guiUpdate()
         hc.dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
         if (nbm::jtdxseq::onTxStartHeard (hc, current_message, QDateTime::currentMSecsSinceEpoch (), m_TRperiod, m_nbmDxHeard))
           {
+            // IC8TEM-Claude (11/12, IK0NHT via IC8TEM: «se io ti chiamo per x volte senza averti decodificato nbmode si
+            // dovrebbe mettere in waiting anziche' necessariamente fermarsi»): con «poi attendi il DX»
+            // (NBM/DxNotDecodedWait) dopo lo stop si arma l'aggancio della voce 90 sul DX, che lo richiama da solo
+            // appena torna a farsi decodificare. Decisione in nbm::jtdxseq::notHeardAction (test_nbm_call_arm).
+            auto const dxField = ui->dxCallEntry->text ().trimmed ().toUpper ();
+            // revisione 11/12: con Caccia, Multi Answer o Fox/Hound l'aggancio non scatterebbe mai: solo stop
+            bool const armBlocked = m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND || m_nbmMaOn || m_nbmHuntOn;
+            auto const action = nbm::jtdxseq::notHeardAction (m_settings->value ("NBM/DxNotDecodedWait", false).toBool (),
+                                                              armBlocked, m_nbmCallArm.armed (),
+                                                              nbm::CallArm::sameCall (dxField, m_nbmCallArm.call ()));
+            bool const wait = action == nbm::jtdxseq::NotHeardAction::Wait;
             LOG_INFO ("TX: " << hc.dx.toStdString () << " non decodificato per " << hc.maxPeriods
                       << " periodi di fila: TX fermata (voce 250, DX non decodificato)");
-            QTimer::singleShot (0, this, [this] {
+            QTimer::singleShot (0, this, [this, wait, dxField] {
                 requestTxStop (TxEvidence::TxStopReason::Watchdog);
                 if (m_auto) auto_tx_mode (false);
+                if (!wait) return;
+                if (m_nbmCallArm.arm (dxField))
+                  {
+                    m_nbmCallArmAuto = true;
+                    LOG_INFO ("AGGANCIO: armato su " << m_nbmCallArm.call ().toStdString ()
+                              << " dopo la voce 250 (\"poi attendi il DX\"), quando ricompare TX al massimo per "
+                              << nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod) << " cicli, al massimo "
+                              << nbm::jtdxseq::autoWaitMaxCalls << " richiami");
+                    statusBar ()->showMessage (tr ("%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)")
+                                               .arg (m_nbmCallArm.call ()), 8000);
+                  }
+                else
+                  LOG_INFO ("AGGANCIO: \"" << dxField.toStdString () << "\" non e' un nominativo, niente attesa (solo stop)");
+                nbmCallArmDecorate ();
               });
             nbmRepeatStop = true;
           }

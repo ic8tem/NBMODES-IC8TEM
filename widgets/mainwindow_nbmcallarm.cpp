@@ -14,6 +14,7 @@
 #include "Decoder/decodedtext.h"
 #include "DecodedMessageReaction.hpp"
 #include "widgets/logqso.h"
+#include "widgets/NbmJtdxSeq.hpp"   // IC8TEM-Claude (11/12, IK0NHT): limiti dell'attesa armata dalla voce 250
 
 #include <QApplication>
 #include <QDateTime>
@@ -195,6 +196,7 @@ void MainWindow::nbmCallArmToggle ()
   bool const was = m_nbmCallArm.armed ();
   auto const old = m_nbmCallArm.call ();
   bool const now = m_nbmCallArm.toggle (field);
+  m_nbmCallArmAuto = false;   // IC8TEM-Claude (11/12): gesto dell'operatore, l'attesa e' sua (niente limiti della voce 250)
   if (was)
     {
       LOG_INFO ("AGGANCIO: disarmato " << old.toStdString () << " (tasto destro su Abilita TX)");
@@ -230,6 +232,22 @@ void MainWindow::nbmCallArmComplete ()
   if (!m_nbmCallArm.armed ()) return;
   auto const target = m_nbmCallArm.call ();
   bool const withTarget = nbm::CallArm::sameCall (m_hisCall, target);
+  // IC8TEM-Claude (11/12, IK0NHT, revisione): l'attesa armata da sola dalla voce 250 si chiude se l'operatore ha preso
+  // un'altra strada (TX verso un altro o col CQ, altro nominativo nel campo DX): lo scatto gli porterebbe via la chiamata
+  if (m_nbmCallArmAuto && m_nbmCallArm.state () == nbm::CallArmState::Waiting)
+    {
+      auto const field = ui->dxCallEntry->text ().trimmed ();
+      if (nbm::jtdxseq::autoWaitOperatorMoved (m_auto, m_ntx == 6, withTarget, field.isEmpty (),
+                                               nbm::CallArm::sameCall (field, target)))
+        {
+          LOG_INFO ("AGGANCIO: attesa di " << target.toStdString () << " (voce 250) chiusa, l'operatore chiama "
+                    << (m_auto && m_ntx == 6 ? std::string {"CQ"} : (field.isEmpty () ? m_hisCall : field).toStdString ()));
+          m_nbmCallArm.disarm ();
+          m_nbmCallArmAuto = false;
+          nbmCallArmDecorate ();
+          return;
+        }
+    }
   bool const pastCall = m_QSOProgress != CALLING && m_QSOProgress != REPLYING;
   nbm::CallArmContext c;
   c.nowMs = QDateTime::currentMSecsSinceEpoch () + s_nbmCallArmDemoShiftMs;
@@ -287,6 +305,17 @@ void MainWindow::nbmCallArmComplete ()
       LOG_INFO ("AGGANCIO: TX spenta, torno in attesa di " << target.toStdString ());
       break;
     }
+  // IC8TEM-Claude (11/12, IK0NHT, revisione): l'attesa armata dalla voce 250 richiama al massimo
+  // nbm::jtdxseq::autoWaitMaxCalls volte, poi si chiude (mai TX senza fine con nessuno alla radio)
+  if (m_nbmCallArmAuto && m_nbmCallArm.state () == nbm::CallArmState::Waiting
+      && nbm::jtdxseq::autoWaitExhausted (m_nbmCallArm.fires ()))
+    {
+      LOG_INFO ("AGGANCIO: " << target.toStdString () << " richiamato " << m_nbmCallArm.fires ()
+                << " volte senza QSO dopo la voce 250, attesa chiusa");
+      statusBar ()->showMessage (tr ("No QSO with %1 after %2 calls: no longer waiting").arg (target).arg (m_nbmCallArm.fires ()), 8000);
+      m_nbmCallArm.disarm ();
+      m_nbmCallArmAuto = false;
+    }
   nbmCallArmDecorate ();
 }
 
@@ -294,6 +323,7 @@ void MainWindow::nbmCallArmQsoLogged (QString const& call)
 {
   auto const target = m_nbmCallArm.call ();
   if (!m_nbmCallArm.qsoLogged (call)) return;
+  m_nbmCallArmAuto = false;
   LOG_INFO ("AGGANCIO: QSO con " << target.toStdString () << " nel log, disarmato");
   statusBar ()->showMessage (tr ("Call lock off: QSO with %1 logged").arg (target), 5000);
   nbmCallArmDecorate ();
@@ -302,6 +332,7 @@ void MainWindow::nbmCallArmQsoLogged (QString const& call)
 void MainWindow::nbmCallArmHalt ()
 {
   auto const target = m_nbmCallArm.call ();
+  m_nbmCallArmAuto = false;
   if (!m_nbmCallArm.halt ()) return;
   LOG_INFO ("AGGANCIO: Halt TX, disarmato " << target.toStdString ());
   nbmCallArmDecorate ();
