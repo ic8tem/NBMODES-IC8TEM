@@ -1228,3 +1228,8 @@ Brevi, FATTE il 11/12 (voce 320, ramo `v320-stringere-normale`), IC8TEM: «vedi 
 - vista compatta, MSHV, JTDX, G19 e WSPR: prima di entrarci la scheda torna alla compattazione 3, foto uguali alla 1.9.0. I minimi della colonna sinistra si calcolano con la scheda stretta (revisione).
 - registro: con NBM_LAYOUT_DEBUG la riga «LAYOUTDBG scheda dei comandi larga X px, finestra W, tagliati: …» elenca testi o pulsanti tagliati o fuori vista.
 Prova: test_nbm_card_narrow (nuova), foto prova-v320 it/en/de a 1630/1280/1024/750 px prima e dopo (`NBMODES-build/v320-shots`).
+Brevi, FATTE l'11/12 sera (voce 350, ramo `v350-rientro-cq`, urgente), IC8TEM: «mi serve un bottone per il rientro sulla frequenza di CQ» (schermata MSK144 2 m, sked con PD4DX su 144,325 dalla chat KST):
+- pulsante «Rientro CQ» nella riga di «Tx CQ nnn», subito dopo la casella (vista JTDX: accanto a «Tx CQ»); visibile solo dove c'è «Tx CQ» (MSK144 e modi VHF), così in FT8/FT4 la finestra non si allarga.
+- Scelta: è il dial da cui si chiamava CQ, NON la frequenza della casella «Tx CQ nnn» (con «Tx CQ» acceso il dial è quello di ascolto, quindi tornandoci torna anche il CQ su nnn). Si memorizzano da soli dial, frequenze audio TX/RX, modo e banda quando parte la TX di un CQ che è la prima trasmissione su quel dial (il «poi CQ» automatico dopo lo sked non cancella il CQ vero); restano nelle impostazioni (`NBM/CqReturn/...`).
+- Spento senza CQ memorizzato, in TX/Accorda/PTT o con «Abilita TX» acceso, con il CQ su un'altra banda o in un altro modo, o se si è già lì. Il fumetto dice frequenza, modo e audio del CQ. Il clic usa lo stesso percorso dello sked di Astro (rifiutato in TX, con la radio in recupero o fuori gamma), non trasmette mai.
+- Prova: `test_nbm_cq_return`.
