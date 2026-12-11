@@ -1449,6 +1449,25 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   sul modello di `Transceiver/HamlibTransceiver.cpp`/`PollingTransceiver.cpp`.
 - **Rischi**: controllo radio e PTT nuovi = rischio TX alto. Va provato su ogni radio vera.
 - **Dimensione**: lunga.
+- **FATTA IN PARTE 11/12 (ramo locale `v41-radio`, da unire; installatore di prova 1.7.3-v41)**:
+  - **Elenco unico** (`Transceiver/NbmRigCatalog.*`, `Configuration.cpp`): il testo delle voci resta il nome del .ini, il
+    motore è solo disegnato a destra (delegato) e nel suggerimento. Alias presi da `rigctl-jtdx --list` di JTDX 159-32A e
+    160-rc4…rc10 e dai nomi radio di MSHV 2.76.7, confrontati a mano col nostro Hamlib 4.7.2: niente alias per numero
+    (il 1051 è «Guohe Q900» in JTDX e «Yaesu FTX-1» da noi), niente alias per Guohe Q900/PMR-171 (driver diverso),
+    «Yaesu FT-DX101» e «Elecraft K3/KX3» (più modelli). All'avvio solo nome uguale e alias; il confronto senza spazi e
+    trattini solo nell'importazione da JTDX/MSHV, e allora la radio non è spuntata.
+  - **CAT nativo** (`Transceiver/NbmNativeCat.*` protocollo, `Transceiver/NbmNativeCatTransceiver.*` adattatore):
+    Icom CI-V (indirizzo da 19 00 o dalle 25 radio più comuni, frequenza a 5/6 byte, modo dati 1A 06, PTT 1C 00),
+    Kenwood/Elecraft (ID, FA a 11 cifre, MD/DA, K3 MD6, PTT TX/TX1/RX, stato da IF), Yaesu NEWCAT (ID, FA a 8 o 9 cifre
+    come risponde la radio, MD0x, PTT TX1/TX0, stato da TX;). PTT via CAT, DTR/RTS sulla porta del CAT (linea bassa
+    all'apertura e alla chiusura, niente ripristino delle linee di Qt) o Hamlib «None» su un'altra porta.
+  - **Revisione avversaria** (11/12, due agenti): corretti ritorno in RX non verificato (ora riletto, 3 tentativi, poi
+    errore a schermo), RX all'avvio se la radio era rimasta in TX, scritture seriali non controllate, letture in TX che
+    ritardavano l'RX, RTS con handshake hardware (rifiutato), porta PTT vuota/«None», driver della famiglia sbagliata,
+    alias Guohe/FT-DX101/K3-KX3, codifica dei commenti, nome sotto la scritta del motore.
+  - **Mancano**: FlexRadio/PowerSDR/Thetis, Ten-Tec, Alinco, Xiegu, Lab599 e le altre famiglie native di MSHV; potenza e
+    ROS con il CAT nativo; split sulla radio. **Nessuna famiglia nativa è stata provata con una radio vera**: prima di
+    consigliarle, prova di ricezione e di PTT (carico fittizio) su IC-7300, TS-590 e FT-991.
 
 ### 42. R8 QMAP/MAP65 con I/Q TCI
 - **Fonte**: «QMAP/MAP65 con IQ TCI (EME 10 GHz)» (nel piano).

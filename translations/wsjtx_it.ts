@@ -1104,6 +1104,10 @@
 <context>
     <name>Configuration</name>
     <message>
+        <source>native CAT</source>
+        <translation>CAT nativo</translation>
+    </message>
+    <message>
         <source>Latitude:</source>
         <translation>Latitudine:</translation>
     </message>
@@ -1163,6 +1167,10 @@
 </context>
 <context>
     <name>Configuration::impl</name>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Motore: %1</translation>
+    </message>
     <message>
         <source>The name %1 cannot be found (%2).</source>
         <translation>Il nome %1 non si trova (%2).</translation>
@@ -5006,6 +5014,21 @@ Errore: %2 - %3</translation>
         <location filename="../models/IARURegions.cpp" line="90"/>
         <source>IARU Region</source>
         <translation>Regione IARU</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>CAT nativo: il PTT su RTS della porta CAT non funziona con l&apos;handshake Hardware, scegli Nessuno</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>CAT nativo: la radio non è collegata</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>CAT nativo: lo split sulla radio non c&apos;è, scegli Operazione split «Simula»</translation>
     </message>
 </context>
 <context>
@@ -19529,6 +19552,22 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
 <context>
     <name>QObject</name>
     <message>
+        <source>cannot write to %1: %2</source>
+        <translation>non riesco a scrivere su %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>scegli la porta seriale della radio in Impostazioni &gt; Radio</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>non riesco ad aprire %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>la porta seriale è chiusa</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
         <translation>SDRangel: porta UDP %1 occupata (%2)</translation>
@@ -28087,6 +28126,10 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>in NBMODES la stessa radio ha un altro nome: controlla il modello, poi spuntala</translation>
+    </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="0"/>
         <source>Meaning not verified in the MSHV code</source>

@@ -1,0 +1,396 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (11/12, voce 41): radio CAT native. Vedi NbmNativeCatTransceiver.hpp.
+#include "NbmNativeCatTransceiver.hpp"
+
+#include <QSerialPort>
+
+#include "moc_NbmNativeCatTransceiver.cpp"
+
+using nbm::nativecat::Family;
+namespace nc = nbm::nativecat;
+
+char const * const NbmNativeCatTransceiver::icom_name {"Icom CI-V (native)"};
+char const * const NbmNativeCatTransceiver::kenwood_name {"Kenwood/Elecraft (native)"};
+char const * const NbmNativeCatTransceiver::yaesu_name {"Yaesu NEWCAT (native)"};
+
+namespace
+{
+  class SerialPort final
+    : public NbmNativeCatTransceiver::Port
+  {
+  public:
+    SerialPort (TransceiverFactory::ParameterPack const& p, Family f)
+      : name_ {p.serial_port}
+      , baud_ {p.baud}
+      , data_ {TransceiverFactory::seven_data_bits == p.data_bits ? QSerialPort::Data7 : QSerialPort::Data8}
+      // senza scelta: 2 bit di stop per le Yaesu NEWCAT (come Hamlib), 1 per le altre
+      , stop_ {TransceiverFactory::two_stop_bits == p.stop_bits ? QSerialPort::TwoStop
+               : TransceiverFactory::one_stop_bit == p.stop_bits ? QSerialPort::OneStop
+               : Family::Yaesu == f ? QSerialPort::TwoStop : QSerialPort::OneStop}
+      , flow_ {TransceiverFactory::handshake_hardware == p.handshake ? QSerialPort::HardwareControl
+               : TransceiverFactory::handshake_XonXoff == p.handshake ? QSerialPort::SoftwareControl
+               : QSerialPort::NoFlowControl}
+    {
+    }
+
+    void open () override
+    {
+      if (name_.trimmed ().isEmpty ())
+        throw nc::Error {QObject::tr ("choose the serial port of the radio in Settings > Radio")};
+      // IC8TEM-Claude (11/12, revisione voce 41): parametri impostati PRIMA dell'apertura (Qt li applica
+      // all'apertura), cosi' fra open () e set_lines () passa il meno possibile con DTR com'era nel driver
+      port_.setPortName (name_);
+      port_.setBaudRate (baud_ > 0 ? baud_ : 9600);
+      port_.setDataBits (data_);
+      port_.setParity (QSerialPort::NoParity);
+      port_.setStopBits (stop_);
+      port_.setFlowControl (flow_);
+      // alla chiusura Qt rimetterebbe le linee come le aveva trovate (spesso DTR alto = TX con
+      // «USB SEND = DTR»): no
+#if defined (__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
+#if QT_DEPRECATED_SINCE(5, 3)
+      port_.setSettingsRestoredOnClose (false);
+#endif
+#if defined (__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+      if (!port_.open (QIODevice::ReadWrite))
+        throw nc::Error {QObject::tr ("cannot open %1: %2").arg (name_, port_.errorString ())};
+    }
+
+    void close () override
+    {
+      if (port_.isOpen ())
+        {
+          port_.waitForBytesWritten (300);      // «RX;» ancora in coda: prima esce, poi si chiude
+          port_.close ();
+        }
+    }
+
+    void set_lines (bool dtr, bool rts) override
+    {
+      set_dtr (dtr);
+      if (QSerialPort::HardwareControl != flow_) set_rts (rts);
+    }
+
+    void set_dtr (bool on) override
+    {
+      if (port_.isOpen ()) port_.setDataTerminalReady (on);
+    }
+
+    void set_rts (bool on) override
+    {
+      if (port_.isOpen ()) port_.setRequestToSend (on);
+    }
+
+    void write (QByteArray const& data) override
+    {
+      if (!port_.isOpen ()) throw nc::Error {QObject::tr ("the serial port is closed")};
+      // una scrittura persa (adattatore USB disturbato dalla RF) e' un errore, non un comando riuscito
+      if (port_.write (data) != data.size () || (port_.bytesToWrite () && !port_.waitForBytesWritten (500)))
+        throw nc::Error {QObject::tr ("cannot write to %1: %2").arg (name_, port_.errorString ())};
+    }
+
+    QByteArray read (int timeoutMs) override
+    {
+      if (!port_.isOpen ()) return {};
+      if (!port_.bytesAvailable () && !port_.waitForReadyRead (timeoutMs > 0 ? timeoutMs : 1)) return {};
+      return port_.readAll ();
+    }
+
+    void clear () override
+    {
+      if (!port_.isOpen ()) return;
+      port_.readAll ();
+      port_.clear (QSerialPort::Input);
+    }
+
+  private:
+    QString name_;
+    int baud_;
+    QSerialPort::DataBits data_;
+    QSerialPort::StopBits stop_;
+    QSerialPort::FlowControl flow_;
+    QSerialPort port_;
+  };
+}
+
+void NbmNativeCatTransceiver::register_transceivers (logger_type *, TransceiverFactory::Transceivers * registry,
+                                                     unsigned icom_id, unsigned kenwood_id, unsigned yaesu_id)
+{
+  using Caps = TransceiverFactory::Capabilities;
+  (*registry)[icom_name] = Caps {icom_id, Caps::serial, true};
+  (*registry)[kenwood_name] = Caps {kenwood_id, Caps::serial, true, true};   // TX1: audio dal connettore dati
+  (*registry)[yaesu_name] = Caps {yaesu_id, Caps::serial, true};
+}
+
+auto NbmNativeCatTransceiver::serial_port (TransceiverFactory::ParameterPack const& params) -> PortMaker
+{
+  auto const family = params.rig_name == kenwood_name ? Family::Kenwood
+    : params.rig_name == yaesu_name ? Family::Yaesu : Family::IcomCiv;
+  return [params, family] () {return std::unique_ptr<Port> {new SerialPort {params, family}};};
+}
+
+auto NbmNativeCatTransceiver::ptt_line_on_cat_port (TransceiverFactory::ParameterPack const& p) -> PortLine
+{
+  if (TransceiverFactory::PTT_method_DTR != p.ptt_type && TransceiverFactory::PTT_method_RTS != p.ptt_type) return PortLine::none;
+  // porta vuota o «None» = porta del CAT, come in Configuration e HamlibTransceiver; «\.COM3» = «COM3»
+  auto plain = [] (QString s) {
+    s = s.trimmed ();
+    if (s.startsWith (QLatin1String {"\\\\.\\"})) s = s.mid (4);
+    return s;
+  };
+  auto const ptt = plain (p.ptt_port);
+  auto const same = ptt.isEmpty () || 0 == ptt.compare ("None", Qt::CaseInsensitive)
+    || 0 == ptt.compare ("CAT", Qt::CaseInsensitive)
+    || (!plain (p.serial_port).isEmpty () && 0 == ptt.compare (plain (p.serial_port), Qt::CaseInsensitive));
+  if (!same) return PortLine::none;
+  return TransceiverFactory::PTT_method_DTR == p.ptt_type ? PortLine::dtr : PortLine::rts;
+}
+
+NbmNativeCatTransceiver::NbmNativeCatTransceiver (logger_type * logger, Family family, PortMaker make_port,
+                                                  std::unique_ptr<TransceiverBase> wrapped,
+                                                  TransceiverFactory::ParameterPack const& params,
+                                                  QObject * parent)
+  : PollingTransceiver {logger, params.poll_interval, parent}
+  , family_ {family}
+  , make_port_ {std::move (make_port)}
+  , wrapped_ {std::move (wrapped)}
+  , cat_ptt_ {TransceiverFactory::PTT_method_CAT == params.ptt_type}
+  , line_ {ptt_line_on_cat_port (params)}
+  , rear_audio_ {TransceiverFactory::TX_audio_source_rear == params.audio_source}
+  , force_dtr_ {params.force_dtr}
+  , dtr_high_ {params.dtr_high}
+  , force_rts_ {params.force_rts}
+  , rts_high_ {params.rts_high}
+  , hardware_handshake_ {TransceiverFactory::handshake_hardware == params.handshake}
+{
+}
+
+NbmNativeCatTransceiver::~NbmNativeCatTransceiver ()
+{
+  // ultima rete di sicurezza: mai lasciare il PTT acceso
+  if (port_)
+    {
+      try
+        {
+          if (keyed_ && cat_ptt_ && driver_) driver_->setPtt (false, rear_audio_);
+        }
+      catch (...) {}
+      try
+        {
+          key_line (false);
+          port_->close ();
+        }
+      catch (...) {}
+    }
+}
+
+auto NbmNativeCatTransceiver::to_mode (nc::Mode m) -> MODE
+{
+  switch (m)
+    {
+    case nc::Mode::CW: return CW;
+    case nc::Mode::CWR: return CW_R;
+    case nc::Mode::USB: return USB;
+    case nc::Mode::LSB: return LSB;
+    case nc::Mode::FSK: return FSK;
+    case nc::Mode::FSKR: return FSK_R;
+    case nc::Mode::DataU: return DIG_U;
+    case nc::Mode::DataL: return DIG_L;
+    case nc::Mode::AM: return AM;
+    case nc::Mode::FM: return FM;
+    case nc::Mode::DataFM: return DIG_FM;
+    default: return UNK;
+    }
+}
+
+nc::Mode NbmNativeCatTransceiver::from_mode (MODE m)
+{
+  switch (m)
+    {
+    case CW: return nc::Mode::CW;
+    case CW_R: return nc::Mode::CWR;
+    case USB: return nc::Mode::USB;
+    case LSB: return nc::Mode::LSB;
+    case FSK: return nc::Mode::FSK;
+    case FSK_R: return nc::Mode::FSKR;
+    case DIG_U: return nc::Mode::DataU;
+    case DIG_L: return nc::Mode::DataL;
+    case AM: return nc::Mode::AM;
+    case FM: return nc::Mode::FM;
+    case DIG_FM: return nc::Mode::DataFM;
+    default: return nc::Mode::Unknown;
+    }
+}
+
+void NbmNativeCatTransceiver::fail (nc::Error const& e)
+{
+  CAT_ERROR (e.what ());
+  throw error {QString::fromStdString (e.what ())};
+}
+
+void NbmNativeCatTransceiver::key_line (bool on)
+{
+  if (!port_) return;
+  if (PortLine::dtr == line_) port_->set_dtr (on);
+  else if (PortLine::rts == line_) port_->set_rts (on);
+}
+
+int NbmNativeCatTransceiver::do_start ()
+{
+  CAT_TRACE ("starting");
+  keyed_ = false;
+  // con l'handshake hardware RTS lo comanda Windows (alto finche' la porta e' aperta): non puo' fare il PTT
+  if (PortLine::rts == line_ && hardware_handshake_)
+    throw error {tr ("native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None")};
+  if (wrapped_) wrapped_->start (0);
+  try
+    {
+      port_ = make_port_ ();
+      port_->open ();
+      // subito dopo l'apertura, come Hamlib: la linea del PTT bassa; le altre come chieste nelle
+      // Impostazioni (Force Control Lines), altrimenti basse
+      bool dtr = force_dtr_ && dtr_high_;
+      bool rts = !hardware_handshake_ && force_rts_ && rts_high_;
+      if (PortLine::dtr == line_) dtr = false;
+      if (PortLine::rts == line_) rts = false;
+      port_->set_lines (dtr, rts);
+      driver_ = nc::Driver::make (family_, port_.get ());
+      auto const model = driver_->identify ();
+      // IC8TEM-Claude (11/12, revisione voce 41): una radio rimasta in TX (errore o riconnessione)
+      // torna in ricezione prima di ogni altra cosa, con la verifica del driver
+      if (cat_ptt_) driver_->setPtt (false, rear_audio_);
+      auto const f = driver_->frequency ();
+      auto const m = driver_->mode ();
+      CAT_INFO ("native CAT: " << model << " at " << f << " Hz");
+      update_rx_frequency (f);
+      observe_mode (to_mode (m));
+    }
+  catch (nc::Error const& e)
+    {
+      driver_.reset ();
+      if (port_) port_->close ();
+      port_.reset ();
+      fail (e);
+    }
+  return 0;
+}
+
+void NbmNativeCatTransceiver::do_stop ()
+{
+  if (keyed_)
+    {
+      try
+        {
+          if (cat_ptt_ && driver_) driver_->setPtt (false, rear_audio_);
+        }
+      catch (...) {}
+      keyed_ = false;
+    }
+  key_line (false);                             // sempre, anche se non risulta in TX
+  driver_.reset ();
+  if (port_) port_->close ();
+  port_.reset ();
+  if (wrapped_) wrapped_->stop ();
+  CAT_TRACE ("stopped");
+}
+
+bool NbmNativeCatTransceiver::frequency_readback_expected (RigFrequency::Path path, Frequency target) const
+{
+  return !state ().ptt () && (path == RigFrequency::Path::Rx || target);
+}
+
+void NbmNativeCatTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignore*/)
+{
+  CAT_TRACE (f << ' ' << state ());
+  if (!driver_) throw error {tr ("native CAT: the radio is not connected")};
+  try
+    {
+      driver_->setFrequency (f);
+    }
+  catch (nc::Error const& e) {fail (e);}
+  update_rx_frequency (f);
+  if (UNK != m) do_mode (m);
+}
+
+void NbmNativeCatTransceiver::do_tx_frequency (Frequency tx, MODE, bool /*no_ignore*/)
+{
+  CAT_TRACE (tx << ' ' << state ());
+  if (tx)
+    throw error {tr ("native CAT: split on the radio is not supported, choose Split Operation \"Fake It\"")};
+  update_split (false);
+  update_other_frequency (0);
+}
+
+void NbmNativeCatTransceiver::do_mode (MODE m)
+{
+  CAT_TRACE (m << ' ' << state ());
+  if (!driver_) throw error {tr ("native CAT: the radio is not connected")};
+  try
+    {
+      driver_->setMode (from_mode (m));
+    }
+  catch (nc::Error const& e) {fail (e);}
+  update_mode (m);
+}
+
+void NbmNativeCatTransceiver::do_ptt (bool on)
+{
+  CAT_TRACE (on << ' ' << state ());
+  if (cat_ptt_)
+    {
+      if (!driver_)
+        {
+          if (on) throw error {tr ("native CAT: the radio is not connected")};
+        }
+      else
+        try
+          {
+            driver_->setPtt (on, rear_audio_);
+          }
+        catch (nc::Error const& e)
+          {
+            if (on)
+              {
+                try {driver_->setPtt (false, rear_audio_);} catch (...) {}
+                keyed_ = false;
+              }
+            // spegnendo: la radio non e' tornata in RX. keyed_ resta vero (do_stop riprova) e
+            // l'errore porta il CAT fuori linea con il messaggio a schermo
+            fail (e);
+          }
+    }
+  else if (PortLine::none != line_)
+    {
+      if (on && !port_) throw error {tr ("native CAT: the radio is not connected")};
+      key_line (on);
+    }
+  else if (wrapped_)
+    {
+      TransceiverState new_state {wrapped_->state ()};
+      new_state.ptt (on);
+      wrapped_->set (new_state, 0);
+    }
+  keyed_ = on;
+  update_PTT (on);
+}
+
+void NbmNativeCatTransceiver::do_poll ()
+{
+  // in TX niente letture: una radio lenta a rispondere ritarderebbe il ritorno in RX (stesso thread)
+  if (!driver_ || keyed_) return;
+  try
+    {
+      if (!state ().ptt ())
+        {
+          auto const f = driver_->frequency ();
+          if (f) update_rx_frequency (f);
+        }
+      observe_mode (to_mode (driver_->mode ()));
+    }
+  catch (nc::Error const& e) {fail (e);}
+}

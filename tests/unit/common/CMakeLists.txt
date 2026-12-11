@@ -1002,6 +1002,24 @@ target_link_libraries (test_nbm_icomlan Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_icomlan COMMAND test_nbm_icomlan)
 set_tests_properties (test_nbm_icomlan PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (11/12, voce 41): driver CAT nativi (Icom CI-V, Kenwood/Elecraft, Yaesu NEWCAT) e elenco
+# radio unico, con radio finte in memoria: niente porta seriale, niente radio vera, niente trasmissione
+add_executable (test_nbm_native_cat
+  test_nbm_native_cat.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/NbmNativeCat.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/NbmNativeCatTransceiver.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/NbmRigCatalog.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/PollingTransceiver.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/TransceiverBase.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/Transceiver.cpp
+  ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp
+  ${CMAKE_SOURCE_DIR}/qt_helpers.cpp
+)
+target_include_directories (test_nbm_native_cat PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_native_cat Boost::log Qt5::SerialPort Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_native_cat COMMAND test_nbm_native_cat)
+set_tests_properties (test_nbm_native_cat PROPERTIES TIMEOUT 120)
+
 # IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria (fase tardiva) - decisioni pure di widgets/NbmTxSwitch.hpp
 # sui toni veri di ft8code/ft4code
 add_executable (test_nbm_tx_switch test_nbm_tx_switch.cpp)

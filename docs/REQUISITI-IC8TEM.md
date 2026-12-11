@@ -36,7 +36,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | #12 | riconoscitore MS a-priori | 5% | WAV veri (piano approvato) | — |
 | G5 | Impostazioni in stile bozzetto | 0% | bozzetto da disegnare | — |
 | U7 | «Mi chiama» nel riquadro TX | 0% | bozzetto da approvare | — |
-| R6 | elenco radio unificato + driver nativi | 0% | — | — |
+| R6 | elenco radio unificato + driver nativi | 80% (voce 41, 11/12, ramo `v41-radio`) | prova delle tre famiglie native con radio vere (nessuna provata in aria) | 1.7.3-v41 (prova) |
 | R8 | QMAP/MAP65 (I/Q TCI) | 0% | — | — |
 | R9 | IC-7610 Main+Sub insieme | 0% | — | — |
 | L2b | lingue extra (set YA-NEC/YAEC, fino a 37) | 0% | dopo L2a | — |
@@ -185,7 +185,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | B2 coppie RX/TX crossband | 90% | 0% | FATTO 5/12: Strumenti › Crossband RX/TX (QO-100 FT8/FT4, RS-44 invertente, 160m Asia, personale), TX = f(RX) sul percorso split; manca la prova in aria |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
-| R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
+| R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 80% | 0% | voce 41 (11/12): elenco con motore, alias JTDX/MSHV, CAT nativo Icom CI-V, Kenwood/Elecraft, Yaesu NEWCAT; provati solo su radio finte |
 | R8 QMAP/MAP65 con I/Q TCI | 0% | 0% | nel piano |
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | L2 le 37 lingue di YA-NEC | 0% | 0% | da fare |
@@ -653,7 +653,7 @@ Ritrovati rileggendo la conversazione compattata; aggiunti qui per non perderli:
 | R3 | Split Fake It e Rig; split acceso da ExpertSDR rispento | FATTO (rc2) |
 | R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | FATTO rc4a (ROS massimo 1,5/2,0/2,5/3,0 in Strumenti, controllo spento sulle bande col transverter; ALC letto via Hamlib e mostrato in Stato; oltre il 30 % Vol TX scende di 0,5 dB al secondo, disattivabile) |
 | R5 | Offset transverter per ogni apparato, separati RX/TX | FATTO rc4a (colonna Offset TX in Impostazioni › Frequenze per ogni configurazione/apparato; vuota = come RX; vale con Split Operation Rig o Fake It; scheda QSO mostra RX e TX) |
-| R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
+| R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | FATTO IN PARTE 11/12 (voce 41, ramo `v41-radio`): Icom LAN era la voce 68. Impostazioni › Radio: accanto a ogni nome il motore (Hamlib, CAT nativo, Icom LAN, TCI, OmniRig, DX Lab, HRD); nomi di JTDX 159/160 e di Hamlib vecchi portati sulla voce giusta (all'avvio e nell'importazione), nomi di MSHV solo nell'importazione e non spuntati; nessun doppione, i nomi già salvati non cambiano. Tre radio nuove «Icom CI-V (native)», «Kenwood/Elecraft (native)», «Yaesu NEWCAT (native)»: CAT sulla seriale senza Hamlib, modello riconosciuto dalla radio, ritorno in RX riletto dalla radio, split solo «Simula». I sorgenti CAT di MSHV non sono nel progetto: i driver sono scritti di nuovo dai manuali CAT pubblici. Test `test_nbm_native_cat` (radio finte), `test_configuration_radio` (savedRigNamesReadUnchangedAndAliasesResolve, unifiedRigListHasNoDuplicatesAndShowsEngines). Mancano: FlexRadio/PowerSDR/Thetis, Ten-Tec, Alinco, Xiegu e le altre famiglie native di MSHV; nessuna famiglia nativa provata con una radio vera |
 | R7 | Server rigctld e TCI verso altri programmi | FATTO rc4a (Strumenti: server rigctld su 127.0.0.1:4532, provato con rigctl -m 2 di Hamlib 4.7; server TCI 1.9 su ws://127.0.0.1:41001, provato con un client WebSocket: saluto, frequenza in lettura/scrittura, modo; PTT in sola lettura in entrambi) |
 | R9 | IC-7610: decodifica di due bande insieme (Main e Sub, audio USB sinistro/destro o due flussi LAN). Scelta del 29/11: doppia decodifica in UNA sola finestra (due pannelli, due decoder) – opzione da tenere in conto, versione da decidere | IN PIANO |
 | R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
