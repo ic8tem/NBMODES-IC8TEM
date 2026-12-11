@@ -91,6 +91,7 @@
 #include "NbmImport.hpp"
 #include "NbmSettingsImport.hpp"   // IC8TEM-Claude (4/12, import impostazioni)
 #include "NbmSupportBundle.hpp"    // IC8TEM-Claude (10/12, voce 153): Aiuto › Crea pacchetto per l'assistenza
+#include "NbmPota.hpp"              // IC8TEM-Claude (10/12, voce 154): spot POTA nella finestra del cluster
 #include <QFileDialog>
 #include <memory>
 #include <QFileInfo>
@@ -11819,8 +11820,16 @@ void MainWindow::nbmSetupCluster ()
   nbmApplyClusterSettings ();
   connect (m_nbmCluster, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
-      while (m_nbmSpots.size () > 500) m_nbmSpots.removeLast ();
-      nbmClusterRefresh ();
+      // IC8TEM-Claude (10/12, voce 154, revisione): al massimo 500 spot del cluster, contati a parte dai POTA (ne
+      // arrivano al massimo 300): prima il tetto unico toglieva i POTA a ogni spot del cluster
+      int cluster = 0;
+      for (int i = 0; i < m_nbmSpots.size (); ++i)
+        if (m_nbmSpots[i].size () <= 8 && ++cluster > 500) m_nbmSpots.removeAt (i--);
+      // tabella ricostruita al massimo ogni 1,5 s: con il pulsante HF un cluster manda anche piu' spot al secondo
+      // e su un PC vecchio a 2 core il ridisegno di centinaia di righe a ogni spot fermerebbe la finestra
+      if (m_nbmClusterWin)
+        if (auto * t = m_nbmClusterWin->findChild<QTimer *> ("nbmClusterRefreshTimer"))
+          if (!t->isActive ()) t->start ();
     });
   auto * win = new QAction {tr ("DX cluster…"), this};
   connect (win, &QAction::triggered, this, [this] {nbmClusterWindow ();});
@@ -11898,32 +11907,99 @@ void MainWindow::nbmClusterWindow ()
   connect (m_nbmCluster, &nbm::ClusterClient::stateChanged, state, showState);
   head->addWidget (title);
   head->addStretch (1);
+  auto * potaState = new QLabel {dlg};   // voce 154: stato della lettura POTA
+  potaState->setObjectName ("nbmMuted");
+  head->addWidget (potaState);
+  head->addSpacing (12);
   head->addWidget (state);
   v->addLayout (head);
   auto * filters = new QHBoxLayout;
   filters->addWidget (new QLabel {tr ("Bands"), dlg});
-  auto const bandsOn = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ();
+  // voce 154: «6 m» salvato dalle versioni di prima (testo del pulsante) vale come «6m»
+  auto const bandsOn = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ().replaceInStrings (" ", "");
   auto const modesOn = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
-  auto toggle = [this, dlg, filters] (QString const& text, bool on, QString const& key) {
+  // IC8TEM-Claude (10/12, voce 154): si salva il valore («6m»), non il testo del pulsante («6 m»): prima, dopo un clic
+  // su una banda, il filtro confrontava «6 m» con la banda «6m» dello spot e la tabella restava vuota
+  auto toggle = [this, dlg, filters] (QString const& text, bool on, QString const& key, QString const& value) {
       auto * b = new QPushButton {text, dlg};
       b->setCheckable (true);
       b->setChecked (on);
       b->setProperty ("nbmKey", key);
+      b->setProperty ("nbmValue", value);
       b->setStyleSheet ("QPushButton:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}");
       connect (b, &QPushButton::toggled, this, [this, b, key] (bool) {
           QStringList list;
           for (auto * o : b->parentWidget ()->findChildren<QPushButton *> ())
-            if (o->property ("nbmKey").toString () == key && o->isChecked ()) list << o->text ();
+            if (o->property ("nbmKey").toString () == key && o->isChecked ()) list << o->property ("nbmValue").toString ();
           m_settings->setValue (key, list);
           nbmClusterRefresh ();
         });
       filters->addWidget (b);
+      return b;
     };
-  for (auto const& b : {"6m", "4m", "2m", "70cm", "23cm"}) toggle (QString {b}.replace ("m", " m").replace ("c m", " cm"), bandsOn.contains (b), "NBM/Cluster/Bands");
+  // voce 154: «HF» = 160-10 m in un solo pulsante (gli spot POTA sono quasi tutti in HF); spento di serie come prima
+  auto * hfButton = toggle (QStringLiteral ("HF"), bandsOn.contains ("HF"), "NBM/Cluster/Bands", QStringLiteral ("HF"));
+  for (auto const& b : {"6m", "4m", "2m", "70cm", "23cm"}) toggle (QString {b}.replace ("m", " m").replace ("c m", " cm"), bandsOn.contains (b), "NBM/Cluster/Bands", QString {b});
   filters->addSpacing (16);
   filters->addWidget (new QLabel {tr ("Modes"), dlg});
-  for (auto const& m : {"FT8", "MSK144", "Q65", "CW/SSB"}) toggle (m, modesOn.contains (m), "NBM/Cluster/Modes");
+  for (auto const& m : {"FT8", "MSK144", "Q65", "CW/SSB"}) toggle (m, modesOn.contains (m), "NBM/Cluster/Modes", QString {m});
   filters->addSpacing (16);
+  // IC8TEM-Claude (10/12, voce 154, IC8TEM: «ok apri sessione e compila», idea da AetherSDR): fonte POTA, spenta di serie.
+  // Si legge https://api.pota.app/spot/activator ogni 90 s solo con questa finestra aperta e il pulsante acceso: la
+  // lettura vive con la finestra (chiusa la finestra, niente rete). Righe POTA con lo sfondo verde e «POTA» come spotter.
+  auto * potaButton = new QPushButton {QStringLiteral ("POTA"), dlg};
+  potaButton->setCheckable (true);
+  potaButton->setChecked (m_settings->value ("NBM/Cluster/Pota", false).toBool ());
+  potaButton->setToolTip (tr ("Parks on the Air activators (api.pota.app), read every 90 s while this window is open"));
+  potaButton->setStyleSheet ("QPushButton:checked {background: #2e7d32; color: white; border-color: #2e7d32;}");
+  filters->addWidget (potaButton);
+  auto * pota = new nbm::PotaFeed {dlg};
+  pota->setObjectName ("nbmPotaFeed");
+  bool const potaDemo = qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_POTA_DEMO");
+  if (potaDemo) pota->setDemoFile (qEnvironmentVariable ("NBM_POTA_DEMO"));   // prove a vista senza rete
+  bool const potaNet = potaDemo || !qEnvironmentVariableIsSet ("NBM_TEST_GUI");
+  connect (pota, &nbm::PotaFeed::spots, this, [this, potaState] (QList<nbm::pota::Spot> const& list) {
+      // l'elenco POTA e' sempre completo: si tolgono i vecchi e si mettono i nuovi, poi tutto in ordine di ora
+      for (int i = m_nbmSpots.size () - 1; i >= 0; --i)
+        if (m_nbmSpots[i].size () > 8 && m_nbmSpots[i][8].toString () == QLatin1String {"POTA"}) m_nbmSpots.removeAt (i);
+      for (auto const& p : list)
+        m_nbmSpots.append (QVariantList {p.spot.utc, p.spot.kHz, p.spot.dx, p.spot.grid, p.spot.comment, p.spot.spotter,
+                                         p.spot.band (), nbm::pota::modeKey (p.mode), QStringLiteral ("POTA")});
+      std::stable_sort (m_nbmSpots.begin (), m_nbmSpots.end (), [] (QVariantList const& a, QVariantList const& b) {
+          return a[0].toDateTime () > b[0].toDateTime ();
+        });
+      potaState->setText (tr ("POTA: %1 spots, %2 UTC").arg (list.size ()).arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm")));
+      nbmClusterRefresh ();
+    });
+  connect (pota, &nbm::PotaFeed::problem, this, [this, potaState] (QString const& e) {
+      potaState->setText (tr ("POTA: %1").arg (e));
+      nbmNetProblem (QStringLiteral ("POTA"), e);
+    });
+  connect (pota, &nbm::PotaFeed::healthy, this, [this] {nbmNetOk (QStringLiteral ("POTA"));});
+  // finestra chiusa: niente errori POTA nel riquadro Stato (non su destroyed: alla chiusura del programma MainWindow e'
+  // gia' smontata quando si distruggono le finestre figlie)
+  connect (dlg, &QDialog::finished, this, [this] {nbmNetOk (QStringLiteral ("POTA"));});
+  connect (potaButton, &QPushButton::toggled, this, [this, pota, potaNet, potaState, hfButton] (bool on) {
+      m_settings->setValue ("NBM/Cluster/Pota", on);
+      LOG_INFO ("Finestra del cluster: POTA " << (on ? "acceso" : "spento"));
+      if (on && !hfButton->isChecked ()) hfButton->setChecked (true);   // altrimenti la tabella resterebbe quasi vuota
+      if (!on)
+        {
+          for (int i = m_nbmSpots.size () - 1; i >= 0; --i)
+            if (m_nbmSpots[i].size () > 8 && m_nbmSpots[i][8].toString () == QLatin1String {"POTA"}) m_nbmSpots.removeAt (i);
+          potaState->clear ();
+          nbmNetOk (QStringLiteral ("POTA"));
+        }
+      pota->setActive (on && potaNet);
+      nbmClusterRefresh ();
+    });
+  pota->setActive (potaButton->isChecked () && potaNet);
+  // voce 154: foto di prova senza rete (NBM_TEST_GUI + NBM_POTA_DEMO=<json finto> + NBM_POTA_GRAB=<png>): POTA acceso e foto
+  if (potaDemo && qEnvironmentVariableIsSet ("NBM_POTA_GRAB"))
+    {
+      QTimer::singleShot (500, potaButton, [potaButton] {potaButton->setChecked (true);});
+      QTimer::singleShot (4000, dlg, [dlg] {dlg->grab ().save (qEnvironmentVariable ("NBM_POTA_GRAB"));});
+    }
   auto * onlyNew = new QCheckBox {tr ("only new grids/DXCC"), dlg};
   onlyNew->setChecked (m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ());
   connect (onlyNew, &QCheckBox::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/Cluster/OnlyNew", on); nbmClusterRefresh ();});
@@ -11939,6 +12015,11 @@ void MainWindow::nbmClusterWindow ()
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->setShowGrid (false);
   v->addWidget (table, 1);
+  auto * refreshTimer = new QTimer {dlg};   // voce 154: un solo ridisegno ogni 1,5 s per gli spot in arrivo
+  refreshTimer->setObjectName ("nbmClusterRefreshTimer");
+  refreshTimer->setSingleShot (true);
+  refreshTimer->setInterval (1500);
+  connect (refreshTimer, &QTimer::timeout, this, [this] {nbmClusterRefresh ();});
   auto qsy = [this, table] (int row, bool call) {
       auto * it = table->item (row, 0);
       if (!it) return;
@@ -11950,6 +12031,13 @@ void MainWindow::nbmClusterWindow ()
       ui->dxCallEntry->setText (dx);
       if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
       genStdMsgs (m_rpt);
+      // IC8TEM-Claude (10/12, voce 154, revisione): spot in SSB o CW (quasi tutti i POTA, con il pulsante HF): il doppio
+      // clic fa solo QSY e nominativo, mai la TX automatica in un modo digitale sopra una stazione in fonia
+      if (call && it->data (Qt::UserRole).toString () == QLatin1String {"CW/SSB"})
+        {
+          LOG_INFO ("DX cluster: spot CW/SSB, niente TX automatica");
+          return;
+        }
       if (call)
         {
           ui->txrb1->setChecked (true);
@@ -11958,7 +12046,8 @@ void MainWindow::nbmClusterWindow ()
     };
   connect (table, &QTableWidget::cellClicked, this, [qsy] (int r, int) {qsy (r, false);});
   connect (table, &QTableWidget::cellDoubleClicked, this, [qsy] (int r, int) {qsy (r, true);});
-  auto * hint = new QLabel {tr ("Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)"), dlg};
+  auto * hint = new QLabel {tr ("Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)")
+                            + QStringLiteral (" · ") + tr ("green rows = POTA"), dlg};
   hint->setObjectName ("nbmMuted");
   v->addWidget (hint);
   auto * buttons = new QHBoxLayout;
@@ -12008,19 +12097,26 @@ void MainWindow::nbmClusterRefresh ()
   if (!m_nbmClusterWin) return;
   auto * table = m_nbmClusterWin->findChild<QTableWidget *> ("nbmClusterTable");
   if (!table) return;
-  auto const bands = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ();
+  auto const bands = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ().replaceInStrings (" ", "");   // voce 154
   auto const modes = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
   bool const onlyNew = m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ();
-  table->setRowCount (0);
+  bool const potaOn = m_settings->value ("NBM/Cluster/Pota", false).toBool ();   // voce 154
+  // voce 154: righe preparate prima e messe in tabella in un colpo solo (prima insertRow una alla volta)
+  struct Row {QStringList cells; QString modeKey; QString spotter; bool isPota, isNew, countryB4, gridB4, hasGrid;};
+  QList<Row> rows;
   for (auto const& s : m_nbmSpots)
     {
+      if (rows.size () >= 400) break;   // le piu' recenti bastano
+
       auto const dx = s[2].toString ();
       auto const grid = s[3].toString ();
       auto const band = s[6].toString ();
       auto const mode = s[7].toString ();
+      bool const isPota = s.size () > 8 && s[8].toString () == QLatin1String {"POTA"};
+      if (isPota && !potaOn) continue;
       auto modeKey = mode;
       if (mode == "FT4") modeKey = "FT8";
-      if (!bands.contains (band) || !modes.contains (modeKey)) continue;
+      if (!bands.contains (nbm::pota::isHf (band) ? QStringLiteral ("HF") : band) || !modes.contains (modeKey)) continue;
       auto const looked_up = m_logBook.countries ()->lookup (dx);
       bool callB4, countryB4, gridB4, contB4, cqB4, ituB4;
       m_logBook.match (dx, m_mode, grid, looked_up, callB4, countryB4, gridB4, contB4, cqB4, ituB4,
@@ -12031,25 +12127,39 @@ void MainWindow::nbmClusterRefresh ()
           && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
                                   looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew))
         continue;
-      int const r = table->rowCount ();
-      table->insertRow (r);
       bool const lotw = m_config.lotw_users ().user (dx);
-      QStringList const cells {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
-                               s[4].toString (), s[5].toString (), lotw ? QString {"LoTW ●"} : QString {}};
-      for (int c = 0; c < cells.size (); ++c)
+      rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
+                                 s[4].toString (), isPota ? QStringLiteral ("POTA") : s[5].toString (), lotw ? QString {"LoTW ●"} : QString {}},
+                    modeKey, s[5].toString (), isPota, isNew, countryB4, gridB4, !grid.isEmpty ()});
+    }
+  table->setUpdatesEnabled (false);
+  table->setRowCount (0);
+  table->setRowCount (rows.size ());
+  for (int r = 0; r < rows.size (); ++r)
+    {
+      auto const& row = rows[r];
+      for (int c = 0; c < row.cells.size (); ++c)
         {
-          auto * it = new QTableWidgetItem {cells[c]};
-          if (c == 2 || isNew)
+          auto * it = new QTableWidgetItem {row.cells[c]};
+          if (c == 0) it->setData (Qt::UserRole, row.modeKey);   // voce 154: doppio clic senza TX sugli spot CW/SSB
+          if (c == 2 || row.isNew)
             {
               QFont f = it->font ();
-              f.setBold (c == 2 || isNew);
+              f.setBold (true);
               it->setFont (f);
             }
-          if (!countryB4) it->setForeground (QColor {0xd3, 0x2f, 0x2f});        // DXCC nuovo
-          else if (!grid.isEmpty () && !gridB4) it->setForeground (QColor {0x1e, 0x88, 0xe5});   // quadrato nuovo
+          if (!row.countryB4) it->setForeground (QColor {0xd3, 0x2f, 0x2f});        // DXCC nuovo
+          else if (row.hasGrid && !row.gridB4) it->setForeground (QColor {0x1e, 0x88, 0xe5});   // quadrato nuovo
+          if (row.isPota)
+            {
+              // voce 154: verde trasparente, leggibile sia col tema chiaro sia con quello scuro
+              it->setBackground (QColor {0x2e, 0x7d, 0x32, 60});
+              if (c == 5) it->setToolTip (tr ("POTA spot by %1").arg (row.spotter));
+            }
           table->setItem (r, c, it);
         }
     }
+  table->setUpdatesEnabled (true);
   table->resizeColumnsToContents ();
   table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
 }
@@ -15893,6 +16003,7 @@ void MainWindow::nbmEmeRefresh ()
       if (grid.size () < 4 || dx.isEmpty ()) continue;
       if (utc.isValid () && utc.secsTo (now) > 1800) continue;        // ultimi 30 min
       if (!(band == "6m" || band == "2m" || band == "70cm" || band == "23cm")) continue;
+      if (s.value (8).toString () == QLatin1String {"POTA"}) continue;   // voce 154: gli attivatori POTA non sono EME
       if (seen.contains (dx)) continue;
       seen << dx;
       double az = 0, el = 0, dxEl = 0;

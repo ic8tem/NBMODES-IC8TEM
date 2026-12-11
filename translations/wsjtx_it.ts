@@ -29978,6 +29978,26 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
         <translation>Un .zip per IC8TEM con il registro verboso, le impostazioni senza password e la descrizione del PC. Non viene inviato nulla.</translation>
     </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Attivatori Parks on the Air (api.pota.app), letti ogni 90 s mentre questa finestra è aperta</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>righe verdi = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>spot POTA di %1</translation>
+    </message>
 </context>
 <context>
     <name>SupportBundle</name>
@@ -30050,6 +30070,13 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Preparing the support package…</source>
         <translation>Preparo il pacchetto per l&apos;assistenza…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>risposta non leggibile</translation>
     </message>
 </context>
 </TS>
