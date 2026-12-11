@@ -481,8 +481,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass, SSE2 version; releases by Salvatore Raccampo, 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (passaggio LDPC in piu&apos;, versione SSE2; rilasci di Salvatore Raccampo, 9H1SR) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (extra LDPC pass, AVX2 and SSE2 versions) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, GPLv3: superldpc (passaggio LDPC in piu&apos;, versioni AVX2 e SSE2) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
