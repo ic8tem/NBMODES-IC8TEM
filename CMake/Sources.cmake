@@ -311,6 +311,10 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_station.cpp
   widgets/NbmTxLockShared.cpp
   widgets/mainwindow_txlock.cpp
+  widgets/NbmExtrasPage.cpp
+  widgets/NbmSettingsSearch.cpp
+  widgets/NbmDecodeHistory.cpp
+  widgets/mainwindow_decodium.cpp
   widgets/NbmQo100View.cpp
   widgets/mainwindow_qo100.cpp
   widgets/mainwindow_modes.cpp

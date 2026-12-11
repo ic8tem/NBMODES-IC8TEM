@@ -2601,6 +2601,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     }
     nbmStationCheckSetup ();   // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione
     nbmTxLockSetup ();         // IC8TEM-Claude (10/12, voce 212): Strumenti › Blocco della TX fra istanze
+    nbmDecodiumSetup ();       // IC8TEM-Claude (11/12, voci 230-237): idee da Decodium 4 (ALC, storico, priorita', ...)
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
@@ -3555,6 +3556,7 @@ void MainWindow::dataSink(qint64 frames)
   if(ui) ui->signal_meter_widget->setValue(m_px,m_pxmax); // Update thermometer
   if(ui) nbmLevel (m_px, m_pxmax);   // NBMODES: barra MS stile MSHV
   nbmTciAgcFeed (m_px, m_pxmax);     // voce 91: guadagno RX via TCI (solo con la spunta)
+  nbmRxAutoFeed (m_px, m_pxmax);     // voce 231: Vol RX automatico e avviso di ingresso saturo
   if(m_monitoring || m_diskData) {
     m_wideGraph->dataSink2(s,m_df3,m_ihsym,m_diskData,m_px);
   }
@@ -4658,6 +4660,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       // nbmTxSwitchLate decide se il cambio va in aria adesso (finche' si decodifica) o al prossimo periodo
       bool const restartBefore = m_restart;
       QString const onAir = m_currentMessage;
+      nbmWeakRr73Collect (decodedtext);   // voce 237 (revisione): anche il 73 trovato dalla fase tardiva ferma gli RR73 in piu'
       auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
       if (lateForMyQso && !restartBefore) nbmTxSwitchLate (onAir);
     }
@@ -5096,6 +5099,7 @@ bool MainWindow::nbmDirectedCqNotForMe (QString const& message)
 void MainWindow::auto_tx_mode (bool state)
 {
   if (!state) nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): le ripetizioni ripartono da capo
+  if (!state) nbmWeakRr73Reset ("Abilita TX spento");   // voce 237 (revisione): Halt, stop, fine normale
   if (!state) endQsoRepeat (QsoRepeatEnd::AutoDisabled);
   setAutoTxEnabled (state, TxControlOrigin::Automatic);
 }
@@ -9166,6 +9170,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
+        nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
 
 
         // insert blank line, but only if not filtered and no decodes
@@ -10236,7 +10241,15 @@ void MainWindow::guiUpdate()
     // spegneva ("si e' fermato e non va avanti" / "di nuovo non e' partito"); inoltre l'SMSG compound,
     // che inizia con RR73, veniva costruito ma non emesso. Il percorso seriale (slot effettivi <=1) e
     // l'FT8 normale restano invariati: nbmMaTxMsgs e' pieno solo quando guida la MA simultanea.
-    if(is_73 and (m_config.disable_TX_on_73() or b) and !nbmMaDriving) {
+    // IC8TEM-Claude (11/12, voce 237, idea da Decodium 4 di IU8LMC): corrispondente debole (rapporto mandato <= soglia
+    // della scheda «Varie»): dopo il primo RR73 la TX resta accesa e l'RR73 si ripete 1-3 volte, cosi' un RR73 perso
+    // non lascia il QSO a meta'. Il log resta al primo RR73 (m_sentFirst73 e' falso sulle ripetizioni).
+    bool const nbmWeakRr73Msg = msg_parts.contains (QStringLiteral ("RR73")) || msg_parts.contains (QStringLiteral ("RRR"));
+    bool nbmWeakHold = false;
+    if (nbmMaDriving) {}
+    else if (is_73) nbmWeakHold = nbmWeakRr73Hold (m_sentFirst73, nbmWeakRr73Msg, g_iptt == 1 && m_iptt0 == 0);
+    else nbmWeakRr73Reset ("messaggio cambiato");
+    if(is_73 and (m_config.disable_TX_on_73() or b) and !nbmMaDriving and !nbmWeakHold) {
       m_nextCall="";  //### Temporary: disable use of "TU;" messages;
       if(m_nextCall!="") {
         useNextCall();
@@ -20423,6 +20436,7 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
 
 void MainWindow::nbmDailyUpdates ()
 {
+  nbmDxcalAuto ();   // voce 235: elenco DXpedition del giorno (e DXCAL scaricato, se l'opzione e' accesa)
   if (QStandardPaths::isTestModeEnabled ()) return;          // nelle prove automatiche niente rete
   // IC8TEM-Claude (8/12, IC8TEM: «procedi all'aggiornamento»): CALL3.TXT nuovo installato col programma ->
   // CALL3.TXT si riscrive una volta, anche con l'aggiornamento automatico spento

@@ -102,6 +102,12 @@ void MainWindow::applyPendingQsoClear (std::shared_ptr<QsoCompletion> const& con
       || context->phase == QsoCompletion::Phase::Cancelled
       || context->logState != QsoCompletion::LogState::Accepted
       || !context->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod)) return;
+  // IC8TEM-Claude (11/12, voce 237): durante gli RR73 in piu' al corrispondente debole la pulizia del DX call
+  // (che spegne la TX e cambia i messaggi) aspetta la fine della ripetizione (nbmWeakRr73PendingClear la rifa')
+  if (m_nbmWeakRr73.left > 0 && (context->clearDxPending || context->clearGridPending)) {
+    LOG_INFO ("RR73 AI DEBOLI (voce 237): pulizia del DX call rimandata a fine ripetizione");
+    return;
+  }
   bool const clearCall = context->clearDxPending;
   bool const clearGrid = context->clearGridPending;
   context->clearDxPending = false;

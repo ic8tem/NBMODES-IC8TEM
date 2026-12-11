@@ -290,6 +290,7 @@ void MainWindow::nbmLateMaybeStart ()
           SetErrorMode (oldErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
 #endif
           m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", wav});
+          nbmPriorityLateChild (m_nbmLateDecProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
 #ifdef Q_OS_WIN
           SetErrorMode (oldErrMode);
 #endif
@@ -321,6 +322,7 @@ void MainWindow::nbmLateMaybeStart ()
   m_nbmLateProc->setWorkingDirectory (tmp.absolutePath ());
   m_nbmLateStartMs = now;
   m_nbmLateProc->start (exe, args);
+  nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
   LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
             << m_nbmLateSeen.size () << " righe note)");
 }

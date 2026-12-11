@@ -1,6 +1,8 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
+#include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
+#include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 bloccati
 #include <QDateEdit>
@@ -1171,6 +1173,8 @@ private:
   QString editing_group_;
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
+  nbm::ExtrasPage * extras_page_ {nullptr};          // voci 230-237: scheda «Varie»
+  nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
   nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
@@ -4202,6 +4206,20 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     // 1/12: la scheda «Alerts» di WSJT-X era tradotta anch'essa «Notifiche»: due schede con lo stesso nome
     ui_->configuration_tabs->setTabText (ui_->configuration_tabs->indexOf (ui_->alerts_tab), tr ("Alert sounds"));
     ui_->configuration_tabs->setTabText (at + 1, tr ("Log and LoTW"));
+    // IC8TEM-Claude (11/12, voci 230-237, IC8TEM: «235 236 237 233 234 232 231 230, procedi»): idee da Decodium 4
+    // (IU8LMC) in una scheda sola, in fondo: priorita', livello RX, taratura ALC, UDP in piu', RR73 ai deboli
+    {
+      extras_page_ = new nbm::ExtrasPage {settings_};
+      auto * xs = new QScrollArea;
+      xs->setWidgetResizable (true);
+      xs->setFrameShape (QFrame::NoFrame);
+      xs->setObjectName ("extras_tab_scroll_area");
+      xs->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
+      xs->setWidget (extras_page_);
+      ui_->configuration_tabs->addTab (xs, tr ("Extras"));
+    }
+    // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
+    settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
     for (QWidget * w : {static_cast<QWidget *> (ui_->highlighting_list_view), static_cast<QWidget *> (ui_->highlighting_actions_tool_button),
                         static_cast<QWidget *> (ui_->move_highlighting_up_push_button), static_cast<QWidget *> (ui_->move_highlighting_down_push_button),
                         static_cast<QWidget *> (ui_->color_presets_tool_button), static_cast<QWidget *> (ui_->reset_highlighting_tool_button),
@@ -4577,6 +4595,8 @@ void Configuration::impl::initialize_models ()
   next_group_items_ = group_items_;
   editing_group_.clear ();
   if (notify_page_) notify_page_->load ();
+  if (extras_page_) extras_page_->load ();             // voci 230-237
+  if (settings_search_) settings_search_->invalidate ();   // voce 233: caselle mostrate/nascoste cambiate
   if (qo100_page_) qo100_page_->load ();
   if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
   if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
@@ -6715,6 +6735,7 @@ void Configuration::impl::accept ()
         }
     }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
+  if (extras_page_ && extras_page_->save ()) Q_EMIT self_->extras_changed ();   // voci 230-237
   if (qo100_page_ && qo100_page_->save ()) Q_EMIT self_->qo100_changed ();   // IC8TEM-Claude (9/12, QO-100)
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)

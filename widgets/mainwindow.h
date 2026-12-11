@@ -29,6 +29,7 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QNetworkReply;
 class QTableWidget;
 class QListWidget;
 class QAction;
@@ -227,6 +228,7 @@ class Cloudlog;
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (9/12, voce 91)
 #include "widgets/NbmJtdxSeq.hpp"   // IC8TEM-Claude (11/12, voci 250-251, da JTDX rc9)
+#include "widgets/NbmDecodiumIdeas.hpp"   // IC8TEM-Claude (11/12, voci 230-237: idee da Decodium 4)
 
 #ifdef WIN32
 class MMTTYIF;
@@ -2099,6 +2101,47 @@ private:
   QString m_nbmTxLockGroup;
   bool m_nbmTxLockHeld {false};
   bool m_nbmTxLockFake {false};              // solo prova a vista in --test-mode: finto «sto trasmettendo»
+  // IC8TEM-Claude (11/12, voci 230-237, IC8TEM: «235 236 237 233 234 232 231 230, procedi»): idee da Decodium 4
+  // (IU8LMC), widgets/mainwindow_decodium.cpp; logica pura in widgets/NbmDecodiumIdeas.hpp (test_nbm_decodium)
+  void nbmDecodiumSetup ();
+  void nbmDecodiumApply ();                  // opzioni della scheda «Varie» (avvio e OK delle Impostazioni)
+  void nbmPriorityApply ();                  // 232
+  void nbmRxAutoFeed (float db, float peakDb);   // 231, da dataSink
+  void nbmAlcCalStart ();                    // 230
+  void nbmAlcCalFeed (unsigned alcPermille);
+  void nbmAlcCalFinish (int result);         // -1 = fermata dall'operatore
+  bool nbmWeakRr73Hold (bool firstSignoff, bool rr73, bool txStart);  // 237, TX di un 73/RR73
+  void nbmWeakRr73Reset (char const * why);
+  void nbmAlcCalProcess ();
+  void nbmPriorityLateChild (QProcess * p);
+  void nbmWeakRr73Collect (DecodedText const&);
+  void nbmWeakRr73PendingClear ();
+  void nbmDxcalApply ();                     // 235
+  void nbmDxcalDownload (bool manual);
+  void nbmDxcalAuto ();
+  Q_SIGNAL void nbmDxcalUpdated (QString message);
+  QTimer * m_nbmPrioTimer {nullptr};
+  bool m_nbmPrioWasOn {false};
+  bool m_nbmRxAutoOn {false};
+  bool m_nbmRxClipOn {true};
+  bool m_nbmRxPeriodTx {false};
+  int m_nbmRxAutoIhsym {0};
+  nbm::tciagc::State m_nbmRxAuto;
+  nbm::rxclip::State m_nbmRxClip;
+  QTimer * m_nbmAlcCalTimer {nullptr};
+  nbm::alccal::State m_nbmAlcCal;
+  nbm::alccal::Params m_nbmAlcCalParams;
+  int m_nbmAlcCalTxAtt {0};
+  int m_nbmAlcCalTuneAtt {0};
+  qint64 m_nbmAlcCalLastStepMs {0};
+  int m_nbmAlcCalLatest {-1};
+  bool m_nbmAlcCalHaveNew {false};
+  qint64 m_nbmRxPeriodEndMs {-1};
+  nbm::weakrr73::Params m_nbmWeakRr73Params;
+  nbm::weakrr73::State m_nbmWeakRr73;
+  bool m_nbmWeakRr73LastHold {false};
+  QStringList m_nbmDxcalCalls;
+  QPointer<QNetworkReply> m_nbmDxcalReply;
   quint32 m_nbmTxLockLastOwner {0};
   bool m_nbmTxLockLastYield {false};
   qint64 m_nbmTxLockLastWarnMs {0};
