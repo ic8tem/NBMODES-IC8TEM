@@ -13,6 +13,7 @@
 #include <QVector>
 #include <QWidget>
 #include "widgets/NbmPingStats.hpp"   // IC8TEM-Claude (6/12, voce 9d)
+#include "lib/nbm_pingcolumn.hpp"   // voce 160: PingColumn
 
 class QLabel;
 class QListWidget;
@@ -55,6 +56,9 @@ namespace nbm
     // ricalcolati al piu' una volta al secondo mentre il periodo cresce
     QVector<PingSeg> segs;
     int segColumns {-1};
+    // IC8TEM-Claude (10/12, voce 160): colonne di pingSegments gia' calcolate (24 byte l'una, 72 KB a 30 s), allungate
+    // man mano che arrivano i campioni: la ricerca dei ping non rifa' piu' la FFT di tutto il periodo a ogni chiamata
+    QVector<PingColumn> pingCols;
     void clear ();
   };
 

@@ -71,6 +71,28 @@ namespace nbm
         };
       return v < 0.5f ? mix (a, b, v * 2) : mix (b, c, (v - 0.5f) * 2);
     }
+
+    // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): le colonne di
+    // pingSegments si calcolano una volta sola, quando arrivano i campioni. Prima runLive, updateSegs, runAuto e
+    // accountPeriod rifacevano la FFT di tutto il periodo (circa 3000 colonne) piu' volte al secondo: 17-21% della CPU
+    // in MSK144 nella misura del 10/12 e blocchi della finestra da 150-500 ms a fine periodo sui PC vecchi.
+    // Stessa funzione della libreria (pingColumn): segmenti identici bit per bit (test_nbm_ping_columns)
+    void ensureColumns (PingPeriod & p)
+    {
+      int const want = pingColumnCount (p.samples.size ());
+      int const have = p.pingCols.size ();
+      if (have > want) p.pingCols = QVector<PingColumn> {};   // campioni ricominciati: si riparte da zero
+      if (p.pingCols.size () == want) return;
+      if (p.pingCols.capacity () < want)   // tutto il periodo in una volta: niente riallocazioni mentre cresce
+        p.pingCols.reserve (std::max (want, pingColumnCount (int (p.trPeriod * 12000))));
+      for (int k = p.pingCols.size (); k < want; ++k) p.pingCols.append (pingColumn (p.samples.constData () + k * kPingColumnHop));
+    }
+
+    std::vector<PingSegment> periodSegments (PingPeriod & p, double minDb)
+    {
+      ensureColumns (p);
+      return pingSegmentsFromColumns (p.pingCols.constData (), p.pingCols.size (), minDb);
+    }
   }
 
   void PingPeriod::clear ()
@@ -84,6 +106,8 @@ namespace nbm
     noiseDb = 0.f;
     segs.clear ();
     segColumns = -1;
+    // voce 160: assegnazione e non clear (): dopo previous_ = current_ i dati sono condivisi e clear () li copierebbe
+    pingCols = QVector<PingColumn> {};
   }
 
   // ---------------------------------------------------------------- pannello (ingrandimento o periodo intero)
@@ -708,7 +732,7 @@ namespace nbm
     autoPeriod_ = &p;
     struct Cand {double q; PingSegment seg; int cls; float prob;};
     QVector<Cand> cands;
-    for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size (), 1.5))
+    for (auto const& seg : periodSegments (p, 1.5))
       {
         float prob[kPingClasses];
         pingClassify (seg, prob);
@@ -834,7 +858,7 @@ namespace nbm
     if (msMode_ != "MSK144" || p.samples.size () < 7168) return;
     double const now = p.samples.size () / 12000.0;
     double const T = p.trPeriod > 0 ? p.trPeriod : 30.0;
-    for (auto const& g : pingSegments (p.samples.constData (), p.samples.size (), 4.0))
+    for (auto const& g : periodSegments (p, 4.0))
       {
         if (g.t1 > now - 0.3) continue;   // ping ancora in corso
         bool decoded = false;
@@ -916,6 +940,7 @@ namespace nbm
           }
         ++p.columns;
       }
+    ensureColumns (p);   // voce 160: le colonne della ricerca dei ping, man mano (circa 100 FFT al secondo)
   }
 
   // voce 67: Tono sposta il nero (+/-15 dB), Contrasto cambia la scala (22 dB di serie, da 88 a 5,5 dB).
@@ -1175,7 +1200,7 @@ namespace nbm
     if (p.samples.isEmpty ()) {p.segs.clear (); return;}
     if (p.segColumns >= 0 && p.columns - p.segColumns < 100) return;
     p.segs.clear ();
-    for (auto const& g : pingSegments (p.samples.constData (), p.samples.size (), 4.0))
+    for (auto const& g : periodSegments (p, 4.0))
       p.segs << PingSeg {g.t0, g.t1, g.peakDb, g.freqHz};
     p.segColumns = p.columns;
   }

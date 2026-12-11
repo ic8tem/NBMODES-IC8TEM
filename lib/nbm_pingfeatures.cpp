@@ -10,9 +10,10 @@ namespace nbm
   namespace
   {
     constexpr int kFft = 512, kHop = 120, kLo = 9, kHi = 119;   // 200-2800 Hz, 23,4 Hz per bin
-    void fft (std::vector<std::complex<float>> & a)
+    constexpr int kBins = kHi - kLo + 1;
+    static_assert (kFft == kPingColumnFft && kHop == kPingColumnHop, "colonne di pingSegments");
+    void fft (std::complex<float> * a, int n)
     {
-      int const n = int (a.size ());
       for (int i = 1, j = 0; i < n; ++i)
         {
           int bit = n >> 1;
@@ -39,29 +40,56 @@ namespace nbm
     }
   }
 
+  // voce 160: una colonna, con lo stesso calcolo di prima (finestra di Hann, FFT, potenza 200-2800 Hz) e le somme che
+  // prima pingSegments faceva sullo spettro della colonna (stesse operazioni nello stesso ordine: stessi bit)
+  PingColumn pingColumn (short const * x)
+  {
+    static float const * const win = [] {
+        static float w[kFft];
+        for (int i = 0; i < kFft; ++i) w[i] = 0.5f - 0.5f * std::cos (2 * float (M_PI) * i / (kFft - 1));
+        return w;
+      } ();
+    std::complex<float> buf[kFft];
+    for (int i = 0; i < kFft; ++i) buf[i] = {x[i] * win[i], 0.f};
+    fft (buf, kFft);
+    float spec[kBins];
+    double s = 0;
+    for (int b = kLo; b <= kHi; ++b)
+      {
+        float const p = std::norm (buf[b]) + 1e-3f;
+        spec[b - kLo] = p;
+        s += p;
+      }
+    PingColumn col;
+    col.pw = float (10 * std::log10 (s));
+    float const mx = *std::max_element (spec, spec + kBins);
+    col.nb = 0;
+    col.ce = 0;
+    col.to = 0;
+    for (int i = 0; i < kBins; ++i)
+      {
+        if (spec[i] > mx / 10) ++col.nb;
+        col.ce += i * spec[i];
+        col.to += spec[i];
+      }
+    return col;
+  }
+
   std::vector<PingSegment> pingSegments (short const * x, int n, double minDb)
   {
+    int const cols = pingColumnCount (n);
+    if (cols < 10) return {};
+    std::vector<PingColumn> col (cols);
+    for (int c = 0; c < cols; ++c) col[c] = pingColumn (x + c * kHop);
+    return pingSegmentsFromColumns (col.data (), cols, minDb);
+  }
+
+  std::vector<PingSegment> pingSegmentsFromColumns (PingColumn const * col, int cols, double minDb)
+  {
     std::vector<PingSegment> out;
-    int const cols = n >= kFft ? (n - kFft) / kHop + 1 : 0;
     if (cols < 10) return out;
-    std::vector<std::vector<float>> spec (cols, std::vector<float> (kHi - kLo + 1));
     std::vector<float> pw (cols);
-    std::vector<std::complex<float>> buf (kFft);
-    std::vector<float> win (kFft);
-    for (int i = 0; i < kFft; ++i) win[i] = 0.5f - 0.5f * std::cos (2 * float (M_PI) * i / (kFft - 1));
-    for (int c = 0; c < cols; ++c)
-      {
-        for (int i = 0; i < kFft; ++i) buf[i] = {x[c * kHop + i] * win[i], 0.f};
-        fft (buf);
-        double s = 0;
-        for (int b = kLo; b <= kHi; ++b)
-          {
-            float const p = std::norm (buf[b]) + 1e-3f;
-            spec[c][b - kLo] = p;
-            s += p;
-          }
-        pw[c] = float (10 * std::log10 (s));
-      }
+    for (int c = 0; c < cols; ++c) pw[c] = col[c].pw;
     std::vector<float> sorted = pw;
     std::nth_element (sorted.begin (), sorted.begin () + cols / 2, sorted.end ());
     float const noise = sorted[cols / 2];
@@ -92,24 +120,15 @@ namespace nbm
         s.tPeak = (peak * kHop + kFft / 2) / 12000.0;
         s.peakDb = pw[peak] - noise;
         // banda al picco: bin entro 10 dB dal bin massimo
-        auto const& col = spec[peak];
-        float const mx = *std::max_element (col.begin (), col.end ());
-        int nb = 0;
-        double cen = 0, tot = 0;
-        for (int i = 0; i < int (col.size ()); ++i)
-          {
-            if (col[i] > mx / 10) ++nb;
-            cen += i * col[i];
-            tot += col[i];
-          }
+        int const nb = col[peak].nb;
+        double const cen = col[peak].ce, tot = col[peak].to;
         s.freqHz = (kLo + cen / tot) * 12000.0 / kFft;
         // pendenza della frequenza (Hz/s): centroide delle colonne alte, regressione lineare
         double sx = 0, sy = 0, sxx = 0, sxy = 0, m = 0, sdev = 0, mean = 0;
         int high = 0;
         for (int c = a; c < b; ++c)
           {
-            double ce = 0, to = 0;
-            for (int i = 0; i < int (spec[c].size ()); ++i) {ce += i * spec[c][i]; to += spec[c][i];}
+            double const ce = col[c].ce, to = col[c].to;
             double const t = c * kHop / 12000.0, f = (kLo + ce / to) * 12000.0 / kFft;
             double const w = std::max (0.0, double (pw[c] - noise));
             sx += w * t; sy += w * f; sxx += w * t * t; sxy += w * t * f; m += w;

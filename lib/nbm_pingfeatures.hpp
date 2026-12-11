@@ -6,6 +6,7 @@
 #define NBM_PINGFEATURES_HPP
 
 #include <vector>
+#include "lib/nbm_pingcolumn.hpp"
 
 namespace nbm
 {
@@ -20,6 +21,12 @@ namespace nbm
 
   // samples a 12000 Hz; minDb = soglia sopra il rumore
   std::vector<PingSegment> pingSegments (short const * samples, int n, double minDb = 4.0);
+
+  // voce 160: PingColumn e pingColumnCount in nbm_pingcolumn.hpp (a parte: l'enum PingClass qui sotto ha un valore
+  // Aircraft che si scontra con nbm::Aircraft di NbmAircraft.hpp, e il display MS deve includere solo le colonne)
+  // x: kPingColumnFft campioni
+  PingColumn pingColumn (short const * x);
+  std::vector<PingSegment> pingSegmentsFromColumns (PingColumn const * columns, int cols, double minDb);
 
   // N1: classi della rete
   enum PingClass {Meteor = 0, Aircraft = 1, Spark = 2, Carrier = 3, Noise = 4, kPingClasses = 5};
