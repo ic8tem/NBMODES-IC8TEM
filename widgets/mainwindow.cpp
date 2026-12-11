@@ -1871,6 +1871,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
       tr ("Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First."),
       Qt::ToolTipRole);
   ui->respondComboBox->setMaxVisibleItems (ui->respondComboBox->count ());   // voce 4: tutte le voci insieme, senza scorrere
+  // IC8TEM-Claude (12/12, IK0NHT su WhatsApp: «se io clicco su Wait and pounds lui mi dice auto CQ c'è CQ nessuno ...
+  // non c'è l'opzione Chiama la stazione XYZ»): le voci «CQ: ...» valgono per le risposte al MIO CQ. Il fumetto della
+  // tendina, dove l'operatore cerca, ora dice come chiamare una stazione precisa (aggancio, voce 90) e come restare in
+  // attesa del DX dopo «Ferma la TX se il DX non e' decodificato» (casella «poi attendi il DX»)
+  {
+    auto tip = ui->respondComboBox->toolTip ();
+    auto const extra = QStringLiteral ("<p>") + tr ("These choices are for the replies to <b>your</b> CQ. To call one station as soon as it is decoded (even unattended): write its call in <b>DX Call</b> and <b>right-click Enable Tx</b>. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».") + QStringLiteral ("</p>");
+    int const end = tip.lastIndexOf (QLatin1String ("</body>"));
+    ui->respondComboBox->setToolTip (end >= 0 ? tip.insert (end, extra) : tip + extra);
+  }
   // solo per le prove (NBM_TEST_GUI + NBM_CQ_MENU_DEMO=<png>): a 15 s sceglie «CQ: DXCC+Dist», apre il menu e lo
   // fotografa in <png>, poi mostra il fumetto della voce e lo fotografa in <png senza .png>-fumetto.png
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CQ_MENU_DEMO"))
