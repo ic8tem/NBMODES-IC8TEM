@@ -191,6 +191,7 @@ public:
   StreamStatus check_status (QDataStream const&) const;
   void send_message (QByteArray const&, bool queue_if_pending = true, bool allow_duplicates = false);
   void send_message_immediately (QByteArray const&);
+  void send_extra (QByteArray const&, bool allow_duplicates);   // voce 236
   void remember_decode (SentDecode const&);
   SentDecode const * find_prior_decode (DecodeIdentity const&) const;
   void clear_decode_history ();
@@ -230,6 +231,9 @@ public:
   QQueue<PendingMessage> replay_messages_;
   QQueue<SentDecode> decode_history_;
   QByteArray last_message_;
+  // voce 236: destinatari in piu' (solo unicast, stesso tipo di indirizzo del server principale)
+  QList<QPair<QHostAddress, port_type>> extra_;
+  QByteArray last_extra_message_;
   InhibitStatusSnapshot inhibit_status_;
 };
 
@@ -353,7 +357,14 @@ void MessageClient::impl::pending_datagrams ()
       if (0 <= readDatagram (datagram.data (), datagram.size (), &sender_address, &sender_port))
         {
           TRACE_UDP ("message received from:" << sender_address << "port:" << sender_port);
-          parse_message (datagram);
+          // voce 236 (revisione): i destinatari in piu' ricevono soltanto; le loro richieste (es. Replay all'avvio
+          // di GridTracker) non comandano NBMODES e non rifanno il replay al server principale
+          bool fromExtra = false;
+          for (auto const& d : extra_)
+            if (d.first.isEqual (sender_address, QHostAddress::TolerantConversion) && d.second == sender_port
+                && !(d.first == server_ && d.second == server_port_))
+              fromExtra = true;
+          if (!fromExtra) parse_message (datagram);
         }
     }
   if (hasPendingDatagrams ()) QTimer::singleShot (0, this, &impl::pending_datagrams);
@@ -869,12 +880,29 @@ void MessageClient::impl::drain_replay ()
     }
 }
 
+void MessageClient::impl::send_extra (QByteArray const& message, bool allow_duplicates)
+{
+  // IC8TEM-Claude (11/12, voce 236): stessi messaggi anche ai destinatari in piu' (JTAlert + GridTracker + logger
+  // insieme senza multicast). Non passano dalla coda di «replay»: un replay chiesto dal server principale resta suo.
+  if (extra_.isEmpty ()) return;
+  // revisione: durante un replay chiesto dal server principale niente raffica ai destinatari in piu' (migliaia di
+  // datagrammi di fila sul thread della finestra, senza il passo lento del replay)
+  if (ReplayState::Idle != replay_state_) return;
+  if (!allow_duplicates && message == last_extra_message_) return;
+  for (auto const& d : extra_)
+    if ((d.first.protocol () == server_.protocol () || server_.protocol () == QAbstractSocket::AnyIPProtocol)
+        && !(d.first == server_ && d.second == server_port_))   // lo stesso del principale: non due volte
+      writeDatagram (message, d.first, d.second);
+  last_extra_message_ = message;
+}
+
 void MessageClient::impl::send_message (QByteArray const& message, bool queue_if_pending, bool allow_duplicates)
 {
   if (server_port_)
     {
       if (!server_.isNull ())
         {
+          send_extra (message, allow_duplicates);
           auto const& previous_message = replay_messages_.isEmpty () ? last_message_ : replay_messages_.back ().contents;
           if (allow_duplicates || message != previous_message) // avoid duplicates
             {
@@ -989,6 +1017,19 @@ void MessageClient::set_server_port (port_type server_port)
       m_->cancel_replay ();
       m_->server_port_ = server_port;
       if (m_->dns_lookup_id_ == -1 && !m_->server_.isNull ()) m_->start ();
+    }
+}
+
+void MessageClient::set_extra_destinations (QList<QPair<QString, quint16>> const& destinations)
+{
+  m_->extra_.clear ();
+  m_->last_extra_message_.clear ();
+  for (auto const& d : destinations)
+    {
+      QHostAddress a {d.first};
+      if (a.isNull () || !d.second || is_multicast_address (a) || is_broadcast_address (a)) continue;
+      m_->extra_ << qMakePair (a, port_type (d.second));
+      if (m_->extra_.size () >= 3) break;
     }
 }
 

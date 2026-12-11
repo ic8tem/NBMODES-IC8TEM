@@ -51,6 +51,9 @@ public:
 
   // change the server port messages are sent to
   Q_SLOT void set_server_port (port_type server_port = 0u);
+  // NBMODES-IC8TEM (11/12, voce 236, idea da Decodium 4 di IU8LMC): fino a 3 destinatari in piu' (indirizzo numerico
+  // e porta) che ricevono gli stessi messaggi del server UDP principale, quando questo e' impostato
+  void set_extra_destinations (QList<QPair<QString, quint16>> const& destinations);
 
   // change the server port messages are sent to
   Q_SLOT void set_TTL (int TTL);

@@ -582,6 +582,8 @@ public:
   Q_SIGNAL void hidden_bands_changed () const;
   // IC8TEM-Claude (9/12, QO-100): linguetta QO-100 salvata (NBM/Qo100/*, NBM/Sdr/*), pulsanti della linguetta
   Q_SIGNAL void qo100_changed () const;
+  // IC8TEM-Claude (11/12, voci 230-237): cambiata un'opzione della scheda «Varie» (priorita', UDP in piu', ...)
+  Q_SIGNAL void extras_changed () const;
   Q_SIGNAL void qo100_wide_view_requested () const;
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)

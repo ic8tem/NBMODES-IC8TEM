@@ -17,6 +17,9 @@ namespace nbm
   // NBMODES (AGC -60 dB ripiego): attenuazione RX in software, indipendente dal volume, per
   // quando l'AGC della radio non si abbassa via CAT. Si somma al volume. 0 dB = nessuna.
   inline std::atomic<float> g_rx_atten {1.0f};
+  // IC8TEM-Claude (11/12, voce 231, idea da Decodium 4 di IU8LMC): campioni a fondo scala della scheda audio PRIMA
+  // del volume RX (saturazione che il cursore non puo' riparare). Azzerato dalla finestra principale a fine periodo.
+  inline std::atomic<int> g_rx_clip {0};
 
   inline void setRxGainDb (int db)
   {

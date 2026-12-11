@@ -2564,6 +2564,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       };
     volRow->addLayout (rxGrp);
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
+    mk.rxGain->setObjectName ("nbmRxGainSlider");   // IC8TEM-Claude (11/12, Decodium 231): livello RX automatico (mainwindow_decodium.cpp)
     mk.rxGain->setRange (-60, 20);   // O4 (9/12, IC8TEM): fino a -60 dB in tutti i modi
     mk.rxGain->setPageStep (3);
     mk.rxGain->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile, lo slider non scende sotto
@@ -4483,7 +4484,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
   {
     nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
-    nbm::dxpeditionList ().entries = m_settings->value ("NBM/DXpeditions").toStringList ();
+    nbmDxcalApply ();   // voce 235: DXpedition scritte a mano + quelle in corso dal calendario DXCAL (se accese)
     auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
     m_nbmFt8Menu->addAction (act);   // menù FT8/FT4 (prima in Strumenti)
     connect (act, &QAction::triggered, this, [this] {
@@ -4504,7 +4505,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         wl->addWidget (wanted);
         auto * dl = new QVBoxLayout;
         dl->addWidget (new QLabel {tr ("DXpedition"), &dlg});
-        auto * dxp = new QPlainTextEdit {nbm::dxpeditionList ().entries.join ('\n'), &dlg};
+        // IC8TEM-Claude (11/12, voce 235): nel riquadro solo quelle scritte a mano; quelle del calendario sotto
+        auto * dxp = new QPlainTextEdit {m_settings->value ("NBM/DXpeditions").toStringList ().join ('\n'), &dlg};
         dl->addWidget (dxp);
         h->addLayout (wl);
         h->addLayout (dl);
@@ -4520,6 +4522,45 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         autoCall->setObjectName (QStringLiteral ("nbmWantedAutoCall"));   // per NBM_WANTED_TEST (prova a vista)
         autoCall->setChecked (m_settings->value ("NBM/WantedAutoCall", false).toBool ());
         v->addWidget (autoCall);
+        // IC8TEM-Claude (11/12, voce 235, idea da Decodium 4 di IU8LMC): DXpedition in corso oggi dal calendario
+        // DXCAL (KK7DS, dati NG3K ADXO), aggiunte all'elenco senza scriverle a mano. Spento di serie: niente rete.
+        auto * ng = new QGroupBox {tr ("DXpeditions active today (NG3K calendar, DXCAL)"), &dlg};
+        auto * ngl = new QVBoxLayout {ng};
+        auto * ngUse = new QCheckBox {tr ("Add them to the DXpedition list"), ng};
+        ngUse->setChecked (m_settings->value ("NBM/Ng3kUse", false).toBool ());
+        auto * ngAuto = new QCheckBox {tr ("Download the calendar once a day (about 12 KB)"), ng};
+        ngAuto->setChecked (m_settings->value ("NBM/Ng3kAuto", false).toBool ());
+        auto * ngRow = new QHBoxLayout;
+        auto * ngNow = new QPushButton {tr ("Update now"), ng};
+        auto * ngInfo = new QLabel {ng};
+        ngInfo->setWordWrap (true);
+        auto showActive = [this, ngInfo] {
+            QFile f {m_config.writeable_data_dir ().absoluteFilePath (QStringLiteral ("dxcal.ics"))};
+            QStringList calls;
+            if (f.open (QIODevice::ReadOnly) && f.size () < 2000000)
+              calls = nbm::dxcal::activeCalls (nbm::dxcal::parse (QString::fromUtf8 (f.readAll ())),
+                                               QDateTime::currentDateTimeUtc ().date ());
+            auto const last = m_settings->value ("NBM/Ng3kLast").toDateTime ();
+            ngInfo->setText (!last.isValid () ? tr ("Never downloaded.")
+                             : tr ("Updated %1 UTC. Active today: %2").arg (last.toString (QStringLiteral ("yyyy-MM-dd hh:mm")),
+                                                                            calls.isEmpty () ? tr ("none") : calls.join (QStringLiteral (", "))));
+          };
+        showActive ();
+        connect (ngNow, &QPushButton::clicked, &dlg, [this, ngNow, ngInfo] {
+            ngNow->setEnabled (false);
+            ngInfo->setText (tr ("Downloading…"));
+            nbmDxcalDownload (true);
+          });
+        connect (this, &MainWindow::nbmDxcalUpdated, &dlg, [ngNow, showActive] (QString const&) {
+            ngNow->setEnabled (true);
+            showActive ();
+          });
+        ngRow->addWidget (ngNow);
+        ngRow->addWidget (ngInfo, 1);
+        ngl->addWidget (ngUse);
+        ngl->addWidget (ngAuto);
+        ngl->addLayout (ngRow);
+        v->addWidget (ng);
         auto * bb = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
         connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
         connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
@@ -4536,9 +4577,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         nbm::wantedList ().entries = nbm::CallList::parse (wanted->toPlainText ());
         for (auto const& e : goneMeanwhile)
           nbm::wantedList ().entries.removeAll (e);
-        nbm::dxpeditionList ().entries = nbm::CallList::parse (dxp->toPlainText ());
         m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
-        m_settings->setValue ("NBM/DXpeditions", nbm::dxpeditionList ().entries);
+        m_settings->setValue ("NBM/DXpeditions", nbm::CallList::parse (dxp->toPlainText ()));
+        m_settings->setValue ("NBM/Ng3kUse", ngUse->isChecked ());
+        m_settings->setValue ("NBM/Ng3kAuto", ngAuto->isChecked ());
+        nbmDxcalApply ();   // voce 235: a mano + calendario
         LOG_INFO ("Ricercati: " << nbm::wantedList ().entries.size () << " voci, DXpedition: "
                   << nbm::dxpeditionList ().entries.size () << " voci");
       });
@@ -11207,6 +11250,13 @@ void MainWindow::nbmAlc (Transceiver::TransceiverState const& s)
 {
   auto const was = m_nbmAlc;
   m_nbmAlc = s.ptt () ? s.alc () : 0;
+  // IC8TEM-Claude (11/12, voce 230): durante la taratura col Tune ogni lettura (anche ALC 0) va alla taratura e la
+  // regolazione automatica qui sotto resta ferma (si muoverebbero in due sullo stesso Vol TX)
+  if (m_nbmAlcCal.active)
+    {
+      if (s.ptt () && m_tune) nbmAlcCalFeed (s.alc ());
+      return;
+    }
   if (!s.ptt () && was) LOG_INFO ("ALC: fine TX, Vol TX " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
   if (!s.ptt () || !s.alc () || !m_settings->value ("NBM/AlcAuto", true).toBool ()) return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();

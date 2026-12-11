@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM, voci 230, 231, 232, 236, 237 (11/12, idee da Decodium 4 di IU8LMC): scheda «Varie» delle
+// Impostazioni. Tutto spento di serie tranne l'avviso di ingresso saturo (solo un messaggio nella barra di stato).
+// Chiavi: NBM/ProcPriority, NBM/RxAutoLevel, NBM/RxClipWarn, NBM/AlcTarget, NBM/UdpExtra, NBM/WeakRr73,
+// NBM/WeakRr73Snr, NBM/WeakRr73Extra.
+#pragma once
+
+#include <QWidget>
+
+class QSettings;
+class QCheckBox;
+class QSpinBox;
+class QLineEdit;
+class QLabel;
+
+namespace nbm
+{
+  class ExtrasPage : public QWidget
+  {
+    Q_OBJECT
+
+  public:
+    ExtrasPage (QSettings * settings, QWidget * parent = nullptr);
+    void load ();   // dalle impostazioni salvate (all'apertura della finestra)
+    bool save ();   // all'OK; true = qualcosa e' cambiato
+
+  private:
+    void checkUdp ();
+
+    QSettings * settings_;
+    QCheckBox * priority_;
+    QCheckBox * rxAuto_;
+    QCheckBox * rxClip_;
+    QSpinBox * alcTarget_;
+    QLineEdit * udpExtra_;
+    QLabel * udpStatus_;
+    QCheckBox * weakRr73_;
+    QSpinBox * weakSnr_;
+    QSpinBox * weakExtra_;
+  };
+}

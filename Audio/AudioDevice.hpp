@@ -66,6 +66,10 @@ protected:
             break;
           }
       }
+    // voce 231: ingresso saturo (prima del volume RX); un solo add atomico per blocco
+    int clipped = 0;
+    for (qint16 const * p = first; p != dest; ++p) if (*p >= 32700 || *p <= -32700) ++clipped;
+    if (clipped) nbm::g_rx_clip.fetch_add (clipped, std::memory_order_relaxed);
     if (gain != 1.0f)
       for (qint16 * p = first; p != dest; ++p) *p = nbm::applyRxGain (*p, gain);
   }

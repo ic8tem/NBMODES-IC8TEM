@@ -1168,3 +1168,10 @@ target_include_directories (test_nbm_tx_lock PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_tx_lock Qt5::Test)
 add_test (NAME test_nbm_tx_lock COMMAND test_nbm_tx_lock)
 set_tests_properties (test_nbm_tx_lock PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (11/12, voci 230-237): idee da Decodium 4 (IU8LMC), logica pura
+add_executable (test_nbm_decodium test_nbm_decodium.cpp)
+target_include_directories (test_nbm_decodium PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_decodium Qt5::Test)
+add_test (NAME test_nbm_decodium COMMAND test_nbm_decodium)
+set_tests_properties (test_nbm_decodium PROPERTIES TIMEOUT 30)
