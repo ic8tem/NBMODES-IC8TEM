@@ -90,6 +90,7 @@ QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px
 QPushButton[nbmPill="true"]:checked { background: @accent@; color: @accentfore@; border: 1px solid @accent@; font-weight: 600; }
 QPushButton[nbmPill="true"]:hover { border-color: @accent@; }
 QPushButton[nbmSoon="true"]:disabled { background: transparent; color: @muted@; border: 1px dashed @pillborder@; }
+QPushButton[nbmPill="true"][nbmLocked="true"] { background: transparent; color: @muted@; border: 1px dashed @pillborder@; }
 QLabel#nbmStripHint, QLabel#nbmSpectrumHint { color: @muted@; }
 QPushButton[nbmPill="true"][nbmHop="true"] { border-bottom: 3px solid #e8820c; }
 QProgressBar#nbmCycleBar { background: @pill@; border: 0; border-radius: 3px; }

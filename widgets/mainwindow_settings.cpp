@@ -24,6 +24,8 @@
 #include <QDebug>
 #include <QMessageBox>
 #include "widgets/NbmFtolStart.hpp"
+#include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270)
+#include <QStatusBar>
 
 extern dec_data_t& dec_data;
 extern int outBufSize;
@@ -361,6 +363,25 @@ void MainWindow::readSettings()
   // NBMODES-IC8TEM: FST4, FST4W, JTTY, JT4 e JT9 (tolto il 29/11) non sono tra i modi del programma
   if (!QStandardPaths::isTestModeEnabled () && (m_mode == "FST4" || m_mode == "FST4W" || m_mode == "JTTY" || m_mode == "JT4" || m_mode == "JT9")) m_mode = "FT8";
   m_settings->endGroup();
+  // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti»): Q65 o JT65 salvati come modo
+  // corrente ma non sbloccati (MultiSettings/NbmModoSperimentale*) -> si parte in FT8, niente popup all'avvio, solo una riga nel
+  // registro e un messaggio nella barra di stato a finestra aperta
+  nbmExpLoad ();
+  {
+    nbm::expmodes::Unlocked u;
+    u.q65 = m_nbmExpQ65;
+    u.jt65 = m_nbmExpJT65;
+    auto const start = nbm::expmodes::startupMode (m_mode, u);
+    if (start != m_mode && !m_automated_test)   // prove automatiche (WAV di ctest): come prima
+      {
+        LOG_INFO ("Avvio: il modo salvato " << m_mode.toStdString () << " non e' ancora collaudato in aria e non e' "
+                  "sbloccato, si parte in " << start.toStdString ());
+        m_nbmExpStartupNote = tr ("%1 is not yet tested on the air and is off: started in %2. You can enable it from "
+                                  "the Mode menu or in Settings > General.").arg (m_mode, start);
+        m_mode = start;
+        QTimer::singleShot (3000, this, [this] {statusBar ()->showMessage (m_nbmExpStartupNote, 20000);});
+      }
+  }
 
   // do this outside of settings group because it uses groups internally
   ui->actionAstronomical_data->setChecked (displayAstro);

@@ -431,6 +431,8 @@ On MS mode lines the **hot spot angles** A and B appear (direct azimuth ± δ, A
 
 # EME
 
+> **Q65 and JT65 are off by default** (since 1.9.0): they have not been tested on the air with NBMODES yet. Their entries are visible, greyed out with a padlock; a click opens a window that explains why and offers **Enable anyway (experimental)**. The choice is saved and can be undone or redone in *Settings › General › Modes not yet tested on the air*. If the saved mode is locked at startup, NBMODES starts in FT8. On-air tests are welcome: write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
+
 - **Q65 Pile-up** (*Decode › Q65 Pile-up (EME DXpedition)*): list of callers in the Q65 card, click = call, # = copied you, multiple FTOL.
 - **EME window…** (*Accessories › EME*): table of VHF+ spots with Moon azimuth and elevation for you and the DX, Dgrd and the ✓ mark when the Moon is visible to both. Double-click = DX call.
 - **Open EME chat (emechat.com)**: it opens in the external browser (Edge). If Edge or WebView2 have problems, use **Repair Edge / WebView2…**.

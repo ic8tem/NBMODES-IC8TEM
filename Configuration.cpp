@@ -2,6 +2,7 @@
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
+#include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 bloccati
 #include <QDateEdit>
 #include <QBoxLayout>
 #include <QCheckBox>
@@ -1178,6 +1179,9 @@ private:
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
+  // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 sbloccati (MultiSettings/NbmModoSperimentaleQ65 e JT65), spenti di serie
+  QCheckBox * nbm_exp_q65_ {nullptr};
+  QCheckBox * nbm_exp_jt65_ {nullptr};
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
   int nbm_lotw_days (int spinDays) const
@@ -3935,6 +3939,22 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->gridLayout_4->addWidget (lbl, row, 0);
     ui_->gridLayout_4->addWidget (nbm_screen_size_, row, 1);
   }
+  // IC8TEM-Claude (11/12, voce 270, IC8TEM: «dato che non è mai avvenuto un collaudo in q65 jt65, questi modi restano
+  // spenti, e si avvisa con fumetto e popup se l'operatore li vuole abilitare»): le stesse chiavi del popup, una per
+  // modo; togliere la spunta rimette il blocco (se il modo e' in uso si torna a FT8 dopo l'OK)
+  {
+    auto * box = new QGroupBox {tr ("Modes not yet tested on the air")};
+    auto * lay = new QVBoxLayout {box};
+    auto const tip = tr ("Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen "
+                         "(experimental). Reports to ic8tem@gmail.com are welcome.");
+    nbm_exp_q65_ = new QCheckBox {tr ("Enable Q65 (experimental)")};
+    nbm_exp_q65_->setToolTip (tip);
+    nbm_exp_jt65_ = new QCheckBox {tr ("Enable JT65 (experimental)")};
+    nbm_exp_jt65_->setToolTip (tip);
+    lay->addWidget (nbm_exp_q65_);
+    lay->addWidget (nbm_exp_jt65_);
+    ui_->verticalLayout_4->insertWidget (qMax (0, ui_->verticalLayout_4->count () - 1), box);   // prima dello spazio finale
+  }
   // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): accanto al watchdog, quante volte
   // l'auto-sequenza FT8/FT4/FT2 ripete lo stesso messaggio senza risposta prima di tornare al CQ (0 = mai)
   {
@@ -4529,6 +4549,8 @@ void Configuration::impl::initialize_models ()
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
   if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
+  if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
+  if (nbm_exp_jt65_) nbm_exp_jt65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JT65"), false).toBool ());
   if (lotw_since_on_)
     {
       auto const d = settings_->value ("NBM/LotwSince").toDate ();
@@ -6648,6 +6670,8 @@ void Configuration::impl::accept ()
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
   if (nbm_fsk441_n_) settings_->setValue ("NBM/Fsk441MotoreN", nbm_fsk441_n_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
+  if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270
+  if (nbm_exp_jt65_) settings_->setValue (nbm::expmodes::settingsKey ("JT65"), nbm_exp_jt65_->isChecked ());
   if (lotw_since_on_)
     {
       settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());

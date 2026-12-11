@@ -1272,6 +1272,12 @@ target_include_directories (test_nbm_q65_eme PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_q65_eme Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_q65_eme COMMAND test_nbm_q65_eme)
 set_tests_properties (test_nbm_q65_eme PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65 ... restano spenti»): Q65 e JT65 bloccati finche' non sbloccati
+add_executable (test_nbm_experimental_modes test_nbm_experimental_modes.cpp)
+target_include_directories (test_nbm_experimental_modes PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_experimental_modes Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_experimental_modes COMMAND test_nbm_experimental_modes)
+set_tests_properties (test_nbm_experimental_modes PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (10/12, voce 201, idea di F4NJU/FT8-Autopilot): DXCC non confermati su LoTW (coda MA e Caccia)
 add_executable (test_nbm_lotw_unconfirmed test_nbm_lotw_unconfirmed.cpp
   ${CMAKE_SOURCE_DIR}/Radio.cpp

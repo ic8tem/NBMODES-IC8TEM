@@ -7,6 +7,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QStyle>
 #include <QVBoxLayout>
 #include <QFontMetrics>
 #include <QEvent>
@@ -206,6 +207,20 @@ namespace nbm
       });
     connect (a, &QAction::toggled, b, &QPushButton::setChecked);
     modes_->insertWidget (insertAt, b);
+  }
+
+  void TopBars::setModeLocked (QString const& name, bool locked, QString const& tip)
+  {
+    auto * b = modePills_.value (name);
+    if (!b || b->property ("nbmSoon").toBool ()) return;
+    if (b->property ("nbmLocked").toBool () != locked)
+      {
+        b->setProperty ("nbmLocked", locked);
+        b->style ()->unpolish (b);   // il selettore [nbmLocked="true"] vale solo dopo un nuovo polish
+        b->style ()->polish (b);
+        b->update ();
+      }
+    b->setToolTip (tip);
   }
 
   void TopBars::setHiddenModes (QStringList const& hidden)

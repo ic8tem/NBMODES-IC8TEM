@@ -31,6 +31,10 @@ namespace
 
 void MainWindow::requestModeChange (ModeEntry::Request request, std::function<void()> setup)
 {
+  // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti, e si avvisa con fumetto e popup se
+  // l'operatore li vuole abilitare»): tutti i cambi di modo (menu, pulsanti, pillole, tendine, UDP, QO-100, EME,
+  // Q65 Pile-up) passano di qui; Q65 e JT65 bloccati -> popup o barra di stato, la richiesta non entra in coda
+  if (!nbmExpModeAllowed (request.mode)) return;
   auto const identity = m_modeEntries.submit (std::move (request));
   if (setup) m_modeSetupContinuations.insert (identity, std::move (setup));
   while (auto operation = m_modeEntries.takeNext ())

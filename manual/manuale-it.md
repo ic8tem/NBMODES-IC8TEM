@@ -434,6 +434,8 @@ Sulle righe dei modi MS compaiono gli **angoli degli hot spot** A e B (azimut di
 
 # EME
 
+> **Q65 e JT65 sono spenti di serie** (dalla 1.9.0): non sono ancora stati collaudati in aria con NBMODES. Le voci si vedono, con un lucchetto e in grigio; al clic una finestra spiega perché e offre **Abilita comunque (sperimentale)**. Lo sblocco resta salvato e si toglie o rimette in *Impostazioni › Generale › Modi non ancora collaudati in aria*. Se all'avvio il modo salvato è bloccato, NBMODES parte in FT8. Le prove in aria sono benvenute: scrivi a ic8tem@gmail.com o sostieni il progetto su [Ko-fi](https://ko-fi.com/ic8tem).
+
 - **Q65 Pile-up** (*Decodifica › Q65 Pile-up (DXpedition EME)*): elenco dei chiamanti nella scheda Q65, clic = chiama, # = ti ha copiato, FTOL multiplo.
 - **Finestra EME…** (*Accessori › EME*): tabella degli spot VHF+ con azimut ed elevazione della Luna per te e per il DX, Dgrd e il segno ✓ quando la Luna è visibile da entrambi. Doppio clic = DX call.
 - **Apri la chat EME (emechat.com)**: si apre nel browser esterno (Edge). Se Edge o WebView2 hanno problemi, c'è **Ripara Edge / WebView2…**.
