@@ -311,6 +311,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
+  widgets/mainwindow_sbitx.cpp
   widgets/mainwindow_txswitch.cpp
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp

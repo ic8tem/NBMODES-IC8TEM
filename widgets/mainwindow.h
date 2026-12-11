@@ -75,6 +75,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "ReferenceSpectrum.hpp"
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
+#include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -1599,6 +1600,15 @@ private:
   int m_nbmHuntListen {0};
   bool m_nbmHuntLastCq {false};
   qint64 m_nbmHuntHoldUntil {0};
+  // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH, codice riscritto (mainwindow_sbitx.cpp)
+  void nbmSbitxSetup ();
+  nbm::txgap::History m_nbmTxGap;            // voce 181: frequenze delle decodifiche degli ultimi 4 periodi
+  QString m_nbmTxGapBand;
+  QPushButton * m_nbmTxGapBtn {nullptr};
+  QAction * m_nbmTxGapAct {nullptr};
+  void nbmTxGapNote (DecodedText const&);
+  void nbmTxGapUpdateButton ();
+  void nbmTxGapApply ();
   QMap<QString, int> m_nbmStatBy;
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};

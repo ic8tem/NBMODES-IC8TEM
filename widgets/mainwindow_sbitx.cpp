@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM - voci 181-185 (10/12, IC8TEM: «ok apri sessione e compila»): cinque IDEE prese dal firmware
+// sBITX di VU3EXH (FEATURES.md di github.com/vroOoms/sbitx-vu3exh). La licenza di quel repository non e' chiara:
+// di la' si sono prese solo le idee, il codice qui e nelle funzioni pure (NbmTxGap.hpp, NbmMaLogic.hpp,
+// NbmMissedCq.hpp, NbmSwrGuard.hpp, NbmCarrierMask.hpp) e' scritto da zero. La modalita' ROBO/HUNT (QSO senza
+// operatore) NON e' stata presa: le condizioni di K1JT sul nome FT8 la vietano.
+// Qui solo il collegamento con la finestra principale; le decisioni stanno nelle funzioni pure, provate nei test.
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+
+#include <QAction>
+#include <QDateTime>
+#include <QKeySequence>
+#include <QMenu>
+#include <QPushButton>
+#include <QSettings>
+#include <QStatusBar>
+#include <QTimer>
+
+#include "Logger.hpp"
+#include "DecodeClassification.hpp"
+#include "DecodedMessageReaction.hpp"
+#include "Decoder/decodedtext.h"
+
+// ---------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------
+// voce 181: TX nel buco libero. Solo a richiesta dell'operatore (pulsante ◀▶ accanto a ▲▼, Strumenti, Ctrl+Maiusc+T):
+// mai da sola, e mai cambia altro che la casella della frequenza TX (come ▲).
+
+void MainWindow::nbmTxGapNote (DecodedText const& d)
+{
+  if (!nbm::txgap::signalWidthHz (m_mode)) return;
+  // banda o modo nuovi: le frequenze vecchie non dicono piu' niente
+  auto const key = m_currentBandPeriod + '|' + m_mode;
+  if (key != m_nbmTxGapBand)
+    {
+      m_nbmTxGap.clear ();
+      m_nbmTxGapBand = key;
+    }
+  m_nbmTxGap.add (d.string ().left (6).trimmed (), d.frequencyOffset ());
+}
+
+void MainWindow::nbmTxGapUpdateButton ()
+{
+  bool const ok = nbm::txgap::signalWidthHz (m_mode) > 0 && SpecOp::FOX != m_specOp;
+  if (m_nbmTxGapBtn) m_nbmTxGapBtn->setVisible (ok && !ui->pbR2T->isHidden ());
+  if (m_nbmTxGapAct) m_nbmTxGapAct->setEnabled (ok);
+}
+
+void MainWindow::nbmTxGapApply ()
+{
+  // IC8TEM-Claude (11/12, voce 181, revisione): non durante la TX ne' con la casella TX bloccata (split senza
+  // correzioni): in simplex il segnale salterebbe di frequenza a meta' trasmissione
+  if (m_transmitting || !ui->TxFreqSpinBox->isEnabled ())
+    {
+      statusBar ()->showMessage (tr ("TX in the free gap: not while transmitting"), 5000);
+      return;
+    }
+  int const width = nbm::txgap::signalWidthHz (m_mode);
+  if (!width || SpecOp::FOX == m_specOp)
+    {
+      statusBar ()->showMessage (tr ("TX in the free gap: only in FT8 and FT4 (not as Fox)"), 5000);
+      return;
+    }
+  if (!m_nbmTxGap.periods ())
+    {
+      statusBar ()->showMessage (tr ("TX in the free gap: no decodes yet on this band"), 5000);
+      return;
+    }
+  // Hound: si chiama il Fox sopra i 1000 Hz
+  int const lo = SpecOp::HOUND == m_specOp ? 1000 : nbm::txgap::kLowHz;
+  int const cur = ui->TxFreqSpinBox->value ();
+  auto const p = nbm::txgap::pickFreeGap (m_nbmTxGap.offsets (), width, cur, lo, nbm::txgap::kHighHz);
+  if (!p.ok)
+    {
+      LOG_INFO ("TX NEL BUCO LIBERO: nessun tratto libero largo almeno " << width << " Hz, la TX resta a " << cur << " Hz");
+      statusBar ()->showMessage (tr ("TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz").arg (width).arg (cur), 5000);
+      return;
+    }
+  LOG_INFO ("TX NEL BUCO LIBERO (richiesta dell'operatore): TX da " << cur << " a " << p.txHz << " Hz, buco "
+            << p.gapLo << "-" << p.gapHi << " Hz, " << m_nbmTxGap.offsets ().size () << " decodifiche in " << m_nbmTxGap.periods () << " periodi");
+  ui->TxFreqSpinBox->setValue (p.txHz);
+  statusBar ()->showMessage (tr ("Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)")
+                             .arg (p.txHz).arg (p.gapLo).arg (p.gapHi).arg (m_nbmTxGap.periods ()), 6000);
+}
+
+// ---------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------
+
+void MainWindow::nbmSbitxSetup ()
+{
+  // voce 181: TX nel buco libero
+  m_nbmTxGapAct = new QAction {tr ("TX in the widest free gap"), this};
+  m_nbmTxGapAct->setObjectName (QStringLiteral ("nbmActTxGap"));
+  m_nbmTxGapAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+T")});
+  m_nbmTxGapAct->setToolTip (tr ("Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, "
+                                 "looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself."));
+  connect (m_nbmTxGapAct, &QAction::triggered, this, &MainWindow::nbmTxGapApply);
+  addAction (m_nbmTxGapAct);   // la scorciatoia vale anche con la barra dei menu nascosta
+  ui->menuTools->addAction (m_nbmTxGapAct);
+  // 11/12, prova a vista: «↔» non c'e' nel carattere dell'interfaccia (usciva un trattino); ◀▶ e' nello stesso
+  // blocco di ▲▼ e si vede
+  m_nbmTxGapBtn = new QPushButton {QStringLiteral ("◀▶"), ui->pbT2R->parentWidget ()};
+  m_nbmTxGapBtn->setObjectName (QStringLiteral ("nbmTxGapButton"));
+  m_nbmTxGapBtn->setSizePolicy (ui->pbT2R->sizePolicy ());
+  m_nbmTxGapBtn->setMinimumSize (ui->pbT2R->minimumSize ());
+  m_nbmTxGapBtn->setMaximumSize (ui->pbT2R->maximumSize ());
+  m_nbmTxGapBtn->setMaximumWidth (50);   // due simboli: con i 35 px di ▼ si vedeva solo «||»
+  m_nbmTxGapBtn->setToolTip (tr ("Tx in the widest free gap (Ctrl+Shift+T)"));
+  m_nbmTxGapBtn->setAccessibleName (tr ("Tx in the widest free gap"));
+  m_nbmTxGapBtn->setFocusPolicy (Qt::NoFocus);
+  connect (m_nbmTxGapBtn, &QPushButton::clicked, this, &MainWindow::nbmTxGapApply);
+  ui->horizontalLayout_4->addWidget (m_nbmTxGapBtn);
+  nbmTxGapUpdateButton ();
+
+}

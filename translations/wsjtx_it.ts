@@ -29968,4 +29968,59 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Collaudo guidato IC-7300 (HF)…</translation>
     </message>
 </context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX nel buco libero: non durante la trasmissione</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX nel buco libero: solo in FT8 e FT4 (non da Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX nel buco libero: ancora nessuna decodifica su questa banda</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX nel buco libero: nessun tratto libero di almeno %1 Hz, la TX resta a %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>TX %1 Hz: centro del tratto libero %2-%3 Hz (decodifiche degli ultimi %4 periodi)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX nel buco libero più largo</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Porta la frequenza TX al centro del tratto libero più largo fra 250 e 2950 Hz, guardando le decodifiche degli ultimi 4 periodi (FT8, FT4). Solo quando lo chiedi tu: mai da sola.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>TX nel buco libero più largo (Ctrl+Maiusc+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>TX nel buco libero più largo</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MultiAnswerDialog</name>
+</context>
+<context>
+    <name>nbm::HuntDialog</name>
+</context>
+<context>
+    <name>Configuration::impl</name>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+</context>
 </TS>

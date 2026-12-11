@@ -2511,6 +2511,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
+    nbmSbitxSetup ();   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH (dopo il riordino dei menu)
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
@@ -8846,6 +8847,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
+        nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
@@ -12991,6 +12993,7 @@ void MainWindow::applyModeUiState(ModeUiState state)
   ui->cbTx6->setVisible(visible(ModeUiControl::Tx6));
   ui->pbR2T->setVisible(visible(ModeUiControl::CopyRxToTx));
   ui->pbT2R->setVisible(visible(ModeUiControl::CopyTxToRx));
+  nbmTxGapUpdateButton ();   // IC8TEM-Claude (10/12, voce 181): pulsante «TX nel buco libero» solo in FT8/FT4
   ui->cbHoldTxFreq->setVisible(visible(ModeUiControl::HoldTxFrequency));
   setLabeledControlVisible(ModeUiControl::Submode, ui->sbSubmode, m_submodeLabel);
   ui->syncSpinBox->setVisible(visible(ModeUiControl::Sync));
