@@ -1146,6 +1146,42 @@ SectionEnd
 ; Choose different default installation folder based on SV_ALLUSERS...
 ; "Program Files" for AllUsers, "My Documents" for JustMe...
 
+; IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+; pacchetti linux»): la build Windows 64 bit (MSYS2 ucrt64) dipende dalla Universal C Runtime (ucrtbase.dll e
+; api-ms-win-crt-*). Windows 10/11 la hanno; Windows 7 SP1 e 8.1 solo con l'aggiornamento KB2999226 o con il
+; Visual C++ Redistributable 2015-2022. Senza, nbmodes.exe non parte e l'utente vede solo l'errore della DLL
+; mancante: qui lo avvisiamo prima di installare. NBM_NEEDS_UCRT arriva da CMakeCPackOptions.cmake.in e manca
+; nelle build msvcrt (Windows 32 bit con MXE), che non hanno bisogno della UCRT.
+; Testi solo ASCII: il modello e' letto da makensis senza indicazione della codifica.
+!ifdef NBM_NEEDS_UCRT
+  !include "x64.nsh"
+  LangString NBM_UCRT_MISSING ${LANG_ENGLISH} "NBMODES-IC8TEM needs the Windows Universal C Runtime (ucrtbase.dll), which is missing on this computer.$\r$\n$\r$\nOn Windows 7 SP1 or 8.1 install update KB2999226 from Windows Update, or the Microsoft $\"Visual C++ Redistributable 2015-2022 x64$\", then run this setup again.$\r$\n$\r$\nWithout it NBMODES-IC8TEM will not start. Continue the installation anyway?"
+  LangString NBM_UCRT_MISSING ${LANG_ITALIAN} "NBMODES-IC8TEM ha bisogno della Universal C Runtime di Windows (ucrtbase.dll), che su questo computer manca.$\r$\n$\r$\nSu Windows 7 SP1 o 8.1 installa l'aggiornamento KB2999226 da Windows Update, oppure il $\"Visual C++ Redistributable 2015-2022 x64$\" di Microsoft, poi rilancia questa installazione.$\r$\n$\r$\nSenza di essa NBMODES-IC8TEM non parte. Continuare comunque l'installazione?"
+
+Function NbmCheckUcrt
+  Push $0
+  ; Installatore a 32 bit: senza disattivare la redirezione $SYSDIR sarebbe SysWOW64 (UCRT a 32 bit),
+  ; mentre nbmodes.exe a 64 bit cerca quella in System32.
+  ${If} ${RunningX64}
+    ${DisableX64FSRedirection}
+  ${EndIf}
+  StrCpy $0 1
+  IfFileExists "$SYSDIR\ucrtbase.dll" +2 0
+    StrCpy $0 0
+  ${If} ${RunningX64}
+    ${EnableX64FSRedirection}
+  ${EndIf}
+  ${If} $0 == 0
+    ; Silenzioso (aggiornamento automatico): si prosegue, come risposta predefinita.
+    MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "$(NBM_UCRT_MISSING)" /SD IDYES IDYES ucrt_continue
+      SetErrorLevel 2
+      Quit
+    ucrt_continue:
+  ${EndIf}
+  Pop $0
+FunctionEnd
+!endif
+
 Function .onInit
   Push $0
   Push $1
@@ -1211,6 +1247,10 @@ init_directory_override_done:
   IntOp $INSTALL_DESKTOP 0 + ${BST_UNCHECKED} ; set to unchecked
 
   @CPACK_NSIS_EXTRA_INIT_COMMANDS@
+
+!ifdef NBM_NEEDS_UCRT
+  Call NbmCheckUcrt
+!endif
 
   ; Report invalid silent destinations before NSIS can reject them outside the sections.
   IfSilent 0 init_directory_checked

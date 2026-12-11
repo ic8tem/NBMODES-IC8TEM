@@ -2094,6 +2094,22 @@ if (NOT Boost_USE_STATIC_LIBS)
 endif ()
 set (CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION /usr/share/pixmaps /usr/share/applications /usr/share/man /usr/share/man1)
 
+# IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
+# pacchetti linux»): l'installatore Windows controlla ucrtbase.dll (KB2999226 su Windows 7) solo se il
+# compilatore usa davvero la UCRT (MSYS2 ucrt64). La build a 32 bit con MXE usa msvcrt.dll e non ne ha bisogno.
+set (NBM_NEEDS_UCRT OFF)
+if (WIN32)
+  include (CheckCSourceCompiles)
+  check_c_source_compiles ("#include <stdio.h>
+#ifndef _UCRT
+#error msvcrt
+#endif
+int main (void) { return 0; }" NBM_TOOLCHAIN_IS_UCRT)
+  if (NBM_TOOLCHAIN_IS_UCRT)
+    set (NBM_NEEDS_UCRT ON)
+  endif ()
+endif ()
+
 configure_file ("${PROJECT_SOURCE_DIR}/CMakeCPackOptions.cmake.in"
   "${PROJECT_BINARY_DIR}/CMakeCPackOptions.cmake" @ONLY)
 set (CPACK_PROJECT_CONFIG_FILE "${PROJECT_BINARY_DIR}/CMakeCPackOptions.cmake")
