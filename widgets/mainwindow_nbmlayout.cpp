@@ -692,6 +692,9 @@ struct MainWindow::NbmMockup
   // Seconda riga dei comandi (Macro, Log QSO, Cancella, Ignora... sotto Genera messaggi standard) e griglia dei
   // parametri del modo, che va su due righe (NbmCardNarrow.hpp)
   QBoxLayout * cmdRow2b {nullptr};
+  QBoxLayout * cmdRow1 {nullptr};          // voce 321: riga 1 dei comandi (Tx CQ, SWL..., parametri del modo)
+  QBoxLayout * cmdRow1b {nullptr};         // voce 321: seconda riga, per il gruppo Tx CQ/SWL nella compattazione 4
+  QBoxLayout * cqGroup {nullptr};          // voce 321: Tx CQ nnn, Tx CQ, Rientro CQ, Rx All + DXped, SWL, Best S+P...
   QGridLayout * modeForm {nullptr};
   // La compattazione 4 vale solo nella vista normale: nella compatta, nella MSHV e nella JTDX la scheda ha le sue regole
   // (voce 60, 95, 98) e in WSPR non ci sono Tx1-Tx6. Altrove nbmSetCardCompact la riporta alla 3.
@@ -2402,6 +2405,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       while (g3->count ()) items << g3->takeAt (0);
     auto * row1 = new QHBoxLayout;
     row1->setSpacing (12);
+    // IC8TEM-Claude (11/12, voce 321, revisione dell'unione 1.10.0 con la voce 350 «Rientro CQ»): la riga «Tx CQ nnn /
+    // Tx CQ» (horizontalLayout_11, dove la voce 350 mette «Rientro CQ») e quella SWL/Best S+P (horizontalLayout_15)
+    // in un gruppo solo, che nella compattazione 4 va su una riga propria. Accese in MSK144 (setupMSK144): la riga 1
+    // arrivava a circa 800 px e la scheda stretta scorreva di lato a 1024x768. In fila fra loro come prima.
+    auto * cqGroup = new QHBoxLayout;
+    cqGroup->setSpacing (12);
+    mk.cqGroup = cqGroup;
     auto * row2 = new QHBoxLayout;
     row2->setSpacing (8);
     auto * row3 = new QHBoxLayout;
@@ -2420,10 +2430,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (auto * sub = qobject_cast<QBoxLayout *> (l->itemAt (i)->layout ())) sub->setDirection (QBoxLayout::LeftToRight);
           }
         if (seq && !autoSeqItem) autoSeqItem = it;
+        else if (l && (l == ui->horizontalLayout_11 || l == ui->horizontalLayout_15))
+          {
+            if (row1->indexOf (cqGroup) < 0) row1->addLayout (cqGroup);
+            cqGroup->addItem (it);
+          }
         else row1->addItem (it);
       }
+    if (row1->indexOf (cqGroup) < 0) row1->insertLayout (0, cqGroup);   // non dovrebbe succedere: resta vuoto
     row1->addStretch (1);
-    if (auto * g3 = ui->gridLayout_3) g3->addLayout (row1, 0, 0);
+    auto * row1b = new QHBoxLayout;   // voce 321: vuota (e senza altezza) fuori dalla compattazione 4
+    row1b->setSpacing (12);
+    row1b->addStretch (1);
+    if (auto * g3 = ui->gridLayout_3)
+      {
+        g3->addLayout (row1, 0, 0);
+        g3->addLayout (row1b, 1, 0);
+      }
+    mk.cmdRow1 = row1;
+    mk.cmdRow1b = row1b;
 
     if (autoSeqItem) row2->addItem (autoSeqItem);
     // IC8TEM-Claude (4/12, layout 1.3.13): Auto Seq sopra la risposta al CQ quando la scheda si stringe
@@ -10142,7 +10167,9 @@ void MainWindow::nbmSetCardCompact (int level)
   nbm::card::splitRow (mk.cmdRow2, mk.cmdRow2b, ui->genStdMsgsPushButton,
                        {mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")), ui->logQSOButton, ui->EraseButton,
                         ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg}, narrow);
-  nbm::card::regridForm (mk.modeForm, narrow, 5);   // Tx, sottomodo, frecce, F Tol, deriva | Rx, Rapporto, opzioni, T/R, sync
+  nbm::card::regridForm (mk.modeForm, narrow, 5);
+  // voce 321: Tx CQ / Rientro CQ / SWL su una riga propria (in MSK144 la riga 1 era la piu' larga della scheda)
+  nbm::card::moveItem (mk.cmdRow1, mk.cmdRow1b, mk.cqGroup, 0, narrow);   // Tx, sottomodo, frecce, F Tol, deriva | Rx, Rapporto, opzioni, T/R, sync
   // riga info + Tx1-Tx6 sempre visibile, tranne in WSPR (niente QSO)
   bool const rowShown = !mk.wspr;
   if (mk.infoRowW->isHidden () == rowShown) mk.infoRowW->setVisible (rowShown);
