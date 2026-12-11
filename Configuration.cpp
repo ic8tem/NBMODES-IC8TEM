@@ -1173,6 +1173,7 @@ private:
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
   QDoubleSpinBox * nbm_swr_limit_ {nullptr};   // IC8TEM-Claude (10/12, voce 184): soglia SWR (NBM/SwrLimit x100, anche in Strumenti)
   QSpinBox * nbm_swr_hold_ {nullptr};          // IC8TEM-Claude (10/12, voce 184): secondi sopra soglia (NBM/SwrHoldS)
+  QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
@@ -3995,6 +3996,16 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     connect (ui_->PWR_and_SWR_check_box, &QCheckBox::toggled, this, follow);
   }
 
+  // IC8TEM-Claude (11/12, voce 210, IC8TEM: «mettimi un tickbox per secondo decoder opzionale per FSK441»): stessa
+  // chiave della casella nel display MS (NBM/Fsk441MotoreN); si rilegge a ogni apertura (initialize_models) e al
+  // salvataggio MainWindow la passa al display, cosi' le due caselle restano allineate nei due sensi
+  {
+    nbm_fsk441_n_ = new QCheckBox {tr ("Second FSK441 decoder (N), optional")};
+    nbm_fsk441_n_->setObjectName (QStringLiteral ("nbm_fsk441_n_check_box"));
+    nbm_fsk441_n_->setToolTip (tr ("Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard."));
+    ui_->gridLayout_8->addWidget (nbm_fsk441_n_, ui_->gridLayout_8->rowCount (), 0, 1, -1);
+  }
+
   //
   // colours and highlighting setup
   //
@@ -4509,6 +4520,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_swr_limit_) nbm_swr_limit_->setValue (qBound (120u, settings_->value ("NBM/SwrLimit", 250).toUInt (), 500u) / 100.);   // voce 184
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
+  if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (lotw_since_on_)
     {
@@ -6627,6 +6639,7 @@ void Configuration::impl::accept ()
   if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
   if (nbm_swr_limit_) settings_->setValue ("NBM/SwrLimit", unsigned (nbm_swr_limit_->value () * 100. + 0.5));   // voce 184
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
+  if (nbm_fsk441_n_) settings_->setValue ("NBM/Fsk441MotoreN", nbm_fsk441_n_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (lotw_since_on_)
     {

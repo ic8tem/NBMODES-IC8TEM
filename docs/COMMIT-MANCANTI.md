@@ -7,6 +7,20 @@ Richieste arrivate via WhatsApp il 10/12, nessun registro verboso di IK0NHT disp
 - **Lunga, altezza delle decodifiche** (IK0NHT, vocali del 10/12: «la parte bassa ... non è riducibile in altezza», «si vedono pochissime stazioni»): foto della voce 156 a 1366x768, vista normale classica: Attività di banda e Frequenza RX alte ~80 px, la scheda dei comandi ~420 px. Proposta: un divisore verticale fra i pannelli delle decodifiche e la scheda dei comandi (la scheda ha già la barra di scorrimento), memorizzato per vista. Tocca tutte le viste e il calcolo «non entra»: da decidere con IC8TEM. Vista JTDX: «Attività di banda a tutta altezza» nelle foto attuali entra già a 1024x768 (i 51/79 px di IK0NHT erano con la 1.6.0); il W&P della vista JTDX lo fa la voce 162 (`v162-jtdx-plancia`): non toccare il blocco basso senza avvisarla.
 - **Lunga, da diagnosticare col registro:** avviso «La radio non ha accettato via CAT la frequenza di trasmissione (split)» (14,072 con dial 14,074, e anche in 80 m). IK0NHT: «su jtdx non ho mai avuto questo problema». Serve il suo `NBMODES-verbose.log` attorno all'avviso (righe CAT, split Rig/Fake It, modello della radio).
 - Solo informazioni: TO9W in 80 m ricevuto meglio che con JTDX; 9Y4MD in 10 m decodificato da NBMODES e non da JTDX.
+## Voce 210 (11/12): secondo motore FSK441 «N» e scarto degli impulsi
+
+Ramo `v210-fsk441-n`, 5 commit (con questi documenti), non uniti; le unioni le decide IC8TEM.
+- Cosa fa: secondo decoder FSK441 sullo stesso audio di MSHV. Le righe nuove escono con «(N)»; il pulsante «N» e' spento di serie. Lo scarto dei clic corti a larga banda vale per MSHV e N; il pulsante «No impulsi» e' acceso di serie.
+- Confronto delle righe:
+  - WAV collaudo-v10-fsk441 (5 periodi): MSHV 23, N 11 (tutte doppioni), nuove 0, impulsi scartati 0, ping persi 0;
+  - sintetici, 300 periodi: N trova 148 ping contro 93 di MSHV (insieme 174), 6 righe (N) false su 123;
+  - impulsi: righe false di MSHV da 12 a 7, nessuna vera persa.
+- CPU: N 21 ms per periodo (i7).
+- Incroci:
+  - v150 tocca decoderms.cpp/.h, NbmMshvEngine e mainwindow_nbmlayout.cpp;
+  - v177/178 tocca NbmPingDisplay.*, displaytext.cpp, mainwindow_nbmlayout.cpp e wsjtx_it.ts.
+- Da provare in aria: FSK441 con N acceso. Righe (N) in piu' e nessun doppione; registro `FSK441-N periodo ...: righe MSHV x, righe N y (nuove z ...)`. In presenza di disturbi impulsivi, righe `IMPULSO SCARTATO` e nessun ping vero sparito.
+- Aperto: le righe (N) non fanno avanzare la sequenza ne' contano come «DX sentito» (scelta di IC8TEM).
 
 ## 1.7.2 consegnata (10/12 sera)
 

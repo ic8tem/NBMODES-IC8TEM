@@ -1353,3 +1353,11 @@ target_include_directories (test_nbm_fastplot PRIVATE ${CMAKE_SOURCE_DIR} ${CMAK
 target_link_libraries (test_nbm_fastplot Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_fastplot COMMAND test_nbm_fastplot)
 set_tests_properties (test_nbm_fastplot PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a larga
+# banda nei due motori FSK441 (lib/nbm_impulse_reject.hpp, idea dalla guida RTL-SDR di M1GEO)
+add_executable (test_nbm_impulse_reject test_nbm_impulse_reject.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_impulse_reject.hpp)
+target_include_directories (test_nbm_impulse_reject PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_impulse_reject Qt5::Test)
+set_target_properties (test_nbm_impulse_reject PROPERTIES CXX_EXTENSIONS ON)
+add_test (NAME test_nbm_impulse_reject COMMAND test_nbm_impulse_reject)
+set_tests_properties (test_nbm_impulse_reject PROPERTIES TIMEOUT 120)

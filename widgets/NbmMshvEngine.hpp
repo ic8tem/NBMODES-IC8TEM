@@ -52,6 +52,10 @@ namespace nbm
     // Le righe sommate arrivano in decoded con apTag "a" e il messaggio che finisce con « ★»
     static void setFskAccum (bool on);
     void setFskQso (QString const& myCall, QString const& hisCall) {qsoMy_ = myCall; qsoHis_ = hisCall;}
+    // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): FSK441, scarto dei ping corti,
+    // piatti e senza i 4 toni (impulsi a larga banda) prima della decodifica (lib/nbm_impulse_reject.hpp). Statico di
+    // DecoderMs letto dal thread del decoder: vale dal ping dopo
+    static void setFskImpulseReject (bool on);
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
     // IC8TEM-Claude (5/12, MS-dB): dB MSK144 di MSHV -> scala di WSJT-X, per la doppia passata.
@@ -88,6 +92,10 @@ namespace nbm
                            QString const& apTag);
     Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)
     bool busy () const {return busy_;}
+    // IC8TEM-Claude (11/12, voce 210): l'ultima richiesta e' un clic sul display (decodePick), non un periodo intero
+    bool picking () const {return picking_;}
+    bool threadBusy () const;   // voce 210: il thread di MSHV sta ancora decodificando
+    QString runningUtc () const;   // voce 210: periodo che il thread sta decodificando (vuoto se fermo)
 
   private:
     void ensure ();
@@ -111,6 +119,7 @@ namespace nbm
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori
     int reqSerial_ {0};    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
+    QString runUtc_;       // voce 210: utc dell'ultima decodifica partita davvero
     int runGen_ {-1};      // IC8TEM-Claude (5/12, T3 multimodo): gen_ della decodifica partita davvero in MSHV
     std::vector<int> buf_;
   };

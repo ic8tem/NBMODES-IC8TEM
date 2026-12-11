@@ -176,6 +176,13 @@ namespace nbm
     LOG_INFO ("Modi MS di MSHV: FSK441, somma dei ping deboli " << (on ? "accesa" : "spenta"));
   }
 
+  void MshvEngine::setFskImpulseReject (bool on)
+  {
+    if (DecoderMs::nbm_fsk_impulse_reject == on) return;
+    DecoderMs::nbm_fsk_impulse_reject = on;
+    LOG_INFO ("Modi MS di MSHV: scarto degli impulsi FSK441 " << (on ? "acceso" : "spento"));
+  }
+
   void MshvEngine::applyFskRx ()
   {
     if (!dec_) return;
@@ -226,6 +233,9 @@ namespace nbm
       }
     return y;
   }
+
+  bool MshvEngine::threadBusy () const {return dec_ && dec_->nbmThreadBusy ();}
+  QString MshvEngine::runningUtc () const {return threadBusy () ? runUtc_ : QString {};}
 
   void MshvEngine::decodePeriod (short const * x, int n, QString const& utc, QString const& mode)
   {
@@ -289,6 +299,7 @@ namespace nbm
         mode_ = reqMode_;
       }
     runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
+    runUtc_ = utc;
     applyFskRx ();   // IC8TEM-Claude (10/12, voce 110): soglia e parziali scelti anche durante la decodifica precedente
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }

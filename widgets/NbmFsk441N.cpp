@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 210): motore FSK441 «N». Fonti e idee in testa a NbmFsk441N.hpp.
 #include "NbmFsk441N.hpp"
+#include "../lib/nbm_impulse_reject.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -206,7 +207,7 @@ namespace nbm
         {
           bool const near = std::fabs (n.t - m.t) <= 0.5
             || (n.t <= m.t + m.ms / 1000.0 + 0.1 && m.t <= n.t + n.ms / 1000.0 + 0.1);
-          if (!near || std::abs (n.df - m.df) > 100) continue;
+          if (!near || (m.df != kUnknownDf && std::abs (n.df - m.df) > 100)) continue;
           if (sameText (n.text, m.text)) return true;
           // tutte le parole della riga N gia' nella riga di MSHV
           auto const w = words (cleanText (n.text));
@@ -601,6 +602,21 @@ namespace nbm
             }
           if (r0.toneExcess == 1 && r0.gapExcess == 0) ge = 0;   // periodo tutto segnale: gia' controllato
           if (te <= 0 || ge > p.maxGapShare * te) {++S.impulses; continue;}
+          // forza sulla scala di MSHV: potenza di tutta la banda nello spettro di picco sul rumore, meno 3 dB
+          double tot = 0;
+          for (int bb = 1; bb < kBins; ++bb) tot += at (r.peakFrame, bb);
+          int const db = int (std::lround (10 * std::log10 (std::max (1e-9, tot / floorTot)) - 3));
+          // IC8TEM-Claude (11/12, voce 210): impulso corto, piatto e senza i 4 toni (stessa finestra di MSHV: 20 ms prima,
+          // 50 ms dopo)
+          if (p.impulseReject && !(r0.toneExcess == 1 && r0.gapExcess == 0))   // il periodo tutto segnale non e' un clic
+            {
+              auto const iv = impulse::judge (x, n, r.f0 * kHop - int (0.02 * kFs), r.f1 * kHop + kNfft + int (0.05 * kFs));
+              if (iv.impulse)
+                {
+                  S.clicks.push_back ({r.f0 * kHop / double (kFs), iv.ms, db});
+                  continue;
+                }
+            }
           int const a = r.f0 * kHop - int (0.02 * kFs);
           int const b = std::min (r.f1 * kHop + kNfft + int (0.02 * kFs), r.f0 * kHop + int (p.maxSeconds * kFs));
           Line l;
@@ -621,10 +637,7 @@ namespace nbm
                 if (k != q && level[size_t (k)] > 0 && med[size_t (k)][size_t (sb)] > 3 * Nb[size_t (sb)]) ++steady;
               if (steady >= 2) {++S.carriers; continue;}
             }
-          // forza sulla scala di MSHV: potenza di tutta la banda nello spettro di picco sul rumore, meno 3 dB
-          double tot = 0;
-          for (int bb = 1; bb < kBins; ++bb) tot += at (r.peakFrame, bb);
-          l.db = int (std::lround (10 * std::log10 (std::max (1e-9, tot / floorTot)) - 3));
+          l.db = db;
           out.push_back (l);
         }
       // revisione: un CW nella banda da' un «tono singolo» per ogni punto e linea: piu' di 4 sullo stesso bin in un periodo

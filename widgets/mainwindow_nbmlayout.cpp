@@ -5786,13 +5786,27 @@ void MainWindow::nbmEnsurePingDisplay ()
         // l'audio del periodo arriva (periodStart) dal collegamento di periodCompleted piu' sotto, dopo il controllo dei
         // periodi esclusi (voce 97) e subito prima di decodePeriod; righe e fine di MSHV arrivano in coda, dopo
         connect (m_nbmMshv, &nbm::MshvEngine::decoded, fskN,
-                 [fskN] (QString const& utc, double t, int ms, int, int df, QString const& msg, bool, QString const& tag) {
+                 [fskN] (QString const& utc, double t, int ms, int, int, QString const& msg, bool, QString const& tag) {
             if (tag == QLatin1String ("a")) return;   // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): la riga sommata della voce 150 non e' una riga di MSHV da confrontare
-            fskN->mainLine (utc, t, ms, df, msg);
+            // 11/12, prova a vista: per FSK441 il «df» del segnale e' f0 (frequenza del ping), non il DF: non si usa
+            fskN->mainLine (utc, t, ms, nbm::fsk441n::kUnknownDf, msg);
           });
         connect (m_nbmMshv, &nbm::MshvEngine::finished, fskN, [this, fskN] {
             // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
-            if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (); else fskN->cancel ();
+            // 11/12, prova a vista: la fine di un clic sul display (decodePick) non chiude il periodo di N
+            if (m_nbmMshv->picking ()) return;
+            if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (!m_nbmMshv->threadBusy ()); else fskN->cancel ();
+          });
+        // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
+        // larga banda nei due motori FSK441 (lib/nbm_impulse_reject.hpp), pulsante «No impulsi» (NBM/Fsk441ScartoImpulsi)
+        bool const noClicks = m_settings->value ("NBM/Fsk441ScartoImpulsi", true).toBool ();
+        nbm::MshvEngine::setFskImpulseReject (noClicks);
+        fskN->setImpulseReject (noClicks);
+        m_nbmPing->setFskNoClicks (noClicks);
+        connect (m_nbmPing.data (), &nbm::PingDisplay::fskNoClicksChanged, fskN, [this, fskN] (bool v) {
+            m_settings->setValue ("NBM/Fsk441ScartoImpulsi", v);
+            nbm::MshvEngine::setFskImpulseReject (v);
+            fskN->setImpulseReject (v);
           });
         connect (fskN, &nbm::Fsk441NRunner::decoded, this,
                  [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg) {
@@ -5863,7 +5877,7 @@ void MainWindow::nbmEnsurePingDisplay ()
                 m_nbmMshv->setFskQso ({}, {});
               // IC8TEM-Claude (11/12, voce 210): il motore N tiene l'audio dei soli periodi che MSHV decodifica davvero
               if (auto * fskN = m_nbmMshv->findChild<nbm::Fsk441NRunner *> ())
-                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples);
+                if (fskN->enabled () && m_nbmPing->msMode () == "FSK441" && m_mode == "MSK144") fskN->periodStart (p.utc, p.samples, m_nbmMshv->runningUtc ());
               m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
             }
         });

@@ -11,6 +11,7 @@
  * May be used under the terms of the GNU General Public License (GPL)
  */
 #include "decoderms.h"
+#include "../../lib/nbm_impulse_reject.hpp"   // IC8TEM-Claude (11/12, voce 210): scarto degli impulsi FSK441
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 
 
@@ -654,6 +655,8 @@ int DecoderMs::nbm_fsk_stats[6] = {0, 0, 0, 0, 0, 0};
 bool DecoderMs::nbm_fsk_accum = true;   // IC8TEM-Claude (10/12, voce 150)
 double DecoderMs::nbm_fsk_accum_ccf_min = 1.5;
 int DecoderMs::nbm_fsk_accum_stats[4] = {0, 0, 0, 0};
+bool DecoderMs::nbm_fsk_impulse_reject = false;   // IC8TEM-Claude (11/12, voce 210): lo imposta MshvEngine
+int DecoderMs::nbm_fsk_impulses = 0;
 
 void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
 {
@@ -1423,6 +1426,7 @@ c20:
     //qDebug()<<pingdat[0][i]<<pingdat[1][i]<<pingdat[2][i];
     //qDebug()<<nping;
 
+    int nbmClicks = 0;   // IC8TEM-Claude (11/12, voce 210): impulsi scartati in questa passata (registro: i primi 5 e il totale)
     for (int iping = 0; iping<nping; iping++)
     {
         //! Find starting place and length of data to be analyzed:
@@ -1490,6 +1494,23 @@ c20:
         {   //qDebug()<<"Count="<<count_in<<"Start="<<jj<<"Width="<<jjz;
             //! Compute average spectrum of this ping.
 
+            // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): impulso a larga banda
+            // (termostato del vicino, guida RTL-SDR di M1GEO): corto (<= 25 ms sopra -10 dB dal picco), piatto su tutta
+            // la banda e senza i 4 toni FSK441 -> niente spec441/longx, che ne farebbero testo spazzatura. Solo FSK441 e
+            // solo dal decoder periodico: il clic dell'operatore decodifica sempre
+            if (s_mode == 2 && !pick && nbm_fsk_impulse_reject)
+            {
+                nbm::impulse::Verdict const iv = nbm::impulse::judge(raw_in, count_in, jj, jj + jjz);
+                if (iv.impulse)
+                {
+                    nbm_fsk_impulses++;
+                    if (nbm_log && ++nbmClicks <= 5)
+                        nbm_log(QString("IMPULSO SCARTATO %1 %2 s, %3 ms, %4 dB (piattezza %5, toni %6, simboli FSK441 %7)")
+                                .arg(s_time).arg(t2, 0, 'f', 2).arg(iv.ms, 0, 'f', 0).arg((int)peak)
+                                .arg(iv.flatness, 0, 'f', 2).arg(iv.toneRatio, 0, 'f', 1).arg(iv.toneFit, 0, 'f', 2));
+                    continue;
+                }
+            }
             f0 = spec441(raw_in,jj,jjz,ps);
             //longx(dat(jj),jjz,ps,DFTolerance,noffset,msg,msglen,bauderr)???? dat(jj)
             //qDebug()<<"WidthP="<<jj<<jjz<<f0;
@@ -1637,6 +1658,8 @@ c100:
                      .arg (nbm_fsk_frags_.size ()).arg (res.size ()).arg (us / 1000.0, 0, 'f', 2));
     }
     // i ping restano fino al periodo dopo (al massimo 24, ~200 KB): il banco di prova li legge
+    if (nbm_log && nbmClicks > 5)
+        nbm_log(QString("IMPULSO SCARTATO %1: %2 impulsi in tutto nel periodo (scritti i primi 5)").arg(s_time).arg(nbmClicks));
 }
 void DecoderMs::set_double_to_d(double a,double*y,int n)
 {

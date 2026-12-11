@@ -2681,6 +2681,17 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Secondo decoder FSK441 (N), opzionale</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Secondo decoder FSK441 (N), opzionale, spento di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
         <translation>QSO random in meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): con Auto acceso, dopo questi minuti senza un ping della stazione che chiami si torna al CQ (0 = mai).</translation>
     </message>
@@ -29239,12 +29250,20 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>FSK441: anche i ping corti (fino a 120 ms) mostrano il pezzo di messaggio che portano, invece di essere scartati</translation>
     </message>
     <message>
-        <source>N</source>
-        <translation>N</translation>
+        <source>2nd decoder (N)</source>
+        <translation>2° decoder (N)</translation>
     </message>
     <message>
-        <source>FSK441: second decoder «N» (ideas of G4KLX wstools and FSK441-PLUS) next to the MSHV one. It looks for pings on the 4 tones only, with the noise of the quietest second of the period, and discards wideband clicks. Lines found only by it are marked (N): they are shown and logged, but do not drive the auto-sequence</source>
-        <translation>FSK441: secondo decodificatore «N» (idee di wstools di G4KLX e di FSK441-PLUS) accanto a quello di MSHV. Cerca i ping solo sui 4 toni, col rumore misurato nel secondo più silenzioso del periodo (1 s), e scarta gli impulsi a larga banda. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non guidano l'auto-sequenza</translation>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Secondo decoder FSK441 (N), opzionale, spento di serie. Lavora dopo MSHV sullo stesso audio e cerca i ping solo sui 4 toni, col rumore del secondo più silenzioso del periodo; gli impulsi a larga banda si scartano. CPU: circa 20 ms per periodo da 30 s su un PC recente, qualche volta di più su uno vecchio. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non fanno avanzare l&apos;auto-sequenza e non contano come DX sentito.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>No impulsi</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: i ping più corti di circa 25 ms, con la stessa energia su tutta la banda e senza i 4 toni FSK441 (impulsi a larga banda, per esempio un termostato), si scartano prima della decodifica, in MSHV e in «N». Il clic col mouse decodifica sempre. Ognuno va nel registro verboso come IMPULSO SCARTATO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="502"/>

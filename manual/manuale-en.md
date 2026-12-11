@@ -421,6 +421,10 @@ In meteor scatter modes the **MS display** opens (instead of the WSJT-X Fast Gra
 
 These modes use the **MSHV decoders and generators** inside NBMODES, in receive and transmit. The mode is chosen in the MS display. Lines go to Band Activity and ALL.TXT with the mode name. The MSHV decoder already shows all pings.
 
+**Second FSK441 decoder (N)**, optional and off by default: the **2nd decoder (N)** check box in the FSK441 row of the MS display, or **Settings › General › Second FSK441 decoder (N), optional** (both boxes are the same setting). It runs after MSHV on the same audio, looks for pings on the 4 tones only and discards clicks; lines only it finds come out with **(N)** in the annotation column, lines MSHV already gave are not repeated. (N) lines are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard. CPU: about 20 ms per 30 s period on a recent PC. In the verbose log: «FSK441-N periodo …: righe MSHV x, righe N y (nuove z, doppioni w)».
+
+**No clicks** (FSK441 row of the MS display, on by default): wideband clicks shorter than about 25 ms and without the 4 FSK441 tones are discarded before decoding, in MSHV and in N. In the verbose log: «IMPULSO SCARTATO».
+
 ## Hot spots
 
 On MS mode lines the **hot spot angles** A and B appear (direct azimuth ± δ, AMS table), as in MSHV.

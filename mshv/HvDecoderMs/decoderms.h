@@ -767,6 +767,11 @@ public:
     static bool nbm_fsk_partial;       // ping corti: righe anche coi pezzi di messaggio
     static double nbm_fsk_partial_max_s;   // "corto" = fino a questa durata (s)
     static int nbm_fsk_stats[6];
+    // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): FSK441, i ping corti, piatti e
+    // senza i 4 toni (impulsi a larga banda, M1GEO) si scartano prima di spec441 (lib/nbm_impulse_reject.hpp);
+    // contati in nbm_fsk_impulses e scritti nel registro verboso («IMPULSO SCARTATO»)
+    static bool nbm_fsk_impulse_reject;
+    static int nbm_fsk_impulses;
     double nbm_chk_ccf_ {0.0}, nbm_chk_sb_ {0.0};   // ultime misure di chk441 (CCF normalizzata, aggancio del frammento)
     // IC8TEM-Claude (10/12, voce 150): FSK441, somma dei ping deboli dello stesso periodo e vincolo del QSO (idee di
     // FSK441-PLUS di GW4WND, widgets/NbmFsk441Accum.hpp). longx lascia in nbm_fsk_probs_ le probabilita' dei caratteri
