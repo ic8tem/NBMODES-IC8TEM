@@ -69,6 +69,7 @@
 #include "SettingsGroup.hpp"
 //#include "TraceFile.hpp"
 #include "WSJTXLogging.hpp"
+#include "widgets/NbmCrashReport.hpp"   // IC8TEM-Claude (11/12, voce MSHV 230)
 #include "MultiSettings.hpp"
 #include "widgets/NbmImportPending.hpp"
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
@@ -954,6 +955,14 @@ int main(int argc, char *argv[])
           process_bootstrap.cancel ();
           return 0;
         }
+      // IC8TEM-Claude (11/12, voce MSHV 230, come MSHV-IC8TEM): rapporto di crash. Prima che il registro verboso riparta si
+      // completano i rapporti del crash precedente con le sue ultime righe; poi si registra il gestore (costo nullo)
+      {
+        QDir const crashData {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+        auto const crashDir = crashData.absoluteFilePath ("CrashReports");
+        nbm::crash::finalizePending (crashDir, crashData.absoluteFilePath ("NBMODES-verbose.log"));
+        nbm::crash::install (crashDir, QStringLiteral (NBM_VERSION_STR));
+      }
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;
       LOG_INFO (program_title (revision ()) << " - Program startup");

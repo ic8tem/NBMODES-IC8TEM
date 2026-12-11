@@ -1345,3 +1345,10 @@ add_executable (nbm_n2_features EXCLUDE_FROM_ALL nbm_n2_features.cpp
 target_include_directories (nbm_n2_features PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (nbm_n2_features wsjt_qt wsjt_cxx wsjt_fort_common
   Boost::log_setup Qt5::Network Qt5::Widgets Qt5::WebSockets Qt5::Test)
+# NBMODES-IC8TEM, voci 220-234 (11/12): impostazioni prese da MSHV (S Limit, JT65 massimo, righe senza decodifiche,
+# copie del log, chiavi esportate, avvisi ALC/potenza, 73 dopo RR73) e rapporto di crash
+add_executable (test_nbm_mshv_settings test_nbm_mshv_settings.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCrashReport.cpp)
+target_include_directories (test_nbm_mshv_settings PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_mshv_settings Qt5::Test)
+add_test (NAME test_nbm_mshv_settings COMMAND test_nbm_mshv_settings)
+set_tests_properties (test_nbm_mshv_settings PROPERTIES TIMEOUT 30)

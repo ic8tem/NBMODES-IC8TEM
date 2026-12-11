@@ -5755,6 +5755,11 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_settings->setValue ("NBM/Fsk441Parziali", on);
             if (m_nbmMshv) m_nbmMshv->setFskRx (db, on);
           });
+        // IC8TEM-Claude (11/12, voce 220): «S Limit» di JTMS, ISCAT e JT6M dalla riga del modo (salvato dal display)
+        connect (m_nbmPing.data (), &nbm::PingDisplay::sLimitChanged, this, [] (QString const& mode, int db) {
+            nbm::MshvEngine::setSLimit (mode, db);
+          });
+        nbmMsRxTxToDisplay ();   // voce MSHV 234: righe Rx/Tx sul display
         // IC8TEM-Claude (11/12, voce 178, proposta 8): sked dal pulsante «Sked» del display MS (minuti in NBM/MsSkedMin)
         connect (m_nbmPing.data (), &nbm::PingDisplay::skedChanged, this, [this] (bool on, int minutes) {
             m_settings->setValue ("NBM/MsSkedMin", minutes);
@@ -5842,6 +5847,8 @@ void MainWindow::nbmEnsurePingDisplay ()
           if (m_mode == "MSK144") genStdMsgs (QString::number (ui->rptSpinBox->value ()));
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
+          // IC8TEM-Claude (11/12, voce 222): fine periodo: si giudica il periodo prima per la riga «nessuna decodifica»
+          nbmMsPeriodDone (p.utc);
           // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
           if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual || m_nbmMsk144MshvOnly)
             {
@@ -5850,7 +5857,8 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
               // IC8TEM-Claude (10/12, voce 150): vincolo del QSO nella somma dei ping FSK441: col DX scritto (QSO avviato)
               // si favoriscono i caratteri dei messaggi IARU fra me e lui; senza DX nessun vincolo
-              if (m_nbmPing->msMode () == "FSK441")
+              // IC8TEM-Claude (11/12, voce MSHV 231): anche in MSK144, per i messaggi brevi «Sh» del mio QSO nel decoder di MSHV
+              if (m_nbmPing->msMode () == "FSK441" || m_nbmPing->msMode () == "MSK144")
                 m_nbmMshv->setFskQso (m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ().toUpper ());
               else
                 m_nbmMshv->setFskQso ({}, {});

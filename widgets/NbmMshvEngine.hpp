@@ -53,6 +53,13 @@ namespace nbm
     static void setFskAccum (bool on);
     void setFskQso (QString const& myCall, QString const& hisCall) {qsoMy_ = myCall; qsoHis_ = hisCall;}
     static std::vector<int> resample12kTo11025 (short const * x, int n);
+    // IC8TEM-Claude (11/12, voce 220, IC8TEM: «ti indico da 220 a 225»): «S Limit» di MSHV per JTMS, ISCAT e JT6M (dB,
+    // limiti in NbmMshvSettings.hpp). Comune a tutti i motori; FSK441/FSK315 restano sulla loro soglia (setFskRx)
+    static void setSLimit (QString const& mode, int db);
+    static int sLimit (QString const& mode);
+    // IC8TEM-Claude (11/12, voce MSHV 231): MSK144 col decoder di MSHV (doppia passata, solo MSHV, MSKMS, secondo canale):
+    // le caselle «Sh» e «SWL» della scheda MSK144
+    static void setMskRx (bool shortMsgs, bool swl);
 
     // IC8TEM-Claude (5/12, MS-dB): dB MSK144 di MSHV -> scala di WSJT-X, per la doppia passata.
     // MSHV (detectmsk144, decoder del periodo) da' il dB a passi di 2 tra -4 e +24: 6*log10(metrica)-9,
@@ -105,6 +112,8 @@ namespace nbm
     static int fskThresholdDb_;
     static bool fskPartial_;
     static bool fskAccum_;
+    static int sLimitJtms_, sLimitIscat_, sLimitJt6m_;   // voce 220
+    static bool mskShort_, mskSwl_;                      // voce MSHV 231
     QString qsoMy_, qsoHis_;
     void applyFskRx ();
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV

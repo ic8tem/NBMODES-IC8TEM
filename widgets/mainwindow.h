@@ -77,6 +77,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
+#include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -1644,6 +1645,27 @@ private:
   void nbmMissedCqNote (DecodedText const&);
   void nbmMissedCqLogged (QString const& call, QString const& band);
   void nbmSbitxSetup ();
+  // IC8TEM-Claude (11/12, voci 220-234, IC8TEM: «ti indico da 220 a 225, poi da 229 a 234»): impostazioni prese da MSHV
+  // (widgets/mainwindow_mshvset.cpp, decisioni in NbmMshvSettings.hpp)
+  void nbmMshvSetSetup ();
+  void nbmMshvApplyStatics ();                       // 220, 221, 231: valori comuni dei motori di MSHV
+  int nbmJt65CapBits () const;                       // 233
+  bool nbmSkip73AfterRr73 () const;                  // 225
+  void nbmMsNoDecodeNote (int hms, bool tx);         // 222: periodo con una riga o in TX
+  void nbmMsNoDecodeJudge (QString const& utc);
+  void nbmMsPeriodDone (QString const& utc);
+  void nbmMsRxTxToDisplay ();                        // 234
+  void nbmLogDailyCopy ();                           // 223
+  void nbmSettingsExport ();
+  void nbmSettingsImport ();
+  void nbmPowerWarnFeed (Transceiver::TransceiverState const& s);   // 224
+  void nbmDupeWarn (QString const& dxBefore);      // 229
+  QStringList m_nbmMsTxUtcs, m_nbmMsLineUtcs;        // 222
+  QString m_nbmMsPrevUtc;
+  QTimer * m_nbmLogCopyTimer {nullptr};              // 223
+  nbm::mshvset::PowerWarn m_nbmPowerWarn;            // 224
+  unsigned m_nbmTxPeakMw {0}, m_nbmLastTxPeakMw {0};
+  QString m_nbmPowerRefBand;
   nbm::txgap::History m_nbmTxGap;            // voce 181: frequenze delle decodifiche degli ultimi 4 periodi
   QString m_nbmTxGapBand;
   QPushButton * m_nbmTxGapBtn {nullptr};

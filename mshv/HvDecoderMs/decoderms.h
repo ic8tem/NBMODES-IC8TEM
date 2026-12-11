@@ -818,6 +818,9 @@ public slots:
     void SetNexColor(bool);
     ///JTMSK ////
     void SetCalsHash(QStringList);
+    // NBMODES-IC8TEM (voce MSHV 231): solo gli hash MSK40 del QSO in corso (posti 0 e 1), senza toccare i decoder FT8/Q65
+    // (SetCalsHash li usa e con nbm_lazy_subdecoders possono non esserci). Vuoti = nessun QSO
+    void nbm_SetMsk40Qso(QString const& myCall, QString const& hisCall);
     ///JTMSK ////
     void SetShOpt(bool f);
     void SetSwlOpt(bool f);

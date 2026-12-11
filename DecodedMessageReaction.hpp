@@ -87,6 +87,10 @@ namespace DecodedMessageReaction
     bool sentReport {false};
     bool shortMessages {false};
     bool sendRr73 {false};
+    // IC8TEM-Claude (11/12, voce 225, come MSHV): «Invia 73 dopo RR73» spento dall'operatore (solo FT8/FT4/FT2/Q65, senza
+    // attivita' speciali e senza Multi Answer): all'RR73 del DX, dopo il mio R+rapporto, si registra, Abilita TX si spegne
+    // (e la TX gia' in aria si ferma) e si torna a Tx6 senza trasmettere il 73
+    bool skip73AfterRr73 {false};
     bool transmitting {false};
     bool tuning {false};
     bool transmittingSignoff {false};

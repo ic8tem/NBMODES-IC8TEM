@@ -146,6 +146,8 @@ typedef struct {
   int32_t tolerance_hz, depth, submode, min_sync, passes, trials, aggressiveness;
   int32_t single_decode, vhf, averaging, auto_clear, deep_search, ap_enabled;
   char mycall[12], hiscall[12], hisgrid[6];
+  /* NBMODES-IC8TEM (voce MSHV 233): at most 4, 8, 16 or 32 decodes per period; 0 = no limit. */
+  int32_t max_decodes;
 } decoder_jt65_options;
 
 typedef struct {

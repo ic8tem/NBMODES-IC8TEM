@@ -849,6 +849,12 @@ void DecoderMs::SetCalsHashFileOpen(QString str)
     //recent_calls[5]=lst.at(1);
 
 }
+// NBMODES-IC8TEM (11/12, voce MSHV 231): «Sh» del MSK144 di MSHV riconosce <MIO SUO> rpt solo con questi hash
+void DecoderMs::nbm_SetMsk40Qso(QString const& myCall, QString const& hisCall)
+{
+    hash_msk40_all_calls(0,myCall+" "+hisCall);
+    hash_msk40_all_calls(1,hisCall+" "+myCall);
+}
 void DecoderMs::SetCalsHash(QStringList l)
 {
     if (l.count()<6) return;
