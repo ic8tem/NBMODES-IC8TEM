@@ -3771,7 +3771,12 @@ void MainWindow::fastSink(qint64 frames)
     {
       static QVector<short> clean;
       static int done = 0;
-      if (clean.size () != int (sizeof dec_data.d2 / sizeof dec_data.d2[0])) clean.resize (int (sizeof dec_data.d2 / sizeof dec_data.d2[0]));
+      // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): la copia pulita era
+      // grande quanto dec_data.d2 (circa 43 MB, azzerati al primo uso) ma MSK144 ne usa al massimo un periodo (30 s:
+      // oltre, hspec non legge piu'). Ora 60 s: hspec legge il primo blocco di ogni chiamata senza confrontarlo con k,
+      // e con blocchi audio piu' corti del suo passo (512) potrebbe arrivare fino a circa 1,8 volte k; mai meno di k,
+      // perche' con un file (diskData) il pulitore scrive fino a k. Circa 41 MB di RAM in meno con ZAP o NB2 accesi.
+      if (clean.size () < k) clean.resize (qMax (k, 60 * 12000));
       if (k < done) {done = 0; nbm_mscleaner_reset ();}
       if (k > done)
         {
