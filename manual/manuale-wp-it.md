@@ -32,8 +32,8 @@ Controlla queste impostazioni una volta sola. Tra parentesi il valore di serie.
 2. **Impostazioni › Generale › Funzioni di attesa (Wait)** (*acceso*). Spenta, il pulsante W&P diventa grigio e non si accende; se era acceso si spegne.
 3. **Auto Seq** acceso (nella vista JTDX si chiama **AutoTX**). Senza Auto Seq la tendina **«CQ:»** sparisce e il W&P non sceglie nessuno.
 4. **«CQ:»** diverso da *CQ: nessuno* (*CQ: nessuno*). È la regola con cui il W&P sceglie chi chiamare: vedi il capitolo «La scelta: la tendina CQ:».
-5. **Watchdog TX** (*6 minuti*), in **Impostazioni › Generale** e, nella vista normale, nella riga dei comandi in basso. Ferma la trasmissione se non tocchi niente per quel tempo.
-6. Facoltative, sempre in **Impostazioni › Generale**, nella riga sotto il watchdog: **CQ direzionali solo se per me** (*acceso*), **Pausa mentre il DX lavora un'altra stazione** (*spento*), **Ferma la TX se il DX non è decodificato per** (*mai*). Sono spiegate nel capitolo «Opzioni che lavorano con il W&P».
+5. **Tx watchdog** (*6 minuti*), in **Impostazioni › Generale** e, nella vista normale, nella riga dei comandi in basso (lì si chiama **Watchdog TX**). Ferma la trasmissione se non tocchi niente per quel tempo.
+6. Facoltative, sempre in **Impostazioni › Generale**, nella riga sotto il watchdog: **Ferma la TX se il DX non è decodificato per** (*mai*), **Pausa mentre il DX lavora un'altra stazione** (*spento*), **CQ direzionali solo se per me** (*acceso*). Sono spiegate nel capitolo «Opzioni che lavorano con il W&P».
 
 In 1.9.0 **Q65 e JT65 sono spenti di serie** (non ancora collaudati in aria): per usarli, anche col W&P, vanno sbloccati in *Impostazioni › Generale › Modi non ancora collaudati in aria*.
 
@@ -46,7 +46,7 @@ In 1.9.0 **Q65 e JT65 sono spenti di serie** (non ancora collaudati in aria): pe
 - **Vista normale**: in basso a destra, nella riga dei comandi, subito prima di **Caccia W&P+** e del suo ⚙.
 - **Vista compatta** e **vista MSHV**: nella fascia in alto.
 - **Vista JTDX**: a destra di **SkipTx1**, insieme a **DXCC…**; se la finestra è stretta i due pulsanti scendono sotto la griglia dei pulsanti.
-- **Menu**: in cima al menu **☰** e in **Accessori › FT8/FT4 › Wait and Pounce**. Accanto c'è la scelta **Risposta ai CQ (CQ:)**, utile nelle viste compatta, MSHV e JTDX, dove la tendina «CQ:» non si vede.
+- **Menu**: nel menu **☰**, dopo Multi Answer e Caccia W&P+, e in **Accessori › FT8/FT4 › Wait and Pounce**. Accanto c'è la scelta **Risposta ai CQ (CQ:)**, utile nelle viste compatta, MSHV e JTDX, dove la tendina «CQ:» non si vede.
 
 Il pulsante c'è solo nei modi con la risposta automatica al CQ: **FT8, FT4, FST4, Q65, MSK144** (anche i modi MS di MSHV: MSKMS, FSK441, JTMS, ISCAT, JT6M), **JT65, JT9**. In WSPR, FST4W, Echo e JT4 è nascosto.
 
@@ -64,7 +64,7 @@ Il pulsante c'è solo nei modi con la risposta automatica al CQ: **FT8, FT4, FST
 4. Appena si decodifica un CQ adatto (secondo «CQ:» e i filtri), NBMODES fa quello che faresti col doppio clic sulla riga: mette il nominativo in **Nominativo DX**, prepara i messaggi, porta la frequenza Rx su quella stazione e **accende Abilita TX** (rosso). Si trasmette al periodo giusto, come col doppio clic.
 5. Circa **3 secondi** dopo la scelta il W&P **si spegne da solo**. In quei 3 secondi, con le regole «distanza massima», «dB massimi», «dB minimi» e «DXCC+Dist», un CQ migliore dello stesso giro di decodifica può ancora prendere il posto del primo.
 6. Se il DX **ti risponde**, il QSO va avanti con l'auto-sequenza normale, fino al log.
-7. Se il DX **non ti risponde**, dopo circa **6,2 periodi** (in FT8 circa 93 secondi, cioè 3 chiamate) Abilita TX si spegne da sola. Prima può fermarla il watchdog, o le **Ripetizioni senza risposta** se sono più brevi.
+7. Se il DX **non ti risponde**, dopo circa **6,2 periodi** (in FT8 circa 93 secondi, cioè 3 o 4 chiamate: l'attesa parte a fine decodifica del CQ e una TX già partita finisce comunque) Abilita TX si spegne da sola. Prima può fermarla il watchdog, o le **Ripetizioni senza risposta** se sono più brevi.
 
 ![Vista compatta con il W&P armato: pulsante W&P verde in alto a destra, Abilita TX arancione.](wp-img/wp-armato-compatta.png){width=520}
 
@@ -88,6 +88,10 @@ Il W&P è **a colpo singolo**: risponde a un CQ e poi si spegne. Per aspettare i
 - l'accensione a mano di **Abilita TX** (anche qui dopo 3 secondi);
 - un **doppio clic** su una riga: vale la tua scelta, non quella del W&P;
 - scrivere a mano nella casella **Nominativo DX**;
+- un clic su uno dei messaggi **Tx1–Tx6** o sui pallini accanto;
+- **Alt+G** (genera i messaggi) o **Ctrl+L** (cerca nel log) con il Nominativo DX scritto;
+- **Stop** dell'ascolto (Monitor spento);
+- una riga scelta da un altro programma via UDP (per esempio JTAlert);
 - lo spegnimento delle **Funzioni di attesa (Wait)**.
 
 Il **tasto destro su Abilita TX**, che in WSJT-X 3.3 armava il W&P, in NBMODES è l'**aggancio** di un nominativo (vedi più avanti). Il W&P si accende solo col suo pulsante o dal menu.
@@ -105,13 +109,14 @@ La tendina **«CQ:»** (nella vista normale accanto ad Auto Seq; nelle altre vis
 | **CQ: dB minimi** | il segnale più debole | chi è già nel log |
 | **CQ: DXCC+Dist** | prima un DXCC nuovo, poi un DXCC nuovo sulla banda, poi un nominativo nuovo sulla banda; a parità il più lontano | chi è già nel log |
 
-«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO del programma (`wsjtx.log`), su qualunque banda. Con il **Multi Answer** acceso «DXCC+Dist» vale come «il primo».
+«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO del programma (`wsjtx.log`), su qualunque banda. Il confronto è sul testo del log: un nominativo contenuto in uno più lungo risulta già nel log (K1AB viene saltato se nel log c'è K1ABC). Con il **Multi Answer** acceso «DXCC+Dist» vale come «il primo».
 
 La stessa tendina vale anche quando **chiami tu CQ** con Auto Seq: se nello stesso periodo rispondono in più stazioni, sceglie con la stessa regola a chi rispondere.
 
 ## Righe che il W&P non prende mai
 
-- le righe **nascoste** o **ignorate** dai filtri (finestra **Filtri**, righe *Nascondi* e *Ignora*). In particolare **Ignora le stazioni lavorate prima sulla banda** vale proprio quando il W&P è armato o Abilita TX è accesa: chi è già lavorato sulla banda non viene chiamato. Nella vista JTDX il pulsante **Risp. B4** è il contrario di questa casella (acceso = rispondi anche ai già lavorati);
+- le righe **nascoste** dai filtri (finestra **Filtri**, righe *Nascondi*). Per non chiamare chi hai già lavorato sulla banda accendi **Nascondi le stazioni lavorate prima sulla banda**.
+  **Attenzione:** le righe *Ignora* (lavorate prima sulla banda, lavorate oggi, ignorati) per ora valgono per il W&P solo in **MSK144**; in FT8, FT4 e negli altri modi non cambiano la scelta. Lo stesso vale per il pulsante **Risp. B4** della vista JTDX, che è il contrario di *Ignora le stazioni lavorate prima sulla banda*;
 - i **CQ direzionali non per te**, se è accesa *CQ direzionali solo se per me* (di serie sì);
 - le righe della **fase tardiva** (con **(L)** nella colonna delle annotazioni): arrivano a periodo già iniziato e guidano solo il QSO in corso;
 - le righe meteor scatter dubbie (con **?** o **\***) e i messaggi FSK441 a testo libero;
@@ -150,11 +155,11 @@ Se il continente non si conosce, la regola non blocca. Altre parole dopo CQ (POT
 
 ## Ripetizioni senza risposta
 
-*4 di serie; «poi CQ» spento.* Dopo quel numero di ripetizioni dello stesso messaggio senza risposta la TX si ferma (con **poi CQ** acceso: via il DX e si torna al CQ). 0 = mai.
+*4 di serie; «poi CQ» spento.* Solo in FT8/FT4/FT2 con Auto Seq, senza Multi Answer e fuori dalle attività speciali (Fox/Hound, contest). Dopo quel numero di ripetizioni dello stesso messaggio senza risposta la TX si ferma (con **poi CQ** acceso: via il DX e si torna al CQ). 0 = mai.
 
-## Watchdog TX
+## Tx watchdog
 
-*6 minuti di serie.* Ferma la trasmissione se non tocchi niente per quel tempo; 0 = spento. Si regola anche nella riga dei comandi della vista normale.
+*6 minuti di serie.* Ferma la trasmissione se non tocchi niente per quel tempo; 0 = spento. Si regola anche nella riga dei comandi della vista normale, dove si chiama **Watchdog TX**.
 
 ## Disabilita Tx dopo l'invio 73
 
@@ -231,7 +236,7 @@ Regole fisse della Caccia: mai due volte la stessa stazione sulla banda (salvo �
 | **AutoTX** | **Auto Seq** |
 | **SkipTx1** | si parte da Tx2, senza Tx1 (come il doppio clic su Tx1) |
 | **1 QSO** | *Disabilita Tx dopo l'invio 73* |
-| **Risp. B4** | contrario di *Ignora le stazioni lavorate prima sulla banda* |
+| **Risp. B4** | contrario di *Ignora le stazioni lavorate prima sulla banda* (per ora conta solo in MSK144) |
 
 # Esempi di QSO
 
@@ -261,7 +266,7 @@ Con **SkipTx1** (o il doppio clic su Tx1) la prima trasmissione è già il rappo
 150000 ← CQ LZ1ABC KN22          già nel log: saltato
 ```
 
-Il W&P prende prima EA1XYZ, poi nello stesso giro di decodifica JA1ABC lo sostituisce perché è più lontano: si chiama **JA1ABC**.
+Il W&P prende prima EA1XYZ, poi nello stesso giro di decodifica JA1ABC lo sostituisce perché è più lontano: si chiama **JA1ABC**. La sostituzione vale solo se le due righe arrivano nella stessa passata del decoder, entro i 3 secondi dalla prima scelta.
 
 ## 3. CQ direzionali
 
@@ -289,7 +294,7 @@ Sei in Europa, *CQ direzionali solo se per me* acceso:
 150015 → DL1ABC IZ0TST JN61
 150045 → DL1ABC IZ0TST JN61
 150115 → DL1ABC IZ0TST JN61
-         dopo circa 93 s senza risposta Abilita TX si spegne
+         dopo circa 93 s (3 o 4 chiamate) senza risposta Abilita TX si spegne
 ```
 
 Il W&P era già spento (si spegne dopo la scelta): per aspettare un altro CQ premi di nuovo **W&P**.
@@ -304,16 +309,16 @@ Sei in un modo senza risposta automatica al CQ (WSPR, FST4W, Echo, JT4): lì è 
 
 **Il W&P è verde ma non chiama nessuno.**
 - **Auto Seq** spento: la tendina «CQ:» sparisce e la scelta non avviene.
-- I CQ che senti sono **nascosti o ignorati** dai filtri, o sono **già nel log** (con le regole diverse da «il primo»).
+- I CQ che senti sono **nascosti** dai filtri (o **ignorati**, in MSK144), o sono **già nel log** (con le regole diverse da «il primo»).
 - Con «distanza massima» i CQ **senza locatore** non contano.
 - Sono **CQ direzionali** non per te.
 - Sei in **modo SWL**.
 
 **Il W&P si è spento da solo.**
-È normale: dopo aver scelto una stazione si spegne (circa 3 secondi dopo). Si spegne anche con Ferma TX, con un doppio clic su una riga o se scrivi a mano nel Nominativo DX.
+È normale: dopo aver scelto una stazione si spegne (circa 3 secondi dopo). Si spegne anche con Ferma TX, con Stop, con un doppio clic su una riga, con un clic su Tx1–Tx6 o se scrivi a mano nel Nominativo DX.
 
 **Ha chiamato una stazione che avevo già lavorato.**
-Con «CQ: il primo» il già lavorato non viene saltato. Usa un'altra voce di «CQ:» oppure accendi **Ignora le stazioni lavorate prima sulla banda** (finestra Filtri; nella vista JTDX spegni **Risp. B4**).
+Con «CQ: il primo» il già lavorato non viene saltato. Usa un'altra voce di «CQ:» oppure accendi **Nascondi le stazioni lavorate prima sulla banda** (finestra Filtri). *Ignora le stazioni lavorate prima sulla banda* e **Risp. B4** per ora contano solo in MSK144.
 
 **Abilita TX è arancione.**
 Vuol dire che il W&P è armato e aspetta. Diventa rossa quando sceglie una stazione e trasmette.

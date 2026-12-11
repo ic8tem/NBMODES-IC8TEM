@@ -32,8 +32,8 @@ Check these settings once. The default value is in brackets.
 2. **Settings › General › Enable Wait features** (*on*). When off, the W&P button turns grey and cannot be turned on; if it was on, it turns off.
 3. **Auto Seq** on (in the JTDX view it is called **AutoTX**). Without Auto Seq the **«CQ:»** drop-down disappears and W&P chooses nobody.
 4. **«CQ:»** other than *CQ: None* (*CQ: None*). It is the rule W&P uses to choose whom to call: see the chapter «The choice: the CQ: drop-down».
-5. **TX watchdog** (*6 minutes*), in **Settings › General** and, in the normal view, in the command row at the bottom. It stops transmitting if you touch nothing for that time.
-6. Optional, also in **Settings › General**, in the row below the watchdog: **Directed CQ only if for me** (*on*), **Pause while the DX works another station** (*off*), **Stop TX if the DX is not decoded for** (*never*). They are explained in the chapter «Options that work with W&P».
+5. **Tx watchdog** (*6 minutes*), in **Settings › General** and, in the normal view, in the command row at the bottom. It stops transmitting if you touch nothing for that time.
+6. Optional, also in **Settings › General**, in the row below the watchdog: **Stop TX if the DX is not decoded for** (*never*), **Pause while the DX works another station** (*off*), **Directed CQ only if for me** (*on*). They are explained in the chapter «Options that work with W&P».
 
 In 1.9.0 **Q65 and JT65 are off by default** (not yet tested on the air): to use them, W&P included, unlock them in *Settings › General › Modes not yet tested on the air*.
 
@@ -46,7 +46,7 @@ It is a single command: the button is the same in every view and the menu item h
 - **Normal view**: bottom right, in the command row, just before **Hunt W&P+** and its ⚙.
 - **Compact view** and **MSHV view**: in the top strip.
 - **JTDX view**: to the right of **SkipTx1**, together with **DXCC…**; if the window is narrow the two buttons move below the button grid.
-- **Menu**: near the top of the **☰** menu and in **Accessories › FT8/FT4 › Wait and Pounce**. Next to it is the **Answer to CQ (CQ:)** choice, useful in the compact, MSHV and JTDX views, where the «CQ:» drop-down is not visible.
+- **Menu**: in the **☰** menu, after Multi Answer and Hunt W&P+, and in **Accessories › FT8/FT4 › Wait and Pounce**. Next to it is the **Answer to CQ (CQ:)** choice, useful in the compact, MSHV and JTDX views, where the «CQ:» drop-down is not visible.
 
 The button exists only in the modes with automatic answer to CQ: **FT8, FT4, FST4, Q65, MSK144** (also the MSHV MS modes: MSKMS, FSK441, JTMS, ISCAT, JT6M), **JT65, JT9**. In WSPR, FST4W, Echo and JT4 it is hidden.
 
@@ -64,7 +64,7 @@ The button exists only in the modes with automatic answer to CQ: **FT8, FT4, FST
 4. As soon as a suitable CQ is decoded (according to «CQ:» and the filters), NBMODES does what a double click on the line would do: it puts the callsign in **DX Call**, prepares the messages, moves the Rx frequency to that station and **turns Enable Tx on** (red). It transmits in the right period, as with the double click.
 5. About **3 seconds** after the choice W&P **turns itself off**. In those 3 seconds, with the «Max Dist», «Max dB», «Min dB» and «DXCC+Dist» rules, a better CQ from the same decoding round can still take the place of the first one.
 6. If the DX **answers you**, the QSO goes on with the normal auto-sequence, up to the log.
-7. If the DX **does not answer**, after about **6.2 periods** (in FT8 about 93 seconds, i.e. 3 calls) Enable Tx turns itself off. The watchdog, or **Repeats without answer** if shorter, can stop it earlier.
+7. If the DX **does not answer**, after about **6.2 periods** (in FT8 about 93 seconds, i.e. 3 or 4 calls: the wait starts when the CQ has been decoded, and a transmission already started still ends normally) Enable Tx turns itself off. The watchdog, or **Repeats without answer** if shorter, can stop it earlier.
 
 ![Compact view with W&P armed: W&P button green at the top right, Enable Tx orange (Italian interface).](wp-img/wp-armato-compatta.png){width=520}
 
@@ -88,6 +88,10 @@ W&P is **single-shot**: it answers one CQ and then turns off. To wait for the ne
 - turning **Enable Tx** on by hand (here too after 3 seconds);
 - a **double click** on a line: your choice wins over W&P's;
 - typing by hand in the **DX Call** box;
+- a click on one of the **Tx1–Tx6** messages or on the radio buttons next to them;
+- **Alt+G** (generate messages) or **Ctrl+L** (log lookup) with a DX Call typed;
+- **Stop** of the receiver (Monitor off);
+- a line selected by another program through UDP (for example JTAlert);
 - switching **Enable Wait features** off.
 
 The **right click on Enable Tx**, which armed W&P in WSJT-X 3.3, is the **call lock** in NBMODES (see below). W&P turns on only with its button or from the menu.
@@ -105,13 +109,14 @@ The **«CQ:»** drop-down (in the normal view next to Auto Seq; in the other vie
 | **CQ: Min dB** | the weakest signal | those already in the log |
 | **CQ: DXCC+Dist** | first a new DXCC, then a new DXCC on the band, then a callsign new on the band; on a tie the farthest | those already in the log |
 
-«Already in the log» here means that the callsign appears in the program's QSO log (`wsjtx.log`), on any band. With **Multi Answer** on, «DXCC+Dist» works like «First».
+«Already in the log» here means that the callsign appears in the program's QSO log (`wsjtx.log`), on any band. The check is on the text of the log: a callsign contained in a longer one counts as already in the log (K1AB is skipped if K1ABC is in the log). With **Multi Answer** on, «DXCC+Dist» works like «First».
 
 The same drop-down also applies when **you call CQ** with Auto Seq: if several stations answer in the same period, it picks whom to answer with the same rule.
 
 ## Lines W&P never takes
 
-- lines **hidden** or **ignored** by the filters (**Filters** window, *Hide* and *Ignore* rows). In particular **Ignore stations worked before on band** applies exactly when W&P is armed or Enable Tx is on: a station already worked on the band is not called. In the JTDX view the **Ans. B4** button is the opposite of this box (on = answer also stations worked before);
+- lines **hidden** by the filters (**Filters** window, *Hide* rows). To avoid calling stations already worked on the band, turn on **Hide stations worked before on band**.
+  **Note:** the *Ignore* rows (worked before on band, worked today, ignored) for now affect W&P only in **MSK144**; in FT8, FT4 and the other modes they do not change the choice. The same goes for the **Ans. B4** button of the JTDX view, which is the opposite of *Ignore stations worked before on band*;
 - **directed CQs not for you**, if *Directed CQ only if for me* is on (it is by default);
 - lines of the **late phase** (with **(L)** in the annotation column): they arrive when the period has already begun and only drive the QSO in progress;
 - doubtful meteor scatter lines (with **?** or **\***) and FSK441 free-text messages;
@@ -150,9 +155,9 @@ If the continent is not known, the rule does not block. Other words after CQ (PO
 
 ## Repeats without answer
 
-*4 by default; «then CQ» off.* After that many repeats of the same message without an answer the TX stops (with **then CQ** on: the DX is cleared and it goes back to CQ). 0 = never.
+*4 by default; «then CQ» off.* Only in FT8/FT4/FT2 with Auto Seq, without Multi Answer and outside special activities (Fox/Hound, contests). After that many repeats of the same message without an answer the TX stops (with **then CQ** on: the DX is cleared and it goes back to CQ). 0 = never.
 
-## TX watchdog
+## Tx watchdog
 
 *6 minutes by default.* It stops transmitting if you touch nothing for that time; 0 = off. It can also be set in the command row of the normal view.
 
@@ -231,7 +236,7 @@ Fixed rules of the Hunt: never the same station twice on the band (except «answ
 | **AutoTX** | **Auto Seq** |
 | **SkipTx1** | starts from Tx2, without Tx1 (like a double click on Tx1) |
 | **1 QSO** | *Disable Tx after sending 73* |
-| **Ans. B4** | the opposite of *Ignore stations worked before on band* |
+| **Ans. B4** | the opposite of *Ignore stations worked before on band* (for now it counts only in MSK144) |
 
 # QSO examples
 
@@ -261,7 +266,7 @@ With **SkipTx1** (or the double click on Tx1) the first transmission is already 
 150000 ← CQ LZ1ABC KN22          already in the log: skipped
 ```
 
-W&P first takes EA1XYZ, then in the same decoding round JA1ABC replaces it because it is farther: **JA1ABC** is called.
+W&P first takes EA1XYZ, then in the same decoding round JA1ABC replaces it because it is farther: **JA1ABC** is called. The replacement only happens if both lines arrive in the same decoder pass, within 3 seconds of the first choice.
 
 ## 3. Directed CQs
 
@@ -289,7 +294,7 @@ You are in Europe, *Directed CQ only if for me* on:
 150015 → DL1ABC IZ0TST JN61
 150045 → DL1ABC IZ0TST JN61
 150115 → DL1ABC IZ0TST JN61
-         after about 93 s without answer Enable Tx turns off
+         after about 93 s (3 or 4 calls) without answer Enable Tx turns off
 ```
 
 W&P was already off (it turns off after the choice): to wait for another CQ press **W&P** again.
@@ -304,16 +309,16 @@ You are in a mode without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there
 
 **W&P is green but calls nobody.**
 - **Auto Seq** off: the «CQ:» drop-down disappears and no choice is made.
-- The CQs you hear are **hidden or ignored** by the filters, or **already in the log** (with the rules other than «First»).
+- The CQs you hear are **hidden** by the filters (or **ignored**, in MSK144), or **already in the log** (with the rules other than «First»).
 - With «Max Dist» the CQs **without a locator** do not count.
 - They are **directed CQs** not for you.
 - You are in **SWL mode**.
 
 **W&P turned itself off.**
-That is normal: after choosing a station it turns off (about 3 seconds later). It also turns off with Halt Tx, with a double click on a line or if you type by hand in DX Call.
+That is normal: after choosing a station it turns off (about 3 seconds later). It also turns off with Halt Tx, with Stop, with a double click on a line, with a click on Tx1–Tx6 or if you type by hand in DX Call.
 
 **It called a station I had already worked.**
-With «CQ: First» a station worked before is not skipped. Use another «CQ:» item or turn on **Ignore stations worked before on band** (Filters window; in the JTDX view turn **Ans. B4** off).
+With «CQ: First» a station worked before is not skipped. Use another «CQ:» item or turn on **Hide stations worked before on band** (Filters window). *Ignore stations worked before on band* and **Ans. B4** for now count only in MSK144.
 
 **Enable Tx is orange.**
 It means W&P is armed and waiting. It turns red when it chooses a station and transmits.

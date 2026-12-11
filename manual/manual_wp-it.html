@@ -81,8 +81,8 @@ decodificato per</a></li>
 id="toc-ripetizioni-senza-risposta"><span
 class="toc-section-number">5.5</span> Ripetizioni senza
 risposta</a></li>
-<li><a href="#watchdog-tx" id="toc-watchdog-tx"><span
-class="toc-section-number">5.6</span> Watchdog TX</a></li>
+<li><a href="#tx-watchdog" id="toc-tx-watchdog"><span
+class="toc-section-number">5.6</span> Tx watchdog</a></li>
 <li><a href="#disabilita-tx-dopo-linvio-73"
 id="toc-disabilita-tx-dopo-linvio-73"><span
 class="toc-section-number">5.7</span> Disabilita Tx dopo l’invio
@@ -227,15 +227,15 @@ accende; se era acceso si spegne.</li>
 <li><strong>«CQ:»</strong> diverso da <em>CQ: nessuno</em> (<em>CQ:
 nessuno</em>). È la regola con cui il W&amp;P sceglie chi chiamare: vedi
 il capitolo «La scelta: la tendina CQ:».</li>
-<li><strong>Watchdog TX</strong> (<em>6 minuti</em>), in
+<li><strong>Tx watchdog</strong> (<em>6 minuti</em>), in
 <strong>Impostazioni › Generale</strong> e, nella vista normale, nella
-riga dei comandi in basso. Ferma la trasmissione se non tocchi niente
-per quel tempo.</li>
+riga dei comandi in basso (lì si chiama <strong>Watchdog TX</strong>).
+Ferma la trasmissione se non tocchi niente per quel tempo.</li>
 <li>Facoltative, sempre in <strong>Impostazioni › Generale</strong>,
-nella riga sotto il watchdog: <strong>CQ direzionali solo se per
-me</strong> (<em>acceso</em>), <strong>Pausa mentre il DX lavora
-un’altra stazione</strong> (<em>spento</em>), <strong>Ferma la TX se il
-DX non è decodificato per</strong> (<em>mai</em>). Sono spiegate nel
+nella riga sotto il watchdog: <strong>Ferma la TX se il DX non è
+decodificato per</strong> (<em>mai</em>), <strong>Pausa mentre il DX
+lavora un’altra stazione</strong> (<em>spento</em>), <strong>CQ
+direzionali solo se per me</strong> (<em>acceso</em>). Sono spiegate nel
 capitolo «Opzioni che lavorano con il W&amp;P».</li>
 </ol>
 <p>In 1.9.0 <strong>Q65 e JT65 sono spenti di serie</strong> (non ancora
@@ -258,10 +258,11 @@ fascia in alto.</li>
 <li><strong>Vista JTDX</strong>: a destra di <strong>SkipTx1</strong>,
 insieme a <strong>DXCC…</strong>; se la finestra è stretta i due
 pulsanti scendono sotto la griglia dei pulsanti.</li>
-<li><strong>Menu</strong>: in cima al menu <strong>☰</strong> e in
-<strong>Accessori › FT8/FT4 › Wait and Pounce</strong>. Accanto c’è la
-scelta <strong>Risposta ai CQ (CQ:)</strong>, utile nelle viste
-compatta, MSHV e JTDX, dove la tendina «CQ:» non si vede.</li>
+<li><strong>Menu</strong>: nel menu <strong>☰</strong>, dopo Multi
+Answer e Caccia W&amp;P+, e in <strong>Accessori › FT8/FT4 › Wait and
+Pounce</strong>. Accanto c’è la scelta <strong>Risposta ai CQ
+(CQ:)</strong>, utile nelle viste compatta, MSHV e JTDX, dove la tendina
+«CQ:» non si vede.</li>
 </ul>
 <p>Il pulsante c’è solo nei modi con la risposta automatica al CQ:
 <strong>FT8, FT4, FST4, Q65, MSK144</strong> (anche i modi MS di MSHV:
@@ -313,8 +314,9 @@ del primo.</li>
 <li>Se il DX <strong>ti risponde</strong>, il QSO va avanti con
 l’auto-sequenza normale, fino al log.</li>
 <li>Se il DX <strong>non ti risponde</strong>, dopo circa <strong>6,2
-periodi</strong> (in FT8 circa 93 secondi, cioè 3 chiamate) Abilita TX
-si spegne da sola. Prima può fermarla il watchdog, o le
+periodi</strong> (in FT8 circa 93 secondi, cioè 3 o 4 chiamate: l’attesa
+parte a fine decodifica del CQ e una TX già partita finisce comunque)
+Abilita TX si spegne da sola. Prima può fermarla il watchdog, o le
 <strong>Ripetizioni senza risposta</strong> se sono più brevi.</li>
 </ol>
 <div class="float">
@@ -380,6 +382,13 @@ secondi);</li>
 <li>un <strong>doppio clic</strong> su una riga: vale la tua scelta, non
 quella del W&amp;P;</li>
 <li>scrivere a mano nella casella <strong>Nominativo DX</strong>;</li>
+<li>un clic su uno dei messaggi <strong>Tx1–Tx6</strong> o sui pallini
+accanto;</li>
+<li><strong>Alt+G</strong> (genera i messaggi) o <strong>Ctrl+L</strong>
+(cerca nel log) con il Nominativo DX scritto;</li>
+<li><strong>Stop</strong> dell’ascolto (Monitor spento);</li>
+<li>una riga scelta da un altro programma via UDP (per esempio
+JTAlert);</li>
 <li>lo spegnimento delle <strong>Funzioni di attesa
 (Wait)</strong>.</li>
 </ul>
@@ -444,7 +453,9 @@ nominativo nuovo sulla banda; a parità il più lontano</td>
 </tbody>
 </table>
 <p>«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO
-del programma (<code>wsjtx.log</code>), su qualunque banda. Con il
+del programma (<code>wsjtx.log</code>), su qualunque banda. Il confronto
+è sul testo del log: un nominativo contenuto in uno più lungo risulta
+già nel log (K1AB viene saltato se nel log c’è K1ABC). Con il
 <strong>Multi Answer</strong> acceso «DXCC+Dist» vale come «il
 primo».</p>
 <p>La stessa tendina vale anche quando <strong>chiami tu CQ</strong> con
@@ -454,13 +465,16 @@ con la stessa regola a chi rispondere.</p>
 class="header-section-number">4.1</span> Righe che il W&amp;P non prende
 mai</h2>
 <ul>
-<li>le righe <strong>nascoste</strong> o <strong>ignorate</strong> dai
-filtri (finestra <strong>Filtri</strong>, righe <em>Nascondi</em> e
-<em>Ignora</em>). In particolare <strong>Ignora le stazioni lavorate
-prima sulla banda</strong> vale proprio quando il W&amp;P è armato o
-Abilita TX è accesa: chi è già lavorato sulla banda non viene chiamato.
-Nella vista JTDX il pulsante <strong>Risp. B4</strong> è il contrario di
-questa casella (acceso = rispondi anche ai già lavorati);</li>
+<li>le righe <strong>nascoste</strong> dai filtri (finestra
+<strong>Filtri</strong>, righe <em>Nascondi</em>). Per non chiamare chi
+hai già lavorato sulla banda accendi <strong>Nascondi le stazioni
+lavorate prima sulla banda</strong>. <strong>Attenzione:</strong> le
+righe <em>Ignora</em> (lavorate prima sulla banda, lavorate oggi,
+ignorati) per ora valgono per il W&amp;P solo in
+<strong>MSK144</strong>; in FT8, FT4 e negli altri modi non cambiano la
+scelta. Lo stesso vale per il pulsante <strong>Risp. B4</strong> della
+vista JTDX, che è il contrario di <em>Ignora le stazioni lavorate prima
+sulla banda</em>;</li>
 <li>i <strong>CQ direzionali non per te</strong>, se è accesa <em>CQ
 direzionali solo se per me</em> (di serie sì);</li>
 <li>le righe della <strong>fase tardiva</strong> (con
@@ -533,14 +547,17 @@ diverso dalle <em>Ripetizioni senza risposta</em>: questa nota un DX
 sparito (QSB, QSY, QRT).</p>
 <h2 id="ripetizioni-senza-risposta"><a name="ripetizioni-senza-risposta"></a><span
 class="header-section-number">5.5</span> Ripetizioni senza risposta</h2>
-<p><em>4 di serie; «poi CQ» spento.</em> Dopo quel numero di ripetizioni
-dello stesso messaggio senza risposta la TX si ferma (con <strong>poi
-CQ</strong> acceso: via il DX e si torna al CQ). 0 = mai.</p>
-<h2 id="watchdog-tx"><a name="watchdog-tx"></a><span class="header-section-number">5.6</span>
-Watchdog TX</h2>
+<p><em>4 di serie; «poi CQ» spento.</em> Solo in FT8/FT4/FT2 con Auto
+Seq, senza Multi Answer e fuori dalle attività speciali (Fox/Hound,
+contest). Dopo quel numero di ripetizioni dello stesso messaggio senza
+risposta la TX si ferma (con <strong>poi CQ</strong> acceso: via il DX e
+si torna al CQ). 0 = mai.</p>
+<h2 id="tx-watchdog"><a name="tx-watchdog"></a><span class="header-section-number">5.6</span> Tx
+watchdog</h2>
 <p><em>6 minuti di serie.</em> Ferma la trasmissione se non tocchi
 niente per quel tempo; 0 = spento. Si regola anche nella riga dei
-comandi della vista normale.</p>
+comandi della vista normale, dove si chiama <strong>Watchdog
+TX</strong>.</p>
 <h2 id="disabilita-tx-dopo-linvio-73"><a name="disabilita-tx-dopo-linvio-73"></a><span
 class="header-section-number">5.7</span> Disabilita Tx dopo l’invio
 73</h2>
@@ -810,8 +827,8 @@ lavorati e confermati sulla mappa)</td>
 </tr>
 <tr>
 <td><strong>Risp. B4</strong></td>
-<td>contrario di <em>Ignora le stazioni lavorate prima sulla
-banda</em></td>
+<td>contrario di <em>Ignora le stazioni lavorate prima sulla banda</em>
+(per ora conta solo in MSK144)</td>
 </tr>
 </tbody>
 </table>
@@ -842,7 +859,9 @@ più CQ nello stesso periodo</h2>
 150000 ← CQ LZ1ABC KN22          già nel log: saltato</code></pre>
 <p>Il W&amp;P prende prima EA1XYZ, poi nello stesso giro di decodifica
 JA1ABC lo sostituisce perché è più lontano: si chiama
-<strong>JA1ABC</strong>.</p>
+<strong>JA1ABC</strong>. La sostituzione vale solo se le due righe
+arrivano nella stessa passata del decoder, entro i 3 secondi dalla prima
+scelta.</p>
 <h2 id="cq-direzionali"><a name="cq-direzionali"></a><span class="header-section-number">7.3</span>
 3. CQ direzionali</h2>
 <p>Sei in Europa, <em>CQ direzionali solo se per me</em> acceso:</p>
@@ -862,7 +881,7 @@ stazione (pausa accesa)</h2>
 <pre><code>150015 → DL1ABC IZ0TST JN61
 150045 → DL1ABC IZ0TST JN61
 150115 → DL1ABC IZ0TST JN61
-         dopo circa 93 s senza risposta Abilita TX si spegne</code></pre>
+         dopo circa 93 s (3 o 4 chiamate) senza risposta Abilita TX si spegne</code></pre>
 <p>Il W&amp;P era già spento (si spegne dopo la scelta): per aspettare
 un altro CQ premi di nuovo <strong>W&amp;P</strong>.</p>
 <h1 id="errori-comuni-e-domande-frequenti"><a name="errori-comuni-e-domande-frequenti"></a><span
@@ -879,20 +898,22 @@ comando c’è comunque nel menu <strong>☰</strong> quando torni in
 FT8/FT4.</p>
 <p><strong>Il W&amp;P è verde ma non chiama nessuno.</strong> -
 <strong>Auto Seq</strong> spento: la tendina «CQ:» sparisce e la scelta
-non avviene. - I CQ che senti sono <strong>nascosti o ignorati</strong>
-dai filtri, o sono <strong>già nel log</strong> (con le regole diverse
-da «il primo»). - Con «distanza massima» i CQ <strong>senza
-locatore</strong> non contano. - Sono <strong>CQ direzionali</strong>
-non per te. - Sei in <strong>modo SWL</strong>.</p>
+non avviene. - I CQ che senti sono <strong>nascosti</strong> dai filtri
+(o <strong>ignorati</strong>, in MSK144), o sono <strong>già nel
+log</strong> (con le regole diverse da «il primo»). - Con «distanza
+massima» i CQ <strong>senza locatore</strong> non contano. - Sono
+<strong>CQ direzionali</strong> non per te. - Sei in <strong>modo
+SWL</strong>.</p>
 <p><strong>Il W&amp;P si è spento da solo.</strong> È normale: dopo aver
 scelto una stazione si spegne (circa 3 secondi dopo). Si spegne anche
-con Ferma TX, con un doppio clic su una riga o se scrivi a mano nel
-Nominativo DX.</p>
+con Ferma TX, con Stop, con un doppio clic su una riga, con un clic su
+Tx1–Tx6 o se scrivi a mano nel Nominativo DX.</p>
 <p><strong>Ha chiamato una stazione che avevo già lavorato.</strong> Con
 «CQ: il primo» il già lavorato non viene saltato. Usa un’altra voce di
-«CQ:» oppure accendi <strong>Ignora le stazioni lavorate prima sulla
-banda</strong> (finestra Filtri; nella vista JTDX spegni <strong>Risp.
-B4</strong>).</p>
+«CQ:» oppure accendi <strong>Nascondi le stazioni lavorate prima sulla
+banda</strong> (finestra Filtri). <em>Ignora le stazioni lavorate prima
+sulla banda</em> e <strong>Risp. B4</strong> per ora contano solo in
+MSK144.</p>
 <p><strong>Abilita TX è arancione.</strong> Vuol dire che il W&amp;P è
 armato e aspetta. Diventa rossa quando sceglie una stazione e
 trasmette.</p>
