@@ -228,6 +228,7 @@
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
+extern bool m_muted;
 
 // IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): fascia in alto della vista compatta che si adatta alla larghezza
 // (spazi, scritta corta, poi «nessuna radio» e livello che cedono): widgets/NbmCompactBarFit.hpp
