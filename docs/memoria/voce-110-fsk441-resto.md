@@ -18,5 +18,5 @@ Ramo `v110-fsk441-resto`, commit 754b263d4 (da lavoro-locale b9f683a72), worktre
 
 ## Non verificato
 - In aria e su registrazioni FSK441 vere (nessun WAV vero); falsi con QRN/scintille vere alla soglia −1/−2.
-- Cambio banda coi tasti di banda: se la casella T/R cambia prima della frequenza, resta il periodo FSK441 della banda di prima.
+- Cambio banda coi tasti di banda: se la casella T/R cambia prima della frequenza, resta il periodo FSK441 della banda di prima. (11/12: verificato e corretto nella voce 178, `PeriodPolicy::onBand`.)
 - Foto: `v110-shots/fsk441-mshv-1440x900.png` e `-1366x768.png` (`foto-v110.sh`): Soglia −1 dB e Parziali nella riga del modo, T/R 30 s su 2 m. Prove vicine verdi: test_nbm_fsk441_seq, test_nbm_rx_period. ctest completo NON lanciato.

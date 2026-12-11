@@ -110,6 +110,7 @@ scegliere. Riprende e completa la voce 10 di
 - **Difficoltà**: media (l'onda MSHV va allungata con i punti/linee di `icw`).
 - **File toccati**: `widgets/mainwindow_nbmlayout.cpp` (`nbmGenMsTxWave`), `widgets/mainwindow.cpp` (~9017-9153,
   calcolo `tx2`), `Modulator/Modulator.cpp` solo se il ramo `tone_spacing = -5` non suona il CW.
+- **Stato (11/12, voce 178)**: FATTA. CW ID col 73 FSK441/JT6M (di serie, `NBM/Fsk441CwId`), negli ultimi 5 s del periodo come MSK144. Da sentire in radio.
 
 ### 6. Periodo T/R FSK441 separato da MSK144 (30 s di serie su 144)
 - **Risposte**: usa 30 s su 144.
@@ -126,6 +127,7 @@ scegliere. Riprende e completa la voce 10 di
 - **Difficoltà**: media (il QSY tocca la radio: solo CAT di frequenza, provato con laytest).
 - **File toccati**: `models/FrequencyList.cpp` (frequenze di serie), `widgets/mainwindow_nbmlayout.cpp`
   (`nbmSelectMsMode`), `widgets/mainwindow.cpp` (risposta al CQ).
+- **Stato (11/12, voce 178)**: FATTA. 144,360 <-> 144,370 entrando/uscendo da FSK441; doppio clic su «CQ 375 …» = QSY temporanea a 144,375. Il proprio «CQ 375» non sposta la radio. Da provare col CAT vero.
 
 ### 8. Sked: 1st/2nd fisso e fine sked a tempo
 - **Risposte**: 1st/2nd fissati per tutto lo sked; lo sked si chiude da solo dopo un tempo.
@@ -134,6 +136,7 @@ scegliere. Riprende e completa la voce 10 di
 - **Difficoltà**: bassa-media.
 - **File toccati**: `widgets/mainwindow_nbmlayout.cpp` (bottone 1st/2nd ~5324), `Configuration.cpp` (minuti
   dello sked accanto a `nbm_ms_giveup_`), `widgets/mainwindow.cpp` (~9647, timer di rinuncia).
+- **Stato (11/12, voce 178)**: FATTA. Pulsante «Sked» e minuti nella riga del modo del display MS (FSK441).
 
 ### 9. Ping: testo parziale, durata in ms e tipo
 - **Risposte**: testo parziale e durata/tipo sì; il mio nominativo evidenziato non richiesto.
@@ -142,6 +145,7 @@ scegliere. Riprende e completa la voce 10 di
 - **Difficoltà**: media.
 - **File toccati**: `widgets/NbmMshvEngine.cpp` (lambda delle righe), `mshv/HvDecoderMs/decoderfsk441.cpp`
   (solo se i pezzi oggi si scartano), `widgets/NbmPingDisplay.cpp`, `widgets/displaytext.cpp`.
+- **Stato (11/12, voce 178)**: durata e tipo FATTI (Attivita' di banda «240 ms corto», display MS lettera C/L); testo parziale nella voce 110.
 
 ### 10. Soglia dei ping bassa fissa
 - **Risposte**: bassa fissa, le false le giudica l'operatore.
@@ -199,12 +203,14 @@ scegliere. Riprende e completa la voce 10 di
   Righe ricomposte («~») e parziali **non** spottate.
 - **Difficoltà**: bassa-media.
 - **File toccati**: `widgets/mainwindow.cpp` (~8956, `addRemoteStation` col modo giusto), `widgets/NbmCluster.cpp`.
+- **Stato (11/12, voce 178)**: FATTA. PSK Reporter col modo FSK441/JT6M; cluster dal tasto destro con conferma. Secondo canale SDR non spottato.
 
 ### 15. Tolleranza DF massima di serie in FSK441
 - **Risposte**: massima di serie.
 - **Cosa fa**: F Tol di FSK441 al massimo consentito dal decoder MSHV, passato al motore.
 - **Difficoltà**: bassa.
 - **File toccati**: `widgets/NbmMshvEngine.cpp` (`SetDfSdb`), `widgets/plotter.cpp` (~948, finestra F Tol).
+- **Stato (11/12, voce 178)**: FATTA. Decoder a ±400 Hz dalla voce 110; ora anche la finestra del waterfall (482-2605 Hz).
 
 ### 16. Doppio ascolto: rispondere da FSK441 mette la radio in FSK441
 - **Risposte**: TX nel modo di chi risponde.
@@ -221,6 +227,7 @@ scegliere. Riprende e completa la voce 10 di
   il clic di conferma: QRV all'avvio del CQ e TNX QSO dopo il log.
 - **Difficoltà**: media.
 - **File toccati**: `widgets/NbmKstChat.cpp`, `widgets/NbmKstDialog.cpp`, `widgets/mainwindow_nbmlayout.cpp`.
+- **Stato (11/12, voce 178)**: FATTA. Pulsante di sked dall'ultimo messaggio della stazione; QRV e TNX pronti nella riga di invio, mai inviati da soli.
 
 ### 18. Hot spot A/B sulla riga e rotore a inizio QSO
 - **Risposte**: hot spot sulla riga; rotore via PstRotator/rotctl che gira a inizio QSO e resta fermo.

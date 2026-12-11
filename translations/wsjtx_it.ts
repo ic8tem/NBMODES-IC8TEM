@@ -6393,6 +6393,34 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY a %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Sked finito dopo %1 min: TX disabilitata</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: il periodo di TX resta %1 fino alla fine dello sked (pulsante Sked nel display MS)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>lungo</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>corto</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="10150"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
         <translation>Doppio clic: inizia i QSO col Tx1 (suo nominativo, mio nominativo e mio locatore) o direttamente col rapporto (Tx2). Con nominativi composti o non standard il Tx1 non si può saltare.</translation>
@@ -26434,6 +26462,26 @@ Il PTT passa dal CAT.</translation>
 <context>
     <name>nbm::KstDialog</name>
     <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>Richiesta di sked nell&apos;ultimo messaggio di questa stazione: un clic mette in NBMODES DX call, frequenza, modo, periodo di TX e avvia lo sked (nella chat non parte niente)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>io 1st</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>io 2nd</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Pronto da inviare: premi Invia (o Invio) per mandarlo, oppure cancellalo</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="45"/>
         <source>KST chat</source>
         <translation>Chat KST</translation>
@@ -27807,6 +27855,36 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 </context>
 <context>
     <name>nbm::PingDisplay</name>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: il periodo di TX (1st/2nd) resta quello scelto ora per tutto lo sked, e dopo i minuti a destra lo sked finisce da solo con la TX disabilitata. La rinuncia dei QSO random durante lo sked non vale</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Durata dello sked: alla fine la TX si disabilita</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>il numero Dec corrisponde alla linea rossa sullo spettro; la colonna ms è la durata del ping, C = ping corto, L = ping lungo (da 1 s); — = ping non decodificato</translation>
+    </message>
     <message>
         <source>Threshold</source>
         <translation>Soglia</translation>

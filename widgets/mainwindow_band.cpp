@@ -197,6 +197,7 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
   if (!current ()) return;
   if (plan.refreshWidegraph) m_wideGraph->setRxBand (state.band);
   if (plan.bandChanged) m_band_changed = true;
+  if (plan.rxBandChanged) nbmFsk441BandChanged (state.rxBand);   // IC8TEM-Claude (11/12, voce 178): periodo FSK441
   if (plan.setSkedFrequency && m_astroWidget)
     {
       m_astroWidget->setSkedFreq (state.dial * 0.000001);

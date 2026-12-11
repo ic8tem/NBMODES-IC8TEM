@@ -93,6 +93,9 @@ public:
   void showFreq(bool b);
   void setFlatten(bool b1, bool b2);
   void setTol(int n);
+  // IC8TEM-Claude (11/12, voce 178, proposta FSK441 15): finestra DF vera del decoder MSHV (FSK441: toni 882-2205 Hz
+  // ±400 Hz) al posto di quella F Tol di MSK144; lowHz = highHz = 0 la toglie
+  void setNbmMsWindow (int lowHz, int highHz, QString const& caption);
   void setSuperFox(bool b);
   void setSuperHound(bool b);
   void setRxBand(QString band);
@@ -238,6 +241,8 @@ private:
   QVector<QRect> m_nbmMarkBoxes;   // per mark: [xa..xb] e riquadro dell'etichetta
   QVector<QRect> m_nbmMarkLabels;
   qint32  m_tol;
+  int m_nbmMsLowHz {0}, m_nbmMsHighHz {0};   // voce 178
+  QString m_nbmMsCaption;
   qint32  m_lastMouseX;
   qint32  m_lastPaintedX;
   qint32  m_j;

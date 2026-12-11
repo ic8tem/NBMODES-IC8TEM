@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPingDisplay.hpp"
 #include "lib/nbm_pingfeatures.hpp"
+#include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
 
 #include <algorithm>
 #include <cmath>
@@ -647,6 +648,23 @@ namespace nbm
                                      "logged, but do not drive the auto-sequence"));
         fh->addWidget (fskEngineN_);
         connect (fskEngineN_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
+        // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «Sked: 1st/2nd fissati per tutto lo sked; fine sked a tempo»)
+        skedBtn_ = new QPushButton {tr ("Sked"), fskBox_};
+        skedBtn_->setObjectName ("nbmPingToggle");
+        skedBtn_->setCheckable (true);
+        skedBtn_->setMinimumWidth (QFontMetrics {skedBtn_->font ()}.horizontalAdvance (tr ("Sked %1'").arg (240)) + 24);
+        skedBtn_->setToolTip (tr ("Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the "
+                                  "minutes on the right the sked ends by itself with Tx disabled. The give-up of random "
+                                  "QSOs does not apply during a sked"));
+        skedMin_ = new QSpinBox {fskBox_};
+        skedMin_->setRange (5, 240);
+        skedMin_->setSingleStep (5);
+        skedMin_->setValue (60);
+        skedMin_->setSuffix (QStringLiteral (" min"));
+        skedMin_->setToolTip (tr ("Length of the sked: Tx is disabled when it ends"));
+        fh->addWidget (skedBtn_);
+        fh->addWidget (skedMin_);
+        connect (skedBtn_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT skedChanged (on, skedMin_->value ());});
       }
       h->addWidget (fskBox_);
       updateFskBox ();
@@ -776,6 +794,16 @@ namespace nbm
     if (!fskEngineN_) return;
     QSignalBlocker b {fskEngineN_};
     fskEngineN_->setChecked (on);
+  }
+
+  void PingDisplay::setSked (bool on, int minutes, int minutesLeft)
+  {
+    if (!skedBtn_ || !skedMin_) return;
+    QSignalBlocker b1 {skedBtn_}, b2 {skedMin_};
+    skedBtn_->setChecked (on);
+    if (minutes > 0) skedMin_->setValue (minutes);
+    skedMin_->setEnabled (!on);
+    skedBtn_->setText (on ? tr ("Sked %1'").arg (minutesLeft) : tr ("Sked"));
   }
 
   void PingDisplay::updateFskBox ()
@@ -1157,16 +1185,23 @@ namespace nbm
     QVector<Row> rows;
     QVector<double> times;
     for (auto const& d : per.decodes) times << d.t;
+    // IC8TEM-Claude (11/12, voce 178, proposta 9, IC8TEM: «durata in ms e tipo di ping»): dopo i ms la lettera del tipo,
+    // C = corto (sotto 1 s, scia sottodensa), L = lungo («burst», da 1 s)
+    auto const msKind = [this] (int ms) {
+        return QStringLiteral ("%1 %2").arg (ms, 5).arg (ms <= 0 ? QStringLiteral (" ")
+                                                         : nbm::fsk441rx::longPing (ms) ? tr ("L", "long ping (burst, 1 s or more)")
+                                                                                         : tr ("S", "short ping (under 1 s)"));
+      };
     for (auto const& d : per.decodes)
       rows << Row {d.t, QString {"%1  %2  %3  %4  %5  %6  %7%8"}.arg (d.number, -2).arg (d.utc).arg (d.t, 5, 'f', 1)
-                         .arg (QString::asprintf ("%+d", d.snr), 4).arg (d.durationMs, 5).arg (d.df, 5).arg (d.message)
+                         .arg (QString::asprintf ("%+d", d.snr), 4).arg (msKind (d.durationMs)).arg (d.df, 5).arg (d.message)
                          .arg (d.picked ? QString {"   ← "} + tr ("click") : QString {}),
                    std::max (0.0, d.t - 0.6), std::min (T, d.t + 1.2), true};
     for (auto const& g : per.segs)
       if (!pingDecoded (g, times))
         rows << Row {g.t0, QString {"%1  %2  %3  %4  %5  %6  %7"}.arg (QStringLiteral ("—"), -2).arg (per.utc)
                              .arg (g.t0, 5, 'f', 1).arg (QString::asprintf ("%+.0f", g.peakDb), 4)
-                             .arg (int ((g.t1 - g.t0) * 1000.0 + 0.5), 5).arg (int (g.freqHz + 0.5), 5)
+                             .arg (msKind (int ((g.t1 - g.t0) * 1000.0 + 0.5))).arg (int (g.freqHz + 0.5), 5)
                              .arg (tr ("(not decoded) · double click to decode")),
                      std::max (0.0, g.t0 - 0.1), std::min (T, g.t1 + 0.1), false};
     std::stable_sort (rows.begin (), rows.end (), [] (Row const& a, Row const& b) {return a.t < b.t;});
@@ -1184,7 +1219,7 @@ namespace nbm
         it->setData (Qt::UserRole + 1, r.decoded);
         if (!r.decoded) it->setForeground (QColor {0x9a, 0xa4, 0xb4});
       }
-    auto * hint = new QListWidgetItem {tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded"), list_};
+    auto * hint = new QListWidgetItem {tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded"), list_};
     hint->setForeground (QColor {0x9a, 0xa4, 0xb4});
     if (list_->verticalScrollBar ()) list_->verticalScrollBar ()->setValue (keep);
     refreshStats ();

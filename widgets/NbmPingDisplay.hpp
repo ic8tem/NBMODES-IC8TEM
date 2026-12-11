@@ -84,6 +84,9 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N» (solo FSK441), spento di serie
     void setFskEngineN (bool on);
     Q_SIGNAL void fskEngineNChanged (bool on);
+    // IC8TEM-Claude (11/12, voce 178, proposta 8): pulsante «Sked» (1st/2nd fisso, fine dopo N minuti) e minuti che restano
+    void setSked (bool on, int minutes, int minutesLeft);
+    Q_SIGNAL void skedChanged (bool on, int minutes);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
     void setAuto (bool on);
@@ -194,6 +197,8 @@ namespace nbm
     QSpinBox * fskThreshold_ {nullptr};
     QPushButton * fskPartial_ {nullptr};
     QPushButton * fskEngineN_ {nullptr};   // voce 210: motore N
+    QPushButton * skedBtn_ {nullptr};   // voce 178
+    QSpinBox * skedMin_ {nullptr};
     void updateFskBox ();
     QLabel * txLab_ {nullptr};
     QLabel * levelLab_ {nullptr};

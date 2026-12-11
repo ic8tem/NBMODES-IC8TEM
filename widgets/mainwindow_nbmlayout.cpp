@@ -148,6 +148,7 @@
 #include "Logger.hpp"
 #include "NbmRfPowerControl.hpp"   // voce 47: cursore Potenza via CAT
 #include "NbmPskHeard.hpp"
+#include "NbmMsPriori.hpp"   // IC8TEM-Claude (11/12, voce 178): msFamilyOf per il tipo del ping
 #include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
 #include "NbmKstChat.hpp"
@@ -298,6 +299,8 @@ namespace
 }
 
 extern qint32 g_iptt;
+extern bool keep_msk144_frequency;   // IC8TEM-Claude (11/12, voce 178): QSY FSK441 come la QSY MSK144 col Ctrl+doppio clic
+extern bool msk144qsy;
 
 namespace
 {
@@ -5736,6 +5739,12 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_settings->setValue ("NBM/Fsk441Parziali", on);
             if (m_nbmMshv) m_nbmMshv->setFskRx (db, on);
           });
+        // IC8TEM-Claude (11/12, voce 178, proposta 8): sked dal pulsante «Sked» del display MS (minuti in NBM/MsSkedMin)
+        connect (m_nbmPing.data (), &nbm::PingDisplay::skedChanged, this, [this] (bool on, int minutes) {
+            m_settings->setValue ("NBM/MsSkedMin", minutes);
+            nbmFsk441Sked (on, minutes, on ? QStringLiteral ("pulsante Sked") : QStringLiteral ("pulsante Sked spento"));
+          });
+        m_nbmPing->setSked (false, m_settings->value ("NBM/MsSkedMin", nbm::fsk441rx::kSkedMinDefault).toInt (), 0);
       }
       // IC8TEM-Claude (11/12, voce 210, IC8TEM: «studia e compila in una nuova sessione. magari questo motore lo chiami in
       // altro modo mettendo una lettera nelle parentesi»): secondo motore FSK441 «N» (NbmFsk441N: idee di wstools G4KLX,
@@ -5796,6 +5805,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
+          nbmFsk441MsWindow ();   // IC8TEM-Claude (11/12, voce 178, proposta 15): finestra DF di FSK441 nel waterfall
           // IC8TEM-Claude (10/12, voce 148): i dB dei ping FSK441 e JT6M stanno su scale diverse (picco del ping /
           // sincronismo JT6M tagliato a 20): cambiando modo a meta' QSO, se il rapporto non e' ancora partito, si
           // rimisura coi ping del modo nuovo. Un rapporto gia' inviato resta quello (IARU: non cambia nel QSO)
@@ -5869,6 +5879,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFastModeLabel = m_nbmMshv->mode ();
               m_nbmFskLastMs = ms;   // IC8TEM-Claude (8/12, voce 10): durata e forza del ping per il rapporto FSK441
               m_nbmFskLastDb = db;
+              m_nbmFskLastNoSpot = !tag.isEmpty ();   // IC8TEM-Claude (11/12, voce 178, proposta 14): riga con un segno, niente spot
               // IC8TEM-Claude (10/12, voce 148): in JT6M la durata ora arriva dalla larghezza del ping di MSHV
               // (NbmMshvEngine); la riga mediata ("*") non e' un ping misurato e non entra nel rapporto
               if (tag == QLatin1String ("*") || tag == QLatin1String ("a"))   // voce 150: riga sommata, piu' ping
@@ -5876,8 +5887,16 @@ void MainWindow::nbmEnsurePingDisplay ()
                   m_nbmFskLastMs = 0;
                   m_nbmFskLastDb = -99;
                 }
+              // IC8TEM-Claude (11/12, voce 178, proposta 9): durata e tipo del ping in Band activity (righe di un ping vero
+              // dei modi a caratteri, non la riga mediata/sommata)
+              if (ms > 0 && tag.isEmpty () && nbm::msFamilyOf (m_nbmFastModeLabel) == nbm::MsFamily::Text)
+                nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (nbm::fsk441rx::longPing (ms) ? tr ("long") : tr ("short"));
+              else if (ms > 0 && tag == QLatin1String ("p"))
+                nbm::decodePingMark () = tr ("%1 ms %2").arg (ms).arg (tr ("short"));
               nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
+              nbm::decodePingMark ().clear ();
               m_nbmFastModeLabel.clear ();
+              m_nbmFskLastNoSpot = false;
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
                     << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
@@ -12631,6 +12650,8 @@ void MainWindow::nbmClusterSettings ()
   LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
 }
 
+namespace {QString nbmFsk441Text (QString line);}   // IC8TEM-Claude (11/12, voce 178): definita piu' sotto, accanto a nbmFsk441Decode
+
 void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit)
 {
   QString call, grid, snr;
@@ -12647,8 +12668,20 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit
     }
   // IC8TEM-Claude (4/12, JTDX-2): per DXSummit la frequenza e' quella vera del segnale
   // (dial + offset audio), come in JTDX; per il cluster resta la sola dial come prima
-  double const kHz = m_operatingFrequency.rx () / 1000.0 + (dxSummit && audioHz > 0 ? audioHz / 1000.0 : 0.0);
-  nbmSpotDialog (call, grid, snr, m_mode, kHz, dxSummit);
+  double kHz = m_operatingFrequency.rx () / 1000.0 + (dxSummit && audioHz > 0 ? audioHz / 1000.0 : 0.0);
+  // IC8TEM-Claude (11/12, voce 178, proposta FSK441 14, IC8TEM: «spot al DX cluster»): una riga FSK441/JT6M di MSHV
+  // (non quelle MSK144 di WSJT-X, segnate (W)) e' testo libero: nominativo e locatore da nbm::fsk441::spot, modo vero
+  // (la radio e' in MSK144) col commento «FSK441 ping»; la finestra di conferma resta la stessa
+  QString mode = m_mode;
+  if (nbmFsk441Active () && decodedLine.contains ('&') && !decodedLine.contains (QStringLiteral ("(W)")))
+    {
+      auto const sp = nbm::fsk441::spot (nbmFsk441Text (decodedLine), m_config.my_callsign ());
+      if (!sp.call.isEmpty ()) {call = sp.call; grid = sp.grid;}
+      mode = m_nbmPing->msMode () + QStringLiteral (" ping");
+      auto const parts = decodedLine.simplified ().split (' ');
+      if (dxSummit) kHz = m_operatingFrequency.rx () / 1000.0 + (nbm::fsk441rx::kCenterHz + parts.value (3).toInt ()) / 1000.0;
+    }
+  nbmSpotDialog (call, grid, snr, mode, kHz, dxSummit);
 }
 
 // IC8TEM-Claude (4/12, T2): la stessa finestra di conferma per ogni spot (decodifiche della finestra
@@ -13746,7 +13779,13 @@ namespace
     int const nb = line.indexOf (QChar::Nbsp);
     if (nb >= 0) line.truncate (nb);
     int const amp = line.indexOf ('&');
-    return (amp >= 0 ? line.mid (amp + 1) : line).trimmed ();
+    // IC8TEM-Claude (11/12, voce 178): dopo «&  » il messaggio occupa 37 colonne; quello che segue sono i segni aggiunti
+    // dalla finestra senza spazio fisso («(M)», «240 ms corto» della proposta 9, « S» del secondo canale): fuori
+    // (revisione) la finestra toglie il riempimento prima dei segni: si taglia anche al primo «(», che FSK441 non trasmette
+    QString t = amp >= 0 ? line.mid (amp + 1).left (39) : line;
+    int const par = amp >= 0 ? t.indexOf ('(') : -1;
+    if (par >= 0) t.truncate (par);
+    return t.trimmed ();
   }
 }
 
@@ -13784,9 +13823,46 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
   if (!s.ntx) return true;   // niente nominativo da chiamare: come WSJT-X, il doppio clic non cambia niente
   m_nbmFskLastMs = 0;        // il ping della riga cliccata non e' noto: il rapporto si fa coi prossimi
   m_nbmFskLastDb = -99;
+  // IC8TEM-Claude (11/12, voce 178, proposta 7, IC8TEM: «QSY dopo il CQ («CQ 370 …»)»): chi chiama «CQ 375 K1ABC» ascolta
+  // le risposte a 144,375: rispondendo col doppio clic la radio va li' (QSY temporanea come il Ctrl+doppio clic di
+  // MSK144: tornando al CQ, Tx6, si torna alla frequenza di prima)
+  // (revisione: dopo nbmFsk441Apply, che passa da Tx6 a Tx1: on_txrb6_toggled riporterebbe subito la radio alla base)
   nbmFsk441Apply (s.ntx, s.hisCall, s.reportRcvd, false, false, s.why, msg);
+  if (s.ntx == 1)
+    {
+      int const khz = nbm::fsk441::cqQsyKHz (msg);
+      if (khz >= 0)
+        nbmFsk441Qsy (nbm::fsk441::qsyDialHz (qint64 (m_operatingFrequency.rx ()), khz), true,
+                      QStringLiteral ("CQ %1 di %2").arg (khz).arg (s.hisCall));
+    }
   if (m_config.quick_call ()) auto_tx_mode (true);   // come il doppio clic di WSJT-X con «Double-click on call sets Tx enable»
   return true;
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 14, IC8TEM: «spot delle decodifiche FSK441 a PSK Reporter»): col modo vero (FSK441/JT6M, non MSK144 della
+// radio), solo righe di un ping intero (non parziali, mediate, sommate ★ o ricomposte ~) e solo nominativi affidabili
+// (nbm::fsk441::spot). Con --test-mode PSKReporter non manda niente (voce 12)
+void MainWindow::nbmFsk441Spot (DecodedText const& decodedtext)
+{
+  if (m_nbmFskLastNoSpot || m_diskData || !m_config.spot_to_psk_reporter () || !m_nbmPing) return;
+  QString const msg = nbmFsk441Text (decodedtext.string ());
+  if (msg.contains (QChar {0x2605}) || msg.contains ('~')) return;
+  auto const sp = nbm::fsk441::spot (msg, m_config.my_callsign ());
+  if (sp.call.isEmpty ()) return;
+  // un ping ripete il messaggio e i ping del QSO arrivano a raffica: uno spot per nominativo ogni 2 minuti
+  static QHash<QString, qint64> last;
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (now - last.value (sp.call, 0) < 120000) return;
+  last.insert (sp.call, now);
+  auto const parts = decodedtext.string ().simplified ().split (' ');
+  int const snr = parts.value (1).toInt ();
+  int const df = parts.value (3).toInt ();
+  QString const mode = m_nbmPing->msMode ();
+  // frequenza del periodo decodificato (come pskPost), non quella di adesso: dopo una QSY a fine periodo sarebbe sbagliata
+  Frequency const f = currentDecodeOperatingContext ().periodFrequency + nbm::fsk441rx::kCenterHz + df;
+  LOG_INFO ("PSK Reporter: spot " << mode << ' ' << sp.call << ' ' << sp.grid << ' ' << f << " Hz " << snr << " dB");
+  if (!m_psk_Reporter.addRemoteStation (sp.call, sp.grid, f, mode, snr, QDateTime::currentDateTimeUtc ()))
+    showStatusMessage (tr ("PSK Reporter spot queue full; oldest spot dropped"));
 }
 
 void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const& rptRcvd, bool log, bool stopTx,
@@ -13820,12 +13896,66 @@ void MainWindow::nbmFsk441Apply (int ntx, QString const& hisCall, QString const&
         }
       else
         LOG_INFO ("FSK441: QSO con " << m_hisCall << " completo; richiesta di log e log automatico spenti nelle impostazioni");
+      // IC8TEM-Claude (11/12, voce 178, proposta 17, IC8TEM: «QSO completato dopo il log», «con la conferma»): nella chat
+      // KST il ringraziamento al corrispondente resta pronto nella riga di invio, parte solo col clic su Invia
+      nbmFsk441KstPropose (m_hisCall, nbm::fsk441::kstTnxText (m_nbmPing ? m_nbmPing->msMode () : QStringLiteral ("FSK441")));
     }
   if (stopTx)
     {
       LOG_INFO ("FSK441: 73 ricevuto, fine delle TX automatiche");
       cease_auto_Tx_after_QSO ();
     }
+}
+
+// ---- IC8TEM-Claude (11/12, voce 178, proposta FSK441 7; docs/FSK441-proposte.md, risposte dell'8/12) ----
+
+// QSY via CAT; temporary = come il Ctrl+doppio clic di MSK144 (tornando al CQ si torna alla frequenza base)
+bool MainWindow::nbmFsk441Qsy (qint64 dialHz, bool temporary, QString const& why)
+{
+  if (dialHz <= 0 || Frequency (dialHz) == m_operatingFrequency.rx ()) return false;
+  if (!nominalFrequencyChangeAllowed (FrequencyRequestOrigin::User))
+    {
+      LOG_INFO ("FSK441: QSY a " << dialHz << " Hz non fatta (cambio di frequenza non permesso ora) · " << why);
+      return false;
+    }
+  // revisione: con keep_msk144_frequency acceso la frequenza base di MSK144 non si aggiornava e al primo cambio di Tx
+  // (on_txrb6_toggled) la radio tornava a 144,360. Va acceso solo per la QSY temporanea (come il Ctrl+doppio clic)
+  keep_msk144_frequency = temporary;
+  bool ok = false;
+  {
+    QScopedValueRollback<bool> qsy {msk144qsy, temporary};
+    ok = requestNominalFrequencyChange (Frequency (dialHz), FrequencyRequestOrigin::User);
+    if (ok) qsy.commit ();
+  }
+  keep_msk144_frequency = false;
+  if (ok && !temporary) m_msk144basefreq = Frequency (dialHz);   // nuova frequenza base (il CQ, Tx6, torna qui)
+  LOG_INFO ("FSK441: QSY a " << dialHz << " Hz" << (temporary ? " (temporanea)" : "") << (ok ? "" : " NON riuscita") << " · " << why);
+  if (ok) showStatusMessage (tr ("FSK441: QSY to %1 MHz (%2)").arg (double (dialHz) / 1e6, 0, 'f', 3).arg (why));
+  return ok;
+}
+
+// proposta 7 (IC8TEM: «144,370 random di serie»): la pillola FSK441 mette la radio in MSK144, che su 2 m va a 144,360;
+// entrando in FSK441 da li' si va a 144,370, tornando a MSK144 da 144,370 si torna a 144,360. Una frequenza diversa
+// (scelta dall'operatore, uno sked) non si tocca. NBM/Fsk441Random=false spegne tutto
+void MainWindow::nbmFsk441ModeQsy (QString const& msMode)
+{
+  static QString last;
+  QString const prev = last;
+  last = msMode;
+  if (m_mode != "MSK144" || !m_settings->value ("NBM/Fsk441Random", true).toBool () || m_nbmSked.active ()) return;
+  bool const toFsk = msMode == "FSK441" && prev != "FSK441";
+  bool const toMsk = msMode == "MSK144" && prev == "FSK441";
+  if (!toFsk && !toMsk) return;
+  qint64 const hz = nbm::fsk441::randomDialHz (qint64 (m_operatingFrequency.rx ()), toFsk);
+  if (hz) {nbmFsk441Qsy (hz, false, toFsk ? QStringLiteral ("FSK441 random di serie") : QStringLiteral ("ritorno a MSK144"));  return;}
+  if (!toFsk) return;
+  // dalla pillola FSK441 la radio e' appena passata a MSK144: la frequenza di MSK144 (144,360) puo' arrivare dal CAT
+  // dopo il cambio di modo del display; si riguarda una volta dopo 1,5 s
+  QTimer::singleShot (1500, this, [this] {
+      if (!nbmFsk441Active () || m_nbmPing->msMode () != "FSK441" || m_nbmSked.active ()) return;
+      qint64 const later = nbm::fsk441::randomDialHz (qint64 (m_operatingFrequency.rx ()), true);
+      if (later) nbmFsk441Qsy (later, false, QStringLiteral ("FSK441 random di serie"));
+    });
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
@@ -14024,6 +14154,54 @@ void MainWindow::nbmSelectMsMode (QString const& mode)
     });
 }
 
+// IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «1st/2nd fissati per tutto lo sked; fine sked a tempo»)
+void MainWindow::nbmFsk441Sked (bool on, int minutes, QString const& why)
+{
+  if (on)
+    {
+      m_nbmSked.start (ui->txFirstCheckBox->isChecked (), QDateTime::currentMSecsSinceEpoch (), minutes);
+      if (!m_nbmSkedTimer)
+        {
+          m_nbmSkedTimer = new QTimer {this};
+          m_nbmSkedTimer->setInterval (10000);
+          connect (m_nbmSkedTimer, &QTimer::timeout, this, [this] {nbmFsk441SkedTick ();});
+        }
+      m_nbmSkedTimer->start ();
+      LOG_INFO ("Sked " << (m_hisCall.isEmpty () ? QStringLiteral ("(DX non scritto)") : m_hisCall) << ": TX "
+                << (m_nbmSked.txFirst () ? "1st" : "2nd") << " fisso, fine fra " << m_nbmSked.minutes () << " min · " << why);
+    }
+  else if (m_nbmSked.active ())
+    {
+      m_nbmSked.stop ();
+      if (m_nbmSkedTimer) m_nbmSkedTimer->stop ();
+      LOG_INFO ("Sked finito · " << why);
+    }
+  if (m_nbmPing) m_nbmPing->setSked (m_nbmSked.active (), m_nbmSked.minutes (),
+                                     m_nbmSked.minutesLeft (QDateTime::currentMSecsSinceEpoch ()));
+}
+
+void MainWindow::nbmFsk441SkedTick ()
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (!m_nbmSked.active ()) {if (m_nbmSkedTimer) m_nbmSkedTimer->stop (); return;}
+  // revisione: il pulsante Sked c'e' solo in FSK441; fuori (FT8, display in MSK144...) lo sked si chiude, senza toccare la TX
+  if (m_mode != "MSK144" || !m_nbmPing || m_nbmPing->msMode () != "FSK441")
+    {
+      nbmFsk441Sked (false, 0, QStringLiteral ("uscito da FSK441 (%1 %2)").arg (m_mode, m_nbmPing ? m_nbmPing->msMode () : QString {}));
+      return;
+    }
+  if (m_nbmSked.expired (now))
+    {
+      LOG_INFO ("Sked con " << (m_hisCall.isEmpty () ? QStringLiteral ("?") : m_hisCall) << ": " << m_nbmSked.minutes ()
+                << " min passati, TX spenta");
+      if (m_auto) auto_tx_mode (false);
+      showStatusMessage (tr ("Sked ended after %1 min: Tx disabled").arg (m_nbmSked.minutes ()));
+      nbmFsk441Sked (false, 0, QStringLiteral ("tempo scaduto"));
+      return;
+    }
+  if (m_nbmPing) m_nbmPing->setSked (true, m_nbmSked.minutes (), m_nbmSked.minutesLeft (now));
+}
+
 void MainWindow::nbmSyncMsPills ()
 {
   QString const ms = (m_mode == "MSK144" && m_nbmPing) ? m_nbmPing->msMode () : QString {};
@@ -14034,6 +14212,18 @@ void MainWindow::nbmSyncMsPills ()
     for (auto * b : m_nbmBars->findChildren<QPushButton *> ())
       if (b->text () == "MSK144" && b->isCheckable ())
         b->setChecked (m_mode == "MSK144" && (ms.isEmpty () || ms == "MSK144"));
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 15, IC8TEM: «tolleranza DF massima di serie»): il decoder FSK441 cerca a DF ±400 Hz attorno ai quattro toni
+// (voce 110, SetDfSdb); il waterfall mostrava la finestra F Tol di MSK144 (la radio resta in MSK144: il controllo su
+// m_mode == "FSK441" del plotter non scattava mai). Ora mostra quella vera del decoder
+void MainWindow::nbmFsk441MsWindow ()
+{
+  if (!m_wideGraph) return;
+  bool const fsk = m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441";
+  auto const w = nbm::fsk441rx::dfWindow (nbm::fsk441rx::kDfTolMax);
+  if (fsk) m_wideGraph->setNbmMsWindow (w.lowHz, w.highHz, tr ("FSK441 DF ±%1 Hz").arg (nbm::fsk441rx::kDfTolMax));
+  else m_wideGraph->setNbmMsWindow (0, 0, {});
 }
 
 // venerdi' 4/12: doppio ascolto. Il secondo canale dell'SDR (es. FSK441 a 144,370 mentre la radio e'
@@ -16042,6 +16232,42 @@ void MainWindow::nbmKstWindow ()
       nbmAircraftKst ();
     });
   connect (dlg, &nbm::KstDialog::openSettings, this, [this] {nbmKstSettings ();});
+  // IC8TEM-Claude (11/12, voce 178, proposta FSK441 17, IC8TEM: «sked da KST in un clic»): DX call e locatore, modo MS
+  // (pillola), frequenza via CAT (solo nella banda dove sono), periodo di TX e sked (proposta 8). La TX resta com'era:
+  // la abilita l'operatore
+  connect (dlg, &nbm::KstDialog::skedAccepted, this,
+           [this] (QString const& call, QString const& grid, qint64 dialHz, QString const& mode, int myFirst) {
+      if (call.isEmpty ()) return;
+      LOG_INFO ("KST: sked accettato con " << call << " " << grid << ", " << dialHz << " Hz, modo "
+                << (mode.isEmpty () ? QStringLiteral ("non scritto") : mode) << ", io "
+                << (myFirst < 0 ? QStringLiteral ("periodo non scritto") : myFirst ? QStringLiteral ("1st") : QStringLiteral ("2nd")));
+      if (m_nbmSked.active ()) nbmFsk441Sked (false, 0, QStringLiteral ("nuovo sked da KST"));
+      ui->dxCallEntry->setText (call);
+      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+      // revisione: modo non scritto nel messaggio = resta il modo di adesso (prima si passava sempre a FSK441)
+      QString const ms = mode;
+      bool const msMode = ms == "FSK441" || ms == "MSK144" || ms == "JT6M" || ms == "JTMS" || ms == "ISCAT";
+      if (msMode && (m_mode != "MSK144" || !m_nbmPing || m_nbmPing->msMode () != ms)) nbmSelectMsMode (ms);
+      // la frequenza, il periodo e lo sked dopo il cambio di modo (la pillola rimette la frequenza di MSK144)
+      QTimer::singleShot (2000, this, [this, dialHz, myFirst] {
+          if (dialHz > 0)
+            {
+              auto const here = qint64 (m_operatingFrequency.rx ());
+              if (dialHz / 1000000 == here / 1000000) nbmFsk441Qsy (dialHz, false, QStringLiteral ("sked da KST"));
+              else LOG_INFO ("KST: frequenza dello sked " << dialHz << " Hz in un'altra banda: non cambiata");
+            }
+          if (myFirst >= 0 && ui->txFirstCheckBox->isChecked () != bool (myFirst)) ui->txFirstCheckBox->setChecked (myFirst);
+          if (nbmFsk441Active ())
+            {
+              nbmFsk441GenMsgs ();
+              setTxMsg (1);
+            }
+          // lo sked (pulsante nel display MS) e' di FSK441: negli altri modi solo DX, frequenza e periodo
+          if (m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () == "FSK441")
+            nbmFsk441Sked (true, m_settings->value ("NBM/MsSkedMin", nbm::fsk441rx::kSkedMinDefault).toInt (),
+                           QStringLiteral ("sked da KST"));
+        });
+    });
   nbmKstApplySettings ();
   if (m_nbmKst)
     {
@@ -16050,6 +16276,17 @@ void MainWindow::nbmKstWindow ()
       QTimer::singleShot (6000, this, [this] {if (m_nbmKst && m_nbmKst->isConnected ()) m_nbmKst->requestUsers ();});
     }
   dlg->show ();
+}
+
+// IC8TEM-Claude (11/12, voce 178, proposta 17, IC8TEM: «con conferma»): un messaggio pronto nella riga di invio della chat KST, che parte solo col clic
+// dell'operatore; con la chat chiusa o non collegata non si fa niente
+bool MainWindow::nbmFsk441KstPropose (QString const& to, QString const& text)
+{
+  if (!m_nbmKstWin || !m_nbmKst || !m_nbmKst->isConnected () || text.isEmpty ()) return false;
+  if (!m_nbmKstWin->proposeText (to, text)) return false;   // l'operatore sta scrivendo: non si tocca la sua riga
+  LOG_INFO ("KST: messaggio pronto (non inviato) " << (to.isEmpty () ? QStringLiteral ("a tutti") : QStringLiteral ("a ") + to)
+            << ": " << text);
+  return true;
 }
 
 void MainWindow::nbmKstSettings ()

@@ -21,6 +21,9 @@ namespace nbm
   // 'M' = MSHV). Impostata dal MainWindow prima di mostrare la riga, letta da DisplayText che
   // appende "(W)"/"(M)" vicino al pallino LoTW. Resta 0 se la doppia passata è spenta.
   char& decodeSourceMark ();
+  // IC8TEM-Claude (11/12, voce 178, proposta 9): durata e tipo del ping della riga FSK441 in Band activity («240 ms corto»),
+  // messa dal MainWindow prima di mostrare la riga e azzerata dopo (vuota = niente)
+  QString& decodePingMark ();
 
   // IC8TEM-Claude (5/12, filtro a priori): ora dell'ultima richiesta a retrieve.pskreporter.info di qualunque
   // funzione del programma (C8, #9, filtro a priori), per non mandarne due a ridosso

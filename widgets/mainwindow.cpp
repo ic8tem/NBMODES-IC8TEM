@@ -7,6 +7,7 @@
 #include "NbmCall3.hpp"
 #include "NbmFalseDecode.hpp"
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
+#include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
@@ -4465,6 +4466,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
       if (!m_nbmSecondChannelLine) nbmFsk441Decode (message);
+      // IC8TEM-Claude (11/12, voce 178, proposta 14): spot a PSK Reporter col modo vero (FSK441/JT6M); solo le righe di
+      // MSHV (non quelle MSK144 di WSJT-X), non dubbie, non del secondo canale SDR (come pskPost qui sotto)
+      if (nbmMsText && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmFsk441Spot (decodedtext);
     }
   else if ((!m_nbmSecondChannelLine || lateForMyQso) && !nbmMsDoubt && !nbmStar)   // voce 23: la riga MS dubbia non guida il QSO
     {
@@ -9281,6 +9285,9 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
 }
 void MainWindow::pskPost (DecodedText const& decodedtext)
 {
+  // IC8TEM-Claude (11/12, voce 178, proposta 14): le righe dei modi MS a caratteri di MSHV (FSK441, JT6M, JTMS, ISCAT)
+  // passavano di qui col modo della radio, «MSK144»: lo spot FSK441 lo fa nbmFsk441Spot col modo giusto
+  if (nbm::msFamilyOf (m_nbmFastModeLabel) == nbm::MsFamily::Text) return;
   pskPost (decodedtext, currentDecodeOperatingContext ());
 }
 
@@ -9957,6 +9964,17 @@ void MainWindow::guiUpdate()
       }
     }
 
+    // IC8TEM-Claude (11/12, voce 178, proposta FSK441 5, IC8TEM: «CW ID: sì, a fine QSO»): in FSK441/JT6M il messaggio e'
+    // testo libero (tipo -1): message_is_73 qui sopra non lo riconosce mai e il «CW ID dopo il 73» di WSJT-X non partiva.
+    // Il 73 FSK441 porta l'identificativo in CW: di serie (NBM/Fsk441CwId) o con la casella di WSJT-X. Il Modulator, nei
+    // modi veloci, lo suona negli ultimi 5 s del periodo al posto della coda dell'onda MSHV (come MSK144)
+    if (nbmFsk441Active () && !m_tune && m_ncw > 0 && nbm::fsk441::endsQso (m_currentMessage)
+        && (m_config.id_after_73 () || m_settings->value ("NBM/Fsk441CwId", true).toBool ()))
+      {
+        icw[0] = m_ncw;
+        LOG_INFO ("TX " << m_nbmPing->msMode () << ": \"" << m_currentMessage.trimmed () << "\" con l'identificativo in CW negli ultimi 5 s del periodo");
+      }
+
     if(m_config.id_interval () >0) {
       int nmin=(m_sec0-m_secID)/60;
       if(m_sec0<m_secID) nmin=m_config.id_interval();
@@ -10067,7 +10085,8 @@ void MainWindow::guiUpdate()
         int const giveUpMin = m_settings->value ("NBM/MsGiveUpMin", 10).toInt ();
         qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
         bool const applies = giveUpMin > 0 && m_auto && !m_tune && nbmIsMsMode () && !dx.isEmpty () && m_ntx != 6
-          && !bare.startsWith (QLatin1String ("CQ ")) && SpecOp::NONE == m_specOp;
+          && !bare.startsWith (QLatin1String ("CQ ")) && SpecOp::NONE == m_specOp
+          && !m_nbmSked.active ();   // IC8TEM-Claude (11/12, voce 178, proposta 8): lo sked finisce a tempo, non per rinuncia
         if (!applies) m_nbmMsQsoCall.clear ();
         else
           {
@@ -10109,6 +10128,13 @@ void MainWindow::guiUpdate()
                                    .arg (m_mode, band, rule));
               }
           }
+      }
+    // IC8TEM-Claude (11/12, voce 178, proposta 17, IC8TEM: «QRV FSK441 144.370 1st all'avvio del CQ», «con la conferma»):
+    // al primo CQ FSK441 su una frequenza/periodo il messaggio QRV per la chat KST resta pronto nella riga di invio
+    if (!m_tune && !nbmBackToCq && m_ntx == 6 && nbmFsk441Active () && !m_nbmKstWin.isNull ())
+      {
+        auto const qrv = nbm::fsk441::kstQrvText (m_nbmPing->msMode (), qint64 (m_operatingFrequency.rx ()), m_txFirst);
+        if (qrv != m_nbmKstQrvKey && nbmFsk441KstPropose ({}, qrv)) m_nbmKstQrvKey = qrv;
       }
     // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
     if (!nbmBackToCq) nbmMaTxStarted ();   // W2: chi ho chiamato e quando
@@ -10963,6 +10989,16 @@ void MainWindow::ba2msg(QByteArray ba, char message[])             //ba2msg()
 
 void MainWindow::on_txFirstCheckBox_stateChanged(int nstate)        //TxFirst
 {
+  // IC8TEM-Claude (11/12, voce 178, proposta 8, IC8TEM: «1st/2nd fissati per tutto lo sked»): durante lo sked il periodo di
+  // TX resta quello dell'inizio, chiunque lo cambi (doppio clic su una riga, risposta automatica, clic per sbaglio)
+  if (m_nbmSked.active () && m_mode == "MSK144" && (nstate == 2) != m_nbmSked.lockTxFirst (nstate == 2))
+    {
+      LOG_INFO ("Sked: periodo di TX lasciato a " << (m_nbmSked.txFirst () ? "1st" : "2nd") << " (cambio rifiutato)");
+      showStatusMessage (tr ("Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)")
+                         .arg (m_nbmSked.txFirst () ? QStringLiteral ("1st") : QStringLiteral ("2nd")));
+      ui->txFirstCheckBox->setChecked (m_nbmSked.txFirst ());
+      return;
+    }
   m_txFirst = (nstate==2);
 }
 
@@ -15118,8 +15154,24 @@ void::MainWindow::VHF_features_enabled(bool b)
 // IC8TEM-Claude (10/12, voce 110 = resto della voce 10): periodo T/R proprio di FSK441 (15 o 30 s, per banda, chiavi
 // TRPeriod_FSK441_2m / _6m / TRPeriod_FSK441), separato da MSK144. La radio resta in MSK144 e la casella T/R e' la stessa:
 // passando a FSK441 si mette il periodo FSK441 della banda, tornando a MSK144 quello MSK144 della banda.
+// IC8TEM-Claude (11/12, voce 178, difetto della voce 110: «Cambio banda coi tasti di banda: se la casella T/R cambia prima
+// della frequenza, resta il periodo FSK441 della banda di prima»). Verificato nel codice: requestBandButtonFrequency mette
+// il periodo MSK144 della banda nuova nella casella PRIMA di cambiare frequenza, on_sbTR_valueChanged lo riporta al
+// periodo FSK441 della banda vecchia, e il ripristino MSK144 dopo 750 ms non corregge se il valore non cambia (es. 2 m
+// FSK441 15 s -> 6 m FSK441 30 s: restava 15). Qui, a banda cambiata davvero, il periodo FSK441 della banda nuova
+void MainWindow::nbmFsk441BandChanged (QString const& band)
+{
+  if (m_mode != "MSK144" || !m_nbmPing || m_nbmPing->msMode () != "FSK441") return;
+  int const s = m_nbmFskTr.onBand (band);
+  if (s <= 0) return;
+  LOG_INFO ("FSK441: banda " << (band.isEmpty () ? QStringLiteral ("ignota") : band) << ", periodo T/R " << s << " s"
+            << (ui->sbTR->value () != s ? QStringLiteral (" (la casella era a %1 s)").arg (ui->sbTR->value ()) : QString {}));
+  if (ui->sbTR->value () != s) ui->sbTR->setValue (s);
+}
+
 void MainWindow::nbmFsk441TrModeChanged (QString const& msMode)
 {
+  nbmFsk441ModeQsy (msMode);   // IC8TEM-Claude (11/12, voce 178, proposta 7): 144,370 random di serie
   auto const band = nominalRxBand ();
   if (m_mode == "MSK144" && msMode == "FSK441")
     {

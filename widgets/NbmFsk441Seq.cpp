@@ -326,5 +326,162 @@ namespace nbm
         }
       return s;
     }
+
+    // ---- IC8TEM-Claude (11/12, voce 178): proposte FSK441 5, 7, 14, 17 (vedi NbmFsk441Seq.hpp) ----
+    namespace
+    {
+      QRegularExpression const kGrid {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
+      QRegularExpression const kKHz {QStringLiteral ("^[0-9]{3}$")};
+    }
+
+    bool endsQso (QString const& txText)
+    {
+      auto const w = words (txText);
+      return w.contains (QStringLiteral ("73")) && !w.contains (QStringLiteral ("CQ"));
+    }
+
+    int cqQsyKHz (QString const& text)
+    {
+      auto const w = words (text);
+      // «CQ 375 K1ABC»: il numero subito dopo il CQ e un nominativo dopo (un pezzo di riga «CQ 375» da solo non basta)
+      for (int i = 0; i + 2 < w.size (); ++i)
+        if (w[i] == QLatin1String ("CQ") && kKHz.match (w[i + 1]).hasMatch () && looksLikeCall (w[i + 2]))
+          return w[i + 1].toInt ();
+      return -1;
+    }
+
+    qint64 qsyDialHz (qint64 dialHz, int kHz)
+    {
+      if (dialHz <= 0 || kHz < 0 || kHz > 999) return 0;
+      return (dialHz / 1000000) * 1000000 + qint64 (kHz) * 1000;
+    }
+
+    qint64 randomDialHz (qint64 dialHz, bool toFsk441)
+    {
+      qint64 const from = toFsk441 ? kMsk1442mHz : kRandom2mHz;
+      return qAbs (dialHz - from) <= 500 ? (toFsk441 ? kRandom2mHz : kMsk1442mHz) : 0;
+    }
+
+    Spot spot (QString const& text, QString const& myCall)
+    {
+      Spot sp;
+      auto const w = words (text);
+      // messaggio pulito, una sola copia: «CQ [nnn] K1ABC [griglia]» o «G4XYZ K1ABC [26|R26]»
+      QString clean1;
+      {
+        int i = 0;
+        if (w.value (0) == QLatin1String ("CQ"))
+          {
+            i = kKHz.match (w.value (1)).hasMatch () ? 2 : 1;
+            if (i < w.size () && looksLikeCall (w[i])
+                && (w.size () == i + 1 || (w.size () == i + 2 && kGrid.match (w[i + 1]).hasMatch ())))
+              clean1 = w[i];
+          }
+        else if ((w.size () == 2 || (w.size () == 3 && kReport.match (w[2]).hasMatch ()))
+                 && looksLikeCall (w[0]) && looksLikeCall (w[1]) && !sameCall (w[0], w[1]))
+          clean1 = w[1];
+      }
+      // chi trasmette: dopo CQ/QRZ, altrimenti il secondo di una coppia di nominativi; vince il piu' ripetuto
+      QStringList order;
+      QHash<QString, int> n;
+      auto add = [&] (QString const& c) {
+          if (sameCall (c, myCall)) return;
+          if (!n.contains (c)) order << c;
+          ++n[c];
+        };
+      for (int i = 0; i < w.size (); ++i)
+        if (w[i] == QLatin1String ("CQ") || w[i] == QLatin1String ("QRZ"))
+          for (int j = i + 1; j < w.size () && j <= i + 2; ++j)
+            if (looksLikeCall (w[j])) {add (w[j]); break;}
+      if (order.isEmpty ())
+        for (int i = 1; i < w.size (); ++i)
+          if (looksLikeCall (w[i - 1]) && looksLikeCall (w[i]) && !sameCall (w[i - 1], w[i])) add (w[i]);
+      QString call;
+      for (auto const& c : order)
+        if (call.isEmpty () || n.value (c) > n.value (call)) call = c;
+      if (call.isEmpty ()) return sp;
+      int copies = 0;
+      for (auto const& t : w) if (t == call) ++copies;
+      // una copia sola: messaggio pulito e nominativo intero (revisione: «CQ OH5» e' un ping tagliato, un nominativo
+      // finisce con una lettera dopo l'ultima cifra)
+      bool const whole = !baseCall (call).isEmpty () && baseCall (call).back ().isLetter ();
+      if (copies < 2 && (call != clean1 || !whole)) return sp;
+      sp.call = call;
+      // locatore subito dopo il nominativo, in una qualunque delle copie
+      for (int i = 0; i + 1 < w.size (); ++i)
+        if (w[i] == call && kGrid.match (w[i + 1]).hasMatch () && w[i + 1] != QLatin1String ("RR73"))
+          {
+            sp.grid = w[i + 1];
+            break;
+          }
+      return sp;
+    }
+
+    KstSked parseKstSked (QString const& text, qint64 dialHz)
+    {
+      KstSked k;
+      static QRegularExpression const sep {QStringLiteral ("[^A-Z0-9.,]+")};
+      static QRegularExpression const mhzKhz {QStringLiteral ("^(50|70|144|432|1296)[.,]([0-9]{3})[0-9]*$")};
+      static QRegularExpression const khzAll {QStringLiteral ("^(50|70|144|432)([0-9]{3})$")};
+      auto t = text.toUpper ().split (sep, Qt::SkipEmptyParts);
+      for (auto& x : t)
+        while (x.endsWith ('.') || x.endsWith (',')) x.chop (1);   // «sked 144.370.» a fine frase
+      bool keyword = false, first = false, any = false;
+      int period = -1;   // 1 = 1st, 0 = 2nd, del periodo di chi scrive salvo «U»
+      bool you = false;
+      qint64 const mhz = dialHz > 0 ? (dialHz / 1000000) * 1000000 : 0;
+      for (int i = 0; i < t.size (); ++i)
+        {
+          auto const& x = t[i];
+          if (x == QLatin1String ("SKED") || x == QLatin1String ("SKD") || x == QLatin1String ("QRV")) {keyword = true; continue;}
+          if (x == QLatin1String ("FSK441") || x == QLatin1String ("FSK") || x == QLatin1String ("441"))
+            {k.mode = QStringLiteral ("FSK441"); any = true; continue;}
+          if (x == QLatin1String ("MSK144") || x == QLatin1String ("MSK")) {k.mode = QStringLiteral ("MSK144"); any = true; continue;}
+          if (x == QLatin1String ("JT6M") || x == QLatin1String ("ISCAT") || x == QLatin1String ("JTMS"))
+            {k.mode = x; any = true; continue;}
+          first = x == QLatin1String ("1ST") || x == QLatin1String ("FIRST");
+          if (first || x == QLatin1String ("2ND") || x == QLatin1String ("SECOND"))
+            {
+              period = first ? 1 : 0;
+              auto const p = t.value (i - 1);
+              you = p == QLatin1String ("U") || p == QLatin1String ("YOU") || p == QLatin1String ("UR")
+                || p == QLatin1String ("YR") || p == QLatin1String ("YOUR");
+              any = true;
+              continue;
+            }
+          auto m = mhzKhz.match (x);
+          if (m.hasMatch ()) {k.dialHz = m.captured (1).toLongLong () * 1000000 + m.captured (2).toLongLong () * 1000; any = true; continue;}
+          m = khzAll.match (x);
+          if (m.hasMatch ()) {k.dialHz = m.captured (1).toLongLong () * 1000000 + m.captured (2).toLongLong () * 1000; any = true; continue;}
+          // «144 370»
+          if ((x == QLatin1String ("144") || x == QLatin1String ("432") || x == QLatin1String ("50"))
+              && kKHz.match (t.value (i + 1)).hasMatch ())
+            {
+              k.dialHz = x.toLongLong () * 1000000 + t[i + 1].toLongLong () * 1000;
+              ++i;
+              any = true;
+              continue;
+            }
+          // «370»: kHz nella banda dove sono (revisione: non i numeri delle bande, «QRV 432» non e' 144,432)
+          if (kKHz.match (x).hasMatch () && mhz > 0 && !k.dialHz && x != QLatin1String ("144") && x != QLatin1String ("432")
+              && x != QLatin1String ("222"))
+            {k.dialHz = mhz + x.toLongLong () * 1000; any = true;}
+        }
+      if (period >= 0) k.myFirst = you ? period : 1 - period;
+      k.ok = keyword && any;
+      if (!k.ok) return KstSked {};
+      return k;
+    }
+
+    QString kstQrvText (QString const& mode, qint64 dialHz, bool txFirst)
+    {
+      QString const f = dialHz > 0 ? QString::number (double (dialHz) / 1e6, 'f', 3) : QString {};
+      return QStringLiteral ("QRV %1 %2 %3").arg (mode, f, txFirst ? QStringLiteral ("1st") : QStringLiteral ("2nd")).simplified ();
+    }
+
+    QString kstTnxText (QString const& mode)
+    {
+      return QStringLiteral ("TNX QSO %1 73").arg (mode).simplified ();
+    }
   }
 }

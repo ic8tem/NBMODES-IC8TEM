@@ -69,6 +69,9 @@ namespace nbm
     void setOperating (QString const& freqMHz, QString const& mode, QString const& band,
                        QString const& myCall, QString const& dxCall);
     void appendRaw (QString const& line);
+    // IC8TEM-Claude (11/12, voce 178, proposta FSK441 17): messaggio pronto nella riga di invio, che parte solo col clic
+    // dell'operatore su Invia/Invio; false (e niente cambia) se l'operatore sta gia' scrivendo qualcosa
+    bool proposeText (QString const& to, QString const& text);
 
     Q_SIGNAL void sendText (QString const& text);        // riga di chat
     Q_SIGNAL void sendCommand (QString const& cmd);      // comando grezzo (inizia con "/")
@@ -78,6 +81,9 @@ namespace nbm
     Q_SIGNAL void pointRotator (int azimuth);
     Q_SIGNAL void aircraftScatter (QString const& call, QString const& grid);
     Q_SIGNAL void openSettings ();
+    // voce 178, proposta 17: sked riconosciuto in un messaggio della stazione scelta, accettato col clic sul pulsante
+    // (dialHz 0 = frequenza non scritta, myFirst -1 = periodo non scritto)
+    Q_SIGNAL void skedAccepted (QString const& call, QString const& grid, qint64 dialHz, QString const& mode, int myFirst);
 
   private:
     struct Msg
@@ -110,6 +116,11 @@ namespace nbm
     QLabel * convTitle_;
     QPlainTextEdit * conv_;
     QList<QPushButton *> convButtons_;
+    QPushButton * skedGo_ {nullptr};   // voce 178: «Sked FSK441 144.370 · io 2nd»
+    qint64 skedHz_ {0};
+    QString skedMode_;
+    int skedFirst_ {-1};
+    void refreshSkedButton ();
     QLineEdit * search_;
     QLabel * usersTitle_;
     QTableWidget * stations_;

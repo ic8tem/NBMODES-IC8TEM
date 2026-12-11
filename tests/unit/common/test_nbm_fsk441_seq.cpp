@@ -3,6 +3,7 @@
 // MSHV, provati con righe finte (nessun decoder, nessuna radio, nessuna trasmissione).
 #include "widgets/NbmFsk441Seq.hpp"
 #include "widgets/NbmJt6mLevel.hpp"
+#include "widgets/NbmFsk441Rx.hpp"
 
 #include <QtTest>
 
@@ -324,6 +325,146 @@ private Q_SLOTS:
   }
 };
 
-QTEST_GUILESS_MAIN (TestNbmFsk441Seq)
+// IC8TEM-Claude (11/12, voce 178): proposte FSK441 5, 7, 8, 9, 14, 15, 17 e difetto del periodo al cambio banda
+class TestNbmFsk441Voce178 : public QObject
+{
+  Q_OBJECT
+
+private Q_SLOTS:
+  void cwIdOnlyAfter73 ()   // proposta 5
+  {
+    QVERIFY (endsQso (QStringLiteral ("73")));
+    QVERIFY (endsQso (QStringLiteral ("TNX 73")));
+    QVERIFY (!endsQso (QStringLiteral ("RRR")));
+    QVERIFY (!endsQso (QStringLiteral ("OH5K IC8TEM R27")));
+    QVERIFY (!endsQso (QStringLiteral ("CQ 73 IC8TEM")));
+    QVERIFY (!endsQso (QStringLiteral ("OH5K IC8TEM 273")));   // a parola intera
+  }
+
+  void cqQsy ()   // proposta 7
+  {
+    QCOMPARE (cqQsyKHz (QStringLiteral ("CQ 375 OH5K CQ 375 OH5K")), 375);
+    QCOMPARE (cqQsyKHz (QStringLiteral ("CQ OH5K")), -1);
+    QCOMPARE (cqQsyKHz (QStringLiteral ("CQ 375")), -1);          // pezzo di riga senza nominativo
+    QCOMPARE (cqQsyKHz (QStringLiteral ("OH5K IC8TEM 26")), -1);
+    QCOMPARE (qsyDialHz (144360000, 375), qint64 (144375000));
+    QCOMPARE (qsyDialHz (50260000, 230), qint64 (50230000));
+    QCOMPARE (qsyDialHz (144360000, 1000), qint64 (0));
+    QCOMPARE (randomDialHz (144360000, true), qint64 (144370000));
+    QCOMPARE (randomDialHz (144360200, true), qint64 (144370000));
+    QCOMPARE (randomDialHz (144370000, false), qint64 (144360000));
+    QCOMPARE (randomDialHz (144380000, true), qint64 (0));      // frequenza dell'operatore: resta
+    QCOMPARE (randomDialHz (50260000, true), qint64 (0));
+    QCOMPARE (randomDialHz (144370000, true), qint64 (0));      // gia' li'
+  }
+
+  void spotOnlyReliableCalls ()   // proposta 14
+  {
+    QCOMPARE (spot (QStringLiteral ("CQ OH5K KP30"), kMy).call, QStringLiteral ("OH5K"));
+    QCOMPARE (spot (QStringLiteral ("CQ OH5K KP30"), kMy).grid, QStringLiteral ("KP30"));
+    QCOMPARE (spot (QStringLiteral ("CQ 375 OH5K"), kMy).call, QStringLiteral ("OH5K"));
+    QCOMPARE (spot (QStringLiteral ("G4XYZ OH5K 27"), kMy).call, QStringLiteral ("OH5K"));
+    QCOMPARE (spot (QStringLiteral ("IC8TEM OH5K R26"), kMy).call, QStringLiteral ("OH5K"));
+    QCOMPARE (spot (QStringLiteral ("Q1IC8TEM CQ OH5K CQ OH5K C"), kMy).call, QStringLiteral ("OH5K"));   // ripetuto
+    QVERIFY (spot (QStringLiteral ("Q1IC8TEM CQ OH5K X3"), kMy).call.isEmpty ());   // una copia in mezzo al rumore
+    QVERIFY (spot (QStringLiteral ("OH5K IC8TEM"), kMy).call.isEmpty ());           // trasmetto io
+    QVERIFY (spot (QStringLiteral ("CQ IC8TEM CQ IC8TEM"), kMy).call.isEmpty ());   // mai me stesso
+    QVERIFY (spot (QStringLiteral ("RRR RRR"), kMy).call.isEmpty ());
+    QVERIFY (spot (QStringLiteral ("73"), kMy).call.isEmpty ());
+  }
+
+  void kstSkedParse ()   // proposta 17
+  {
+    auto k = parseKstSked (QStringLiteral ("sked 144.370 FSK441 1st?"), 144360000);
+    QVERIFY (k.ok);
+    QCOMPARE (k.dialHz, qint64 (144370000));
+    QCOMPARE (k.mode, QStringLiteral ("FSK441"));
+    QCOMPARE (k.myFirst, 0);   // lui 1st, io 2nd
+    k = parseKstSked (QStringLiteral ("pse sked 375 fsk u 1st"), 144360000);
+    QVERIFY (k.ok);
+    QCOMPARE (k.dialHz, qint64 (144375000));
+    QCOMPARE (k.myFirst, 1);
+    k = parseKstSked (QStringLiteral ("QRV FSK441 144370 I go 2nd"), 0);
+    QVERIFY (k.ok);
+    QCOMPARE (k.dialHz, qint64 (144370000));
+    QCOMPARE (k.myFirst, 1);
+    k = parseKstSked (QStringLiteral ("sked? 144 370 441"), 144360000);
+    QVERIFY (k.ok);
+    QCOMPARE (k.dialHz, qint64 (144370000));
+    QCOMPARE (k.mode, QStringLiteral ("FSK441"));   // «441» e' il modo, non i kHz
+    QCOMPARE (k.myFirst, -1);
+    QVERIFY (!parseKstSked (QStringLiteral ("tnx QSO 73"), 144360000).ok);
+    QVERIFY (!parseKstSked (QStringLiteral ("sked?"), 144360000).ok);   // niente frequenza, modo o periodo
+    QCOMPARE (kstQrvText (QStringLiteral ("FSK441"), 144370000, true), QStringLiteral ("QRV FSK441 144.370 1st"));
+    QCOMPARE (kstQrvText (QStringLiteral ("FSK441"), 144370000, false), QStringLiteral ("QRV FSK441 144.370 2nd"));
+    QCOMPARE (kstTnxText (QStringLiteral ("FSK441")), QStringLiteral ("TNX QSO FSK441 73"));
+  }
+
+  void periodAfterBandButton ()   // difetto della voce 110: tasti di banda
+  {
+    using nbm::fsk441rx::PeriodPolicy;
+    PeriodPolicy p;
+    p.setSaved ("2m", 15);   // l'operatore ha scelto 15 s su 2 m
+    p.setSaved ("6m", 30);   // e 30 s su 6 m
+    QCOMPARE (p.enter ("2m"), 15);
+    // tasto 6 m: la casella passa al periodo MSK144 di 6 m (15) mentre la frequenza e' ancora su 2 m
+    QCOMPARE (p.onValue (15, "2m", false), 15);
+    // la frequenza arriva su 6 m: prima restava 15 (il ripristino MSK144 a 15 non cambia il valore), ora 30
+    QCOMPARE (p.onBand ("6m"), 30);
+    // il ripristino MSK144 dopo 750 ms (15) torna al periodo FSK441 di 6 m
+    QCOMPARE (p.onValue (15, "6m", false), 30);
+    // e la prima scelta dell'operatore su 6 m vale (prima band_ era rimasto 2 m e la scelta si perdeva)
+    QCOMPARE (p.onValue (15, "6m", true), 15);
+    QCOMPARE (p.saved ("6m"), 15);
+    QCOMPARE (p.saved ("2m"), 15);
+    p.leave ();
+    QCOMPARE (p.onBand ("2m"), 0);   // fuori da FSK441 non si tocca niente
+  }
+
+  void skedLocksPeriodAndEnds ()   // proposta 8
+  {
+    using nbm::fsk441rx::SkedPolicy;
+    SkedPolicy s;
+    QVERIFY (!s.active ());
+    QCOMPARE (s.lockTxFirst (false), false);   // senza sked la casella e' libera
+    s.start (true, 1000, 60);
+    QVERIFY (s.active ());
+    QCOMPARE (s.lockTxFirst (false), true);    // durante lo sked resta 1st
+    QCOMPARE (s.minutesLeft (1000), 60);
+    QCOMPARE (s.minutesLeft (1000 + 59 * 60000 + 1), 1);
+    QVERIFY (!s.expired (1000 + 60 * 60000 - 1));
+    QVERIFY (s.expired (1000 + 60 * 60000));
+    QCOMPARE (s.minutesLeft (1000 + 61 * 60000), 0);
+    s.stop ();
+    QVERIFY (!s.expired (1000 + 61 * 60000));
+    s.start (false, 0, 0);   // minuti non validi: quelli di serie
+    QCOMPARE (s.minutes (), nbm::fsk441rx::kSkedMinDefault);
+  }
+
+  void pingKindAndWindow ()   // proposte 9 e 15
+  {
+    QVERIFY (!nbm::fsk441rx::longPing (240));
+    QVERIFY (nbm::fsk441rx::longPing (1000));
+    auto const w = nbm::fsk441rx::dfWindow (nbm::fsk441rx::kDfTolMax);
+    QCOMPARE (w.lowHz, 482);
+    QCOMPARE (w.highHz, 2605);
+    QCOMPARE (nbm::fsk441rx::kCenterHz, 1544);
+  }
+};
+
+int main (int argc, char ** argv)
+{
+  QCoreApplication app {argc, argv};
+  int rc = 0;
+  {
+    TestNbmFsk441Seq t;
+    rc |= QTest::qExec (&t, argc, argv);
+  }
+  {
+    TestNbmFsk441Voce178 t;
+    rc |= QTest::qExec (&t, argc, argv);
+  }
+  return rc;
+}
 
 #include "test_nbm_fsk441_seq.moc"
