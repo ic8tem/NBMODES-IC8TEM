@@ -2830,12 +2830,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
     auto * decodeHead = new QHBoxLayout;
-    auto * decodeTitle = label (tr ("Decode"), "nbmCardTitle", c);
+    // IC8TEM-Claude (10/12, IK0NHT: «lascerei in quello di sx i filtri (e forse il menù lo puoi chiamare filtri)»,
+    // «di label decodifica ce ne sono 4 ... decisamente troppi»): la scheda si chiama Filtri; NB2, recupero del drift,
+    // AP storico e Profondita' erano doppioni di «Decodifica ▾» e del menu Decodifica. Restano qui in un contenitore
+    // nascosto perche' sono loro a tenere l'impostazione: il menu e la tendina li comandano con findChild e toggle.
+    auto * decodeTitle = label (tr ("Filters"), "nbmCardTitle", c);
     decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
     l->addLayout (decodeHead);
     QCheckBox * nbBox {nullptr};
     QCheckBox * driftBox {nullptr};
+    auto * dup = new QWidget {c};
+    auto * dl = new QVBoxLayout {dup};
+    dl->setContentsMargins (0, 0, 0, 0);
+    dl->setSpacing (8);
     QCheckBox * apBox {nullptr};
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
@@ -2849,7 +2857,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           LOG_INFO ("Noise blanker NB2: " << (on ? "acceso" : "spento"));
           nbmWriteDriftConfig ();
         });
-      l->addWidget (nb);
+      dl->addWidget (nb);
       nbBox = nb;
     }
     {
@@ -2893,7 +2901,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       driftRow->addWidget (drift);
       driftRow->addWidget (driftMax);
       driftRow->addStretch (1);
-      l->addLayout (driftRow);
+      dl->addLayout (driftRow);
       driftBox = drift;
     }
     {
@@ -2908,7 +2916,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_hint = on;
           LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
         });
-      l->addWidget (ap);
+      dl->addWidget (ap);
       apBox = ap;
     }
     auto * row = new QHBoxLayout;
@@ -2926,12 +2934,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     syncDepth ();
     row->addWidget (mk.depth);
-    l->addLayout (row);
+    dl->addLayout (row);
+    l->addWidget (dup);
+    dup->hide ();
     {
       // G4 popup 13: casella «Filtri» sulla finestra principale + finestra dei filtri
       nbmLoadFilter ();
       auto * frow = new QHBoxLayout;
-      auto * fbox = new QCheckBox {tr ("Filters"), c};
+      auto * fbox = new QCheckBox {tr ("Filters on"), c};   // 10/12 IK0NHT: la scheda ora si chiama Filtri
       fbox->setObjectName (QStringLiteral ("nbmFiltersOnBox"));   // voce 99: anche nel menu (Strumenti)
       m_nbmFilterBox = fbox;   // #2: per spegnerlo dal tabellone Activity
       fbox->setToolTip (tr ("DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)"));
