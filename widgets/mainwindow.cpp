@@ -6788,8 +6788,11 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.nfqso=m_wideGraph->rxFreq();
   dec_data.params.nftx = ui->TxFreqSpinBox->value ();
   qint32 depth {m_ndepth};
-  // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4 e FT8 a un solo thread)
-  if (nbmAdaptActive () && !nbmUsesFt8Mtd () && ("FT4" == m_mode || "FT8" == m_mode))
+  // IC8TEM-Claude (11/12, voce 191): il livello misurato in un altro modo non vale qui, si riparte da 0
+  if (m_nbmLoad.follow_mode (m_mode + '/' + QString::number (m_TRperiod)))
+    LOG_INFO ("NBM decode load: nuovo modo " << m_mode.toStdString () << " " << m_TRperiod << " s, livello 0");
+  // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4, FT8 a un solo thread e, dalla voce 191, Q65)
+  if (nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ()))
     depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
   if (!ui->actionInclude_averaging->isVisible ()) depth &= ~16;
   if (!ui->actionInclude_correlation->isVisible ()) depth &= ~32;
@@ -19919,13 +19922,16 @@ bool MainWindow::nbmUsesFt8Mtd () const
 void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod)
 {
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
-  if (mode != m_mode || ("FT8" != mode && "FT4" != mode)) return;
+  if (mode != m_mode || !nbm::adapt_mode (mode)) return;   // voce 191: anche Q65
   bool const mtd = nbmUsesFt8Mtd ();
   // IC8TEM-Claude (5/12, D11): gradini dei candidati solo con la riduzione Automatica
   int const thinSteps = nbm::ft8_thin_steps (m_settings->value ("NBM/CandThin", 0).toInt ());
+  bool const q65 = "Q65" == mode;
+  // IC8TEM-Claude (11/12, voce 191, revisione): Q65 con tempo per rispondere puntuale e niente riduzioni in EME
   int const maxLevel = mtd ? nbm::ft8_max_level (m_nFT8Cycles, m_ft8Sensitivity, thinSteps)
+                     : q65 ? nbm::q65_max_level (m_ndepth & 7, nbmQ65Eme ())
                            : nbm::depth_max_level (m_ndepth & 7);
-  auto const budget = nbm::decode_budget_ms (trPeriod);
+  auto const budget = q65 ? nbm::q65_budget_ms (trPeriod) : nbm::decode_budget_ms (trPeriod);
   int const before = m_nbmLoad.level ();
   if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0)) return;
   int const level = m_nbmLoad.level ();
@@ -19947,6 +19953,14 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   else if (level > before) msg = tr ("PC at its limit (decode %1 s of %2 s available): decoder reduced to %3")
                                    .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
   else msg = tr ("Headroom available (decode %1 s): decoder raised to %2").arg (secs, what);
+  // IC8TEM-Claude (11/12, voce 191): in Q65 il regolatore toglie solo profondita'; se il PC resta al limite conviene
+  // che l'operatore guardi F Tol e Max Drift, che costano di piu' e che il regolatore non tocca mai
+  if (q65 && level > before)
+    {
+      int const hints = nbm::q65_hints (ui->sbFtol->value (), ui->sbMaxDrift->value ());
+      if (hints & nbm::Q65HintFtol) msg += tr (" · F Tol %1 Hz: 100 Hz decodes faster").arg (ui->sbFtol->value ());
+      if (hints & nbm::Q65HintDrift) msg += tr (" · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)").arg (ui->sbMaxDrift->value ());
+    }
   qInfo () << "NBM decode load level" << before << "->" << level << "elapsedMs:" << elapsedMs << "budgetMs:" << budget;
   showStatusMessage (msg);
 }

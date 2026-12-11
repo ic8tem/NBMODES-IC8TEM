@@ -13173,6 +13173,14 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>C&apos;è margine (decodifica %1 s): decoder rialzato a %2</translation>
     </message>
     <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: con 100 Hz la decodifica è più veloce</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: usa 0 se il segnale non deriva (aircraft scatter)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="18877"/>
         <source>enough memory again: everything as before</source>
         <translation>memoria di nuovo sufficiente: tutto come prima</translation>

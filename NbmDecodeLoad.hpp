@@ -6,6 +6,7 @@
 // un livello. Se un livello restituito torna subito a sforare, per il prossimo tentativo servono
 // il doppio delle decodifiche veloci (massimo 48), così il decoder non oscilla.
 // Livello 0 = impostazioni scelte dall'utente, che non vengono mai modificate.
+#include <QString>
 #include <QtGlobal>
 #include <algorithm>
 
@@ -57,11 +58,66 @@ namespace nbm
   inline int depth_at (int depth, int level) {return std::max (1, depth - level);}
   inline int depth_max_level (int depth) {return std::max (0, depth - 1);}
 
+  // IC8TEM-Claude (11/12, voce 191 = proposta Q5 di studi/PROPOSTE-Q65.md, IC8TEM: «Q1 Q2 Q5 Q7 sono d'accordo»):
+  // anche il Q65 si adatta al PC. Nel Q65 la profondita' decide i tentativi di q65_loops (Quick 1x1, Medium 3x3,
+  // Deep 5x5 in frequenza e tempo, lib/qra/q65/q65_loops.f90), cioe' proprio il lavoro che manda fuori tempo un
+  // PC a 2 core; si toglie quella, come per FT4 e FT8 a un thread. Ma la profondita' decide anche le iterazioni del
+  // decoder (40/60/100) e, solo con Deep, l'allargamento della ricerca dello spread Doppler (lib/q65_decode.f90:443-449)
+  // usato dalle decodifiche a lista e mediate dell'EME: per questo in EME il regolatore non riduce (q65_max_level).
+  inline bool adapt_mode (QString const& mode)
+  {
+    return mode == QLatin1String ("FT8") || mode == QLatin1String ("FT4") || mode == QLatin1String ("Q65");
+  }
+  inline bool adapt_by_depth (QString const& mode, bool ft8Multithread)
+  {
+    return mode == QLatin1String ("FT4") || mode == QLatin1String ("Q65") || (mode == QLatin1String ("FT8") && !ft8Multithread);
+  }
+
+  // Q65 fuori tempo: le impostazioni dell'operatore che costano di piu' e che il regolatore non tocca.
+  // F Tol oltre 100 Hz allarga la ricerca in frequenza (Primer EME a microonde p.10: 100 Hz basta quasi sempre);
+  // Max Drift diverso da 0 aggiunge la ricerca della deriva (50 = stadio W3SZ dell'aircraft scatter, il piu' pesante).
+  // Tempo per una risposta puntuale: il Q65 decodifica a fine periodo (13,8 s nei 15 s, 27,6 nei 30, 56,4 nei 60,
+  // 117,5 nei 120, 296,6 nei 300) e il cambio della TX gia' partita accetta al massimo 3 s (NbmTxSwitch.hpp): oltre
+  // la risposta slitta di un periodo. Il 30% del periodo (decode_budget_ms) nel Q65-60 lasciava 18 s: troppo.
+  // Valori della proposta Q5 (3 s nei 15 s, ~10 s nei 60 s) arrotondati sulla finestra della risposta.
+  inline qint64 q65_budget_ms (double trPeriodSeconds)
+  {
+    if (trPeriodSeconds <= 16.) return 4000;
+    if (trPeriodSeconds <= 31.) return 6000;
+    if (trPeriodSeconds <= 61.) return 8000;
+    if (trPeriodSeconds <= 121.) return 10000;
+    return 15000;
+  }
+
+  // Gradini concessi nel Q65: in EME («Decode after EME delay») nessuno, la sensibilita' conta piu' di un periodo
+  // di ritardo; altrimenti (aircraft scatter, ionoscatter, tropo) fino a Quick come FT4.
+  inline int q65_max_level (int depth, bool eme) {return eme ? 0 : depth_max_level (depth);}
+
+  enum Q65Hint {Q65HintNone = 0, Q65HintFtol = 1, Q65HintDrift = 2};
+  inline int q65_hints (int ftol, int maxDrift)
+  {
+    return (ftol > 100 ? Q65HintFtol : 0) | (maxDrift > 0 ? Q65HintDrift : 0);
+  }
+
   class DecodeLoadGovernor
   {
   public:
     void reset () {level_ = 0; good_ = 0; need_ = 6; sinceUp_ = 99; farOver_ = 0;}
     int level () const {return level_;}
+
+    // IC8TEM-Claude (11/12, voce 191): un livello misurato in un modo non vale nell'altro (FT8 multithread conta
+    // cicli e sensibilita', il Q65 la profondita') e nemmeno in un altro periodo (Quick raggiunto nel Q65-300
+    // resterebbe nel Q65-15 e risalire chiede da 6 a 48 decodifiche buone): chiave = modo e periodo.
+    // Restituisce true se ha azzerato.
+    bool follow_mode (QString const& mode)
+    {
+      if (mode == mode_) return false;
+      bool const first = mode_.isEmpty ();
+      mode_ = mode;
+      if (first) return false;
+      reset ();
+      return true;
+    }
 
     // Restituisce true se il livello è cambiato.
     // IC8TEM-Claude (5/12, D11): fastFloor = livello a cui saltare subito se la decodifica supera il tempo di oltre
@@ -99,6 +155,7 @@ namespace nbm
     int need_ {6};
     int sinceUp_ {99};
     int farOver_ {0};   // decodifiche di fila oltre il 125% del tempo
+    QString mode_;
   };
 
   // Tempo disponibile per la decodifica finale: oltre, la risposta automatica partirebbe in ritardo
