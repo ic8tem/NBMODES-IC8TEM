@@ -647,6 +647,18 @@ namespace nbm
                                      "logged, but do not drive the auto-sequence"));
         fh->addWidget (fskEngineN_);
         connect (fskEngineN_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT fskEngineNChanged (on);});
+        // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
+        // larga banda (termostato del vicino, guida RTL-SDR di M1GEO) nei due motori FSK441
+        fskNoClicks_ = new QPushButton {tr ("No clicks"), fskBox_};
+        fskNoClicks_->setObjectName ("nbmPingToggle");
+        fskNoClicks_->setCheckable (true);
+        fskNoClicks_->setMinimumWidth (QFontMetrics {fskNoClicks_->font ()}.horizontalAdvance (fskNoClicks_->text ()) + 24);
+        fskNoClicks_->setToolTip (tr ("FSK441: pings shorter than about 25 ms with the same energy over the whole band and "
+                                      "without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before "
+                                      "decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is "
+                                      "written in the verbose log as IMPULSO SCARTATO"));
+        fh->addWidget (fskNoClicks_);
+        connect (fskNoClicks_, &QPushButton::toggled, this, [this] (bool on) {Q_EMIT fskNoClicksChanged (on);});
       }
       h->addWidget (fskBox_);
       updateFskBox ();
@@ -778,10 +790,18 @@ namespace nbm
     fskEngineN_->setChecked (on);
   }
 
+  void PingDisplay::setFskNoClicks (bool on)
+  {
+    if (!fskNoClicks_) return;
+    QSignalBlocker b {fskNoClicks_};
+    fskNoClicks_->setChecked (on);
+  }
+
   void PingDisplay::updateFskBox ()
   {
     if (fskBox_) fskBox_->setVisible (msMode_ == "FSK441" || msMode_ == "FSK315");
     if (fskEngineN_) fskEngineN_->setVisible (msMode_ == "FSK441");   // voce 210: il motore N e' solo FSK441
+    if (fskNoClicks_) fskNoClicks_->setVisible (msMode_ == "FSK441");   // voce 210: lo scarto impulsi e' solo FSK441
   }
 
   void PingDisplay::setMode (QString const& mode)

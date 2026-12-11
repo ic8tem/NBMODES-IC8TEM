@@ -47,6 +47,10 @@ namespace nbm
     // corti. Vale da subito e a ogni cambio di modo; negli altri modi il decoder torna ai valori di MSHV. Le righe
     // parziali arrivano in decoded con apTag "p" (nei modi MS la marca a priori non c'e')
     void setFskRx (int thresholdDb, bool partial);
+    // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): FSK441, scarto dei ping corti,
+    // piatti e senza i 4 toni (impulsi a larga banda) prima della decodifica (lib/nbm_impulse_reject.hpp). Statico di
+    // DecoderMs letto dal thread del decoder: vale dal ping dopo
+    static void setFskImpulseReject (bool on);
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
     // IC8TEM-Claude (5/12, MS-dB): dB MSK144 di MSHV -> scala di WSJT-X, per la doppia passata.

@@ -27,6 +27,8 @@ namespace nbm
 
     void setEnabled (bool on);
     bool enabled () const {return on_;}
+    // IC8TEM-Claude (11/12, voce 210): scarto degli impulsi corti a larga banda (stessa opzione del decoder di MSHV)
+    void setImpulseReject (bool on) {impulseReject_ = on;}
 
     // periodo FSK441 appena passato a MSHV (audio a 12000 Hz)
     void periodStart (QString const& utc, QVector<short> const& samples);
@@ -45,6 +47,7 @@ namespace nbm
       QString utc;
       QVector<short> samples;
       std::vector<fsk441n::MainLine> main;
+      bool impulseReject {false};
     };
     struct Result
     {
@@ -58,6 +61,7 @@ namespace nbm
     void done ();
 
     bool on_ {false};
+    bool impulseReject_ {false};
     bool collecting_ {false};
     bool running_ {false};
     bool queued_ {false};

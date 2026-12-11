@@ -147,6 +147,13 @@ namespace nbm
               << (partial ? "acceso" : "spento"));
   }
 
+  void MshvEngine::setFskImpulseReject (bool on)
+  {
+    if (DecoderMs::nbm_fsk_impulse_reject == on) return;
+    DecoderMs::nbm_fsk_impulse_reject = on;
+    LOG_INFO ("Modi MS di MSHV: scarto degli impulsi FSK441 " << (on ? "acceso" : "spento"));
+  }
+
   void MshvEngine::applyFskRx ()
   {
     if (!dec_) return;

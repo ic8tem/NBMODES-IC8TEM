@@ -27505,6 +27505,14 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>FSK441: secondo decodificatore «N» (idee di wstools di G4KLX e di FSK441-PLUS) accanto a quello di MSHV. Cerca i ping solo sui 4 toni, col rumore misurato nel secondo più silenzioso del periodo (1 s), e scarta gli impulsi a larga banda. Le righe trovate solo da lui sono segnate (N): si mostrano e vanno nel registro, ma non guidano l'auto-sequenza</translation>
     </message>
     <message>
+        <source>No clicks</source>
+        <translation>No impulsi</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: i ping più corti di circa 25 ms, con la stessa energia su tutta la banda e senza i 4 toni FSK441 (impulsi a larga banda, per esempio un termostato), si scartano prima della decodifica, in MSHV e in «N». Il clic col mouse decodifica sempre. Ognuno va nel registro verboso come IMPULSO SCARTATO</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
         <translation>Dec · UTC · t (s) · dB · ms · DF · Messaggio</translation>

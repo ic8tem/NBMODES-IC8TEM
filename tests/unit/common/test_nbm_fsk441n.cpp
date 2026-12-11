@@ -426,7 +426,7 @@ private Q_SLOTS:
   {
     QString const dir = qEnvironmentVariable ("NBM_FSK441N_WAV");
     if (dir.isEmpty ()) QSKIP ("NBM_FSK441N_WAV non impostata");
-    int mshv = 0, nl = 0, nn = 0;
+    int mshv = 0, nl = 0, nn = 0, mshvClick = 0, nClick = 0, impM = 0, impN = 0;
     for (auto const& fi : QDir {dir}.entryInfoList ({"*.wav"}, QDir::Files, QDir::Name))
       {
         QFile f {fi.absoluteFilePath ()};
@@ -440,6 +440,33 @@ private Q_SLOTS:
         auto const n = decode (x.data (), int (x.size ()));
         mshv += int (m.size ());
         nl += int (n.size ());
+        // voce 210: le stesse righe con lo scarto degli impulsi acceso (MSHV e N)
+        {
+          DecoderMs::nbm_fsk_impulse_reject = true;
+          int const before = DecoderMs::nbm_fsk_impulses;
+          auto const m2 = mshvDecode (*d_, x);
+          DecoderMs::nbm_fsk_impulse_reject = false;
+          Params p;
+          p.impulseReject = true;
+          Stats st;
+          auto const n2 = decode (x.data (), int (x.size ()), p, &st);
+          mshvClick += int (m2.size ());
+          nClick += int (n2.size ());
+          impM += DecoderMs::nbm_fsk_impulses - before;
+          impN += int (st.clicks.size ());
+          for (auto const& l : m)
+            {
+              bool kept = false;
+              for (auto const& l2 : m2) if (l2.text == l.text && std::fabs (l2.t - l.t) < 0.05) kept = true;
+              if (!kept) qInfo ("%s MSHV tolta dallo scarto impulsi: t %.1f %d ms [%s]", qPrintable (fi.fileName ()), l.t, l.ms, l.text.c_str ());
+            }
+          for (auto const& l : n)
+            {
+              bool kept = false;
+              for (auto const& l2 : n2) if (l2.text == l.text && std::fabs (l2.t - l.t) < 0.05) kept = true;
+              if (!kept) qInfo ("%s N tolta dallo scarto impulsi: t %.1f %d ms [%s]", qPrintable (fi.fileName ()), l.t, l.ms, l.text.c_str ());
+            }
+        }
         for (auto const& l : m) qInfo ("%s MSHV  t %.1f %d ms DF %d [%s]", qPrintable (fi.fileName ()), l.t, l.ms, l.df, l.text.c_str ());
         for (auto const& l : n)
           {
@@ -450,6 +477,59 @@ private Q_SLOTS:
           }
       }
     qInfo ("WAV: righe MSHV %d, righe N %d, nuove (N) %d", mshv, nl, nn);
+    qInfo ("WAV con lo scarto impulsi: righe MSHV %d (impulsi scartati %d), righe N %d (impulsi scartati %d)", mshvClick, impM, nClick, impN);
+  }
+
+  // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a larga
+  // banda (lib/nbm_impulse_reject.hpp) nei due motori, spento e acceso sugli stessi periodi: righe false tolte e righe
+  // vere perse (devono essere 0). Periodi con 10 impulsi da 2-25 ms e periodi con un ping vero (anche con impulsi)
+  void impulseRejectBothEngines ()
+  {
+    struct Count {int mTrue = 0, mFalse = 0, nTrue = 0, nFalse = 0, nClicks = 0, mClicks = 0;};
+    Count off, on;
+    int lostM = 0, lostN = 0;
+    int const reps = bench_ ? 40 : 12;
+    for (int k = 0; k < reps; ++k)
+      {
+        std::mt19937 rng (900 + unsigned (k));
+        std::uniform_real_distribution<double> u (1, 28), ud (0.002, 0.025), ua (5, 40), up (2, 26), udf (-300, 300);
+        std::vector<Imp> im;
+        for (int j = 0; j < 10; ++j) im.push_back ({u (rng), ud (rng), ua (rng)});
+        std::vector<Ping> ps;
+        double const snrs[] = {0, 4, 10, 20};
+        double const durs[] = {0.03, 0.06, 0.15, 0.4};
+        if (k % 3) ps.push_back ({up (rng), durs[k % 4], snrs[(k / 4) % 4], kText, udf (rng)});
+        auto const x = period (ps, k % 3 == 1 ? std::vector<Imp> {} : im, 3000 + unsigned (k));
+        for (int pass = 0; pass < 2; ++pass)
+          {
+            Count& c = pass ? on : off;
+            DecoderMs::nbm_fsk_impulse_reject = pass == 1;
+            int const before = DecoderMs::nbm_fsk_impulses;
+            auto const m = mshvDecode (*d_, x);
+            c.mClicks += DecoderMs::nbm_fsk_impulses - before;
+            Params p;
+            p.impulseReject = pass == 1;
+            Stats st;
+            auto const n = decode (x.data (), int (x.size ()), p, &st);
+            c.nClicks += int (st.clicks.size ());
+            int mt = 0, nt = 0;
+            for (auto const& l : m) (genuineRun (l.text, kText) >= 4 ? (++c.mTrue, ++mt) : ++c.mFalse);
+            for (auto const& l : n) (genuineRun (l.text, kText) >= 4 ? (++c.nTrue, ++nt) : ++c.nFalse);
+            if (pass == 0) {lostM += mt; lostN += nt;}
+            else {lostM -= mt; lostN -= nt;}
+          }
+      }
+    DecoderMs::nbm_fsk_impulse_reject = false;
+    qInfo ("impulsi, %d periodi | MSHV spento: righe vere %d false %d | acceso: vere %d false %d, impulsi scartati %d",
+           reps, off.mTrue, off.mFalse, on.mTrue, on.mFalse, on.mClicks);
+    qInfo ("impulsi, %d periodi | N spento: righe vere %d false %d | acceso: vere %d false %d, impulsi scartati %d",
+           reps, off.nTrue, off.nFalse, on.nTrue, on.nFalse, on.nClicks);
+    QCOMPARE (on.mTrue, off.mTrue);   // nessun ping vero perso
+    QCOMPARE (on.nTrue, off.nTrue);
+    QVERIFY (on.mFalse <= off.mFalse);
+    QVERIFY (on.nFalse <= off.nFalse);
+    QCOMPARE (lostM, 0);
+    QCOMPARE (lostN, 0);
   }
 
   // costo: un periodo da 30 s (PC di sviluppo; sui PC vecchi circa 3-4 volte)

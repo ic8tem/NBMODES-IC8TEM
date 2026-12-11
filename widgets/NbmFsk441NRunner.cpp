@@ -31,7 +31,7 @@ namespace nbm
   void Fsk441NRunner::periodStart (QString const& utc, QVector<short> const& samples)
   {
     if (!on_) return;
-    cur_ = Job {utc, samples, {}};   // QVector condiviso: nessuna copia finche' nessuno lo cambia
+    cur_ = Job {utc, samples, {}, impulseReject_};   // QVector condiviso: nessuna copia finche' nessuno lo cambia
     collecting_ = true;
   }
 
@@ -78,7 +78,9 @@ namespace nbm
         QElapsedTimer t;
         t.start ();
         // revisione: un'eccezione (memoria finita sui PC da 4 GB) rilanciata da result () chiuderebbe il programma
-        try {r.lines = fsk441n::decode (job.samples.constData (), job.samples.size (), fsk441n::Params {}, &r.stats);}
+        fsk441n::Params p;
+        p.impulseReject = job.impulseReject;
+        try {r.lines = fsk441n::decode (job.samples.constData (), job.samples.size (), p, &r.stats);}
         catch (...) {r.lines.clear (); r.failed = true;}
         r.ms = t.nsecsElapsed () / 1e6;
         return r;
@@ -105,11 +107,18 @@ namespace nbm
               Q_EMIT decoded (r.job.utc, l.t, l.ms, l.db, l.df, msg);
             }
         }
+    if (on_)
+      for (size_t i = 0; i < r.stats.clicks.size () && i < 5; ++i)   // i primi 5; il totale nel riepilogo
+        {
+          auto const& c = r.stats.clicks[i];
+          LOG_INFO ("IMPULSO SCARTATO " << r.job.utc << ' ' << QString::number (c.t, 'f', 2) << " s, "
+                    << QString::number (c.ms, 'f', 0) << " ms, " << c.db << " dB (N)");
+        }
     if (r.failed) LOG_WARN ("FSK441-N periodo " << r.job.utc << ": decodifica fallita (memoria?)");
     if (on_) LOG_INFO ("FSK441-N periodo " << r.job.utc << ": righe MSHV " << int (r.job.main.size ()) << ", righe N "
               << int (r.lines.size ()) << " (nuove " << fresh << ", doppioni " << dup << "); ping " << r.stats.runs
               << ", impulsi scartati " << r.stats.impulses << ", simboli incerti " << r.stats.lowConf << ", testo senza senso "
-              << r.stats.implausible << ", portanti/CW " << r.stats.carriers << (r.stats.uniform ? ", periodo tutto entro 6 dB" : "") << "; "
+              << r.stats.implausible << ", portanti/CW " << r.stats.carriers << ", impulsi corti " << int (r.stats.clicks.size ()) << (r.stats.uniform ? ", periodo tutto entro 6 dB" : "") << "; "
               << QString::number (r.ms, 'f', 1) << " ms");
     if (queued_ && on_)
       {

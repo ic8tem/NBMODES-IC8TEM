@@ -48,6 +48,9 @@ namespace nbm
       int dfTolHz {400};         // ricerca dello spostamento comune +-400 Hz (F Tol di FSK441 al massimo)
       int maxChars {46};         // caratteri per riga (come la riga dei modi MS)
       double maxSeconds {2.0};   // al massimo 2 s di audio per ping (come MSHV)
+      // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
+      // larga banda anche qui, con la stessa funzione di MSHV (lib/nbm_impulse_reject.hpp); lo accende l'opzione
+      bool impulseReject {false};
     };
 
     struct Line
@@ -73,6 +76,9 @@ namespace nbm
       int carriers {0};     // scartati: tono singolo che e' una portante o un CW (stesso bin fermo o ripetuto)
       int lines {0};
       bool uniform {false}; // periodo tutto entro 6 dB
+      // impulsi scartati da lib/nbm_impulse_reject.hpp (Params::impulseReject), per il registro verboso
+      struct Click {double t; double ms; int db;};
+      std::vector<Click> clicks;
     };
 
     // 12000 Hz -> 11025 Hz (interpolazione lineare: la banda dei toni e' sotto 2,7 kHz)

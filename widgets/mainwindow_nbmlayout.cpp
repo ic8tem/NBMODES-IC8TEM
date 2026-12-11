@@ -5629,6 +5629,17 @@ void MainWindow::nbmEnsurePingDisplay ()
             // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
             if (m_nbmMshv->mode () == "FSK441") fskN->mainFinished (); else fskN->cancel ();
           });
+        // IC8TEM-Claude (11/12, voce 210, IC8TEM: «idea interessante, manda a compilare»): scarto degli impulsi corti a
+        // larga banda nei due motori FSK441 (lib/nbm_impulse_reject.hpp), pulsante «No impulsi» (NBM/Fsk441ScartoImpulsi)
+        bool const noClicks = m_settings->value ("NBM/Fsk441ScartoImpulsi", true).toBool ();
+        nbm::MshvEngine::setFskImpulseReject (noClicks);
+        fskN->setImpulseReject (noClicks);
+        m_nbmPing->setFskNoClicks (noClicks);
+        connect (m_nbmPing.data (), &nbm::PingDisplay::fskNoClicksChanged, fskN, [this, fskN] (bool v) {
+            m_settings->setValue ("NBM/Fsk441ScartoImpulsi", v);
+            nbm::MshvEngine::setFskImpulseReject (v);
+            fskN->setImpulseReject (v);
+          });
         connect (fskN, &nbm::Fsk441NRunner::decoded, this,
                  [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg) {
             if (!m_nbmPing || m_nbmPing->msMode () != "FSK441" || m_mode != "MSK144") return;
