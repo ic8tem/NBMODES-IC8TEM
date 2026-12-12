@@ -1769,6 +1769,123 @@ namespace
   // pari/1o, Blocca, SWL, RX: periodi» (il widget QSO_controls_widget) sotto Tx1-Tx6, dove a destra di Az/Ricerca/
   // Aggiungi c'era il vuoto, e «F Tol, Rx, Rapporto, T/R» (modeParameterForm) nella riga dei pulsanti grandi dopo Stop.
   // La scheda perde un'altra riga. Fuori tornano dov'erano. Si spostano i widget interi (segnali e nomi restano).
+  // IC8TEM-Claude (12/12, IC8TEM: «fai entrare anche a 1024x740»): in fila dopo Stop le caselle di modeParameterForm
+  // tenevano le larghezze dell'allineamento in colonna (updateMainWindowControlSizes: T/R 97 px invece di 56, Rx 104
+  // invece di 70, «F Tol» 116 invece di 30): la riga dei pulsanti grandi chiedeva 1098 px (MS Shell Dlg 2 10) e a 1024
+  // ce n'erano 975, cosi' restava la scheda vecchia che scorre. In fila ognuno ha la larghezza del suo testo (la misura
+  // preferita della casella, Rapporto con la sua «M» in piu' come nell'allineamento); fuori torna quella di prima, a meno che
+  // l'allineamento non l'abbia gia' rifatta nel frattempo (cambio di carattere o di modo: si tiene la nuova). Idempotente:
+  // si richiama a ogni compattazione, perche' l'allineamento puo' tornare mentre la riga e' divisa.
+  void nbmTightForm (QWidget * form, bool on)
+  {
+    if (!form) return;
+    char const * const key = "nbmTightHome";     // larghezze di prima (x minimo, y massimo)
+    char const * const appliedKey = "nbmTightW";  // larghezza messa qui: si confronta con questa, non con quella ricalcolata
+    char const * const alignKey = "nbmTightAlign";
+    // revisione: solo le coppie etichetta/casella della griglia (figlie dirette); non le caselle di opt_controls_stack
+    // (numero di serie, F bassa/alta) ne' syncSpinBox, che l'allineamento non gestisce e che prima non avevano misura fissa
+    for (auto * w : form->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))
+      {
+        if (w->objectName () == QLatin1String ("syncSpinBox")) continue;
+        int tight;
+        auto * l = qobject_cast<QLabel *> (w);
+        if (l)
+          {
+            // allineata a destra: lo spazio in piu' (6 px) fa da stacco dalla casella del gruppo prima
+            QFontMetrics const fm {l->font ()};
+            tight = std::max (fm.horizontalAdvance (l->text ()), fm.boundingRect (l->text ()).width ()) + 2 * l->margin () + 6;
+          }
+        else if (qobject_cast<QAbstractSpinBox *> (w))
+          {
+            // la misura preferita: con la minima (Rx 70 px) «1500 Hz» e «30 s» perdevano l'unita' (prima foto a 1024)
+            tight = std::max (w->minimumSizeHint ().width (), w->sizeHint ().width ());
+            if (w->objectName () == QLatin1String ("rptSpinBox")) tight += w->fontMetrics ().horizontalAdvance (QStringLiteral ("M"));
+          }
+        else continue;
+        QVariant const home = w->property (key);
+        QVariant const applied = w->property (appliedKey);
+        int const a = applied.isValid () ? applied.toInt () : -1;
+        bool const minMine = a >= 0 && w->minimumWidth () == a;
+        bool const maxMine = a >= 0 && w->maximumWidth () == a;
+        if (on)
+          {
+            if (l && !l->property (alignKey).isValid ())
+              {
+                l->setProperty (alignKey, static_cast<int> (l->alignment ()));
+                l->setAlignment (Qt::AlignRight | Qt::AlignVCenter);
+              }
+            if (minMine && maxMine && a == tight) continue;
+            // la casa si riscrive solo con quello che ha messo qualcun altro (l'allineamento rifatto mentre la riga e' divisa:
+            // alignFormColumn cambia solo il minimo delle etichette, il massimo resta quello di prima); se invece cambia
+            // soltanto la misura calcolata (cambio di modo: T/R da 30 a 1800 s; o di carattere) la casa resta quella vera
+            if (!(minMine && maxMine))
+              {
+                QPoint const was = home.isValid () ? home.toPoint () : QPoint {0, QWIDGETSIZE_MAX};
+                w->setProperty (key, QPoint {minMine ? was.x () : w->minimumWidth (), maxMine ? was.y () : w->maximumWidth ()});
+              }
+            w->setFixedWidth (tight);
+            w->setProperty (appliedKey, tight);
+          }
+        else
+          {
+            if (l && l->property (alignKey).isValid ())
+              {
+                l->setAlignment (static_cast<Qt::Alignment> (l->property (alignKey).toInt ()));
+                l->setProperty (alignKey, QVariant {});
+              }
+            if (home.isValid ())
+              {
+                QPoint const p = home.toPoint ();
+                if (maxMine) w->setMaximumWidth (std::max (p.y (), minMine ? p.x () : w->minimumWidth ()));
+                if (minMine) w->setMinimumWidth (p.x ());   // un minimo rifatto dall'allineamento resta il suo
+              }
+            w->setProperty (key, QVariant {});
+            w->setProperty (appliedKey, QVariant {});
+          }
+      }
+    // le righe «etichetta + casella» sono layout annidati nella griglia: un widget a misura fissa invalida solo il layout
+    // del suo widget padre (la griglia), e le righe tenevano in cache le misure vecchie (F Tol a 190 px con dentro 100).
+    // Si scorrono gli elementi della griglia: non tutte le righe sono figlie (QObject) del widget dopo i giri della vista
+    if (auto * top = form->layout ())
+      {
+        std::function<void (QLayout *)> inval = [&inval] (QLayout * l) {
+            for (int i = 0; i < l->count (); ++i)
+              if (auto * sub = l->itemAt (i)->layout ()) inval (sub);
+            l->invalidate ();
+          };
+        inval (top);
+        form->updateGeometry ();
+      }
+  }
+
+  // IC8TEM-Claude (12/12, 1024x740): la riga «Tx CQ, Rientro CQ, SWL, RX: periodi» sotto Tx5/Tx6 ha uno spaziatore fisso di 20 px
+  // fra SWL e la tendina dei periodi: in quella colonna, accanto a quella dei volumi, si scende a 6 (e si torna a 20 fuori)
+  void nbmShrinkFixedSpacers (QLayout * l, bool on)
+  {
+    static QHash<QSpacerItem *, QPair<QSize, QSizePolicy>> saved;
+    if (!on)
+      {
+        for (auto i = saved.cbegin (); i != saved.cend (); ++i)
+          i.key ()->changeSize (i.value ().first.width (), i.value ().first.height (), i.value ().second.horizontalPolicy (),
+                                i.value ().second.verticalPolicy ());
+        saved.clear ();
+        return;
+      }
+    if (!l) return;
+    for (int i = 0; i < l->count (); ++i)
+      {
+        auto * it = l->itemAt (i);
+        if (auto * sub = it->layout ()) nbmShrinkFixedSpacers (sub, true);
+        else if (auto * s = it->spacerItem ())
+          if (!saved.contains (s) && s->minimumSize ().width () > 6 && !(s->expandingDirections () & Qt::Horizontal))
+            {
+              saved.insert (s, {s->sizeHint (), s->sizePolicy ()});
+              s->changeSize (6, s->sizeHint ().height (), QSizePolicy::Fixed, s->sizePolicy ().verticalPolicy ());
+            }
+      }
+    l->invalidate ();
+  }
+
   void nbmSplitCmdRow1 (QBoxLayout * moreV, QWidget * qsoCtl, QGridLayout * tabGrid, QWidget * panel, QWidget * form,
                         QBoxLayout * bigRow, QWidget * stop, QSpacerItem *& gap, bool on)
   {
@@ -1776,28 +1893,29 @@ namespace
     auto * pl = qobject_cast<QBoxLayout *> (panel->layout ());
     if (!pl) return;
     bool const split = tabGrid->indexOf (qsoCtl) >= 0;
-    if (on == split) return;
+    if (on == split)
+      {
+        if (on) nbmTightForm (form, true);   // l'allineamento in colonna puo' essere tornato
+        return;
+      }
     if (on)
       {
         bool const hidden = qsoCtl->isHidden ();
         nbmTakeOutOfLayout (qsoCtl);
         tabGrid->addWidget (qsoCtl, 1, 0);
         qsoCtl->setVisible (!hidden);
+        nbmShrinkFixedSpacers (qsoCtl->layout (), true);
         form->setProperty ("nbmHomeIdx", pl->indexOf (form));
         int at = bigRow->indexOf (stop);
         at = at < 0 ? bigRow->count () : at + 1;
-        gap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
+        // 4 px: le etichette sono allineate a destra con 6 px davanti (nbmTightForm), lo stacco vero e' di 12 (con Arial 10
+        // a 1024 ogni pixel conta: la riga chiedeva 6 px piu' della scheda)
+        gap = new QSpacerItem {4, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
         bigRow->insertItem (at, gap);
         nbmMoveInto (form, bigRow, at + 1, Qt::AlignVCenter);
         // «F Tol» ha la larghezza della colonna delle etichette (Sottomodo, Deriva max: alignFormColumn) e restava
-        // staccato dalla sua casella di 100 px: in fila basta la sua
-        // (la misura preferita dell'etichetta restava 118 px anche col minimo a 0: si limita il massimo al testo)
-        for (auto * l : form->findChildren<QLabel *> ())
-          {
-            l->setProperty ("nbmSplitMinW", l->minimumWidth ());
-            l->setMinimumWidth (0);
-            l->setMaximumWidth (l->fontMetrics ().horizontalAdvance (l->text ()) + 2 * l->margin () + 6);
-          }
+        // staccato dalla sua casella: in fila basta la sua, e lo stesso per le caselle (nbmTightForm)
+        nbmTightForm (form, true);
       }
     else
       {
@@ -1807,13 +1925,8 @@ namespace
             delete gap;
             gap = nullptr;
           }
-        for (auto * l : form->findChildren<QLabel *> ())
-          if (l->property ("nbmSplitMinW").isValid ())
-            {
-              l->setMaximumWidth (QWIDGETSIZE_MAX);
-              if (l->minimumWidth () == 0) l->setMinimumWidth (l->property ("nbmSplitMinW").toInt ());
-              l->setProperty ("nbmSplitMinW", QVariant {});
-            }
+        nbmTightForm (form, false);
+        nbmShrinkFixedSpacers (nullptr, false);
         int const home = form->property ("nbmHomeIdx").toInt ();
         nbmMoveInto (form, pl, std::max (0, std::min (home, pl->count ())));
         bool const hidden = qsoCtl->isHidden ();
@@ -2858,7 +2971,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (!m_nbmMock || !m_nbmMock->mshvView) return;
             auto& m = *m_nbmMock;
             nbmCheckCmdJoin (m.cmdMore, m.cmdHome, m.cmdRow2, m.cmdRow3, m_nbmHuntStatus, m.cmdJoinGap,
-                             !m.compactView && !m.jtdxView && !m.msCard.side && !m.wspr && m.compact <= 1);
+                             !m.compactView && !m.jtdxView && !m.msCard.side && !m.wspr && m.compact <= 2);
           });
       }, more});
     auto syncQso = [this] (int page) {ui->QSO_controls_widget->setVisible (page == 0);};
@@ -10237,7 +10350,7 @@ void MainWindow::nbmFitMainArrangement ()
     QTimer::singleShot (0, this, [this] {
         if (!m_nbmMock) return;
         auto& m = *m_nbmMock;
-        nbmCheckCmdJoin (m.cmdMore, m.cmdHome, m.cmdRow2, m.cmdRow3, m_nbmHuntStatus, m.cmdJoinGap, m.mshvView && !m.compactView && !m.jtdxView && !m.msCard.side && !m.wspr && m.compact <= 1);
+        nbmCheckCmdJoin (m.cmdMore, m.cmdHome, m.cmdRow2, m.cmdRow3, m_nbmHuntStatus, m.cmdJoinGap, m.mshvView && !m.compactView && !m.jtdxView && !m.msCard.side && !m.wspr && m.compact <= 2);
       });
   bool const column = colOk && tall < 2 && !mk.msCard.side;
   mk.bandNarrow = narrow;   // IC8TEM-Claude (5/12, scelta disposizione): prima di spostare la scheda (minimo della banda)
@@ -10585,7 +10698,12 @@ void MainWindow::nbmSetCardCompact (int level)
   // IC8TEM-Claude (11/12, IZ7NLJ): nella MSHV, volumi in colonna a destra di Tx1-Tx6 con etichetta e valore sulla stessa
   // riga (colonna piu' bassa, niente vuoto sotto il blocco DX); altrove come prima, uno sotto l'altro
   {
-    bool const oneLine = want == 2 && mk.mshvView && !mk.compactView;
+    // IC8TEM-Claude (12/12, IC8TEM: «fai entrare anche a 1024x740»): nella MSHV la compattazione 2 e' la versione disegnata da
+    // IC8TEM con i volumi di nuovo su due righe (etichetta sopra il cursore): la colonna scende da 186 a 138 px e la scheda da
+    // 1050 a circa 1000, quanto basta a 1024 (MS Shell Dlg 2 10). L'altezza non cresce: a destra di Tx1-Tx6 ci sono quattro
+    // righe (tre di Tx e quella di Tx CQ). A 1256/1280 resta la 1, con i volumi su una riga come approvato
+    bool const msWideLevel = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr;
+    bool const oneLine = want == 2 && mk.mshvView && !mk.compactView && !(msWideLevel && level == 2);
     auto const d = oneLine ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom;
     for (auto const& c : mk.volLabelCols)
       if (c && c->direction () != d)
@@ -10596,11 +10714,11 @@ void MainWindow::nbmSetCardCompact (int level)
           if (auto * it = c->count () > 1 ? c->itemAt (1) : nullptr)
             if (auto * v = qobject_cast<QLabel *> (it->widget ())) v->setIndent (oneLine ? 6 : -1);
         }
-    // IZ7NLJ, versione disegnata da IC8TEM (12/12): nella MSHV larga (compattazioni 0 e 1) riga 1 divisa fra Tx1-Tx6 e la
+    // IZ7NLJ, versione disegnata da IC8TEM (12/12): nella MSHV larga (compattazioni 0, 1 e 2: la 2 dal 12/12 per 1024) riga 1 divisa fra Tx1-Tx6 e la
     // riga dei pulsanti grandi; barra di livello, Menu' e Watchdog nella riga «TX:» del display MS (se e' nella finestra)
     {
       // (solo con la pagina 0 del tab: con Coda Fox o Salti di banda QSO_controls_widget nel tab sparirebbe)
-      bool const mshvWide = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr && level <= 1
+      bool const mshvWide = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr && level <= 2
           && ui->tabWidget->currentIndex () == 0;
       nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
                        findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, mshvWide);
@@ -10611,9 +10729,9 @@ void MainWindow::nbmSetCardCompact (int level)
       nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin,
                          mk.msStatusGap1, mk.msStatusGap2, mshvWide && status);
     }
-    // IZ7NLJ, seconda parte: nella MSHV, comandi sotto Tx1-Tx6 e scheda larga (compattazioni 0 e 1), la riga 3 in coda
+    // IZ7NLJ, seconda parte: nella MSHV, comandi sotto Tx1-Tx6 e scheda larga (compattazioni 0, 1 e 2), la riga 3 in coda
     // alla riga 2; dalla 2 in su (finestre piu' strette) resta sotto, come prima
-    nbmCheckCmdJoin (mk.cmdMore, mk.cmdHome, mk.cmdRow2, mk.cmdRow3, m_nbmHuntStatus, mk.cmdJoinGap, mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr && level <= 1, false);
+    nbmCheckCmdJoin (mk.cmdMore, mk.cmdHome, mk.cmdRow2, mk.cmdRow3, m_nbmHuntStatus, mk.cmdJoinGap, mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr && level <= 2, false);
   }
   mk.compact = level;
   nbmPlaceSideExtra (mk, want == 2 || want == 3);   // voce 111; voce 320: restano sotto i volumi anche sotto Tx1-Tx6
