@@ -1401,6 +1401,7 @@ private:
   nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
   QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
   void nbmCqReturnSetup ();
+  bool nbmCqTxActive () const;   // «Tx CQ nnn» acceso e visibile (casella e frequenza), IZ8DSX 12/12
   nbm::cqret::Now nbmCqReturnNow () const;
   void nbmCqReturnUpdate ();
   void nbmCqReturnMemorize (QString const& message);

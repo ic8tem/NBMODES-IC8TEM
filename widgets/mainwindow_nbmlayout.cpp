@@ -8087,6 +8087,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       if (borrow (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton"))))
         gen->addWidget (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")));
       if (borrow (ui->comboBoxCQ)) gen->addWidget (ui->comboBoxCQ);
+      // 12/12 (IZ8DSX): anche la frequenza «Tx CQ nnn», prima della casella come nella vista normale: la casella da sola
+      // non ha scritta e la TX andava su MHz + nnn kHz senza che nnn si vedesse (vedi nbmCqTxActive)
+      if (borrow (ui->sbCQTxFreq)) gen->addWidget (ui->sbCQTxFreq);
       if (borrow (ui->cbCQTx)) gen->addWidget (ui->cbCQTx);
       // IC8TEM-Claude (11/12, voce 350): «Rientro CQ» segue la casella «Tx CQ» (prestato dopo: si rende prima, stesso ordine)
       if (borrow (m_nbmCqReturnBtn.data ())) gen->addWidget (m_nbmCqReturnBtn);

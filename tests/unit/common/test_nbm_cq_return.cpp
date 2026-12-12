@@ -128,6 +128,16 @@ private slots:
     QVERIFY (!memorize (m, at (144360000, ""), "CQ IZ7NLJ JN81"));
     QVERIFY (!m.valid ());
   }
+
+  // IZ8DSX (12/12): «Tx CQ nnn» solo con casella e frequenza nnn entrambe in vista
+  void callingFrequencyNeedsVisibleFrequency ()
+  {
+    QVERIFY (callingFrequencyActive (true, true, true, true));
+    QVERIFY (!callingFrequencyActive (true, true, true, false));   // vista JTDX: frequenza nascosta
+    QVERIFY (!callingFrequencyActive (true, false, true, true));   // casella nascosta (vista compatta)
+    QVERIFY (!callingFrequencyActive (true, true, false, true));   // non spuntata
+    QVERIFY (!callingFrequencyActive (false, true, true, true));   // nominativo composto
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmCqReturn)

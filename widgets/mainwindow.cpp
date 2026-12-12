@@ -12556,7 +12556,7 @@ void MainWindow::genCQMsg ()
   auto is_type_two = !is77BitMode () && is_compound && stdCall (m_baseCall) && !shortList (my_callsign);
   if(my_callsign.size () && m_config.my_grid().size ()) {
     auto const& grid = m_config.my_grid ();
-    if (ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) && ui->cbCQTx->isChecked ()) {
+    if (nbmCqTxActive ()) {
       if(stdCall (my_callsign)
          || is_type_two) {
         msgtype (QString {"CQ %1 %2 %3"}
@@ -14951,8 +14951,7 @@ void MainWindow::setXIT(int n, Frequency base)
   m_operatingFrequency.setConnectionGeneration (
     m_config.frequency_generation (), m_config.is_transceiver_online ());
   // If "CQ nnn ..." feature is active, set the proper Tx frequency
-  if(m_config.split_mode () && ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) &&
-     ui->cbCQTx->isChecked() && !nbmCrossbandEngaged ())   // IC8TEM-Claude (5/12, B2): non con la coppia crossband
+  if(m_config.split_mode () && nbmCqTxActive () && !nbmCrossbandEngaged ())   // IC8TEM-Claude (5/12, B2): non con la coppia crossband
     {
       if (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
         {
