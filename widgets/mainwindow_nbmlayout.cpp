@@ -8232,6 +8232,31 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           LOG_INFO ("Vista JTDX: W&P | DXCC " << (wantGen ? "accanto a SkipTx1" : "sotto le coppie")
                     << " (riga Tx larga " << have << " px, servono " << need << ")");
         };
+      // IC8TEM-Claude (12/12, IC8TEM con la foto della vista JTDX: «mi sa che in jtdx si accavallano dei pulsanti»): a
+      // 1024x768 la riga «Genera messaggi standard | Macro | CQ | SkipTx1» non entra e i pulsanti si accavallano (Macro
+      // sopra Genera). Se la riga non ha posto per la scritta intera, il pulsante dice «Msg std» (fumetto con la scritta
+      // intera) e torna intero quando c'e' posto (12 px di margine, come W&P | DXCC). Fuori dalla vista torna intero
+      mk.jtdxSyncs << [tc = QPointer<QWidget> {txCol}, gen, this] {
+          auto * g = ui->genStdMsgsPushButton;
+          if (!tc || !g || gen->indexOf (g) < 0) return;
+          QString const full = tr ("Generate standard messages");
+          QString const brief = tr ("Std msgs");
+          bool const isBrief = g->text () == brief;
+          int need = 0, n = 0;
+          for (int i = 0; i < gen->count (); ++i)
+            if (auto * w = gen->itemAt (i)->widget ())
+              if (!w->isHidden ()) {need += w->sizeHint ().width (); ++n;}
+          need += gen->spacing () * std::max (0, n - 1);
+          if (isBrief)   // quanto servirebbe con la scritta intera
+            need += g->fontMetrics ().horizontalAdvance (full) - g->fontMetrics ().horizontalAdvance (brief);
+          int const have = tc->width ();
+          bool const wantBrief = isBrief ? have < need + 12 : have < need;
+          if (wantBrief == isBrief) return;
+          g->setText (wantBrief ? brief : full);
+          g->setToolTip (wantBrief ? full : QString {});
+          LOG_INFO ("Vista JTDX: «Genera messaggi standard» " << (wantBrief ? "accorciato" : "intero")
+                    << " (riga Tx larga " << have << " px, servono " << need << ")");
+        };
       if (borrow (ui->controls_stack_widget)) tv->addWidget (ui->controls_stack_widget, 1);
       bl->addWidget (txCol, 1);
       if (borrow (ui->signal_meter_widget)) bl->addWidget (ui->signal_meter_widget, 0);
@@ -8411,6 +8436,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           ++returned;
         }
       mk.jtdxBorrowed.clear ();
+      ui->genStdMsgsPushButton->setText (tr ("Generate standard messages"));   // 12/12: accorciato solo nella vista JTDX
+      ui->genStdMsgsPushButton->setToolTip (QString {});
       ui->outAttenuation->setOrientation (Qt::Horizontal);
       ui->signal_meter_widget->hide ();
       // contenitori vuoti: via dal layout (si riusano la prossima volta)

@@ -14303,6 +14303,10 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation type="vanished">Trasmetti subito questo messaggio</translation>
     </message>
     <message>
+        <source>Std msgs</source>
+        <translation>Msg std</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9582"/>
         <source>Generate standard messages</source>
         <translation>Genera messaggi standard</translation>
