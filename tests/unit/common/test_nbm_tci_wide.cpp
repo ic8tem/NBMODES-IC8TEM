@@ -8,23 +8,58 @@
 #include "Audio/NbmTciIq.hpp"
 #include "nbm_fake_tci.hpp"
 
+#include <QDateTime>
 #include <QtTest>
+#include <cmath>
 
 class TestNbmTciWide : public QObject
 {
   Q_OBJECT
 
+private:
+  // potenza (dB) a f Hz in x a 12 kHz, finestra di Hann
+  static double dbAt (QVector<short> const& x, double f)
+  {
+    double const pi = 3.14159265358979323846;
+    double re = 0, im = 0, wsum = 0;
+    int const n = x.size ();
+    for (int k = 0; k < n; ++k)
+      {
+        double const w = 0.5 - 0.5 * std::cos (2 * pi * k / (n - 1));
+        re += w * x[k] * std::cos (2 * pi * f * k / 12000.0);
+        im -= w * x[k] * std::sin (2 * pi * f * k / 12000.0);
+        wsum += w;
+      }
+    return 10 * std::log10 ((re * re + im * im) / (wsum * wsum) + 1e-30);
+  }
+
 private Q_SLOTS:
+  // IC8TEM-Claude (13/12, voce 380): anche a 96000 S/s (la frequenza della voce 380), oltre ai 48000 di prima
+  void wideOnlyWithTciAudio_data ()
+  {
+    QTest::addColumn<int> ("rate");
+    QTest::newRow ("48000") << 48000;
+    QTest::newRow ("96000") << 96000;
+  }
+
   void wideOnlyWithTciAudio ()
   {
-    FakeTciServer server {48000, 15500.0};      // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
+    QFETCH (int, rate);
+    FakeTciServer server {quint32 (rate), 15500.0};   // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
     QVERIFY (server.listen ());
     nbm::SdrAudioInput sdr;
     qint64 samples = 0;
     double energy = 0;
-    QObject::connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {
+    QVector<short> audio;                        // voce 380: i primi 3 s, per guardare il tono a 1500 Hz
+    qint64 lastStamp = 0;
+    bool stampsOk = true;
+    QObject::connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64 ms) {
         samples += x.size ();
         for (short s : x) energy += double (s) * s;
+        if (audio.size () < 36000) audio += x;
+        // voce 380, punto 5: l'ora e' quella d'arrivo del blocco, mai nel futuro e mai all'indietro
+        if (ms > QDateTime::currentMSecsSinceEpoch () || ms < lastStamp) stampsOk = false;
+        lastStamp = ms;
       });
     QList<int> health;
     QObject::connect (&sdr, &nbm::SdrAudioInput::streamHealth, this, [&] (int code, int) {health << code;});
@@ -35,7 +70,7 @@ private Q_SLOTS:
     c["device"] = "";                           // vuoto: stesso server e ricevitore del controllo TCI
     c["tciControl"] = server.address ();
     c["tciControlRx"] = 0;
-    c["rate"] = 48000;
+    c["rate"] = rate;
     c["centerHz"] = 14060000.0;
     c["wideDials"] = QVariantList {14074000.0};
     c["tciTickMs"] = 100;
@@ -49,6 +84,13 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 8000);           // oltre 1 s di audio a 12 kHz
     QVERIFY (energy > 0);
     QVERIFY (server.commands.contains ("iq_start:0"));
+    QVERIFY (server.commands.contains (QStringLiteral ("iq_samplerate:%1").arg (rate)));
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 36000, 8000);
+    // voce 380, punto 1: il canale esce gia' a 12 kHz (filtrato) col tono a 1500 Hz, pulito
+    QVector<short> const tail = audio.mid (6000);   // senza il primo mezzo secondo (filtri che si riempiono)
+    double const p1500 = dbAt (tail, 1500), p1000 = dbAt (tail, 1000), p4000 = dbAt (tail, 4000);
+    QVERIFY2 (p1500 > p1000 + 40 && p1500 > p4000 + 40, qPrintable (QString {"%1 %2 %3"}.arg (p1500).arg (p1000).arg (p4000)));
+    QVERIFY (stampsOk);
 
     // il server cade: il flusso riparte da solo e i canali larghi riprendono
     server.dropClient ();

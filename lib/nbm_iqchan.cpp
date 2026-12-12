@@ -1,13 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "nbm_iqchan.hpp"
+#include <algorithm>
 #include <cmath>
+#include <iterator>
+#include <map>
+#include <mutex>
+#include <tuple>
 
 namespace
 {
   double constexpr Pi = 3.14159265358979323846;
   double constexpr AudioCenter = 2500.0;   // la banda 100-4900 Hz e' centrata qui
   double constexpr HalfBand = 2450.0;
-  int constexpr Half2 = 24;                // semiampiezza del sinc dello stadio 2 (campioni di fs1)
+  int constexpr Half2 = 24;                // semiampiezza del sinc dello stadio 2 a 48 kHz (campioni di fs1)
+  int constexpr Half12 = 48;               // voce 380: a 12 kHz, filtro lungo il doppio (costa meno: un quarto delle uscite)
   int constexpr Phases = 512;              // fasi frazionarie precalcolate
 
   double sinc (double x) {return std::fabs (x) < 1e-12 ? 1.0 : std::sin (Pi * x) / (Pi * x);}
@@ -15,12 +21,44 @@ namespace
   {
     return 0.42 + 0.5 * std::cos (Pi * u) + 0.08 * std::cos (2 * Pi * u);
   }
+
+  // IC8TEM-Claude (13/12, voce 380): tabella polifase dello stadio 2 (passa-basso +-HalfBand a fs1), una per
+  // parametri: i canali che la condividono la tengono viva, l'ultimo che sparisce la libera. Ogni riga e' normalizzata
+  // a guadagno 1 in continua. Protetta da un mutex: i canali nascono nel thread della sorgente o della finestra.
+  std::shared_ptr<std::vector<float> const> stage2Table (double fs1, int half, int phases)
+  {
+    static std::mutex m;
+    static std::map<std::tuple<double, int, int>, std::weak_ptr<std::vector<float> const>> cache;
+    std::lock_guard<std::mutex> lock {m};
+    auto const key = std::make_tuple (fs1, half, phases);
+    if (auto t = cache[key].lock ()) return t;
+    auto h = std::make_shared<std::vector<float>> (size_t (phases) * 2 * half);
+    double const fc = HalfBand / fs1;
+    for (int ph = 0; ph < phases; ++ph)
+      {
+        double const frac = double (ph) / phases;
+        double wsum = 0;
+        float * row = &(*h)[size_t (ph) * 2 * half];
+        for (int k = 0; k < 2 * half; ++k)
+          {
+            double const d = frac + half - 1 - k;     // distanza tra t2 e il campione c-half+1+k
+            double const w = 2 * fc * sinc (2 * fc * d) * blackman (d / (half + 1));
+            row[k] = float (w);
+            wsum += w;
+          }
+        for (int k = 0; k < 2 * half; ++k) row[k] = float (row[k] / wsum);
+      }
+    for (auto it = cache.begin (); it != cache.end ();) it = it->second.expired () ? cache.erase (it) : std::next (it);
+    std::shared_ptr<std::vector<float> const> t {std::move (h)};
+    cache[key] = t;
+    return t;
+  }
 }
 
 namespace nbm
 {
-  IqChannel::IqChannel (double fsIn, double centerHz, double dialHz)
-    : fsIn_ {fsIn}, center_ {centerHz}, dial_ {dialHz}
+  IqChannel::IqChannel (double fsIn, double centerHz, double dialHz, double outRate)
+    : fsIn_ {fsIn}, center_ {centerHz}, dial_ {dialHz}, outRate_ {outRate == OutRate12 ? OutRate12 : OutRate}
   {
     // stadio 1: decimazione intera finche' resta almeno ~2x il necessario prima del ricampionamento
     M_ = std::max (1, int (std::floor (fsIn_ / 24000.0)));
@@ -40,26 +78,12 @@ namespace nbm
         for (auto& v : h1_) v = float (v / sum);
         d1_.assign (2 * taps, {0.f, 0.f});
       }
-    step2_ = fs1_ / OutRate;
-    {
-      double const fc = HalfBand / fs1_;
-      h2_.resize (size_t (Phases) * 2 * Half2);
-      for (int ph = 0; ph < Phases; ++ph)
-        {
-          double const frac = double (ph) / Phases;
-          double wsum = 0;
-          float * row = &h2_[size_t (ph) * 2 * Half2];
-          for (int k = 0; k < 2 * Half2; ++k)
-            {
-              double const d = frac + Half2 - 1 - k;     // distanza tra t2 e il campione c-Half2+1+k
-              double const w = 2 * fc * sinc (2 * fc * d) * blackman (d / (Half2 + 1));
-              row[k] = float (w);
-              wsum += w;
-            }
-          for (int k = 0; k < 2 * Half2; ++k) row[k] = float (row[k] / wsum);
-        }
-    }
-    outStep_ = std::polar (1.0, 2 * Pi * AudioCenter / OutRate);
+    step2_ = fs1_ / outRate_;
+    half2_ = outRate_ == OutRate12 ? Half12 : Half2;
+    // voce 380: passo intero (TCI e schede audio I/Q a 12 kHz: 24000/12000 = 2) -> t2_ sempre su un campione, una fase
+    phases_ = outRate_ == OutRate12 && std::fabs (step2_ - std::round (step2_)) < 1e-9 ? 1 : Phases;
+    h2_ = stage2Table (fs1_, half2_, phases_);
+    outStep_ = std::polar (1.0, 2 * Pi * AudioCenter / outRate_);
     retune ();
   }
 
@@ -105,17 +129,19 @@ namespace nbm
           s = y;
         buf2_.push_back (s);
       }
-    // stadio 2: passa-basso +-HalfBand e ricampionamento a 48 kHz (tabella polifase)
+    // stadio 2: passa-basso +-HalfBand e ricampionamento a outRate (tabella polifase)
+    int const half = half2_, taps2 = 2 * half2_;
+    float const * const table = h2_->data ();
     int const avail = int (buf2_.size ());
-    while (t2_ + Half2 + 1 < avail)
+    while (t2_ + half + 1 < avail)
       {
         int const c = int (std::floor (t2_));
-        if (c - Half2 + 1 < 0) {t2_ += step2_; continue;}
-        int const ph = std::min (Phases - 1, int ((t2_ - c) * Phases + 0.5));
-        float const * h = &h2_[size_t (ph) * 2 * Half2];
-        std::complex<float> const * b = &buf2_[c - Half2 + 1];
+        if (c - half + 1 < 0) {t2_ += step2_; continue;}
+        int const ph = std::min (phases_ - 1, int ((t2_ - c) * phases_ + 0.5));
+        float const * h = table + size_t (ph) * taps2;
+        std::complex<float> const * b = &buf2_[c - half + 1];
         float ar = 0.f, ai = 0.f;
-        for (int k = 0; k < 2 * Half2; ++k) {ar += b[k].real () * h[k]; ai += b[k].imag () * h[k];}
+        for (int k = 0; k < taps2; ++k) {ar += b[k].real () * h[k]; ai += b[k].imag () * h[k];}
         double const zr = ar * out_.real () - ai * out_.imag ();
         out_ *= outStep_;
         if (++outCount_ >= 4096) {out_ /= std::abs (out_); outCount_ = 0;}
@@ -125,7 +151,7 @@ namespace nbm
         t2_ += step2_;
       }
     // scarta i campioni gia' consumati, tenendo la coda per il sinc
-    int const keep0 = std::max (0, int (std::floor (t2_)) - Half2 - 1);
+    int const keep0 = std::max (0, int (std::floor (t2_)) - half2_ - 1);
     if (keep0 > 0)
       {
         buf2_.erase (buf2_.begin (), buf2_.begin () + keep0);

@@ -3,12 +3,63 @@
 #include <QtTest>
 #include "widgets/NbmWideModes.hpp"
 #include "lib/nbm_iqchan.hpp"
+#include <QElapsedTimer>
+#include <complex>
+#include <vector>
 
 using namespace nbm::wide;
 
 class TestNbmWideModes : public QObject
 {
   Q_OBJECT
+
+private:
+  static constexpr double kPi = 3.14159265358979323846;
+  // IC8TEM-Claude (13/12, voce 380, punto 1): canalizzatore a 12 kHz. Toni complessi a offHz dal centro dell'SDR,
+  // potenza a una frequenza audio con finestra di Hann (dB relativi), stesso canale a 48 kHz preso 1 su 4 (come prima)
+  static std::vector<short> run (double fs, double center, double dial, double outRate, std::vector<double> const& offs,
+                                 double seconds, double amp = 0.3)
+  {
+    nbm::IqChannel ch {fs, center, dial, outRate};
+    std::vector<short> out;
+    int const block = int (fs / 50);
+    std::vector<std::complex<float>> x (size_t (block), {0.f, 0.f});
+    std::vector<double> ph (offs.size (), 0.0);
+    for (qint64 done = 0; done < qint64 (fs * seconds); done += block)
+      {
+        for (int i = 0; i < block; ++i)
+          {
+            std::complex<double> v {0, 0};
+            for (size_t k = 0; k < offs.size (); ++k)
+              {
+                v += std::polar (amp, ph[k]);
+                ph[k] = std::fmod (ph[k] + 2 * kPi * offs[k] / fs, 2 * kPi);
+              }
+            x[size_t (i)] = std::complex<float> (v);
+          }
+        ch.process (x.data (), block, out);
+      }
+    return out;
+  }
+  static std::vector<short> quarter (std::vector<short> const& x)
+  {
+    std::vector<short> v;
+    for (size_t i = 0; i < x.size (); i += 4) v.push_back (x[i]);
+    return v;
+  }
+  static double dbAt (std::vector<short> const& x, double f, double rate, size_t skip)
+  {
+    size_t const n = x.size () - skip;
+    double re = 0, im = 0, wsum = 0;
+    for (size_t k = 0; k < n; ++k)
+      {
+        double const w = 0.5 - 0.5 * std::cos (2 * kPi * double (k) / double (n - 1));
+        re += w * x[skip + k] * std::cos (2 * kPi * f * double (k) / rate);
+        im -= w * x[skip + k] * std::sin (2 * kPi * f * double (k) / rate);
+        wsum += w;
+      }
+    return 10 * std::log10 ((re * re + im * im) / (wsum * wsum) + 1e-30);
+  }
 
 private:
   // audio continuo a blocchi di 50 ms (600 campioni a 12 kHz) da t0 a t1, in una corsia del modo dato
@@ -274,6 +325,93 @@ private Q_SLOTS:
     QCOMPARE (got[0].first, qint64 (0));
     QCOMPARE (got[0].second, 13 * 12000);
     QCOMPARE (got[1].first, qint64 (15000));
+  }
+  // IC8TEM-Claude (13/12, voce 380, punto 1): uscita diretta a 12 kHz per secondo canale e canali larghi
+  void channel12kTone ()
+  {
+    double const fs = 96000, c = 14.060e6, dial = 14.074e6;   // TCI a 96 kHz: fs1 = 24 kHz, decimazione per 2
+    auto const ref = run (fs, c, dial, nbm::IqChannel::OutRate12, {dial + 1500 - c}, 2.0);
+    QVERIFY2 (ref.size () >= 23800 && ref.size () <= 24001, qPrintable (QString::number (ref.size ())));
+    auto const old = quarter (run (fs, c, dial, nbm::IqChannel::OutRate, {dial + 1500 - c}, 2.0));
+    double const p12 = dbAt (ref, 1500, 12000, 1200), pOld = dbAt (old, 1500, 12000, 1200);
+    // stesso livello di prima nella banda passante (i decoder e le soglie non cambiano)
+    QVERIFY2 (std::abs (p12 - pOld) < 0.5, qPrintable (QString {"%1 %2"}.arg (p12).arg (pOld)));
+    QVERIFY2 (dbAt (ref, 1000, 12000, 1200) < p12 - 60, "tono pulito");
+    // banda 100-4900 Hz piatta: 4500 Hz a meno di 0,5 dB (prima -1,5 dB)
+    auto const hi = run (fs, c, dial, nbm::IqChannel::OutRate12, {dial + 4500 - c}, 1.0);
+    QVERIFY2 (dbAt (hi, 4500, 12000, 1200) > p12 - 0.5, qPrintable (QString::number (dbAt (hi, 4500, 12000, 1200) - p12)));
+  }
+
+  // il ripiegamento: un segnale a 6150 Hz di audio (sopra i 6 kHz di Nyquist) prima arrivava a 5850 Hz a -60 dB,
+  // un segnale 500 Hz sotto il dial (l'altra banda laterale) a 500 Hz a circa -19 dB; ora molto meno
+  void channel12kAliasAndImage ()
+  {
+    double const fs = 96000, c = 14.060e6, dial = 14.074e6;
+    auto const ref = run (fs, c, dial, nbm::IqChannel::OutRate12, {dial + 1500 - c}, 2.0);
+    double const p0 = dbAt (ref, 1500, 12000, 1200);
+    auto const fold = run (fs, c, dial, nbm::IqChannel::OutRate12, {dial + 6150 - c}, 2.0);
+    auto const foldOld = quarter (run (fs, c, dial, nbm::IqChannel::OutRate, {dial + 6150 - c}, 2.0));
+    double const a = dbAt (fold, 5850, 12000, 1200) - p0, aOld = dbAt (foldOld, 5850, 12000, 1200) - p0;
+    qInfo ("ripiegamento 6150 -> 5850 Hz: prima %.1f dB, ora %.1f dB", aOld, a);
+    QVERIFY2 (a < -70, qPrintable (QString::number (a)));
+    auto const img = run (fs, c, dial, nbm::IqChannel::OutRate12, {dial - 500 - c}, 2.0);
+    auto const imgOld = quarter (run (fs, c, dial, nbm::IqChannel::OutRate, {dial - 500 - c}, 2.0));
+    double const b = dbAt (img, 500, 12000, 1200) - p0, bOld = dbAt (imgOld, 500, 12000, 1200) - p0;
+    qInfo ("immagine dell'altra banda laterale (-500 -> 500 Hz): prima %.1f dB, ora %.1f dB", bOld, b);
+    QVERIFY2 (b < -40 && b < bOld - 20, qPrintable (QString {"%1 %2"}.arg (b).arg (bOld)));
+  }
+
+  // rtl_tcp e SDRplay: fs1 non e' 24 kHz esatti (2,048 MS/s -> 24094 Hz), ricampionamento frazionario a 12 kHz
+  void channel12kFractional ()
+  {
+    double const fs = 2048000, c = 28.000e6, dial = 28.074e6;
+    auto const ref = run (fs, c, dial, nbm::IqChannel::OutRate12, {dial + 1500 - c}, 2.0);
+    QVERIFY2 (ref.size () >= 23800 && ref.size () <= 24001, qPrintable (QString::number (ref.size ())));
+    auto const old = quarter (run (fs, c, dial, nbm::IqChannel::OutRate, {dial + 1500 - c}, 2.0));
+    double const p12 = dbAt (ref, 1500, 12000, 1200), pOld = dbAt (old, 1500, 12000, 1200);
+    QVERIFY2 (std::abs (p12 - pOld) < 0.5, qPrintable (QString {"%1 %2"}.arg (p12).arg (pOld)));
+    QVERIFY2 (dbAt (ref, 1300, 12000, 1200) < p12 - 50, "tono pulito anche con le fasi frazionarie");
+    QCOMPARE (nbm::IqChannel (fs, c, dial, nbm::IqChannel::OutRate12).outRate (), 12000.0);
+    QCOMPARE (nbm::IqChannel (fs, c, dial).outRate (), 48000.0);
+  }
+
+  // CPU per canale, prima (48 kHz e 1 su 4) e dopo (12 kHz diretti): meglio di tre giri, 20 s di I/Q
+  void channel12kCpu ()
+  {
+    for (double fs : {96000.0, 192000.0})
+      {
+        double const c = 14.060e6, dial = 14.074e6;
+        int const block = int (fs / 50);
+        std::vector<std::complex<float>> x (size_t (block));
+        for (int i = 0; i < block; ++i) x[size_t (i)] = std::polar (0.3f, float (2 * kPi * 15500.0 * i / fs));
+        auto const best = [&] (double outRate) {
+            qint64 bestNs = -1;
+            for (int round = 0; round < 3; ++round)
+              {
+                nbm::IqChannel ch {fs, c, dial, outRate};
+                std::vector<short> out;
+                QElapsedTimer t;
+                t.start ();
+                for (int b = 0; b < 50 * 20; ++b)
+                  {
+                    ch.process (x.data (), block, out);
+                    if (outRate == nbm::IqChannel::OutRate)   // come pump prima: 1 su 4
+                      {
+                        std::vector<short> q;
+                        for (size_t i = 0; i < out.size (); i += 4) q.push_back (out[i]);
+                      }
+                    out.clear ();
+                  }
+                qint64 const ns = t.nsecsElapsed ();
+                if (bestNs < 0 || ns < bestNs) bestNs = ns;
+              }
+            return bestNs;
+          };
+        qint64 const before = best (nbm::IqChannel::OutRate), after = best (nbm::IqChannel::OutRate12);
+        qInfo ("CPU per canale a %.0f S/s, 20 s di I/Q: prima %.1f ms, ora %.1f ms (%.0f%%)", fs, before / 1e6, after / 1e6,
+               100.0 * double (after) / double (before));
+        QVERIFY2 (after < before, "a 12 kHz il canale costa meno");
+      }
   }
 };
 
