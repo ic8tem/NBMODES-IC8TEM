@@ -1794,8 +1794,9 @@ private:
   void nbmPlaceSideExtra (NbmMockup& mk, bool volsSide);   // voce 111: comandi sotto i volumi (vista normale)
   void nbmApplyTooltips ();
   void nbmApplyLogFilter ();
-  bool nbmDialDigitClick (QMouseEvent *);
-  double nbmFreqDigitWeightAt (int xInLabel) const;  // F1: peso in Hz della cifra sotto la x data (0 = non su una cifra)
+  bool nbmDialDigitClick (QMouseEvent *, QLabel * lab = nullptr);   // lab: etichetta cliccata (nullptr = labDialFreq)
+  double nbmFreqDigitWeightAt (int xInLabel, QLabel const * lab = nullptr) const;  // F1: peso in Hz della cifra sotto la x data (0 = non su una cifra)
+  QLabel * nbmDialLabelUnderMouse () const;          // labDialFreq o la frequenza grande della fascia, se il mouse e' sopra
   void nbmWheelApply ();                             // F1: invia alla radio la frequenza impostata con la rotella
   void nbmActivityLogged (QString const& grid);     // #1: un QSO loggato entra nel tabellone FT8 Activity
   void nbmWantedQsoLogged (QString const& call, QString const& grid);  // IC8TEM-Claude (4/12, JTDX-2): via dai Ricercati dopo il log
