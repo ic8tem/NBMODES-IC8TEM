@@ -485,8 +485,10 @@ namespace nbm
     backend_->onSamples = [this] (std::complex<float> const * x, int n) {
         QElapsedTimer pt;
         pt.start ();
+        qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
         QMutexLocker lock {&mutex_};
         iqIn_ += n;                                // voce 13: si contano anche senza canale principale
+        if (n > 0) iqArrivalMs_ = arrived;
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
             if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
@@ -788,8 +790,15 @@ namespace nbm
   {
     qo100Measure ();
     std::vector<short> out, out2;
+    std::vector<QVector<short>> wideOut;
+    // IC8TEM-Claude (13/12, voce 380, punto 5): l'ora dei campioni del secondo canale e dei canali larghi e' quella
+    // d'arrivo dell'ultimo blocco I/Q (presa nello stesso giro di mutex in cui si prendono i campioni), non quella di
+    // questo giro del timer: con il thread occupato (canalizzazione, PC lento) il timer arriva tardi e i campioni
+    // finivano nel periodo dopo, o il periodo partiva spostato (DT falso).
+    qint64 blockMs = 0;
     {
       QMutexLocker lock {&mutex_};
+      blockMs = iqArrivalMs_;
       out.swap (pending_);
       if (channel2_)
         {
@@ -798,10 +807,6 @@ namespace nbm
           out2.assign (pending2_.begin (), pending2_.begin () + n4);
           pending2_.erase (pending2_.begin (), pending2_.begin () + n4);
         }
-    }
-    std::vector<QVector<short>> wideOut;
-    {
-      QMutexLocker lock {&mutex_};
       for (auto& p : pendingWide_)
         {
           size_t const n4 = p.size () / 4 * 4;
@@ -819,6 +824,7 @@ namespace nbm
     // righe false). Niente pausa col QO-100 (si riceve in full duplex). JTSkimmer ha una pausa simile (spenta di serie,
     // ferma tutto); qui la si spegne nella finestra Sorgente SDR.
     qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+    qint64 const stampMs = blockMs > 0 && blockMs <= nowMs ? blockMs : nowMs;   // voce 380, punto 5
     bool const txMute = !qoOn_ && nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
     if (txMute != txMuted_)
       {
@@ -831,7 +837,7 @@ namespace nbm
         if (!wideOut[w].isEmpty ())
           {
             if (txMute && nbm::sdrcal::sameBand (wideDials_.value (int (w)).toDouble (), dialRf_)) wideOut[w].fill (0);
-            Q_EMIT wideChannel (int (w), wideOut[w], nowMs);
+            Q_EMIT wideChannel (int (w), wideOut[w], stampMs);
           }
     if (!out2.empty () && !suspended_)
       {
@@ -839,7 +845,7 @@ namespace nbm
         double const rf2 = config_.value ("ch2FollowDial").toBool () ? dialRf_ : config_.value ("ch2DialHz").toDouble ();
         bool const mute2 = txMute && nbm::sdrcal::sameBand (rf2, dialRf_);
         for (int i = 0; i < v.size (); ++i) v[i] = mute2 ? short (0) : out2[4 * i];
-        Q_EMIT secondChannel (v, nowMs);
+        Q_EMIT secondChannel (v, stampMs);
       }
     {
       std::vector<std::complex<float>> iq;
