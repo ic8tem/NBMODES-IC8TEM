@@ -310,7 +310,7 @@ namespace nbm
     else recs = records_;
     if (recs.isEmpty ()) {QMessageBox::information (this, windowTitle (), tr ("No QSO selected.")); return;}
     auto const dst = QFileDialog::getSaveFileName (this, tr ("Export in ADIF"), QDir::homePath () + "/nbmodes-export.adi", tr ("ADIF (*.adi)"));
-    if (dst.isEmpty ()) return;
+    if (dst.isEmpty () || refuseLogPath (dst, this)) return;
     QSaveFile out {dst};
     if (out.open (QIODevice::WriteOnly | QIODevice::Text))
       {
@@ -330,12 +330,15 @@ namespace nbm
     if (!sel.isEmpty ()) call = field (records_.value (sel.first ()), QStringLiteral ("CALL"));
     if (call.isEmpty ()) call = find_->text ().trimmed ();
     bool ok = false;
-    call = QInputDialog::getText (this, tr ("Extract for OQRS"), tr ("Callsign of the station (portable variants such as /P included):"),
+    call = QInputDialog::getText (this, tr ("Extract for OQRS"),
+                                  tr ("Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):"),
                                   QLineEdit::Normal, call.toUpper (), &ok).trimmed ().toUpper ();
     if (!ok || call.isEmpty ()) return;
     QStringList recs;
     for (int i : nbm::logbook::stationQsos (records_, call)) recs << records_.value (i);
-    QString const base = nbm::logbook::baseCall (call);
+    // revisione: nel titolo e nel nome del file il nominativo scritto (EA8/OZ7UV non e' OZ7UV), / -> _ nel file
+    QString const base = call;
+    QString const fileBase = QString {call}.replace (QLatin1Char ('/'), QLatin1Char ('_'));
     if (recs.isEmpty ())
       {
         QMessageBox::information (this, windowTitle (), tr ("No QSO with %1 in the log.").arg (base));
@@ -366,9 +369,9 @@ namespace nbm
     row->addWidget (close);
     v->addLayout (row);
     connect (copy, &QPushButton::clicked, &dlg, [text] {QApplication::clipboard ()->setText (text->toPlainText ());});
-    auto saveAs = [this, &dlg, base] (QString const& title, QString const& ext, QString const& filter, QString const& content) {
-        auto const dst = QFileDialog::getSaveFileName (&dlg, title, QDir::homePath () + '/' + base + QStringLiteral ("-qso.") + ext, filter);
-        if (dst.isEmpty ()) return;
+    auto saveAs = [this, &dlg, fileBase] (QString const& title, QString const& ext, QString const& filter, QString const& content) {
+        auto const dst = QFileDialog::getSaveFileName (&dlg, title, QDir::homePath () + '/' + fileBase + QStringLiteral ("-qso.") + ext, filter);
+        if (dst.isEmpty () || refuseLogPath (dst, &dlg)) return;
         QSaveFile out {dst};
         if (!out.open (QIODevice::WriteOnly) || out.write (content.toUtf8 ()) < 0 || !out.commit ())
           QMessageBox::warning (&dlg, windowTitle (), out.errorString ());
@@ -383,6 +386,22 @@ namespace nbm
     dlg.exec ();
   }
 
+  // IC8TEM-Claude (12/12, revisione dell'estratto OQRS, sessione generale): un'esportazione scelta col nome del log
+  // (wsjtx_log.adi) lo sostituiva con l'estratto. Ora si rifiuta con un avviso (su Windows senza maiuscole/minuscole)
+  bool LogWindow::refuseLogPath (QString const& dst, QWidget * parent)
+  {
+    QString const a = QFileInfo {dst}.canonicalFilePath ();
+    QString const b = QFileInfo {path_}.canonicalFilePath ();
+#ifdef Q_OS_WIN
+    Qt::CaseSensitivity const cs = Qt::CaseInsensitive;
+#else
+    Qt::CaseSensitivity const cs = Qt::CaseSensitive;
+#endif
+    if (a.isEmpty () || b.isEmpty () || a.compare (b, cs) != 0) return false;
+    QMessageBox::warning (parent, windowTitle (), tr ("This is the log file itself: choose another file name."));
+    return true;
+  }
+
   void LogWindow::exportCabrillo ()
   {
     bool ok = false;
@@ -391,7 +410,7 @@ namespace nbm
     auto recs = records_;
     if (!selectedRecords ().isEmpty ()) {recs.clear (); for (int i : selectedRecords ()) recs << records_.value (i);}
     auto const dst = QFileDialog::getSaveFileName (this, tr ("Export in Cabrillo"), QDir::homePath () + "/nbmodes.log", tr ("Cabrillo (*.log *.cbr)"));
-    if (dst.isEmpty ()) return;
+    if (dst.isEmpty () || refuseLogPath (dst, this)) return;
     QSaveFile out {dst};
     if (out.open (QIODevice::WriteOnly))
       {
@@ -413,7 +432,7 @@ namespace nbm
     auto const myGrid = hooks_.myGrid ? hooks_.myGrid () : QString {};
     auto const my = nbm::GeoPoint::fromLocator (myGrid);
     auto const dst = QFileDialog::getSaveFileName (this, tr ("Export in EDI"), QDir::homePath () + "/nbmodes-" + band + ".edi", tr ("EDI (*.edi)"));
-    if (dst.isEmpty ()) return;
+    if (dst.isEmpty () || refuseLogPath (dst, this)) return;
     QSaveFile out {dst};
     if (out.open (QIODevice::WriteOnly))
       {

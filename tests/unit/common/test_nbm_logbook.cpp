@@ -62,13 +62,29 @@ private Q_SLOTS:
     QCOMPARE (baseCall ("EA8/OZ7UV/P"), QStringLiteral ("OZ7UV"));
     QCOMPARE (baseCall ("oz7uv/qrp"), QStringLiteral ("OZ7UV"));
     QCOMPARE (baseCall ("TX5EU"), QStringLiteral ("TX5EU"));
+    // revisione: il prefisso lungo quanto il nominativo non vince piu'
+    QCOMPARE (baseCall ("VP2E/W1AW"), QStringLiteral ("W1AW"));
+    QCOMPARE (baseCall ("KH6/K1A"), QStringLiteral ("K1A"));
+    QCOMPARE (baseCall ("VK9X/G3AB"), QStringLiteral ("G3AB"));
+    QCOMPARE (baseCall ("G4A/VP2E"), QStringLiteral ("G4A"));
+    QCOMPARE (baseCall ("W1AW/4"), QStringLiteral ("W1AW"));
+    QCOMPARE (baseCall ("K1A"), QStringLiteral ("K1A"));
+    QCOMPARE (stationKey ("oz7uv/p"), QStringLiteral ("OZ7UV"));
+    QCOMPARE (stationKey ("EA8/OZ7UV/QRP"), QStringLiteral ("EA8/OZ7UV"));
+    QCOMPARE (stationKey ("W1AW/4"), QStringLiteral ("W1AW/4"));
     QStringList const recs {
       QStringLiteral ("<CALL:5>OZ7UV <QSO_DATE:8>20261212 <TIME_ON:6>144900 <BAND:2>2m <FREQ:10>144.360000 <MODE:6>MSK144 <RST_SENT:2>26 <RST_RCVD:2>27"),
       QStringLiteral ("<CALL:6>OZ1HDF <QSO_DATE:8>20261212 <TIME_ON:6>150200 <BAND:2>2m <MODE:6>MSK144"),
       QStringLiteral ("<CALL:7>OZ7UV/P <QSO_DATE:8>20261101 <TIME_ON:4>0930 <BAND:3>20m <FREQ:9>14.080000 <MODE:4>MFSK <SUBMODE:3>FT4 <RST_SENT:3>-05 <RST_RCVD:3>+02"),
-      QStringLiteral ("<CALL:6>OZ7UVX <QSO_DATE:8>20261101 <TIME_ON:4>0931 <BAND:3>20m <MODE:3>FT8")};
+      QStringLiteral ("<CALL:6>OZ7UVX <QSO_DATE:8>20261101 <TIME_ON:4>0931 <BAND:3>20m <MODE:3>FT8"),
+      QStringLiteral ("<CALL:9>EA8/OZ7UV <QSO_DATE:8>20261005 <TIME_ON:4>1200 <BAND:3>15m <MODE:3>SSB <SUBMODE:3>USB"),
+      QStringLiteral ("<CALL:4>W1AW <QSO_DATE:8>20261005 <TIME_ON:4>1300 <BAND:3>40m <MODE:4>JT65 <SUBMODE:5>JT65B")};
     auto const idx = stationQsos (recs, "oz7uv");
-    QCOMPARE (idx, (QList<int> {2, 0}));                    // anche /P, non OZ7UVX; dal piu' vecchio
+    QCOMPARE (idx, (QList<int> {2, 0}));                    // anche /P, non OZ7UVX ne' EA8/OZ7UV; dal piu' vecchio
+    QCOMPARE (stationQsos (recs, "ea8/oz7uv/p"), (QList<int> {4}));   // da EA8: solo quello, non OZ7UV da casa
+    QCOMPARE (shownMode (recs[4]), QStringLiteral ("SSB"));            // non USB
+    QCOMPARE (shownMode (recs[5]), QStringLiteral ("JT65"));           // non JT65B
+    QCOMPARE (shownMode (recs[2]), QStringLiteral ("FT4"));            // MFSK: dal SUBMODE
     QStringList sel;
     for (int i : idx) sel << recs[i];
     auto const t = oqrsText (sel).split ('\n', Qt::SkipEmptyParts);

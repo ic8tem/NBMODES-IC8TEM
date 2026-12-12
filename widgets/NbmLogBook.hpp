@@ -227,24 +227,49 @@ namespace nbm
     // ft8/ft4 o altri modi per fare oqrs sui siti diversi da clublog»): i QSO con una stazione, in ogni modo, da copiare
     // nel modulo OQRS del sito della stazione (o del suo QSL manager) o da salvare in ADIF/CSV per caricarli.
 
-    // nominativo senza prefisso o suffisso di portatile: la parte piu' lunga con una cifra («EA8/OZ7UV/P» -> OZ7UV)
+    // nominativo senza prefisso o suffisso («EA8/OZ7UV/P» -> OZ7UV). Revisione (sessione generale): la parte piu' lunga
+    // con una cifra sceglieva il prefisso quando era lungo quanto il nominativo (VP2E/W1AW -> VP2E, KH6/K1A -> KH6).
+    // Ora, fra le parti con una cifra: prima quelle che non sembrano un prefisso (la piu' lunga); poi quelle a forma di
+    // prefisso che finiscono con una lettera (nominativi corti come K1A, G4A: la piu' corta, a parita' l'ultima);
+    // per ultime quelle che finiscono con una cifra (KH6, /4)
     inline QString baseCall (QString const& call)
     {
       QString const c = call.trimmed ().toUpper ();
+      static QRegularExpression const prefixLike {QStringLiteral ("^[A-Z0-9]{1,3}[0-9][A-Z]?$")};
       QString best;
+      int bestTier = 99;
       for (auto const& p : c.split (QLatin1Char ('/'), Qt::SkipEmptyParts))
-        if (p.size () > best.size () && std::any_of (p.begin (), p.end (), [] (QChar ch) {return ch.isDigit ();})) best = p;
+        {
+          if (!std::any_of (p.begin (), p.end (), [] (QChar ch) {return ch.isDigit ();})) continue;
+          int const tier = p.back ().isDigit () ? 2 : (prefixLike.match (p).hasMatch () ? 1 : 0);
+          bool better = tier < bestTier;
+          if (tier == bestTier)
+            better = tier == 0 ? p.size () > best.size () : tier == 1 ? p.size () <= best.size () : p.size () > best.size ();
+          if (better) {best = p; bestTier = tier;}
+        }
       return best.isEmpty () ? c : best;
     }
 
-    // indici dei QSO con quella stazione (anche /P, /M, EA8/...), dal piu' vecchio
+    // chiave della stazione per l'estratto: senza /P /M /MM /AM /QRP. Revisione (sessione generale): chi chiede EA8/OZ7UV
+    // riceveva anche OZ7UV da casa, un altro DXCC con un altro OQRS. Con un altro prefisso o suffisso la chiave e' il
+    // nominativo intero (senza i suffissi di portatile), altrimenti il nominativo da solo
+    inline QString stationKey (QString const& call)
+    {
+      static QStringList const portable {QStringLiteral ("P"), QStringLiteral ("M"), QStringLiteral ("MM"),
+                                         QStringLiteral ("AM"), QStringLiteral ("QRP")};
+      QStringList parts = call.trimmed ().toUpper ().split (QLatin1Char ('/'), Qt::SkipEmptyParts);
+      parts.erase (std::remove_if (parts.begin (), parts.end (), [] (QString const& p) {return portable.contains (p);}), parts.end ());
+      return parts.join (QLatin1Char ('/'));
+    }
+
+    // indici dei QSO con quella stazione (anche /P, /M, /QRP), dal piu' vecchio
     inline QList<int> stationQsos (QStringList const& records, QString const& call)
     {
-      QString const want = baseCall (call);
+      QString const want = stationKey (call);
       QList<int> out;
       if (want.isEmpty ()) return out;
       for (int i = 0; i < records.size (); ++i)
-        if (baseCall (field (records[i], QStringLiteral ("CALL"))) == want) out << i;
+        if (stationKey (field (records[i], QStringLiteral ("CALL"))) == want) out << i;
       auto const when = [&records] (int i) {
           return field (records[i], QStringLiteral ("QSO_DATE")).left (8)
               + field (records[i], QStringLiteral ("TIME_ON")).leftJustified (6, QLatin1Char ('0'));
@@ -253,11 +278,15 @@ namespace nbm
       return out;
     }
 
-    // modo come lo chiedono i moduli OQRS: FT4 e Q65 stanno in SUBMODE (MODE MFSK)
+    // modo come lo chiedono i moduli OQRS: FT4 e Q65 stanno in SUBMODE (MODE MFSK), PSK31 in SUBMODE di PSK.
+    // Revisione: solo per MFSK e PSK (prima USB/LSB al posto di SSB, JT65B al posto di JT65)
     inline QString shownMode (QString const& rec)
     {
+      auto const m = field (rec, QStringLiteral ("MODE"));
       auto const s = field (rec, QStringLiteral ("SUBMODE"));
-      return s.isEmpty () ? field (rec, QStringLiteral ("MODE")) : s;
+      bool const useSub = !s.isEmpty () && (m.compare (QLatin1String ("MFSK"), Qt::CaseInsensitive) == 0
+                                            || m.compare (QLatin1String ("PSK"), Qt::CaseInsensitive) == 0);
+      return useSub ? s : m;
     }
 
     // righe a colonne fisse da copiare: data, ora UTC, nominativo, banda, frequenza in MHz, modo, rapporti
@@ -284,7 +313,7 @@ namespace nbm
       return l.join (QLatin1Char ('\n')) + QLatin1Char ('\n');
     }
 
-    // CSV (campi ADIF come intestazione) per i siti che lo accettano o per un foglio di calcolo
+    // CSV (campi ADIF come intestazione) per i siti che lo accettano
     inline QString oqrsCsv (QStringList const& records)
     {
       QStringList const names {QStringLiteral ("CALL"), QStringLiteral ("QSO_DATE"), QStringLiteral ("TIME_ON"),
