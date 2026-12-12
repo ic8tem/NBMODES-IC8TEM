@@ -1,5 +1,12 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 323 (12/12 sera): vista MSHV con lo spettro sopra e sotto Attività di banda a tutta altezza (per la versione dopo la 1.10.0)
+
+IC8TEM, con la schermata della vista normale a 1024x768 (Attività di banda a tutta altezza a sinistra con 31 righe, scheda a destra): «una del genere con lo spettro di mshv sopra non ce la fai a produrla?»; poi «Sì, comincia». Ramo `v323-mshv-spettro-sopra` da rel1100 (0e5f27a44), cartella `src-v320`; da non unire per la 1.10.0.
+- Nella vista MSHV oggi la disposizione è sempre la classica (decodifiche sopra la scheda, 4-5 righe a 1024x768). Da fare: sotto lo spettro/display MS, Attività di banda a tutta altezza a sinistra e a destra Messaggi Tx (Frequenza RX) con la scheda sotto, se entra in larghezza; altrimenti la classica di adesso.
+- Non perdere le correzioni già fatte in nbmApplyMshvLayout, nbmMshvMsSide e nbmSetCardCompact (c3dac925e: JTDX con Tx1-Tx6 a 3 righe, minimi all'uscita dalla MSHV) e la MSHV ridisegnata da IC8TEM (v335).
+- Prove: foto con 33 decodifiche in Courier New 10 a 1366x768 e 1024x768, it/en/de, MSK144 e FT8, nessun taglio («tagliati: nessuno»).
+
 ## Voce 381 (12/12 sera): sorgente SDR TCI visibile a chi la usa (IW2DNI, SunSDR), per la versione dopo la 1.10.0
 
 IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte? c'è uno spettro che può vedere?». Studio sul codice con 2 verifiche avversarie. Nella 1.10.0 corretti solo l'avviso «Nessun audio» (sorgente giusta, «dalla l'SDR») e l'avviso quando «Ricevi dall'SDR» non ha effetto con l'audio TCI. Resta da fare:
