@@ -1274,3 +1274,4 @@ Brevi, FATTE il 12/12 (voci 261, 262, audio TCI a 12 kHz e una correzione di Bes
 - Audio TCI a 12000 Hz (JTDX rc8): Impostazioni › Radio (solo TCI) «Audio a 12 kHz», spenta di serie (chiave NBM/TciAudio12k). Chiede «audio_samplerate:12000»; RX e TX seguono la frequenza scritta nei pacchetti (se l'SDR resta a 48000 si lavora come prima). Il generatore TX resta a 48000 e si manda un campione ogni 4: simboli, rampe, CW ID, SuperFox e JTTY invariati. Prova `tciAudio12k`.
 - Best S+P in FT4 (scelta differita): ora salta anche i CQ direzionali non per me, come il W&P (minore, dalla revisione della 251).
 
+Decisione del 12/12 sera (1.10.0): installatore Win64 pronto (rel1100 a 2bd1f1e75, SHA-256 ac123206...c338f). Alla domanda «La pubblico domenica dopo le prove in aria o ti serve prima?» IC8TEM: «Sì, domenica». Quindi la 1.10.0 si pubblica domenica 13/12, dopo le prove in aria di sabato; se le prove portano correzioni si rifà l'installatore prima di pubblicare.
