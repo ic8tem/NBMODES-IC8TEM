@@ -13,6 +13,7 @@ Studio con misure sull'eseguibile 1.10.0 (FT8, FT4, MSK144, FSK441, Q65; vista n
   - A7: ricampionamento 11025 di MSHV fuori dalla GUI.
   - A8: `.rodata` di ICU in sola lettura (−31,6 MB di impegnata).
   - A9-A13: impegnata (d2, DecoderMs, .bss Fortran, motori MSHV non liberati).
+  - A14: storico dei pannelli più corto sui PC fino a 4 GB (`widgets/displaytext.cpp:161`, oggi 5000 righe). Nella corsa di 45 minuti la GUI cresce in modo lineare (+21 MB di RAM vera, +16 MB di impegnata); da misurare per 2-3 ore prima di decidere.
 - **Cambiano una funzione (decide IC8TEM):**
   - B1: motore dei caratteri FreeType (−60% dei campioni attivi della GUI, aspetto un po' diverso).
   - B2: motore MSHV della fase tardiva sui PC a 2 core (0,02 righe nuove a periodo per 1,6 s di CPU su i7).
