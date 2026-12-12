@@ -579,6 +579,7 @@ struct MainWindow::NbmMockup
   bool fitBusy {false};
   bool splitRestored {false};
   QString fitKey;                          // modo/pagina/carattere delle misure in cache
+  int remeasureReal {-1};                  // voce 322: minimo vero della scheda all'ultima misura rifatta (niente giri a vuoto)
   QList<int> sizesLeft;                    // misure del divisore nelle due disposizioni
   QList<int> sizesRight;
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi compattabile e scelta manuale
@@ -2140,6 +2141,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->dxCallEntry->setMinimumWidth (100);
   ui->dxGridEntry->setMinimumWidth (70);
   detach (ui->DX_controls_widget);
+  // IC8TEM-Claude (12/12, voce 322, foto della voce 321 in tedesco a 1150x900 e in italiano a 1024x768): il .ui fissa un
+  // minimo di 154 px, che per Qt vale al posto di quello delle scritte (176 in italiano, di piu' in tedesco). Nella
+  // scheda bassa (DX accanto a frequenza/orologio) il blocco scendeva a 154-160 px: «Nominativo DX» e «Aggiungi»
+  // tagliati. Senza il minimo fisso conta quello vero dei campi e dei pulsanti.
+  ui->DX_controls_widget->setMinimumWidth (0);
   info->addWidget (ui->DX_controls_widget);
   // IC8TEM-Claude (4/12, layout 1.3.13): pezzi del blocco nell'ordine del bozzetto, per la variante bassa
   // della scheda (frequenza/orologio in una colonna, DX nell'altra) e per rimetterli a posto
@@ -4659,7 +4665,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           static char const * const msgs[] {"CQ W1AW FN31", "CQ DX UA0ABC PO02", "CQ NA VE3/DL1ABCD/P", "<PJ4/K1ABC> W9XYZ R-12",
                                             "CQ ZS6ABC KG33", "LU1ABC PY2XYZ/P GG66", "CQ 3D2AG RH91", "<VP2V/W9ABC> OH2BH RR73",
                                             "CQ POTA KH6/KL7ABC/P", "JA1AAA VK3UM QF22"};
-          for (int p = 0; p < 2; ++p)
+          // voce 322 (IC8TEM: «simulare di leggere anche 30-40 decodifiche con carattere courier-new 10»): NBM_BAND_DEMO=N
+          // periodi da 11 righe (di serie 2; con 3 sono 33 righe)
+          int const periods = std::max (2, std::min (9, qEnvironmentVariableIntValue ("NBM_BAND_DEMO")));
+          for (int p = 0; p < periods; ++p)
             {
               ui->decodedTextBrowser->new_period ();
               int const n = int (sizeof msgs / sizeof msgs[0]);
@@ -5107,6 +5116,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             LOG_INFO ("LAYOUTDBG scheda dei comandi larga " << m_nbmMock->qsoCard->width () << " px, finestra " << width ()
                       << " (minimo " << minimumWidth () << "/" << minimumSizeHint ().width () << "), tagliati: "
                       << (cut.isEmpty () ? QStringLiteral ("nessuno") : cut.join (' ')));
+            // voce 322: per il primo tagliato con un nome, la catena dei contenitori fino alla scheda (larghezza e minimo)
+            for (auto const& c : cut)
+              {
+                auto * w = m_nbmMock->qsoCard->findChild<QWidget *> (c.section (QLatin1Char ('('), 0, 0));
+                if (!w) continue;
+                QStringList chain;
+                for (QWidget * a = w; a && a != m_nbmMock->qsoCard->parentWidget (); a = a->parentWidget ())
+                  chain << QStringLiteral ("%1/%2 x=%3 w=%4 min=%5 hint=%6").arg (a->objectName (), QString::fromLatin1 (a->metaObject ()->className ()))
+                               .arg (a->x ()).arg (a->width ()).arg (a->minimumWidth ()).arg (a->minimumSizeHint ().width ());
+                LOG_INFO ("LAYOUTDBG catena di " << c << ": " << chain.join (QStringLiteral (" < ")));
+                break;
+              }
           }
         // IC8TEM-Claude (5/12, colonna destra): larghezza della colonna Stato/Code/Decodifica
         if (auto * bs = dynamic_cast<NbmBodySplitter *> (m_nbmMock->bodySplit.data ()))
@@ -9215,6 +9236,14 @@ void MainWindow::nbmFitMainArrangement ()
   // quando e' bassa la FINESTRA, non solo lo schermo: circa 50 px in piu' per decodifiche e scheda
   bool const lowScreen = screen () && screen ()->availableGeometry ().height () < 800;
   bool const compactBars = lowScreen || height () < 820 || msEligible;   // voce 95: nella MSHV nei modi MS niente collegamenti «Vista ›»
+  // IC8TEM-Claude (12/12, voce 322, IC8TEM: «per le finestre devi simulare di leggere anche 30-40 decodifiche con carattere
+  // courier-new 10 e schermo 1366x768 o 1024x768»; alla domanda su cosa sacrificare: «Banda a tutta altezza»): con la
+  // finestra bassa la classica lasciava ad Attivita' di banda 4-5 righe tagliate a destra (la scheda prende ~450 dei 544
+  // px). In Automatica, nella vista normale, la banda a tutta altezza viene prima della classica anche quando alla scheda
+  // manca altezza (la parte alta scorre, i pulsanti grandi restano visibili), purche' entri in larghezza; se non entra
+  // nemmeno cosi' resta la classica. A 1366x768 con la colonna Stato a parte si leggono ~30 righe.
+  bool const lowAuto = nbm::card::lowWindowBandFirst (mk.arrangement == QLatin1String ("auto"),
+      !mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.wspr && !mk.g19, lowScreen, height ());
   if (mk.bars && mk.bars->property ("nbmCompact").toBool () != compactBars) mk.bars->setCompact (compactBars);
   // ... e margini/spaziature del corpo piu' stretti (circa 20 px)
   // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
@@ -9397,6 +9426,29 @@ void MainWindow::nbmFitMainArrangement ()
   }
   QString const key = keyBase + (mk.msCard.side ? QStringLiteral ("|ms") : QStringLiteral ("|-"));
   int const huge = std::numeric_limits<int>::max () / 4;
+  // IC8TEM-Claude (12/12, voce 322, revisione delle foto della voce 321): le misure valgono per modo/pagina/carattere/vista,
+  // ma la scheda puo' cambiare dopo la misura senza che la chiave cambi: in MSK144 Tx CQ, Rientro CQ, SWL, T/R e le
+  // scritte del DX si accendono dopo il primo giro. Nella MSHV in inglese a 1024x768 la riga dei comandi era 986 px
+  // contro gli 816 misurati (T/R fuori vista); in tedesco a 1150x900 la variante bassa chiedeva circa 20 px piu' dei
+  // 692 misurati (Nachschlagen/Hinzufuegen tagliati). Se il minimo che Qt da' ora alla scheda (in cache, costa poco)
+  // supera quello misurato per la forma in uso, si rimisura una volta; di nuovo solo se quel minimo cambia ancora.
+  bool staleNow = false;
+  if (key == mk.fitKey && !mk.overflow && mk.compact >= 0 && mk.compact < 5 && mk.tall >= 0 && mk.tall < 3)
+    {
+      int const was = mk.needW[mk.compact][mk.tall];
+      int const real = qso->minimumSizeHint ().width ();
+      if (nbm::card::staleMeasure (was, real, mk.remeasureReal))
+        {
+          LOG_INFO ("Disposizione finestra: misure della scheda vecchie (compattazione " << mk.compact << ", variante " << mk.tall
+                    << ": misurata " << was << " px, ora " << real << " px): si rimisura");
+          mk.remeasureReal = real;
+          mk.fitKey.clear ();
+          staleNow = true;
+        }
+    }
+  // voce 322 (revisione): una misura nuova non chiesta dalla rimisura (cambio di modo, pagina, carattere...) riparte da
+  // capo: tornando in MSK144 il minimo torna uguale a quello di prima e la rimisura non scattava piu'
+  if (key != mk.fitKey && !staleNow) mk.remeasureReal = -1;
   if (key != mk.fitKey)
     {
       // misura una volta per modo/pagina/carattere ogni combinazione della scheda: larghezza minima e
@@ -9534,7 +9586,7 @@ void MainWindow::nbmFitMainArrangement ()
   QVector<Cand> allFull = all;
   {
     auto famOk = [&] (int t) {
-        return mk.arrangement == QLatin1String ("band") ? t == 0 : mk.arrangement == QLatin1String ("classic") ? t == 1 : true;
+        return mk.arrangement == QLatin1String ("band") || lowAuto ? t == 0 : mk.arrangement == QLatin1String ("classic") ? t == 1 : true;
       };
     bool const rOk = mk.arrangement != QLatin1String ("classic");
     int const m = mk.compact == 4 ? 24 : 0;
@@ -9563,12 +9615,13 @@ void MainWindow::nbmFitMainArrangement ()
       return nW (i) + margin <= W && nH (i) + margin <= aH (i);
     };
   auto inFamily = [&] (int i) {
-      if (mk.arrangement == QLatin1String ("band")) return all[i].t == 0;
+      if (mk.arrangement == QLatin1String ("band")) return all[i].t == 0;   // voce 322: lowAuto qui no (revisione: avviso «Classica non entra» falso)
       if (mk.arrangement == QLatin1String ("classic")) return all[i].t == 1;
       return true;
     };
   bool const chosenBand = mk.arrangement == QLatin1String ("band");
   bool const chosenAuto = mk.arrangement == QLatin1String ("auto");
+  bool const bandFirst = chosenBand || lowAuto;   // voce 322, vedi lowAuto
   // IC8TEM-Claude (5/12, scelta disposizione): quanto puo' mancare in altezza a una banda a tutta altezza
   // scelta dal menu: Frequenza RX cede da 5 a 3 righe e la parte alta della scheda scorre per qualche
   // decina di px (48). Oltre, la scelta non entra davvero.
@@ -9585,7 +9638,7 @@ void MainWindow::nbmFitMainArrangement ()
   bool const curNarrow = cur >= 0 && all[cur].r == 1;
   bool const autoNarrowOk = classicPanes < 0 || avail (0) >= 2 * classicPanes + (curNarrow ? 0 : 24);
   auto allowed = [&] (int i) {
-      return all[i].r == 0 || chosenBand || (chosenAuto && autoNarrowOk);
+      return all[i].r == 0 || bandFirst || (chosenAuto && autoNarrowOk);
     };
   // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): graduatoria delle combinazioni della
   // famiglia scelta; vince la prima che entra. tol = puo' mancare fino a heightTol px di altezza.
@@ -9600,7 +9653,7 @@ void MainWindow::nbmFitMainArrangement ()
   //  5. classica (Automatica e Classica).
   // Per passare a una voce piu' in alto di quella attuale servono 24 px di margine (anche se l'attuale e' un
   // ripiego che entra: allora tutta la famiglia scelta chiede il margine), mai per scendere.
-  struct Entry {int i; bool tol;};
+  struct Entry {int i; bool tol; bool anyH = false;};
   QVector<Entry> order;
   auto collect = [&] (int t, int r) {
       QVector<int> v;
@@ -9615,8 +9668,17 @@ void MainWindow::nbmFitMainArrangement ()
       for (int i : v) order.push_back ({i, false});
       std::stable_sort (v.begin (), v.end (), lowerFirst);
       for (int i : v)
-        if (chosenBand || i == cur) order.push_back ({i, true});
-      if (chosenBand || autoNarrowOk)
+        if (bandFirst || i == cur) order.push_back ({i, true});
+      // voce 322: finestra bassa in Automatica: la banda a tutta altezza anche se alla scheda manca piu' altezza
+      // (la parte alta scorre; Abilita TX, Monitor... restano sempre visibili), prima della classica. Prima le righe
+      // intere (anche prima della banda stretta, revisione), e dentro la scheda piu' stretta: tutta la larghezza che
+      // avanza va ad Attivita' di banda (foto 1366x768: con la scheda bassa, piu' larga, la banda restava a ~270 px)
+      auto narrowestFirst = [&] (QVector<int> w) {
+          std::stable_sort (w.begin (), w.end (), [&] (int a, int b) {return nW (a) != nW (b) ? nW (a) < nW (b) : nH (a) < nH (b);});
+          for (int i : w) order.push_back ({i, true, true});
+        };
+      if (lowAuto) narrowestFirst (v);
+      if (bandFirst || autoNarrowOk)
         {
           auto n = collect (0, 1);
           // voce 320: la 4 (volumi sotto Tx1-Tx6, scheda piu' alta) dopo tutte le altre, non prima della 3
@@ -9627,7 +9689,8 @@ void MainWindow::nbmFitMainArrangement ()
           for (int i : n) order.push_back ({i, false});
           std::stable_sort (n.begin (), n.end (), lowerFirst);
           for (int i : n)
-            if (chosenBand || i == cur) order.push_back ({i, true});
+            if (bandFirst || i == cur) order.push_back ({i, true});
+          if (lowAuto) narrowestFirst (n);   // voce 322: banda stretta (31 righe tagliate) meglio della classica (4-5 righe)
         }
     }
   if (!chosenBand)
@@ -9643,6 +9706,7 @@ void MainWindow::nbmFitMainArrangement ()
       for (int i : v) order.push_back ({i, false});
     }
   auto okE = [&] (Entry const& e, int m) {
+      if (e.anyH) return nW (e.i) + m <= W;   // voce 322: finestra bassa, vedi lowAuto
       return nW (e.i) + m <= W && nH (e.i) + m <= aH (e.i) + (e.tol ? heightTol : 0);
     };
   int curRank = -1;   // voci prima di questa: 24 px di margine
@@ -9653,8 +9717,10 @@ void MainWindow::nbmFitMainArrangement ()
       if (curRank < 0 && curFits) curRank = order.size ();
     }
   int pick = -1, pickRank = order.size ();
+  // voce 322: per la banda a tutta altezza della finestra bassa bastano 8 px di margine: all'avvio la finestra cresce
+  // passando per larghezze piu' piccole, e con 24 px restava la banda stretta anche quando le righe intere entravano
   for (int k = 0; k < order.size () && pick < 0; ++k)
-    if (okE (order[k], k < curRank ? 24 : 0)) {pick = order[k].i; pickRank = k;}
+    if (okE (order[k], k < curRank ? (order[k].anyH ? 8 : 24) : 0)) {pick = order[k].i; pickRank = k;}
   // scelta manuale che non entra: la disposizione piu' vicina che entra (dalla lista, nell'ordine)
   for (int i = 0; i < all.size () && pick < 0; ++i)
     if (allowed (i) && fits (i)) pick = i;

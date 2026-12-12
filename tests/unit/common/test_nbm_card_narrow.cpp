@@ -473,6 +473,66 @@ private Q_SLOTS:
     QCOMPARE (c.minWidth (), wide);
   }
 
+  // voce 322: misure vecchie e banda a tutta altezza con la finestra bassa
+  void staleMeasureAndLowWindow ()
+  {
+    QVERIFY (nbm::card::staleMeasure (816, 986, -1));    // MSHV in MSK144: riga dei comandi cresciuta dopo la misura
+    QVERIFY (!nbm::card::staleMeasure (816, 986, 986));  // gia' rimisurata con lo stesso minimo: niente giri a vuoto
+    QVERIFY (nbm::card::staleMeasure (816, 990, 986));   // il minimo e' cambiato ancora
+    QVERIFY (!nbm::card::staleMeasure (858, 860, -1));   // 4 px di tolleranza
+    QVERIFY (!nbm::card::staleMeasure (858, 700, -1));   // piu' stretta: le misure bastano
+    QVERIFY (!nbm::card::staleMeasure (0, 900, -1));     // mai misurata
+    QVERIFY (nbm::card::lowWindowBandFirst (true, true, false, 768));
+    QVERIFY (nbm::card::lowWindowBandFirst (true, true, true, 900));    // schermo basso
+    QVERIFY (!nbm::card::lowWindowBandFirst (true, true, false, 1000));  // finestra alta: come prima
+    QVERIFY (!nbm::card::lowWindowBandFirst (false, true, false, 768)); // scelta dal menu: resta quella
+    QVERIFY (!nbm::card::lowWindowBandFirst (true, false, false, 768)); // MSHV, compatta, JTDX, WSPR: come prima
+  }
+
+  // voce 322: un minimo fisso piu' piccolo di quello delle scritte (DX_controls_widget, 154 px nel .ui) fa schiacciare i
+  // pulsanti quando la colonna si stringe; senza il minimo fisso conta quello vero e nulla si taglia
+  void fixedMinimumSqueezesButtons ()
+  {
+    QWidget w;
+    auto * row = new QHBoxLayout {&w};
+    row->setContentsMargins (0, 0, 0, 0);
+    auto * dx = new QWidget {&w};
+    auto * g = new QGridLayout {dx};
+    g->setContentsMargins (0, 0, 0, 0);
+    auto * call = new QPushButton {QStringLiteral ("DX-Rufzeichen"), dx};
+    call->setObjectName (QStringLiteral ("DX_Call_Button"));
+    call->setMinimumWidth (0);
+    g->addWidget (call, 0, 0);
+    auto * look = new QPushButton {QStringLiteral ("Nachschlagen"), dx};
+    auto * add = new QPushButton {QStringLiteral ("Hinzufügen"), dx};
+    add->setObjectName (QStringLiteral ("addButton"));
+    for (auto * b : {look, add})
+      {
+        b->ensurePolished ();
+        b->setMinimumWidth (b->minimumSizeHint ().width ());
+        b->setSizePolicy (QSizePolicy::Ignored, b->sizePolicy ().verticalPolicy ());
+      }
+    g->addWidget (look, 1, 0);
+    g->addWidget (add, 1, 1);
+    row->addWidget (dx);
+    row->addWidget (new QLineEdit {&w}, 1);
+    int const real = dx->minimumSizeHint ().width ();
+    dx->setMinimumWidth (real / 2);   // come i 154 px del .ui
+    w.show ();
+    w.layout ()->activate ();
+    w.resize (dx->minimumWidth () + 60, 200);
+    QApplication::processEvents ();
+    auto const cut = nbm::card::clipped (&w);
+    QVERIFY2 (!cut.isEmpty (), "con il minimo fisso qualcosa deve risultare tagliato");
+    dx->setMinimumWidth (0);   // la correzione
+    w.layout ()->invalidate ();
+    w.layout ()->activate ();
+    w.resize (w.minimumSizeHint ().width (), 200);
+    QApplication::processEvents ();
+    auto const after = nbm::card::clipped (&w);
+    QVERIFY2 (after.isEmpty (), qPrintable (after.join (' ')));
+  }
+
   void roundTripKeepsOrder ()
   {
     Card c {italian};

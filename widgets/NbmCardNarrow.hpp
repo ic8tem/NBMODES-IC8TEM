@@ -189,6 +189,22 @@ namespace nbm
       return true;
     }
 
+    // IC8TEM-Claude (12/12, voce 322): le misure della scheda in cache (per modo/pagina/carattere/vista) sono vecchie se
+    // il minimo che Qt da' ora alla scheda supera di piu' di 4 px quello misurato per la forma in uso; si rimisura una
+    // volta, e di nuovo solo se quel minimo cambia ancora (lastReal), cosi' non si gira a vuoto ogni 2 s.
+    inline bool staleMeasure (int measured, int real, int lastReal)
+    {
+      return measured > 0 && real > measured + 4 && real != lastReal;
+    }
+
+    // IC8TEM-Claude (12/12, voce 322, IC8TEM: «Banda a tutta altezza» per gli schermi bassi): in Automatica, nella vista
+    // normale, con lo schermo basso (< 800 px utili) o la finestra sotto 820 px, Attivita' di banda a tutta altezza viene
+    // prima della classica. Stessa soglia delle fasce Modo/Banda compatte.
+    inline bool lowWindowBandFirst (bool autoArrangement, bool normalView, bool lowScreen, int windowHeight)
+    {
+      return autoArrangement && normalView && (lowScreen || windowHeight < 820);
+    }
+
     // Testi e pulsanti visibili dentro root che sono piu' stretti del loro minimo (scritta tagliata, Qt li ha
     // schiacciati) o che escono dalla parte visibile di un riquadro che scorre (pulsante fuori vista). Per il
     // registro (LAYOUTDBG) e per la prova: alla larghezza minima della finestra deve restare vuoto.
