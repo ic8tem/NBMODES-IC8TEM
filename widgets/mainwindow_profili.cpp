@@ -166,6 +166,7 @@ void MainWindow::nbmProfFollowSettings ()
   list[a].call = m_config.my_callsign ().trimmed ().toUpper ();
   list[a].grid = m_config.my_fixed_grid ().trimmed ();
   saveAll (m_settings, list, a);
+  nbmProfSwapGuards ();   // nominativo cambiato dalle Impostazioni: le guardie seguono
   nbmProfRebuild ();
 }
 
