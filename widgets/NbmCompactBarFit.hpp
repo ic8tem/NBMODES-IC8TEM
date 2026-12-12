@@ -134,6 +134,9 @@ namespace nbm
       // livello e' «● NN dB», nella compatta la barretta): non conta nella riga e, se aveva ceduto, perde il segno senza
       // essere rimostrato (lo mostra o nasconde chi aggiorna la fascia). Vuoto = tutti i pezzi ci sono sempre
       std::function<bool (QWidget const *)> inView;
+      // IC8TEM-Claude (12/12, voce 390 B1): pixel tolti da chi accorcia un pezzo fuori dal Fitter (nome dell'istanza, solo
+      // all'ultimo scalino): si contano come se ci fossero, cosi' gli scalini non tornano indietro per il posto liberato
+      std::function<int ()> shortened;
     };
 
     class Fitter final : public QObject
@@ -142,7 +145,8 @@ namespace nbm
       Fitter (QWidget * bar, QHBoxLayout * layout, Parts parts)
         : QObject {bar}, bar_ {bar}, layout_ {layout}, grid_ {parts.grid}, full_ {parts.gridFull}, short_ {parts.gridShort},
           cat_ {parts.cat}, wp_ {parts.wp}, wpProp_ {parts.wpHiddenProperty}, bigPt_ {parts.bigPt}, smallPt_ {parts.smallPt}, setSmall_ {std::move (parts.setSmall)},
-          allow_ {std::move (parts.allow)}, changed_ {std::move (parts.changed)}, inView_ {std::move (parts.inView)}
+          allow_ {std::move (parts.allow)}, changed_ {std::move (parts.changed)}, inView_ {std::move (parts.inView)},
+          shortened_ {std::move (parts.shortened)}
       {
         for (auto * l : parts.level) level_ << QPointer<QWidget> {l};
         for (auto * d : parts.digits) digits_ << QPointer<QLabel> {d};
@@ -173,6 +177,7 @@ namespace nbm
           if (auto * it = layout_->itemAt (i)) if (!it->isEmpty ()) ++nonEmpty;
         Widths w;
         w.full = layout_->sizeHint ().width ();
+        if (shortened_) w.full += std::max (0, shortened_ ());
         // i pezzi fatti cedere da noi tornano nel conto, come se fossero visibili (solo quelli della vista di adesso)
         auto here = [this] (QWidget * x) {return x && (!inView_ || inView_ (x));};
         auto hiddenByUs = [&here] (QWidget * x) {return here (x) && x->isHidden () && yielded (x);};
@@ -291,6 +296,7 @@ namespace nbm
       std::function<bool ()> allow_;
       std::function<void ()> changed_;
       std::function<bool (QWidget const *)> inView_;
+      std::function<int ()> shortened_;
       int wide_ {10}, narrow_ {4};
       bool small_ {false};
       Plan last_;

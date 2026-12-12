@@ -2016,6 +2016,7 @@ private:
   void nbmSyncViewActions ();
   void nbmFillCompactCombos (bool force);
   void nbmRefreshCompactBar ();
+  void nbmFitCompactDigits ();   // IC8TEM-Claude (12/12, voce 390 B1): cifre della fascia mai schiacciate, nome dell'istanza accorciato
   // IC8TEM-Claude (8/12, voce 60, G19): colonna destra, scheda Multi Answer, fascia in basso e colore dell'istanza
   void nbmApplyCompactSide (bool on);
   void nbmRefreshCompactMa ();
