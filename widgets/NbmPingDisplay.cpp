@@ -539,11 +539,12 @@ namespace nbm
       sl->setValue (int (curveLevelDb_));
       auto * val = new QLabel {levelW_};
       val->setMinimumWidth (54);
-      auto show = [val] (int db) {val->setText (QString {"%1%2 dB"}.arg (db > 0 ? "+" : "").arg (db));};
-      show (sl->value ());
-      connect (sl, &QSlider::valueChanged, this, [this, show] (int db) {
+      levelLabel_ = ll;
+      levelSlider_ = sl;
+      levelVal_ = val;
+      connect (sl, &QSlider::valueChanged, this, [this] (int db) {
           curveLevelDb_ = db;
-          show (db);
+          showLevel (db);
           QSettings {}.setValue ("NBM/PingDisplay/CurveLevelDb", db);
           if (full_) full_->update ();
           if (prev_) prev_->update ();
@@ -551,6 +552,8 @@ namespace nbm
       auto * zero = new QPushButton {QStringLiteral ("0 dB"), levelW_};
       zero->setToolTip (tr ("Back to 0 dB"));
       connect (zero, &QPushButton::clicked, sl, [sl] {sl->setValue (0);});
+      levelZero_ = zero;
+      showLevel (sl->value ());
       lv->addWidget (sl);
       lv->addWidget (val);
       lv->addWidget (zero);
@@ -1355,7 +1358,7 @@ namespace nbm
         headL->removeWidget (zap_);
         headL->removeWidget (nb_);
         int at = controlsL_->count () - 1;   // prima del riempitivo finale
-        controlsL_->insertWidget (at++, levelW_);
+        controlsL_->insertWidget (at++, levelW_, 1);
         controlsL_->insertWidget (at++, zap_);
         controlsL_->insertWidget (at, nb_);
       }
@@ -1370,8 +1373,82 @@ namespace nbm
         headL->insertWidget (at, zap_);
       }
     for (auto * w : {levelW_, static_cast<QWidget *> (zap_), static_cast<QWidget *> (nb_)}) w->show ();
+    setLevelCompact (on);
     if (on && periodBtn_->isChecked ()) periodBtn_->setChecked (false);   // D1/D2 al posto di «Periodo precedente»
     applyPanels ();
+  }
+
+  // IC8TEM-Claude (12/12, sessione generale, foto della vista MSHV a 1024x768 in tedesco e in inglese: «Pegel» col cursore
+  // minuscolo e la casella con la sola «d», «White lin» tagliato e «) dB»): nella riga sotto il display (Velocita',
+  // Inizio, Banda, Salva 1/2, livello, ZAP, NB2) il gruppo del livello chiedeva circa 470 px (etichetta, cursore fisso di
+  // 260, valore di 54 e pulsante) e la riga intera circa 1200: a 1024 Qt lo schiacciava sotto il suo minimo. Nella riga:
+  // etichetta su due righe, cursore che si allarga da 50 a 260 px con lo spazio che avanza, il valore scritto sul
+  // pulsante (che come prima torna a 0 dB al clic). Fuori dalla riga (display in finestra a se') tutto come prima.
+  void PingDisplay::setLevelCompact (bool on)
+  {
+    if (!levelLabel_ || !levelSlider_ || !levelVal_ || !levelZero_) return;
+    // etichetta su due righe esatte, spezzata allo spazio piu' vicino a meta' (con l'a capo automatico di Qt si stringeva
+    // fino alla parola piu' lunga: «Pegel / der / weissen / Linie» su quattro righe e la riga alta 60 px)
+    QString const text = tr ("White line level");
+    QString shown = text.toHtmlEscaped ();
+    if (on)
+      {
+        int best = -1;
+        for (int i = 0; i < text.size (); ++i)
+          if (text[i] == QLatin1Char (' ') && (best < 0 || qAbs (i - text.size () / 2) < qAbs (best - text.size () / 2))) best = i;
+        if (best > 0) shown = text.left (best).toHtmlEscaped () + QStringLiteral ("<br>") + text.mid (best + 1).toHtmlEscaped ();
+      }
+    levelLabel_->setText (QStringLiteral ("<b>%1</b>").arg (shown));
+    // lo spazio che avanza nella riga va al cursore (fino a 260 px), non ai riempitivi in coda
+    if (auto * lv = qobject_cast<QHBoxLayout *> (levelW_->layout ()))
+      {
+        int const at = lv->indexOf (levelSlider_);
+        if (at >= 0) lv->setStretch (at, on ? 1 : 0);
+        if (lv->count () > 0 && lv->itemAt (lv->count () - 1)->spacerItem ()) lv->setStretch (lv->count () - 1, on ? 0 : 1);
+      }
+    if (on)
+      {
+        levelSlider_->setMinimumWidth (50);
+        levelSlider_->setMaximumWidth (260);
+        levelSlider_->setSizePolicy (QSizePolicy::Expanding, levelSlider_->sizePolicy ().verticalPolicy ());
+      }
+    else
+      {
+        levelSlider_->setSizePolicy (QSizePolicy::Preferred, levelSlider_->sizePolicy ().verticalPolicy ());
+        levelSlider_->setFixedWidth (260);
+      }
+    levelCompact_ = on;
+    levelVal_->setVisible (!on);
+    // il pulsante tiene la larghezza di «+20 dB»: muovendo il cursore la riga non salta
+    levelZero_->setMinimumWidth (0);
+    if (on)
+      {
+        levelZero_->setText (QStringLiteral ("+20 dB"));
+        levelZero_->setMinimumWidth (levelZero_->sizeHint ().width ());
+      }
+    // il gruppo non va oltre la sua misura col cursore a 260 px: a 1366 lo spazio in piu' finiva fra «0 dB» e ZAP
+    // (resta in coda alla riga); 20 px di margine per un carattere un po' piu' largo
+    levelW_->setMaximumWidth (QWIDGETSIZE_MAX);
+    if (on)
+      if (auto * lv = levelW_->layout ())
+        {
+          int w = lv->contentsMargins ().left () + lv->contentsMargins ().right () + 260 + 20, n = 0;
+          for (QWidget * x : {static_cast<QWidget *> (levelLabel_), static_cast<QWidget *> (levelZero_)})
+            {
+              w += x->sizeHint ().width ();
+              ++n;
+            }
+          levelW_->setMaximumWidth (w + n * std::max (0, lv->spacing ()));
+        }
+    showLevel (levelSlider_->value ());
+  }
+
+  void PingDisplay::showLevel (int db)
+  {
+    QString const t = QString {"%1%2 dB"}.arg (db > 0 ? "+" : "").arg (db);
+    if (levelVal_) levelVal_->setText (t);
+    // nella riga sotto il display il pulsante mostra il livello (il clic torna a 0 dB come prima)
+    if (levelZero_) levelZero_->setText (levelCompact_ ? t : QStringLiteral ("0 dB"));
   }
 
   // voce 67: 2D = periodo corrente e precedente uno sotto l'altro; 1D = un display solo, alto il doppio, D1 corrente o
