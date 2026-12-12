@@ -6,6 +6,7 @@
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmLiveTropo.hpp"
 #include <QMainWindow>
+#include <QCoreApplication>   // voce 396: blocco TX per ROS tenuto nell'applicazione
 #include <QByteArray>
 #include <QString>
 #include <QStringList>
@@ -2039,9 +2040,15 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing2;             // display MS del secondo canale              // decoder del secondo canale SDR (doppio ascolto)
   QVector<short> m_nbmCh2Buf;
   qint64 m_nbmCh2Period {-1};
+  qint64 m_nbmCh2TxSamples {0};                      // voce 396: campioni del periodo arrivati mentre trasmettevamo
+  bool m_nbmSdrCh2Line {false};                      // voce 396: riga dell'SDR del doppio ascolto (non della radio)
+  // voce 396: TX fermata per ROS, i Reply UDP non la riaccendono finche' l'operatore non preme Abilita TX. Sta
+  // nell'applicazione, non nella finestra: un SwitchConfiguration via UDP ricrea MainWindow e non deve toglierlo
+  bool nbmSwrTxBlocked () const {return QCoreApplication::instance ()->property ("nbmSwrTxBlocked").toBool ();}
+  void nbmSetSwrTxBlocked (bool on) {QCoreApplication::instance ()->setProperty ("nbmSwrTxBlocked", on);}
   void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);
-  void nbmNoteRadioDecode (QString const& message);  // popup 7: decodifiche della radio del periodo
-  QHash<QString, qint64> m_nbmRadioMsgs;             // messaggio -> ms dell'ultima decodifica dalla radio
+  void nbmNoteRadioDecode (QString const& utc, QString const& message);  // popup 7: decodifiche della radio del periodo
+  QHash<QString, QPair<qint64, int>> m_nbmRadioMsgs;  // chiave -> (ms, secondi del giorno del periodo) dalla radio (voce 396)
   int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
   int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
   void nbmGenMsTxWave (char const * message, char * msgsent);

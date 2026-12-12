@@ -43,6 +43,9 @@ public:
   QString string() const { return string_; };
   QString clean_string() const { return clean_string_; };
   QString message() const { return message_; };
+  // IC8TEM-Claude (12/12, voce 396): il messaggio con le parentesi dei nominativi in hash («<...> US2YW KN28»), per il
+  // confronto S+R del doppio ascolto (message () le toglie)
+  QString message0() const { return message0_; }
   QStringList messageWords () const;
   int indexOf(QString s) const { return string_.indexOf(s); };
   int indexOf(QString s, int i) const { return string_.indexOf(s,i); };

@@ -1453,3 +1453,10 @@ target_include_directories (test_nbm_txlog_index PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_txlog_index Qt5::Test)
 add_test (NAME test_nbm_txlog_index COMMAND test_nbm_txlog_index)
 set_tests_properties (test_nbm_txlog_index PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (12/12, voce 396): doppio ascolto (S+R, nostra TX) e righe «TX playout evidence» della sola sessione
+add_executable (test_nbm_dual_listen test_nbm_dual_listen.cpp)
+target_include_directories (test_nbm_dual_listen PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_dual_listen Qt5::Test)
+add_test (NAME test_nbm_dual_listen COMMAND test_nbm_dual_listen)
+set_tests_properties (test_nbm_dual_listen PROPERTIES TIMEOUT 30)

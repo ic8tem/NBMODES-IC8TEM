@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
@@ -4181,6 +4182,15 @@ void MainWindow::nbmDualFlush ()
 
 void MainWindow::nbmFastDecodeLine (QString message, char source)
 {
+  // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
+  // in fastSink (MSK144): la riga del secondo canale ereditava quelli dell'ultima riga della radio (nascosta = anche la
+  // riga «S» nuova spariva, e cambiava l'invio UDP). Ora parte pulita e decidono i filtri qui sotto.
+  if (m_nbmSecondChannelLine)
+    {
+      filtered = false;
+      ignored = false;
+      m_muted = false;
+    }
   // IC8TEM-Claude (9/12, voce 97): righe MSK144/FSK441 di un periodo escluso dalla ricezione (RX solo 1o/2o, TX spento):
   // non arrivano ad Attivita' di banda, auto-sequenza, ALL.TXT, PSK Reporter. Restano quelle aperte dal clic
   // dell'operatore sul display MS. Il secondo canale SDR (altra radio) non c'entra.
@@ -4247,7 +4257,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // sempre, qualunque sia la scelta dei decoder
   nbm::decodeSourceMark () = (m_nbmMsk144Dual || m_mode == "MSK144") ? source : 0;
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
-  if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
+  // popup 7 (voce 396): righe della radio, anche della fase tardiva; non quelle dell'SDR del doppio ascolto
+  if (!m_nbmSdrCh2Line) nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
   nbm::n5LineMode () = m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel;   // N5 (voce 24): modo vero della riga
 
@@ -9154,6 +9165,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
       && decodedtext0.isStandardMessage () && parseDecodedMessage (decodedtext0.message ()).cq;
     if (!decodeContext.diskData) m_decodedGridHistory.observe(decodedtext0);
     Q_EMIT decodedMessageProcessed (decodedtext.message ().simplified ());
+    // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): il doppio ascolto confronta le righe dell'SDR con quelle
+    // della radio PRIMA dei filtri: le righe nascoste (gia' lavorati, continenti, Filtri) prima non si annotavano e
+    // la copia dell'SDR risultava «solo S» (362 su 368 il 12/12). Con le parentesi dei nominativi in hash e il periodo.
+    nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
 
     if (m_mode=="Q65" && m_specOp==SpecOp::Q65_PILEUP) {
       auto const fields = parseDecodedMessage (decodedtext.message ());
@@ -11179,7 +11194,7 @@ void MainWindow::beginTxEvidenceGeneration (qint64 committedEndSample, bool targ
     LOG_INFO (QString ("TX playout evidence begin session=%1 generation=%2 mode=%3 tuning=%4\n%5")
               .arg (sessionId.value ()).arg (generation.value ()).arg (mode)
               .arg (tuning)
-              .arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+              .arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), sessionId.value ())));   // voce 396
   });
 }
 
@@ -11203,7 +11218,7 @@ void MainWindow::recordTxSourceCommit (TxEvidence::TxStartSnapshot const& snapsh
     }
   LOG_INFO (QString ("TX playout evidence source commit session=%1 generation=%2\n%3")
             .arg (snapshot.session_id.value ()).arg (snapshot.generation.value ())
-            .arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+            .arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), snapshot.session_id.value ())));   // voce 396
 }
 
 void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& snapshot)
@@ -11292,7 +11307,7 @@ void MainWindow::stopTxEvidence (int tailMs)
   QTimer::singleShot (tailMs + 1, this, [this, sessionId, generation] {
     LOG_INFO (QString ("TX playout evidence stop session=%1 generation=%2\n%3")
               .arg (sessionId.value ()).arg (generation.value ())
-              .arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+              .arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), sessionId.value ())));   // voce 396
   });
   m_txEvidenceSession = TxEvidence::TxSessionId::invalid ();
 }
@@ -15079,6 +15094,13 @@ bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fr
   LOG_WARN ("TX fermata per ROS " << s.swr () / 100. << " oltre il limite " << limit / 100.
             << (holdMs > 0 ? " per " + std::to_string (holdMs / 1000) + " s di fila" : std::string {" (due letture di fila)"}));
   requestTxStop (TxEvidence::TxStopReason::Error);
+  nbmCallArmHalt ();   // voce 396: l'Aggancio armato non riaccende la TX quando il DX ricompare
+  // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI del 5-6/12): dopo lo stop per ROS un programma esterno
+  // (Reply UDP con «QuickCall») riaccendeva la TX al periodo dopo, fino a 14 TX di fila in ROS 3,2. Ora la TX resta
+  // spenta per i comandi automatici (Reply UDP, Aggancio, Wait…: canEnableAutoTx) finche' l'operatore non riaccende Abilita TX a mano (setAutoTxEnabled, origine Local)
+  if (!nbmSwrTxBlocked ())
+    LOG_WARN ("TX: bloccata per ROS alta, i comandi UDP non la riaccendono finche' l'operatore non preme Abilita TX");
+  nbmSetSwrTxBlocked (true);
   return true;
 }
 
@@ -15988,6 +16010,14 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
                             , bool low_confidence, quint8 modifiers)
 {
   QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, false};
+  // IC8TEM-Claude (12/12, voce 396): dopo uno stop per ROS alta un programma esterno non riaccende la TX. La selezione
+  // del nominativo passa, la TX la rifiuta canEnableAutoTx (origine Automatic)
+  if (nbmSwrTxBlocked ())
+    {
+      LOG_WARN ("UDP Reply: TX bloccata per ROS alta, resta spenta finche' l'operatore non preme Abilita TX (messaggio \""
+                << message_text.trimmed () << "\")");
+      showStatusMessage (tr ("UDP reply refused: TX stopped for high SWR, press Enable Tx to resume"));
+    }
   auto const& time_string = time.toString ("~" == mode || "&" == mode || "+" == mode
                                            || (m_TRperiod < 60. && ("`" == mode || ":" == mode))
                                            ? "hhmmss" : "hhmm");
@@ -20489,7 +20519,6 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   // anche in MSK144/FSK441/...; le righe per me e quelle del DX in corso passano sempre (nbmFilterAccepts) e «solo
   // nuovi» resta spento nei modi MS, come «nascondi gia' lavorati».
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
-  nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};

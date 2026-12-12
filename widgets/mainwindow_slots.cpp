@@ -133,6 +133,9 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Abilita TX non si accende da nessuna origine
   // (pulsante, tasti, UDP, Multi Answer, Caccia, Ricercati)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
+  // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
+  // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
+  if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
   if (origin == TxControlOrigin::Automatic
       && (m_pendingRigTune || rigTuneTimer.isActive () || m_config.radio_mode_yielded ())) return false;
   if (m_mode != "WSPR" && m_mode != "FST4W"
@@ -172,6 +175,12 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
   if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = m_nbmMaHalt = false;
+  // IC8TEM-Claude (12/12, voce 396): solo l'operatore toglie il blocco dei comandi UDP dopo lo stop per ROS
+  if (checked && ok && origin == TxControlOrigin::Local && nbmSwrTxBlocked ())
+    {
+      nbmSetSwrTxBlocked (false);
+      LOG_INFO ("TX: blocco per ROS tolto dall'operatore (Abilita TX)");
+    }
   // IC8TEM-Claude (4/12, log 12:31/12:47/13:00: la MA si fermava ogni volta nel periodo dopo un RR73): per la MA
   // e' un Halt solo lo stop dell'operatore (Abilita TX tolta, Halt/Stop), il watchdog o un errore; uno
   // spegnimento automatico (fine QSO, Wait, ...) non la ferma: la TX la riaccende lei al passo dopo

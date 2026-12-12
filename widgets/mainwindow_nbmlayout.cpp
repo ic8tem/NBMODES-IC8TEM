@@ -182,6 +182,7 @@
 #include "NbmMshvEngine.hpp"
 #include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
+#include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
 #include <QFormLayout>
@@ -15204,7 +15205,10 @@ void MainWindow::nbmApplySdrConfig (bool restart)
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
-  LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
+  // IC8TEM-Claude (12/12, voce 396, registro di IW2DNI): col doppio ascolto (SameFreq) «enabled» e' forzato a false e
+  // il registro diceva «configurazione spenta» col secondo canale acceso
+  LOG_INFO ("SDR: configurazione " << (c["ch2FollowDial"].toBool () ? "doppio ascolto (ricezione dalla radio, secondo canale dall'I/Q alla stessa frequenza)"
+                                       : c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
@@ -15243,7 +15247,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   bool const wideOn = !c.value ("wideDials").toList ().isEmpty ();
   if (nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
     {
-      if (c["enabled"].toBool ())
+      if (c["enabled"].toBool () || c["ch2FollowDial"].toBool ())   // voce 396: anche col doppio ascolto
         LOG_INFO ("SDR: audio di ricezione dal TCI, l'SDR serve solo per " << (wideOn ? "la banda larga" : "il secondo canale"));
       QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
     }
@@ -15486,7 +15490,8 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
   QString const mode = same ? m_mode : m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
   double const trs = same ? m_TRperiod : (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
   qint64 const per = qint64 (trs * 1000);
-  qint64 const idx = utcMs / per;
+  // voce 396: periodi sull'orologio corretto (come TX e decoder della radio), non su quello del PC
+  qint64 const idx = nbm::clockfix::fromPc (utcMs) / per;
   if (m_nbmCh2Period >= 0 && idx != m_nbmCh2Period && m_nbmCh2Buf.size () >= 12000)
     {
       if (!m_nbmMshv2)
@@ -15499,9 +15504,19 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
               bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
               if (same)
                 {
-                  // popup 7: gia' decodificata dalla radio = S+R (resta la riga della radio), altrimenti riga "S"
-                  qint64 const seen = m_nbmRadioMsgs.value (msg.trimmed (), 0);
-                  if (seen && QDateTime::currentMSecsSinceEpoch () - seen < 2 * 60000)
+                  // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): la nostra TX sentita dallo stesso ricevitore
+                  // (+40 dB alla nostra frequenza) non e' una decodifica «solo S»: non si conta e non si mostra
+                  if (nbm::dual::fromMe (msg, m_config.my_callsign ()))
+                    {
+                      LOG_INFO ("Doppio ascolto: scartata la nostra trasmissione sentita dall'SDR: " << msg.trimmed ());
+                      return;
+                    }
+                  // popup 7: gia' decodificata dalla radio = S+R (resta la riga della radio), altrimenti riga "S".
+                  // Voce 396: chiave con «<>» al posto dei nominativi in hash (prima 0 S+R con le parentesi)
+                  // e lo stesso periodo (o quello accanto), non piu' 2 minuti
+                  auto const it = m_nbmRadioMsgs.constFind (nbm::dual::key (msg));
+                  if (it != m_nbmRadioMsgs.constEnd ()
+                      && nbm::dual::samePeriod (it->second, nbm::dual::secondsOfDay (utc), int (m_TRperiod)))
                     {
                       ++m_nbmSrBoth;
                       LOG_INFO ("Doppio ascolto SDR + radio: S+R " << msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
@@ -15515,6 +15530,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
               m_nbmFastFreqOverride = same ? Frequency (0)
                 : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
               m_nbmSecondChannelLine = true;
+              m_nbmSdrCh2Line = true;   // voce 396: non e' una riga della radio
               if (m_nbmPing2)
                 {
                   nbm::PingDecode d;
@@ -15528,23 +15544,36 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
               LOG_INFO ("Doppio ascolto, " << m_nbmFastModeLabel << " " << m_nbmFastFreqOverride << " Hz: " << line);
               nbmFastDecodeLine (line);
               m_nbmSecondChannelLine = false;
+              m_nbmSdrCh2Line = false;
               m_nbmFastFreqOverride = 0;
               m_nbmFastModeLabel.clear ();
             });
         }
       if (m_nbmMshv2->mode () != mode.toUpper ()) m_nbmMshv2->setMode (mode);
       auto const utc = QDateTime::fromMSecsSinceEpoch (m_nbmCh2Period * per, Qt::UTC).toString ("hhmmss");
+      if (nbm::dual::skipPeriod (same, m_nbmCh2TxSamples, qint64 (trs * 12000)))
+        {
+          // IC8TEM-Claude (12/12, voce 396): periodo trasmesso, lo stesso ricevitore sente solo la nostra TX
+          LOG_INFO ("Doppio ascolto: periodo " << utc << " saltato (abbiamo trasmesso), " << m_nbmCh2Buf.size () << " campioni scartati");
+          m_nbmCh2Buf.clear ();
+        }
+      else
+        {
       LOG_INFO ("Doppio ascolto: periodo " << utc << ", " << m_nbmCh2Buf.size () << " campioni a 12 kHz al decoder " << mode);
       // 6/12: filtro a priori dai 50 MHz in su con la frequenza del secondo canale (come le sue righe in nbmFastDecodeLine)
       m_nbmMshv2->setApDialHz (m_settings->value ("NBM/Sdr/SameFreq", false).toBool () ? qint64 (m_operatingFrequency.rx ())
                                : qint64 (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ()));
       m_nbmMshv2->decodePeriod (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), utc);
       m_nbmCh2Buf.clear ();
+        }
     }
   else if (idx != m_nbmCh2Period)
     m_nbmCh2Buf.clear ();
+  if (idx != m_nbmCh2Period) m_nbmCh2TxSamples = 0;   // voce 396: periodo nuovo
   m_nbmCh2Period = idx;
   m_nbmCh2Buf += x;
+  // voce 396: campioni arrivati mentre trasmettevamo; il periodo si salta solo se sono piu' di meta' (skipPeriod)
+  if (m_transmitting || m_tune) m_nbmCh2TxSamples += x.size ();
   int const cap = int (trs * 12000);
   if (m_nbmCh2Buf.size () > cap) m_nbmCh2Buf.remove (0, m_nbmCh2Buf.size () - cap);
   // secondo display MS (ven 4/12: "due display MS"), con i ping cliccabili del secondo canale
@@ -15585,15 +15614,16 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
 }
 
 // G4 popup 7: decodifiche della radio annotate per riconoscere le S+R del secondo canale
-void MainWindow::nbmNoteRadioDecode (QString const& message)
+void MainWindow::nbmNoteRadioDecode (QString const& utc, QString const& message)
 {
   if (!m_settings->value ("NBM/Sdr/SameFreq", false).toBool ()) return;
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  m_nbmRadioMsgs[message.trimmed ()] = now;
+  // voce 396: stessa chiave del secondo canale, col periodo della riga
+  m_nbmRadioMsgs[nbm::dual::key (message)] = qMakePair (now, nbm::dual::secondsOfDay (utc));
   if (m_nbmRadioMsgs.size () > 2000)
     for (auto it = m_nbmRadioMsgs.begin (); it != m_nbmRadioMsgs.end ();)
       {
-        if (now - it.value () > 5 * 60000) it = m_nbmRadioMsgs.erase (it);
+        if (now - it.value ().first > 5 * 60000) it = m_nbmRadioMsgs.erase (it);
         else ++it;
       }
 }
