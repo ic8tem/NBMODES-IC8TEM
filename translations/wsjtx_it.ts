@@ -442,12 +442,12 @@
     <message>
         <location filename="../widgets/about.cpp"/>
         <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
-        <translation>Non e&apos; il WSJT-X ufficiale: i problemi vanno segnalati a IC8TEM, non al WSJT Development Team.</translation>
+        <translation>Non è il WSJT-X ufficiale: i problemi vanno segnalati a IC8TEM, non al WSJT Development Team.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
         <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
-        <translation>WSJT-X&amp;trade; e&apos; un marchio del WSJT Development Team.</translation>
+        <translation>WSJT-X&amp;trade; è un marchio del WSJT Development Team.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -532,7 +532,7 @@
     <message>
         <location filename="../widgets/about.cpp"/>
         <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, e Salvatore Raccampo, 9H1SR, GPLv3: superldpc (passaggio LDPC in piu&apos; scritto da IU8LMC, anche nella versione SSE2; unita&apos; AVX2 separata, versione NEON e correzione per le CPU senza AVX2 di 9H1SR) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, e Salvatore Raccampo, 9H1SR, GPLv3: superldpc (passaggio LDPC in più scritto da IU8LMC, anche nella versione SSE2; unità AVX2 separata, versione NEON e correzione per le CPU senza AVX2 di 9H1SR) e programma jt9 della fase tardiva FT8/FT4 (commit 94c6f44, eseguito a parte nella cartella decodium, Qt6, Windows 10 o successivo).</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -552,7 +552,7 @@
     <message>
         <location filename="../widgets/about.cpp"/>
         <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
-        <translation>WSJT-Z &amp;mdash; SQ9FVE e collaboratori, GPLv3: idee della Caccia W&amp;amp;P+ (Pounce, coda di priorita&apos;, Auto CQ, Auto Answer, Auto Call Next), riscritte per NBMODES.</translation>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE e collaboratori, GPLv3: idee della Caccia W&amp;amp;P+ (Pounce, coda di priorità, Auto CQ, Auto Answer, Auto Call Next), riscritte per NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -612,7 +612,7 @@
     <message>
         <location filename="../widgets/about.cpp"/>
         <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
-        <translation>Tutto il resto e&apos; di IC8TEM (codice scritto con l&apos;aiuto di Claude, Anthropic): fra l&apos;altro Multi Answer a slot simultanei, fase tardiva, Caccia W&amp;amp;P+, viste e disposizioni, filtri, TCI, temi, ricezione da SDR, FT8 Activity, Hound automatico, aggancio. Nel sorgente le parti di IC8TEM sono segnate NBMODES-IC8TEM o IC8TEM; l&apos;elenco file per file e&apos; in docs/PROVENIENZA.md.</translation>
+        <translation>Tutto il resto è di IC8TEM (codice scritto con l&apos;aiuto di Claude, Anthropic): fra l&apos;altro Multi Answer a slot simultanei, fase tardiva, Caccia W&amp;amp;P+, viste e disposizioni, filtri, TCI, temi, ricezione da SDR, FT8 Activity, Hound automatico, aggancio. Nel sorgente le parti di IC8TEM sono segnate NBMODES-IC8TEM o IC8TEM; l&apos;elenco file per file è in docs/PROVENIENZA.md.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
