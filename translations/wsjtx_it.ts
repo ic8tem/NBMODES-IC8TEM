@@ -620,6 +620,14 @@
         <translation>Grazie ai beta tester</translation>
     </message>
     <message>
+        <source>Special thanks to:</source>
+        <translation>Un grazie speciale a:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Tester:</translation>
+    </message>
+    <message>
         <location filename="../widgets/about.cpp"/>
         <source>and to all the radio amateurs who try the test versions and send their logs.</source>
         <translation>e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.</translation>
