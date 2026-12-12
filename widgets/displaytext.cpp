@@ -1601,7 +1601,16 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         {
           regexp = "(?:" + regexp + "|[ <]" + Radio::base_callsign (myCall) + "[ >])";
         }
-      if ((decodedText.clean_string () + " ").contains (QRegularExpression {regexp}))
+      // IC8TEM-Claude (12/12, voce 397 C5, IC8TEM: «Decodifica più leggera»): la regex del mio nominativo si
+      // compilava per ogni riga in entrambi i pannelli; ora si rifà solo quando cambia il testo (stesso schema)
+      static QString cachedPattern;
+      static QRegularExpression myCallRe;
+      if (regexp != cachedPattern || myCallRe.pattern () != regexp)
+        {
+          cachedPattern = regexp;
+          myCallRe = QRegularExpression {regexp};
+        }
+      if ((decodedText.clean_string () + " ").contains (myCallRe))
         {
         QStringList tw;
         if (mode == "FT8" or mode == "FT4" or mode == "MSK144") {

@@ -6,12 +6,14 @@
 #ifndef NBM_CALL_INFO_DATA_HPP
 #define NBM_CALL_INFO_DATA_HPP
 
+#include <algorithm>
 #include <cmath>
 
 #include <QByteArray>
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
+#include <QHash>
 #include <QCoreApplication>
 #include <QRegularExpression>
 #include <QString>
@@ -20,6 +22,7 @@
 #include <QByteArrayList>
 #include <QList>
 #include <QPair>
+#include <QVector>
 #include <QXmlStreamReader>
 #include <QtMath>
 
@@ -399,11 +402,66 @@ namespace nbm
     }
 
     // IC8TEM-Claude (9/12, voce 89): log ADIF letto dal file solo se e' cambiato (solo lettura). release ()
-    // libera la copia (tutto il log in UTF-16) quando la finestra si chiude; alla riapertura si rilegge
+    // libera la copia quando la finestra si chiude; alla riapertura si rilegge
+    // IC8TEM-Claude (12/12, voce 397 D5, IC8TEM: «Meno RAM»): prima qui c'era TUTTO il log in UTF-16 (QStringList):
+    // con 50.000 QSO (ADIF di 12-20 MB) erano 25-40 MB fissi a finestra aperta, su PC da 4 GB. Ora resta solo un
+    // indice compatto: per ogni QSO l'impronta (qHash) del nominativo e la posizione del record nel file, 16 byte
+    // (50.000 QSO = circa 800 KB, in un solo blocco). Alla richiesta si leggono dal file solo i record di quel
+    // nominativo e si passano a history (), che li filtra come prima: risultato identico.
+    // Equivalenza col vecchio percorso (QFile in modo Text + fromUtf8 + logbook::parse):
+    //  - il nominativo dell'indice e' field (record, "CALL").trimmed ().toUpper () calcolato sullo STESSO testo del
+    //    record (stessa regex, stesse maiuscole, nessuna regola sui /P: come history ()); le collisioni di impronta
+    //    portano solo record in piu', che history () scarta;
+    //  - il modo Text di Qt 5 toglie tutti i '\r' prima di cercare <EOH>/<EOR>: qui si saltano allo stesso modo
+    //    (anche dentro i valori: le lunghezze dei campi restano quelle di prima);
+    //  - <EOH> e <EOR> senza distinzione di maiuscole, record prima del primo <EOH> scartati, record vuoti ignorati,
+    //    record finale senza <EOR> ignorato: come logbook::parse;
+    //  - i record di un nominativo tornano nell'ordine del file (conta per «ultimo QSO» a pari data e per il nome).
     class LogCache
     {
     public:
-      QStringList const& records (QString const& path)
+      // record del nominativo (piu' eventuali collisioni di impronta), nell'ordine del file
+      QStringList recordsOf (QString const& path, QString const& call)
+      {
+        QStringList out;
+        auto const c = call.trimmed ().toUpper ();
+        if (c.isEmpty ()) return out;
+        refreshIndex (path);
+        if (entries_.isEmpty ()) return out;
+        // posizioni vecchie su un file cambiato senza cambiare data e dimensione: si rifa' l'indice una volta
+        if (!readRecords (c, true, out))
+          {
+            build ();
+            out.clear ();
+            readRecords (c, false, out);
+          }
+        return out;
+      }
+      History history (QString const& path, QString const& call)
+      {
+        return callinfo::history (call, recordsOf (path, call));
+      }
+      void release ()
+      {
+        QVector<Entry> {}.swap (entries_);
+        path_.clear ();
+        stamp_ = {};
+        size_ = -1;
+        count_ = 0;
+      }
+      int cached () const {return count_;}                   // record non vuoti nell'indice (0 = liberato)
+      qint64 indexBytes () const {return qint64 (entries_.capacity ()) * qint64 (sizeof (Entry));}
+    private:
+      struct Entry
+      {
+        qint64 offset;          // inizio del record nel file (byte)
+        quint32 length;         // byte fino al '<' di <EOR> escluso ('\r' compresi)
+        uint hash;              // qHash del nominativo come lo confronta history ()
+      };
+
+      static uint keyHash (QString const& key) {return qHash (key, 0u);}
+
+      void refreshIndex (QString const& path)
       {
         QFileInfo const fi {path};
         if (path != path_ || !fi.exists () || fi.lastModified () != stamp_ || fi.size () != size_)
@@ -411,26 +469,120 @@ namespace nbm
             path_ = path;
             stamp_ = fi.lastModified ();
             size_ = fi.size ();
-            records_.clear ();
-            QFile f {path};
-            if (!path.isEmpty () && f.open (QIODevice::ReadOnly | QIODevice::Text))
-              records_ = nbm::logbook::parse (QString::fromUtf8 (f.readAll ())).records;
+            build ();
           }
-        return records_;
       }
-      void release ()
+
+      // lettura a blocchi (64 KB): in memoria solo il blocco e il record corrente, mai il log intero
+      void build ()
       {
-        QStringList {}.swap (records_);
-        path_.clear ();
-        stamp_ = {};
-        size_ = -1;
+        QVector<Entry> {}.swap (entries_);
+        count_ = 0;
+        QFile f {path_};
+        // IC8TEM-Claude (12/12, voce 397 D5, revisione): file bloccato da un altro programma -> si riprova alla
+        // richiesta dopo (size_ = -1), altrimenti l'indice vuoto restava finche' il log non cambiava
+        if (path_.isEmpty () || !f.open (QIODevice::ReadOnly)) {size_ = -1; return;}
+        QByteArray chunk;
+        chunk.resize (64 * 1024);
+        QByteArray cur;             // byte del record corrente, senza '\r'
+        cur.reserve (2048);
+        qint64 base = 0;            // posizione nel file del primo byte del blocco
+        qint64 recStart = 0;
+        qint64 tagStart = 0;        // posizione del '<' del possibile <EOR>/<EOH>
+        int state = 0;              // 0 niente, 1 '<', 2 '<E', 3 '<EO', 4 '<EOR', 5 '<EOH'
+        bool eoh = false;
+        while (true)
+          {
+            auto const n = f.read (chunk.data (), chunk.size ());
+            if (n <= 0) break;
+            char const * const p = chunk.constData ();
+            for (qint64 i = 0; i < n; ++i)
+              {
+                char const ch = p[i];
+                if (ch == '\r') continue;   // come QIODevice::Text di Qt 5
+                cur.append (ch);
+                char const u = (ch >= 'a' && ch <= 'z') ? char (ch - 32) : ch;
+                switch (state)
+                  {
+                  case 1: state = u == 'E' ? 2 : 0; break;
+                  case 2: state = u == 'O' ? 3 : 0; break;
+                  case 3: state = u == 'R' ? 4 : u == 'H' ? 5 : 0; break;
+                  case 4:
+                  case 5:
+                    if (u == '>')
+                      {
+                        auto const pos = base + i;
+                        if (state == 4)
+                          {
+                            cur.chop (5);
+                            addRecord (cur, recStart, tagStart);
+                            cur.truncate (0);
+                            recStart = pos + 1;
+                          }
+                        else if (!eoh)
+                          {
+                            // primo <EOH>: quello che c'era prima e' l'intestazione (come logbook::parse)
+                            eoh = true;
+                            entries_.clear ();
+                            count_ = 0;
+                            cur.truncate (0);
+                            recStart = pos + 1;
+                          }
+                        state = 0;
+                        continue;
+                      }
+                    state = 0;
+                    break;
+                  default: break;
+                  }
+                if (state == 0 && ch == '<') {state = 1; tagStart = base + i;}
+              }
+            base += n;
+          }
+        // impronte in ordine, a parita' nell'ordine del file
+        std::stable_sort (entries_.begin (), entries_.end (),
+                          [] (Entry const& a, Entry const& b) {return a.hash < b.hash;});
+        entries_.squeeze ();
       }
-      int cached () const {return records_.size ();}
-    private:
+
+      void addRecord (QByteArray const& bytes, qint64 start, qint64 end)
+      {
+        auto const rec = QString::fromUtf8 (bytes).trimmed ();
+        if (rec.isEmpty ()) return;
+        ++count_;
+        auto const key = nbm::logbook::field (rec, QStringLiteral ("CALL")).trimmed ().toUpper ();
+        if (key.isEmpty () || end - start > qint64 (0xFFFFFFFFu)) return;
+        entries_.append (Entry {start, quint32 (end - start), keyHash (key)});
+      }
+
+      // verify: il record deve finire ancora con <EOR> (falso = indice vecchio, da rifare)
+      bool readRecords (QString const& key, bool verify, QStringList& out) const
+      {
+        auto const h = keyHash (key);
+        auto it = std::lower_bound (entries_.cbegin (), entries_.cend (), h,
+                                    [] (Entry const& e, uint v) {return e.hash < v;});
+        if (it == entries_.cend () || it->hash != h) return true;
+        QFile f {path_};
+        if (!f.open (QIODevice::ReadOnly)) return !verify;
+        for (; it != entries_.cend () && it->hash == h; ++it)
+          {
+            if (!f.seek (it->offset)) return !verify;
+            auto raw = f.read (qint64 (it->length) + 5);
+            if (verify && (raw.size () != qint64 (it->length) + 5
+                           || raw.right (5).toUpper () != QByteArrayLiteral ("<EOR>"))) return false;
+            raw.truncate (int (qMin<qint64> (raw.size (), it->length)));
+            raw.replace ("\r", "");
+            auto const rec = QString::fromUtf8 (raw).trimmed ();
+            if (!rec.isEmpty ()) out << rec;
+          }
+        return true;
+      }
+
       QString path_;
       QDateTime stamp_;
       qint64 size_ {-1};
-      QStringList records_;
+      int count_ {0};
+      QVector<Entry> entries_;
     };
     // maschera «Accesso QRZ.com»: cosa fare al Salva. Password vuota = si tiene quella gia' nel portachiavi
     // (se l'utente non cambia); utente vuoto = si toglie l'accesso; cambio utente = si toglie la vecchia voce.

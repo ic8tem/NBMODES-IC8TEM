@@ -10,9 +10,7 @@
 #include <limits>
 #include <memory> // IC8TEM-Claude T1 (4/12): std::shared_ptr per il risultato del caricamento (vedi load_handle)
 #include <stdexcept>
-#include <boost/functional/hash.hpp>
 #include <boost/multi_index_container.hpp>
-#include <boost/multi_index/hashed_index.hpp>
 #include <boost/multi_index/ordered_index.hpp>
 #include <boost/multi_index/key_extractors.hpp>
 #include <boost/range/iterator_range.hpp>
@@ -49,13 +47,6 @@
 #include "moc_WorkedBefore.cpp"
 
 using namespace boost::multi_index;
-
-// hash function for QString members in hashed indexes
-inline
-std::size_t hash_value (QString const& s)
-{
-  return std::hash<QString> {} (s);
-}
 
 //
 // worked before set element
@@ -117,6 +108,8 @@ struct worked_entry
   mutable int confirmed_ {0};
 };
 
+// IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): e' l'identita' della voce; l'indice unico per nominativo
+// qui sotto usa la stessa (tutti e nove i campi, confronto esatto delle QString), al posto dell'indice hash.
 bool operator == (worked_entry const& lhs, worked_entry const& rhs)
 {
   return
@@ -129,21 +122,6 @@ bool operator == (worked_entry const& lhs, worked_entry const& rhs)
     && lhs.wae_country_ == rhs.wae_country_
     && lhs.band_ == rhs.band_
     && lhs.mode_ == rhs.mode_;
-}
-
-std::size_t hash_value (worked_entry const& we)
-{
-  std::size_t seed {0};
-  boost::hash_combine (seed, we.call_);
-  boost::hash_combine (seed, we.grid_);
-  boost::hash_combine (seed, we.band_);
-  boost::hash_combine (seed, we.mode_);
-  boost::hash_combine (seed, we.dxcc_country_);
-  boost::hash_combine (seed, we.wae_country_);
-  boost::hash_combine (seed, we.continent_);
-  boost::hash_combine (seed, we.CQ_zone_);
-  boost::hash_combine (seed, we.ITU_zone_);
-  return seed;
 }
 
 #if !defined (QT_NO_DEBUG_STREAM)
@@ -177,28 +155,46 @@ struct Continent_less
 
 // index tags
 struct call_mode_band {};
-struct call_band {};
 struct grid_mode_band {};
-struct grid_band {};
 struct dxcc_entity_mode_band {};
-struct dxcc_entity_band {};
 struct wae_entity_mode_band {};
-struct wae_entity_band {};
 struct continent_mode_band {};
-struct continent_band {};
 struct CQ_zone_mode_band {};
-struct CQ_zone_band {};
 struct ITU_zone_mode_band {};
-struct ITU_zone_band {};
 
-// set with multiple ordered unique indexes that allow for optimally
-// efficient determination of various categories of worked before
-// status
+// IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): prima c'erano un indice hash (unicita') e 14 indici
+// ordinati, due per famiglia (X+modo+banda e X+banda): ~430 byte di nodo per voce, piu' ~8 di secchi hash, ~24 MB
+// con un log da 50 mila voci sui PC da 4 GB. Ora 7 indici ordinati, uno per famiglia, con chiave X+modo+banda:
+//  - «X» e «X+modo» sono prefissi della chiave (ricerca parziale, come prima);
+//  - «X+banda su qualsiasi modo» scorre i modi distinti di X (salto con upper_bound, pochi passi: i modi di un log
+//    sono una manciata) e cerca X+modo+banda per ciascuno: stessa risposta della vecchia ricerca X+banda anche per
+//    continente, zone e DXCC, che hanno migliaia di voci per chiave (vedi worked_on_band_any_mode);
+//  - l'unicita' la da' l'indice per nominativo, allungato a tutti e nove i campi della voce (stesso confronto esatto
+//    di operator ==), al posto dell'indice hash. Le voci non si cancellano mai una per una (solo swap del database
+//    intero), quindi l'ordine di scorrimento del database cambia ma nessuna risposta: chi scorre tutto (conteggi,
+//    stati, conferme) somma o mette in insiemi.
+// Nodo: ~80 byte di voce + 7 x 24 di indici = ~250 (prima ~430 + 8): ~190 byte in meno per voce, ~9 MB su 50 mila.
+// Prove: test_worked_before_adif::queries_match_a_full_scan (ogni famiglia, ogni combinazione modo/banda).
 typedef multi_index_container<
   worked_entry,
   indexed_by<
-    // basic unordered set constraint - we don't need duplicate worked entries
-    hashed_unique<identity<worked_entry>>,
+    // call+mode+band+grid+DXCC+WAE+continent+CQ+ITU: unique, so that a
+    // worked entry is stored once (all of its fields make its identity);
+    // call, call+mode and call+mode+band are prefix lookups
+    ordered_unique<tag<call_mode_band>,
+                   composite_key<worked_entry,
+                                 member<worked_entry, QString, &worked_entry::call_>,
+                                 member<worked_entry, QString, &worked_entry::mode_>,
+                                 member<worked_entry, QString, &worked_entry::band_>,
+                                 member<worked_entry, QString, &worked_entry::grid_>,
+                                 member<worked_entry, QString, &worked_entry::dxcc_country_>,
+                                 member<worked_entry, QString, &worked_entry::wae_country_>,
+                                 member<worked_entry, AD1CCty::Continent, &worked_entry::continent_>,
+                                 member<worked_entry, int, &worked_entry::CQ_zone_>,
+                                 member<worked_entry, int, &worked_entry::ITU_zone_> >,
+                   composite_key_compare<std::less<QString>, std::less<QString>, std::less<QString>
+                                         , std::less<QString>, std::less<QString>, std::less<QString>
+                                         , Continent_less, std::less<int>, std::less<int> > >,
 
     //
     // The following indexes are used to discover worked before stuff.
@@ -208,27 +204,11 @@ typedef multi_index_container<
     // indexes.
     //
 
-    // call+mode+band
-    ordered_non_unique<tag<call_mode_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, QString, &worked_entry::call_>,
-                                     member<worked_entry, QString, &worked_entry::mode_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
-    // call+band
-    ordered_non_unique<tag<call_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, QString, &worked_entry::call_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
     // grid+mode+band
     ordered_non_unique<tag<grid_mode_band>,
                        composite_key<worked_entry,
                                      member<worked_entry, QString, &worked_entry::grid_>,
                                      member<worked_entry, QString, &worked_entry::mode_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
-    // grid+band
-    ordered_non_unique<tag<grid_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, QString, &worked_entry::grid_>,
                                      member<worked_entry, QString, &worked_entry::band_> > >,
     // DXCC country+mode+band
     ordered_non_unique<tag<dxcc_entity_mode_band>,
@@ -236,21 +216,11 @@ typedef multi_index_container<
                                      member<worked_entry, QString, &worked_entry::dxcc_country_>,
                                      member<worked_entry, QString, &worked_entry::mode_>,
                                      member<worked_entry, QString, &worked_entry::band_> > >,
-    // DXCC country+band
-    ordered_non_unique<tag<dxcc_entity_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, QString, &worked_entry::dxcc_country_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
     // WAE country+mode+band
     ordered_non_unique<tag<wae_entity_mode_band>,
                        composite_key<worked_entry,
                                      member<worked_entry, QString, &worked_entry::wae_country_>,
                                      member<worked_entry, QString, &worked_entry::mode_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
-    // WAE country+band
-    ordered_non_unique<tag<wae_entity_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, QString, &worked_entry::wae_country_>,
                                      member<worked_entry, QString, &worked_entry::band_> > >,
     // continent+mode+band
     ordered_non_unique<tag<continent_mode_band>,
@@ -259,35 +229,40 @@ typedef multi_index_container<
                                      member<worked_entry, QString, &worked_entry::mode_>,
                                      member<worked_entry, QString, &worked_entry::band_> >,
                        composite_key_compare<Continent_less, std::less<QString>, std::less<QString> > >,
-    // continent+band
-    ordered_non_unique<tag<continent_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, AD1CCty::Continent, &worked_entry::continent_>,
-                                     member<worked_entry, QString, &worked_entry::band_> >,
-                       composite_key_compare<Continent_less, std::less<QString> > >,
     // CQ-zone+mode+band
     ordered_non_unique<tag<CQ_zone_mode_band>,
                        composite_key<worked_entry,
                                      member<worked_entry, int, &worked_entry::CQ_zone_>,
                                      member<worked_entry, QString, &worked_entry::mode_>,
                                      member<worked_entry, QString, &worked_entry::band_> > >,
-    // CQ-zone+band
-    ordered_non_unique<tag<CQ_zone_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, int, &worked_entry::CQ_zone_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
     // ITU-zone+mode+band
     ordered_non_unique<tag<ITU_zone_mode_band>,
                        composite_key<worked_entry,
                                      member<worked_entry, int, &worked_entry::ITU_zone_>,
                                      member<worked_entry, QString, &worked_entry::mode_>,
-                                     member<worked_entry, QString, &worked_entry::band_> > >,
-    // ITU-zone+band
-    ordered_non_unique<tag<ITU_zone_band>,
-                       composite_key<worked_entry,
-                                     member<worked_entry, int, &worked_entry::ITU_zone_>,
                                      member<worked_entry, QString, &worked_entry::band_> > > >
   > worked_before_database_type;
+
+namespace
+{
+  // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): «X lavorato su questa banda, in qualsiasi modo» con il
+  // solo indice X+modo+banda. Vero se e solo se esiste una voce con X e banda uguali: ogni voce cosi' ha un modo
+  // fra quelli di X, e per ogni modo distinto di X si cerca X+modo+banda (confronti esatti, come la vecchia ricerca
+  // sull'indice X+banda). Poi si salta a dopo l'ultimo X+modo: tanti passi quanti i modi distinti di X.
+  template <typename Index, typename Key>
+  bool worked_on_band_any_mode (Index const& index, Key const& key, QString const& band)
+  {
+    auto it = index.lower_bound (std::make_tuple (key));
+    auto const end = index.upper_bound (std::make_tuple (key));
+    while (it != end)
+      {
+        QString const mode {it->mode_};
+        if (index.find (std::make_tuple (key, mode, band)) != index.end ()) return true;
+        it = index.upper_bound (std::make_tuple (key, mode));
+      }
+    return false;
+  }
+}
 
 namespace nbm
 {
@@ -1791,20 +1766,22 @@ bool WorkedBefore::country_worked (QString const& country, QString const& mode, 
                                    AD1CCty::EntityView view) const
 {
   if (country.isEmpty ()) return false;
-  auto lookup = [&] (auto const& mode_index, auto const& band_index) {
+  // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): un indice solo per vista, banda senza modo con
+  // worked_on_band_any_mode
+  auto lookup = [&] (auto const& index) {
     if (!mode.isEmpty ())
       {
         if (!band.isEmpty ())
-          return mode_index.end () != mode_index.find (std::make_tuple (country, mode.toUpper (), band.toUpper ()));
-        return mode_index.end () != mode_index.find (std::make_tuple (country, mode.toUpper ()));
+          return index.end () != index.find (std::make_tuple (country, mode.toUpper (), band.toUpper ()));
+        return index.end () != index.find (std::make_tuple (country, mode.toUpper ()));
       }
     if (!band.isEmpty ())
-      return band_index.end () != band_index.find (std::make_tuple (country, band.toUpper ()));
-    return band_index.end () != band_index.find (country);
+      return worked_on_band_any_mode (index, country, band.toUpper ());
+    return index.end () != index.find (country);
   };
   return view == AD1CCty::EntityView::WAE
-    ? lookup (m_->worked_.get<wae_entity_mode_band> (), m_->worked_.get<wae_entity_band> ())
-    : lookup (m_->worked_.get<dxcc_entity_mode_band> (), m_->worked_.get<dxcc_entity_band> ());
+    ? lookup (m_->worked_.get<wae_entity_mode_band> ())
+    : lookup (m_->worked_.get<dxcc_entity_mode_band> ());
 }
 
 bool WorkedBefore::grid_worked (QString const& grid, QString const& mode, QString const& band) const
@@ -1845,16 +1822,16 @@ bool WorkedBefore::grid_worked (QString const& grid, QString const& mode, QStrin
         }
       else
         {
+          // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): niente piu' indice locatore+banda
           if (band.size ())
             {
-              return m_->worked_.get<grid_band> ().end ()
-                != m_->worked_.get<grid_band> ().find (std::make_tuple (gridsquare, band.toUpper ()));
+              return worked_on_band_any_mode (m_->worked_.get<grid_mode_band> (), gridsquare, band.toUpper ());
             }
           else
             {
               // partial key lookup
-              return m_->worked_.get<grid_band> ().end ()
-                != m_->worked_.get<grid_band> ().find (gridsquare);
+              return m_->worked_.get<grid_mode_band> ().end ()
+                != m_->worked_.get<grid_mode_band> ().find (gridsquare);
             }
         }
     }
@@ -1879,16 +1856,16 @@ bool WorkedBefore::call_worked (QString const& call, QString const& mode, QStrin
     }
   else
     {
+      // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): niente piu' indice nominativo+banda
       if (band.size ())
         {
-          return m_->worked_.get<call_band> ().end ()
-            != m_->worked_.get<call_band> ().find (std::make_tuple (call.toUpper (), band.toUpper ()));
+          return worked_on_band_any_mode (m_->worked_.get<call_mode_band> (), call.toUpper (), band.toUpper ());
         }
       else
         {
           // partial key lookup
-          return m_->worked_.get<call_band> ().end ()
-            != m_->worked_.get<call_band> ().find (std::make_tuple (call.toUpper ()));
+          return m_->worked_.get<call_mode_band> ().end ()
+            != m_->worked_.get<call_mode_band> ().find (std::make_tuple (call.toUpper ()));
         }
     }
 }
@@ -1923,7 +1900,9 @@ bool WorkedBefore::prefix_worked (QString const& prefix, QString const& mode, QS
   if (prefix.isEmpty ()) return false;
   auto const pfx = prefix.toUpper ();
   auto const md = mode.toUpper ();
-  auto const& index = m_->worked_.get<call_band> ();
+  // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): l'indice per nominativo ora e' call_mode_band
+  // (sempre ordinato prima per nominativo: stesse voci scorse)
+  auto const& index = m_->worked_.get<call_mode_band> ();
   for (auto it = index.lower_bound (std::make_tuple (pfx)); it != index.end () && it->call_.startsWith (pfx); ++it)
     {
       if (!md.isEmpty () && it->mode_ != md) continue;
@@ -1951,10 +1930,17 @@ bool WorkedBefore::call_worked_on_days (QString const& call, QString const& mode
         ? any_on_days (index.equal_range (std::make_tuple (call.toUpper (), mode.toUpper (), band.toUpper ())))
         : any_on_days (index.equal_range (std::make_tuple (call.toUpper (), mode.toUpper ())));
     }
-  auto const& index = m_->worked_.get<call_band> ();
-  return band.size ()
-    ? any_on_days (index.equal_range (std::make_tuple (call.toUpper (), band.toUpper ())))
-    : any_on_days (index.equal_range (std::make_tuple (call.toUpper ())));
+  // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): senza l'indice nominativo+banda si scorrono le
+  // voci del nominativo (poche) tenendo quelle della banda chiesta
+  auto const& index = m_->worked_.get<call_mode_band> ();
+  auto const range = index.equal_range (std::make_tuple (call.toUpper ()));
+  if (!band.size ()) return any_on_days (range);
+  auto const wanted_band = band.toUpper ();
+  for (auto it = range.first; it != range.second; ++it)
+    {
+      if (it->band_ == wanted_band && it->worked_on (days)) return true;
+    }
+  return false;
 }
 
 int WorkedBefore::calls_worked_on_days (QString const& band, QSet<QDate> const& days) const
@@ -1962,8 +1948,8 @@ int WorkedBefore::calls_worked_on_days (QString const& band, QSet<QDate> const& 
   auto const wanted_band = band.toUpper ();
   int count {0};
   QString last_counted;
-  // Ordered by call, then band: each call's entries are adjacent.
-  for (auto const& entry : m_->worked_.get<call_band> ())
+  // Ordered by call first: each call's entries are adjacent.
+  for (auto const& entry : m_->worked_.get<call_mode_band> ())
     {
       if (entry.call_ == last_counted) continue;
       if (!wanted_band.isEmpty () && entry.band_ != wanted_band) continue;
@@ -1992,16 +1978,16 @@ bool WorkedBefore::continent_worked (Continent continent, QString const& mode, Q
     }
   else
     {
+      // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): un indice solo, continent+modo+banda
       if (band.size ())
         {
-          return m_->worked_.get<continent_band> ().end ()
-            != m_->worked_.get<continent_band> ().find (std::make_tuple (continent, band.toUpper ()));
+          return worked_on_band_any_mode (m_->worked_.get<continent_mode_band> (), continent, band.toUpper ());
         }
       else
         {
           // partial key lookup
-          return m_->worked_.get<continent_band> ().end ()
-            != m_->worked_.get<continent_band> ().find (continent);
+          return m_->worked_.get<continent_mode_band> ().end ()
+            != m_->worked_.get<continent_mode_band> ().find (continent);
         }
     }
 }
@@ -2024,16 +2010,16 @@ bool WorkedBefore::CQ_zone_worked (int CQ_zone, QString const& mode, QString con
     }
   else
     {
+      // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): un indice solo, CQ_zone+modo+banda
       if (band.size ())
         {
-          return m_->worked_.get<CQ_zone_band> ().end ()
-            != m_->worked_.get<CQ_zone_band> ().find (std::make_tuple (CQ_zone, band.toUpper ()));
+          return worked_on_band_any_mode (m_->worked_.get<CQ_zone_mode_band> (), CQ_zone, band.toUpper ());
         }
       else
         {
           // partial key lookup
-          return m_->worked_.get<CQ_zone_band> ().end ()
-            != m_->worked_.get<CQ_zone_band> ().find (CQ_zone);
+          return m_->worked_.get<CQ_zone_mode_band> ().end ()
+            != m_->worked_.get<CQ_zone_mode_band> ().find (CQ_zone);
         }
     }
 }
@@ -2056,16 +2042,16 @@ bool WorkedBefore::ITU_zone_worked (int ITU_zone, QString const& mode, QString c
     }
   else
     {
+      // IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): un indice solo, ITU_zone+modo+banda
       if (band.size ())
         {
-          return m_->worked_.get<ITU_zone_band> ().end ()
-            != m_->worked_.get<ITU_zone_band> ().find (std::make_tuple (ITU_zone, band.toUpper ()));
+          return worked_on_band_any_mode (m_->worked_.get<ITU_zone_mode_band> (), ITU_zone, band.toUpper ());
         }
       else
         {
           // partial key lookup
-          return m_->worked_.get<ITU_zone_band> ().end ()
-            != m_->worked_.get<ITU_zone_band> ().find (ITU_zone);
+          return m_->worked_.get<ITU_zone_mode_band> ().end ()
+            != m_->worked_.get<ITU_zone_mode_band> ().find (ITU_zone);
         }
     }
 }

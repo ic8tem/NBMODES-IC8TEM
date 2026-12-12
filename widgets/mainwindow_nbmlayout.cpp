@@ -4187,10 +4187,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         else if (!ntp->error ().isEmpty ())
           t += QStringLiteral ("NTP ?");
         if (clock->styleSheet () != css) clock->setStyleSheet (css);
-        clock->setText (t);
-        clock->setToolTip (ntp->valid () ? tr ("PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.")
+        // IC8TEM-Claude (12/12, voce 397 C10, IC8TEM: «Timer inutili»): testo e fumetto solo se cambiano (lo scarto
+        // si misura ogni 10 minuti; prima ogni secondo si rimettevano uguali, con un evento di cambio del fumetto)
+        if (clock->text () != t) clock->setText (t);
+        auto const tip = ntp->valid () ? tr ("PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.")
                                             .arg (ntp->server ()).arg (ntp->offsetSeconds (), 0, 'f', 3)
-                                         : tr ("NTP server %1: %2").arg (ntp->server (), ntp->error ().isEmpty () ? tr ("waiting") : ntp->error ()));
+                                         : tr ("NTP server %1: %2").arg (ntp->server (), ntp->error ().isEmpty () ? tr ("waiting") : ntp->error ());
+        if (clock->toolTip () != tip) clock->setToolTip (tip);
       });
     // IC8TEM-Claude (11/12, voce 180 = T1 #19): l'etichetta mostra solo lo scarto NTP (misurato ogni 10 minuti) e la
     // correzione: un controllo al secondo basta, prima erano 4 risvegli al secondo della GUI
@@ -4481,10 +4484,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   {
     auto snap = [this] {
         QHash<QString, QString> h;
+        // IC8TEM-Claude (12/12, voce 397 C7, IC8TEM: «Timer inutili»): la regex delle chiavi da saltare girava su
+        // tutte le chiavi (circa 750) ogni 10 s; ora la decisione si ricorda per chiave (le chiavi non cambiano nome)
+        static QHash<QString, bool> skipped;
+        h.reserve (skipped.size ());
         for (auto const& k : m_settings->allKeys ())
           {
             static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
-            if (skip.match (k).hasMatch ()) continue;
+            auto it = skipped.constFind (k);
+            if (it == skipped.cend ()) it = skipped.insert (k, skip.match (k).hasMatch ());
+            if (it.value ()) continue;
             auto const v = m_settings->value (k);
             h.insert (k, v.canConvert<QString> () ? v.toString () : QStringLiteral ("<%1>").arg (v.typeName ()));
           }
@@ -4664,7 +4673,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * a = new QTimer {this};
       a->setInterval (10 * 1000);
       connect (a, &QTimer::timeout, this, [this, state] {
-          auto const list = nbm::measureProcesses ();
+          auto const list = nbm::measureProcessesLight ();   // voce 397 C8: fotografia completa ogni 60 s
           auto const cpu = nbmCpuOneCore (state->cpu, list);
           auto const share = nbmShare (list, cpu, nbm::totalRamMB (), state->cpu.jobOneCore);
           bool const wasRam = state->alarm.ramOn (), wasCpu = state->alarm.cpuOn ();
@@ -5491,8 +5500,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         nbmRefreshStatusCard ();
         nbmReconnectTick ();       // IC8TEM-Claude (9/12, voce 31): CAT e scheda audio, un tentativo ogni 5 s
         nbmRefreshCompactBar ();   // IC8TEM-Claude (6/12, vista compatta): fa nulla fuori dalla vista compatta
-        static int tick = 0;
-        if (++tick % 4 == 0) nbmRefreshMockup ();   // ogni 2 s: Code e liste (coda Fox), CAT, PSK Reporter
+        // IC8TEM-Claude (12/12, voce 397 C6, IC8TEM: «Timer inutili»): qui c'era anche nbmRefreshMockup ogni 4 giri
+        // (ogni 2 s), ma mk.timer la chiama gia' ogni 2 s: girava due volte ogni 2 s
       });
     t->start (500);
   }
@@ -6165,20 +6174,39 @@ void MainWindow::nbmRefreshMockup ()
   // profili: le configurazioni del menu Configurazioni
   if (mk.profile && !mk.profile->view ()->isVisible ())
     {
-      QSignalBlocker block {mk.profile};
-      mk.profile->clear ();
-      int current = -1;
+      // IC8TEM-Claude (12/12, voce 397 C6, IC8TEM: «Timer inutili»): la tendina si svuotava e si riempiva ogni 2 s;
+      // ora si ricostruisce solo se cambiano le voci (titolo, menu, quella attiva) o l'indice mostrato
+      QString sig;
+      int current = -1, n = 0;
       for (auto * a : ui->menuConfig->actions ())
         {
           auto * sub = a->menu ();
           if (!sub) continue;
-          QString t = sub->title ();
-          t.remove ('&');
-          mk.profile->addItem (t, QVariant::fromValue (sub));
           bool const active = sub->menuAction ()->isChecked ();
-          if (active) current = mk.profile->count () - 1;
+          if (active) current = n;
+          sig += sub->title () + QChar {0x1f} + QString::number (quintptr (sub), 16) + (active ? QChar {'*'} : QChar {'-'});
+          ++n;
         }
-      if (current >= 0) mk.profile->setCurrentIndex (current);
+      static QPointer<QComboBox> sigCombo;
+      static QString lastSig;
+      if (sigCombo != mk.profile || sig != lastSig || mk.profile->count () != n
+          || (current >= 0 && mk.profile->currentIndex () != current)
+          || (current < 0 && n > 0 && mk.profile->currentIndex () != 0))   // come dopo clear+addItem: la prima voce
+        {
+          sigCombo = mk.profile;
+          lastSig = sig;
+          QSignalBlocker block {mk.profile};
+          mk.profile->clear ();
+          for (auto * a : ui->menuConfig->actions ())
+            {
+              auto * sub = a->menu ();
+              if (!sub) continue;
+              QString t = sub->title ();
+              t.remove ('&');
+              mk.profile->addItem (t, QVariant::fromValue (sub));
+            }
+          if (current >= 0) mk.profile->setCurrentIndex (current);
+        }
     }
 
   auto const dial = m_operatingFrequency.rx ();

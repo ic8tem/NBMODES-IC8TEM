@@ -29,12 +29,16 @@ void MainWindow::nbmCallInfoSetup ()
     if (acts.at (i)->objectName () == QLatin1String ("nbmActSpectrumControls")) {before = acts.value (i + 1); break;}
   ui->menuView->insertAction (before, act);
 
+  // IC8TEM-Claude (12/12, voce 397 C10, IC8TEM: «Timer inutili»): prima il timer si svegliava 2 volte al secondo per
+  // tutta la sessione solo per vedere se la finestra era aperta; ora parte quando si apre la finestra
+  // (nbmCallInfoWindow) e si ferma da solo quando la trova chiusa
   auto * t = new QTimer {this};
+  t->setObjectName (QStringLiteral ("nbmCallInfoSyncTimer"));
   t->setInterval (500);
-  connect (t, &QTimer::timeout, this, [this] {
+  connect (t, &QTimer::timeout, this, [this, t] {
       if (m_nbmCallInfo && m_nbmCallInfo->isVisible ()) nbmCallInfoSync ();
+      else t->stop ();
     });
-  t->start ();
 
   // IC8TEM-Claude (11/12, voce 171 = 136): fumetto con i dati dell'Info nominativo sul Nominativo DX, solo nella
   // vista compatta (il campo e' prestato alla colonna destra, nel riquadro «nbmG19Dx»: nbmApplyCompactSide). Nelle
@@ -127,4 +131,5 @@ void MainWindow::nbmCallInfoWindow ()
   m_nbmCallInfo->refresh ();
   m_nbmCallInfo->show ();
   m_nbmCallInfo->raise ();
+  if (auto * t = findChild<QTimer *> (QStringLiteral ("nbmCallInfoSyncTimer"), Qt::FindDirectChildrenOnly)) t->start ();   // voce 397 C10
 }

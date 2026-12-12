@@ -2190,10 +2190,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
     PerformanceTrace::Phase ignore_list_load {m_startup_trace_run, "ignore_list.load"};
     read_ignoreList();
   }
-  {
-    PerformanceTrace::Phase allcall_load {m_startup_trace_run, "allcall.load"};
-    read_ALLCALL7();
-  }
+  // IC8TEM-Claude (12/12, voce 397 D4, IC8TEM: «Meno RAM»): ALLCALL7.TXT (circa 1,5 MB di testo in memoria) non si
+  // legge piu' all'avvio: serve solo a «Reduce false decodes» in FT8 a thread singolo sotto -20 dB, e lo legge
+  // applyExperimentalFT8Filter la prima volta che serve davvero
   if (ui->actionRemove_after_30days->isChecked ()) {
     PerformanceTrace::Phase saved_audio_cleanup {m_startup_trace_run, "saved_audio.cleanup"};
     remove_old_files(m_config.save_directory().absolutePath(), 30); // remove saved audio files after 30 days
@@ -4651,7 +4650,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   }
 
   // Highlight DX Call/Grid for MSK144
-  if (!pounce && (m_config.highlight_DXcall () or m_config.alert_Enabled()) && (m_hisCall!="") && ((text.contains(QRegularExpression {"(\\w+) " + m_hisCall}))
+  if (!pounce && (m_config.highlight_DXcall () or m_config.alert_Enabled()) && (m_hisCall!="") && ((text.contains(nbmDxCallRegex (m_hisCall)[0]))
       || (decodedtext.string().contains("<...> " + m_hisCall))))  {
     if (m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
     if (m_config.highlight_DXcall()) {
@@ -9201,8 +9200,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
     // IC8TEM-Claude (5/12, filtro a priori): decodifica a priori non ancora confermata (PSKReporter o ripetizione):
     // solo ALL.TXT; niente Attivita' di banda, Frequenza Rx, auto-sequenza, Auto CQ, Multi Answer, liste e spot.
     // Revisione: prima delle azioni sulla riga grezza, cosi' non arriva nemmeno a Stazioni attive (Fox) ne' al popup QSY
+    // IC8TEM-Claude (12/12, voce 397 C5, IC8TEM: «Decodifica più leggera»): DecodedText (regex e pack77 in Fortran)
+    // si costruiva qui e di nuovo poco sotto (decodedtext0) con lo stesso testo; ora una volta sola e si riusa
+    std::optional<DecodedText> decodedOriginalText;
+    if (prepared.disposition == DecodeOutputPlan::LineDisposition::Decode)
+      decodedOriginalText.emplace (prepared.decodedOriginal);
     if (prepared.disposition == DecodeOutputPlan::LineDisposition::Decode
-        && nbmApFilterHold (QString::fromUtf8 (raw_line), DecodedText {prepared.decodedOriginal}, decodeContext, false))
+        && nbmApFilterHold (QString::fromUtf8 (raw_line), *decodedOriginalText, decodeContext, false))
       {
         for (auto const& action : prepared.actions)
           if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
@@ -9229,7 +9233,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
     bool block_right_display {false};
     float fSpread = prepared.frequencySpread;
     QString const message0 = prepared.decodedOriginal;
-    DecodedText decodedtext0 {prepared.decodedOriginal};
+    DecodedText& decodedtext0 = *decodedOriginalText;
     DecodedText const& decodedtext {prepared.logicMessage};
     auto const classification = classifyDecode (decodedtext, decodeContext.mode, decodeContext.band,
                                                  m_logBook, &m_config.lotw_users ());
@@ -19946,6 +19950,14 @@ void MainWindow::applyExperimentalFT8Filter(const DecodedText& decodedtext, bool
   context.mode = m_mode;
   context.multithreadFt8 = m_multithreadFT8;
   context.reduceFalseDecodes = ui->actionReduce_false_decodes->isChecked();
+  // voce 397 D4: stesse condizioni con cui decideExperimentalFilter guarda la lista; la prima volta si legge il file
+  static bool allcallRead = false;
+  if (!allcallRead && context.mode == "FT8" && !context.multithreadFt8 && context.reduceFalseDecodes
+      && decodedtext.snr () < -20)
+    {
+      allcallRead = true;
+      read_ALLCALL7 ();
+    }
   context.allCallsigns = ALLCALL7;
   context.alreadyFiltered = filtered;
   filtered = DecodeOutputPlan::decideExperimentalFilter(decodedtext, context).filtered;
@@ -20354,10 +20366,10 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
 
   // Highlight DX Call/Grid
   if (!pounce && (m_config.highlight_DXcall() or (updateAlertState && m_config.alert_Enabled())) && (m_hisCall != "") &&
-      ((decodedtext.string().contains(QRegularExpression{"(\\w+) " + m_hisCall}))
-       || (decodedtext.string().contains(QRegularExpression{"(\\w+) <" + m_hisCall + ">"}))
-       || (decodedtext.string().contains(QRegularExpression{"<(\\w+)> " + m_hisCall}))
-       || (decodedtext.string().contains(QRegularExpression{"<...> " + m_hisCall})))) {
+      ((decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[0]))
+       || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[1]))
+       || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[2]))
+       || (decodedtext.string().contains(nbmDxCallRegex (m_hisCall)[3])))) {
     if (updateAlertState && m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
     if (m_config.highlight_DXcall()) {
       decodePane->highlight_callsign(m_hisCall, QColor(255,0,0), QColor(255,255,255), true);
@@ -20376,6 +20388,25 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
     if (m_config.highlight_DXgrid()) decodePane->highlight_callsign(m_hisGrid.left(4), QColor(0,0,200), QColor(255,255,255), true);
     if (updateAlertState && m_config.alert_Enabled() && m_config.alert_DXcall() && !m_muted) play_DXcall = true;
   }
+}
+
+// IC8TEM-Claude (12/12, voce 397 C5, IC8TEM: «Decodifica più leggera»): le 4 regex del nominativo DX si
+// costruivano e compilavano per ogni riga decodificata, in entrambi i pannelli; ora una volta per nominativo.
+// Stessi testi di prima e nominativo non protetto come prima (stessi risultati anche con caratteri speciali).
+// Solo thread della GUI.
+std::array<QRegularExpression, 4> const& MainWindow::nbmDxCallRegex (QString const& call)
+{
+  static QString cached;
+  static bool built = false;
+  static std::array<QRegularExpression, 4> re;
+  if (!built || call != cached)
+    {
+      built = true;
+      cached = call;
+      re = {QRegularExpression {"(\\w+) " + call}, QRegularExpression {"(\\w+) <" + call + ">"},
+            QRegularExpression {"<(\\w+)> " + call}, QRegularExpression {"<...> " + call}};
+    }
+  return re;
 }
 
 void MainWindow::playDecodeAlertSound(bool play_Wanted, bool play_DXcall)
