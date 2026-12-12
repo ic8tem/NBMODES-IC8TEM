@@ -17109,6 +17109,126 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Hound (SuperFox) for %1. TX stays off: enable it to call the Fox.</source>
         <translation>Hound (SuperFox) لـ %1. يبقى TX متوقفاً: فعّله لمناداة Fox.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>متوقف</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>زوج RX/TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>يُضاف إلى تردد الاستقبال المرسل إلى الجهاز، مثلاً لتعويض انحراف LNB في QO-100. التردد المعروض لا يتغير. اضبطه حتى تقع المنارة أو إشارتك في مكانها الصحيح.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>تصحيح RX (انحراف LNB):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>غير عاكس: TX = RX + إزاحة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>عاكس: TX = المجموع − RX (إرسال في LSB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>المرسل-المستقبل:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>قرص RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>يُرفض الإرسال خارج هذا النطاق؛ اترك 0 لتخطي الفحص.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>الصاعد من:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>الصاعد إلى:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>مثل AO-7 (فارغ: ليس قمراً صناعياً)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>القمر الصناعي (سجل SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK والانتقال إلى تردد RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>مجموع الصاعد + الهابط:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>إزاحة TX عن RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>متوقف: يعمل RX وTX كالمعتاد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>زوج مخصص: أدخل قرص RX وإزاحة TX (أو المجموع لمرسل-مستقبل عاكس).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>قرص RX %1 MHz ← TX على %2 MHz لإزاحة صوتية 1500 Hz (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>عاكس: رفع الصوت يخفض الإرسال الصاعد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>غير عاكس</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>تحذير: تردد TX هذا غير صالح أو خارج مدى الوصلة الصاعدة، سيُرفض الإرسال.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>يحتاج إلى الإعدادات › الراديو › عملية Split على “الجهاز” أو “Fake It”: يُرسل RX وTX إلى الجهاز بشكل منفصل، وTX ليس تلقائياً أبداً ويُرفض إذا لم يكن الجهاز على تردد TX المحسوب. مع المبدّلات أو المحوّل الرافع أو LNB ضع المذبذبات المحلية في الإعدادات › الترددات › معلومات المحطة: إزاحة RX على نطاق الوصلة الهابطة وإزاحة TX على نطاق الوصلة الصاعدة. الزوج نشط فقط ما دام قرص RX قريباً من تردده؛ وفي غير ذلك يعمل كل شيء كالمعتاد. يُسجَّل الاتصال على الوصلة الصاعدة (FREQ/BAND) مع الوصلة الهابطة في FREQ_RX/BAND_RX؛ وتنبيهات سبق العمل معه والنطاق الجديد تستخدم نطاق الوصلة الصاعدة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>مرحّل عاكس: يجب إرسال الوصلة الصاعدة بـ LSB (اضبط الإعدادات › الراديو › النمط على “لا شيء” وضع VFO الإرسال على LSB/LSB-D في الجهاز)، وإلا تصل نغمات FT8 مقلوبة.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

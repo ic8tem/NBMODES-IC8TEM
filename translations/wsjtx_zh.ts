@@ -18419,6 +18419,126 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 和 FSK441：不发射时只在一个 T/R 周期接收（拥挤地区、不需要的强电台）。在排除的周期中不进行解码，MS 显示中该周期显示为灰色；单击 MS 显示仍可解码。启用发射开启时由序列决定，并始终接收对方电台的周期。按模式分别保存。</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX 组合:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>加到发送给电台的接收频率上,例如用于补偿 QO-100 LNB 的漂移。显示的频率不变。调整到信标或你自己的信号落在正确位置为止。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX 校正(LNB 漂移):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>非反向:TX = RX + 偏移</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>反向:TX = 和 − RX(以 LSB 发射)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>转发器:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>接收刻度:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>超出此范围将拒绝发射;保留 0 则不检查。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>上行起点:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>上行终点:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>例如 AO-7(留空:不是卫星)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>卫星(日志中的 SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>确定并转到接收频率</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>上行 + 下行之和:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>TX 相对 RX 的偏移:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>关闭:RX 和 TX 照常工作。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>自定义组合:输入接收刻度和发射偏移(反向转发器则输入和)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>接收刻度 %1 MHz → 音频偏移 1500 Hz 时在 %2 MHz 发射(%3)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>反向:音频升高时上行降低</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>非反向</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>注意:此发射频率无效或超出上行范围,将拒绝发射。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>需要 设置 › 电台 › 异频操作 设为“无线电设备”或“软件虚拟”:RX 和 TX 分别发送给电台,发射从不自动,如果电台不在计算出的发射频率上则拒绝发射。使用变频器、上变频器或 LNB 时,请在 设置 › 频率 › 电台信息 中填写本振:下行波段填 RX 偏移,上行波段填 TX 偏移。只有当接收刻度接近该组合的频率时组合才生效;其他情况下一切照常。QSO 按上行(FREQ/BAND)记录,下行写入 FREQ_RX/BAND_RX;已通联和新波段提示使用上行波段。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>反向转发器:上行必须以 LSB 发射(设置 › 电台 › 模式 设为“无”,电台的发射 VFO 设为 LSB/LSB-D),否则 FT8 音调会上下颠倒。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

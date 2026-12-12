@@ -18643,6 +18643,126 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 og FSK441: modtag kun i én T/R-periode, når der ikke sendes (tætte områder, stærke uønskede stationer). I den udelukkede periode dekodes intet, og MS-displayet viser den gråtonet; et klik på MS-displayet dekoder den alligevel. Med Aktiver Tx slået til bestemmer sekvensen, og modpartens periode modtages altid. Gemmes for hver mode.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX-par:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Lægges til den modtagefrekvens, der sendes til radioen, f.eks. for at kompensere for driften i en QO-100-LNB. Den viste frekvens ændres ikke. Justér, indtil fyret eller dit eget signal ligger, hvor det skal.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX-korrektion (LNB-drift):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Ikke-inverterende: TX = RX + forskydning</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Inverterende: TX = sum − RX (send i LSB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Transponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX-frekvens:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Uden for dette område afvises udsendelse; lad stå på 0 for at springe kontrollen over.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Uplink fra:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Uplink til:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>f.eks. AO-7 (tom: ikke en satellit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Satellit (SAT_NAME i loggen):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK og gå til RX-frekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Sum uplink + downlink:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>TX-forskydning fra RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Fra: RX og TX virker som normalt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Eget par: indtast RX-frekvensen og TX-forskydningen (eller summen for en inverterende transponder).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX-frekvens %1 MHz → TX på %2 MHz ved 1500 Hz lydforskydning (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>inverterende: hæves lyden, sænkes uplinket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>ikke-inverterende</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Advarsel: denne TX-frekvens er ugyldig eller uden for uplink-området, udsendelse vil blive afvist.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Kræver Indstillinger › Radio › Split-drift „Radio“ eller „Fake It“: RX og TX sendes separat til radioen, TX er aldrig automatisk og afvises, hvis radioen ikke er på den beregnede TX-frekvens. Med transvertere, en upkonverter eller en LNB angiver du lokaloscillatorerne i Indstillinger › Frekvenser › Stationsoplysninger: RX-forskydningen på downlink-båndet og TX-forskydningen på uplink-båndet. Parret er kun aktivt, mens RX-frekvensen er nær dets frekvens; ellers virker alt som normalt. QSO&apos;en logges på uplinket (FREQ/BAND) med downlinket i FREQ_RX/BAND_RX; allerede kørt og advarsler om nyt bånd bruger uplink-båndet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Inverterende transponder: uplinket skal sendes i LSB (Indstillinger › Radio › Mode på „Ingen“ og TX-VFO&apos;en i LSB/LSB-D på radioen), ellers ankommer FT8-tonerne spejlvendt.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

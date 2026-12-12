@@ -17480,6 +17480,126 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ja FSK441: kui ei saada, võta vastu ainult ühes T/R perioodis (rahvarohked piirkonnad, tugevad soovimatud jaamad). Välja jäetud perioodis ei dekodeerita midagi ja MS-ekraan näitab seda hallina; klõps MS-ekraanil dekodeerib selle siiski. Kui Luba Tx on sees, otsustab järjestus ja teise jaama periood võetakse alati vastu. Salvestatakse iga režiimi jaoks eraldi.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Väljas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX paar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Lisatakse raadiole saadetavale vastuvõtusagedusele, nt QO-100 LNB triivi kompenseerimiseks. Näidatav sagedus ei muutu. Reguleeri, kuni majakas või sinu enda signaal on õiges kohas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX parandus (LNB triiv):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Mitte ümberpöörav: TX = RX + nihe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Ümberpöörav: TX = summa − RX (saada LSB-s)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Transponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX-sagedus:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Väljaspool seda vahemikku saatmine keelatakse; jäta 0, et kontrolli vahele jätta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Üleslink alates:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Üleslink kuni:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>nt AO-7 (tühi: pole satelliit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Satelliit (SAT_NAME logis):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK ja mine RX-sagedusele</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Üleslingi + allalingi summa:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>TX nihe RX-ist:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Väljas: RX ja TX töötavad nagu tavaliselt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Oma paar: sisesta RX-sagedus ja TX nihe (või ümberpöörava transpondri puhul summa).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX-sagedus %1 MHz → TX %2 MHz-l 1500 Hz helinihke juures (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>ümberpöörav: heli tõstmine langetab üleslinki</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>mitte ümberpöörav</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Hoiatus: see TX-sagedus on vigane või üleslingi vahemikust väljas, saatmine keelatakse.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Vajab Seaded › Raadio › Splitis töötamine „Rig” või „Fake It”: RX ja TX saadetakse raadiole eraldi, TX pole kunagi automaatne ja keelatakse, kui raadio pole arvutatud TX-sagedusel. Transverterite, üleskonverteri või LNB-ga sisesta kohalikud ostsillaatorid menüüs Seaded › Sagedused › Jaama info: RX nihe allalingi sagedusalal ja TX nihe üleslingi sagedusalal. Paar on aktiivne ainult siis, kui RX-sagedus on selle sageduse lähedal; mujal töötab kõik nagu tavaliselt. QSO kantakse logisse üleslingil (FREQ/BAND), allalink väljadele FREQ_RX/BAND_RX; varem töötatud ja uue sagedusala hoiatused kasutavad üleslingi sagedusala.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Ümberpöörav transponder: üleslink tuleb saata LSB-s (Seaded › Raadio › Režiim „Puudub” ja raadio TX VFO LSB/LSB-D peal), muidu jõuavad FT8 toonid kohale tagurpidi.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

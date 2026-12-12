@@ -17101,6 +17101,126 @@ staat al in CALL3.TXT, wil je het vervangen?</translation>
         <source>Hound (SuperFox) for %1. TX stays off: enable it to call the Fox.</source>
         <translation>Hound (SuperFox) voor %1. TX blijft uit: schakel hem in om de Fox aan te roepen.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Uit</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX-paar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Opgeteld bij de ontvangstfrequentie die naar de radio wordt gestuurd, bijv. om de drift van een QO-100-LNB te compenseren. De getoonde frequentie verandert niet. Pas het aan tot het baken of je eigen signaal valt waar het hoort.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX-correctie (LNB-drift):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Niet-inverterend: TX = RX + offset</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Inverterend: TX = som − RX (zenden in LSB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Transponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX-dial:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Zending wordt buiten dit bereik geweigerd; laat 0 om de controle over te slaan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Uplink van:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Uplink naar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>bijv. AO-7 (leeg: geen satelliet)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Satelliet (log SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK en naar RX-frequentie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Som uplink + downlink:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>TX-offset t.o.v. RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Uit: RX en TX werken als gewoonlijk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Eigen paar: voer de RX-dial en de TX-offset in (of de som voor een inverterende transponder).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX-dial %1 MHz → TX op %2 MHz voor een audio-offset van 1500 Hz (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>inverterend: de audio omhoog verplaatst de uplink omlaag</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>niet-inverterend</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Waarschuwing: deze TX-frequentie is ongeldig of valt buiten het uplinkbereik, zenden wordt geweigerd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Vereist Instellingen › Radio › Split-bediening “Rig” of “Fake It”: RX en TX worden apart naar de radio gestuurd, TX is nooit automatisch en wordt geweigerd als de radio niet op de berekende TX-frequentie staat. Zet bij transverters, een upconverter of een LNB de lokale oscillatoren in Instellingen › Frequenties › Stationsinformatie: de RX-offset op de downlinkband en de TX-offset op de uplinkband. Het paar is alleen actief zolang de RX-afstemming dicht bij zijn frequentie staat; elders werkt alles zoals gewoonlijk. De QSO wordt gelogd op de uplink (FREQ/BAND) met de downlink in FREQ_RX/BAND_RX; eerder-gewerkt- en nieuwe-band-meldingen gebruiken de uplinkband.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Inverterende transponder: de uplink moet in LSB worden uitgezonden (zet Instellingen › Radio › Modus op “Geen” en zet de TX-VFO op de radio in LSB/LSB-D), anders komen de FT8-tonen omgekeerd aan.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

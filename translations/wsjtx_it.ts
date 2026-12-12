@@ -20870,6 +20870,359 @@ Avvio?</translation>
         <source>You can change them again later in Settings › General › Font.</source>
         <translation>Potrai cambiarli ancora in Impostazioni › Generale (Tipo Carattere e Carattere del testo decodificato).</translation>
     </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Crea pacchetto per l&apos;assistenza…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>Un .zip per IC8TEM con il registro verboso, le impostazioni senza password e la descrizione del PC. Non viene inviato nulla.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Attivatori Parks on the Air (api.pota.app), letti ogni 90 s mentre questa finestra è aperta</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>righe verdi = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>spot POTA di %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ persi: quel CQ è stato sentito in %1, ora il modo è %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ persi: quel CQ è stato sentito in %1, ora la banda è %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX nel buco libero: non durante la trasmissione</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX nel buco libero: solo in FT8 e FT4 (non da Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX nel buco libero: ancora nessuna decodifica su questa banda</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX nel buco libero: nessun tratto libero di almeno %1 Hz, la TX resta a %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>TX %1 Hz: centro del tratto libero %2-%3 Hz (decodifiche degli ultimi %4 periodi)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX nel buco libero più largo</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Porta la frequenza TX al centro del tratto libero più largo fra 250 e 2950 Hz, guardando le decodifiche degli ultimi 4 periodi (FT8, FT4). Solo quando lo chiedi tu: mai da sola.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>TX nel buco libero più largo (Ctrl+Maiusc+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>TX nel buco libero più largo</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ persi…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Chi ha chiamato CQ e non è nel log su quella banda: nominativo, banda, ultimo SNR, quante volte sentito, da quanto tempo. Raccoglie solo mentre la finestra è aperta.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Nascondi le portanti fisse (maschera imparata)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Impara le frequenze audio con una portante fissa (resta anche cambiando la frequenza della radio) e le disegna al livello del rumore nella cascata. Solo il disegno: ai decoder arriva l&apos;audio invariato. La maschera si spegne da sola quando la portante sparisce e resta fra un avvio e l&apos;altro.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Spento</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>Coppia RX/TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Si somma alla frequenza di ricezione mandata alla radio, ad esempio per compensare la deriva dell&apos;LNB di QO-100. La frequenza mostrata non cambia. Regolala finché il beacon o il tuo segnale cadono dove devono.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>Correzione RX (deriva LNB):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Non invertente: TX = RX + scostamento</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Invertente: TX = somma − RX (trasmetti in LSB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Trasponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>Dial RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Fuori da questo intervallo la trasmissione è rifiutata; lascia 0 per non controllare.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Salita da:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Salita fino a:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>es. AO-7 (vuoto: non è un satellite)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Satellite (SAT_NAME nel log):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK e vai alla frequenza RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Somma salita + discesa:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>Scostamento TX da RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Spento: RX e TX funzionano come sempre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Coppia personale: inserisci il dial RX e lo scostamento di TX (o la somma per un trasponder invertente).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>Dial RX %1 MHz → TX su %2 MHz con l&apos;audio a 1500 Hz (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>invertente: alzando l&apos;audio la salita scende</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>non invertente</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Attenzione: questa frequenza di TX non è valida o è fuori dalla salita, la trasmissione sarà rifiutata.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Serve Impostazioni › Radio › Operazione in Split «Rig» o «Simula»: RX e TX vanno alla radio separatamente, la TX non è mai automatica ed è rifiutata se la radio non è sulla frequenza di TX calcolata. Con transverter, upconverter o LNB metti gli oscillatori locali in Impostazioni › Frequenze › Informazioni Stazione: l&apos;offset RX sulla banda di discesa e l&apos;offset TX sulla banda di salita. La coppia è attiva solo con il dial RX vicino alla sua frequenza; altrove tutto funziona come sempre. Il QSO si registra sulla salita (FREQ/BAND) con la discesa in FREQ_RX/BAND_RX; già lavorati e avvisi di banda nuova usano la banda di salita.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Trasponder invertente: la salita va trasmessa in LSB (Impostazioni › Radio › Modo su «Nessuno» e VFO di TX in LSB/LSB-D sulla radio), altrimenti i toni FT8 arrivano capovolti.</translation>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: massimo di decodifiche per periodo</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>Il JT65 si ferma dopo questo numero di decodifiche in un periodo (come «Max decoded signals» di MSHV): sui PC lenti il decoder finisce in tempo. Tutte = nessun limite</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: riga per i periodi senza decodifiche</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>In Attività di banda una riga tratteggiata «nessuna decodifica» segna ogni periodo di ricezione senza decodifiche (come MSHV). Non nei periodi di TX né in quelli esclusi dalla ricezione</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Avvisa se chiami una stazione già collegata (banda e modo)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Dopo il doppio clic su una decodifica, la barra di stato dice se il nominativo è già nel log su questa banda e modo. Solo un avviso: la chiamata va avanti come sempre</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Copia giornaliera del log (ultimi 14 giorni)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Ogni giorno, e poi ogni ora, il log ADIF e wsjtx.log si copiano nella cartella log-copies (una cartella per giorno, si tengono le ultime 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Apri la cartella delle copie del log</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Apri la cartella dei rapporti di crash</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Esporta le impostazioni di NBMODES in un file…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Scrive tutte le impostazioni in un file .ini, senza password e chiavi dei servizi</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importa le impostazioni di NBMODES da un file…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Legge un file fatto con «Esporta le impostazioni di NBMODES»: i valori valgono dal prossimo avvio</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Avvisa se l&apos;ALC resta sopra metà scala</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>In TX, se l&apos;ALC della radio resta sopra il 50% per 3 secondi la barra di stato avvisa una volta per trasmissione: abbassa Vol TX (nei modi digitali l&apos;ALC non deve lavorare). Servono potenza e ROS dal CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Avvisa se la potenza scende sotto la metà</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>In TX, se la potenza letta dalla radio resta sotto la metà di quella della trasmissione precedente su questa banda per 3 secondi, la barra di stato avvisa una volta: controlla antenna, amplificatore e cavi</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Invia 73 dopo RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Acceso (come sempre): dopo il mio R+rapporto e l&apos;RR73 del DX si manda un 73. Spento (come MSHV): il QSO si registra all&apos;RR73 e la trasmissione si ferma senza il 73. FT8, FT4, FT2 e Q65; non con le attività speciali o il Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>L&apos;ultima volta NBMODES si è chiuso per un crash: rapporto salvato (File › Log › Apri la cartella dei rapporti di crash)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>nessuna decodifica</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Esporta le impostazioni di NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Impostazioni (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Impossibile scrivere %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Impostazioni esportate: %1 valori (password e chiavi lasciate fuori)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importa le impostazioni di NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>Nessuna impostazione trovata in %1</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 valori saranno applicati al prossimo avvio di NBMODES (password, posizioni delle finestre, altre configurazioni, cartelle, porte della radio, schede audio, nominativo e locatore restano come sono). Continuare?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Chiudi e riapri NBMODES per applicare le impostazioni.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC al %1%: abbassa Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Potenza %1 W, sotto la metà della trasmissione prima (%2 W): controlla antenna e cavi</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 è già nel log su %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Split libero: la radio serve solo per il PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Il programma non manda alla radio nessuna frequenza di TX: scegli Impostazioni › Radio › Rig «None» con il PTT DTR o RTS sulla porta COM della radio (o il VOX), Operazione in Split «Nessuno», e regola la radio a mano. La frequenza mostrata e scritta nel log è quella della coppia, es. QO-100: RX 10489,540, TX 2400,040 MHz (radio a 432,040 MHz con un up-converter da 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Split libero: la radio fa solo il PTT. Impostazioni › Radio: Rig «None» e PTT DTR o RTS sulla porta COM della radio (o VOX), Operazione in Split «Nessuno». Il programma non manda nessuna frequenza di TX: regola la radio a mano perché trasmetta sulla salita %1 MHz al dial (dial della radio = salita meno l&apos;oscillatore dell&apos;up-converter, es. 2400,040 − 1968 = 432,040 MHz). La frequenza mostrata è la discesa: «OK e vai alla frequenza RX» la porta a %2 MHz. Il QSO si registra sulla salita (FREQ/BAND) con la discesa in FREQ_RX/BAND_RX; la trasmissione è rifiutata solo se la salita esce dal trasponder.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

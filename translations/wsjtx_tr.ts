@@ -17475,6 +17475,126 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ve FSK441: yayın yapmazken yalnızca tek bir T/R periyodunda al (kalabalık bölgeler, güçlü istenmeyen istasyonlar). Hariç tutulan periyotta hiçbir şey çözülmez ve MS ekranı onu gri gösterir; MS ekranına tıklamak onu yine de çözer. TX Etkinleştir açıkken sıra karar verir ve karşı istasyonun periyodu her zaman alınır. Her mod için ayrı kaydedilir.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX çifti:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Telsize gönderilen alış frekansına eklenir, ör. bir QO-100 LNB&apos;sinin kaymasını dengelemek için. Gösterilen frekans değişmez. Bikın veya kendi sinyaliniz olması gereken yere düşene kadar ayarlayın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX düzeltmesi (LNB kayması):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Ters çevirmeyen: TX = RX + kaydırma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Ters çeviren: TX = toplam − RX (LSB&apos;de gönder)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Transponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX frekansı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Bu aralığın dışında gönderim reddedilir; denetimi atlamak için 0 bırakın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Uplink başlangıcı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Uplink bitişi:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>ör. AO-7 (boş: uydu değil)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Uydu (logda SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>Tamam ve RX frekansına git</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Uplink + downlink toplamı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>RX&apos;e göre TX kaydırması:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Kapalı: RX ve TX her zamanki gibi çalışır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Özel çift: RX frekansını ve TX kaydırmasını girin (ters çeviren transponder için toplamı).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX frekansı %1 MHz → 1500 Hz ses kaydırmasında TX %2 MHz (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>ters çeviren: sesi yükseltmek uplink&apos;i düşürür</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>ters çevirmeyen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Uyarı: bu TX frekansı geçersiz veya uplink aralığı dışında, gönderim reddedilecek.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Ayarlar › Telsiz › Split Çalışma “Telsiz” veya “Taklit” gerekir: RX ve TX telsize ayrı gönderilir, TX hiçbir zaman otomatik değildir ve telsiz hesaplanan TX frekansında değilse reddedilir. Transverter, upconverter veya LNB ile yerel osilatörleri Ayarlar › Frekanslar › İstasyon Bilgileri bölümüne girin: downlink bandında RX kaydırmasını, uplink bandında TX kaydırmasını. Çift yalnızca RX frekansı kendi frekansına yakınken etkindir; başka yerlerde her şey her zamanki gibi çalışır. QSO uplink&apos;te (FREQ/BAND), downlink FREQ_RX/BAND_RX alanlarında olacak şekilde loglanır; daha önce çalışılanlar ve yeni bant uyarıları uplink bandını kullanır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Ters çeviren transponder: uplink LSB&apos;de gönderilmelidir (Ayarlar › Telsiz › Mod “Yok” ve telsizde TX VFO LSB/LSB-D), aksi halde FT8 tonları ters gelir.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -17354,6 +17354,126 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 un FSK441: kad neraidāt, uztvert tikai vienā T/R periodā (pārpildītas vietas, spēcīgas nevēlamas stacijas). Izslēgtajā periodā nekas netiek dekodēts, un MS displejs to rāda pelēku; klikšķis uz MS displeja to tomēr dekodē. Ja Iespējot Tx ir ieslēgts, izlemj secība, un korespondenta periods vienmēr tiek uztverts. Saglabā katram režīmam atsevišķi.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX pāris:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Tiek pieskaitīts uz radio sūtītajai uztveršanas frekvencei, piem., lai kompensētu QO-100 LNB dreifu. Parādītā frekvence nemainās. Regulējiet, līdz bāka vai jūsu signāls nonāk vajadzīgajā vietā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX korekcija (LNB dreifs):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Neinvertējošs: TX = RX + nobīde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Invertējošs: TX = summa − RX (raidīt LSB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Transponders:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX frekvence:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Ārpus šī diapazona raidīšana tiek atteikta; atstājiet 0, lai nepārbaudītu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Augšupsaite no:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Augšupsaite līdz:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>piem., AO-7 (tukšs: nav pavadonis)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Pavadonis (SAT_NAME žurnālā):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>Labi un pāriet uz RX frekvenci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Augšupsaites + lejupsaites summa:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>TX nobīde no RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Izslēgts: RX un TX darbojas kā parasti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Savs pāris: ievadiet RX frekvenci un TX nobīdi (vai summu invertējošam transponderim).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX frekvence %1 MHz → TX uz %2 MHz pie 1500 Hz audio nobīdes (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>invertējošs: paceļot audio, augšupsaite nolaižas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>neinvertējošs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Uzmanību: šī TX frekvence nav derīga vai ir ārpus augšupsaites diapazona, raidīšana tiks atteikta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Nepieciešams Iestatījumi › Radio › Split darbība „Iekārta” vai „Imitēt”: RX un TX uz radio tiek sūtīti atsevišķi, TX nekad nav automātisks un tiek atteikts, ja radio nav uz aprēķinātās TX frekvences. Ar transverteriem, augšupkonvertoru vai LNB ievadiet vietējos oscilatorus sadaļā Iestatījumi › Frekvences › Stacijas informācija: RX nobīdi lejupsaites joslā un TX nobīdi augšupsaites joslā. Pāris ir aktīvs tikai tad, kad RX frekvence ir tuvu tā frekvencei; citur viss darbojas kā parasti. QSO tiek ierakstīts žurnālā augšupsaitē (FREQ/BAND) ar lejupsaiti laukos FREQ_RX/BAND_RX; jau nostrādātie un jaunas joslas brīdinājumi izmanto augšupsaites joslu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Invertējošs transponders: augšupsaite jāraida LSB (Iestatījumi › Radio › Režīms uz „Nav” un radio TX VFO uz LSB/LSB-D), citādi FT8 toņi pienāk apgriezti.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

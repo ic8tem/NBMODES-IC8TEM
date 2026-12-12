@@ -17101,6 +17101,126 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Hound (SuperFox) for %1. TX stays off: enable it to call the Fox.</source>
         <translation>%1 के लिए Hound (SuperFox)। TX बंद रहता है: Fox को कॉल करने के लिए इसे सक्षम करें।</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX जोड़ी:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>रिग को भेजी गई रिसीव आवृत्ति में जोड़ा जाता है, उदा. QO-100 LNB के बहाव की भरपाई के लिए। दिखाई गई आवृत्ति नहीं बदलती। इसे तब तक समायोजित करें जब तक बीकन या आपका अपना सिग्नल सही जगह न आ जाए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX सुधार (LNB बहाव):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>गैर-उलटा: TX = RX + ऑफ़सेट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>उलटा: TX = योग − RX (LSB में प्रसारण)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>ट्रांसपोंडर:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX डायल:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>इस सीमा के बाहर प्रसारण अस्वीकृत; जाँच छोड़ने को 0 रखें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>अपलिंक से:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>अपलिंक:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>जैसे AO-7 (खाली: उपग्रह नहीं)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>उपग्रह (लॉग SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>ठीक है और RX आवृत्ति पर जाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>अपलिंक + डाउनलिंक का योग:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>RX से TX ऑफ़सेट:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>बंद: RX और TX सामान्य रूप से चलते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>कस्टम जोड़ी: RX डायल और TX ऑफ़सेट दर्ज करें (या उलटे ट्रांसपोंडर के लिए योग)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX डायल %1 MHz → 1500 Hz ऑडियो ऑफ़सेट के लिए %2 MHz पर TX (%3)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>उलटा: ऑडियो ऊपर करने से अपलिंक नीचे जाता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>गैर-उलटा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>चेतावनी: यह TX आवृत्ति अमान्य है या अपलिंक सीमा से बाहर है, प्रसारण अस्वीकार किया जाएगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>सेटिंग्स › रेडियो › स्प्लिट संचालन “रिग” या “Fake It” आवश्यक है: RX और TX रिग को अलग-अलग भेजे जाते हैं, TX कभी स्वचालित नहीं होता और यदि रिग गणना की गई TX आवृत्ति पर नहीं है तो अस्वीकार कर दिया जाता है। ट्रांसवर्टर, अपकन्वर्टर या LNB के साथ स्थानीय ऑसिलेटर सेटिंग्स › आवृत्तियाँ › स्टेशन जानकारी में डालें: डाउनलिंक बैंड पर RX ऑफ़सेट और अपलिंक बैंड पर TX ऑफ़सेट। जोड़ी तभी सक्रिय होती है जब RX डायल उसकी आवृत्ति के पास हो; अन्यत्र सब कुछ सामान्य रूप से काम करता है। QSO अपलिंक (FREQ/BAND) पर लॉग होता है और डाउनलिंक FREQ_RX/BAND_RX में; पहले संपर्क किए और नए बैंड की चेतावनियाँ अपलिंक बैंड का उपयोग करती हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>उलटने वाला ट्रांसपोंडर: अपलिंक LSB में प्रसारित होना चाहिए (सेटिंग्स › रेडियो › मोड को “कोई नहीं” पर सेट करें और रिग पर TX VFO को LSB/LSB-D में रखें), अन्यथा FT8 टोन उलटे पहुँचते हैं।</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

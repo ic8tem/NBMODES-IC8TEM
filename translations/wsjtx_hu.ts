@@ -17675,6 +17675,126 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 és FSK441: vétel csak az egyik T/R periódusban, amikor nem ad (zsúfolt területek, erős nem kívánt állomások). A kizárt periódusban semmi sem dekódolódik, és az MS kijelző szürkén mutatja; az MS kijelzőre kattintva mégis dekódolja. Bekapcsolt „TX engedélyezése” mellett a sorrend dönt, és az ellenállomás periódusa mindig vételre kerül. Üzemmódonként mentve.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX pár:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Hozzáadódik a rádióhoz küldött vételi frekvenciához, pl. a QO-100 LNB driftjének kiegyenlítésére. A megjelenített frekvencia nem változik. Addig állítsd, amíg a jeladó vagy a saját jeled a helyére nem kerül.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX-korrekció (LNB drift):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Nem invertáló: TX = RX + eltolás</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Invertáló: TX = összeg − RX (LSB-ben adj)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>Transzponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX-frekvencia:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Ezen a tartományon kívül az adás tiltott; hagyd 0-n az ellenőrzés kihagyásához.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>Uplink ettől:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>Uplink eddig:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>pl. AO-7 (üres: nem műhold)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Műhold (SAT_NAME a naplóban):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK, és ugrás az RX-frekvenciára</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Uplink + downlink összege:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>TX-eltolás az RX-hez képest:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Ki: az RX és a TX a szokásos módon működik.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Egyéni pár: add meg az RX-frekvenciát és a TX-eltolást (vagy invertáló transzpondernél az összeget).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX-frekvencia %1 MHz → TX %2 MHz-en 1500 Hz-es hangeltolásnál (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>invertáló: a hang emelése az uplinket lefelé tolja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>nem invertáló</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Figyelem: ez a TX-frekvencia érvénytelen vagy az uplink tartományon kívül esik, az adás tiltott lesz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Szükséges: Beállítások › Rádió › Osztott (Split) működés „Rádió” vagy „Szimulál”: az RX és a TX külön megy a rádióhoz, a TX soha nem automatikus, és tiltott, ha a rádió nincs a kiszámított TX-frekvencián. Transzverterek, upkonverter vagy LNB esetén a helyi oszcillátorokat a Beállítások › Frekvenciák › Állomás információk alatt add meg: az RX-eltolást a downlink sávon, a TX-eltolást az uplink sávon. A pár csak akkor aktív, ha az RX-frekvencia a saját frekvenciája közelében van; máshol minden a szokásos módon működik. A QSO az uplinken kerül a naplóba (FREQ/BAND), a downlink a FREQ_RX/BAND_RX mezőbe; a korábbi QSO-k és az új sáv figyelmeztetések az uplink sávot használják.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Invertáló transzponder: az uplinket LSB-ben kell adni (Beállítások › Rádió › Mód „Nincs”, a rádión a TX VFO LSB/LSB-D), különben az FT8 hangok fordítva érkeznek.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

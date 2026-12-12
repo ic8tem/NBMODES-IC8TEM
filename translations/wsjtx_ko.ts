@@ -17099,6 +17099,126 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Hound (SuperFox) for %1. TX stays off: enable it to call the Fox.</source>
         <translation>%1에 대한 Hound (SuperFox). TX는 꺼진 상태로 유지됩니다: Fox를 호출하려면 TX를 활성화하십시오.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
+        <source>Off</source>
+        <translation>끔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="76"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX 쌍:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>무전기에 보내는 수신 주파수에 더해집니다. 예: QO-100 LNB의 드리프트를 보정하는 데 사용합니다. 표시되는 주파수는 바뀌지 않습니다. 비콘이나 자신의 신호가 제자리에 올 때까지 조정하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX 보정 (LNB 드리프트):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="89"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>비반전: TX = RX + 오프셋</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="90"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>반전: TX = 합 − RX (LSB로 송신)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="91"/>
+        <source>Transponder:</source>
+        <translation>트랜스폰더:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="100"/>
+        <source>RX dial:</source>
+        <translation>RX 다이얼:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>이 범위 밖에서는 송신이 거부됩니다. 검사를 건너뛰려면 0으로 두십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>Uplink from:</source>
+        <translation>업링크 출처:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Uplink to:</source>
+        <translation>업링크 대상:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="111"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>예: AO-7 (비어 있음: 위성 아님)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="112"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>위성 (로그 SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="122"/>
+        <source>OK and go to RX frequency</source>
+        <translation>확인 후 RX 주파수로 이동</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>업링크 + 다운링크 합:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="189"/>
+        <source>TX offset from RX:</source>
+        <translation>RX 대비 TX 오프셋:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="192"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>끔: RX와 TX가 평소처럼 작동합니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>사용자 지정 쌍: RX 다이얼과 TX 오프셋을 입력하십시오 (반전 트랜스폰더는 합계).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX 다이얼 %1 MHz → 오디오 오프셋 1500 Hz에서 TX는 %2 MHz (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>반전: 오디오를 올리면 업링크가 내려갑니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="204"/>
+        <source>non-inverting</source>
+        <translation>비반전</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>경고: 이 TX 주파수가 유효하지 않거나 업링크 범위를 벗어났습니다. 송신이 거부됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>설정 › 무전기 › 스플릿 운용이 “무전기” 또는 “가상”이어야 합니다: RX와 TX를 무전기에 따로 보내며, TX는 절대 자동이 아니고 무전기가 계산된 TX 주파수에 있지 않으면 거부됩니다. 트랜스버터, 업컨버터 또는 LNB를 사용하면 국부 발진기를 설정 › 주파수 › 스테이션 정보에 입력하십시오: 다운링크 밴드에는 RX 오프셋, 업링크 밴드에는 TX 오프셋. 쌍은 RX 다이얼이 해당 주파수 근처에 있을 때만 활성화되며, 그 밖에서는 모든 것이 평소처럼 작동합니다. QSO는 업링크 (FREQ/BAND)로 기록되고 다운링크는 FREQ_RX/BAND_RX에 들어갑니다; 이전 교신 및 새 밴드 알림은 업링크 밴드를 사용합니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>반전 트랜스폰더: 업링크는 LSB로 송신해야 합니다 (설정 › 무전기 › 모드를 “없음”으로 설정하고 무전기의 TX VFO를 LSB/LSB-D로 두십시오). 그렇지 않으면 FT8 톤이 뒤집혀 도착합니다.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
