@@ -163,8 +163,12 @@ L'elenco completo con le date è in `docs/REQUISITI-IC8TEM.md` e `docs/COMMIT-MA
 7. **Condizioni sull'uso dei nomi FT8 e FT4**: vedi il punto 9 qui sotto (MAP con «Sblocca», Caccia).
 8. **SuperFox, `lib/superfox/qpc/qpc_n127k50q128.c`** (tabelle del codice polare di Nico Palermo IV3NWV, arrivato
    con la beta8): l'intestazione dice che il file NON è software libero, che è concesso solo per l'uso con WSJT-X e che
-   le opere derivate non possono usarlo senza il permesso scritto dell'autore. NBMODES è un'opera derivata di WSJT-X:
-   serve il permesso di IV3NWV, oppure togliere il file e la decodifica SuperFox.
+   le opere derivate non possono usarlo senza il permesso scritto dell'autore. NBMODES è un'opera derivata di WSJT-X.
+   Le stesse tabelle sono anche in `mshv/HvDecoderMs/decodersfox.cpp` (MSHV, riscritto in C++ da LZ2HV e distribuito
+   come GPL, compilato da `CMake/Mshv.cmake`): confrontate il 12/12, sono identiche. **Decisione di IC8TEM (12/12):**
+   «fallo uguale pure tu», cioè NBMODES le usa come fa MSHV, che le distribuisce da anni senza proteste note.
+   L'intestazione di IV3NWV resta intatta e il codice polare resta attribuito a lui (finestra Informazioni, riga
+   SuperFox). Non risulta un permesso scritto: se IV3NWV lo chiede, si tolgono i due file e la decodifica SuperFox.
 
 ## 9. Condizioni sull'uso dei nomi «FT8» e «FT4»
 
