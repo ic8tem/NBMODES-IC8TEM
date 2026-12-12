@@ -2849,20 +2849,22 @@ comments field.</string>
               </property>
              </widget>
             </item>
-            <!-- IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
-                 i programmi di log che accettano solo «WSJT-X» come nome del client scartano i messaggi di NBMODES -->
-            <item>
-             <widget class="QCheckBox" name="udp_id_wsjtx_check_box">
-              <property name="toolTip">
-               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-              </property>
-              <property name="text">
-               <string>Identify as WSJT-X over UDP</string>
-              </property>
-             </widget>
-            </item>
            </layout>
           </item>
+           <!-- IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):
+                i programmi di log che accettano solo «WSJT-X» come nome del client scartano i messaggi di NBMODES.
+                12/12: in una riga sua sotto le due colonne. Nella colonna delle caselle allargava quella colonna e l avviso
+                rosso del server UDP (colonna di sinistra) andava a capo senza spazio, tagliato (test_configuration_udp_destinations) -->
+           <item row="2" column="0" colspan="2">
+           <widget class="QCheckBox" name="udp_id_wsjtx_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Identify as WSJT-X over UDP</string>
+            </property>
+           </widget>
+           </item>
          </layout>
         </widget>
        </item>
