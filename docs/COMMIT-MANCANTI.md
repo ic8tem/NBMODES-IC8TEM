@@ -1,5 +1,27 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 390 (12/12): studio CPU e RAM sulla 1.10.0 (per la versione dopo la 1.10.0)
+
+IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e RAM, senza distruggere le prestazioni dell'intero programma».
+
+Studio con misure sull'eseguibile 1.10.0 (FT8, FT4, MSK144, FSK441, Q65; vista normale e compatta; corsa di 45 minuti) e sul registro dell'operatore (copia), con revisione avversaria. Nessun codice cambiato. Tabella completa: `NBMODES-build/memoria/studio-cpu-ram-12dic.md`. Da scegliere con IC8TEM; in ordine:
+- **Decodifiche identiche:**
+  - A1: database dei nominativi della fase tardiva (`QSet<QString>` di 1,32 M voci, `widgets/mainwindow_late.cpp:476-493`) sostituito da un vettore di hash. Risparmio −120 MB di RAM vera: nel registro il programma passa da 280 a 413 MB quando lo carica.
+  - A2: lavori periodici della GUI, tutti insieme (barra del periodo 5 volte/s, `displayDialFrequency` con unpolish/polish ogni secondo, orologio e riga «periodo» senza misura fissa, pillole delle bande ogni 500 ms). Valgono 50-70% della CPU della GUI a riposo.
+  - A3/A4/A6: picchi di CALL3 (`nbmVerifyCall3`, via completa di G7, reserve di `Call3Index`), da 35 a 165 MB.
+  - A5: TLS di 2,5 MB per thread nella sottrazione ft8var.
+  - A7: ricampionamento 11025 di MSHV fuori dalla GUI.
+  - A8: `.rodata` di ICU in sola lettura (−31,6 MB di impegnata).
+  - A9-A13: impegnata (d2, DecoderMs, .bss Fortran, motori MSHV non liberati).
+- **Cambiano una funzione (decide IC8TEM):**
+  - B1: motore dei caratteri FreeType (−60% dei campioni attivi della GUI, aspetto un po' diverso).
+  - B2: motore MSHV della fase tardiva sui PC a 2 core (0,02 righe nuove a periodo per 1,6 s di CPU su i7).
+  - B3: fase tardiva saltata nei periodi trasmessi.
+  - B4: `mskrtd` fermo in TX.
+  - B5: difetto dei clic MSK144 mandati a MSHV a 11025 Hz invece di 12000.
+  - B6: ping automatici MSK144 più leggeri.
+- **Restano aperti come prima:** #17, #22, indici del logbook, motore della fase tardiva al cambio FT8↔FT4.
+
 ## Voce 381 (12/12 sera): sorgente SDR TCI visibile a chi la usa (IW2DNI, SunSDR), per la versione dopo la 1.10.0
 
 IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte? c'è uno spettro che può vedere?». Studio sul codice con 2 verifiche avversarie. Nella 1.10.0 corretti solo l'avviso «Nessun audio» (sorgente giusta, «dalla l'SDR») e l'avviso quando «Ricevi dall'SDR» non ha effetto con l'audio TCI. Resta da fare:
