@@ -576,6 +576,10 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Idee di JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) riscritte in C++ senza copiare codice: pausa delle decodifiche SDR durante la TX, correzione ppm, soglia del blanker, colori e avvisi della banda larga, uscite cluster DX/UDP, uscita I/Q per QMAP/MAP65.</translation>
+    </message>
+    <message>
         <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
         <translation>Idee riscritte senza copiare codice: noise blanker dell&apos;SDR nello spirito di Linrad (Leif Asbrink, SM5BSZ); somma dei ping deboli FSK441 da FSK441-PLUS (GW4WND, MIT); regole di invio a Club Log da Club Log Universal Listener (IK2JUB, MIT).</translation>
     </message>

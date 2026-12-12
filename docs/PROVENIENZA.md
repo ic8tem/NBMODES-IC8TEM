@@ -83,6 +83,7 @@ Qui non c'è codice copiato: IC8TEM ha preso l'idea o il comportamento e l'ha sc
 | Collegamento di rete alle radio Icom (`Audio/NbmIcomLan.*`, nucleo da MSHV-IC8TEM di IC8TEM) | protocollo come documentato da wfview e kappanhang | wfview: Elliott Liggett W6EL, Phil Taylor M0VSE e collaboratori; kappanhang: Norbert Varga HA2NON | GPLv3; MIT |
 | I/Q dell'IC-7610 dalla porta [USB 2] (`Audio/NbmSdrIcomD3xx.cpp`) | ic7610ftdi | Christoph Berg DF7CB | MIT |
 | Noise blanker «smart» sull'I/Q dell'SDR (`Audio/NbmSmartBlanker.hpp`) | blanker di Linrad | Leif Åsbrink SM5BSZ | — |
+| Funzioni della banda larga e dell'SDR, voci 392-394 (`Audio/NbmSdrCal.hpp`, `Audio/NbmIqOut.hpp`, `widgets/NbmWideWatch.*`, `widgets/NbmWideFeeds.hpp`, `widgets/NbmSpotFormat.hpp`, `widgets/NbmWideModes.hpp`): pausa delle decodifiche SDR in TX, correzione ppm, soglia del blanker, colori e avvisi, uscite cluster DX/UDP/ALL_WIDE, uscita I/Q per QMAP/MAP65; solo idee, nessuna riga copiata | JTSkimmer | Alex Shovkoplyas VE3NEA | GPLv3 |
 | Blanker d'impulsi MSK144 (`mshv/HvDecoderMs/hvmsknoise.h`, punto 1; il punto 2 è codice portato da UHSDR di DL2FW, vedi tabella 2) | NB2 di WDSP | Warren Pratt NR0V | GPLv2 o successiva |
 | Dove stanno i file degli altri programmi (`widgets/NbmSettingsImport.*`) | YA-GT, `UdpDoctor.cs` | da confermare (probabilmente IC8TEM) | — |
 | Voce 150, ramo `v150-fsk441-accum` (non ancora unito): somma dei ping deboli FSK441 e vincolo del QSO (`widgets/NbmFsk441Accum.hpp`) | FSK441-PLUS, `accumulator.rs`, `demod.rs` | Nythbran23 / GW4WND | MIT |

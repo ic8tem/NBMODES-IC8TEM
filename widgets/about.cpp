@@ -124,7 +124,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          " firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).")
     + br
     + QCoreApplication::translate ("CAboutDlg", "Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from"
-         " FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).") + br + br
+         " FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).") + br
+    + QCoreApplication::translate ("CAboutDlg", "Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.") + br + br
 
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Libraries, data and services") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Qt &mdash; The Qt Company, LGPLv3; Hamlib &mdash; The Hamlib Group, LGPL 2.1 or later;"
