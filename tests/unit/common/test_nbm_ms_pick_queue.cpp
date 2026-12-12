@@ -47,6 +47,25 @@ private Q_SLOTS:
     QCOMPARE (mspick::boundaryWaitMs (-100, p), 1100);             // ora negativa: resto positivo
   }
 
+  // revisione delle unioni 1.10.0, punto 4: la pausa si interrompe alla chiusura del programma
+  void pauseStopsOnQuit ()
+  {
+    int slept = 0, calls = 0;
+    bool quit = false;
+    auto q = [&] {return quit;};
+    auto s = [&] (int ms) {slept += ms; ++calls; if (slept >= 300) quit = true;};
+    QVERIFY (mspick::pauseUnlessQuit (0, q, s));                     // niente pausa: si decodifica
+    QCOMPARE (calls, 0);
+    QVERIFY (!mspick::pauseUnlessQuit (6000, q, s));                 // chiusura dopo 0,3 s: interrotta
+    QCOMPARE (slept, 300);
+    QVERIFY (!mspick::pauseUnlessQuit (0, q, s));                    // gia' in chiusura: nemmeno senza pausa
+    quit = false;
+    slept = 0;
+    auto never = [] {return false;};
+    QVERIFY (mspick::pauseUnlessQuit (250, never, [&] (int ms) {slept += ms;}));
+    QCOMPARE (slept, 250);                                           // 100 + 100 + 50
+  }
+
   void tallyFirstLinesThenSummary ()
   {
     LogTally t {5, 300000};

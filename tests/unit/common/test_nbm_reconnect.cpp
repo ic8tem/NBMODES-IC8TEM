@@ -125,6 +125,31 @@ private Q_SLOTS:
     r.failed (100000);                       // un guasto nuovo riparte veloce
     QCOMPARE (r.attempt (100000), 1);
     QVERIFY (r.due (105000));
+    // revisione delle unioni 1.10.0, punto 3: nel registro del CAT una riga al minuto anche a 30 s (shouldLog,
+    // legata al numero, ne scriveva una ogni 6 minuti). Come nbmCatReconnectStart: primo tentativo dopo 5 s
+    {
+      Reconnect c;
+      c.setSlowAfter (60000);
+      c.failed (0, 5000);
+      QList<qint64> logged;
+      for (qint64 now = 0; now <= 600000; now += 1000)
+        if (c.due (now))
+          {
+            int const k = c.attempt (now);
+            if (c.logThis (k)) logged << now;
+            QVERIFY (c.logThis (c.attempts ()) == c.logThis (k));   // la riga «non riuscito» decide uguale
+          }
+      QCOMPARE (logged.mid (0, 5), (QList<qint64> {5000, 10000, 15000, 20000, 25000}));
+      QCOMPARE (logged.mid (5), (QList<qint64> {60000, 120000, 180000, 240000, 300000, 360000, 420000, 480000, 540000, 600000}));
+      Reconnect f;                           // senza setSlowAfter: come shouldLog
+      f.failed (0, 5000);
+      for (qint64 now = 0; now <= 300000; now += 1000)
+        if (f.due (now))
+          {
+            int const k = f.attempt (now);
+            QCOMPARE (f.logThis (k), Reconnect::shouldLog (k));
+          }
+    }
     Reconnect a;                             // senza setSlowAfter (scheda audio): sempre 5 s
     a.failed (0);
     a.attempt (120000);

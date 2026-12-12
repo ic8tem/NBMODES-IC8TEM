@@ -44,6 +44,7 @@ namespace nbm
     {
       if (!retrying_) return 0;
       next_ = now + (slowAfterMs_ > 0 && now - downSince_ >= slowAfterMs_ ? kSlowIntervalMs : kIntervalMs);
+      prevAttempt_ = attempts_ > 0 ? lastAttempt_ : downSince_ - 60000;
       lastAttempt_ = now;
       return ++attempts_;
     }
@@ -81,11 +82,23 @@ namespace nbm
       return attempt >= 1 && (attempt <= 5 || attempt % 12 == 0);
     }
 
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0, punto 3): come shouldLog, ma a tempo: i primi 5 tentativi,
+    // poi il primo di ogni minuto dall'inizio dell'interruzione. Con setSlowAfter (CAT, ogni 30 s dopo il primo minuto)
+    // shouldLog, legata al numero del tentativo, scriveva una riga ogni 12 x 30 s = 6 minuti. attempt = numero
+    // dell'ultimo tentativo (per un numero diverso vale shouldLog)
+    bool logThis (int attempt) const
+    {
+      if (attempt != attempts_ || attempt < 1) return shouldLog (attempt);
+      if (attempt <= 5) return true;
+      return (lastAttempt_ - downSince_) / 60000 != (prevAttempt_ - downSince_) / 60000;
+    }
+
   private:
     bool retrying_ {false};
     int attempts_ {0};
     qint64 next_ {0};
     qint64 lastAttempt_ {0};
+    qint64 prevAttempt_ {0};   // il tentativo prima dell'ultimo (logThis)
     qint64 downSince_ {0};
     qint64 lastDownMs_ {0};
     qint64 slowAfterMs_ {0};   // 0 = sempre ogni 5 s (scheda audio)
