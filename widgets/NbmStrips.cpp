@@ -106,7 +106,11 @@ namespace nbm
     auto * ms = new QPushButton {tr ("Open MS display"), headerRight_};
     spectrum->setToolTip (tr ("Open the wide spectrum and waterfall window"));
     ms->setToolTip (tr ("Open the meteor scatter display (pings and their decodes)"));
-    for (auto * b : {spectrum, ms}) b->setFocusPolicy (Qt::NoFocus);
+    for (auto * b : {spectrum, ms})
+      {
+        b->setFocusPolicy (Qt::NoFocus);
+        b->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);   // mai accorciati da chi sta accanto (tendina dei profili)
+      }
     connect (spectrum, &QPushButton::clicked, this, &TopBars::openSpectrum);
     connect (ms, &QPushButton::clicked, this, [this] {
         if (wspr_) Q_EMIT openSpotMap (); else Q_EMIT openMsDisplay ();

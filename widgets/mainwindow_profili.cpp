@@ -27,6 +27,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
+#include <QToolButton>
 #include <QTimer>
 
 namespace
@@ -177,7 +178,7 @@ void MainWindow::nbmProfRefresh ()
   if (m_nbmProfRow) m_nbmProfRow->setVisible (view == 0);
   // se la fascia compatta l'ha fatta cedere per mancanza di spazio, resta nascosta (nbm::compactbar::Fitter)
   if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1 && !nbm::compactbar::Fitter::yielded (m_nbmProfCombo));
-  if (m_nbmProfCombo2) m_nbmProfCombo2->setVisible (view == 2);
+  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (view == 2);
 }
 
 void MainWindow::nbmProfRebuild ()
@@ -200,6 +201,11 @@ void MainWindow::nbmProfRebuild ()
         {
           auto * b = new QPushButton {QString {list[i].name}.replace ('&', "&&"), m_nbmProfRow};   // «&» non e' una scorciatoia
           b->setCheckable (true);
+          {
+            QFont f = b->font ();   // larghezza col grassetto della linguetta attiva, come Modo e Banda (altrimenti «Profilo '»)
+            f.setBold (true);
+            b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (list[i].name) + 28);
+          }
           b->setProperty ("nbmPill", true);   // stesso aspetto delle pillole di Modo e Banda: l'attiva e' piena
           b->setChecked (i == active);
           b->setFocusPolicy (Qt::NoFocus);
@@ -224,20 +230,38 @@ void MainWindow::nbmProfRebuild ()
       l->addWidget (plus);
       l->addStretch (1);
     }
-  for (auto const& combo : {m_nbmProfCombo, m_nbmProfCombo2})
+  if (auto const combo = m_nbmProfCombo)
     {
-      if (!combo) continue;
       QSignalBlocker b {combo.data ()};
       combo->clear ();
-      // nella fascia compatta (piccola) solo il nome; nella barra dei menu nome e nominativo
-      bool const shortText = combo == m_nbmProfCombo;
-      for (auto const& p : list)
-        combo->addItem (shortText || p.call.isEmpty () ? p.name : QString {"%1 · %2"}.arg (p.name, p.call));
+      // nella fascia compatta (piccola) solo il nome
+      for (auto const& p : list) combo->addItem (p.name);
       combo->setCurrentIndex (active);
       combo->insertSeparator (list.size ());
       combo->addItem (tr ("New profile…"), -1);
       combo->addItem (tr ("Edit this profile…"), -2);
       if (list.size () > 1) combo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
+    }
+  if (m_nbmProfBtn)   // JTDX e fasce in colonna: un pulsante piccolo «▾» col menu dei profili (la barra non ha spazio per altro)
+    {
+      auto * menu = m_nbmProfBtn->menu ();
+      menu->clear ();
+      for (int i = 0; i < list.size (); ++i)
+        {
+          auto * a = menu->addAction (QString {list[i].call.isEmpty () ? list[i].name : QString {"%1 · %2"}.arg (list[i].name, list[i].call)}
+                                      .replace ('&', "&&"));
+          a->setCheckable (true);
+          a->setChecked (i == active);
+          connect (a, &QAction::triggered, this, [this, i] {nbmProfSwitch (i);});
+        }
+      menu->addSeparator ();
+      connect (menu->addAction (tr ("New profile…")), &QAction::triggered, this, [this] {nbmProfEdit (-1);});
+      connect (menu->addAction (tr ("Edit this profile…")), &QAction::triggered, this, [this, active] {nbmProfEdit (active);});
+      if (list.size () > 1)
+        connect (menu->addAction (tr ("Delete this profile…")), &QAction::triggered, this, [this, active] {nbmProfRemove (active);});
+      if (active >= 0 && active < list.size ())
+        m_nbmProfBtn->setToolTip (tr ("Profile: %1").arg (list[active].call.isEmpty () ? list[active].name
+                                                          : QString {"%1 · %2"}.arg (list[active].name, list[active].call)));
     }
   nbmProfRefresh ();
 }
@@ -284,7 +308,12 @@ void MainWindow::nbmProfSetup ()
     };
   m_nbmProfCombo = makeCombo ();
   m_nbmProfCombo->setMaximumWidth (120);   // fascia compatta: poco spazio (voci 104 e 172)
-  m_nbmProfCombo2 = makeCombo ();
+  m_nbmProfBtn = new QToolButton {this};
+  m_nbmProfBtn->setText (QStringLiteral ("▾"));
+  m_nbmProfBtn->setPopupMode (QToolButton::InstantPopup);
+  m_nbmProfBtn->setMenu (new QMenu {m_nbmProfBtn});
+  m_nbmProfBtn->setFocusPolicy (Qt::NoFocus);
+  m_nbmProfBtn->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
   nbmProfPlaceCombos ();
   nbmProfRebuild ();
 }

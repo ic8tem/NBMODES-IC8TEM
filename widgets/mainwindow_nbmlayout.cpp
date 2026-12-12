@@ -8463,9 +8463,9 @@ void MainWindow::nbmProfPlaceCombos ()
       if (m_nbmMock->compactBarFit) m_nbmMock->compactBarFit->setExtra (m_nbmProfCombo);   // primo pezzo che cede
     }
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
-    if (m_nbmProfCombo2)
+    if (m_nbmProfBtn)
       if (auto * l = qobject_cast<QBoxLayout *> (bars->headerRight ()->layout ()))
-        l->insertWidget (0, m_nbmProfCombo2);
+        l->insertWidget (0, m_nbmProfBtn);
 }
 
 void MainWindow::nbmApplyCompact (bool on)

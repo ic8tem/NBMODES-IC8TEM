@@ -20555,6 +20555,11 @@ Avvio?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile: %1</source>
+        <translation>Profilo: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Turn off Enable Tx and Tune before changing profile</source>
         <translation>Spegni Abilita TX e Tune prima di cambiare profilo</translation>
     </message>
