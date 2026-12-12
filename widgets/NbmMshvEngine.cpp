@@ -412,6 +412,10 @@ namespace nbm
         LOG_INFO ("Modi MS di MSHV: clic sul display in attesa della decodifica del periodo");
         return;
       }
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0, punto 1): il clic che parte subito e' piu' nuovo di quello in
+    // attesa: senza svuotarlo, startPendingPick (in coda dopo la fine del periodo) rimetteva il clic vecchio (++gen_) e
+    // quello nuovo si perdeva in silenzio
+    pendingPick_ = PendingPick {};
     buf_ = std::move (v);
     picking_ = true;
     ++gen_;   // sostituisce un clic precedente che aspettava ancora il thread

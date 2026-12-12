@@ -14,6 +14,7 @@
 // Prova: test_nbm_ms_pick_queue.
 
 #include <QtGlobal>
+#include <algorithm>
 
 namespace nbm
 {
@@ -37,6 +38,15 @@ namespace nbm
       if (pos < guardMs) return guardMs - pos;
       if (pos > periodMs - guardMs - runMs) return periodMs - pos + guardMs;
       return 0;
+    }
+
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0, punto 4): pausa di ms a pezzi di stepMs che si interrompe
+    // appena quit () e' vero (chiusura del programma). false = interrotta (o quit gia' vero): non decodificare
+    template <typename Quit, typename Sleep>
+    bool pauseUnlessQuit (int ms, Quit quit, Sleep sleep, int stepMs = 100)
+    {
+      for (int left = ms; left > 0 && !quit (); left -= stepMs) sleep (std::min (left, stepMs));
+      return !quit ();
     }
   }
 }

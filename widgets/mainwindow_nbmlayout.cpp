@@ -6345,7 +6345,7 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
   if (m_nbmCatReconnect.retrying ())
     {
       // un tentativo non e' riuscito: niente riquadro nuovo, solo il registro (i primi 5, poi uno al minuto)
-      if (nbm::Reconnect::shouldLog (m_nbmCatReconnect.attempts ()))
+      if (m_nbmCatReconnect.logThis (m_nbmCatReconnect.attempts ()))   // revisione 1.10.0: uno al minuto anche a 30 s
         LOG_WARN ("CAT: tentativo di riconnessione " << m_nbmCatReconnect.attempts () << " non riuscito: "
                   << m_nbmCatLastError.toStdString ());
       return;
@@ -6409,7 +6409,7 @@ void MainWindow::nbmReconnectTick ()
       else if (m_nbmCatReconnect.due (now, txNow || inSettings || m_closing))
         {
           int const n = m_nbmCatReconnect.attempt (now);
-          if (nbm::Reconnect::shouldLog (n))
+          if (m_nbmCatReconnect.logThis (n))
             LOG_INFO ("CAT: tentativo di riconnessione " << n << " con \"" << rig.toStdString () << "\" (senza CAT da "
                       << m_nbmCatReconnect.downMs (now) / 1000 << " s)");
           m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
@@ -6791,9 +6791,15 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   static QAtomicInt pickQueued {0};
   static QAtomicInt clickSeq {0}, autoSeq {0};
   static QAtomicInt runMsWide {4000}, runMsNarrow {1500};   // durata dell'ultima decodifica (prima misura: PC lento)
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0, punto 4): il pool e' figlio di qApp e alla chiusura
+  // ~QThreadPool aspetta i compiti: con la pausa attorno al cambio di periodo (fino a ~6 s) piu' la decodifica il
+  // processo restava vivo ~10 s dopo la chiusura, col lock dell'istanza preso. Ora la pausa si interrompe e i clic non
+  // ancora decodificati si saltano (resta al massimo la decodifica gia' in corso, come prima)
+  static QAtomicInt pickQuit {0};
   static QThreadPool * pickPool = [] {
       auto * p = new QThreadPool (qApp);
       p->setMaxThreadCount (1);
+      QObject::connect (qApp, &QCoreApplication::aboutToQuit, p, [] {pickQuit.storeRelease (1);});
       return p;
     } ();
   if (pickQueued.loadAcquire () >= 12)
@@ -6821,7 +6827,12 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       QAtomicInt & runMs = wide ? runMsWide : runMsNarrow;
       int const expect = qMin (8000, runMs.loadAcquire () + 500);
       int const wait = nbm::mspick::boundaryWaitMs (nbm::clockfix::nowMs (), periodMs, expect);
-      if (wait > 0) QThread::msleep (static_cast<unsigned long> (wait));
+      if (!nbm::mspick::pauseUnlessQuit (wait, [] {return pickQuit.loadAcquire () != 0;},
+                                         [] (int ms) {QThread::msleep (static_cast<unsigned long> (ms));}))
+        {
+          pickQueued.deref ();   // il programma si chiude: niente decodifica, niente risposta
+          return;
+        }
       if (nbm::mspick::stale (seq, seqOf.loadAcquire ()))
         {
           pickQueued.deref ();
