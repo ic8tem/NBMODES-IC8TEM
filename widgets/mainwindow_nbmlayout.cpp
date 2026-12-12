@@ -15575,6 +15575,18 @@ void MainWindow::nbmRefreshSdrStatusRow ()
           break;
         }
       lines << flow.toHtmlEscaped ();
+      // IC8TEM-Claude (13/12, voce 381, punto 2): il popup 7 promette «S, R o S+R» ma a video c'era solo la « S»: qui il
+      // contatore delle righe sentite da tutte e due (S+R, resta la riga della radio) e da solo l'SDR (righe « S»)
+      if (same)
+        {
+          if (!nbm::sdrstatus::dualModeHandled (m_mode))
+            lines << dot (nbm::sdrstatus::levelColor (nbm::sdrstatus::Level::Wait))
+              + tr ("dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4").toHtmlEscaped ();
+          else
+            lines << tr ("S+R %1 · S only %2").arg (m_nbmSrBoth).arg (m_nbmSrSdrOnly).toHtmlEscaped ();
+          tip += QStringLiteral ("\n") + tr ("Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; "
+                                             "the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here.");
+        }
     }
   QString const text = lines.join (QStringLiteral ("<br>"));
   if (mk.statusSdr->text () != text) mk.statusSdr->setText (text);
@@ -15643,8 +15655,19 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   // IC8TEM-Claude (12/12, voce 396, registro di IW2DNI): col doppio ascolto (SameFreq) «enabled» e' forzato a false e
   // il registro diceva «configurazione spenta» col secondo canale acceso
-  LOG_INFO ("SDR: configurazione " << (c["ch2FollowDial"].toBool () ? "doppio ascolto (ricezione dalla radio, secondo canale dall'I/Q alla stessa frequenza)"
-                                       : c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
+  // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr …»): anche col secondo canale a un'altra frequenza,
+  // con la sola banda larga o con l'uscita I/Q «enabled» e' false e il registro diceva «spenta» con l'I/Q che girava
+  QString use = c["ch2FollowDial"].toBool () ? QStringLiteral ("doppio ascolto (ricezione dalla radio, secondo canale dall'I/Q alla stessa frequenza)")
+    : c["enabled"].toBool () ? QStringLiteral ("accesa") : QStringLiteral ("spenta");
+  if (!c["ch2FollowDial"].toBool () && !c["enabled"].toBool ())
+    {
+      QStringList iq;
+      if (c["ch2Enabled"].toBool ()) iq << QStringLiteral ("secondo canale a %1 Hz").arg (qint64 (c["ch2DialHz"].toDouble ()));
+      if (!c.value ("wideDials").toList ().isEmpty ()) iq << QStringLiteral ("%1 canali a banda larga").arg (c.value ("wideDials").toList ().size ());
+      if (c["iqOut"].toBool () && c["iqOutCenterHz"].toDouble () > 0) iq << QStringLiteral ("uscita I/Q");
+      if (!iq.isEmpty ()) use = QStringLiteral ("spenta per la ricezione principale, I/Q acceso per ") + iq.join (QStringLiteral (", "));
+    }
+  LOG_INFO ("SDR: configurazione " << use << ", motore "
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
@@ -16106,7 +16129,26 @@ void MainWindow::nbmSrFlushPending ()
 void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
 {
   bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
-  if (same && m_mode != "MSK144" && m_mode != "FT8" && m_mode != "FT4") return;   // popup 7: modi gestiti
+  // popup 7: modi gestiti. IC8TEM-Claude (13/12, voce 381): prima taceva senza dirlo; ora una riga nel registro quando
+  // si entra in un modo non gestito (e quando si torna), la riga SDR del riquadro Stato lo dice. Il periodo a meta' si
+  // butta, se no al ritorno andava al decoder col modo nuovo
+  if (same && !nbm::sdrstatus::dualModeHandled (m_mode))
+    {
+      if (m_nbmCh2SkipMode != m_mode)
+        {
+          m_nbmCh2SkipMode = m_mode;
+          LOG_WARN ("Doppio ascolto: il secondo canale non si decodifica in " << m_mode
+                    << " (solo MSK144, FT8 e FT4): l'I/Q dell'SDR arriva ma resta fermo");
+        }
+      m_nbmCh2Buf.clear ();
+      m_nbmCh2Period = -1;
+      return;
+    }
+  if (!m_nbmCh2SkipMode.isEmpty ())
+    {
+      LOG_INFO ("Doppio ascolto: secondo canale di nuovo decodificato (" << (same ? m_mode : QStringLiteral ("altra frequenza")) << ")");
+      m_nbmCh2SkipMode.clear ();
+    }
   QString const mode = same ? m_mode : m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
   double const trs = same ? m_TRperiod : (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
   qint64 const per = qint64 (trs * 1000);
