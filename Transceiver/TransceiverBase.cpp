@@ -389,8 +389,13 @@ void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::
   auto const current = index ? actual_.tx_frequency () : actual_.frequency ();
   bool const arrangement_matches = (!index || actual_.split () == (value != 0))
     && (s.mode () == UNK || s.mode () == actual_.mode ());
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): al PTT-on (force sul percorso TX) una richiesta TX ancora
+  // in attesa (comando split perso, rinvii in corso fino a circa 4,5 s) non si salta: si rimanda do_tx_frequency
+  // prima di do_ptt(true), come il vecchio «about to tx split». Icom LAN, DXLab e CAT nativo in TX non rileggono la
+  // frequenza, quindi frequency_poll_complete non arriva mai al Failed e tutta la TX usciva sul VFO split vecchio
   if (same_operation (request, cached.request)
       && cached.outcome != Outcome::Deferred
+      && !(index && force && cached.outcome == Outcome::Pending)
       && (cached.outcome != Outcome::Established || (current == value && arrangement_matches && !force)))
     {
       Q_EMIT frequency_result (cached);
@@ -502,6 +507,11 @@ void TransceiverBase::frequency_poll_complete ()
           // close_rig, shutdown e do_ptt(false). Cosi' una TX partita sul VFO split vecchio si ferma (difetto 1) e un
           // PTT-off perso col Fake It non lascia la radio in TX senza limite (difetto 2). Una richiesta di un altro
           // percorso (la TX del Fake It sullo slot RX, difetto 4) o superata da un set dopo (difetto 7) non si rimanda
+          // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): il «Failed in TX» qui sopra vale solo per i backend
+          // che in TX rileggono la frequenza (Hamlib): Icom LAN, DXLab e CAT nativo in TX non contano le letture
+          // (frequency_readback_expected falso col PTT), per loro la TX sul VFO giusto la garantisce apply_frequency,
+          // che al PTT-on rimanda la richiesta TX ancora in attesa. Anche il difetto 2 (PTT-off perso) si chiude cosi'
+          // solo se il PTT si legge dalla radio e c'e' una richiesta RX in attesa
           bool const transmitting = requested_.ptt () || actual_.ptt ();
           bool const current = result.request.path == path && last_wanted_[index]
             && within_resolution (result.request.target, last_wanted_[index], frequency_resolution_);

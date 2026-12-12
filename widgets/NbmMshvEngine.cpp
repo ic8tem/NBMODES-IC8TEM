@@ -325,7 +325,8 @@ namespace nbm
   // thread non ha ancora azzerato thred_busy SetDecode torna senza fare nulla e senza segnalare la fine.
   // Ora si aspetta (20 ms alla volta, al massimo 2 s) che il thread abbia finito; se non finisce si segnala
   // comunque la fine, cosi' chi aspetta non resta bloccato. La scelta col mouse (decodePick) passa di qui
-  // anche lei: se sostituisce un periodo in attesa, la fine arriva comunque dalla sua decodifica.
+  // anche lei: se sostituisce un clic in attesa, la fine arriva comunque dalla sua decodifica (revisione 12/12: un
+  // periodo in attesa non si sostituisce piu', il clic viene lasciato cadere).
   // Limite noto: SetDecode torna in silenzio anche sotto le lunghezze minime di MSHV (FT8 6 s, FT4 4 s, FT2 2 s);
   // oggi i periodi passati sono piu' lunghi (WideWatch almeno l'80% del periodo, fase tardiva periodi interi).
   // IC8TEM-Claude (5/12, T3 multimodo): il modo del periodo (banda larga FT8+FT4) si mette qui, a thread fermo;
@@ -376,6 +377,18 @@ namespace nbm
     if (!dec_ || mode_.isEmpty ()) return;
     int const a = std::max (0, int (t0 * 12000)), b = std::min (n, int (t1 * 12000));
     if (b - a < 2400) return;
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): un clic o un ping automatico arrivato mentre la decodifica
+    // del periodo aspetta ancora il thread (busy_, non un clic, non ancora partita: runGen_ != gen_) la sostituiva:
+    // ++gen_ e buf_ con la sola finestra del clic, il periodo intero non arrivava mai a MSHV e nel registro non restava
+    // nulla (caso: passata larga automatica di un ping a fine periodo ancora in corso su un PC a 2 core, poi il clic
+    // dell'operatore o un ping del periodo nuovo entro 2 s; in «solo MSHV» la decodifica WSJT-X del periodo e' spenta).
+    // Ora il clic si lascia cadere: la sua parte WSJT-X gira lo stesso e MSHV decodifica comunque il periodo intero.
+    // Quando il periodo e' gia' partito SetDecode ha copiato l'audio e il clic funziona come prima
+    if (busy_ && !picking_ && runGen_ != gen_)
+      {
+        LOG_INFO ("Modi MS di MSHV: clic ignorato, la decodifica del periodo aspetta ancora il thread");
+        return;
+      }
     // IC8TEM-Claude (12/12, voce 390 B5, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
     // RAM»; scelto «A1 A2 B1 B5»): in MSK144 (e MSKMS) MSHV lavora a 12000 Hz, come in decodePeriod qui sopra. Il clic
     // e i ping automatici «doppi» o «solo MSHV» arrivavano invece ricampionati a 11025 Hz: frequenze e velocità
@@ -390,7 +403,8 @@ namespace nbm
     if (mode_ == "JT6M") jt6m::normalize (buf_, jt6m::noiseRms (x, size_t (n)));
     picking_ = true;
     // Left=1 Right=3, t_istart = inizio della zona in campioni alla frequenza di MSHV (11025 Hz, 12000 in MSK144)
-    // IC8TEM-Claude (5/12, T3): buf_ cambia, una decodifica del periodo in attesa viene sostituita da questa
+    // IC8TEM-Claude (5/12, T3): buf_ cambia, una richiesta in attesa viene sostituita da questa (dal 12/12 solo un clic
+    // precedente: un periodo in attesa fa cadere il clic, vedi sopra)
     ++gen_;
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;

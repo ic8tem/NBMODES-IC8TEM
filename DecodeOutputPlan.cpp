@@ -64,13 +64,20 @@ namespace
       return true;
     }
 
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con «Riduci le false decodifiche» attivo,
+    // «<DL50SANTA> <7O73T> -10» con i due hash risolti spariva ancora per la regola delle 8 lettere di fila:
+    // i nominativi composti fra < > sono lunghi per natura. Solo per quella regola togliamo quello che sta
+    // fra < > quando ci sono due hash («> <») e nessuno è irrisolto («<...>»).
+    QString shapeText = message;
+    if (message.contains("> <") && !message.contains("<...>"))
+      shapeText.remove(QRegularExpression {"<[^<>]*>"});
     bool const suspiciousShape = (message.contains("/P ") && message.contains(" R "))
       || (message.contains(";") && message.contains("/R "))
       || (message.contains(";") && message.contains("/P "))
       || (message.contains("<...>") && message.contains(" R "))
       || (message.contains("<...>") && message.contains("/P "))
       || (message.contains("<...>") && message.contains(";"))
-      || message.contains(QRegularExpression {"\\w\\w\\w\\w\\w\\w\\w\\w"})
+      || shapeText.contains(QRegularExpression {"\\w\\w\\w\\w\\w\\w\\w\\w"})
       || message.contains(QRegularExpression {"\\d\\d\\d \\d\\d\\d"})
       || message.contains("3.") || message.contains("2.");
     bool const reduceFalseDecode = SpecOp::NONE == context.specOp && context.reduceFalseDecodes

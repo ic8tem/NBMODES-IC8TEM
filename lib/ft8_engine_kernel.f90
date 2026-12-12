@@ -7,7 +7,7 @@ module ft8_engine_kernel
   use timer_module, only: timer
   use packjt77, only: pack77_state
   use decoder_engine_types, only: ft8_signal_evidence
-  use ft8_decode, only: c2fox,g2fox,nsnrfox,nfreqfox,n30fox,n30z,nfox,ft8_a8d,MAXFOX
+  use ft8_decode, only: c2fox,g2fox,nsnrfox,nfreqfox,n30fox,n30z,nfox,ft8_a8d,MAXFOX,timestamp
   use ft8_decodevar, only: ltry_a8
   use ft8_decode_ranges, only: max_ft8_decode_ranges, partition_ft8_decode_range
   use ft8_mtd_residual, only: mtd_prepare,mtd_finish,mtd_worker_residual,mtd_worker_spectrum
@@ -145,6 +145,10 @@ contains
     integer :: nbm_ios,nbm_enable,nbm_i,nbm_found,nbm_nb,nbm_nknown,nbm_blk
     integer(8) :: nbm_dial
     real :: nbm_rate
+    ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): ora del periodo per il tempo limite di NB2 (ft8nb2r)
+    real(8) :: nbm_tsec,nbm_tseq
+    character(len=12) :: nbm_ctime
+    logical :: nbm_nolimit
     ! The distance and age of each caller houndcallers.txt gets (fox_callers).
     integer :: fox_km(MAXFOX),fox_age(MAXFOX)
     logical :: newdat,ex
@@ -531,12 +535,15 @@ contains
         endif
         nbm_nknown=0
         if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
+        ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): file da disco (ndiskdat) o riprova dell'operatore
+        ! (nagain, che puo' cadere in un momento qualsiasi del periodo): nessun tempo limite per i passaggi NB2.
+        nbm_nolimit=logical(params%ndiskdat) .or. logical(params%nagain)
         if(nbm_nb.eq.1) then
            call timer('ft8nb2  ',0)
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
                 params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
                 logical(params%lft8apon),logical(params%lapcqonly),params%napwid,mycall,   &
-                hiscall,nbm_period_msgs,nbm_nknown,0,0,nbm_blk,nbm_found)
+                hiscall,nbm_period_msgs,nbm_nknown,0,0,nbm_blk,nbm_found,nbm_nolimit)
            call timer('ft8nb2  ',1)
            if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
         endif
@@ -563,14 +570,20 @@ contains
         ! dato di piu' nelle prove; riferimento locale con tetto di
         ! durata). Gira per ultimo, dopo il passaggio principale, MTD/a8, NB2 con azzeramento e recupero del drift,
         ! e aggiunge solo i messaggi che nessuno di quelli ha trovato. Senza impulsi non costa niente.
-        if(nbm_nb.eq.1) then
+        ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con impulsi questo passaggio costa quanto il primo
+        ! NB2 (1-2 s sui PC a 2 core) e non aveva tempo limite. Come il passaggio principale (timestamp/tseq), parte
+        ! solo entro 0,5 s dal confine del periodo (tseq 15,5; tseq va da 10 a 25) e il ciclo dei candidati in
+        ! decode_blanked si ferma a tseq 16,0. Da disco o in riprova nessun limite.
+        nbm_tseq=0.d0
+        if(nbm_nb.eq.1 .and. .not.nbm_nolimit) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
+        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. nbm_tseq.lt.15.5d0)) then
            if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
            call timer('ft8nb2r ',0)
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
                 params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
                 logical(params%lft8apon),logical(params%lapcqonly),params%napwid,mycall,   &
                 hiscall,nbm_period_msgs,nbm_nknown,nbm_blank_opt('NBM_BLANK_FILL',1),      &
-                nbm_blank_opt('NBM_BLANK_REF',1),nbm_blk,nbm_found)
+                nbm_blank_opt('NBM_BLANK_REF',1),nbm_blk,nbm_found,nbm_nolimit)
            call timer('ft8nb2r ',1)
         endif
      endif

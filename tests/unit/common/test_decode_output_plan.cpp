@@ -316,6 +316,10 @@ private slots:
     // IC8TEM-Claude (12/12): doppio call composto con i due hash risolti, resta visibile anche sotto -12
     addRow("two resolved hashes below -12", "060500 -20  0.3 1500 ~  <DL50SANTA> <7O73T> -10",
            false, none, false, false, decode, {}, acceptedActions);
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): anche con "Riduci le false decodifiche" attivo
+    // la regola delle 8 lettere di fila non guarda i nominativi fra < > se i due hash sono risolti
+    addRow("two resolved hashes below -12 reduce", "060500 -20  0.3 1500 ~  <DL50SANTA> <7O73T> -10",
+           true, none, false, false, decode, {}, acceptedActions);
     addRow("two portable calls below -12", "060500 -13  0.3 1500 ~  W1AW/P K1ABC/P R-10",
            false, none, false, false, ignore, suspiciousReason, rejectedActions);
     addRow("two rover calls below -12", "060500 -13  0.3 1500 ~  W1AW/R K1ABC/R R-10",
