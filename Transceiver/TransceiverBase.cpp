@@ -200,7 +200,10 @@ void TransceiverBase::set (TransceiverState const& s,
               if ((s.tx_frequency () != requested_.tx_frequency () // and QSY
                    || (s.mode () != UNK && s.mode () != requested_.mode ())) // or mode change
                   // || s.split () != requested_.split ())) // or split change
-                   || (s.tx_frequency () && ptt_on)) // or about to tx split
+                   || (s.tx_frequency () && ptt_on) // or about to tx split
+                   // IC8TEM-Claude (12/12, registro di IZ8DSX, IC-9700): o in TX senza split con la radio rimasta in
+                   // split (VFO B su 144,277): si spegne lo split prima del PTT, se no la TX esce sul VFO B
+                   || (!s.tx_frequency () && ptt_on && actual_.split ()))
                 {
                   requested_.tx_frequency (s.tx_frequency ());
                   requested_.split (s.tx_frequency () != 0);
