@@ -8,6 +8,7 @@
 
 #include <QList>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QString>
 #include <QStringList>
 
@@ -34,10 +35,10 @@ namespace nbm
       return digit && letter;
     }
 
-    // locatore: 4 o 6 caratteri (JN35, JN35ab); vuoto non va bene
+    // locatore: 4, 6 o 8 caratteri (JN35, JN35ab, JN35ab12); vuoto non va bene
     inline bool validGrid (QString const& grid)
     {
-      static QRegularExpression const re {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$"), QRegularExpression::CaseInsensitiveOption};
+      static QRegularExpression const re {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$"), QRegularExpression::CaseInsensitiveOption};
       return re.match (grid.trimmed ()).hasMatch ();
     }
 
@@ -46,7 +47,7 @@ namespace nbm
       p.name = p.name.trimmed ();
       p.call = p.call.trimmed ().toUpper ();
       auto g = p.grid.trimmed ();
-      p.grid = g.left (2).toUpper () + g.mid (2, 2) + g.mid (4).toLower ();   // JN35ab
+      p.grid = g.left (2).toUpper () + g.mid (2, 2) + g.mid (4, 2).toLower () + g.mid (6);   // JN35ab12
       return p;
     }
 
@@ -59,6 +60,48 @@ namespace nbm
       if (!validCall (p.call)) return QStringLiteral ("call");
       if (!validGrid (p.grid)) return QStringLiteral ("grid");
       return {};
+    }
+
+    // salvataggio nel .ini: gruppo NBM/SubProfiles, elenco «List» e indice del profilo attivo «Active»
+    constexpr char const * kGroup = "NBM/SubProfiles";
+
+    inline QList<Profile> loadList (QSettings * s)
+    {
+      QList<Profile> r;
+      s->beginGroup (kGroup);
+      int const n = s->beginReadArray ("List");
+      for (int i = 0; i < n; ++i)
+        {
+          s->setArrayIndex (i);
+          r << Profile {s->value ("Name").toString (), s->value ("Call").toString (), s->value ("Grid").toString ()};
+        }
+      s->endArray ();
+      s->endGroup ();
+      return r;
+    }
+
+    inline int loadActive (QSettings * s, int count)
+    {
+      auto const a = s->value (QString {"%1/Active"}.arg (kGroup), 0).toInt ();
+      return a >= 0 && a < count ? a : 0;
+    }
+
+    inline void saveAll (QSettings * s, QList<Profile> const& list, int active)
+    {
+      s->beginGroup (kGroup);
+      s->remove ("List");
+      s->beginWriteArray ("List", list.size ());
+      for (int i = 0; i < list.size (); ++i)
+        {
+          s->setArrayIndex (i);
+          s->setValue ("Name", list[i].name);
+          s->setValue ("Call", list[i].call);
+          s->setValue ("Grid", list[i].grid);
+        }
+      s->endArray ();
+      s->setValue ("Active", active);
+      s->endGroup ();
+      s->sync ();
     }
 
     // dopo aver tolto l'indice i: quale diventa il profilo attivo (stesso posto, o l'ultimo; -1 se non resta nulla)

@@ -1898,6 +1898,7 @@ private:
   void nbmProfSwitch (int index);
   void nbmProfEdit (int index);          // -1 = nuovo
   void nbmProfRemove (int index);
+  bool nbmProfBusy () const;             // TX, Abilita TX, Tune, QSO o Multi Answer in corso: niente cambio
   void nbmProfApplyStation ();           // dopo un cambio di nominativo o locatore
   void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
   bool nbmProfSmallView () const;

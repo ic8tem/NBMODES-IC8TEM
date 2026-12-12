@@ -31,46 +31,9 @@ namespace
 {
   using nbm::subprof::Profile;
 
-  constexpr char const * kGroup = "NBM/SubProfiles";
-
-  QList<Profile> loadList (QSettings * s)
-  {
-    QList<Profile> r;
-    s->beginGroup (kGroup);
-    int const n = s->beginReadArray ("List");
-    for (int i = 0; i < n; ++i)
-      {
-        s->setArrayIndex (i);
-        r << Profile {s->value ("Name").toString (), s->value ("Call").toString (), s->value ("Grid").toString ()};
-      }
-    s->endArray ();
-    s->endGroup ();
-    return r;
-  }
-
-  int loadActive (QSettings * s, int count)
-  {
-    auto const a = s->value (QString {"%1/Active"}.arg (kGroup), 0).toInt ();
-    return a >= 0 && a < count ? a : 0;
-  }
-
-  void saveAll (QSettings * s, QList<Profile> const& list, int active)
-  {
-    s->beginGroup (kGroup);
-    s->remove ("List");
-    s->beginWriteArray ("List", list.size ());
-    for (int i = 0; i < list.size (); ++i)
-      {
-        s->setArrayIndex (i);
-        s->setValue ("Name", list[i].name);
-        s->setValue ("Call", list[i].call);
-        s->setValue ("Grid", list[i].grid);
-      }
-    s->endArray ();
-    s->setValue ("Active", active);
-    s->endGroup ();
-    s->sync ();
-  }
+  using nbm::subprof::loadList;
+  using nbm::subprof::loadActive;
+  using nbm::subprof::saveAll;
 
   // dialogo piccolo: nome, nominativo, locatore. false = annullato
   bool askProfile (QWidget * parent, Profile& p, QList<Profile> const& all, int ignore)
@@ -82,7 +45,7 @@ namespace
     auto * call = new QLineEdit {p.call, &d};
     auto * grid = new QLineEdit {p.grid, &d};
     call->setMaxLength (12);
-    grid->setMaxLength (6);
+    grid->setMaxLength (8);
     form->addRow (QCoreApplication::translate ("MainWindow", "Name"), name);
     form->addRow (QCoreApplication::translate ("MainWindow", "Callsign"), call);
     form->addRow (QCoreApplication::translate ("MainWindow", "Grid locator"), grid);
@@ -105,12 +68,17 @@ namespace
   }
 }
 
+bool MainWindow::nbmProfBusy () const
+{
+  return m_transmitting || m_auto || m_tune || !m_nbmMaQueue.isEmpty () || !m_nbmMaSlots.isEmpty ();
+}
+
 void MainWindow::nbmProfSwitch (int index)
 {
   auto list = loadList (m_settings);
   if (index < 0 || index >= list.size ()) return;
   if (index == loadActive (m_settings, list.size ())) {nbmProfRebuild (); return;}
-  if (m_transmitting)
+  if (nbmProfBusy ())
     {
       showStatusMessage (tr ("Stop transmitting before changing profile"));
       nbmProfRebuild ();
@@ -129,14 +97,19 @@ void MainWindow::nbmProfEdit (int index)
 {
   auto list = loadList (m_settings);
   Profile p = index >= 0 && index < list.size () ? list[index] : Profile {};
+  if (index >= 0 && index == loadActive (m_settings, list.size ()) && nbmProfBusy ())
+    {
+      showStatusMessage (tr ("Stop transmitting before changing profile"));   // il profilo in uso non si tocca in aria
+      return;
+    }
   if (!askProfile (this, p, list, index)) return;
   int active = loadActive (m_settings, list.size ());
   if (index < 0) list << p; else list[index] = p;
   saveAll (m_settings, list, active);
   if (index >= 0 && index == active && (p.call != m_config.my_callsign () || p.grid != m_config.my_grid ()))
     {
-      if (m_transmitting) showStatusMessage (tr ("Stop transmitting before changing profile"));
-      else {m_config.set_my_station (p.call, p.grid); nbmProfApplyStation ();}
+      m_config.set_my_station (p.call, p.grid);
+      nbmProfApplyStation ();
     }
   nbmProfRebuild ();
 }
@@ -148,7 +121,7 @@ void MainWindow::nbmProfRemove (int index)
   if (QMessageBox::question (this, tr ("Delete profile"), tr ("Delete profile %1?").arg (list[index].name))
       != QMessageBox::Yes) return;
   int const active = loadActive (m_settings, list.size ());
-  if (m_transmitting && index == active)
+  if (nbmProfBusy () && index == active)
     {
       showStatusMessage (tr ("Stop transmitting before changing profile"));
       return;

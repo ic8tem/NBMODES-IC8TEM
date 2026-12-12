@@ -4812,7 +4812,11 @@ void MainWindow::nbmProfApplyStation ()
   nbmApplyLogFilter ();
   on_dxGridEntry_textChanged (m_hisGrid);
   pskSetLocal (nominalRxBand ());
-  if (!ui->dxCallEntry->text ().trimmed ().isEmpty ()) genStdMsgs (m_rpt);   // i messaggi col nominativo nuovo
+  if (m_nbmPsk) m_nbmPsk->setMyCall (m_config.my_callsign ());   // PSKReporter «chi mi sente»
+  // i messaggi Tx col nominativo e il locatore nuovi, anche il CQ (Tx6) a DX vuoto (e quello di FSK441)
+  m_lastCallsign.clear ();
+  if (ui->dxCallEntry->text ().trimmed ().isEmpty ()) genCQMsg ();
+  else genStdMsgs (m_rpt);
 }
 
 void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settings dialog)
