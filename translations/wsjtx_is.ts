@@ -22739,8 +22739,8 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Þegar kveikt er, er a-priori afkóðun (a1…a9, q1…q3) aðeins skrifuð í ALL.TXT þar til sendandi hennar er virkur á PSKReporter eða sömu skilaboð eru afkóðuð aftur; þá er hún sýnd með merki ([PSK], [RIP]). Skilaboð frá stöðinni sem þú ert í QSO við, stíluð á þig, eru alltaf sýnd strax.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Þegar kveikt er, er a-priori afkóðun (a1…a9, q1…q3) aðeins skrifuð í ALL.TXT þar til sendandi hennar er virkur á PSKReporter eða sömu skilaboð eru afkóðuð aftur; þá er hún sýnd með merki ([PSK], [BIS]). Skilaboð frá stöðinni sem þú ert í QSO við, stíluð á þig, eru alltaf sýnd strax.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

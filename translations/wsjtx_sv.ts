@@ -23348,8 +23348,8 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>När påslaget skrivs en a priori-avkodning (a1…a9, q1…q3) bara till ALL.TXT tills avsändaren är aktiv på PSKReporter eller samma meddelande avkodas igen; sedan visas den med en markering ([PSK], [RIP]). Meddelanden från stationen du har QSO med, riktade till dig, visas alltid direkt.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>När påslaget skrivs en a priori-avkodning (a1…a9, q1…q3) bara till ALL.TXT tills avsändaren är aktiv på PSKReporter eller samma meddelande avkodas igen; sedan visas den med en markering ([PSK], [BIS]). Meddelanden från stationen du har QSO med, riktade till dig, visas alltid direkt.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

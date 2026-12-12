@@ -22741,8 +22741,8 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Když je zapnuto, dekódování a priori (a1…a9, q1…q3) se zapíše jen do ALL.TXT, dokud jeho odesílatel není aktivní na PSKReporter nebo dokud se stejná zpráva znovu nedekóduje; pak se zobrazí se značkou ([PSK], [RIP]). Zprávy od stanice, se kterou máte QSO, adresované vám, se zobrazují vždy hned.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Když je zapnuto, dekódování a priori (a1…a9, q1…q3) se zapíše jen do ALL.TXT, dokud jeho odesílatel není aktivní na PSKReporter nebo dokud se stejná zpráva znovu nedekóduje; pak se zobrazí se značkou ([PSK], [BIS]). Zprávy od stanice, se kterou máte QSO, adresované vám, se zobrazují vždy hned.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

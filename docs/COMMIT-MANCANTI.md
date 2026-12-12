@@ -1122,7 +1122,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
   mancata conferma, dati vecchi, rete assente; niente rete. Nessuna stringa nuova visibile (solo registro).
   Esito 9/12: `test_nbm_ap_filter` 65 superate, 0 fallite; `nbmodes.exe` 1.6.0-v12 compilato senza errori; prova a vista
   con `--test-mode --rig-name=laytest-v12` riuscita (nessuna radio, PSK spento, finestra Benchmark a priori con dati
-  finti, righe [RIP]/[MAN] visibili); nessuno spot inviato a PSK Reporter. Non unita in `lavoro-locale` (la 1.6.0 e'
+  finti, righe [BIS]/[MAN] visibili); nessuno spot inviato a PSK Reporter. Non unita in `lavoro-locale` (la 1.6.0 e'
   uscita senza questa voce).
   Resta: prova in aria (banda larga accesa sulla stessa banda della radio) e, se serve, richieste PSK anche per le
   bande della sola banda larga (oggi solo la banda della radio, per non superare il limite).

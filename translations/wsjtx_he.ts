@@ -22739,8 +22739,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>כשמופעל, פענוח עם ידע מוקדם (a1…a9, q1…q3) נכתב רק ל-ALL.TXT עד שהשולח שלו פעיל ב-PSKReporter או שאותה הודעה מפוענחת שוב; אז הוא מוצג עם סימון ([PSK], [RIP]). הודעות מהתחנה שאיתה אתה ב-QSO, הממוענות אליך, מוצגות תמיד מיד.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>כשמופעל, פענוח עם ידע מוקדם (a1…a9, q1…q3) נכתב רק ל-ALL.TXT עד שהשולח שלו פעיל ב-PSKReporter או שאותה הודעה מפוענחת שוב; אז הוא מוצג עם סימון ([PSK], [BIS]). הודעות מהתחנה שאיתה אתה ב-QSO, הממוענות אליך, מוצגות תמיד מיד.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

@@ -23388,8 +23388,8 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Kad je uključeno, a priori dekodiranje (a1…a9, q1…q3) upisuje se samo u ALL.TXT dok pošiljatelj ne bude aktivan na PSKReporteru ili se ista poruka ponovno ne dekodira; tada se prikazuje s oznakom ([PSK], [RIP]). Poruke postaje s kojom si u QSO-u, upućene tebi, uvijek se prikazuju odmah.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Kad je uključeno, a priori dekodiranje (a1…a9, q1…q3) upisuje se samo u ALL.TXT dok pošiljatelj ne bude aktivan na PSKReporteru ili se ista poruka ponovno ne dekodira; tada se prikazuje s oznakom ([PSK], [BIS]). Poruke postaje s kojom si u QSO-u, upućene tebi, uvijek se prikazuju odmah.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

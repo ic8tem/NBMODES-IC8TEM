@@ -193,7 +193,7 @@ Em VHF e acima, quando o DX (ou um sinal perto dsua frequência RX) não é deco
 As decodificações a priori (marcadas a1…a9, q1…q3) são as mais fracas mas também as mais sujeitas a erro. O **filtro a priori** (**Exibir › Benchmark a priori**):
 
 - retém as decodificações AP mais fracas do que o limiar (por padrão −22 dB) e as escreve só no ALL.TXT;
-- as mostra com a marca **[PSK]** quando o emissor está ativo no PSK Reporter nos últimos 5 minutos, ou **[RIP]** quando a mesma mensagem volta num período posterior;
+- as mostra com a marca **[PSK]** quando o emissor está ativo no PSK Reporter nos últimos 5 minutos, ou **[BIS]** quando a mesma mensagem volta num período posterior;
 - **mostra sempre logo** as mensagens para você da estação com quem está em QSO.
 
 A partir de 50 MHz o filtro está desligado por padrão (caixa «Também a partir de 50 MHz»). A janela do benchmark mostra estatísticas e permite mostrar à mão as linhas retidas (marca **[MAN]**, nunca passada à sequência automática) ou confiar num emissor durante a sessão.

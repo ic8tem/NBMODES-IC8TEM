@@ -22747,8 +22747,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>عند التفعيل، يُكتب فك الترميز المسبق (a1…a9، q1…q3) في ALL.TXT فقط حتى يصبح مرسله نشطاً على PSKReporter أو تُفك الرسالة نفسها مرة أخرى؛ ثم يُعرض مع علامة ([PSK]، [RIP]). الرسائل من المحطة التي أنت في اتصال معها، والموجهة إليك، تُعرض دائماً فوراً.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>عند التفعيل، يُكتب فك الترميز المسبق (a1…a9، q1…q3) في ALL.TXT فقط حتى يصبح مرسله نشطاً على PSKReporter أو تُفك الرسالة نفسها مرة أخرى؛ ثم يُعرض مع علامة ([PSK]، [BIS]). الرسائل من المحطة التي أنت في اتصال معها، والموجهة إليك، تُعرض دائماً فوراً.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

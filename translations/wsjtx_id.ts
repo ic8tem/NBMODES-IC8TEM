@@ -22737,8 +22737,8 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Bila aktif, dekode a priori (a1…a9, q1…q3) hanya ditulis ke ALL.TXT sampai pengirimnya aktif di PSKReporter atau pesan yang sama terdekode lagi; kemudian ditampilkan dengan tanda ([PSK], [RIP]). Pesan dari stasiun yang sedang QSO dengan Anda, yang ditujukan kepada Anda, selalu langsung ditampilkan.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Bila aktif, dekode a priori (a1…a9, q1…q3) hanya ditulis ke ALL.TXT sampai pengirimnya aktif di PSKReporter atau pesan yang sama terdekode lagi; kemudian ditampilkan dengan tanda ([PSK], [BIS]). Pesan dari stasiun yang sedang QSO dengan Anda, yang ditujukan kepada Anda, selalu langsung ditampilkan.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

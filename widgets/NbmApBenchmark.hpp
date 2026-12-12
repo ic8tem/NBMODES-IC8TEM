@@ -82,7 +82,7 @@ namespace nbm
     bool grabWindow (QString const& png);
     ApFilterCore const& core () const {return core_;}
 
-    // riga da mostrare in Attivita' di banda con la marca della conferma ("[PSK]", "[RIP]", "[MAN]", "[FID]", "[OFF]")
+    // riga da mostrare in Attivita' di banda con la marca della conferma ("[PSK]", "[BIS]", "[MAN]", "[FID]", "[OFF]")
     Q_SIGNAL void released (nbm::ApEntry e, QString mark);
 
   private:

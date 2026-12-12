@@ -22739,8 +22739,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>चालू होने पर, a-priori डिकोड (a1…a9, q1…q3) केवल ALL.TXT में लिखा जाता है जब तक उसका भेजने वाला PSKReporter पर सक्रिय न हो या वही संदेश फिर से डिकोड न हो; तब इसे एक चिह्न ([PSK], [RIP]) के साथ दिखाया जाता है। जिस स्टेशन के साथ आप QSO में हैं, उसके आपको संबोधित संदेश हमेशा तुरंत दिखाए जाते हैं।</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>चालू होने पर, a-priori डिकोड (a1…a9, q1…q3) केवल ALL.TXT में लिखा जाता है जब तक उसका भेजने वाला PSKReporter पर सक्रिय न हो या वही संदेश फिर से डिकोड न हो; तब इसे एक चिह्न ([PSK], [BIS]) के साथ दिखाया जाता है। जिस स्टेशन के साथ आप QSO में हैं, उसके आपको संबोधित संदेश हमेशा तुरंत दिखाए जाते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

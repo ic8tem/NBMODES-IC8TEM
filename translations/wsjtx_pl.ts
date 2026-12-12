@@ -23934,8 +23934,8 @@ Po zamknięciu drugiej instancji wybierz Ponów.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Gdy włączone, dekodowanie a priori (a1…a9, q1…q3) trafia tylko do ALL.TXT, dopóki nadawca nie jest aktywny w PSKReporter albo ta sama wiadomość nie zostanie ponownie zdekodowana; wtedy jest pokazywane z oznaczeniem ([PSK], [RIP]). Wiadomości od stacji, z którą prowadzisz QSO, skierowane do Ciebie, są zawsze pokazywane od razu.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Gdy włączone, dekodowanie a priori (a1…a9, q1…q3) trafia tylko do ALL.TXT, dopóki nadawca nie jest aktywny w PSKReporter albo ta sama wiadomość nie zostanie ponownie zdekodowana; wtedy jest pokazywane z oznaczeniem ([PSK], [BIS]). Wiadomości od stacji, z którą prowadzisz QSO, skierowane do Ciebie, są zawsze pokazywane od razu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

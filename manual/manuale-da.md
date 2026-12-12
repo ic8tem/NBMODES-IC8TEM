@@ -193,7 +193,7 @@ På VHF og højere bånd, når DX'en (eller et signal nær din RX-frekvens) ikke
 A priori-dekodninger (mærket a1…a9, q1…q3) er de svageste, men også de mest udsatte for fejl. **A priori-filteret** (**Vis › A priori-benchmark**):
 
 - holder AP-dekodninger svagere end tærsklen (som standard −22 dB) tilbage og skriver dem kun i ALL.TXT;
-- viser dem med mærket **[PSK]**, når afsenderen har været aktiv på PSK Reporter inden for de seneste 5 minutter, eller **[RIP]**, når den samme besked kommer igen i en senere periode;
+- viser dem med mærket **[PSK]**, når afsenderen har været aktiv på PSK Reporter inden for de seneste 5 minutter, eller **[BIS]**, når den samme besked kommer igen i en senere periode;
 - **viser altid med det samme** beskeder til dig fra den station, du har QSO med.
 
 Fra 50 MHz og op er filteret slået fra som standard (feltet «Også fra 50 MHz»). Benchmark-vinduet viser statistik og lader dig vise tilbageholdte linjer i hånden (mærket **[MAN]**, sendes aldrig til den automatiske sekvens) eller stole på en afsender i sessionen.

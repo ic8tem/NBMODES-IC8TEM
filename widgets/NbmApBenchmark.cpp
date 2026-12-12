@@ -68,7 +68,7 @@ namespace nbm
     auto * v = new QVBoxLayout {this};
     enabled_->setToolTip (tr ("When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is "
                               "active on PSKReporter or the same message is decoded again; it is then shown with a mark "
-                              "([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once."));
+                              "([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once."));
     v->addWidget (enabled_);
     {
       // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli della soglia (predefinita -22 dB)
@@ -383,7 +383,7 @@ namespace nbm
     withDial.dialHz = dialHz;
     auto const r = core_.onDecode (withDial, ctx, now);
     lastDuplicate_ = false;
-    emitReleased (r.released, QStringLiteral ("[RIP]"), QStringLiteral ("confermata dalla ripetizione"));
+    emitReleased (r.released, QStringLiteral ("[BIS]"), QStringLiteral ("confermata dalla ripetizione"));
     for (auto const& e : r.closed)
       LOG_INFO ("AP-filtro: confermata, gia' mostrata come decodifica normale dello stesso periodo: " << e.d.line.simplified ());
     if (!r.closed.isEmpty ()) refreshSoon ();

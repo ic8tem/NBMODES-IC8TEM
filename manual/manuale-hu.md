@@ -193,7 +193,7 @@ VHF-en és magasabb sávokon, ha a DX (vagy az RX frekvenciádhoz közeli jel) n
 Az a priori dekódolások (a1…a9, q1…q3 jelöléssel) a leggyengébbek, de a legnagyobb a hibakockázatuk is. Az **a priori szűrő** (**Nézet › A priori teljesítményteszt**):
 
 - visszatartja a küszöbnél gyengébb AP dekódolásokat (alapértelmezés −22 dB), és csak az ALL.TXT-be írja őket;
-- **[PSK]** jellel mutatja őket, ha a küldő az utolsó 5 percben aktív a PSK Reporteren, vagy **[RIP]** jellel, ha ugyanaz az üzenet egy későbbi periódusban visszatér;
+- **[PSK]** jellel mutatja őket, ha a küldő az utolsó 5 percben aktív a PSK Reporteren, vagy **[BIS]** jellel, ha ugyanaz az üzenet egy későbbi periódusban visszatér;
 - **mindig azonnal mutatja** a neked szóló üzeneteket attól az állomástól, akivel QSO-ban vagy.
 
 50 MHz-től felfelé a szűrő alapértelmezésben ki van kapcsolva («50 MHz-től felfelé is» jelölőnégyzet). A teszt ablak statisztikát mutat, és lehetővé teszi a visszatartott sorok kézi megjelenítését (**[MAN]** jel, soha nem kerül az automatikus sorrendbe), vagy egy küldő megbízhatónak jelölését a munkamenet idejére.

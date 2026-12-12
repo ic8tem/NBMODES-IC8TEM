@@ -193,7 +193,7 @@ VHF ve üstü bantlarda, DX (veya RX frekansınıza yakın bir sinyal) çözüle
 A priori çözümler (a1…a9, q1…q3 ile işaretli) en zayıf olanlardır ama hata riski en yüksek olanlar da onlardır. **A priori filtresi** (**Görünüm › A priori karşılaştırması**):
 
 - eşikten zayıf AP çözümlerini (varsayılan −22 dB) bekletir ve yalnızca ALL.TXT'ye yazar;
-- gönderici son 5 dakikada PSK Reporter'da etkinse **[PSK]**, aynı mesaj sonraki bir periyotta geri gelirse **[RIP]** işaretiyle gösterir;
+- gönderici son 5 dakikada PSK Reporter'da etkinse **[PSK]**, aynı mesaj sonraki bir periyotta geri gelirse **[BIS]** işaretiyle gösterir;
 - QSO yaptığınız istasyondan size gelen mesajları **her zaman hemen gösterir**.
 
 50 MHz ve üstünde filtre varsayılan olarak kapalıdır («50 MHz ve üstünde de» kutusu). Karşılaştırma penceresi istatistikleri gösterir ve bekletilen satırları elle göstermenize (**[MAN]** işareti, asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize izin verir.

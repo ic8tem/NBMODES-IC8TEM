@@ -47,7 +47,7 @@ void MainWindow::nbmApFilterSetup ()
           m_nbmApf->fillTestData (QDateTime::currentMSecsSinceEpoch ());
           for (auto const& e : m_nbmApf->core ().listed ())
             {
-              if (e.outcome == nbm::ApOutcome::ConfirmedRepeat) nbmApShowReleased (e, QStringLiteral ("[RIP]"));
+              if (e.outcome == nbm::ApOutcome::ConfirmedRepeat) nbmApShowReleased (e, QStringLiteral ("[BIS]"));
               if (e.outcome == nbm::ApOutcome::ReleasedByHand) nbmApShowReleased (e, QStringLiteral ("[MAN]"));
             }
           m_nbmApf->openWindow ();

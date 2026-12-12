@@ -193,7 +193,7 @@ En VHF i bandes superiors, quan el DX (o un senyal prop de la teva freqüència 
 Les descodificacions a priori (marcades a1…a9, q1…q3) són les més febles però també les més exposades a errors. El **filtre a priori** (**Visualitza › Banc de proves a priori**):
 
 - reté les descodificacions AP més febles que el llindar (per defecte −22 dB) i les escriu només a ALL.TXT;
-- les mostra amb la marca **[PSK]** quan l'emissor és actiu a PSK Reporter els darrers 5 minuts, o **[RIP]** quan el mateix missatge torna en un període posterior;
+- les mostra amb la marca **[PSK]** quan l'emissor és actiu a PSK Reporter els darrers 5 minuts, o **[BIS]** quan el mateix missatge torna en un període posterior;
 - **mostra sempre de seguida** els missatges per a tu de l'estació amb qui fas el QSO.
 
 Des de 50 MHz el filtre està apagat per defecte (casella «També des de 50 MHz»). La finestra del banc de proves mostra estadístiques i permet mostrar a mà les línies retingudes (marca **[MAN]**, mai passada a la seqüència automàtica) o fiar-se d'un emissor durant la sessió.

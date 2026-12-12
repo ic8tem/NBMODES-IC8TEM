@@ -193,7 +193,7 @@ Na VHF-u i višim opsezima, kad DX (ili signal blizu vaše RX frekvencije) nije 
 A priori dekodiranja (označena a1…a9, q1…q3) su najslabija, ali i najizloženija pogreškama. **A priori filtar** (**Pogled › A priori test**):
 
 - zadržava AP dekodiranja slabija od praga (zadano −22 dB) i zapisuje ih samo u ALL.TXT;
-- prikazuje ih s oznakom **[PSK]** kad je pošiljatelj aktivan na PSK Reporteru u zadnjih 5 minuta, ili **[RIP]** kad se ista poruka vrati u kasnijem razdoblju;
+- prikazuje ih s oznakom **[PSK]** kad je pošiljatelj aktivan na PSK Reporteru u zadnjih 5 minuta, ili **[BIS]** kad se ista poruka vrati u kasnijem razdoblju;
 - **uvijek odmah prikazuje** poruke vama od stanice s kojom ste u QSO-u.
 
 Od 50 MHz naviše filtar je zadano isključen (okvir «I od 50 MHz naviše»). Prozor testa prikazuje statistiku i omogućuje ručni prikaz zadržanih redova (oznaka **[MAN]**, nikad se ne prosljeđuju automatskom slijedu) ili povjerenje pošiljatelju za sesiju.

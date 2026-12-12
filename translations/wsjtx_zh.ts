@@ -24394,8 +24394,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>开启时,先验解码(a1…a9、q1…q3)只写入 ALL.TXT,直到其发送者在 PSKReporter 上活跃或同一消息再次被解码;之后带标记([PSK]、[RIP])显示。与你通联中的电台发给你的消息总是立即显示。</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>开启时,先验解码(a1…a9、q1…q3)只写入 ALL.TXT,直到其发送者在 PSKReporter 上活跃或同一消息再次被解码;之后带标记([PSK]、[BIS])显示。与你通联中的电台发给你的消息总是立即显示。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

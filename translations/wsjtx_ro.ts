@@ -22741,8 +22741,8 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Când este pornit, o decodare a-priori (a1…a9, q1…q3) este scrisă doar în ALL.TXT până când expeditorul ei este activ pe PSKReporter sau același mesaj este decodat din nou; apoi este afișată cu un marcaj ([PSK], [RIP]). Mesajele de la stația cu care ești în QSO, adresate ție, sunt afișate întotdeauna imediat.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Când este pornit, o decodare a-priori (a1…a9, q1…q3) este scrisă doar în ALL.TXT până când expeditorul ei este activ pe PSKReporter sau același mesaj este decodat din nou; apoi este afișată cu un marcaj ([PSK], [BIS]). Mesajele de la stația cu care ești în QSO, adresate ție, sunt afișate întotdeauna imediat.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

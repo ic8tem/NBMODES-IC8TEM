@@ -22737,8 +22737,8 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>켜져 있으면 사전 디코딩 (a1…a9, q1…q3)은 발신자가 PSKReporter에서 활동 중이거나 같은 메시지가 다시 디코딩될 때까지 ALL.TXT에만 기록되고, 그 후 표시 ([PSK], [RIP])와 함께 나타납니다. QSO 중인 스테이션이 나에게 보낸 메시지는 항상 즉시 표시됩니다.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>켜져 있으면 사전 디코딩 (a1…a9, q1…q3)은 발신자가 PSKReporter에서 활동 중이거나 같은 메시지가 다시 디코딩될 때까지 ALL.TXT에만 기록되고, 그 후 표시 ([PSK], [BIS])와 함께 나타납니다. QSO 중인 스테이션이 나에게 보낸 메시지는 항상 즉시 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

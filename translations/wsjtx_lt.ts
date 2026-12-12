@@ -22741,8 +22741,8 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Įjungus, a priori dekodavimas (a1…a9, q1…q3) tik įrašomas į ALL.TXT, kol jo siuntėjas taps aktyvus PSKReporter arba tas pats pranešimas bus dekoduotas dar kartą; tada jis parodomas su žyma ([PSK], [RIP]). Pranešimai iš stoties, su kuria vyksta QSO, adresuoti jums, visada rodomi iš karto.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Įjungus, a priori dekodavimas (a1…a9, q1…q3) tik įrašomas į ALL.TXT, kol jo siuntėjas taps aktyvus PSKReporter arba tas pats pranešimas bus dekoduotas dar kartą; tada jis parodomas su žyma ([PSK], [BIS]). Pranešimai iš stoties, su kuria vyksta QSO, adresuoti jums, visada rodomi iš karto.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

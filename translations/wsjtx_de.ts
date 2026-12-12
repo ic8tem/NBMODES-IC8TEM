@@ -23852,8 +23852,8 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Wenn eingeschaltet, wird eine A-priori-Dekodierung (a1…a9, q1…q3) nur in ALL.TXT geschrieben, bis ihr Absender auf PSKReporter aktiv ist oder dieselbe Nachricht erneut dekodiert wird; dann wird sie mit einer Markierung ([PSK], [RIP]) angezeigt. Nachrichten der Station, mit der du im QSO bist und die an dich gerichtet sind, werden immer sofort angezeigt.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Wenn eingeschaltet, wird eine A-priori-Dekodierung (a1…a9, q1…q3) nur in ALL.TXT geschrieben, bis ihr Absender auf PSKReporter aktiv ist oder dieselbe Nachricht erneut dekodiert wird; dann wird sie mit einer Markierung ([PSK], [BIS]) angezeigt. Nachrichten der Station, mit der du im QSO bist und die an dich gerichtet sind, werden immer sofort angezeigt.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

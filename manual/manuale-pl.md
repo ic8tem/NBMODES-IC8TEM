@@ -193,7 +193,7 @@ Na VHF i wyższych pasmach, gdy DX (albo sygnał w pobliżu Twojej częstotliwo�
 Dekodowania a priori (oznaczone a1…a9, q1…q3) są najsłabsze, ale też najbardziej narażone na błąd. **Filtr a priori** (**Widok › Test a priori**):
 
 - wstrzymuje dekodowania AP słabsze niż próg (domyślnie −22 dB) i zapisuje je tylko w ALL.TXT;
-- pokazuje je ze znacznikiem **[PSK]**, gdy nadawca jest aktywny w PSK Reporter w ostatnich 5 minutach, albo **[RIP]**, gdy ta sama wiadomość wraca w późniejszym okresie;
+- pokazuje je ze znacznikiem **[PSK]**, gdy nadawca jest aktywny w PSK Reporter w ostatnich 5 minutach, albo **[BIS]**, gdy ta sama wiadomość wraca w późniejszym okresie;
 - **zawsze od razu pokazuje** wiadomości do Ciebie od stacji, z którą prowadzisz QSO.
 
 Od 50 MHz w górę filtr jest domyślnie wyłączony (pole «Także od 50 MHz (6 m, 4 m, 2 m i wyżej)»). Okno testu pokazuje statystyki i pozwala ręcznie pokazać wstrzymane linie (znacznik **[MAN]**, nigdy nie przekazywane do auto sekwencji) albo zaufać nadawcy na czas sesji.

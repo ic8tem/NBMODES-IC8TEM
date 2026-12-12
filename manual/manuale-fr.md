@@ -193,7 +193,7 @@ En VHF et au-dessus, quand le DX (ou un signal près de votre fréquence RX) n'e
 Les décodages a priori (marqués a1…a9, q1…q3) sont les plus faibles mais aussi les plus exposés à l'erreur. Le **filtre a priori** (**Voir › Benchmark a priori**) :
 
 - retient les décodages AP plus faibles que le seuil (par défaut −22 dB) et les écrit seulement dans ALL.TXT ;
-- les montre avec la marque **[PSK]** quand l'émetteur est actif sur PSK Reporter dans les 5 dernières minutes, ou **[RIP]** quand le même message revient dans une période suivante ;
+- les montre avec la marque **[PSK]** quand l'émetteur est actif sur PSK Reporter dans les 5 dernières minutes, ou **[BIS]** quand le même message revient dans une période suivante ;
 - **montre toujours tout de suite** les messages pour vous de la station avec laquelle vous êtes en QSO.
 
 À partir de 50 MHz le filtre est désactivé par défaut (case «Aussi à partir de 50 MHz»). La fenêtre du benchmark montre les statistiques et permet d'afficher à la main les lignes retenues (marque **[MAN]**, jamais passée à la séquence automatique) ou de faire confiance à un émetteur pour la session.

@@ -22739,8 +22739,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Όταν είναι ενεργό, μια αποκωδικοποίηση a priori (a1…a9, q1…q3) γράφεται μόνο στο ALL.TXT μέχρι ο αποστολέας της να είναι ενεργός στο PSKReporter ή να αποκωδικοποιηθεί ξανά το ίδιο μήνυμα· τότε εμφανίζεται με σήμανση ([PSK], [RIP]). Τα μηνύματα από τον σταθμό με τον οποίο είστε σε QSO, που απευθύνονται σε εσάς, εμφανίζονται πάντα αμέσως.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Όταν είναι ενεργό, μια αποκωδικοποίηση a priori (a1…a9, q1…q3) γράφεται μόνο στο ALL.TXT μέχρι ο αποστολέας της να είναι ενεργός στο PSKReporter ή να αποκωδικοποιηθεί ξανά το ίδιο μήνυμα· τότε εμφανίζεται με σήμανση ([PSK], [BIS]). Τα μηνύματα από τον σταθμό με τον οποίο είστε σε QSO, που απευθύνονται σε εσάς, εμφανίζονται πάντα αμέσως.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>

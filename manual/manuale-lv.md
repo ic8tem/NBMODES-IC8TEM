@@ -193,7 +193,7 @@ VHF un augstākās joslās, kad DX (vai signāls tuvu tavai RX frekvencei) nav d
 A priori dekodēšanas (atzīmētas a1…a9, q1…q3) ir visvājākās, bet arī visvairāk pakļautas kļūdām. **A priori filtrs** (**Skats › A priori salīdzinājums**):
 
 - aiztur AP dekodēšanas, kas vājākas par slieksni (pēc noklusējuma −22 dB), un ieraksta tās tikai ALL.TXT;
-- rāda tās ar zīmi **[PSK]**, kad sūtītājs pēdējās 5 minūtēs ir aktīvs PSK Reporter, vai **[RIP]**, kad tas pats ziņojums atgriežas vēlākā periodā;
+- rāda tās ar zīmi **[PSK]**, kad sūtītājs pēdējās 5 minūtēs ir aktīvs PSK Reporter, vai **[BIS]**, kad tas pats ziņojums atgriežas vēlākā periodā;
 - **vienmēr uzreiz rāda** ziņojumus tev no stacijas, ar kuru esi QSO.
 
 No 50 MHz uz augšu filtrs pēc noklusējuma ir izslēgts (lodziņš «Arī no 50 MHz»). Salīdzinājuma logs rāda statistiku un ļauj aizturētās rindas rādīt ar roku (zīme **[MAN]**, nekad netiek nodota automātiskajai secībai) vai uzticēties sūtītājam uz sesijas laiku.

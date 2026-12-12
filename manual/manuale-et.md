@@ -193,7 +193,7 @@ VHF-il ja kõrgematel sagedusaladel, kui DX-i (või sinu RX-sageduse lähedast s
 A priori dekodeeringud (märgistusega a1…a9, q1…q3) on kõige nõrgemad, aga ka kõige suurema veariskiga. **A priori filter** (**Vaade › A priori võrdlustest**):
 
 - hoiab kinni lävest nõrgemad AP dekodeeringud (vaikimisi −22 dB) ja kirjutab need ainult faili ALL.TXT;
-- näitab neid märgiga **[PSK]**, kui saatja on viimase 5 minuti jooksul PSK Reporteris aktiivne, või **[RIP]**, kui sama sõnum tuleb hilisemas perioodis tagasi;
+- näitab neid märgiga **[PSK]**, kui saatja on viimase 5 minuti jooksul PSK Reporteris aktiivne, või **[BIS]**, kui sama sõnum tuleb hilisemas perioodis tagasi;
 - **näitab alati kohe** sõnumeid sulle jaamalt, kellega oled QSO-s.
 
 Alates 50 MHz on filter vaikimisi väljas (kast «Ka alates 50 MHz»). Võrdlustesti aken näitab statistikat ja lubab kinnihoitud ridu käsitsi näidata (märk **[MAN]**, ei lähe kunagi automaatjärjestusse) või usaldada saatjat seansi lõpuni.

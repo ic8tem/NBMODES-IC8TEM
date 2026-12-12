@@ -24535,8 +24535,8 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>オンの場合、アプリオリのデコード(a1…a9、q1…q3)は送信者が PSKReporter で活動中になるか、同じメッセージが再びデコードされるまで ALL.TXT にだけ書き込まれ、その後マーク([PSK]、[RIP])付きで表示されます。交信中の局からあなた宛てのメッセージは常にすぐ表示されます。</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>オンの場合、アプリオリのデコード(a1…a9、q1…q3)は送信者が PSKReporter で活動中になるか、同じメッセージが再びデコードされるまで ALL.TXT にだけ書き込まれ、その後マーク([PSK]、[BIS])付きで表示されます。交信中の局からあなた宛てのメッセージは常にすぐ表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

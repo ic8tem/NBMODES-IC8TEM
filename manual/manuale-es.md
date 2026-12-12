@@ -193,7 +193,7 @@ En VHF y bandas superiores, cuando el DX (o una señal cerca de su frecuencia RX
 Las decodificaciones a priori (marcadas a1…a9, q1…q3) son las más débiles pero también las más expuestas a error. El **filtro a priori** (**Ver › Banco de pruebas a priori**):
 
 - retiene las decodificaciones AP más débiles que el umbral (por defecto −22 dB) y las escribe solo en ALL.TXT;
-- las muestra con la marca **[PSK]** cuando el emisor está activo en PSK Reporter en los últimos 5 minutos, o **[RIP]** cuando el mismo mensaje vuelve en un periodo posterior;
+- las muestra con la marca **[PSK]** cuando el emisor está activo en PSK Reporter en los últimos 5 minutos, o **[BIS]** cuando el mismo mensaje vuelve en un periodo posterior;
 - **muestra siempre enseguida** los mensajes para usted de la estación con la que está en QSO.
 
 Desde 50 MHz el filtro está apagado por defecto (casilla «También desde 50 MHz»). La ventana del banco de pruebas muestra estadísticas y permite mostrar a mano las líneas retenidas (marca **[MAN]**, nunca pasada a la secuencia automática) o fiarse de un emisor durante la sesión.

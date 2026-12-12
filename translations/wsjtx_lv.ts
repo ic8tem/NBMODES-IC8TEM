@@ -23085,8 +23085,8 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
-        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation>Ja ieslēgts, a priori dekodējums (a1…a9, q1…q3) tiek ierakstīts tikai ALL.TXT, līdz tā sūtītājs ir aktīvs PSKReporter vai tas pats ziņojums tiek dekodēts vēlreiz; tad tas tiek parādīts ar atzīmi ([PSK], [RIP]). Ziņojumi no stacijas, ar kuru notiek QSO, kas adresēti jums, vienmēr tiek parādīti uzreiz.</translation>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Ja ieslēgts, a priori dekodējums (a1…a9, q1…q3) tiek ierakstīts tikai ALL.TXT, līdz tā sūtītājs ir aktīvs PSKReporter vai tas pats ziņojums tiek dekodēts vēlreiz; tad tas tiek parādīts ar atzīmi ([PSK], [BIS]). Ziņojumi no stacijas, ar kuru notiek QSO, kas adresēti jums, vienmēr tiek parādīti uzreiz.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>

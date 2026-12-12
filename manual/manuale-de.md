@@ -193,7 +193,7 @@ Auf VHF und höher sucht NBMODES, wenn der DX (oder ein Signal nahe deiner RX-Fr
 A-priori-Dekodierungen (gekennzeichnet a1…a9, q1…q3) sind die schwächsten, aber auch die fehleranfälligsten. Der **A-priori-Filter** (**Ansicht › A-priori-Benchmark**):
 
 - hält AP-Dekodierungen zurück, die schwächer als die Schwelle sind (standardmäßig −22 dB), und schreibt sie nur in ALL.TXT;
-- zeigt sie mit der Marke **[PSK]**, wenn der Absender in den letzten 5 Minuten auf PSK Reporter aktiv ist, oder **[RIP]**, wenn dieselbe Nachricht in einer späteren Periode wiederkommt;
+- zeigt sie mit der Marke **[PSK]**, wenn der Absender in den letzten 5 Minuten auf PSK Reporter aktiv ist, oder **[BIS]**, wenn dieselbe Nachricht in einer späteren Periode wiederkommt;
 - zeigt die Nachrichten der Station, mit der du im QSO bist, an dich **immer sofort**.
 
 Ab 50 MHz ist der Filter standardmäßig aus (Kästchen «Auch ab 50 MHz»). Das Benchmark-Fenster zeigt Statistiken und erlaubt, zurückgehaltene Zeilen von Hand anzuzeigen (Marke **[MAN]**, nie an die Auto-Sequenz weitergegeben) oder einem Absender für die Sitzung zu vertrauen.
