@@ -40,12 +40,26 @@ namespace nbm
       return r;
     }
 
-    // alla chiusura normale della radio l'SDR torna a 48000 (pulito anche se il server TCI e' condiviso con JTDX)
-    inline unsigned rateOnStop (std::atomic<bool>& sent)
+    // alla chiusura normale della radio l'SDR torna a 48000 (pulito anche se il server TCI e' condiviso con JTDX).
+    // Revisione 2 (12/12): solo se l'audio TCI era partito in questa connessione; col TCI usato solo per il CAT
+    // (audio dalla scheda o da un VAC) 12000 non e' mai partito e non si manda niente: il segno resta per il primo
+    // avvio vero dell'audio.
+    inline unsigned rateOnStop (std::atomic<bool>& sent, bool audioStarted)
     {
-      if (!sent) return 0u;
+      if (!sent || !audioStarted) return 0u;
       sent = false;
       return 48000u;
+    }
+
+    // lettura del segno salvato (NBM/TciAudio12kSent) UNA volta per sessione, prima del thread della radio.
+    // Revisione 2 (12/12): initialize_models gira anche a ogni apertura e Annulla delle Impostazioni, e rileggendo la
+    // chiave (vera per tutta la sessione) riarmava il segno: il 48000 ripartiva a ogni riapertura della radio.
+    inline bool loadSentOnce (bool& loaded, std::atomic<bool>& sent, bool want12k, bool savedKey)
+    {
+      if (loaded) return false;
+      loaded = true;
+      sent = want12k || savedKey;
+      return true;
     }
 
     // quante volte 48000 sta nella frequenza del flusso: 4 a 12000, 1 a 48000, 0 per le altre (si lascia com'era)

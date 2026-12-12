@@ -413,10 +413,10 @@ private slots:
     using namespace nbm::tciopt;
     std::atomic<bool> sent {false};
     QCOMPARE (rateOnStart (sent, false), 0u);        // mai usata: nessun comando nuovo
-    QCOMPARE (rateOnStop (sent), 0u);
+    QCOMPARE (rateOnStop (sent, true), 0u);
     QCOMPARE (rateOnStart (sent, true), 12000u);     // opzione accesa
     QVERIFY (sent.load ());
-    QCOMPARE (rateOnStop (sent), 48000u);            // chiusura normale: l'SDR torna a 48000
+    QCOMPARE (rateOnStop (sent, true), 48000u);            // chiusura normale: l'SDR torna a 48000
     QVERIFY (!sent.load ());
     QCOMPARE (rateOnStart (sent, false), 0u);        // poi, opzione spenta: niente da riportare
     // chiusura brusca: NBM/TciAudio12kSent rimasta vera, opzione tolta -> al primo avvio 48000, poi piu' niente
@@ -424,11 +424,25 @@ private slots:
     QCOMPARE (rateOnStart (fromSettings, false), 48000u);
     QVERIFY (!fromSettings.load ());
     QCOMPARE (rateOnStart (fromSettings, false), 0u);
-    QCOMPARE (rateOnStop (fromSettings), 0u);
+    QCOMPARE (rateOnStop (fromSettings, true), 0u);
     // opzione accesa a ogni avvio: 12000 ogni volta (l'SDR puo' essere stato riportato a 48000 da un altro)
     std::atomic<bool> on {false};
     QCOMPARE (rateOnStart (on, true), 12000u);
     QCOMPARE (rateOnStart (on, true), 12000u);
+    // revisione 2: Impostazioni riaperte dopo rateOnStop (la chiave salvata e' ancora vera): nessun 48000
+    bool loaded = false;
+    std::atomic<bool> s2 {false};
+    QVERIFY (loadSentOnce (loaded, s2, true, false));            // avvio con l'opzione accesa
+    QCOMPARE (rateOnStart (s2, true), 12000u);
+    QCOMPARE (rateOnStop (s2, true), 48000u);                    // chiusura della radio
+    QVERIFY (!loadSentOnce (loaded, s2, false, true));           // Impostazioni riaperte (o Annulla), spunta tolta
+    QVERIFY (!s2.load ());
+    QCOMPARE (rateOnStart (s2, false), 0u);                      // riapertura della radio: niente
+    // revisione 2: audio TCI non avviato (TCI solo per il CAT) e chiusura: nessun comando, il segno resta
+    std::atomic<bool> catOnly {true};
+    QCOMPARE (rateOnStop (catOnly, false), 0u);
+    QVERIFY (catOnly.load ());
+    QCOMPARE (rateOnStart (catOnly, false), 48000u);             // primo avvio vero dell'audio, spunta spenta
   }
 };
 
