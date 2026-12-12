@@ -350,6 +350,7 @@ namespace nbm
     opt_ = o;
     cur_ = o.main;
     rate_ = o.rate;
+    rateNoted_ = false;
     center_ = 0;
     obs_ = tciiq::Observer {o.limits};
     obs_.start (nowMs (), o.alt.ok);
@@ -431,7 +432,7 @@ namespace nbm
         connectedMs_ = nowMs ();
         obs_.connected (connectedMs_);
         log (QString {"TCI I/Q: connesso a %1 (connessione n. %2), chiedo il flusso del ricevitore %3 a %4 S/s"}
-             .arg (cur_.url).arg (connects_).arg (receiver () + 1).arg (opt_.rate));
+             .arg (cur_.url).arg (connects_).arg (receiver () + 1).arg (int (rate_)));   // voce 380: quella chiesta davvero
         // iq_start dopo «ready» (fine dello stato iniziale: alcuni server ignorano i comandi mandati prima);
         // se «ready» non arriva, dal timer poco dopo (tick)
       });
@@ -464,7 +465,17 @@ namespace nbm
 
   void TciIqClient::sendStart ()
   {
-    sendIq (QString {"iq_samplerate:%1;"}.arg (opt_.rate));
+    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): si chiede la frequenza in
+    // uso (rate_), non quella scelta (opt_.rate). Se il server ne ha imposta un'altra e l'abbiamo adottata (onBinary),
+    // ogni riavvio del flusso o riconnessione richiedeva la vecchia: il server poteva cambiare frequenza a meta' flusso
+    // e tutti i canali si rifacevano. iq_samplerate si rimanda comunque a ogni avvio (voluto, test_nbm_tci_iq).
+    // rate_ torna a quella scelta a ogni start() (finestra riaperta, impostazioni cambiate).
+    if (int (rate_) != opt_.rate && !rateNoted_)
+      {
+        rateNoted_ = true;
+        log (QString {"TCI I/Q: chiedo %1 S/s, quella che il server manda, invece dei %2 scelti"}.arg (int (rate_)).arg (opt_.rate));
+      }
+    sendIq (QString {"iq_samplerate:%1;"}.arg (int (rate_)));
     sendIq (QString {"iq_start:%1;"}.arg (receiver ()));
     startSent_ = true;
   }
@@ -492,7 +503,7 @@ namespace nbm
         else if (lower.startsWith ("iq_samplerate:"))
           {
             double const fs = t.mid (14).trimmed ().toDouble ();
-            if (fs > 0 && fs != opt_.rate) log (QString {"TCI I/Q: il server annuncia %1 S/s (chiesti %2)"}.arg (fs).arg (opt_.rate));
+            if (fs > 0 && fs != rate_) log (QString {"TCI I/Q: il server annuncia %1 S/s (chiesti %2)"}.arg (fs).arg (int (rate_)));
           }
         else if (lower == "ready")
           {

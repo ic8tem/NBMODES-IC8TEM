@@ -432,6 +432,35 @@ private Q_SLOTS:
     QCOMPARE (p.rates.first (), 96000.0);
     QCOMPARE (p.client.rate (), 96000.0);
     QCOMPARE (p.rates.size (), 1);
+    // IC8TEM-Claude (13/12, voce 380, punto 2): dopo l'adozione la riconnessione chiede quella del server (96000), non
+    // di nuovo i 48000 scelti (prima: sendStart con opt_.rate, il server poteva cambiare frequenza a meta' flusso)
+    QCOMPARE (server.commands.count ("iq_samplerate:96000"), 0);
+    int const asked48 = server.commands.count ("iq_samplerate:48000");
+    QVERIFY (asked48 >= 1);
+    server.dropClient ();
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_samplerate:96000"), 5000);
+    QCOMPARE (server.commands.count ("iq_samplerate:48000"), asked48);   // non piu' dopo l'adozione
+    QVERIFY (p.log.join (QStringLiteral (" | ")).contains ("chiedo 96000 S/s"));
+    QCOMPARE (p.rates.size (), 1);                                  // nessun cambio in piu'
+    QVERIFY (server.onlyReceiveCommands ());
+    // start() nuovo (impostazioni riaperte): si torna a chiedere quella scelta
+    p.start (tciiq::choose (server.address (), "", 0), 192000);
+    QCOMPARE (p.client.rate (), 192000.0);
+    QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_samplerate:192000"), 5000);
+  }
+
+  // voce 380, punto 2: le frequenze del TCI I/Q (la tendina ne offre anche altre, per gli altri SDR)
+  void roundsToTciRates ()
+  {
+    QCOMPARE (tciiq::roundRate (48000), 48000);
+    QCOMPARE (tciiq::roundRate (64000), 96000);
+    QCOMPARE (tciiq::roundRate (96000), 96000);
+    QCOMPARE (tciiq::roundRate (192000), 192000);
+    QCOMPARE (tciiq::roundRate (384000), 384000);
+    QCOMPARE (tciiq::roundRate (768000), 384000);
+    QCOMPARE (tciiq::roundRate (2000000), 384000);
+    QCOMPARE (tciiq::roundRate (2048000), 384000);
   }
 
   void clientReportsOtherReceiver ()

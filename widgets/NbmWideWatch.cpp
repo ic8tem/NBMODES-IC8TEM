@@ -422,11 +422,11 @@ namespace nbm
       }
   }
 
-  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz)
+  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, bool tciCenter)
   {
     QList<int> out;
     for (int i : outOfBand) if (i >= 0 && i < dials_.size ()) out << i;
-    QString const t = wide::outOfBandWarning (dials_, out, loRfHz, hiRfHz);
+    QString const t = wide::outOfBandWarning (dials_, out, loRfHz, hiRfHz, tciCenter);   // voce 380: col TCI il DDS
     bandWarn_->setText (t.isEmpty () ? QString {} : QStringLiteral ("⚠ ") + t);
     bandWarn_->setVisible (!t.isEmpty ());
     if (!t.isEmpty ()) LOG_INFO ("Ascolto a banda larga: " << out.size () << " canali su " << dials_.size () << " fuori dalla banda dell'SDR");

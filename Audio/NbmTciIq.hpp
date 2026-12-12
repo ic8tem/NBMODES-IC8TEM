@@ -70,6 +70,14 @@ namespace nbm
       return tciAudio && (ch2Enabled || wideOn);
     }
 
+    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): il TCI I/Q conosce solo
+    // 48000, 96000, 192000 e 384000 S/s; la tendina della sorgente SDR offre anche 768000 e 2000000 (per gli altri SDR).
+    // Prima l'arrotondamento era muto (768k -> 384k senza dirlo): ora la frequenza vera si dice nel registro e nella finestra.
+    inline int roundRate (int wanted)
+    {
+      return wanted <= 48000 ? 48000 : wanted <= 96000 ? 96000 : wanted <= 192000 ? 192000 : 384000;
+    }
+
     // Un pacchetto binario TCI: se e' I/Q del ricevitore voluto, i campioni (ampiezza piena 1.0) vanno in out.
     struct Frame
     {
@@ -200,7 +208,8 @@ namespace nbm
     QWebSocket * ws_ {nullptr};
     QObject * ctx_ {nullptr};                   // contesto dei collegamenti al socket: cancellato, li stacca tutti
     QTimer * timer_ {nullptr};
-    double rate_ {192000};
+    double rate_ {192000};                      // frequenza in uso (chiesta a ogni avvio del flusso, voce 380)
+    bool rateNoted_ {false};                    // voce 380: «chiedo quella del server» detto una volta per start()
     double center_ {0};
     bool running_ {false};
     bool startSent_ {false};

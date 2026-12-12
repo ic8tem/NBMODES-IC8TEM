@@ -39,7 +39,14 @@ namespace nbm
         TciIqClient::Options o;
         o.main = pick.main;
         o.alt = pick.alt;
-        o.rate = r <= 48000 ? 48000 : r <= 96000 ? 96000 : r <= 192000 ? 192000 : 384000;
+        o.rate = tciiq::roundRate (r);
+        // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): prima 768000 o 2000000
+        // diventavano 384000 senza dirlo (e 64000 diventava 96000); ora si scrive, la finestra Sorgente SDR lo dice prima
+        if (r != o.rate)
+          LOG_WARN ("TCI I/Q: " << r << " S/s non e' una frequenza del TCI (48000, 96000, 192000, 384000): chiedo " << o.rate);
+        // voce 380, punto 6: col TCI il centro e' il DDS della radio, NBMODES non lo sposta
+        LOG_INFO ("TCI I/Q: a " << o.rate << " S/s la banda utile e' +-" << (o.rate / 2 - 2450) / 1000.0
+                  << " kHz attorno al DDS della radio (il centro lo sposta solo la radio)");
         // tempi della «rete» (solo per le prove: di serie 1 s, 5 s, 2-30 s, 8 tentativi)
         auto const ms = [&config] (char const * key, int def) {return std::max (10, config.value (key, def).toInt ());};
         o.limits.tickMs = ms ("tciTickMs", o.limits.tickMs);

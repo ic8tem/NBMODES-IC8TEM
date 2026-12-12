@@ -178,7 +178,11 @@ namespace nbm
 
     // IC8TEM-Claude (10/12, voce 115): l'avviso dei canali che l'SDR non riceve, in chiaro: quali (numero e frequenza),
     // perche' (la banda ricevuta) e cosa fare; vuoto se non ce ne sono. Al massimo 6 nomi, poi «e altri N».
-    inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz)
+    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): col TCI il centro dell'SDR
+    // e' il DDS della radio e NBMODES non lo sposta (wideCenter non vale): l'operatore deve saperlo, se no a 96 kHz
+    // mette canali a 60 kHz dal DDS e non capisce perche' non decodificano. tciCenter = sorgente TCI.
+    inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz,
+                                     bool tciCenter = false)
     {
       if (out.isEmpty ()) return {};
       // chiamate letterali (non una lambda): cosi' lupdate le trova nel contesto nbm::WideWatch
@@ -188,7 +192,24 @@ namespace nbm
       if (out.size () > 6) names << QCoreApplication::translate ("nbm::WideWatch", "and %1 more").arg (out.size () - 6);
       return QCoreApplication::translate ("nbm::WideWatch", "Outside the SDR band (%1-%2 MHz), not decoded: %3.").arg (loRfHz / 1e6, 0, 'f', 3)
                .arg (hiRfHz / 1e6, 0, 'f', 3).arg (names.join (QStringLiteral (", ")))
-        + QLatin1Char (' ') + QCoreApplication::translate ("nbm::WideWatch", "Move the SDR centre or raise its sample rate, or remove them from the list.");
+        + QLatin1Char (' ')
+        + (tciCenter ? QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS and NBMODES cannot move it: "
+                                                    "move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.")
+                     : QCoreApplication::translate ("nbm::WideWatch", "Move the SDR centre or raise its sample rate, or remove them from the list."));
+    }
+
+    // IC8TEM-Claude (13/12, voce 380, punti 2 e 6): nota della finestra Sorgente SDR per il TCI I/Q. tciRate = la
+    // frequenza che si chiede davvero (tciiq::roundRate). Banda utile: un canale (centro = dial + 2500 Hz) a f dal DDS si
+    // riceve se |f| + 2450 < fs/2 (stesso criterio di channelInBand), cioe' +-45,5 kHz a 96000 S/s.
+    inline QString tciRateNote (int chosenRate, int tciRate)
+    {
+      QString t;
+      if (chosenRate != tciRate)
+        t = QCoreApplication::translate ("nbm::WideWatch", "TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.")
+              .arg (tciRate) + QLatin1Char (' ');
+      return t + QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS (NBMODES cannot move it): at %1 S/s "
+                                              "only the channels within about ±%2 kHz of the DDS are received.")
+                   .arg (tciRate).arg ((0.5 * tciRate - 2450.0) / 1000.0, 0, 'f', 1);
     }
 
     inline qint64 periodMs (QString const& mode)

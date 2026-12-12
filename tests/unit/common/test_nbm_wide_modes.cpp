@@ -211,6 +211,24 @@ private Q_SLOTS:
     for (int i = 0; i < 9; ++i) {many << (7.0 + i) * 1e6; idx << i;}
     QString const w2 = outOfBandWarning (many, idx, 13.954e6, 14.146e6);
     QVERIFY2 (w2.contains ("channel 6 (12.000 MHz)") && !w2.contains ("channel 7") && w2.contains ("and 3 more"), qPrintable (w2));
+    // IC8TEM-Claude (13/12, voce 380, punto 6): col TCI il consiglio dice di spostare il DDS della radio
+    QString const w3 = outOfBandWarning (d, {4}, 14.012e6, 14.108e6, true);
+    QVERIFY2 (w3.contains ("DDS") && w3.contains ("channel 5 (24.915 MHz)") && !w3.contains ("Move the SDR centre"), qPrintable (w3));
+    QVERIFY (!w.contains ("DDS"));
+  }
+
+  // voce 380, punti 2 e 6: nota della finestra Sorgente SDR per il TCI I/Q
+  void tciRateNoteText ()
+  {
+    QString const n96 = tciRateNote (96000, 96000);
+    QVERIFY2 (n96.contains (QString::fromUtf8 ("±45.5 kHz")) && n96.contains ("DDS") && !n96.contains ("will be requested"), qPrintable (n96));
+    QVERIFY2 (tciRateNote (192000, 192000).contains (QString::fromUtf8 ("±93.5 kHz")), qPrintable (tciRateNote (192000, 192000)));
+    QString const n768 = tciRateNote (768000, 384000);
+    QVERIFY2 (n768.contains ("384000 S/s will be requested") && n768.contains (QString::fromUtf8 ("±189.6 kHz")), qPrintable (n768));
+    // stesso criterio del canalizzatore: a 96000 S/s un canale col centro (dial + 2500) a 45,5 kHz dal DDS entra, a 45,6 no
+    double const c = 14.074e6;
+    QVERIFY (channelInBand (c + 45500.0 - 2500.0 - 1.0, c, 96000));
+    QVERIFY (!channelInBand (c + 45600.0 - 2500.0, c, 96000));
   }
 
   void textRoundTrip ()
