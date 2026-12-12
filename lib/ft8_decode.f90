@@ -573,7 +573,7 @@ end subroutine decode
        ! 15 = confine del periodo), come il passaggio principale fa con 14,3/13,4 nelle passate 47 e 41.
        if(.not.lnolimit) then
           call timestamp(tsec,tseq,ctime)
-          if(tseq.ge.16.0d0) exit
+          if(tseq.ge.16.0d0 .or. tseq.lt.12.5d0) exit   ! sotto 12,5 tseq ha fatto il giro: e' tardi (IU1DOF, 12/12)
        endif
        sync=candidate(3,icand)
        f1=candidate(1,icand)

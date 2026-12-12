@@ -148,6 +148,7 @@ contains
     ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): ora del periodo per il tempo limite di NB2 (ft8nb2r)
     real(8) :: nbm_tsec,nbm_tseq
     character(len=12) :: nbm_ctime
+    logical :: nbm_sfok   ! IU1DOF (12/12): prova SuperFox entro il tempo limite
     logical :: nbm_nolimit
     ! The distance and age of each caller houndcallers.txt gets (fox_callers).
     integer :: fox_km(MAXFOX),fox_age(MAXFOX)
@@ -516,7 +517,11 @@ contains
      ! NBMODES-IC8TEM (D2, D4): recupero del drift FT8 (MadModem) da 144 MHz in su e noise
      ! blanker NB2 "con e senza", dopo i passaggi normali. Impostazioni scritte dalla GUI in
      ! nbm_drift.cfg: drift acceso, drift massimo Hz/s, frequenza in Hz, NB2 acceso.
-     if(params%nzhsym.eq.50 .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7) then
+     ! IC8TEM-Claude (12/12, registro di IU1DOF, IC8TEM: «sembra che motore sensibile e doppio NB non vadano»): con
+     ! l'FT8 multithread (MTD) la decodifica finale e' a nzhsym 48 o 49 secondo «Inizio decodifica» (50 solo con 1 e 4):
+     ! con .eq.50 NB2 e recupero del drift non giravano mai (IU1DOF, avvio 3: «hsymStop: 49 nzhsym: 49»). Stessa soglia
+     ! della prova SuperFox e del motore sensibile (f6321c2d6, decoder_engine.f90); le anticipate sono a 41/46/47
+     if(params%nzhsym.ge.48 .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7) then
         inquire(file=trim(temp_dir)//'/nbm_drift.cfg',exist=nbm_ex)
         nbm_enable=0
         nbm_nb=0
@@ -538,7 +543,11 @@ contains
         ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): file da disco (ndiskdat) o riprova dell'operatore
         ! (nagain, che puo' cadere in un momento qualsiasi del periodo): nessun tempo limite per i passaggi NB2.
         nbm_nolimit=logical(params%ndiskdat) .or. logical(params%nagain)
-        if(nbm_nb.eq.1) then
+        ! IU1DOF (12/12): se la finale e' gia' oltre il tempo limite di NB2 (tseq 16,0, o giro di tseq sotto 12,5) il primo
+        ! passaggio non trova tempo per nessun candidato: si salta, risparmiando azzeramento e sync8
+        nbm_tseq=15.d0
+        if(nbm_nb.eq.1 .and. .not.nbm_nolimit) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
+        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. (nbm_tseq.lt.16.0d0 .and. nbm_tseq.ge.12.5d0))) then
            call timer('ft8nb2  ',0)
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
                 params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
@@ -576,7 +585,8 @@ contains
         ! decode_blanked si ferma a tseq 16,0. Da disco o in riprova nessun limite.
         nbm_tseq=0.d0
         if(nbm_nb.eq.1 .and. .not.nbm_nolimit) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
-        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. nbm_tseq.lt.15.5d0)) then
+        ! tseq va da 10 a 25: sotto 12,5 ha fatto il giro (la finale parte almeno a 13,8 s), quindi e' tardi
+        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. (nbm_tseq.lt.15.5d0 .and. nbm_tseq.ge.12.5d0))) then
            if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
            call timer('ft8nb2r ',0)
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
@@ -595,6 +605,17 @@ contains
      if(iand(params%nexp_decode,nbm_sfprobe_flag).ne.0 .and. params%nmode.eq.8 .and. params%nzhsym.ge.48 &
           .and. params%b_even_seq .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7    &
           .and. .not.params%nagain .and. params%emedelay.eq.0.0) then
+        ! IC8TEM-Claude (12/12, registro di IU1DOF, i7-2600 8 thread, 40 m affollato): la prova gira nella finale prima
+        ! del segnale di fine e allungava solo i periodi pari di 2-4,5 s (tutti i 15 aumenti del livello di carico su
+        ! :00/:30): il regolatore toglieva sensibilita' e cicli e il motore sensibile restava sempre sospeso. Come NB2,
+        ! la prova parte solo se la finale ha finito presto (entro 1 s dal confine del periodo); da disco sempre
+        nbm_tseq=15.d0
+        if(.not.logical(params%ndiskdat)) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
+        nbm_sfok=logical(params%ndiskdat) .or. (nbm_tseq.lt.16.0d0 .and. nbm_tseq.ge.12.5d0)
+     else
+        nbm_sfok=.false.
+     endif
+     if(nbm_sfok) then
         call timer('sfprobe ',0)
         call nbm_sfprobe_run(knowledge,trim(temp_dir),params%yymmdd,params%nutc,id2)
         call timer('sfprobe ',1)

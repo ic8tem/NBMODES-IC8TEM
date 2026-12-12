@@ -89,7 +89,9 @@ namespace nbm
       auto * v = new QVBoxLayout {dlg};
       auto * note = new QLabel {QCoreApplication::translate ("nbm::DecoderBench", "One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes "
                                     "exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the "
-                                    "multithreaded decoder. «Other» = drift recovery, NB2, a7, a8."), dlg};
+                                    "multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.")
+                                // IC8TEM-Claude (12/12, IU1DOF): le righe del motore sensibile (voce 391) prendono la strada di superldpc
+                                + QStringLiteral (" ") + QCoreApplication::translate ("nbm::DecoderBench", "Lines of the sensitive engine («?») are counted in superldpc."), dlg};
       note->setWordWrap (true);
       v->addWidget (note);
       // IC8TEM-Claude (7/12): l'ordine in cui intervengono i decoder, spiegato come nel menu Decodifica

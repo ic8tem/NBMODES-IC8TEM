@@ -16725,6 +16725,10 @@ Controlla l&apos;antenna</translation>
         <translation>Noise blanker doppio</translation>
     </message>
     <message>
+        <source>Sensitive engine paused: the PC is at its limit (load level %1)</source>
+        <translation>Motore sensibile sospeso: il PC è al limite (livello di carico %1)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
         <source>Sensitive engine (experimental)</source>
         <translation>Motore sensibile (sperimentale)</translation>
@@ -28165,6 +28169,10 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
         <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
         <translation>Una riga per periodo FT8: da dove viene ogni decodifica. Le tre passate di WSJT-X 3.3.0-beta8 esistono solo col decoder a un thread; SD, superldpc, BP+OSD e FT8S solo col decoder multithread. «Altre» = recupero del drift, NB2, a7, a8.</translation>
+    </message>
+    <message>
+        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
+        <translation>Le righe del motore sensibile («?») sono contate in superldpc.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>

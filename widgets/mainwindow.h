@@ -2108,6 +2108,7 @@ private:
   void nbmWsprTxStarted (QString const& message);
   void nbmWriteDriftConfig ();   // D2
   int nbmDriftMax () const;       // IC8TEM-Claude (5/12, D2 drift ampio): NBM/DriftMax, Hz/s
+  int m_nbmSensState {-1};      // IU1DOF (12/12): -1 non scelto, 0 sospeso dall'adattamento, 1 attivo
   bool nbmSensOn () const;        // IC8TEM-Claude (12/12, voce 391): motore sensibile acceso per questa decodifica
   void nbmShowPileup (QStringList const& rows);   // D3
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti

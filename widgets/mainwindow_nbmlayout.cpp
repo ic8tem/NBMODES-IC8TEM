@@ -3642,6 +3642,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               [this] {
                   bool const on = !m_settings->value ("NBM/SensitiveEngine", false).toBool ();
                   m_settings->setValue ("NBM/SensitiveEngine", on);
+                  // IC8TEM-Claude (12/12, registro di IU1DOF): come gli altri menu del decoder si riparte da livello 0,
+                  // se no con il livello gia' alto (periodi lenti di prima) il motore restava sospeso subito
+                  cancelPendingFt8Decode ("decoder setting changed");
+                  m_nbmLoad.reset ();
                   nbmWriteDriftConfig ();
                   LOG_INFO ("Menu Decodifica: motore sensibile " << (on ? "acceso" : "spento"));
                 });
@@ -12768,6 +12772,21 @@ void MainWindow::nbmWriteDriftConfig ()
   QFile fs {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_sens.cfg")};
   if (fs.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
     QTextStream {&fs} << (nbmSensOn () ? 1 : 0) << '\n';
+  // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): quando
+  // l'adattamento al PC lo sospende (o lo riprende) lo si dice, una volta per cambio, nel registro e nella barra
+  bool const wanted = m_settings->value ("NBM/SensitiveEngine", false).toBool () && (m_mode == "FT8" || m_mode == "FT4");
+  int const state = !wanted ? -1 : (nbmSensOn () ? 1 : 0);
+  if (state != m_nbmSensState)
+    {
+      if (state == 0)
+        {
+          LOG_INFO ("Motore sensibile sospeso: PC al limite (livello di carico " << m_nbmLoad.level () << ")");
+          showStatusMessage (tr ("Sensitive engine paused: the PC is at its limit (load level %1)").arg (m_nbmLoad.level ()));
+        }
+      else if (state == 1 && m_nbmSensState == 0)
+        LOG_INFO ("Motore sensibile ripreso (livello di carico 0)");
+      m_nbmSensState = state;
+    }
 }
 
 // IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT8 e FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
