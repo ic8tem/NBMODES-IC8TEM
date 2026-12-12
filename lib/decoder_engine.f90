@@ -2,7 +2,8 @@ module decoder_engine
   use, intrinsic :: iso_c_binding
   use decoder_engine_types
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-  use packjt77, only: pack77_state,initialize_pack77_state,reset_pack77_state
+  use packjt77, only: pack77_state,initialize_pack77_state,reset_pack77_state, &
+       ihashcall,MAXHASH
   use ft8_engine_kernel, only: ft8_kernel_state,params_block,run_ft8_kernel,reset_ft8_kernel,release_ft8_input
   use decoder_callbacks, only: decoder_callback_context,counting_ft4_decoder,ft4_decoded, &
        counting_jt9_decoder,jt9_decoded,counting_jt65_decoder,jt65_decoded, &
@@ -21,7 +22,7 @@ module decoder_engine
   use jt65_decode, only: jt65_options,jt65_average_entry
   use jt65_host_support, only: load_jt65_calls,write_jt65_averages,emit_jt65_averages
   use decode_completion_module, only: decode_completion_result,set_decode_completion,write_decode_progress
-  use prog_args, only: temp_dir
+  use prog_args, only: temp_dir,data_dir,persist_hash
   use timer_module, only: timer
   use streaming_emit, only: streaming_emit_enabled, streaming_emit_decode, &
        streaming_emit_decode_rejected
@@ -228,6 +229,13 @@ module decoder_engine
   integer, save :: fallback_utc=-1
   ! Set by engine_begin_input; the next decode without ids that is not a decode again takes a new input.
   logical, save :: fallback_begin=.false.
+  ! IC8TEM-Claude (12/12, IC8TEM: <<ok, poi fai anche la tabella hash su disco>>, studio
+  ! memoria/studio-call-composti.md): la tabella degli hash a 22 bit si azzerava a ogni avvio o riavvio del decoder
+  ! e la fase tardiva partiva sempre vuota, quindi i rapporti dei call composti (7O73T, DL50SANTA) uscivano
+  ! <<...>>. Il decoder principale la ricarica e la salva (solo se cambiata) in data_dir/nbm_hashcalls.txt;
+  ! la fase tardiva la legge dal percorso nella variabile d'ambiente NBM_HASHCALLS, senza scriverla.
+  logical, save :: nbm_hash_loaded=.false.
+  character(len=13), allocatable, save :: nbm_hash_saved(:)
 
   interface
      integer(c_int) function wspr_create(state) bind(C,name='wspr_decoder_create')
@@ -319,6 +327,101 @@ contains
     call initialize_pack77_state(state%knowledge)
     call reset_ft8_kernel(state%kernel)
   end subroutine initialize_session
+
+  ! IC8TEM-Claude (12/12): una riga per nominativo, dal piu' vecchio al piu' recente, cosi' rileggendola in
+  ! ordine il piu' recente torna in cima. Righe strane (non A-Z 0-9 /, meno di 3 o piu' di 13 caratteri) ignorate.
+  ! Si carica SOLO la tabella a 22 bit (quella dei rapporti dei call composti), con la stessa regola di
+  ! save_hash_call_core: le tabelle a 10 e 12 bit (DXpedition, tipo 4) restano come prima, vuote all'avvio,
+  ! cosi' un hash corto sconosciuto continua a uscire <<...>> e il mio nominativo non ci entra (revisione).
+  ! Se manca il file c'e' forse il .tmp di un salvataggio interrotto prima della rinomina.
+  subroutine nbm_hash_load(state,path)
+    type(pack77_state), target, intent(inout) :: state
+    character(len=*), intent(in) :: path
+    character(len=64) :: line
+    character(len=13) :: c13
+    integer :: u,ios,l,k,nread,n22
+    open(newunit=u,file=trim(path),status='old',action='read',iostat=ios)
+    if(ios/=0) open(newunit=u,file=trim(path)//'.tmp',status='old',action='read',iostat=ios)
+    if(ios/=0) return
+    nread=0
+    do
+       read(u,'(a)',iostat=ios) line
+       if(ios/=0) exit
+       nread=nread+1
+       if(nread>2*MAXHASH) exit
+       k=index(line,achar(13))
+       if(k>0) line(k:)=' '
+       line=adjustl(line)
+       l=len_trim(line)
+       if(l<3 .or. l>13) cycle
+       if(verify(line(1:l),'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/')/=0) cycle
+       c13=line(1:l)
+       n22=ihashcall(c13,22)
+       if(any(state%ihash22==n22)) then
+          where(state%ihash22==n22) state%calls22=c13
+          cycle
+       endif
+       state%ihash22(MAXHASH:2:-1)=state%ihash22(MAXHASH-1:1:-1)
+       state%calls22(MAXHASH:2:-1)=state%calls22(MAXHASH-1:1:-1)
+       state%ihash22(1)=n22
+       state%calls22(1)=c13
+       if(state%nzhash<MAXHASH) state%nzhash=state%nzhash+1
+    enddo
+    close(u)
+  end subroutine nbm_hash_load
+
+  ! prima di ogni decodifica FT8/FT4: carica una volta sola (di nuovo dopo un reset della sessione)
+  subroutine nbm_hash_begin(state)
+    type(pack77_state), target, intent(inout) :: state
+    character(len=600) :: path
+    integer :: n,ios
+    if(nbm_hash_loaded) return
+    nbm_hash_loaded=.true.
+    if(.not.allocated(state%calls22)) return
+    if(persist_hash) then
+       path=trim(data_dir)//'/nbm_hashcalls.txt'
+    else
+       call get_environment_variable('NBM_HASHCALLS',path,n,ios)
+       if(ios/=0 .or. n<1) return
+    endif
+    call nbm_hash_load(state,path)
+    if(persist_hash) nbm_hash_saved=state%calls22
+  end subroutine nbm_hash_begin
+
+  ! dopo ogni decodifica FT8/FT4, solo nel decoder principale e solo se la tabella e' cambiata
+  ! (al massimo circa 13 KB scritti a periodo). Si scrive nbm_hashcalls.txt.tmp e poi lo si rinomina:
+  ! la fase tardiva che legge nello stesso momento, o un decoder chiuso a meta' scrittura, non trova
+  ! mai un file troncato (revisione). Su Windows rename non sovrascrive: prima si cancella il vecchio.
+  subroutine nbm_hash_end(state)
+    type(pack77_state), target, intent(inout) :: state
+    character(len=600) :: path
+    integer :: u,ios,i,st
+    if(.not.persist_hash) return
+    if(.not.allocated(state%calls22)) return
+    if(allocated(nbm_hash_saved)) then
+       if(size(nbm_hash_saved)==size(state%calls22)) then
+          if(all(nbm_hash_saved==state%calls22)) return
+       endif
+    endif
+    path=trim(data_dir)//'/nbm_hashcalls.txt'
+    open(newunit=u,file=trim(path)//'.tmp',status='replace',action='write',iostat=ios)
+    if(ios/=0) return
+    do i=min(state%nzhash,size(state%calls22)),1,-1
+       if(len_trim(state%calls22(i))<3) cycle
+       write(u,'(a)',iostat=ios) trim(state%calls22(i))
+       if(ios/=0) exit
+    enddo
+    if(ios/=0) then
+       close(u,status='delete')
+       return
+    endif
+    close(u)
+    open(newunit=u,file=trim(path),status='old',iostat=ios)
+    if(ios==0) close(u,status='delete')
+    call rename(trim(path)//'.tmp',trim(path),st)
+    if(st/=0) return
+    nbm_hash_saved=state%calls22
+  end subroutine nbm_hash_end
 
   logical function valid_handle(handle)
     type(c_ptr), value :: handle
@@ -475,7 +578,9 @@ contains
     else if(request%mode==engine_mode_jt4) then
        call run_jt4_attempt(request%jt4,request%phase,audio%sample_count,audio%sample_rate_hz,context,progress,status)
     else if(request%mode==engine_mode_ft4) then
+       call nbm_hash_begin(session%knowledge)
        call run_ft4_attempt(request%ft4,request%phase,context,progress)
+       call nbm_hash_end(session%knowledge)
     else if(request%mode==engine_mode_jt9) then
        call run_jt9_attempt(request%jt9,request%phase,audio%sample_count,context,progress)
     else if(request%mode==engine_mode_jt65) then
@@ -486,8 +591,10 @@ contains
        call run_fst4_attempt(request%fst4,request%mode,request%phase,context,progress,status)
     else
        call request_to_params(request,audio%sample_count,params)
+       call nbm_hash_begin(session%knowledge)
        call run_ft8_kernel(session%kernel,session%knowledge,session%audio(:180000), &
             params,session%completion,progress,context)
+       call nbm_hash_end(session%knowledge)
     endif
     outcome%observation_count=session%emitted
     outcome%retained_count=session%retained
@@ -1503,6 +1610,7 @@ contains
     if(c_associated(session%wspr)) call wspr_reset(session%wspr)
     session%wspr_prepared=.false.
     call reset_pack77_state(session%knowledge)
+    nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): dopo il reset la tabella si ricarica dal disco
     session%input_id=0
     session%input_mode=0
     session%input_sample_count=0
@@ -1524,6 +1632,7 @@ contains
     call session%fst4%destroy()
     if(c_associated(session%wspr)) call wspr_destroy(session%wspr)
     deallocate(session)
+    nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): una sessione nuova ricarica la tabella dal disco
     host_handle=c_null_ptr
     status=ok
   end function
