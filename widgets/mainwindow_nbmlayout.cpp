@@ -5892,6 +5892,17 @@ void MainWindow::nbmApplyTooltips ()
                       return;
                     }
                   if (id == QLatin1String ("ma") && m_nbmMaAct) {m_nbmMaAct->setChecked (true); return;}   // voce 60: Multi Answer acceso
+                  // 12/12 (sottoprofili, prova del cambio senza clic): «prof1» passa al profilo 1, «dx:IK0NHT» scrive il DX
+                  // e rigenera i messaggi come farebbe l'operatore; nel registro nominativo, locatore, Tx1 e Tx6
+                  if (id.startsWith (QLatin1String ("prof")) || id.startsWith (QLatin1String ("dx:")))
+                    {
+                      if (id.startsWith (QLatin1String ("dx:"))) {ui->dxCallEntry->setText (id.mid (3)); genStdMsgs (m_rpt);}
+                      else nbmProfSwitch (id.mid (4).toInt ());
+                      LOG_INFO ("Prova NBM_GRAB: " << id.toStdString () << " -> MyCall " << m_config.my_callsign ().toStdString ()
+                                << " MyGrid " << m_config.my_grid ().toStdString () << " | Tx1 «" << ui->tx1->text ().toStdString ()
+                                << "» Tx6 «" << ui->tx6->text ().toStdString () << "»");
+                      return;
+                    }
                   // voce 100: schede della colonna in finestra separata (asidewin) o di nuovo dentro (asidein)
                   if (id == QLatin1String ("asidewin") && m_nbmAsideWindowAct) {m_nbmAsideWindowAct->setChecked (true); return;}
                   if (id == QLatin1String ("asidein") && m_nbmAsideWindowAct) {m_nbmAsideWindowAct->setChecked (false); return;}
