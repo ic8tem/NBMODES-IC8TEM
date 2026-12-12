@@ -16725,8 +16725,8 @@ Controlla l&apos;antenna</translation>
         <translation>Noise blanker doppio</translation>
     </message>
     <message>
-        <source>Sensitive engine paused: the PC is at its limit (load level %1)</source>
-        <translation>Motore sensibile sospeso: il PC è al limite (livello di carico %1)</translation>
+        <source> · sensitive engine paused</source>
+        <translation> · motore sensibile sospeso</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>

@@ -20812,6 +20812,9 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   else if (level > before) msg = tr ("PC at its limit (decode %1 s of %2 s available): decoder reduced to %3")
                                    .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
   else msg = tr ("Headroom available (decode %1 s): decoder raised to %2").arg (secs, what);
+  // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): dal livello 1 in su
+  // l'adattamento sospende il motore sensibile (nbmSensOn); lo si dice nello stesso messaggio
+  if (before == 0 && level > 0 && nbmSensWanted ()) msg += tr (" · sensitive engine paused");
   // IC8TEM-Claude (11/12, voce 191): in Q65 il regolatore toglie solo profondita'; se il PC resta al limite conviene
   // che l'operatore guardi F Tol e Max Drift, che costano di piu' e che il regolatore non tocca mai
   if (q65 && level > before)

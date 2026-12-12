@@ -5,6 +5,13 @@ module ft8_decode
   use decoder_engine_types, only: ft8_signal_evidence
 
   integer, parameter, private :: MAX_EARLY=200,NPTS=15*12000,NSAVED_TONES=79
+  ! IC8TEM-Claude (12/12, registro di IU1DOF e revisione): tempo limite dei passaggi NB2 e della prova SuperFox
+  ! misurato dall'inizio del periodo decodificato (nutc hhmmss, orologio corretto della GUI) e non dall'ora del PC
+  ! modulo 15: (a) con la correzione dell'orologio (voce 2, fino a +-3 s) i periodi seguono l'ora corretta;
+  ! (b) una finale MTD rinviata, che parte nel periodo dopo, ha un nutc vecchio e risulta in ritardo.
+  ! Impostati dal kernel FT8 prima di NB2; nbm_tl_nutc<0 = non noto (si torna all'ora del PC modulo 15).
+  integer :: nbm_tl_nutc=-1
+  real*8 :: nbm_tl_corr=0.d0          ! correzione dell'orologio in s (ora corretta = ora del PC - correzione)
 
   parameter (MAXFOX=1000)
   character*12 c2fox(MAXFOX)
@@ -526,8 +533,6 @@ end subroutine decode
     ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): lnolimit = file da disco o riprova dell'operatore,
     ! nessun tempo limite; in aria il ciclo si ferma come il passaggio principale (timestamp/tseq, sotto).
     logical, intent(in) :: lnolimit
-    real*8 tsec,tseq
-    character*12 ctime
     character*12, intent(in) :: mycall12,hiscall12
     character*37, intent(in) :: known(*)
     integer, intent(out) :: nblanked,nfound
@@ -572,8 +577,7 @@ end subroutine decode
        ! risposte e Multi Answer. Ci fermiamo a 1 s dentro il periodo successivo (tseq 16,0: tseq va da 10 a 25,
        ! 15 = confine del periodo), come il passaggio principale fa con 14,3/13,4 nelle passate 47 e 41.
        if(.not.lnolimit) then
-          call timestamp(tsec,tseq,ctime)
-          if(tseq.ge.16.0d0 .or. tseq.lt.12.5d0) exit   ! sotto 12,5 tseq ha fatto il giro: e' tardi (IU1DOF, 12/12)
+          if(nbm_period_age().ge.16.0d0) exit   ! IU1DOF (12/12): dall'inizio del periodo decodificato, orologio corretto
        endif
        sync=candidate(3,icand)
        f1=candidate(1,icand)
@@ -628,5 +632,22 @@ subroutine timestamp(tsec,tseq,ctime)
   if(ctime(7:7).eq.' ') ctime(7:7)='0'
   return
 end subroutine timestamp
+
+! IU1DOF (12/12): secondi trascorsi dall'inizio del periodo decodificato (13,8-14,4 alla partenza della finale
+! in orario; 15 = confine del periodo; oltre 15 la finale sta sforando nel periodo dopo).
+real*8 function nbm_period_age()
+  integer itime(8)
+  real*8 tsec,t0
+  call date_and_time(values=itime)
+  if(nbm_tl_nutc.lt.0) then
+     nbm_period_age=mod(itime(7)+0.001d0*itime(8),15.d0)
+     if(nbm_period_age.lt.10.d0) nbm_period_age=nbm_period_age+15.d0
+     return
+  endif
+  tsec=3600.d0*(itime(5)-itime(4)/60.d0) + 60.d0*itime(6) + itime(7) + 0.001d0*itime(8) - nbm_tl_corr
+  tsec=mod(tsec+2*86400.d0,86400.d0)
+  t0=3600.d0*(nbm_tl_nutc/10000) + 60.d0*mod(nbm_tl_nutc/100,100) + mod(nbm_tl_nutc,100)
+  nbm_period_age=mod(tsec-t0+2*86400.d0,86400.d0)
+end function nbm_period_age
 
 end module ft8_decode

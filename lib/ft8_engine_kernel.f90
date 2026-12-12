@@ -7,7 +7,8 @@ module ft8_engine_kernel
   use timer_module, only: timer
   use packjt77, only: pack77_state
   use decoder_engine_types, only: ft8_signal_evidence
-  use ft8_decode, only: c2fox,g2fox,nsnrfox,nfreqfox,n30fox,n30z,nfox,ft8_a8d,MAXFOX,timestamp
+  use ft8_decode, only: c2fox,g2fox,nsnrfox,nfreqfox,n30fox,n30z,nfox,ft8_a8d,MAXFOX,         &
+       nbm_tl_nutc,nbm_tl_corr,nbm_period_age   ! IU1DOF (12/12): tempo limite di NB2 e della prova SuperFox
   use ft8_decodevar, only: ltry_a8
   use ft8_decode_ranges, only: max_ft8_decode_ranges, partition_ft8_decode_range
   use ft8_mtd_residual, only: mtd_prepare,mtd_finish,mtd_worker_residual,mtd_worker_spectrum
@@ -146,8 +147,8 @@ contains
     integer(8) :: nbm_dial
     real :: nbm_rate
     ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): ora del periodo per il tempo limite di NB2 (ft8nb2r)
-    real(8) :: nbm_tsec,nbm_tseq
-    character(len=12) :: nbm_ctime
+    real(8) :: nbm_tseq
+    integer(8) :: nbm_corr_ms
     logical :: nbm_sfok   ! IU1DOF (12/12): prova SuperFox entro il tempo limite
     logical :: nbm_nolimit
     ! The distance and age of each caller houndcallers.txt gets (fox_callers).
@@ -521,14 +522,24 @@ contains
      ! l'FT8 multithread (MTD) la decodifica finale e' a nzhsym 48 o 49 secondo «Inizio decodifica» (50 solo con 1 e 4):
      ! con .eq.50 NB2 e recupero del drift non giravano mai (IU1DOF, avvio 3: «hsymStop: 49 nzhsym: 49»). Stessa soglia
      ! della prova SuperFox e del motore sensibile (f6321c2d6, decoder_engine.f90); le anticipate sono a 41/46/47
+     nbm_tl_nutc=params%nutc
+     nbm_tl_corr=0.d0
      if(params%nzhsym.ge.48 .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7) then
         inquire(file=trim(temp_dir)//'/nbm_drift.cfg',exist=nbm_ex)
         nbm_enable=0
         nbm_nb=0
+        nbm_corr_ms=0
         if(nbm_ex) then
            open(41,file=trim(temp_dir)//'/nbm_drift.cfg',status='old',iostat=nbm_ios)
            if(nbm_ios.eq.0) then
-              read(41,*,iostat=nbm_ios) nbm_enable,nbm_rate,nbm_dial,nbm_nb
+              ! IU1DOF (12/12): quinto campo = correzione dell'orologio in ms (voce 2), per il tempo limite di NB2
+              read(41,*,iostat=nbm_ios) nbm_enable,nbm_rate,nbm_dial,nbm_nb,nbm_corr_ms
+              if(nbm_ios.ne.0) then
+                 nbm_corr_ms=0
+                 rewind(41)
+                 read(41,*,iostat=nbm_ios) nbm_enable,nbm_rate,nbm_dial,nbm_nb
+              endif
+              if(abs(nbm_corr_ms).le.10000_8) nbm_tl_corr=0.001d0*nbm_corr_ms
               if(nbm_ios.ne.0) then
                  nbm_nb=0
                  rewind(41)
@@ -543,11 +554,11 @@ contains
         ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): file da disco (ndiskdat) o riprova dell'operatore
         ! (nagain, che puo' cadere in un momento qualsiasi del periodo): nessun tempo limite per i passaggi NB2.
         nbm_nolimit=logical(params%ndiskdat) .or. logical(params%nagain)
-        ! IU1DOF (12/12): se la finale e' gia' oltre il tempo limite di NB2 (tseq 16,0, o giro di tseq sotto 12,5) il primo
-        ! passaggio non trova tempo per nessun candidato: si salta, risparmiando azzeramento e sync8
+        ! IU1DOF (12/12): se la finale e' gia' oltre il tempo limite di NB2 (16 s dall'inizio del periodo decodificato,
+        ! nbm_period_age) il primo passaggio non trova tempo per nessun candidato: si salta, risparmiando azzeramento e sync8
         nbm_tseq=15.d0
-        if(nbm_nb.eq.1 .and. .not.nbm_nolimit) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
-        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. (nbm_tseq.lt.16.0d0 .and. nbm_tseq.ge.12.5d0))) then
+        if(nbm_nb.eq.1 .and. .not.nbm_nolimit) nbm_tseq=nbm_period_age()
+        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. nbm_tseq.lt.16.0d0)) then
            call timer('ft8nb2  ',0)
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
                 params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
@@ -584,9 +595,8 @@ contains
         ! solo entro 0,5 s dal confine del periodo (tseq 15,5; tseq va da 10 a 25) e il ciclo dei candidati in
         ! decode_blanked si ferma a tseq 16,0. Da disco o in riprova nessun limite.
         nbm_tseq=0.d0
-        if(nbm_nb.eq.1 .and. .not.nbm_nolimit) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
-        ! tseq va da 10 a 25: sotto 12,5 ha fatto il giro (la finale parte almeno a 13,8 s), quindi e' tardi
-        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. (nbm_tseq.lt.15.5d0 .and. nbm_tseq.ge.12.5d0))) then
+        if(nbm_nb.eq.1 .and. .not.nbm_nolimit) nbm_tseq=nbm_period_age()   ! IU1DOF: vedi sopra
+        if(nbm_nb.eq.1 .and. (nbm_nolimit .or. nbm_tseq.lt.15.5d0)) then
            if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
            call timer('ft8nb2r ',0)
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
@@ -610,8 +620,8 @@ contains
         ! :00/:30): il regolatore toglieva sensibilita' e cicli e il motore sensibile restava sempre sospeso. Come NB2,
         ! la prova parte solo se la finale ha finito presto (entro 1 s dal confine del periodo); da disco sempre
         nbm_tseq=15.d0
-        if(.not.logical(params%ndiskdat)) call timestamp(nbm_tsec,nbm_tseq,nbm_ctime)
-        nbm_sfok=logical(params%ndiskdat) .or. (nbm_tseq.lt.16.0d0 .and. nbm_tseq.ge.12.5d0)
+        if(.not.logical(params%ndiskdat)) nbm_tseq=nbm_period_age()
+        nbm_sfok=logical(params%ndiskdat) .or. nbm_tseq.lt.16.0d0
      else
         nbm_sfok=.false.
      endif

@@ -3642,10 +3642,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               [this] {
                   bool const on = !m_settings->value ("NBM/SensitiveEngine", false).toBool ();
                   m_settings->setValue ("NBM/SensitiveEngine", on);
-                  // IC8TEM-Claude (12/12, registro di IU1DOF): come gli altri menu del decoder si riparte da livello 0,
-                  // se no con il livello gia' alto (periodi lenti di prima) il motore restava sospeso subito
-                  cancelPendingFt8Decode ("decoder setting changed");
-                  m_nbmLoad.reset ();
+                  // IC8TEM-Claude (12/12, registro di IU1DOF): accendendolo si riparte da livello 0, se no con il livello
+                  // gia' alto (periodi lenti di prima) restava sospeso senza mai provare; se poi il PC sfora di nuovo
+                  // il regolatore lo sospende ancora, e lo dice. Spegnendolo niente azzeramento (il carico puo' solo
+                  // calare, e tornare a cicli e sensibilita' pieni appesantirebbe un PC gia' al limite) e niente
+                  // cancelPendingFt8Decode: nbm_sens.cfg si rilegge quando la decodifica parte, una finale rinviata
+                  // usa gia' il valore nuovo e cancellarla perderebbe le righe del periodo (revisione del 12/12)
+                  if (on) m_nbmLoad.reset ();
                   nbmWriteDriftConfig ();
                   LOG_INFO ("Menu Decodifica: motore sensibile " << (on ? "acceso" : "spento"));
                 });
@@ -12767,26 +12770,39 @@ void MainWindow::nbmWriteDriftConfig ()
                   && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "Q65");
   QTextStream out {&f};
   // IC8TEM-Claude (5/12, D2 drift ampio): drift massimo scelto nella scheda Decodifica (prima 2 fisso)
-  out << (on ? 1 : 0) << ' ' << nbmDriftMax () << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0) << '\n';
+  // IC8TEM-Claude (12/12, revisione IU1DOF): quinto campo = correzione dell'orologio in ms (voce 2), per il tempo
+  // limite di NB2 e della prova SuperFox misurato sull'ora corretta (lib/ft8_decode.f90, nbm_period_age)
+  out << (on ? 1 : 0) << ' ' << nbmDriftMax () << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0)
+      << ' ' << nbm::clockfix::correctionMs ().load (std::memory_order_relaxed) << '\n';
   // IC8TEM-Claude (12/12, voce 391): motore sensibile per il decoder (letto in run_decoder_engine)
   QFile fs {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_sens.cfg")};
   if (fs.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
     QTextStream {&fs} << (nbmSensOn () ? 1 : 0) << '\n';
   // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): quando
   // l'adattamento al PC lo sospende (o lo riprende) lo si dice, una volta per cambio, nel registro e nella barra
-  bool const wanted = m_settings->value ("NBM/SensitiveEngine", false).toBool () && (m_mode == "FT8" || m_mode == "FT4");
-  int const state = !wanted ? -1 : (nbmSensOn () ? 1 : 0);
-  if (state != m_nbmSensState)
+  // (solo registro: nella barra lo dice il messaggio del regolatore, nbmObserveDecodeTime, che se no verrebbe coperto
+  // in FT4 dopo 3 s). Con un file WAV l'adattamento non e' attivo: lo stato non si tocca, se no righe false
+  // «ripreso»/«sospeso» andando e tornando dal vivo (revisione del 12/12)
+  if (!m_diskData)
     {
-      if (state == 0)
+      int const state = !nbmSensWanted () ? -1 : (nbmSensOn () ? 1 : 0);
+      if (state != m_nbmSensState)
         {
-          LOG_INFO ("Motore sensibile sospeso: PC al limite (livello di carico " << m_nbmLoad.level () << ")");
-          showStatusMessage (tr ("Sensitive engine paused: the PC is at its limit (load level %1)").arg (m_nbmLoad.level ()));
+          if (state == 0)
+            LOG_INFO ("Motore sensibile sospeso: PC al limite (livello di carico " << m_nbmLoad.level () << ")");
+          else if (state == 1 && m_nbmSensState == 0)
+            LOG_INFO ("Motore sensibile ripreso (livello di carico " << m_nbmLoad.level () << ")");
+          m_nbmSensState = state;
         }
-      else if (state == 1 && m_nbmSensState == 0)
-        LOG_INFO ("Motore sensibile ripreso (livello di carico 0)");
-      m_nbmSensState = state;
     }
+}
+
+// IC8TEM-Claude (12/12, revisione IU1DOF): il motore sensibile c'e' solo nel decoder FT8 multithread (ft8bvar) e in
+// FT4: con l'FT8 a un thread la voce del menu non fa niente e non va detto che e' «sospeso»
+bool MainWindow::nbmSensWanted () const
+{
+  return m_settings->value ("NBM/SensitiveEngine", false).toBool ()
+         && (m_mode == "FT4" || (m_mode == "FT8" && nbmUsesFt8Mtd ()));
 }
 
 // IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT8 e FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
