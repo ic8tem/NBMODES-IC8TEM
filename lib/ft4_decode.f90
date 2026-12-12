@@ -427,7 +427,10 @@ contains
                   dmin=0.0
 
                   ndeep=2
-                  maxosd=2  
+                  ! IC8TEM-Claude (12/12, voce 391): 3 passate OSD su tutta la banda (prima 2, e 3 solo
+                  ! entro 50 Hz dalla RX). Banco: +9 righe vere su 2188 (+0,4%), nessuna persa, nessuna
+                  ! falsa in piu' (anche su 60 WAV di solo rumore), CPU FT4 +4%.
+                  maxosd=3
                   if(abs(nfqso-f1).le.napwid) then
                      ndeep=2
                      maxosd=3
