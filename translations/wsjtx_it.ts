@@ -32328,8 +32328,12 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>L&apos;I/Q TCI offre solo 48000, 96000, 192000 e 384000 S/s: verranno chiesti %1 S/s.</translation>
     </message>
     <message>
-        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels within about ±%2 kHz of the DDS are received.</source>
-        <translation>Col TCI il centro è il DDS della radio (NBMODES non può spostarlo): a %1 S/s si ricevono solo i canali entro circa ±%2 kHz dal DDS.</translation>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>Col TCI il centro è il DDS della radio (NBMODES non può spostarlo): a %1 S/s si ricevono solo i canali con il dial da %2 kHz sotto a %3 kHz sopra il DDS.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>Col TCI il centro è il DDS della radio e NBMODES non può spostarlo: spostare il DDS dalla radio, oppure toglierli dall&apos;elenco.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>

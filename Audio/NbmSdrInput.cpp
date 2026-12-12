@@ -490,7 +490,7 @@ namespace nbm
         qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
         QMutexLocker lock {&mutex_};
         iqIn_ += n;                                // voce 13: si contano anche senza canale principale
-        if (n > 0) iqArrivalMs_ = arrived;
+        if (n > 0) iqArrivalMs_ = std::max (iqArrivalMs_, arrived);   // revisione: mai all'indietro (piu' thread)
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
             if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}

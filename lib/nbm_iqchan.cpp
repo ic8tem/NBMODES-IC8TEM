@@ -82,6 +82,7 @@ namespace nbm
     half2_ = outRate_ == OutRate12 ? Half12 : Half2;
     // voce 380: passo intero (TCI e schede audio I/Q a 12 kHz: 24000/12000 = 2) -> t2_ sempre su un campione, una fase
     phases_ = outRate_ == OutRate12 && std::fabs (step2_ - std::round (step2_)) < 1e-9 ? 1 : Phases;
+    if (phases_ == 1) step2_ = std::round (step2_);      // revisione: t2_ resta esattamente su un campione
     h2_ = stage2Table (fs1_, half2_, phases_);
     outStep_ = std::polar (1.0, 2 * Pi * AudioCenter / outRate_);
     retune ();

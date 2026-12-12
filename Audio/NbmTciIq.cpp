@@ -350,7 +350,7 @@ namespace nbm
     opt_ = o;
     cur_ = o.main;
     rate_ = o.rate;
-    rateNoted_ = false;
+    askRate_ = o.rate;
     center_ = 0;
     obs_ = tciiq::Observer {o.limits};
     obs_.start (nowMs (), o.alt.ok);
@@ -424,6 +424,11 @@ namespace nbm
     if (!running_ || !cur_.ok) return;
     ws_ = new QWebSocket;
     startSent_ = false;
+    // voce 380 (revisione): connessione nuova (riconnessione, cambio sorgente): si torna a chiedere quella scelta.
+    // Se il server la rifiuta ancora la si riadotta (una volta per connessione); se no un altro programma TCI che aveva
+    // imposto 48000 o un server di riserva diverso ci terrebbero alla sua fino alla chiusura della finestra
+    askRate_ = opt_.rate;
+    askedMs_ = 0;
     lastError_.clear ();
     ctx_ = new QObject;
     auto * ws = ws_;
@@ -432,7 +437,7 @@ namespace nbm
         connectedMs_ = nowMs ();
         obs_.connected (connectedMs_);
         log (QString {"TCI I/Q: connesso a %1 (connessione n. %2), chiedo il flusso del ricevitore %3 a %4 S/s"}
-             .arg (cur_.url).arg (connects_).arg (receiver () + 1).arg (int (rate_)));   // voce 380: quella chiesta davvero
+             .arg (cur_.url).arg (connects_).arg (receiver () + 1).arg (askRate_));   // voce 380: quella chiesta davvero
         // iq_start dopo «ready» (fine dello stato iniziale: alcuni server ignorano i comandi mandati prima);
         // se «ready» non arriva, dal timer poco dopo (tick)
       });
@@ -465,17 +470,12 @@ namespace nbm
 
   void TciIqClient::sendStart ()
   {
-    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): si chiede la frequenza in
-    // uso (rate_), non quella scelta (opt_.rate). Se il server ne ha imposta un'altra e l'abbiamo adottata (onBinary),
-    // ogni riavvio del flusso o riconnessione richiedeva la vecchia: il server poteva cambiare frequenza a meta' flusso
-    // e tutti i canali si rifacevano. iq_samplerate si rimanda comunque a ogni avvio (voluto, test_nbm_tci_iq).
-    // rate_ torna a quella scelta a ogni start() (finestra riaperta, impostazioni cambiate).
-    if (int (rate_) != opt_.rate && !rateNoted_)
-      {
-        rateNoted_ = true;
-        log (QString {"TCI I/Q: chiedo %1 S/s, quella che il server manda, invece dei %2 scelti"}.arg (int (rate_)).arg (opt_.rate));
-      }
-    sendIq (QString {"iq_samplerate:%1;"}.arg (int (rate_)));
+    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): prima ogni riavvio del flusso
+    // richiedeva sempre quella scelta (opt_.rate) anche quando il server l'aveva rifiutata e ne mandava un'altra gia'
+    // adottata: il server poteva cambiare frequenza a meta' flusso e tutti i canali si rifacevano. Ora si chiede askRate_:
+    // quella scelta, o quella del server se sulla stessa connessione l'ha rifiutata (onBinary). iq_samplerate si rimanda
+    // comunque a ogni avvio (voluto, test_nbm_tci_iq).
+    if (sendIq (QString {"iq_samplerate:%1;"}.arg (askRate_))) askedMs_ = nowMs ();
     sendIq (QString {"iq_start:%1;"}.arg (receiver ()));
     startSent_ = true;
   }
@@ -503,7 +503,7 @@ namespace nbm
         else if (lower.startsWith ("iq_samplerate:"))
           {
             double const fs = t.mid (14).trimmed ().toDouble ();
-            if (fs > 0 && fs != rate_) log (QString {"TCI I/Q: il server annuncia %1 S/s (chiesti %2)"}.arg (fs).arg (int (rate_)));
+            if (fs > 0 && int (fs) != askRate_) log (QString {"TCI I/Q: il server annuncia %1 S/s (chiesti %2)"}.arg (fs).arg (askRate_));
           }
         else if (lower == "ready")
           {
@@ -531,6 +531,13 @@ namespace nbm
         log (QString {"TCI I/Q: correzione: il server manda %1 S/s invece di %2, adotto la sua"}.arg (f.sampleRate).arg (rate_), true);
         rate_ = f.sampleRate;
         if (onRate) onRate (rate_);
+      }
+    // voce 380 (revisione): rifiuto vero solo se dopo RefuseMs dalla richiesta i pacchetti sono ancora a un'altra
+    // frequenza (i primi possono essere alla vecchia, mentre il server cambia); e si chiede solo una delle 4 del TCI
+    if (askedMs_ > 0 && int (rate_) != askRate_ && now - askedMs_ >= RefuseMs && tciiq::roundRate (int (rate_)) == int (rate_))
+      {
+        log (QString {"TCI I/Q: il server non accetta %1 S/s: su questa connessione chiedo i suoi %2"}.arg (askRate_).arg (int (rate_)));
+        askRate_ = int (rate_);
       }
     obs_.samples (now, f.allZero);
     if (lastCause_ != int (tciiq::Cause::Ok)) health (now);

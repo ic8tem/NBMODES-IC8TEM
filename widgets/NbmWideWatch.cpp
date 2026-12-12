@@ -474,7 +474,8 @@ namespace nbm
     for (auto& l : lanes_)
       {
         if (l.ch != index) continue;
-        wide::laneAdd (l.buf, l.period, l.mode, x, utcMs, [this, index, &l] (qint64 startMs, QVector<short> const& samples) {
+        // voce 380: utcMs e' l'ora dell'ultimo campione; un blocco a cavallo di due periodi si taglia al confine
+        wide::laneAddTimed (l.buf, l.period, l.mode, x, utcMs, [this, index, &l] (qint64 startMs, QVector<short> const& samples) {
             // IC8TEM-Claude (12/12, voce 392, revisione): periodo soprattutto muto = coperto dalla propria TX (la
             // sorgente SDR manda zeri, «Pausa in TX»): non si decodifica e non conta fra i saltati
             if (wide::digitalSilence (samples) > 0.5) return;
