@@ -8363,6 +8363,10 @@ void MainWindow::nbmMshvMsSide (bool on)
   // IC8TEM-Claude (11/12, IZ7NLJ): i comandi a destra di Tx1-Tx6 usano la riga 3 dal suo posto: prima la si toglie dalla
   // coda della riga 2 (nbmJoinCmdRows)
   if (on) nbmJoinCmdRows (mk.cmdHome, mk.cmdRow2, mk.cmdRow3, m_nbmHuntStatus, mk.cmdJoinGap, false);
+  // IC8TEM-Claude (12/12, revisione dell'unione 1.10.0): anche la riga 1 divisa (nbmSplitCmdRow1) va tolta prima: azzera il minimo
+  // di Sottomodo, F Tol e Deriva max e setMshvMsSide ricorderebbe 0, perdendo l'allineamento in colonna all'uscita dalla MSHV
+  if (on) nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
+                           findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, false);
   nbm::setMshvMsSide (c, on, w);
   nbmSetCardCompact (mk.compact);   // volumi accanto ai pulsanti grandi (la riga di Tx1-Tx6 e' piena)
   if (!on) nbmPlaceTxRows (mk.txColumn);   // minimo dei campi come prima
@@ -10504,7 +10508,9 @@ void MainWindow::nbmSetCardCompact (int level)
           && ui->tabWidget->currentIndex () == 0;
       nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
                        findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, mshvWide);
-      nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
+      // IC8TEM-Claude (12/12, revisione dell'unione 1.10.0): in JTDX e G19 il massimo del tab Tx1-Tx6 e' di fitColumn (sei righe):
+      // senza questa protezione FT8 -> WSPR -> FT8 in JTDX (nbmRefreshWspr) lo riportava a tre righe (difetto della voce 98)
+      if (!mk.jtdxView && !mk.g19) nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
       QWidget * const status = m_nbmPing && m_nbmPing->embedded () ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr;
       nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin,
                          mk.msStatusGap1, mk.msStatusGap2, mshvWide && status);
