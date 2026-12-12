@@ -32,6 +32,7 @@ public:
             if (client_) {client_->abort (); client_->deleteLater ();}
             client_ = s;
             streaming_ = false;
+            packets_ = 0;
             QObject::connect (s, &QWebSocket::textMessageReceived, this, [this] (QString const& t) {onText (t);});
             s->sendTextMessage (QStringLiteral ("protocol:ExpertSDR3,1.9;device:SunSDR2PRO;receive_only:false;"
                                                 "trx_count:2;dds:0,%1;dds:1,%2;iq_samplerate:192000;ready;")
@@ -62,6 +63,8 @@ public:
   bool resumeOnStart {true};      // un iq_start nuovo fa ripartire il flusso fermato con setPaused
   int forceReceiver {-1};         // >= 0: i pacchetti dicono questo ricevitore invece di quello chiesto
   quint32 headerRate {0};         // != 0: frequenza scritta nell'intestazione (server che non accetta quella chiesta)
+  quint32 firstRate {0};          // voce 380: != 0: i primi firstPackets pacchetti di ogni connessione a questa frequenza
+  int firstPackets {0};           // (server che sta ancora cambiando frequenza)
   bool zeros {false};             // campioni tutti a zero
   double dds0 {14060000.0}, dds1 {7100000.0};
 
@@ -103,7 +106,9 @@ private:
         phase_ = std::fmod (phase_ + step, 2.0 * 3.14159265358979323846);
       }
     int const rx = forceReceiver >= 0 ? forceReceiver : rx_;
-    client_->sendBinaryMessage (nbm::tciiq::makeFrame (rx, headerRate ? headerRate : rate_, buf_.data (), n));
+    quint32 const hdr = firstRate && packets_ < firstPackets ? firstRate : headerRate ? headerRate : rate_;
+    ++packets_;
+    client_->sendBinaryMessage (nbm::tciiq::makeFrame (rx, hdr, buf_.data (), n));
     pairsSent += n;
   }
 
@@ -117,6 +122,7 @@ private:
   int rx_ {0};
   bool streaming_ {false};
   bool paused_ {false};
+  int packets_ {0};
   std::vector<std::complex<float>> buf_;
 };
 

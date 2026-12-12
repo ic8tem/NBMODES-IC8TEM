@@ -432,6 +432,62 @@ private Q_SLOTS:
     QCOMPARE (p.rates.first (), 96000.0);
     QCOMPARE (p.client.rate (), 96000.0);
     QCOMPARE (p.rates.size (), 1);
+    // IC8TEM-Claude (13/12, voce 380, punto 2): il server rifiuta i 48000 per oltre 2 s: sulla stessa connessione il
+    // riavvio del flusso chiede i suoi 96000 (prima di nuovo i 48000: il server poteva cambiare a meta' flusso)
+    QCOMPARE (server.commands.count ("iq_samplerate:96000"), 0);
+    QTRY_VERIFY_WITH_TIMEOUT (p.log.join (QStringLiteral (" | ")).contains ("non accetta 48000 S/s"), 5000);
+    int const asked48 = server.commands.count ("iq_samplerate:48000");
+    QVERIFY (asked48 >= 1);
+    server.setPaused (true);                                        // flusso fermo -> riavvio sulla stessa connessione
+    QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_samplerate:96000"), 5000);
+    QCOMPARE (server.accepted, 1);
+    QCOMPARE (server.commands.count ("iq_samplerate:48000"), asked48);
+    // connessione nuova: si torna a chiedere quella scelta (un altro programma TCI potrebbe aver smesso di imporla)
+    server.dropClient ();
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT (server.commands.count ("iq_samplerate:48000"), asked48 + 1, 5000);
+    QCOMPARE (p.rates.size (), 1);                                  // gia' adottata: nessun cambio in piu'
+    QVERIFY (server.onlyReceiveCommands ());
+    // start() nuovo (impostazioni riaperte): si torna a chiedere quella scelta
+    p.start (tciiq::choose (server.address (), "", 0), 192000);
+    QCOMPARE (p.client.rate (), 192000.0);
+    QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_samplerate:192000"), 5000);
+  }
+
+  // voce 380 (revisione): il server che sta cambiando manda i primi pacchetti alla frequenza vecchia (192000) e poi
+  // quella chiesta (96000): la vecchia si adotta e si lascia, ma non si chiede mai (prima della revisione si chiedeva
+  // a ogni riavvio e la sessione restava a 192000, con il doppio della CPU)
+  void clientIgnoresTransientRate ()
+  {
+    FakeTciServer server {96000};
+    server.firstRate = 192000;
+    server.firstPackets = 5;
+    QVERIFY (server.listen ());
+    Probe p;
+    p.start (tciiq::choose (server.address (), "", 0), 96000);
+    QTRY_COMPARE_WITH_TIMEOUT (p.rates.size (), 2, 5000);
+    QCOMPARE (p.rates.value (0), 192000.0);
+    QCOMPARE (p.rates.value (1), 96000.0);
+    QTest::qWait (2500);
+    server.dropClient ();
+    QTRY_COMPARE_WITH_TIMEOUT (server.accepted, 2, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT (server.commands.count ("iq_samplerate:96000") >= 2, 5000);
+    QCOMPARE (server.commands.count ("iq_samplerate:192000"), 0);
+    QVERIFY (!p.log.join (QStringLiteral (" | ")).contains ("non accetta"));
+    QVERIFY (server.onlyReceiveCommands ());
+  }
+
+  // voce 380, punto 2: le frequenze del TCI I/Q (la tendina ne offre anche altre, per gli altri SDR)
+  void roundsToTciRates ()
+  {
+    QCOMPARE (tciiq::roundRate (48000), 48000);
+    QCOMPARE (tciiq::roundRate (64000), 96000);
+    QCOMPARE (tciiq::roundRate (96000), 96000);
+    QCOMPARE (tciiq::roundRate (192000), 192000);
+    QCOMPARE (tciiq::roundRate (384000), 384000);
+    QCOMPARE (tciiq::roundRate (768000), 384000);
+    QCOMPARE (tciiq::roundRate (2000000), 384000);
+    QCOMPARE (tciiq::roundRate (2048000), 384000);
   }
 
   void clientReportsOtherReceiver ()

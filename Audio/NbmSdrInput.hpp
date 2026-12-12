@@ -146,6 +146,7 @@ namespace nbm
     qint64 frames_ {0};
     int overflows_ {0};
     qint64 iqIn_ {0};                                  // voce 13: campioni I/Q arrivati (protetto da mutex_)
+    qint64 iqArrivalMs_ {0};                           // voce 380: ora d'arrivo dell'ultimo blocco I/Q (protetto da mutex_)
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)

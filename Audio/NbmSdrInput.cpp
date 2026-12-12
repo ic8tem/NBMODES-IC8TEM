@@ -21,6 +21,7 @@
 #include <QThread>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <thread>
@@ -310,7 +311,8 @@ namespace nbm
     double const if2 = ifOf (follow ? dialRf_ : config_.value ("ch2DialHz").toDouble ());
     if (config_.value ("ch2Enabled").toBool () && (follow ? dialRf_ > 0 : config_.value ("ch2DialHz").toDouble () > 0))
       {
-        if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2});
+        // IC8TEM-Claude (13/12, voce 380, punto 1): direttamente a 12 kHz (prima 48 kHz e poi 1 campione su 4 senza filtro)
+        if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2, IqChannel::OutRate12});
         channel2_->setCenter (backend_->centerHz ());
         channel2_->setDial (if2);
         // popup 7 (solo secondo canale, ricezione principale dalla radio): il centro segue il secondo canale
@@ -336,7 +338,7 @@ namespace nbm
         pendingWide_.assign (wd.size (), {});
         for (auto const& v : wd)
           wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
-                                             ifOf (v.toDouble ())});
+                                             ifOf (v.toDouble ()), IqChannel::OutRate12});   // voce 380, punto 1
         int out = 0;
         for (auto const& w : wide_) if (!w->inBand ()) ++out;
         if (!wd.isEmpty ()) LOG_INFO ("SDR: " << wd.size () << " canali a banda larga, fuori banda " << out);
@@ -485,8 +487,10 @@ namespace nbm
     backend_->onSamples = [this] (std::complex<float> const * x, int n) {
         QElapsedTimer pt;
         pt.start ();
+        qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
         QMutexLocker lock {&mutex_};
         iqIn_ += n;                                // voce 13: si contano anche senza canale principale
+        if (n > 0) iqArrivalMs_ = std::max (iqArrivalMs_, arrived);   // revisione: mai all'indietro (piu' thread)
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
             if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
@@ -510,7 +514,8 @@ namespace nbm
           if (wide_[w]->inBand ())
             {
               wide_[w]->process (x, n, pendingWide_[w]);
-              if (pendingWide_[w].size () > 48000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 48000);
+              // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
+              if (pendingWide_[w].size () > 12000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 12000);
             }
         if (iqOut_ && iqOut_->inBand ())         // voce 394: uscita I/Q per QMAP/MAP65 (dopo il noise blanker)
           {
@@ -523,7 +528,8 @@ namespace nbm
         if (channel2_)
           {
             channel2_->process (x, n, pending2_);
-            if (pending2_.size () > 48000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 48000);
+            // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
+            if (pending2_.size () > 12000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 12000);
           }
         if (pending_.size () > 48000 * 2)          // oltre 2 s non consumati: si perde il piu' vecchio
           {
@@ -788,27 +794,24 @@ namespace nbm
   {
     qo100Measure ();
     std::vector<short> out, out2;
-    {
-      QMutexLocker lock {&mutex_};
-      out.swap (pending_);
-      if (channel2_)
-        {
-          // 48 -> 12 kHz: l'uscita di IqChannel e' gia' limitata sotto 5 kHz
-          size_t const n4 = pending2_.size () / 4 * 4;
-          out2.assign (pending2_.begin (), pending2_.begin () + n4);
-          pending2_.erase (pending2_.begin (), pending2_.begin () + n4);
-        }
-    }
     std::vector<QVector<short>> wideOut;
+    // IC8TEM-Claude (13/12, voce 380, punto 5): l'ora dei campioni del secondo canale e dei canali larghi e' quella
+    // d'arrivo dell'ultimo blocco I/Q (presa nello stesso giro di mutex in cui si prendono i campioni), non quella di
+    // questo giro del timer: con il thread occupato (canalizzazione, PC lento) il timer arriva tardi e i campioni
+    // finivano nel periodo dopo, o il periodo partiva spostato (DT falso).
+    qint64 blockMs = 0;
     {
       QMutexLocker lock {&mutex_};
+      blockMs = iqArrivalMs_;
+      out.swap (pending_);
+      // voce 380, punto 1: secondo canale e canali larghi escono gia' a 12 kHz dal canalizzatore (filtrati), niente
+      // piu' 1 campione su 4
+      if (channel2_) out2.swap (pending2_);
       for (auto& p : pendingWide_)
         {
-          size_t const n4 = p.size () / 4 * 4;
-          QVector<short> v (int (n4 / 4));
-          for (int i = 0; i < v.size (); ++i) v[i] = p[4 * size_t (i)];
-          p.erase (p.begin (), p.begin () + n4);
-          wideOut.push_back (v);
+          wideOut.emplace_back (int (p.size ()));
+          std::copy (p.begin (), p.end (), wideOut.back ().begin ());
+          p.clear ();
         }
     }
     // IC8TEM-Claude (12/12, voce 392, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F20): durante la propria TX (e per
@@ -819,6 +822,7 @@ namespace nbm
     // righe false). Niente pausa col QO-100 (si riceve in full duplex). JTSkimmer ha una pausa simile (spenta di serie,
     // ferma tutto); qui la si spegne nella finestra Sorgente SDR.
     qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+    qint64 const stampMs = blockMs > 0 && blockMs <= nowMs ? blockMs : nowMs;   // voce 380, punto 5
     bool const txMute = !qoOn_ && nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
     if (txMute != txMuted_)
       {
@@ -831,15 +835,15 @@ namespace nbm
         if (!wideOut[w].isEmpty ())
           {
             if (txMute && nbm::sdrcal::sameBand (wideDials_.value (int (w)).toDouble (), dialRf_)) wideOut[w].fill (0);
-            Q_EMIT wideChannel (int (w), wideOut[w], nowMs);
+            Q_EMIT wideChannel (int (w), wideOut[w], stampMs);
           }
     if (!out2.empty () && !suspended_)
       {
-        QVector<short> v (int (out2.size () / 4));
+        QVector<short> v (int (out2.size ()));   // voce 380: gia' a 12 kHz
         double const rf2 = config_.value ("ch2FollowDial").toBool () ? dialRf_ : config_.value ("ch2DialHz").toDouble ();
         bool const mute2 = txMute && nbm::sdrcal::sameBand (rf2, dialRf_);
-        for (int i = 0; i < v.size (); ++i) v[i] = mute2 ? short (0) : out2[4 * i];
-        Q_EMIT secondChannel (v, nowMs);
+        for (int i = 0; i < v.size (); ++i) v[i] = mute2 ? short (0) : out2[size_t (i)];
+        Q_EMIT secondChannel (v, stampMs);
       }
     {
       std::vector<std::complex<float>> iq;

@@ -70,6 +70,14 @@ namespace nbm
       return tciAudio && (ch2Enabled || wideOn);
     }
 
+    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): il TCI I/Q conosce solo
+    // 48000, 96000, 192000 e 384000 S/s; la tendina della sorgente SDR offre anche 768000 e 2000000 (per gli altri SDR).
+    // Prima l'arrotondamento era muto (768k -> 384k senza dirlo): ora la frequenza vera si dice nel registro e nella finestra.
+    inline int roundRate (int wanted)
+    {
+      return wanted <= 48000 ? 48000 : wanted <= 96000 ? 96000 : wanted <= 192000 ? 192000 : 384000;
+    }
+
     // Un pacchetto binario TCI: se e' I/Q del ricevitore voluto, i campioni (ampiezza piena 1.0) vanno in out.
     struct Frame
     {
@@ -193,6 +201,7 @@ namespace nbm
     void onBinary (QByteArray const& data);
     void log (QString const& line, bool warn = false) {if (onLog) onLog (line, warn);}
     void health (qint64 now);
+    static constexpr qint64 RefuseMs = 2000;    // voce 380: pacchetti a un'altra frequenza oltre questo = rifiutata
 
     Options opt_;
     tciiq::Address cur_;
@@ -200,7 +209,11 @@ namespace nbm
     QWebSocket * ws_ {nullptr};
     QObject * ctx_ {nullptr};                   // contesto dei collegamenti al socket: cancellato, li stacca tutti
     QTimer * timer_ {nullptr};
-    double rate_ {192000};
+    double rate_ {192000};                      // frequenza in uso (quella dei pacchetti, decide onRate)
+    // voce 380 (revisione): frequenza da chiedere con iq_samplerate. Quella scelta a ogni connessione nuova; quella del
+    // server solo se sulla stessa connessione continua a mandarne un'altra oltre RefuseMs dopo la richiesta
+    int askRate_ {192000};
+    qint64 askedMs_ {0};                        // ultima iq_samplerate mandata su questa connessione (0 = nessuna)
     double center_ {0};
     bool running_ {false};
     bool startSent_ {false};

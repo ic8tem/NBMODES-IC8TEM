@@ -178,7 +178,11 @@ namespace nbm
 
     // IC8TEM-Claude (10/12, voce 115): l'avviso dei canali che l'SDR non riceve, in chiaro: quali (numero e frequenza),
     // perche' (la banda ricevuta) e cosa fare; vuoto se non ce ne sono. Al massimo 6 nomi, poi «e altri N».
-    inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz)
+    // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): col TCI il centro dell'SDR
+    // e' il DDS della radio e NBMODES non lo sposta (wideCenter non vale): l'operatore deve saperlo, se no a 96 kHz
+    // mette canali a 60 kHz dal DDS e non capisce perche' non decodificano. tciCenter = sorgente TCI.
+    inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz,
+                                     bool tciCenter = false)
     {
       if (out.isEmpty ()) return {};
       // chiamate letterali (non una lambda): cosi' lupdate le trova nel contesto nbm::WideWatch
@@ -188,7 +192,32 @@ namespace nbm
       if (out.size () > 6) names << QCoreApplication::translate ("nbm::WideWatch", "and %1 more").arg (out.size () - 6);
       return QCoreApplication::translate ("nbm::WideWatch", "Outside the SDR band (%1-%2 MHz), not decoded: %3.").arg (loRfHz / 1e6, 0, 'f', 3)
                .arg (hiRfHz / 1e6, 0, 'f', 3).arg (names.join (QStringLiteral (", ")))
-        + QLatin1Char (' ') + QCoreApplication::translate ("nbm::WideWatch", "Move the SDR centre or raise its sample rate, or remove them from the list.");
+        + QLatin1Char (' ')
+        // voce 380 (revisione): a 384000 S/s (il massimo del TCI) alzare il campionamento non serve piu'
+        + (tciCenter && hiRfHz - loRfHz >= 383000.0
+             ? QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS and NBMODES cannot move it: "
+                                            "move the DDS on the radio, or remove them from the list.")
+           : tciCenter
+             ? QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS and NBMODES cannot move it: "
+                                            "move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.")
+             : QCoreApplication::translate ("nbm::WideWatch", "Move the SDR centre or raise its sample rate, or remove them from the list."));
+    }
+
+    // IC8TEM-Claude (13/12, voce 380, punti 2 e 6): nota della finestra Sorgente SDR per il TCI I/Q. tciRate = la
+    // frequenza che si chiede davvero (tciiq::roundRate). Banda utile: un canale (centro = dial + 2500 Hz) a f dal DDS si
+    // riceve se |f| + 2450 < fs/2 (stesso criterio di channelInBand), cioe' +-45,5 kHz a 96000 S/s. Revisione: l'operatore
+    // ragiona sui dial, e in dial la banda non e' simmetrica (da DDS - (fs/2 + 50) a DDS + (fs/2 - 4950) Hz, esclusi, cioe'
+    // da -48,0 a +43,0 kHz a 96000): si scrive cosi', arrotondato per difetto.
+    inline QString tciRateNote (int chosenRate, int tciRate)
+    {
+      QString t;
+      if (chosenRate != tciRate)
+        t = QCoreApplication::translate ("nbm::WideWatch", "TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.")
+              .arg (tciRate) + QLatin1Char (' ');
+      auto const kHz = [] (double hz) {return std::floor (hz / 100.0) / 10.0;};   // per difetto, a 0,1 kHz
+      return t + QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS (NBMODES cannot move it): at %1 S/s "
+                                              "only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.")
+                   .arg (tciRate).arg (kHz (0.5 * tciRate + 50.0), 0, 'f', 1).arg (kHz (0.5 * tciRate - 4950.0), 0, 'f', 1);
     }
 
     inline qint64 periodMs (QString const& mode)
@@ -210,6 +239,26 @@ namespace nbm
         }
       period = idx;
       buf += x;
+    }
+
+    // IC8TEM-Claude (13/12, voce 380, revisione del punto 5): utcMs = ora dell'ultimo campione del blocco (arrivo
+    // dell'ultimo blocco I/Q). Il blocco e' tutto quello accumulato dall'ultimo giro della sorgente: con il giro in
+    // ritardo puo' stare a cavallo di due periodi, e laneAdd lo dava tutto al periodo nuovo (DT spostato, il vecchio
+    // perdeva la coda). Qui si taglia al confine: la parte prima va al periodo vecchio, il resto al nuovo (12 kHz).
+    inline void laneAddTimed (QVector<short>& buf, qint64& period, QString const& mode, QVector<short> const& x, qint64 utcMs,
+                              std::function<void (qint64 periodStartMs, QVector<short> const& samples)> const& onPeriod)
+    {
+      qint64 const per = periodMs (mode);
+      qint64 const idx = utcMs / per;
+      qint64 const after = (utcMs - idx * per) * 12;            // campioni del blocco che cadono nel periodo nuovo
+      if (period < 0 || period == idx || after >= x.size ())
+        {
+          laneAdd (buf, period, mode, x, utcMs, onPeriod);
+          return;
+        }
+      int const before = x.size () - int (after);
+      laneAdd (buf, period, mode, x.mid (0, before), idx * per - 1, onPeriod);
+      laneAdd (buf, period, mode, x.mid (before), utcMs, onPeriod);
     }
 
     // IC8TEM-Claude (12/12, voce 392, revisione): parte del periodo fatta di «silenzio digitale» (tratti di almeno

@@ -4819,7 +4819,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
         connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
-            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi);
+            // IC8TEM-Claude (13/12, voce 380, punto 6): col TCI il centro e' il DDS della radio, il consiglio lo dice
+            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, m_settings->value ("NBM/Sdr/Backend").toString () == QLatin1String ("tci"));
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q e correzioni automatiche nella finestra a banda larga
         connect (sdr, &nbm::SdrAudioInput::streamHealth, this, [this] (int code, int detail) {
@@ -15703,6 +15704,21 @@ void MainWindow::nbmSdrDialog ()
   for (int r : {48000, 96000, 192000, 384000, 768000, 2000000, 2048000}) rate->addItem (QString::number (r), r);
   rate->setCurrentIndex (qMax (0, rate->findData (m_settings->value ("NBM/Sdr/Rate", 192000.0).toInt ())));
   form->addRow (tr ("Sample rate (S/s)"), rate);
+  // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): col TCI I/Q la frequenza vera
+  // (768000 e 2000000 diventano 384000) e la banda utile attorno al DDS, che NBMODES non sposta (+-45,5 kHz a 96000)
+  auto * tciNote = new QLabel;
+  tciNote->setWordWrap (true);
+  tciNote->setObjectName (QStringLiteral ("nbmSdrTciNote"));
+  form->addRow (tciNote);
+  auto const updateTciNote = [tciNote, backend, rate] {
+      bool const tci = backend->currentData ().toString () == QLatin1String ("tci");
+      int const r = rate->currentData ().toInt ();
+      tciNote->setText (tci ? nbm::wide::tciRateNote (r, nbm::tciiq::roundRate (r)) : QString {});
+      tciNote->setVisible (tci);
+    };
+  connect (backend, QOverload<int>::of (&QComboBox::currentIndexChanged), &d, updateTciNote);
+  connect (rate, QOverload<int>::of (&QComboBox::currentIndexChanged), &d, updateTciNote);
+  updateTciNote ();
   auto * lo = new QDoubleSpinBox;
   lo->setDecimals (6);
   lo->setRange (-6000.0, 6000.0);
