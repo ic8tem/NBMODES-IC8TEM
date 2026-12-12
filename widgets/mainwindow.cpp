@@ -3,6 +3,7 @@
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
+#include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
@@ -12673,6 +12674,13 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
 
   bool bMyCall=stdCall(my_callsign);
   bool bHisCall=stdCall(hisCall);
+  // IC8TEM-Claude (12/12, voce 261, IC8TEM: «fai la voce 261», JTDX 2.2.160 rc10 / MSHV 2.76): con tutti e due i
+  // nominativi non standard (YW18FIFA con LZ2020HV, IC8TEM/P con IK0NHT/QRP, un /P con un /R) le righe sotto davano
+  // «<suo> mio locatore» e «<suo> mio -10», che non si codificano: il QSO non poteva andare oltre il Tx1. Ora
+  // Tx1..Tx5 seguono la regola di MSHV (NbmTwoNonStd.hpp), solo fuori dai contest e senza i messaggi brevi MSK144.
+  auto const twoNonStd = nbm::twononstd::plan (my_callsign, hisCall);
+  bool const useTwoNonStd = is77BitMode () && twoNonStd.active && SpecOp::NONE == m_specOp
+      && !(m_mode == "MSK144" && m_bShMsgs);
 
   QString t0=hisBase + " " + m_baseCall + " ";
   QString t0s=hisCall + " " + my_callsign + " ";
@@ -12715,6 +12723,10 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
       if(!bHisCall) {
         t=t0a;
         msgtype(t0a + my_grid, ui->tx1);
+      }
+      if (useTwoNonStd) {   // voce 261
+        t=twoNonStd.rptCalls + " ";
+        msgtype(twoNonStd.tx1, ui->tx1);
       }
       if(SpecOp::NA_VHF==m_specOp) sent=my_grid;
       if(SpecOp::WW_DIGI==m_specOp) sent=my_grid;
@@ -12786,6 +12798,7 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
     if((m_mode=="MSK144" and !m_bShMsgs) or m_mode=="FT8" or m_mode=="FT4" || m_mode == "FST4" || m_mode == "Q65") {
       if(!bHisCall and bMyCall) t=hisCall + " <" + my_callsign + "> " + (send_rr73 ? "RR73" : "RRR");
       if(bHisCall and !bMyCall) t="<" + hisCall + "> " + my_callsign + " " + (send_rr73 ? "RR73" : "RRR");
+      if (useTwoNonStd) t=twoNonStd.endCalls + " " + (send_rr73 ? "RR73" : "RRR");   // voce 261
     }
     if ((m_mode=="JT4" || m_mode=="Q65") && m_bShMsgs) t="@1500  (RRR)";
     msgtype(t, ui->tx4);
@@ -12794,6 +12807,7 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
     if((m_mode=="MSK144" and !m_bShMsgs) or m_mode=="FT8" or m_mode=="FT4" || m_mode == "FST4" || m_mode == "Q65") {
       if(!bHisCall and bMyCall) t=hisCall + " <" + my_callsign + "> 73";
       if(bHisCall and !bMyCall) t="<" + hisCall + "> " + my_callsign + " 73";
+      if (useTwoNonStd) t=twoNonStd.endCalls + " 73";   // voce 261
     }
     if (m_mode=="JT4" || m_mode=="Q65") {
       if (m_bShMsgs) t="@1750  (73)";
@@ -20016,6 +20030,10 @@ void MainWindow::completeBestSP (quint64 backendRequest)
       if (!facts.worked || facts.sender == m_config.my_callsign ()) return {};
       auto const filters = decodeFilterDecision (message, false, &facts);
       if (!filters.continueProcessing || filters.filtered) return {};
+      // IC8TEM-Claude (12/12, revisione delle voci 250-251, JTDX rc9 «CQ direzionali»): la scelta differita di Best
+      // S+P in FT4 (deferCQSelection) saltava il controllo dei CQ diretti: un «CQ NA» o un «CQ DX» dal mio continente
+      // poteva essere scelto e chiamato, mentre il W&P normale (updateRespondTarget) li scarta. Ora come il W&P.
+      if (nbmDirectedCqNotForMe (message.message (), false)) return {};
       if (ui->actionIgnoreIgnored->isChecked () && nbm_ignore_has (ignoreList, facts.sender)) return {};
       if (ui->actionIgnoreB4->isChecked () && !ui->cbBypass->isChecked ()
           && facts.workedOnBand && facts.workedOnBand->call) return {};

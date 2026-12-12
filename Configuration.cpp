@@ -1460,6 +1460,7 @@ private:
   QCheckBox * tci_agc_check_box_ {nullptr};
   QWidget * tci_sr_row_ {nullptr};                 // IC8TEM-Claude (11/12, voce 254): ritardo dell'audio TX TCI
   QSpinBox * tci_tx_buffer_spin_ {nullptr};        // NBM/TciTxBufferMs  // pagina Radio, sotto il riquadro CAT, solo con TCI
+  QCheckBox * tci_audio12k_check_ {nullptr};       // NBM/TciAudio12k (12/12, JTDX rc8): audio TCI a 12000 Hz
   bool erase_BandActivity_;
   bool set_RXtoTX_;
   bool alert_CQ_;
@@ -3001,6 +3002,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     lbl->setBuddy (tci_tx_buffer_spin_);
     h->addWidget (lbl);
     h->addWidget (tci_tx_buffer_spin_);
+    // IC8TEM-Claude (12/12, IC8TEM: «Rimasti JTDX», JTDX 2.2.160 rc8): audio TCI a 12000 Hz, spento di serie
+    tci_audio12k_check_ = new QCheckBox {tr ("Audio at 12 kHz"), tci_sr_row_};
+    tci_audio12k_check_->setObjectName ("tci_audio12k_check");
+    tci_audio12k_check_->setToolTip (tr ("<html><head/><body><p>Ask the SDR program for TCI audio at 12000 Hz instead of "
+                                         "48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. "
+                                         "If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. "
+                                         "Applies the next time the TCI audio starts.</p></body></html>"));
+    h->addWidget (tci_audio12k_check_);
     h->addStretch (1);
     if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
       cat_layout->insertWidget (3, tci_sr_row_);
@@ -4426,6 +4435,8 @@ Configuration::impl::~impl ()
     transceiver_thread_->quit ();
     transceiver_thread_->wait ();
   }
+  // audio TCI a 12 kHz: dopo la chiusura della radio (do_stop riporta l'SDR a 48000) si salva lo stato vero
+  settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
   {
     PerformanceTrace::Phase settings_write {"configuration.settings_write"};
     write_settings ();
@@ -4717,6 +4728,16 @@ void Configuration::impl::initialize_models ()
     {
       nbm::tciopt::txBufferMs = qBound (0, settings_->value ("NBM/TciTxBufferMs", 0).toInt (), 500);
       tci_tx_buffer_spin_->setValue (nbm::tciopt::txBufferMs);
+    }
+  if (tci_audio12k_check_)   // audio TCI a 12000 Hz (JTDX rc8)
+    {
+      nbm::tciopt::audio12k = settings_->value ("NBM/TciAudio12k", false).toBool ();
+      tci_audio12k_check_->setChecked (nbm::tciopt::audio12k);
+      // SDR forse lasciato a 12000 da una sessione chiusa male; con l'opzione accesa lo si segna subito (se NBMODES si
+      // chiude male dopo aver chiesto 12000, al prossimo avvio a opzione spenta si manda 48000)
+      nbm::tciopt::sent12k = nbm::tciopt::sent12k || nbm::tciopt::audio12k
+        || settings_->value ("NBM/TciAudio12kSent", false).toBool ();
+      settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
     }
   ui_->cbEraseBandActivity->setChecked(erase_BandActivity_);
   ui_->cbRxToTxAfterQSO->setChecked(set_RXtoTX_);
@@ -6872,6 +6893,12 @@ void Configuration::impl::accept ()
     {
       nbm::tciopt::txBufferMs = tci_tx_buffer_spin_->value ();
       settings_->setValue ("NBM/TciTxBufferMs", tci_tx_buffer_spin_->value ());
+    }
+  if (tci_audio12k_check_)   // vale al prossimo avvio dell'audio TCI
+    {
+      nbm::tciopt::audio12k = tci_audio12k_check_->isChecked ();
+      settings_->setValue ("NBM/TciAudio12k", tci_audio12k_check_->isChecked ());
+      if (nbm::tciopt::audio12k) settings_->setValue ("NBM/TciAudio12kSent", true);   // vedi initialize_models
     }
   erase_BandActivity_ = ui_->cbEraseBandActivity->isChecked();
   set_RXtoTX_ = ui_->cbRxToTxAfterQSO->isChecked();

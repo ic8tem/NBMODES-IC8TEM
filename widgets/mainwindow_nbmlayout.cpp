@@ -39,6 +39,7 @@
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
+#include "NbmPskMap.hpp"   // IC8TEM-Claude 12/12, voce 262
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
 #include "NbmSysStats.hpp"
@@ -4108,6 +4109,27 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setObjectName (QStringLiteral ("nbmActCrossband"));   // IC8TEM-Claude (5/12, menu ad albero)
     act->setToolTip (tr ("Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair."));
     connect (act, &QAction::triggered, this, &MainWindow::nbmCrossbandOpenDialog);
+    ui->menuTools->addAction (act);
+  }
+
+  // IC8TEM-Claude (12/12, voce 262, IC8TEM: «Rimasti JTDX», JTDX rc4 «mappa PSK Reporter»): apre nel browser la mappa
+  // di PSK Reporter con chi mi ha ascoltato negli ultimi 15 minuti sul mio modo e sulla mia banda. Voce di menu e
+  // non pulsante: sugli schermi 1024x768 la plancia non ha spazio. NBMODES non apre connessioni: lo fa il browser.
+  {
+    auto * act = new QAction {tr ("PSK Reporter map"), this};
+    act->setObjectName (QStringLiteral ("nbmActPskMap"));
+    act->setToolTip (tr ("Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, "
+                         "on the current band and mode."));
+    connect (act, &QAction::triggered, this, [this] {
+      auto const u = nbm::pskmap::url (m_config.my_callsign (), m_mode, m_operatingFrequency.rx ());
+      if (u.isEmpty ())
+        {
+          nbmShowError (tr ("PSK Reporter map"), tr ("Enter your callsign in Settings first."));
+          return;
+        }
+      LOG_INFO ("Mappa PSK Reporter (voce 262): " << u.toString ());
+      QDesktopServices::openUrl (u);
+    });
     ui->menuTools->addAction (act);
   }
 

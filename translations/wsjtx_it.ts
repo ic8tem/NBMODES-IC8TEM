@@ -2871,6 +2871,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Extras</source>
         <translation>Varie</translation>
     </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>Audio a 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chiede al programma SDR l&apos;audio TCI a 12000 Hz invece di 48000 Hz: quattro volte meno dati e niente filtro di sottocampionamento, utile sui PC lenti. Se il programma SDR non lo accetta, NBMODES continua a 48000 Hz. Vale dal prossimo avvio dell&apos;audio TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20357,6 +20365,18 @@ Avvio?</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
         <source>Downloading…</source>
         <translation>Download in corso…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>Mappa PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Apre nel browser la mappa di PSK Reporter: chi ha ascoltato il mio nominativo negli ultimi 15 minuti, sulla banda e sul modo attuali.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Prima inserisci il tuo nominativo nelle Impostazioni.</translation>
     </message>
 </context>
 <context>

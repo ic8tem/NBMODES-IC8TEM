@@ -607,6 +607,24 @@ private slots:
     w[1].call = "JF4GRK"; w[1].sent = "-16";
     QCOMPARE (nbm::ma::composeTx (w, true, QString {"IC8TEM"}, QString {"102600"}, none, noEven),
               (QStringList {"OZ99X <IC8TEM> RR73", "JF4GRK IC8TEM -16"}));
+    // IC8TEM-Claude (12/12, voce 261, regola di MSHV): tutti e due non standard, il rapporto va con due hash
+    QList<Slot> x;
+    Slot g; g.call = "LZ2020HV"; g.sent = "-09";
+    x << g;
+    QCOMPARE (nbm::ma::composeTx (x, true, QString {"YW18FIFA"}, QString {"102500"}, none, noEven),
+              QStringList {"<LZ2020HV> <YW18FIFA> -09"});
+    x[0].state = 1;
+    QCOMPARE (nbm::ma::composeTx (x, true, QString {"YW18FIFA"}, QString {"102530"}, none, noEven),
+              QStringList {"LZ2020HV <YW18FIFA> RR73"});
+    // un /P davanti a un /R: «<suo> miobase -09» (prima «IK0NHT/R IC8TEM/P -09», che non si codifica)
+    QList<Slot> y;
+    Slot h; h.call = "IK0NHT/R"; h.sent = "-09";
+    y << h;
+    QCOMPARE (nbm::ma::composeTx (y, true, QString {"IC8TEM/P"}, QString {"102500"}, none, noEven),
+              QStringList {"<IK0NHT/R> IC8TEM -09"});
+    y[0].tx1 = true;
+    QCOMPARE (nbm::ma::composeTx (y, true, QString {"IC8TEM/P"}, QString {"102500"}, none, noEven, QString {"JN70FU"}),
+              QStringList {"<IK0NHT/R> IC8TEM/P"});
   }
 
   // IC8TEM-Claude (6/12, IC8TEM: «entro 3 secondi ... inserire in chiamata sul periodo»; log 11:30:02 DK1ZB)

@@ -1183,7 +1183,7 @@ Brevi, FATTE il 11/12 mattina (voci 250-256 e 260, ramo `v250-jtdx-rc9`), richie
 - 255: l'avviso/colore «nuovo stato» c'era già (Notifiche); nuovo: campo ADIF STATE per K/KL/KH6 dal locatore, solo se lo stato è sicuro.
 - 256: con «Consenti a NBMODES di regolare l'AGC» (TCI) il guadagno RX lasciato su una banda torna quando ci si ritorna (memoria della sessione).
 - 260: Strumenti › «Messaggio QSY...»: frequenza e modo -> testo libero «QSY 14080 FT4» (13 caratteri) in Tx5, senza trasmettere.
-- 261 (due nominativi non standard come MSHV): NON fatta, rimandata (formato MSHV da verificare).
+- 261 (due nominativi non standard come MSHV): fatta il 12/12, vedi sotto.
 - Import da JTDX: HideMsgsWith2ndCallAsHash, HideMsgsWithUnknownDXCC, ShowCQRRR73MsgsOnly, SeqHaltTxReplyOther, StrictDirectionalCQ, TCI_Audio_buffering, UseRigRXbwInfo.
 - Prove: `test_nbm_jtdx_rc9` (nuova), `test_decode_output_plan` (slot `jtdxRc9FiltersVoce252`).
 
@@ -1268,3 +1268,9 @@ Brevi, FATTE il 12/12 notte (voce 335, seconda parte, stesso ramo). IC8TEM: «S�
 - la scheda perde due righe: a 1256x944 (finestra di IZ7NLJ) Attivita' di banda passa da ~10 a ~16 righe. Uscendo dalla MSHV (normale, compatta, JTDX) tutto torna dov'era;
 - schermi piccoli (sotto 1600x900): carattere di serie MS Shell Dlg 2 a 10 punti invece che a 8 (vale per le configurazioni senza un carattere gia' salvato), fumetto aggiornato in tutte le lingue.
 Resta: a 1024x740 la forma nuova non entra in larghezza (riga dopo Stop ~1030 px) e la scheda resta come nella 1.9.0, con la barra che scorre. Prova: test_nbm_compact_bar_fit, test_nbm_band_line_fit, test_mainwindow_compact_controls, test_nbm_jtdx_tx_rows; revisione avversaria (5 difetti corretti: uscita verso compatta/JTDX, pagina Fox, Watchdog fuori posto, spaziatore, Tx1-Tx6 schiacciati); foto in `v335-shots/dopo2` con Arial 10, MS Shell Dlg 2 10 e Segoe UI 9.
+Brevi, FATTE il 12/12 (voci 261, 262, audio TCI a 12 kHz e una correzione di Best S+P, ramo `v260-jtdx-resto` da `rel190`), IC8TEM: «fai la voce 261» e «fai anche la compilazione di altri commit» (scelta: «Rimasti JTDX»):
+- 261: QSO FT8/FT4/FST4/Q65/MSK144 fra due nominativi non standard (es. YW18FIFA con LZ2020HV, IC8TEM/P con IK0NHT/QRP, un /P con un /R) con la regola di MSHV 2.76 (`HvTxW::DecodeMacros`), così JTDX rc10, MSHV e NBMODES si capiscono: Tx1 «<suo> mio», rapporto «<suo> miobase -10» / «suobase <mio> -10» / «<suo> <mio> -10» secondo i nominativi base, RR73/73 «suo <mio> RR73» o «<suo> mio RR73». Prima Tx1 e rapporto non si codificavano e il QSO si fermava. Vale anche per la Multi Answer. Solo fuori dai contest. Tutte le forme provate con ft8code; un nominativo di più di 11 caratteri resta impossibile in 77 bit (come in WSJT-X e MSHV). Funzione pura `widgets/NbmTwoNonStd.hpp`, prove `test_nbm_jtdx_rc9` (twoNonStd) e `test_nbm_multianswer_sim`.
+- 262: Strumenti › «Mappa PSK Reporter»: apre nel browser la mappa di chi mi ha ascoltato negli ultimi 15 minuti, sulla mia banda e sul mio modo (voce di menu e non pulsante, per lo spazio a 1024x768). `widgets/NbmPskMap.hpp`, prova `pskMap`.
+- Audio TCI a 12000 Hz (JTDX rc8): Impostazioni › Radio (solo TCI) «Audio a 12 kHz», spenta di serie (chiave NBM/TciAudio12k). Chiede «audio_samplerate:12000»; RX e TX seguono la frequenza scritta nei pacchetti (se l'SDR resta a 48000 si lavora come prima). Il generatore TX resta a 48000 e si manda un campione ogni 4: simboli, rampe, CW ID, SuperFox e JTTY invariati. Prova `tciAudio12k`.
+- Best S+P in FT4 (scelta differita): ora salta anche i CQ direzionali non per me, come il W&P (minore, dalla revisione della 251).
+
