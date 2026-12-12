@@ -354,6 +354,11 @@ namespace nbm
       .arg (linkColor_, (side ? tr ("Choose modes and bands") : tr ("Modes: View › Mode buttons")).toHtmlEscaped ());
   }
 
+  void TopBars::addExtraRow (QWidget * row)
+  {
+    if (auto * v = qobject_cast<QVBoxLayout *> (layout ())) v->addWidget (row);
+  }
+
   void TopBars::setLinkColor (QString const& color)
   {
     QString const c = color.isEmpty () ? QStringLiteral ("#5f6b7a") : color;

@@ -7706,6 +7706,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
 // (NBMODES non ha quel filtro). Uscendo ogni widget prestato torna nel suo layout, alla sua posizione, con le sue misure.
 void MainWindow::nbmApplyJtdxLayout (bool on)
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);   // IC8TEM-Claude (12/12): tendina dei profili nelle viste piccole
   if (!m_nbmMock || !m_nbmMock->compactBar || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard) return;
   auto& mk = *m_nbmMock;
   // una vista sola: entrando si esce dalla compatta e dalla MSHV
@@ -8441,8 +8442,14 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
   nbmSyncViewActions ();
 }
 
+bool MainWindow::nbmProfSmallView () const
+{
+  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView);
+}
+
 void MainWindow::nbmApplyCompact (bool on)
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);   // IC8TEM-Claude (12/12): tendina dei profili nelle viste piccole
   if (!m_nbmMock || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
   // IC8TEM-Claude (11/12, voce 320, dopo le foto prima/dopo): la scheda stretta (compattazione 4) esiste solo nella vista

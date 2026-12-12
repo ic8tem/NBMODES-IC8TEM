@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QVariant>
 #include <QString>
+#include <QStringList>
 
 #include "pimpl_h.hpp"
 
@@ -84,6 +85,9 @@ public:
   // switch to this configuration if it exists
   Q_SLOT void select_configuration (QString const& name);
   QString configuration_name () const;
+  // IC8TEM-Claude (12/12, IC8TEM: «sottoprofili per piu' nominativi»): nomi di tutte le configurazioni,
+  // la corrente per prima
+  QStringList configuration_names ();
 
   // Access to the QSettings object instance.
   QSettings * settings ();
