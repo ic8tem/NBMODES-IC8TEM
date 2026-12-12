@@ -1891,6 +1891,7 @@ private:
   // profilo cambia solo nominativo e locatore, senza ricreare la finestra (widgets/mainwindow_profili.cpp)
   QPointer<QWidget> m_nbmProfRow;
   QPointer<QComboBox> m_nbmProfCombo;
+  QPointer<QWidget> m_nbmProfSmallRow;
   void nbmProfSetup ();
   void nbmProfRebuild ();
   void nbmProfRefresh ();

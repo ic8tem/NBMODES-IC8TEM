@@ -7006,6 +7006,7 @@ void MainWindow::nbmSetAsideWindow (bool on)
 
 void MainWindow::nbmApplyLayout ()
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);   // IC8TEM-Claude (12/12): linguette o tendina dei profili
   // Due layout alternativi (richiesta IC8TEM 3/12): pillole di bande e modi IN ALTO (fasce
   // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
   // Mai entrambi: niente doppione/sovrapposizione.
@@ -8444,7 +8445,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
 
 bool MainWindow::nbmProfSmallView () const
 {
-  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView);
+  // vista compatta, JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): li' la riga delle linguette non ci sta
+  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView
+                       || (m_settings->value ("NBM/Layout/Side", false).toBool () && !m_nbmMock->mshvView));
 }
 
 void MainWindow::nbmApplyCompact (bool on)

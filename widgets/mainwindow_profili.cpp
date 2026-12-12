@@ -13,7 +13,6 @@
 #include "Logger.hpp"
 #include "widgets/NbmStrips.hpp"
 #include "widgets/NbmSubProfiles.hpp"
-#include <QButtonGroup>
 #include <QCoreApplication>
 #include <QComboBox>
 #include <QDialog>
@@ -26,7 +25,6 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
-#include <QStatusBar>
 #include <QTimer>
 
 namespace
@@ -189,7 +187,7 @@ void MainWindow::nbmProfRefresh ()
 {
   bool const small = nbmProfSmallView ();
   if (m_nbmProfRow) m_nbmProfRow->setVisible (!small);
-  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (small);
+  if (m_nbmProfSmallRow) m_nbmProfSmallRow->setVisible (small);
 }
 
 void MainWindow::nbmProfRebuild ()
@@ -208,16 +206,14 @@ void MainWindow::nbmProfRebuild ()
       auto * lab = new QLabel {tr ("Profiles"), m_nbmProfRow};
       lab->setObjectName (QStringLiteral ("nbmStripLabel"));
       l->addWidget (lab);
-      auto * group = new QButtonGroup {m_nbmProfRow};
       for (int i = 0; i < list.size (); ++i)
         {
-          auto * b = new QPushButton {list[i].name, m_nbmProfRow};
+          auto * b = new QPushButton {QString {list[i].name}.replace ('&', "&&"), m_nbmProfRow};   // «&» non e' una scorciatoia
           b->setCheckable (true);
           b->setChecked (i == active);
           b->setFocusPolicy (Qt::NoFocus);
           b->setToolTip (QString {"%1 · %2"}.arg (list[i].call, list[i].grid));
           b->setContextMenuPolicy (Qt::CustomContextMenu);
-          group->addButton (b);
           connect (b, &QPushButton::clicked, this, [this, i] {nbmProfSwitch (i);});
           connect (b, &QPushButton::customContextMenuRequested, this, [this, i, b, n = list.size ()] (QPoint const& pt) {
               QMenu m;
@@ -272,7 +268,16 @@ void MainWindow::nbmProfSetup ()
       l->setSpacing (6);
       bars->addExtraRow (m_nbmProfRow);
     }
-  m_nbmProfCombo = new QComboBox {this};
+  // tendina nelle viste senza fasce in alto (compatta, JTDX, barre in colonna): riga sua sotto la fascia compatta;
+  // la barra di stato li' e' nascosta
+  m_nbmProfSmallRow = new QWidget {this};
+  auto * sl = new QHBoxLayout {m_nbmProfSmallRow};
+  sl->setContentsMargins (8, 2, 8, 2);
+  sl->addWidget (new QLabel {tr ("Profiles"), m_nbmProfSmallRow});
+  m_nbmProfCombo = new QComboBox {m_nbmProfSmallRow};
+  sl->addWidget (m_nbmProfCombo);
+  sl->addStretch (1);
+  ui->verticalLayout_6->insertWidget (1, m_nbmProfSmallRow);
   m_nbmProfCombo->setToolTip (tr ("Profile (callsign and grid locator); the decodes stay"));
   m_nbmProfCombo->setFocusPolicy (Qt::NoFocus);
   connect (m_nbmProfCombo.data (), QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
@@ -284,6 +289,5 @@ void MainWindow::nbmProfSetup ()
       else nbmProfSwitch (i);
       nbmProfRebuild ();
     });
-  statusBar ()->addPermanentWidget (m_nbmProfCombo);
   nbmProfRebuild ();
 }
