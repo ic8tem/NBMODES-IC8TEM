@@ -78,6 +78,16 @@ namespace RigFrequencyChangePolicy
     return !hasTxFrequency || splitMode;
   }
 
+  // IC8TEM-Claude (12/12, registro di IZ8DSX, IC-9700, Split operation «None»): all'apertura Hamlib legge anche il VFO B
+  // (144,277 MHz) e la lettura arrivava nello stato in cache come frequenza TX; al primo PTT quello stato tornava alla
+  // radio, che accendeva lo split e trasmetteva su 144,277 invece che su 144,360. Senza split la frequenza TX letta
+  // non si adotta: resta 0 (= niente split, come in WSJT-X).
+  template<typename F>
+  constexpr F adopted_tx_frequency (F observed, bool splitMode)
+  {
+    return splitMode ? observed : F {};
+  }
+
   template<typename Action>
   bool applyIfAllowed (ChangeKind kind, Activity const& activity,
                        bool correctionsAllowedWhileTransmitting, Action action)

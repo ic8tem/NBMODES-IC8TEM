@@ -9456,6 +9456,8 @@ void Configuration::impl::send_transceiver (MODE mode)
 {
   auto command = cached_rig_state_;
   command.mode (mode);
+  // 12/12 (IZ8DSX, IC-9700): con Split operation «None» mai una frequenza TX verso la radio (accenderebbe lo split)
+  command.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (command.tx_frequency (), split_mode ()));
   auto const sequence = ++transceiver_command_number_;
   if (mode != Transceiver::UNK && !command.ptt ())
     {
@@ -9629,7 +9631,8 @@ void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence c
   if (!translated->operation)
     {
       if (evidence.path == RigFrequency::Path::Rx) cached_rig_state_.frequency (evidence.value);
-      else cached_rig_state_.tx_frequency (evidence.value);
+      // 12/12 (IZ8DSX): senza split il VFO B letto all'apertura non diventa la frequenza TX (vedi la politica)
+      else cached_rig_state_.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (evidence.value, split_mode ()));
       cached_rig_state_.frequency_request (evidence.path, {});
     }
   Q_EMIT self_->frequency_observation (*translated);

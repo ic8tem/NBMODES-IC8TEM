@@ -35,12 +35,16 @@ namespace
     bool readback_in_tx = true;
     int ptt_on_commands = 0;
     int resolution_code = 0;
+    // 12/12 (IZ8DSX): radio che si apre gia' in split, VFO B altrove
+    Frequency start_tx = 0;
+    bool start_split = false;
     // v360 (seconda revisione, 12/12): ultimo valore e modo comandati, per provare i casi 7 e 9
     Frequency last_rx = 0;
     MODE last_rx_mode = UNK;
     MODE last_tx_mode = UNK;
     void observe_rx (Frequency value) {update_rx_frequency (value, Basis::Readback);}
     void observe_tx (Frequency value) {update_other_frequency (value, Basis::Readback);}
+    void report_split (bool on) {update_split (on);}
     void defer_rx () {defer_frequency (Path::Rx);}
     void defer_tx () {defer_frequency (Path::Tx);}
     void expire () {fail_pending_frequencies ();}
@@ -55,7 +59,13 @@ namespace
     }
 
   private:
-    int do_start () override {observe_rx (14074000); observe_tx (0); return resolution_code;}
+    int do_start () override
+    {
+      observe_rx (14074000);
+      observe_tx (start_tx);
+      update_split (start_split);
+      return resolution_code;
+    }
     void do_stop () override {}
     void do_frequency (Frequency value, MODE mode, bool) override
     {
@@ -1011,6 +1021,47 @@ private Q_SLOTS:
     rig.start (2);
     rig.fail ();
     QCOMPARE (failures.size (), 2);
+  }
+
+  // IZ8DSX (12/12, IC-9700, Split operation «None»): la radio si apre in split col VFO B su un'altra frequenza;
+  // al PTT senza frequenza TX lo split si spegne prima di trasmettere
+  void transmit_without_split_turns_off_a_split_left_on ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.start_tx = 14077000;
+    rig.start_split = true;
+    rig.start (1);
+    QVERIFY (rig.state ().split ());
+    State state;
+    state.online (true);
+    state.frequency (14074000);
+    state.ptt (true);
+    int tx_before_ptt = -1;
+    rig.tx_operation = [&] (Radio::Frequency value) {
+      tx_before_ptt = rig.ptt_on_commands;
+      rig.observe_tx (value);
+      rig.report_split (value != 0);
+    };
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    QCOMPARE (tx_before_ptt, 0);   // split spento prima del PTT
+    QVERIFY (!rig.state ().split ());
+    QCOMPARE (rig.ptt_on_commands, 1);
+  }
+
+  void transmit_without_split_leaves_a_simplex_rig_alone ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.start (1);
+    State state;
+    state.online (true);
+    state.frequency (14074000);
+    state.ptt (true);
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 0);
+    QCOMPARE (rig.ptt_on_commands, 1);
   }
 };
 

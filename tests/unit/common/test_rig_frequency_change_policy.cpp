@@ -63,6 +63,7 @@ private slots:
   void evaluationSignatureExcludesFrequencyMagnitude ();
   void guardedApplyProtectsMutationBoundary ();
   void txPathFrequencyRequiresSplit ();
+  void observedTxFrequencyNeedsSplit ();
   void acceptedRequestControlsDependentCommit ();
   void rejectedRequestStopsMonitoringItStarted ();
 };
@@ -185,6 +186,15 @@ void TestRigFrequencyChangePolicy::txPathFrequencyRequiresSplit ()
   QVERIFY (RigFrequencyChangePolicy::tx_path_frequency_supported (false, true));
   QVERIFY (!RigFrequencyChangePolicy::tx_path_frequency_supported (true, false));
   QVERIFY (RigFrequencyChangePolicy::tx_path_frequency_supported (true, true));
+}
+
+void TestRigFrequencyChangePolicy::observedTxFrequencyNeedsSplit ()
+{
+  // IZ8DSX (12/12): VFO B dell'IC-9700 su 144,277 con Split «None»: non diventa la frequenza TX
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (144277000ull, false), 0ull);
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (144277000ull, true), 144277000ull);
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (0ull, true), 0ull);
+  static_assert (RigFrequencyChangePolicy::adopted_tx_frequency (7074000ull, false) == 0ull, "senza split niente TX");
 }
 
 void TestRigFrequencyChangePolicy::acceptedRequestControlsDependentCommit ()
