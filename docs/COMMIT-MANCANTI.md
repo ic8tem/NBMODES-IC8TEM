@@ -1,5 +1,13 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 397 (12/12 sera): CPU e RAM, gruppi C e D dello studio, per dopo la 1.10.0
+
+IC8TEM, alle 4 domande: «Decodifica più leggera, Timer inutili, Meno RAM». Voci C1-C10 (ALL.TXT aperto una volta, `beginEditBlock` in DisplayText, «Ignora oggi» e Caccia senza rileggere il log, piccoli costi per riga, un solo giro di `nbmRefreshMockup`, fotografia delle opzioni a 60 s, misura dei soli processi di NBMODES, cascata ad anello e ferma se non si vede, timer spenti quando non servono) e D1-D6 (indice CALL3 dei modi MS liberato in FT8, indici di WorkedBefore dimezzati, Inter-Medium e `wsjtx_it.qm` caricati una volta, ALLCALL7 solo quando serve, indice dell'ADIF per Call Info, tetto alle cache nominativo → locatore). Tabella con file, risparmio e rischio in `memoria/studio-cpu-ram-12dic.md`. E1 (registro verboso svuotato una volta al secondo) ed E2 (CAT a 500 ms solo in TX) escluse per ora. Misurare prima e dopo su un PC lento simulato (2 core), ramo `v397-…`, mai durante le prove in aria.
+
+## Voce 398 (12/12 sera): sottoprofili con file di log e Club Log/LoTW propri, per dopo la 1.10.0
+
+IC8TEM: «Solo nominativo e locatore, Anche il file di log, Anche Club Log/LoTW». Nella 1.10.0 il profilo cambia solo nominativo e locatore. Dopo: ogni profilo può avere il suo file ADIF (per esempio il /P separato da casa) e il suo invio a Club Log (account o nominativo) e LoTW (stazione di TQSL). La configurazione di WSJT-X resta unica (decisione «poi la configurazione profilo di wsjtx io vorrei fosse unica sempre»): i campi nuovi vanno nel gruppo NBM/SubProfiles, vuoti = come oggi. Attenzione: QSO in coda per Club Log e caricamenti LoTW vanno legati al profilo del QSO, non a quello attivo.
+
 ## Voci 392, 393, 394 (12/12): funzioni di JTSkimmer (VE3NEA) scelte da IC8TEM, per dopo la 1.10.0
 
 IC8TEM: «studio per implementare le funzioni di jtskimmer di ve3nea», poi la scelta «1 2 3». Studio con 2 verifiche avversarie in `memoria/studio-jtskimmer-funzioni.md` (sezione «Scelta di IC8TEM»). Si parte dopo la pubblicazione della 1.10.0, un ramo `vNNN-…` per voce, mai durante le prove in aria. JTSkimmer è GPL-3.0 in C#: si prendono le idee riscritte in C++; se si traduce codice va conservata la nota «Copyright © 2024 Alex Shovkoplyas VE3NEA». Le voci 380 e 381 restano a parte (sono la base di F5/F7/F13).
