@@ -1,5 +1,17 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 44b (12/12 sera): S7 SpyServer e KiwiSDR, sorgenti di rete (per dopo la 1.10.0)
+
+IC8TEM: «S7: SpyServer e KiwiSDR… questa pure mi interessa». Voce S7 dei requisiti (rtl_tcp e SDRangel già fatti, SpyServer e KiwiSDR «NON ANCORA»). Ramo `v44-spyserver-kiwi` da `stage1100` (6eb90ab21), cartella `src-v44b`. Non entra nella 1.10.0. In stage1100 non c'è codice per nessuno dei due.
+- **Cosa c'è già**: interfaccia `IqBackend` (`Audio/NbmSdrInput.hpp`), registrazione in `iqBackendNames`/`makeIqBackend` (`Audio/NbmSdrInput.cpp`), descrizioni in `nbmSdrDialog` (`widgets/mainwindow_nbmlayout.cpp`), modello `Audio/NbmSdrRtlTcp.cpp` + `Audio/NbmRtlTcp.*` (thread proprio, riconnessione, dati oltre 0,5 s scartati), prova con finto server `tests/unit/common/test_nbm_rtltcp.cpp`. Qt WebSockets è già collegato (`Qt5::WebSockets` in CMakeLists, usato da TCI) e `Qt5WebSockets.dll` + `libssl-4`/`libcrypto-4` sono già nel pacchetto: **nessuna libreria nuova**.
+- **Da fare (un commit per sorgente)**:
+  1. **SpyServer**: `Audio/NbmSpyServer.*` + `Audio/NbmSdrSpyServer.cpp`, motore «spyserver» in File › Sorgente SDR, indirizzo nel campo «File o DLL» (vuoto = 127.0.0.1:5555; opzioni `gain=`, `rate=`, `fmt=int16|uint8`). Protocollo: HELLO (versione 2.0.1700), lettura di DEVICE_INFO (frequenza massima, stadi di decimazione, limiti di sintonia), SETTING per frequenza, formato e decimazione, flusso I/Q; niente flusso FFT. Decimazione scelta dal server più vicina sopra il campionamento voluto. Prova: finto server in `tests/unit/common/test_nbm_spyserver.cpp` (hello, device info, tono, nuova frequenza, server che rifiuta la sintonia, riconnessione).
+  2. **KiwiSDR**: `Audio/NbmKiwiSdr.*` + `Audio/NbmSdrKiwi.cpp`, motore «kiwisdr», indirizzo `host:8073` (opzioni `pwd=`, `mode=iq|usb`, `ritardo=`). WebSocket `ws://host:porta/<ora>/SND` (wss se il server lo chiede), messaggi `SET auth`, `SET mod=… freq=…`, `SET AR OK`, `SET agc`, `SET compression`, keepalive; campioni a 16 bit big-endian a ~12 kHz (12 kHz è già il campionamento del decoder); messaggi del server (troppi utenti, tempo scaduto, password) mostrati come avviso nella riga della sorgente, senza popup. Prova: finto server websocket (QWebSocketServer, già nel pacchetto) in `tests/unit/common/test_nbm_kiwisdr.cpp`.
+  3. **Ritardo di rete** (KiwiSDR via Internet arriva 0,5-1,5 s dopo): niente scarto «oltre 0,5 s» come rtl_tcp; il DT delle decodifiche si corregge con l'ora GPS del Kiwi (modo I/Q) o con `ritardo=` a mano. Avviso se il ritardo supera 2 s (FT8 non decodifica più bene).
+- **Costo su un PC vecchio (Windows 7, 4 GB, 2 core)**: tutto spento di serie e allocato solo quando si sceglie la sorgente. DLL già caricate oggi (0 MB in più). KiwiSDR: rete 48 kbit/s (audio compresso) - 192 kbit/s (audio) - 384 kbit/s (I/Q 12 kHz), CPU sotto l'1% di un core, RAM 1-2 MB. SpyServer: 48 kS/s int16 = 1,5 Mbit/s, 192 kS/s = 6 Mbit/s (3 in uint8), CPU 1-3% di un core (la decimazione verso 12 kHz c'è già), RAM 2-4 MB. Sopra 96 kS/s solo in rete locale.
+- **Rischi**: i server pubblici KiwiSDR hanno 4-8 posti e limiti di tempo (va gestito il rifiuto senza tentativi a raffica: al massimo un tentativo ogni 30 s); SpyServer pubblici spesso bloccano la sintonia fuori da un intervallo; TX mai dal SDR remoto (solo ricezione).
+- **Domande a IC8TEM (12/12 sera)**: (1) solo ricezione con TX dalla propria radio e SDR remoto che segue la frequenza della radio, oppure frequenza separata; (2) KiwiSDR in I/Q o audio USB già demodulato; (3) campionamento di SpyServer (48, 96 o 192 kS/s); (4) solo indirizzi scritti dall'operatore o anche l'elenco dei server pubblici. **Codice solo dopo le risposte.**
+
 ## Voce 397 (12/12 sera): CPU e RAM, gruppi C e D dello studio (C1-C4, D1, D3 già nella 1.10.0)
 
 C1, C2, C3, C4, D1 e D3 sono entrati nella 1.10.0 (ramo v390-cpu-ram-studio ab4939ee5, IC8TEM nella sessione dello studio: «proponi una compilazione, non fare exe, e manda alla generale per 1.10.0»). Restano per dopo la 1.10.0 C5-C10, D2, D4, D5, D6.
@@ -1738,6 +1750,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Rischi**: le librerie esterne non vanno incluse se la licenza lo vieta (P3); su Win7 controllare le DLL.
 - **Prova**: finto server come `tests/unit/common/test_nbm_rtltcp.cpp`.
 - **Dimensione**: lunga (una sorgente per commit; SpyServer e KiwiSDR sono le più brevi).
+- **12/12**: SpyServer e KiwiSDR spostati in testa come voce 44b (ramo `v44-spyserver-kiwi`); qui restano S3, S4, S6.
 
 ### 45. L2a (resto) e L2b lingue extra
 - **Fonte**: L2a «manca solo qtbase» (pacchetto MSYS2 da installare a cura di IC8TEM, poi una build). L2b: «il resto del
