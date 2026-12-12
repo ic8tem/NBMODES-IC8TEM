@@ -122,7 +122,6 @@ In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › So
 - Se usi un'altra lingua i nomi cambiano, ma la posizione dei comandi resta la stessa.
 - Nelle 15 lingue aggiunte per ultime (arabo, ceco, greco, ebraico, hindi, indonesiano, islandese, coreano, lituano, norvegese, olandese, rumeno, slovacco, tailandese, urdu) dalla 1.10.0 sono tradotti anche i testi originali di WSJT-X; alcune finestre nuove di NBMODES restano in inglese, e il manuale è quello inglese.
 
-> **Voci che escono in inglese.** Nella 1.10.0 alcune voci nuove dei menu, per un difetto della traduzione, a video possono comparire in inglese anche con l'interfaccia in italiano (per esempio «Send 73 after RR73», «Missed CQs…», «TX in the widest free gap», «Create support package…»). In questo manuale, per queste voci, trovi il nome italiano e tra parentesi quello inglese che vedi sullo schermo.
 
 ## Come leggere le novità
 
@@ -321,7 +320,7 @@ Vedi i capitoli **Fare un QSO** e **Impostazioni**.
 
 ## Impostazioni prese da MSHV
 
-Righe per i periodi senza decodifiche in meteor scatter, massimo di decodifiche JT65, avviso se chiami una stazione già collegata, copia giornaliera del log (ultimi 14 giorni), cartelle delle copie e dei rapporti di crash, esportazione e importazione delle impostazioni, avvisi su ALC e potenza, «Invia 73 dopo RR73». Molte di queste voci, nella 1.10.0, a video escono in inglese (vedi *Lingua e nomi dei comandi*). Vedi i capitoli **Log e servizi in rete** e **Meteor scatter**.
+Righe per i periodi senza decodifiche in meteor scatter, massimo di decodifiche JT65, avviso se chiami una stazione già collegata, copia giornaliera del log (ultimi 14 giorni), cartelle delle copie e dei rapporti di crash, esportazione e importazione delle impostazioni, avvisi su ALC e potenza, «Invia 73 dopo RR73». Vedi i capitoli **Log e servizi in rete** e **Meteor scatter**.
 
 ## Meteor scatter nella 1.9.0
 
@@ -1195,7 +1194,7 @@ Se apri le Impostazioni negli ultimi secondi di un periodo di ricezione, la fine
 
 - **File › Importa impostazioni da WSJT-X / JTDX / MSHV…**: copia radio, audio e dati della stazione da un programma che usi già.
 - **File › Riconfigurazione guidata…**: rifà i passi del primo avvio (vedi «Installazione e primo avvio»).
-- **File › Export NBMODES settings to a file…** e **File › Import NBMODES settings from a file…**: salvano e ricaricano tutte le impostazioni di NBMODES in un file, utile prima di un aggiornamento o per portarle su un altro PC. *Nella 1.10.0 queste due voci escono in inglese anche con l'interfaccia in italiano; il nome italiano previsto è «Esporta le impostazioni di NBMODES in un file…» e «Importa le impostazioni di NBMODES da un file…».*
+- **File › Esporta le impostazioni di NBMODES in un file…** e **File › Importa le impostazioni di NBMODES da un file…**: salvano e ricaricano tutte le impostazioni di NBMODES in un file, utile prima di un aggiornamento o per portarle su un altro PC.
 
 ## Le schede in breve
 
@@ -3573,9 +3572,9 @@ modo**.
 
 ### Copie e controlli del log
 
-Nel menu **File › Log** ci sono anche alcune voci prese da MSHV. Nella 1.10.0 queste voci **a video escono in inglese**:
+Nel menu **File › Log** ci sono anche alcune voci prese da MSHV:
 
-| Voce (italiano) | A video | Cosa fa |
+| Voce (italiano) | In inglese | Cosa fa |
 |---|---|---|
 | Avvisa se chiami una stazione già collegata (banda e modo) | Warn when calling a station already worked (band and mode) | dopo un doppio clic la barra di stato dice se il nominativo è già nel log su quella banda e quel modo; solo un avviso, la chiamata parte lo stesso. Accesa di serie |
 | Copia giornaliera del log (ultimi 14 giorni) | Daily copy of the log (last 14 days) | ogni giorno, e poi ogni ora, copia il log ADIF e wsjtx.log nella cartella `log-copies` (una cartella al giorno, si tengono le ultime 14). Accesa di serie |
@@ -4193,7 +4192,6 @@ Nella 1.10.0 la vista normale si stringe da sola fino a circa 600 px di scheda d
 
 ## Voci di menu in inglese
 
-Nella 1.10.0 alcune voci nuove escono in inglese anche con l'interfaccia in italiano, per un difetto della traduzione: per esempio «Create support package…», «Missed CQs…», «TX in the widest free gap», «Send 73 after RR73», «Open the crash reports folder». Funzionano normalmente. In questo manuale trovi il nome italiano e, dove serve, quello inglese che vedi a video.
 
 ## Il programma si chiude o si blocca
 
@@ -4581,8 +4579,7 @@ del **Multi Answer** (il codice del Multi Answer di NBMODES è di IC8TEM).
 
 **Impostazioni di MSHV riprese come idea (studio dell'11/12):** soglie dei ping per modo («S Limit» per JTMS, ISCAT e
 JT6M, voce 220), riga per i periodi senza decodifiche (222), copia giornaliera del log ed esportazione delle impostazioni
-(223), avvisi ALC e potenza (224), «Invia 73 dopo RR73» facoltativo (225), avviso «QSO già fatto» (229). Alcuni di
-questi menu, per un difetto della traduzione, a video escono ancora in inglese.
+(223), avvisi ALC e potenza (224), «Invia 73 dopo RR73» facoltativo (225), avviso «QSO già fatto» (229).
 
 **Studiato e non preso:**
 
@@ -4743,8 +4740,7 @@ C++/Qt in `widgets/NbmLogUpload.*` e `widgets/NbmLogUploadPolicy.hpp`:
 
 - **pacchetto per l'assistenza** (`widgets/NbmSupportBundle.*`): **Aiuto › Crea pacchetto per l'assistenza…** prepara
   un file .zip con il registro verboso, il file .ini senza password, chiavi ed e-mail, e le informazioni sul PC, da
-  mandare a IC8TEM quando c'è un problema. Prima di creare lo zip mostra l'elenco di cosa contiene. A video la voce può
-  comparire ancora in inglese («Create support package…»), per lo stesso difetto della traduzione detto sopra;
+  mandare a IC8TEM quando c'è un problema. Prima di creare lo zip mostra l'elenco di cosa contiene;
 - **spot POTA** (`widgets/NbmPota.*`): nella finestra **DX cluster** il pulsante **«POTA»** (spento di serie) aggiunge
   gli attivatori dei parchi, su sfondo verde.
 
@@ -4850,7 +4846,6 @@ sono prese **solo le idee** e il codice è scritto da zero da IC8TEM (voci 181-1
 - **Vista › Aspetto › Disegno di waterfall e spettro › Nascondi le portanti fisse (maschera imparata)**: solo disegno,
   spenta di serie.
 
-Anche qui alcune di queste voci, per lo stesso difetto della traduzione, a video possono comparire in inglese.
 
 **Studiato e non preso:** la modalità ROBO/HUNT, che fa QSO senza operatore (regole di FT8/FT4).
 

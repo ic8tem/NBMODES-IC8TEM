@@ -122,7 +122,6 @@ In this manual commands are written as they appear in English: *Menu › Submenu
 - If you use another language the names change, but the position of the commands stays the same.
 - In the 15 languages added last (Arabic, Czech, Greek, Hebrew, Hindi, Indonesian, Icelandic, Korean, Lithuanian, Norwegian, Dutch, Romanian, Slovak, Thai, Urdu) the original WSJT-X texts are also translated since 1.10.0; some new NBMODES windows stay in English, and the manual is the English one.
 
-> **Items that appear in English in other languages.** In 1.10.0 some new menu items, because of a translation defect, may appear in English even when the interface is in another language (for example «Send 73 after RR73», «Missed CQs…», «TX in the widest free gap», «Create support package…»). With the English interface you see them exactly as written in this manual.
 
 ## How to read the «What is new» chapters
 
@@ -321,7 +320,7 @@ See the **Making a QSO** and **Settings** chapters.
 
 ## Settings taken from MSHV
 
-Lines for the periods without decodes in meteor scatter, maximum number of JT65 decodes, a warning if you call a station already worked, daily copy of the log (last 14 days), folders for the copies and for the crash reports, export and import of the settings, warnings on ALC and power, «Send 73 after RR73». In 1.10.0, in other languages, many of these items still appear in English (see *Language and command names*). See the **Log and network services** and **Meteor scatter** chapters.
+Lines for the periods without decodes in meteor scatter, maximum number of JT65 decodes, a warning if you call a station already worked, daily copy of the log (last 14 days), folders for the copies and for the crash reports, export and import of the settings, warnings on ALC and power, «Send 73 after RR73». See the **Log and network services** and **Meteor scatter** chapters.
 
 ## Meteor scatter in 1.9.0
 
@@ -1190,7 +1189,7 @@ If you open the Settings in the last seconds of a receive period, the window app
 
 - **File › Import settings from WSJT-X / JTDX / MSHV…**: copies radio, audio and station data from a program you already use.
 - **File › Guided reconfiguration…**: repeats the steps of the first start (see «Installation and first start»).
-- **File › Export NBMODES settings to a file…** and **File › Import NBMODES settings from a file…**: save all NBMODES settings to a file and load them back, useful before an update or to move them to another PC. *In 1.10.0 these two items appear in English even with the Italian interface.*
+- **File › Export NBMODES settings to a file…** and **File › Import NBMODES settings from a file…**: save all NBMODES settings to a file and load them back, useful before an update or to move them to another PC.
 
 ## The tabs at a glance
 
@@ -3409,8 +3408,7 @@ log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, th
 
 ### Log copies and checks
 
-The **File › Log** menu also has a few items taken from MSHV. In the Italian interface of 1.10.0 these items **still
-appear in English**:
+The **File › Log** menu also has a few items taken from MSHV:
 
 | Item | Italian name | What it does |
 |---|---|---|
@@ -4027,7 +4025,6 @@ In 1.10.0 the normal view shrinks by itself down to about 600 px of control card
 
 ## Menu items in English
 
-In 1.10.0 some new items appear in English even when the interface is in Italian, because of a translation defect: for example «Create support package…», «Missed CQs…», «TX in the widest free gap», «Send 73 after RR73», «Open the crash reports folder». They work normally. If you use the English interface this does not concern you: the names in this manual are the ones you see on screen.
 
 ## The program closes or freezes
 
@@ -4410,8 +4407,7 @@ Answer** (the NBMODES Multi Answer code is IC8TEM's).
 
 **MSHV settings taken as ideas (study of 11/12):** ping thresholds per mode ("S Limit" for JTMS, ISCAT and JT6M, item
 220), a line for periods with no decodes (222), daily copy of the log and export of the settings (223), ALC and power
-warnings (224), optional "Send 73 after RR73" (225), "QSO already made" warning (229). Because of a translation fault,
-some of these menus still appear in English on screen in some languages.
+warnings (224), optional "Send 73 after RR73" (225), "QSO already made" warning (229).
 
 **Studied, not taken:**
 
@@ -4569,8 +4565,7 @@ it selects the slice's DAX RX and the DAX TX. By itself the program changes noth
 
 - **support package** (`widgets/NbmSupportBundle.*`): **Help › Create support package…** prepares a .zip file with the
   verbose log, the .ini file without passwords, keys and e-mail addresses, and information about the PC, to send to
-  IC8TEM when there is a problem. Before creating the zip it shows the list of what it contains. In some languages the
-  item may still appear in English ("Create support package…"), because of the same translation fault mentioned above;
+  IC8TEM when there is a problem. Before creating the zip it shows the list of what it contains;
 - **POTA spots** (`widgets/NbmPota.*`): in the **DX cluster** window the **"POTA"** button (off by default) adds the park
   activators, on a green background.
 
@@ -4675,8 +4670,6 @@ ideas** were taken and the code was written from scratch by IC8TEM (items 181-18
 - **View › Appearance › Waterfall and spectrum drawing › Hide fixed carriers (learned mask)**: drawing only, off by
   default.
 
-Here too, because of the same translation fault, some of these items may appear in English on screen in some
-languages.
 
 **Studied, not taken:** the ROBO/HUNT mode, which makes QSOs without an operator (FT8/FT4 rules).
 
