@@ -61,7 +61,11 @@ static inline double Median(std::vector<double> &v) // reorders v
 // ------------------------------------------------------------------ 1) impulse blanker
 // iq = interleaved complex samples (re,im), n = number of complex samples.
 // Returns the number of impulses blanked.
-static inline int BlankImpulses(double *iq,int n,double fs = 12000.0,double kthr = 5.0)
+// IC8TEM-Claude (12/12, voce 370, IC8TEM: «le altre 1 2 3 5 compila»): with limit = true the impulse is not
+// zeroed but limited (phase kept, as the limiter of SDR++): every sample of an event above 1.5 times the local
+// level is divided by its excess, so the constant envelope MSK phase survives and the splatter of the edges
+// disappears. The choice of the events (short, isolated, low level around) is the same as for the blanker.
+static inline int BlankImpulses(double *iq,int n,double fs = 12000.0,double kthr = 5.0,bool limit = false)
 {
     const int BL    = (int)(0.004*fs);   // 4 ms blocks
     const int GAP   = (int)(0.001*fs);   // closer than 1 ms = same event
@@ -129,6 +133,21 @@ static inline int BlankImpulses(double *iq,int n,double fs = 12000.0,double kthr
         if (side <= 0.0 || peak < kthr*side) continue;
 
         int a = s-GUARD, z = e+GUARD;
+        if (limit)
+        {
+            for (int idx = std::max(0,a); idx <= std::min(n-1,z); ++idx)
+            {
+                double lim = 1.5*ref[std::min(idx/BL,nb-1)];
+                if (env[idx] > lim && env[idx] > 0.0)
+                {
+                    double g = lim/env[idx];
+                    iq[2*idx] *= g;
+                    iq[2*idx+1] *= g;
+                }
+            }
+            ++nev;
+            continue;
+        }
         for (int k = 0; k < SLEW; ++k)       // slew down
         {
             int idx = a-SLEW+k;

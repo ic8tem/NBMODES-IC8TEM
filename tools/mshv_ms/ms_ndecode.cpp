@@ -50,6 +50,9 @@ int main (int argc, char ** argv)
   if (argc < 3) return 2;
   auto * d = new DecoderMs {""};
   d->setMode (atoi (argv[1]));
+  // IC8TEM-Claude (12/12, voce 370): NBM_MSKNB=0/1/2/3 (niente, azzera impulsi, LPC, limitatore con fase) e NBM_MSKZAP=1 nei WAV MSK144 (modo 0)
+  if (std::getenv ("NBM_MSKNB") || std::getenv ("NBM_MSKZAP"))
+    d->SetMskNoise (std::getenv ("NBM_MSKNB") ? atoi (std::getenv ("NBM_MSKNB")) : 0, std::getenv ("NBM_MSKZAP") != nullptr);
   if (std::getenv ("NBM_SDB"))
     d->SetDfSdb (atoi (std::getenv ("NBM_SDB")), std::getenv ("NBM_DFTOL") ? atoi (std::getenv ("NBM_DFTOL")) : 400);
   QString cur;
@@ -69,7 +72,7 @@ int main (int argc, char ** argv)
       int const n = b.size () / 2;
       auto const * s = reinterpret_cast<short const *> (b.constData ());
       std::vector<int> raw;
-      if (rate == 12000) raw = resample12kTo11025 (s, n);
+      if (rate == 12000 && atoi (argv[1]) != 0) raw = resample12kTo11025 (s, n);   // MSK144 (modo 0) resta a 12000 Hz
       else
         {
           raw.resize (n);

@@ -18,6 +18,7 @@ module ft8_engine_kernel
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
   use nbm_sfprobe, only: nbm_sfprobe_run,nbm_sfprobe_flag   ! IC8TEM-Claude (10/12, voce 117)
+  use nbm_blank, only: nbm_blank_opt   ! IC8TEM-Claude (12/12, voce 370): riparazione degli impulsi
   use nbm_srcstat, only: nbm_src_write   ! IC8TEM-Claude (6/12): benchmark dei decoder
   use ft8_mod1, only : mycall12_0,         &
        mycall12_00,hiscall12_0,nmsg,odd,even,prepare_ft8_hint_history,nlasttx,          &
@@ -535,7 +536,7 @@ contains
            call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
                 params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
                 logical(params%lft8apon),logical(params%lapcqonly),params%napwid,mycall,   &
-                hiscall,nbm_period_msgs,nbm_nknown,nbm_blk,nbm_found)
+                hiscall,nbm_period_msgs,nbm_nknown,0,0,nbm_blk,nbm_found)
            call timer('ft8nb2  ',1)
            if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
         endif
@@ -556,6 +557,21 @@ contains
                    logical(params%lapcqonly),params%napwid,mycall,hiscall,nbm_rate,nbm_found)
               call timer('ft8drift',1)
            endif
+        endif
+        ! IC8TEM-Claude (12/12, voce 370, IC8TEM: «la proposta 2 deve girare dopo i primi 4 motori di decodifica»):
+        ! passaggio di riparazione degli impulsi (linea retta al posto dell'azzeramento; l'LPC, NBM_BLANK_FILL=2, non ha
+        ! dato di piu' nelle prove; riferimento locale con tetto di
+        ! durata). Gira per ultimo, dopo il passaggio principale, MTD/a8, NB2 con azzeramento e recupero del drift,
+        ! e aggiunge solo i messaggi che nessuno di quelli ha trovato. Senza impulsi non costa niente.
+        if(nbm_nb.eq.1) then
+           if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
+           call timer('ft8nb2r ',0)
+           call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
+                params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
+                logical(params%lft8apon),logical(params%lapcqonly),params%napwid,mycall,   &
+                hiscall,nbm_period_msgs,nbm_nknown,nbm_blank_opt('NBM_BLANK_FILL',1),      &
+                nbm_blank_opt('NBM_BLANK_REF',1),nbm_blk,nbm_found)
+           call timer('ft8nb2r ',1)
         endif
      endif
 

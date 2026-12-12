@@ -75,9 +75,16 @@ module decoder_callbacks
      procedure :: timing_summary => ft8_timing_summary
   end type counting_ft8_decodervar
 
+  ! IC8TEM-Claude (12/12, voce 370): messaggi del primo passaggio; nel secondo passaggio (NB2 con e senza,
+  ! audio ripulito dagli impulsi) quelli gia' decodificati non si riemettono.
+  integer, parameter :: NBM_KNOWN_MAX = 100
+
   type, extends(ft4_decoder) :: counting_ft4_decoder
      type(decoder_callback_context) :: context
      integer :: decoded = 0
+     integer :: nknown = 0
+     logical :: only_new = .false.
+     character(len=37) :: known(NBM_KNOWN_MAX) = ' '
   end type counting_ft4_decoder
 
   type, extends(fst4_decoder) :: counting_fst4_decoder
@@ -89,6 +96,9 @@ module decoder_callbacks
   type, extends(q65_decoder) :: counting_q65_decoder
      type(decoder_callback_context) :: context
      integer :: decoded = 0
+     integer :: nknown = 0
+     logical :: only_new = .false.
+     character(len=37) :: known(NBM_KNOWN_MAX) = ' '
   end type counting_q65_decoder
 
 contains
@@ -755,6 +765,16 @@ contains
 
     select type (typed_this => this)
     type is (counting_ft4_decoder)
+       ! IC8TEM-Claude (12/12, voce 370): secondo passaggio su audio ripulito: solo messaggi nuovi
+       if(typed_this%only_new) then
+          do i=1,typed_this%nknown
+             if(typed_this%known(i).eq.decoded) return
+          enddo
+       endif
+       if(typed_this%nknown.lt.NBM_KNOWN_MAX) then
+          typed_this%nknown=typed_this%nknown+1
+          typed_this%known(typed_this%nknown)=decoded
+       endif
        context=typed_this%context
        context_nutc = typed_this%context%nutc
        context_ios13 = typed_this%context%ios13
@@ -940,6 +960,18 @@ contains
 
     select type (typed_this => this)
     type is (counting_q65_decoder)
+       ! IC8TEM-Claude (12/12, voce 370): secondo passaggio su audio ripulito: solo messaggi nuovi
+       if(idec.ge.0.and.len_trim(decoded).gt.0) then
+          if(typed_this%only_new) then
+             do i=1,typed_this%nknown
+                if(typed_this%known(i).eq.decoded) return
+             enddo
+          endif
+          if(typed_this%nknown.lt.NBM_KNOWN_MAX) then
+             typed_this%nknown=typed_this%nknown+1
+             typed_this%known(typed_this%nknown)=decoded
+          endif
+       endif
        context_ios13 = typed_this%context%ios13
        context=typed_this%context
     class default

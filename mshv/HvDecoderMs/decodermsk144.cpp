@@ -345,8 +345,8 @@ void DecoderMs::analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,
 
     f2a.four2a_c2c(c,nfft,1,1);                //!Inverse c2c FFT
 
-    if (fclean && s_msk_nb_mode==1 && npts > 0)//IC8TEM: impulse blanker
-        s_msk_nb_events += HvMskNoise::BlankImpulses((double*)c,npts,DEC_SAMPLE_RATE);
+    if (fclean && (s_msk_nb_mode==1 || s_msk_nb_mode==3) && npts > 0)//IC8TEM: impulse blanker (3 = limiter that keeps the phase, experimental)
+        s_msk_nb_events += HvMskNoise::BlankImpulses((double*)c,npts,DEC_SAMPLE_RATE,5.0,s_msk_nb_mode==3);
 }
 void DecoderMs::SetMskNoise(int nb,bool zap)//IC8TEM
 {
