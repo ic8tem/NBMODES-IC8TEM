@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (9/12, voce 14; 10/12, voce 104): la fascia in alto della vista compatta si adatta alla larghezza.
 // Se la riga non ci sta, a scalini e sempre nello stesso ordine:
-//   1. spazi stretti fra i comandi;
+//   1. spazi stretti fra i comandi e via la tendina dei profili (se c'e': e' il primo pezzo che cede);
 //   2. scritta corta del pulsante Locatori e DXCC (la scritta intera resta nel suggerimento);
 //   3. via «nessuna radio» / «● CAT <porta>» (lo stato del CAT resta nel riquadro Stato e nel suggerimento);
 //   4. via il livello audio (barretta e dB; il riquadro rosso «nessun audio» resta);
@@ -54,6 +54,7 @@ namespace nbm
       bool hideGrid {false};
       bool smallDigits {false};
       bool hideWp {false};
+      bool hideExtra {false};   // sottoprofili (12/12): la tendina del profilo, primo pezzo che cede
       int need {0};          // larghezza della riga con questa scelta
     };
 
@@ -68,6 +69,7 @@ namespace nbm
       int grid {0};          // pulsante Locatori e DXCC con la scritta corta
       int digitsSave {0};    // pixel risparmiati dalle cifre piccole
       int wp {0};            // pulsante W&P
+      int extra {0};         // tendina dei profili (0 = non c'e')
     };
 
     // la scelta di uno scalino preciso
@@ -82,6 +84,7 @@ namespace nbm
           p.hideGrid = step >= 5 && w.grid > 0;
           p.smallDigits = step >= 6 && w.digitsSave > 0;
           p.hideWp = step >= 7 && w.wp > 0;
+          p.hideExtra = step >= 1 && w.extra > 0;
           int need = w.full - w.gaps * (wide - p.spacing) - (p.shortText ? w.textSave : 0);
           if (p.hideCat) need -= w.cat + p.spacing;
           if (p.hideLevel)
@@ -89,6 +92,7 @@ namespace nbm
           if (p.hideGrid) need -= w.grid + p.spacing;
           if (p.smallDigits) need -= w.digitsSave;
           if (p.hideWp) need -= w.wp + p.spacing;
+          if (p.hideExtra) need -= w.extra + p.spacing;
           p.need = need;
           return p;
     }
@@ -159,6 +163,9 @@ namespace nbm
         return false;
       }
 
+      // sottoprofili: la tendina dei profili entra nel conto come primo pezzo che cede
+      void setExtra (QWidget * x) {extra_ = x; fit ();}
+
       Plan const& last () const {return last_;}
       Widths const& widths () const {return widths_;}
       bool small () const {return small_;}
@@ -193,6 +200,7 @@ namespace nbm
           if (here (l) && l->isHidden ()) {w.full += itemWidth (l) + sp; ++nonEmpty;}
         addBack (grid_);
         addBack (wp_);
+        addBack (extra_);
         w.gaps = std::max (0, nonEmpty - 1);
         int const wide = wide_, narrow = narrow_;
         w.full += w.gaps * (wide - sp);
@@ -221,6 +229,7 @@ namespace nbm
               if (here (l)) w.level << itemWidth (l);
             if (shownOrOurs (grid_)) w.grid = itemWidth (grid_) - (grid_->text () == short_ ? 0 : fullText - shortText);
             if (shownOrOurs (wp_)) w.wp = itemWidth (wp_);
+            if (shownOrOurs (extra_)) w.extra = itemWidth (extra_);
             if (!setSmall_) w.digitsSave = 0;
           }
         else
@@ -258,6 +267,7 @@ namespace nbm
           };
         yieldTo (cat_, p.hideCat, true);
         for (auto const& l : level_) yieldTo (l, p.hideLevel, false);
+        yieldTo (extra_, p.hideExtra, true);
         yieldTo (grid_, p.hideGrid, true);
         if (wp_ && !wpProp_.isEmpty () && wp_->property (wpProp_.constData ()).toBool () != p.hideWp)
           wp_->setProperty (wpProp_.constData (), p.hideWp);
@@ -287,7 +297,7 @@ namespace nbm
       QPointer<QHBoxLayout> layout_;
       QPointer<QAbstractButton> grid_;
       QString full_, short_;
-      QPointer<QWidget> cat_, wp_;
+      QPointer<QWidget> cat_, wp_, extra_;
       QByteArray wpProp_;
       QList<QPointer<QWidget>> level_;
       QList<QPointer<QLabel>> digits_;

@@ -4800,6 +4800,35 @@ void MainWindow::showQSYMessage(QString message)
 
 // IC8TEM-Claude (12/12, sottoprofili per nominativo): stesse conseguenze del nominativo o del locatore cambiati nelle
 // Impostazioni (vedi sotto), ma senza aprire la finestra e senza ricreare la MainWindow: le decodifiche restano
+// IC8TEM-Claude (12/12, sottoprofili): se il nominativo e' cambiato (da un cambio di profilo o dalle Impostazioni) le guardie dei
+// doppioni (log automatico e Multi Answer) si scambiano con quelle di quel nominativo, e la Multi Answer riparte da zero:
+// coda e slot erano chi chiamava il nominativo vecchio. Un cambio di solo locatore non tocca niente
+void MainWindow::nbmProfSwapGuards ()
+{
+  auto const mine = m_config.my_callsign ().trimmed ().toUpper ();
+  if (mine == m_nbmProfGuardCall) return;
+  m_nbmProfGuards[m_nbmProfGuardCall] = {m_nbmLogGuard, m_nbmMaLogged};
+  auto const g = m_nbmProfGuards.take (mine);
+  m_nbmLogGuard = g.first;
+  m_nbmMaLogged = g.second;
+  m_nbmProfGuardCall = mine;
+  // stato della Multi Answer come in nbmMaSet: a fine QSO nbmMaComplete riaccende la TX da sola e risponderebbe col
+  // nominativo nuovo a chi aveva chiamato il vecchio
+  m_nbmMaQueue.clear ();
+  m_nbmMaTarget.clear ();
+  m_nbmMaTries = 0;
+  m_nbmMaTxTo.clear ();
+  m_nbmMaLeft.clear ();
+  m_nbmMaIgnored.clear ();
+  m_nbmMaPrevDriving = false;
+  m_nbmMaSlots.clear ();
+  m_nbmMaTxMsgs.clear ();
+  m_nbmMaToMe.clear ();
+  m_nbmMaSlotRx.clear ();
+  m_nbmMaCqAfterQso = false;
+  nbmMaRefresh ();
+}
+
 void MainWindow::nbmProfApplyStation ()
 {
   m_baseCall = Radio::base_callsign (m_config.my_callsign ());
@@ -4813,16 +4842,7 @@ void MainWindow::nbmProfApplyStation ()
   // gli spot in coda partono col nominativo di prima; la guardia dei doppioni e' per nominativo DX, e un secondo QSO con la
   // stessa stazione col nominativo nuovo deve andare nel log
   if (m_config.spot_to_psk_reporter ()) m_psk_Reporter.sendReport ();
-  // guardia dei doppioni (log automatico e Multi Answer): una per nominativo mio, cosi' IC8TEM e IC8TEM/P non si
-  // coprono a vicenda e un cambio di solo locatore non cancella niente
-  if (auto const mine = m_config.my_callsign ().trimmed ().toUpper (); mine != m_nbmProfGuardCall)
-    {
-      m_nbmProfGuards[m_nbmProfGuardCall] = {m_nbmLogGuard, m_nbmMaLogged};
-      auto const g = m_nbmProfGuards.take (mine);
-      m_nbmLogGuard = g.first;
-      m_nbmMaLogged = g.second;
-      m_nbmProfGuardCall = mine;
-    }
+  nbmProfSwapGuards ();
   pskSetLocal (nominalRxBand ());
   if (m_nbmPsk) m_nbmPsk->setMyCall (m_config.my_callsign ());   // PSKReporter «chi mi sente»
   // i messaggi Tx col nominativo e il locatore nuovi, anche il CQ (Tx6) a DX vuoto (e quello di FSK441)

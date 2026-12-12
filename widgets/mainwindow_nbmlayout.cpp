@@ -707,6 +707,7 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewCompactAct;
   QPointer<QAction> viewMshvAct;
   QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
+  bool mshvSplitRight {false};             // voce 323: ... e la disposizione di allora (banda a tutta altezza = true)
   // IC8TEM-Claude (9/12, voce 95): vista MSHV nei modi MS, comandi a destra di Tx1-Tx6 (NbmMshvMsCard.hpp)
   nbm::MshvMsCard msCard;
   int msSideNeed {0};                      // larghezza minima della scheda con i comandi a destra (0 = da misurare)
@@ -723,9 +724,12 @@ struct MainWindow::NbmMockup
   QGridLayout * modeForm {nullptr};
   // La compattazione 4 vale solo nella vista normale: nella compatta, nella MSHV e nella JTDX la scheda ha le sue regole
   // (voce 60, 95, 98) e in WSPR non ci sono Tx1-Tx6. Altrove nbmSetCardCompact la riporta alla 3.
+  // IC8TEM-Claude (12/12, voce 323, IC8TEM: «una del genere con lo spettro di mshv sopra non ce la fai a produrla?»): anche
+  // nella MSHV (senza i comandi a destra di Tx1-Tx6), cosi' sotto lo spettro entra la banda a tutta altezza con la scheda
+  // stretta accanto, come nella vista normale a 1024x768. Dalla 3 in giu' la MSHV resta quella disegnata da IC8TEM
   bool cardNarrowOk () const
   {
-    return !compactView && !jtdxView && !mshvView && !g19 && !wspr && !msCard.side
+    return !compactView && !jtdxView && !g19 && !wspr && !msCard.side
         && upperV && infoRowW && infoRowLayout && cmdRow2 && cmdRow2b;
   }
   // IC8TEM-Claude (10/12, voce 111, IC8TEM: «puoi spostare qualcosa dove ho messo il riquadro rosso?»): nella vista
@@ -7684,7 +7688,8 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   // disposizione si e' assestata: nbmFitMainArrangementSoon gira al giro successivo del ciclo degli eventi)
   if (changed)
     {
-      if (on) mk.mshvSplit = ui->decodes_splitter->sizes ();
+      if (on) {mk.mshvSplit = ui->decodes_splitter->sizes (); mk.mshvSplitRight = mk.qsoRight;}
+      mk.narrowPushW = -1;   // voce 323: la larghezza della banda si ricalcola anche se la finestra non cambia
       // voce 149 (revisione): con la vista compatta accesa le misure restano della vista (non si salvano)
       ui->decodes_splitter->setProperty ("nbmMshv", on || mk.g19);
       QTimer::singleShot (300, this, [this, on] {
@@ -7701,7 +7706,8 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           if (!on) sp->setProperty ("nbmMshvAuto", false);   // IZ7NLJ (12/12): fuori dalla MSHV il divisore e' dell'operatore
           if (on)
             {
-              if (m.qsoRight) return;   // classica non entra: resta la disposizione che entra
+              // voce 323 (revisione): con la banda a tutta altezza all'entrata il 45/55 non si mette subito, ma il controllo resta
+              // acceso e vale quando la finestra torna alta e torna la classica
               int const tot = std::max (sp->width () - sp->handleWidth (), 2);
               // IC8TEM-Claude (11/12, IZ7NLJ, schermata 1.9.0 MSK144 a 1280 px): a meta' l'Attivita' di banda tagliava il
               // paese («Netherlands (…») e Messaggi Tx restava quasi sempre vuoto: 65% alle decodifiche, 35% a Messaggi Tx
@@ -7709,7 +7715,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
               // 12/12, IC8TEM ha ridisegnato la schermata con una freccia che porta il divisore a meta' circa (x=560 su
               // 1240): 45% all'Attivita' di banda, 55% a Messaggi Tx
               int const band = tot * 45 / 100;
-              sp->setSizes ({band, tot - band});
+              if (!m.qsoRight) sp->setSizes ({band, tot - band});
               // e la proporzione resta quando la finestra cambia misura, finche' l'operatore non sposta lui il divisore:
               // il divisore si metteva con la finestra non ancora alla sua misura e poi tutto il calo andava a Messaggi Tx
               // (foto a 1256 px: 1063/169 px)
@@ -7732,8 +7738,10 @@ void MainWindow::nbmApplyMshvLayout (bool on)
             }
           else if (m.mshvSplit.size () == 2 && m.mshvSplit[0] > 0 && m.mshvSplit[1] > 0)
             {
-              if (m.qsoRight) m.sizesLeft = m.mshvSplit;   // valgono quando si torna alla classica
-              else sp->setSizes (m.mshvSplit);
+              // voce 323 (revisione): nella MSHV ora c'e' anche la banda a tutta altezza; le misure valgono per la disposizione
+              // che c'era all'entrata (prima finivano sempre nella classica)
+              if (m.qsoRight == m.mshvSplitRight) sp->setSizes (m.mshvSplit);
+              else (m.mshvSplitRight ? m.sizesRight : m.sizesLeft) = m.mshvSplit;
               m.mshvSplit.clear ();
             }
         });
@@ -8529,11 +8537,29 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
   nbmSyncViewActions ();
 }
 
-bool MainWindow::nbmProfSmallView () const
+int MainWindow::nbmProfView () const
 {
-  // vista compatta, JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): li' la riga delle linguette non ci sta
-  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView || m_nbmMock->mshvView
-                       || (m_settings->value ("NBM/Layout/Side", false).toBool () && !m_nbmMock->mshvView));
+  if (!m_nbmMock) return 0;
+  if (m_nbmMock->compactView || m_nbmMock->mshvView) return 1;
+  // JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): la barra dei menu c'e', la riga delle linguette non ci sta
+  if (m_nbmMock->jtdxView || m_settings->value ("NBM/Layout/Side", false).toBool ()) return 2;
+  return 0;
+}
+
+// sottoprofili: la tendina non aggiunge righe (a 1024x768 la finestra JTDX cresceva da 768 a 794 px). Va nella fascia
+// compatta accanto a DXCC… (compatta e MSHV) e nella barra dei menu a sinistra di «Apri spettro» (JTDX, colonna)
+void MainWindow::nbmProfPlaceCombos ()
+{
+  if (m_nbmMock && m_nbmMock->compactBar && m_nbmMock->compactGrid && m_nbmProfCombo)
+    if (auto * l = qobject_cast<QBoxLayout *> (m_nbmMock->compactBar->layout ()))
+    {
+      l->insertWidget (l->indexOf (m_nbmMock->compactGrid) + 1, m_nbmProfCombo);
+      if (m_nbmMock->compactBarFit) m_nbmMock->compactBarFit->setExtra (m_nbmProfCombo);   // primo pezzo che cede
+    }
+  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
+    if (m_nbmProfCombo2)
+      if (auto * l = qobject_cast<QBoxLayout *> (bars->headerRight ()->layout ()))
+        l->insertWidget (0, m_nbmProfCombo2);
 }
 
 void MainWindow::nbmApplyCompact (bool on)
@@ -10042,14 +10068,25 @@ void MainWindow::nbmFitMainArrangement ()
   // quando e' bassa la FINESTRA, non solo lo schermo: circa 50 px in piu' per decodifiche e scheda
   bool const lowScreen = screen () && screen ()->availableGeometry ().height () < 800;
   bool const compactBars = lowScreen || height () < 820 || msEligible;   // voce 95: nella MSHV nei modi MS niente collegamenti «Vista ›»
+  // IC8TEM-Claude (12/12, voce 323, IC8TEM: «una del genere con lo spettro di mshv sopra non ce la fai a produrla?», con la
+  // schermata della vista normale a 1024x768: banda a tutta altezza a sinistra, scheda a destra): la MSHV era sempre la
+  // classica (voce 67) e a 1024x768 sotto lo spettro restavano 5 righe di Attivita' di banda. Con la finestra bassa (sotto
+  // 820 px o schermo basso, come le fasce compatte) la MSHV sceglie da sola, con la banda a tutta altezza prima (lowAuto);
+  // con la finestra alta resta la classica disegnata da IC8TEM
+  if (mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.g19)
+    {
+      QString const want = nbm::card::lowWindowBandFirst (true, true, lowScreen, height ()) ? QStringLiteral ("auto") : QStringLiteral ("classic");
+      if (mk.arrangement != want) mk.arrangement = want;
+    }
   // IC8TEM-Claude (12/12, voce 322, IC8TEM: «per le finestre devi simulare di leggere anche 30-40 decodifiche con carattere
   // courier-new 10 e schermo 1366x768 o 1024x768»; alla domanda su cosa sacrificare: «Banda a tutta altezza»): con la
   // finestra bassa la classica lasciava ad Attivita' di banda 4-5 righe tagliate a destra (la scheda prende ~450 dei 544
   // px). In Automatica, nella vista normale, la banda a tutta altezza viene prima della classica anche quando alla scheda
   // manca altezza (la parte alta scorre, i pulsanti grandi restano visibili), purche' entri in larghezza; se non entra
   // nemmeno cosi' resta la classica. A 1366x768 con la colonna Stato a parte si leggono ~30 righe.
+  // voce 323: anche nella MSHV (spettro sopra, sotto banda a tutta altezza e scheda), senza i comandi a destra di Tx1-Tx6
   bool const lowAuto = nbm::card::lowWindowBandFirst (mk.arrangement == QLatin1String ("auto"),
-      !mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.wspr && !mk.g19, lowScreen, height ());
+      !mk.compactView && !mk.jtdxView && !mk.wspr && !mk.g19, lowScreen, height ());   // (i comandi a destra si spengono qui sotto)
   if (mk.bars && mk.bars->property ("nbmCompact").toBool () != compactBars) mk.bars->setCompact (compactBars);
   // ... e margini/spaziature del corpo piu' stretti (circa 20 px)
   // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
@@ -10224,7 +10261,9 @@ void MainWindow::nbmFitMainArrangement ()
   // per entrarci); la forma fa parte della chiave delle misure
   if (keyBase != mk.msSideBase) {mk.msSideBase = keyBase; mk.msSideNeed = 0;}
   {
-    bool const side = nbm::mshvMsWantSide (msEligible, mk.msCard.side, W, mk.msSideNeed);
+    // voce 323: con la finestra bassa in Automatica i comandi restano sotto Tx1-Tx6: prima la banda a tutta altezza
+    bool const lowWinAuto = nbm::card::lowWindowBandFirst (mk.arrangement == QLatin1String ("auto"), true, lowScreen, height ());
+    bool const side = nbm::mshvMsWantSide (msEligible && !lowWinAuto, mk.msCard.side, W, mk.msSideNeed);
     if (side != mk.msCard.side) nbmMshvMsSide (side);
     // l'allineamento in colonna (updateMainWindowControlSizes) puo' essere tornato dopo un cambio di carattere
     if (mk.msCard.side)
@@ -10257,6 +10296,15 @@ void MainWindow::nbmFitMainArrangement ()
   if (key != mk.fitKey && !staleNow) mk.remeasureReal = -1;
   if (key != mk.fitKey)
     {
+      // IC8TEM-Claude (12/12, voce 323, foto MSHV FT8 in inglese a 1366x768): le frecce Rx<->Tx hanno nel .ui un minimo di
+      // 15 px contro i 21 del simbolo (e il pulsante della pausa TX dell'sBitx ne ha meno del testo): la misura della scheda
+      // restava sotto il vero e, con la banda a tutta altezza accanto, le frecce si schiacciavano. Minimo = larghezza del testo
+      for (auto * b : {ui->pbR2T, ui->pbT2R, m_nbmTxGapBtn})
+        if (b)
+          {
+            int const w = std::min (b->sizeHint ().width (), b->maximumWidth ());
+            if (b->minimumWidth () < w) b->setMinimumWidth (w);
+          }
       // misura una volta per modo/pagina/carattere ogni combinazione della scheda: larghezza minima e
       // altezza preferita (tutto visibile), piu' i minimi delle righe per il registro
       mk.fitKey = key;
@@ -10398,7 +10446,9 @@ void MainWindow::nbmFitMainArrangement ()
     int const m = mk.compact == 4 ? 24 : 0;
     bool wideFits = false;
     for (auto const& a : all)
-      if (a.c < 4 && famOk (a.t) && (a.r == 0 || rOk) && needW (a.t, a.c, a.h, a.r) + m <= W) wideFits = true;
+      if (a.c < 4 && famOk (a.t) && (a.r == 0 || (rOk && !lowAuto)) && needW (a.t, a.c, a.h, a.r) + m <= W) wideFits = true;
+    // voce 323 (foto MSHV FT8 a 1024x768): con la finestra bassa conta solo la banda a righe intere; prima entrava la banda
+    // stretta con la compattazione 3, la 4 spariva e vinceva quella (righe tagliate e «Ignora» fuori vista)
     if (wideFits) all.erase (std::remove_if (all.begin (), all.end (), [] (Cand const& a) {return a.c == 4;}), all.end ());
   }
   auto nW = [&] (int i) {return needW (all[i].t, all[i].c, all[i].h, all[i].r);};
@@ -10771,6 +10821,31 @@ void MainWindow::nbmFitMainArrangement ()
             }
         }
     }
+  // IC8TEM-Claude (12/12, voce 323, foto MSHV a 1024x768 e 1366x768): nella MSHV con la banda a tutta altezza il pannello
+  // restava a 361 px anche con 70-300 px liberi a destra della scheda, e i messaggi finivano con «…». Tutta la larghezza che
+  // la colonna destra (Messaggi Tx e scheda) non usa va ad Attivita' di banda; solo quando cambiano disposizione o
+  // larghezza, cosi' fra un cambio e l'altro il divisore resta dove lo mette l'operatore
+  if (right && !narrow && mk.mshvView && !mk.g19 && !mk.compactView && !mk.jtdxView && (changed || W != mk.narrowPushW) && sp->count () == 2)
+    {
+      mk.narrowPushW = W;
+      auto s = sp->sizes ();
+      QWidget * const rc = sp->widget (1);
+      if (s.size () == 2 && rc)
+        {
+          int const tot = s[0] + s[1];
+          // il minimo della colonna non comprende tutta la scheda (riquadro che scorre): conta la misura della forma in uso
+          int const card = mk.compact >= 0 && mk.compact < 5 && mk.tall >= 0 && mk.tall < 3 ? mk.needW[mk.compact][mk.tall] : 0;
+          int const rightMin = std::max ({rc->minimumSizeHint ().width (), rc->minimumWidth (), card, rhMin}) + 40;   // i pulsanti col minimo sotto il testo (Ignora, frecce, foto FT8 a 1366: 26 px) prendono il margine
+          int const target = std::max (bandMin, tot - rightMin);
+          // in tutte e due le direzioni (revisione: rimpicciolendo la finestra la scheda finiva sotto la sua misura)
+          if (std::abs (s[0] - target) > 4 && target < tot)
+            {
+              s[1] = tot - target;
+              s[0] = target;
+              sp->setSizes (s);
+            }
+        }
+    }
   // IC8TEM-Claude (4/12, layout 1.3.13): una riga anche quando la scelta non cambia ma la misura si'
   // (finestra ridimensionata o massimizzata), al massimo una ogni 3 s. Quando non entra nulla nemmeno in
   // larghezza la riga aspetta 3 s: all'avvio la colonna e' larga ~460 px per un attimo, prima che la
@@ -11075,7 +11150,7 @@ void MainWindow::nbmSetCardCompact (int level)
       fit (b, b->text (), small ? 8 : 10, narrow ? 12 : small ? 18 : 20);   // come alla costruzione
     fit (ui->tuneButton, tr ("Tune"), 10, narrow ? 12 : 20);
     fit (ui->stopButton, ui->stopButton->text (), 10, narrow ? 12 : 20);
-    mk.bigRow->setSpacing (narrow ? 6 : 8);
+    mk.bigRow->setSpacing (mk.mshvView ? 2 : narrow ? 6 : 8);   // voce 323: nella MSHV 2 px (nbmMshvTighten)
   }
   // riga info + Tx1-Tx6 sempre visibile, tranne in WSPR (niente QSO)
   bool const rowShown = !mk.wspr;

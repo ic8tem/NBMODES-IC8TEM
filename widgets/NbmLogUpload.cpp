@@ -313,7 +313,13 @@ namespace nbm
           Q_EMIT result (name, false, tr ("no answer (%1), the queue retries by itself").arg (oneLine (body)));
         break;
       case Outcome::CredentialsRefused:
-        stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
+        // al 403 ci si ferma, mai un nuovo tentativo da solo. Se il record in testa e' di un altro nominativo (un /P senza
+        // log suo in Club Log) lo si dice, cosi' l'operatore capisce e decide lui
+        if (s == Service::ClubLog && !q.isEmpty ())
+          stop (s, true, sentPrint, tr ("Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)")
+                .arg (callOf (q.first ())).arg (http).arg (oneLine (body)));
+        else
+          stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
         break;
       case Outcome::Stop:
         if (l.state.stopped)

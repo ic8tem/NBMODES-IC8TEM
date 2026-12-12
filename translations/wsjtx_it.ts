@@ -29607,6 +29607,11 @@ Il PTT passa dal CAT.</translation>
         <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
         <translation>%1 QSO rifiutati di fila, controlla nominativo e impostazioni (ultima risposta: %2)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log ha rifiutato i QSO di %1: controlla che il nominativo sia nel tuo account o le credenziali (HTTP %2: %3)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
