@@ -5841,6 +5841,10 @@ void MainWindow::statusChanged()
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
 {
+  // IC8TEM-Claude (13/12, voce 381): display MS del secondo canale chiuso o nascosto: si salva la posizione (prima
+  // NBM/PingDisplay2Geometry era letta all'apertura ma mai scritta)
+  if (event->type () == QEvent::Hide && m_nbmPing2 && object == m_nbmPing2.data ())
+    m_settings->setValue ("NBM/PingDisplay2Geometry", m_nbmPing2->saveGeometry ());
   // IC8TEM-Claude (11/12, voce 13): finestra a banda larga chiusa con l'audio di ricezione dal TCI: senza canali
   // larghi (ne' secondo canale) l'I/Q si chiude, prima restava aperto e canalizzato per niente (CPU dei PC vecchi).
   // Solo con l'audio TCI: con la scheda audio la nuova configurazione riavvierebbe anche la ricezione principale.

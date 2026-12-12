@@ -11,6 +11,7 @@
 #include "Audio/NbmTciIq.hpp"
 
 #include "Logger.hpp"
+#include <QCoreApplication>
 #include <algorithm>
 
 namespace nbm
@@ -25,6 +26,8 @@ namespace nbm
       QString label () const override {return QString {"TCI I/Q %1 RX%2"}.arg (host_).arg (client_.receiver () + 1);}
       double sampleRate () const override {return client_.rate ();}
       double centerHz () const override {return client_.center () > 0 ? client_.center () : center_;}
+      // IC8TEM-Claude (13/12, voce 381): centro vero solo dopo il dds del server (prima quello della finestra)
+      bool centerKnown () const override {return client_.center () > 0;}
 
       bool open (QVariantMap const& config, QString * error) override
       {
@@ -32,7 +35,8 @@ namespace nbm
                                          config.value ("tciControlRx", 0).toInt ());
         if (!pick.main.ok)
           {
-            if (error) *error = "indirizzo TCI non valido (es. localhost:40001 o localhost:40001#2)";
+            // IC8TEM-Claude (13/12, voce 381): nel riquadro rosso in inglese con la traduzione (prima solo italiano)
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "invalid TCI address (e.g. localhost:40001 or localhost:40001#2)");
             return false;
           }
         int const r = config.value ("rate", 192000).toInt ();

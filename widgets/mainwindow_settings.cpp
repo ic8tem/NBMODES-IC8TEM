@@ -10,6 +10,7 @@
 #include "widgets/activeStations.h"
 #include "widgets/FoxLogWindow.hpp"
 #include "widgets/CabrilloLogWindow.hpp"
+#include "widgets/NbmPingDisplay.hpp"   // IC8TEM-Claude (13/12, voce 381): posizione del display MS del secondo canale
 #include "widgets/QSYMessageCreator.h"
 #include "widgets/qsymonitor.h"
 #include "validators/CallsignValidator.hpp"
@@ -45,6 +46,8 @@ namespace {
 void MainWindow::writeSettings()
 {
   nbmCarrierMaskSave (true);   // IC8TEM-Claude (10/12, voce 185): la maschera imparata resta fra un avvio e l'altro
+  // IC8TEM-Claude (13/12, voce 381): posizione del display MS del secondo canale anche se resta aperto all'uscita
+  if (m_nbmPing2 && m_nbmPing2->isVisible ()) m_settings->setValue ("NBM/PingDisplay2Geometry", m_nbmPing2->saveGeometry ());
   m_settings->beginGroup("MainWindow");
   if (ui->actionSWL_Mode->isChecked ())
     {

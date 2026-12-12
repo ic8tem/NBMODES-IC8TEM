@@ -1488,6 +1488,13 @@ target_link_libraries (test_nbm_dual_listen Qt5::Test)
 add_test (NAME test_nbm_dual_listen COMMAND test_nbm_dual_listen)
 set_tests_properties (test_nbm_dual_listen PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (13/12, voce 381): riga «SDR» del riquadro Stato, spia del flusso I/Q (solo intestazioni)
+add_executable (test_nbm_sdr_status test_nbm_sdr_status.cpp)
+target_include_directories (test_nbm_sdr_status PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sdr_status Qt5::Test)
+add_test (NAME test_nbm_sdr_status COMMAND test_nbm_sdr_status)
+set_tests_properties (test_nbm_sdr_status PROPERTIES TIMEOUT 30)
+
 # sottoprofili per nominativo (12/12): regole dei sottoprofili per nominativo (widgets/NbmSubProfiles.hpp)
 add_executable (test_nbm_subprofiles test_nbm_subprofiles.cpp)
 target_include_directories (test_nbm_subprofiles PRIVATE ${CMAKE_SOURCE_DIR})
