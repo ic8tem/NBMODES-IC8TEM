@@ -20551,6 +20551,36 @@ Avvio?</translation>
         <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
         <translation>Centro dei 96 kHz mandati a QMAP/MAP65 (per esempio 144.125, o 1296.065 con un transverter)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profiles</source>
+        <translation>Profili</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Current profile</source>
+        <translation>Profilo in uso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Switch to this profile: its last decodes come back and the others are kept</source>
+        <translation>Passa a questo profilo: tornano le sue ultime decodifiche, quelle degli altri restano</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile: Profiles menu, Clone…</source>
+        <translation>Nuovo profilo: menu Profili, Clona…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Ferma la trasmissione prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and settings); the last decodes of each profile are kept</source>
+        <translation>Profilo (nominativo e impostazioni); le ultime decodifiche di ogni profilo restano</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
