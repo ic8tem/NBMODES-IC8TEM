@@ -9323,10 +9323,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
                 ig.ignoreToday = ui->actionIgnoreToday->isChecked ();
                 if (ig.ignoreToday && !deCall.isEmpty ())
                   {
+                    // IC8TEM-Claude (12/12, voce 390 C3, IC8TEM: «C1 C2 C3 C4 D1 D3»): qui era rimasta la regex nuova
+                    // su tutto wsjtx.log per ogni riga CQ o diretta a me; stessa risposta dall'indice della voce 180
                     auto const workedOn = [&] (QDate const& date) {
-                      return txLog.contains (QRegularExpression {date.toString ("yyyy-MM-dd")
-                                                                  + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9],"
-                                                                  + QRegularExpression::escape (deCall) + ","});
+                      return nbm::txLogWorkedOn (txLog, date.toString ("yyyy-MM-dd"), deCall);
                     };
                     auto const today = QDateTime::currentDateTimeUtc ().date ();
                     ig.workedToday = workedOn (today) || (m_config.twoDays () && workedOn (today.addDays (-1)));
@@ -14482,6 +14482,7 @@ void MainWindow::on_actionErase_ALL_TXT_triggered()          //Erase ALL.TXT
     QString name {"ALL.TXT"};
     if (ui->actionSplit_ALL_TXT_yearly->isChecked ()) name = now.toString ("yyyy") + "-ALL.TXT";
     if (ui->actionSplit_ALL_TXT_monthly->isChecked ()) name = now.toString ("yyyy-MM") + "-ALL.TXT";
+    m_allTxtFile.close ();   // IC8TEM-Claude (12/12, voce 390 C1): ALL.TXT puo' essere ancora aperto da write_all
     QFile f {m_config.writeable_data_dir ().absoluteFilePath (name)};
     f.remove();
     m_RxLog=1;
@@ -18437,8 +18438,32 @@ void MainWindow::write_all(QString txRx, QString message,
     line=message;
   }
 
-  QFile f{m_config.writeable_data_dir().absoluteFilePath(file_name)};
-  if (f.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Append)) {
+  // IC8TEM-Claude (12/12, voce 390 C1, IC8TEM: «C1 C2 C3 C4 D1 D3»): prima ALL.TXT si apriva e chiudeva a ogni
+  // riga (20-80 volte a periodo nel thread della GUI; su Win7 con l'antivirus ogni chiusura costa 0,3-2 ms). Ora il
+  // file resta aperto per la raffica di righe di una passata del decoder e si chiude 1 s dopo la prima riga
+  // (m_allTxtClose), cosi' resta libero quasi sempre (cancellazione, programmi esterni). Si riapre se cambia il nome
+  // (divisione per anno/mese, ALL_WSPR, all_echo, cartella dei dati). Flush a ogni riga: chi legge vede sempre righe
+  // intere. Revisione: prima di scrivere si va alla fine vera del file, perche' su Windows l'Append di QFile e' solo
+  // un seek all'apertura e un altro scrittore (wsprd su ALL_WSPR.TXT) avrebbe visto le sue righe sovrascritte.
+  auto const allPath = m_config.writeable_data_dir().absoluteFilePath(file_name);
+  if (m_allTxtFile.isOpen () && m_allTxtFile.fileName () != allPath) m_allTxtFile.close ();
+  if (!m_allTxtFile.isOpen ())
+    {
+      m_allTxtFile.setFileName (allPath);
+      if (m_allTxtFile.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Append))
+        {
+          if (!m_allTxtClose)
+            {
+              m_allTxtClose = new QTimer {this};
+              m_allTxtClose->setSingleShot (true);
+              connect (m_allTxtClose, &QTimer::timeout, this, [this] {m_allTxtFile.close ();});
+            }
+          m_allTxtClose->start (1000);
+        }
+    }
+  auto& f = m_allTxtFile;
+  if (f.isOpen ()) {
+    f.seek (f.size ());
     QTextStream out(&f);
     out << line.trimmed()
 #if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
@@ -18447,7 +18472,8 @@ void MainWindow::write_all(QString txRx, QString message,
         << endl
 #endif
       ;
-    f.close();
+    out.flush ();
+    f.flush ();
   } else {
     auto const& message2 = tr ("Cannot open \"%1\" for append: %2")
         .arg (f.fileName ()).arg (f.errorString ());
@@ -20300,13 +20326,15 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   decodedtext.deCallAndGrid(/*out*/deCall,deGrid);
 
   bool const selectPounceDistance = pounceCq
+    && pouncePolicy == AutoRespondPolicy::MaxDistance
+    // IC8TEM-Claude (12/12, voce 390 C4, IC8TEM: «C1 C2 C3 C4 D1 D3»): la politica prima di txLog.contains, che
+    // scorre tutto wsjtx.log; prima le 4 ricerche giravano per ogni riga CQ in Caccia qualunque fosse la politica
     && !filtered
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
     && deGrid.contains(MainWindow::grid_regexp)
-    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
-    && pouncePolicy == AutoRespondPolicy::MaxDistance;
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ());
   bool const selectCurrentDistance = currentPeriodCaller
     && AutoRespondPolicy::MaxDistance == periodPolicy;
   if (selectPounceDistance || selectCurrentDistance) {
@@ -20337,12 +20365,12 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   // IC8TEM-Claude (9/12, voce 4): «CQ: DXCC+Dist», prima DXCC nuovo / nuovo in banda / nominativo nuovo in
   // banda, poi il piu' lontano. Come Max Dist la scelta migliora riga per riga nello stesso periodo.
   bool const selectPouncePriority = pounceCq
+    && pouncePolicy == AutoRespondPolicy::NewDxccThenDistance
     && !filtered
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
-    && pouncePolicy == AutoRespondPolicy::NewDxccThenDistance;
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ());
   bool const selectCurrentPriority = currentPeriodCaller
     && AutoRespondPolicy::NewDxccThenDistance == periodPolicy;
   if (selectPouncePriority || selectCurrentPriority) {
@@ -20380,12 +20408,12 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   }
 
   bool const selectPounceMaximum = pounceCq
+    && pouncePolicy == AutoRespondPolicy::MaxSignal
     && !filtered
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
-    && pouncePolicy == AutoRespondPolicy::MaxSignal;
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ());
   bool const selectCurrentMaximum = currentPeriodCaller
     && AutoRespondPolicy::MaxSignal == periodPolicy;
   if ((selectPounceMaximum || selectCurrentMaximum)
@@ -20406,12 +20434,12 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   }
 
   bool const selectPounceMinimum = pounceCq
+    && pouncePolicy == AutoRespondPolicy::MinSignal
     && !filtered
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
-    && pouncePolicy == AutoRespondPolicy::MinSignal;
+    && nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ());
   bool const selectCurrentMinimum = currentPeriodCaller
     && AutoRespondPolicy::MinSignal == periodPolicy;
   if ((selectPounceMinimum || selectCurrentMinimum)

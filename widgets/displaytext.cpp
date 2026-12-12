@@ -988,6 +988,12 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   m_nbmBlockMark = 0;
   auto const markColor = m_nbmMarkColor;
   m_nbmMarkColor = QColor {};
+  // IC8TEM-Claude (12/12, voce 390 C2, IC8TEM: «C1 C2 C3 C4 D1 D3»): una riga fa fino a 7 modifiche del documento
+  // (blocco, testo a pezzi, colori del paese, dello sfondo e del pallino, proprieta' del blocco) e senza un blocco
+  // di modifica ognuna ridisponeva subito la riga (misura dei caratteri, la parte piu' cara su Win7). Con
+  // beginEditBlock/endEditBlock la riga si dispone una volta sola; endEditBlock sta prima di StartOfLine e dello
+  // scorrimento, che hanno bisogno della disposizione gia' fatta. Il blocco vale per tutti i cursori del documento.
+  cursor.beginEditBlock ();
   if (cursor.position ())
     {
       cursor.insertBlock (block_format, format);
@@ -1102,6 +1108,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
         pc.setBlockFormat (bf);
       }
   }
+  cursor.endEditBlock ();
   m_nbmMarkerAt = -1;
   m_nbmShowDxEnd = -1;
   m_nbmCompact = 0;
