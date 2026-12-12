@@ -13,6 +13,7 @@
 #include "Logger.hpp"
 #include "widgets/NbmStrips.hpp"
 #include "widgets/NbmSubProfiles.hpp"
+#include "widgets/logqso.h"
 #include <QCoreApplication>
 #include <QComboBox>
 #include <QDialog>
@@ -45,7 +46,7 @@ namespace
     auto * call = new QLineEdit {p.call, &d};
     auto * grid = new QLineEdit {p.grid, &d};
     call->setMaxLength (12);
-    grid->setMaxLength (8);
+    grid->setMaxLength (10);
     form->addRow (QCoreApplication::translate ("MainWindow", "Name"), name);
     form->addRow (QCoreApplication::translate ("MainWindow", "Callsign"), call);
     form->addRow (QCoreApplication::translate ("MainWindow", "Grid locator"), grid);
@@ -70,7 +71,10 @@ namespace
 
 bool MainWindow::nbmProfBusy () const
 {
-  return m_transmitting || m_auto || m_tune || !m_nbmMaQueue.isEmpty () || !m_nbmMaSlots.isEmpty ();
+  // anche un QSO in corso, la finestra Log QSO aperta o QSO da registrare in coda: l'ADIF avrebbe il nominativo nuovo
+  return m_transmitting || m_auto || m_tune || !m_nbmMaQueue.isEmpty () || !m_nbmMaSlots.isEmpty ()
+    || (m_QSOProgress != CALLING && !m_hisCall.isEmpty ())
+    || (m_logDlg && m_logDlg->isVisible ()) || m_openLogQso || !m_pendingLogQsos.empty ();
 }
 
 void MainWindow::nbmProfSwitch (int index)
@@ -104,9 +108,14 @@ void MainWindow::nbmProfEdit (int index)
     }
   if (!askProfile (this, p, list, index)) return;
   int active = loadActive (m_settings, list.size ());
+  if (index >= 0 && index == active && nbmProfBusy ())   // il dialogo e' modale: lo stato puo' essere cambiato
+    {
+      showStatusMessage (tr ("Stop transmitting before changing profile"));
+      return;
+    }
   if (index < 0) list << p; else list[index] = p;
   saveAll (m_settings, list, active);
-  if (index >= 0 && index == active && (p.call != m_config.my_callsign () || p.grid != m_config.my_grid ()))
+  if (index >= 0 && index == active && (p.call != m_config.my_callsign () || p.grid != m_config.my_fixed_grid ()))
     {
       m_config.set_my_station (p.call, p.grid);
       nbmProfApplyStation ();
@@ -149,9 +158,9 @@ void MainWindow::nbmProfFollowSettings ()
   auto list = loadList (m_settings);
   if (list.isEmpty ()) return;
   int const a = loadActive (m_settings, list.size ());
-  if (list[a].call == m_config.my_callsign () && list[a].grid == m_config.my_grid ()) return;
+  if (list[a].call == m_config.my_callsign () && list[a].grid == m_config.my_fixed_grid ()) return;
   list[a].call = m_config.my_callsign ().trimmed ().toUpper ();
-  list[a].grid = m_config.my_grid ().trimmed ();
+  list[a].grid = m_config.my_fixed_grid ().trimmed ();
   saveAll (m_settings, list, a);
   nbmProfRebuild ();
 }
@@ -215,7 +224,7 @@ void MainWindow::nbmProfRebuild ()
       m_nbmProfCombo->insertSeparator (list.size ());
       m_nbmProfCombo->addItem (tr ("New profile…"), -1);
       m_nbmProfCombo->addItem (tr ("Edit this profile…"), -2);
-      m_nbmProfCombo->addItem (tr ("Delete this profile…"), -3);
+      if (list.size () > 1) m_nbmProfCombo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
     }
   nbmProfRefresh ();
 }
@@ -227,7 +236,7 @@ void MainWindow::nbmProfSetup ()
   if (loadList (m_settings).isEmpty ())
     {
       auto const call = m_config.my_callsign ().trimmed ().toUpper ();
-      saveAll (m_settings, {Profile {call.isEmpty () ? tr ("Profile 1") : call, call, m_config.my_grid ().trimmed ()}}, 0);
+      saveAll (m_settings, {Profile {call.isEmpty () ? tr ("Profile 1") : call, call, m_config.my_fixed_grid ().trimmed ()}}, 0);
     }
   else nbmProfFollowSettings ();   // nominativo cambiato fuori dal programma: il profilo attivo lo segue
 

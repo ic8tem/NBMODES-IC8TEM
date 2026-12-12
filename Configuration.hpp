@@ -131,6 +131,7 @@ public:
 
   QString my_callsign () const;
   QString my_grid () const;
+  QString my_fixed_grid () const;   // il locatore delle Impostazioni, mai quello dinamico (GPS / Auto Grid)
   // IC8TEM-Claude (12/12, sottoprofili per nominativo): cambia nominativo e locatore come quando si salvano le
   // Impostazioni, senza aprire la finestra e senza riavviare
   void set_my_station (QString const& call, QString const& grid);
