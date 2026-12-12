@@ -17845,6 +17845,12 @@ Controlla l&apos;antenna</translation>
         <translation>Rotore: az %1° el %2°</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15134"/>
+        <source>SDR source</source>
+        <comment>popup 9 tag</comment>
+        <translation>fonte SDR</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13384"/>
         <source>SDR source</source>
         <translation>Sorgente SDR</translation>
@@ -20546,6 +20552,31 @@ Avvio?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Stop transmitting before changing profile</source>
         <translation>Ferma la trasmissione prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Spegni Abilita TX e Tune prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>C&apos;è un QSO in corso: chiudilo o svuota il nominativo DX prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Chiudi la finestra Log QSO prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Registra il QSO finito prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Your changes were not saved.</source>
+        <translation>Le tue modifiche non sono state salvate.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>

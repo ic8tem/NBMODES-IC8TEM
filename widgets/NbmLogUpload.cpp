@@ -2,6 +2,7 @@
 // IC8TEM-Claude (10/12, voce 152): invio a ritmo, stop sulle credenziali rifiutate, blocchi e timer di nuovo
 // tentativo; idee di «Club Log Universal Listener» di IK2JUB (licenza MIT, Copyright (c) 2026 IK2JUB), vedi
 // widgets/NbmLogUpload.hpp e widgets/NbmLogUploadPolicy.hpp.
+#include <QRegularExpression>
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogBatchUpload.hpp"
@@ -205,6 +206,16 @@ namespace nbm
     else timer_.stop ();
   }
 
+  // IC8TEM-Claude (12/12, sottoprofili): il nominativo di ogni record e' il suo STATION_CALLSIGN; senza, quello di adesso
+  QString LogUpload::callOf (QString const& record) const
+  {
+    static QRegularExpression const re {QStringLiteral ("<STATION_CALLSIGN:(\\d+)(?::[A-Za-z])?>"), QRegularExpression::CaseInsensitiveOption};
+    auto const m = re.match (record);
+    if (!m.hasMatch ()) return myCall_;
+    auto const v = record.mid (m.capturedEnd (0), m.captured (1).toInt ()).trimmed ().toUpper ();
+    return v.isEmpty () ? myCall_ : v;
+  }
+
   void LogUpload::sendOne (Service s, Creds const& c)
   {
     auto const record = queue (s).first ();
@@ -220,7 +231,7 @@ namespace nbm
         // Club Log realtime.php: e-mail, password dell'applicazione, nominativo, record e chiave API dell'applicazione
         q.addQueryItem ("email", c.a);
         q.addQueryItem ("password", c.b);
-        q.addQueryItem ("callsign", myCall_);
+        q.addQueryItem ("callsign", callOf (record));
         q.addQueryItem ("adif", record);
         q.addQueryItem ("api", c.c);
       }
@@ -242,11 +253,17 @@ namespace nbm
 
   void LogUpload::sendBatch (Service s, Creds const& c, int count)
   {
-    auto const records = queue (s).mid (0, count);
+    // un blocco solo con record dello stesso nominativo: gli altri partono al giro dopo
+    auto records = queue (s).mid (0, count);
+    auto const blockCall = callOf (records.value (0));
+    int same = 0;
+    while (same < records.size () && callOf (records[same]) == blockCall) ++same;
+    records = records.mid (0, same);
+    count = same;
     LOG_INFO ("INVIO LOG " << serviceName (s).toStdString () << ": blocco di " << records.size () << " QSO (putlogs.php)");
     lane (s).state.busy = true;
     auto const sent = print (c);
-    auto * reply = LogBatchUpload::postClubLog (nam_, QUrl {url (s, true)}, c.a, c.b, c.c, myCall_, records);
+    auto * reply = LogBatchUpload::postClubLog (nam_, QUrl {url (s, true)}, c.a, c.b, c.c, blockCall, records);
     connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent, count] {
         reply->deleteLater ();
         auto const body = QString::fromUtf8 (reply->readAll ()).trimmed ();

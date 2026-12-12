@@ -4814,8 +4814,16 @@ void MainWindow::nbmProfApplyStation ()
   // gli spot in coda partono col nominativo di prima; la guardia dei doppioni e' per nominativo DX, e un secondo QSO con la
   // stessa stazione col nominativo nuovo deve andare nel log
   if (m_config.spot_to_psk_reporter ()) m_psk_Reporter.sendReport ();
-  m_nbmLogGuard.clear ();
-  m_nbmMaLogged.clear ();
+  // guardia dei doppioni (log automatico e Multi Answer): una per nominativo mio, cosi' IC8TEM e IC8TEM/P non si
+  // coprono a vicenda e un cambio di solo locatore non cancella niente
+  if (auto const mine = m_config.my_callsign ().trimmed ().toUpper (); mine != m_nbmProfGuardCall)
+    {
+      m_nbmProfGuards[m_nbmProfGuardCall] = {m_nbmLogGuard, m_nbmMaLogged};
+      auto const g = m_nbmProfGuards.take (mine);
+      m_nbmLogGuard = g.first;
+      m_nbmMaLogged = g.second;
+      m_nbmProfGuardCall = mine;
+    }
   pskSetLocal (nominalRxBand ());
   if (m_nbmPsk) m_nbmPsk->setMyCall (m_config.my_callsign ());   // PSKReporter «chi mi sente»
   // i messaggi Tx col nominativo e il locatore nuovi, anche il CQ (Tx6) a DX vuoto (e quello di FSK441)
@@ -11619,6 +11627,7 @@ void MainWindow::set_dateTimeQSO(int m_ntx)
       auto now = QDateTime::currentDateTimeUtc();
       m_dateTimeQSOOn = now.addSecs (-(m_ntx - 2) * int(m_TRperiod) -
                                      int(fmod(double(now.time().second()),m_TRperiod)));
+      m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
     }
 }
 
@@ -13636,8 +13645,8 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // L7 (1.1.1): invio del QSO a QRZ Logbook e Club Log, se acceso (credenziali nel portachiavi)
   // IC8TEM-Claude (10/12, voce 152, revisione): il nominativo per Club Log si legge a ogni QSO (prima solo all'avvio:
   // dopo un cambio nelle Impostazioni Club Log rifiutava ogni QSO col nominativo vecchio)
-  // IC8TEM-Claude (12/12, sottoprofili): il nominativo del QSO registrato, non quello di adesso (un QSO in coda fatto come A
-  // non parte come B dopo un cambio di profilo)
+  // IC8TEM-Claude (12/12, sottoprofili): il nominativo del QSO registrato; i QSO gia' in coda hanno il loro STATION_CALLSIGN
+  // nel record e partono con quello (NbmLogUpload)
   if (m_nbmLogUpload) m_nbmLogUpload->setMyCall (my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
   if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
 
@@ -20444,6 +20453,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     if (selectCurrentFirst) m_autoRespondPeriodState.claimFirst(decodePeriodStart);
     auto now = QDateTime::currentDateTimeUtc();
     m_dateTimeQSOOn = now.addSecs (-(m_ntx - 1) * int(m_TRperiod) - int(fmod(double(now.time().second()),m_TRperiod)));
+    m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
     if (pounce) {
       startWaitRetry(false, int(6200.0*m_TRperiod), decodePeriodStart, true, WaitCallTimeoutOwner::Pounce);
     }
@@ -20485,6 +20495,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
       m_currentMessageType=m_ntx;
       auto now = QDateTime::currentDateTimeUtc();
       m_dateTimeQSOOn = now.addSecs (-(m_ntx - 1) * int(m_TRperiod) - int(fmod(double(now.time().second()),m_TRperiod)));
+      m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
     }
   }
 
@@ -20530,6 +20541,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
       m_currentMessageType=m_ntx;
       auto now = QDateTime::currentDateTimeUtc();
       m_dateTimeQSOOn = now.addSecs (-(m_ntx - 1) * int(m_TRperiod) - int(fmod(double(now.time().second()),m_TRperiod)));
+      m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
     }
   }
 
@@ -20557,6 +20569,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     m_currentMessageType=m_ntx;
     auto now = QDateTime::currentDateTimeUtc();
     m_dateTimeQSOOn = now.addSecs (-(m_ntx - 1) * int(m_TRperiod) - int(fmod(double(now.time().second()),m_TRperiod)));
+    m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
   }
 
   bool const selectPounceMinimum = pounceCq
@@ -20583,6 +20596,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     m_currentMessageType=m_ntx;
     auto now = QDateTime::currentDateTimeUtc();
     m_dateTimeQSOOn = now.addSecs (-(m_ntx - 1) * int(m_TRperiod) - int(fmod(double(now.time().second()),m_TRperiod)));
+    m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
   }
 }
 
