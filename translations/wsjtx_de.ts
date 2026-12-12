@@ -11416,7 +11416,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2970"/>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="295"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation>Gearbeitet = ganze Bandgruppe (KW / ab UKW)</translation>
+        <translation>Gearbeitet = Bandgruppe (KW / ab UKW)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>

@@ -10236,6 +10236,32 @@ void MainWindow::nbmSetCardCompact (int level)
   nbm::card::regridForm (mk.modeForm, narrow, 5);
   // voce 321: Tx CQ / Rientro CQ / SWL su una riga propria (in MSK144 la riga 1 era la piu' larga della scheda)
   nbm::card::moveItem (mk.cmdRow1, mk.cmdRow1b, mk.cqGroup, 0, narrow);   // Tx, sottomodo, frecce, F Tol, deriva | Rx, Rapporto, opzioni, T/R, sync
+  // IC8TEM-Claude (12/12, voce 322, IC8TEM: «correggi anche il tedesco a 1024»): in tedesco i pulsanti grandi
+  // («TX aktivieren», «TX stoppen», «Dekodieren», «Abstimmen») facevano 637 px: a 1024x768 con la colonna Stato accanto
+  // la scheda stretta scorreva di lato e Stop non si vedeva. Nella scheda stretta margini di 4 px invece di 8 (foglio
+  // di stile, nbmTight) e 6 px fra i pulsanti: circa 60 px in meno, senza togliere nulla. Solo al passaggio da e verso
+  // la scheda stretta (revisione: chiamata a ogni livello rimetteva le larghezze anche nella MSHV, che ha le sue: tagli
+  // a 1024x768)
+  if (ui->autoButton->property ("nbmTight").toBool () != narrow)
+  {
+    bool const small = nbm::isSmallScreen ();
+    auto fit = [&] (QPushButton * b, QString const& text, qreal pt, int pad) {
+        if (!b) return;
+        QFont f = b->font ();
+        f.setPointSizeF (pt);
+        f.setBold (true);
+        int const w = QFontMetrics {f}.horizontalAdvance (text) + pad;
+        b->setProperty ("nbmTight", narrow);
+        b->style ()->unpolish (b);
+        b->style ()->polish (b);
+        b->setMinimumWidth (w);
+      };
+    for (auto * b : {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
+      fit (b, b->text (), small ? 8 : 10, narrow ? 12 : small ? 18 : 20);   // come alla costruzione
+    fit (ui->tuneButton, tr ("Tune"), 10, narrow ? 12 : 20);
+    fit (ui->stopButton, ui->stopButton->text (), 10, narrow ? 12 : 20);
+    mk.bigRow->setSpacing (narrow ? 6 : 8);
+  }
   // riga info + Tx1-Tx6 sempre visibile, tranne in WSPR (niente QSO)
   bool const rowShown = !mk.wspr;
   if (mk.infoRowW->isHidden () == rowShown) mk.infoRowW->setVisible (rowShown);

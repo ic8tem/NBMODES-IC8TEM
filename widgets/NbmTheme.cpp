@@ -198,6 +198,9 @@ QMenuBar QToolButton#qt_menubar_ext_button::menu-indicator { image: none; width:
 /* IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi nella variante piu' bassa (finestre poco alte) */
 QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 20px; padding: 2px 7px; }
 QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 20px; padding: 2px 6px 2px 3px; }
+/* IC8TEM-Claude (12/12, voce 322): scheda stretta, margini dei pulsanti grandi piu' piccoli (tedesco a 1024x768) */
+QPushButton[nbmBig="true"][nbmTight="true"] { padding: 3px 4px; }
+QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 2px 4px; }
 )QSS";
 
   // IC8TEM-Claude (5/12, tema scuro): regole aggiunte SOLO ai temi scuri, cosi' i temi chiari restano come
@@ -265,6 +268,8 @@ QDialog QPushButton[nbmPill="true"] { padding: 0px 8px; min-height: 16px; max-he
 QDialog QPushButton[nbmPill="true"]:checked { padding: 0px 8px; }
 QMainWindow QPushButton[nbmBig="true"], QMainWindow QToolButton#nbmTuneMenu { min-height: 0px; max-height: 20px; padding: 0px 8px; font-size: 8pt; }
 QMainWindow QPushButton[nbmBig="true"][nbmLow="true"], QMainWindow QToolButton#nbmTuneMenu[nbmLow="true"] { max-height: 17px; padding: 0px 7px; }
+/* IC8TEM-Claude (12/12, voce 322, revisione): scheda stretta anche sugli schermi piccoli, senza margine verticale */
+QMainWindow QPushButton[nbmBig="true"][nbmTight="true"], QMainWindow QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 0px 4px; }
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
