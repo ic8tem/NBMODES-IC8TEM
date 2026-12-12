@@ -18763,6 +18763,21 @@ I QSO restano in coda e partono quando le credenziali cambiano (spegni e riaccen
         <translation>Benchmark dei decoder FT8…</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Testo con FreeType (meno CPU, dal prossimo avvio)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>Acceso: testo disegnato con FreeType, molta meno CPU sui PC vecchi (lettere un po' più chiare e larghe). Spento: GDI di Windows come prima. Vale dal prossimo avvio del programma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Il cambio del disegno del testo vale dal prossimo avvio del programma.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Per ogni periodo FT8: decodifiche totali e quante vengono dalle tre passate di WSJT-X beta8, dal decoder SD e da LDPC (superldpc, BP+OSD)</translation>

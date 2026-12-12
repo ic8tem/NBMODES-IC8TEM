@@ -5451,7 +5451,12 @@ void MainWindow::bumpFqso(int n)                                 //bumpFqso()
 
 void MainWindow::displayDialFrequency ()
 {
-  if (ui->actionUse_Dark_Style->isChecked()) ui->bandComboBox->setStyleSheet("QLineEdit {background-color: #31363b}");
+  // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+  // RAM»): gira ogni secondo da guiUpdate. Foglio di stile e unpolish/polish solo quando cambiano davvero: rifatti
+  // a ogni giro davano un cambio di carattere e la ridisposizione di tutta la finestra (4-9% della CPU della GUI
+  // a riposo nelle misure, più la parte della ridisposizione)
+  static QString const darkCombo {QStringLiteral ("QLineEdit {background-color: #31363b}")};
+  if (ui->actionUse_Dark_Style->isChecked() && ui->bandComboBox->styleSheet () != darkCombo) ui->bandComboBox->setStyleSheet (darkCombo);
   auto const dial_frequency = displayedDialFrequency ();
   updateBandEditor ();
 
@@ -5476,7 +5481,10 @@ void MainWindow::displayDialFrequency ()
     valid = true;
   }
 
-  update_dynamic_property (ui->labDialFreq, "OOB", !valid);
+  {
+    auto const oob = ui->labDialFreq->property ("OOB");
+    if (!oob.isValid () || oob.toBool () != !valid) update_dynamic_property (ui->labDialFreq, "OOB", !valid);
+  }
   ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (dial_frequency));
   if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2)
   else nbmSatBandAlias ();   // 11/12, voce 300: QO-100 anche a coppia spenta

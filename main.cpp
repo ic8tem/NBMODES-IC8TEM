@@ -59,6 +59,7 @@
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: nome dell'applicazione (normale o COLLAUDO)
 #include "widgets/NbmGpu.hpp"
 #include <cstring>
+#include <vector>
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
 #include "widgets/NbmWheelGuard.hpp"     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
@@ -112,6 +113,7 @@
 #include "Radio.hpp"
 #include "models/FrequencyList.hpp"
 #include "widgets/SplashScreen.hpp"
+#include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
 extern "C" {
@@ -354,7 +356,36 @@ int main(int argc, char *argv[])
 
   auto const env = QProcessEnvironment::systemEnvironment ();
 
+  // IC8TEM-Claude (12/12, voce 390 B1, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+  // RAM»; scelto «A1 A2 B1 B5»): motore dei caratteri FreeType al posto di GDI (widgets/NbmFontEngine.hpp), con
+  // «-platform windows:fontengine=freetype» aggiunto agli argomenti. Non se chi avvia ha già scelto la piattaforma
+  // (-platform o QT_QPA_PLATFORM). QApplication tiene argc/argv: vivono fino alla fine (static)
+#ifdef Q_OS_WIN
+  static int nbm_argc = argc;
+  static std::vector<char *> nbm_argv (argv, argv + argc);
+  static char nbm_platform_opt[] = "-platform";
+  static char nbm_platform_val[] = "windows:fontengine=freetype";
+  bool nbm_freetype = false;
+  {
+    bool platformGiven = qEnvironmentVariableIsSet ("QT_QPA_PLATFORM");
+    for (int i = 1; i < argc && !platformGiven; ++i)
+      platformGiven = 0 == std::strcmp (argv[i], "-platform") || 0 == std::strcmp (argv[i], "--platform");
+    if (!platformGiven && nbm::fontengine::wantFreeType (test_mode_requested (argc, argv)))
+      {
+        nbm_argv.push_back (nbm_platform_opt);
+        nbm_argv.push_back (nbm_platform_val);
+        nbm_argc = int (nbm_argv.size ());
+        nbm_freetype = true;
+      }
+    nbm_argv.push_back (nullptr);   // argv[argc] == nullptr come quello vero
+  }
+  ExceptionCatchingApplication a(nbm_argc, nbm_argv.data ());
+#else
   ExceptionCatchingApplication a(argc, argv);
+#endif
+#ifdef Q_OS_WIN
+  a.setProperty ("nbmFontEngine", nbm_freetype ? QStringLiteral ("FreeType") : QStringLiteral ("GDI"));   // voce 390 B1: per il registro e il menu Vista
+#endif
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
   bool startup_smoke_test {false};

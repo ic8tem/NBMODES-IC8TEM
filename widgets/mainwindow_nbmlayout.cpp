@@ -27,6 +27,8 @@
 #include "Network/MessageClient.hpp"
 #include "NbmCardNarrow.hpp"   // IC8TEM-Claude 11/12, voce 320: scheda dei comandi stretta (compattazione 4)
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
+#include "NbmTickLabel.hpp"   // IC8TEM-Claude 12/12, voce 390 A2: orologio grande senza rifare il layout
+#include "NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1: FreeType o GDI
 #include "revision_utils.hpp"
 #include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
@@ -2321,7 +2323,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // 1/12 (G19): orologio UTC grande e riquadro "TX 15/45" come JTDX, sopra la barra del periodo
     auto * clkRow = new QHBoxLayout;
     clkRow->setSpacing (6);
-    auto * bigClock = new QLabel {qso};
+    // IC8TEM-Claude (12/12, voce 390 A2): nbm::TickLabel, l'ora cambia ogni secondo senza rifare il layout della finestra
+    auto * bigClock = new nbm::TickLabel {QStringLiteral ("00:00:00"), qso};
     bigClock->setObjectName ("nbmBigClock");
     bigClock->setAlignment (Qt::AlignCenter);
     // IC8TEM-Claude (11/12, IK0NHT: «Il font della frequenza, dell'orario e del tx 00/30 sono inutilmente grandi»):
@@ -2424,7 +2427,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     tick->setInterval (200);
     connect (tick, &QTimer::timeout, this, [this, bigClock, txBox] {
         auto const t = nbm::clockfix::nowUtc ().toString ("hh:mm:ss");   // voce 2: ora corretta
-        if (bigClock->text () != t) bigClock->setText (t);
+        bigClock->setTick (t);
         auto const txt = nbmTxSecsText ();
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
         auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 11pt; font-weight: 700; padding: 2px 8px;}")
@@ -2440,20 +2443,34 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         double const into = double (ms % perMs) / perMs;
         bool const even = idx % 2 == 0;
         bool const mine = ui->txFirstCheckBox->isChecked () == even;
-        per->setValue (int (into * 1000));
         int const left = int (std::ceil ((1.0 - into) * trp));
-        per->setFormat (tr ("%1 UTC · %2 · %3 s").arg (QDateTime::fromMSecsSinceEpoch (ms, Qt::UTC).toString ("hh:mm:ss"))
-                        .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left));
+        QString const text = tr ("%1 UTC · %2 · %3 s").arg (QDateTime::fromMSecsSinceEpoch (ms, Qt::UTC).toString ("hh:mm:ss"))
+                               .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left);
+        // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di
+        // CPU e RAM»): la barra si ridisegnava 5 volte al secondo col foglio di stile e due volte a giro (setValue
+        // ridisegna subito, setFormat dopo): 23-39% della CPU della GUI a riposo nelle misure. Ora si ridisegna una
+        // volta, quando cambia il secondo scritto o il colore; il tema si rilegge dalle impostazioni solo allora
+        bool const newSecond = text != per->format ();
+        QString theme = per->property ("nbmThemeName").toString ();
+        if (newSecond || theme.isEmpty ())
+          {
+            theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+            per->setProperty ("nbmThemeName", theme);
+          }
         // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
         // IC8TEM-Claude (5/12, tema scuro): sui temi scuri pista, bordo e scritta nei colori del tema (prima
         // pista bianca con scritta nera); il grigio dell'ascolto piu' scuro, cosi' la scritta chiara si legge.
         // Temi chiari e WSJT-X classico come prima.
-        auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
         bool const dark = nbm::isDarkTheme (theme);
         QString const color = txNow ? "#d93025" : mine ? "#2e9e48" : dark ? "#56607a" : "#9aa0a6";
         QString const key = dark ? color + QLatin1Char ('|') + theme : color;
-        if (per->property ("nbmColor").toString () != key)
+        bool const recolor = per->property ("nbmColor").toString () != key;
+        if (!newSecond && !recolor) return;
+        per->setUpdatesEnabled (false);
+        per->setFormat (text);
+        per->setValue (int (into * 1000));
+        if (recolor)
           {
             per->setProperty ("nbmColor", key);
             if (dark)
@@ -2464,6 +2481,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
                                            "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}.arg (color));
           }
+        per->setUpdatesEnabled (true);   // un solo ridisegno per i cambi qui sopra
       });
     tick->start ();
   }
@@ -4549,6 +4567,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     ui->menuView->addAction (act);
   }
+
+#ifdef Q_OS_WIN
+  // IC8TEM-Claude (12/12, voce 390 B1, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+  // RAM»; scelto «A1 A2 B1 B5»): motore dei caratteri, FreeType di serie (meno CPU), GDI come prima. Vale al prossimo
+  // avvio, per tutte le istanze del PC (widgets/NbmFontEngine.hpp)
+  {
+    auto const now = qApp->property ("nbmFontEngine").toString ();
+    LOG_INFO ("Caratteri disegnati con " << (now.isEmpty () ? std::string {"GDI"} : now.toStdString ()));
+    auto * act = new QAction {tr ("Text with FreeType (less CPU, after restart)"), this};
+    act->setObjectName (QStringLiteral ("nbmActFreeType"));
+    act->setCheckable (true);
+    act->setChecked (nbm::fontengine::wantFreeType (QStandardPaths::isTestModeEnabled ()));
+    act->setToolTip (tr ("On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). "
+                         "Off: Windows GDI as in the past. Takes effect at the next start of the program"));
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        nbm::fontengine::setFreeType (QStandardPaths::isTestModeEnabled (), on);
+        LOG_INFO ("Caratteri: al prossimo avvio " << (on ? "FreeType" : "GDI"));
+        MessageBox::information_message (this, tr ("The change of the text drawing takes effect at the next start of the program."));
+      });
+    ui->menuView->addAction (act);
+  }
+#endif
 
   // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
   {
@@ -11271,14 +11311,23 @@ void MainWindow::nbmLevel (float db, float peakDb)
           if (mk.audioState >= 0)
             LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());
           mk.audioState = st;
+          mk.statusAudio->setProperty ("db", int (a + 0.5));
+          mk.statusAudio->setProperty ("dbMs", QDateTime::currentMSecsSinceEpoch ());
         }
-      else if (int (a + 0.5) != mk.statusAudio->property ("db").toInt ())
+      // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di
+      // CPU e RAM»): arriva circa 12 volte al secondo e il numero cambiava quasi sempre: ogni setText rifà il layout
+      // di tutta la finestra. Ora il numero (già una media di qualche secondo) si aggiorna al massimo ogni 2 s; il
+      // cambio di stato (colore e consiglio) resta immediato. L'espressione regolare si compila una volta sola
+      else if (int (a + 0.5) != mk.statusAudio->property ("db").toInt ()
+               && QDateTime::currentMSecsSinceEpoch () - mk.statusAudio->property ("dbMs").toLongLong () >= 2000)
         {
+          static QRegularExpression const dbRe {"● -?\\d+ dB"};
           auto t = mk.statusAudio->text ();
-          t.replace (QRegularExpression {"● -?\\d+ dB"}, QStringLiteral ("● %1 dB").arg (int (a + 0.5)));
+          t.replace (dbRe, QStringLiteral ("● %1 dB").arg (int (a + 0.5)));
           mk.statusAudio->setText (t);
+          mk.statusAudio->setProperty ("db", int (a + 0.5));
+          mk.statusAudio->setProperty ("dbMs", QDateTime::currentMSecsSinceEpoch ());
         }
-      mk.statusAudio->setProperty ("db", int (a + 0.5));
     }
   if (m_nbmMock) m_nbmMock->lastDb = db;
   if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
@@ -16212,9 +16261,16 @@ void MainWindow::nbmFitBandPill (QPushButton * b)
   QFont f = b->font ();
   f.setBold (true);
   int const byText = QFontMetrics {f}.horizontalAdvance (b->text ()) + 30;
+  int const w = qMax (byText, b->sizeHint ().width () + 8);
+  // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+  // RAM»): gira ogni 500 ms per ogni pillola. Prima portava sempre la misura a 0/MAX e poi a w: due cambi di misura
+  // e la ridisposizione di tutta la finestra due volte al secondo. Il sizeHint del pulsante non dipende da min/max,
+  // quindi se la misura è già quella non si tocca niente
+  if (b->minimumWidth () == w && b->maximumWidth () == w && b->minimumHeight () == 0 && b->maximumHeight () == QWIDGETSIZE_MAX)
+    return;
   b->setMinimumSize (0, 0);
   b->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
-  b->setFixedWidth (qMax (byText, b->sizeHint ().width () + 8));
+  b->setFixedWidth (w);
 }
 
 void MainWindow::nbmGridWindow ()
@@ -16757,7 +16813,12 @@ void MainWindow::nbmRefreshStatusCard ()
           return s;
         };
       QStringList parts {state};
-      if (progressBar.maximum () > 0)
+      // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di
+      // CPU e RAM»): «periodo x/y s» cambiava ogni secondo e rifaceva il layout di tutta la finestra. Quando la barra
+      // del periodo si vede (orario e secondi che restano) qui non si ripete
+      static QPointer<QProgressBar> perBar;   // findChild su tutta la finestra una volta, non ogni secondo
+      if (!perBar || perBar->window () != this) perBar = findChild<QProgressBar *> (QStringLiteral ("nbmPeriodBar"));
+      if (progressBar.maximum () > 0 && !(perBar && perBar->isVisible ()))
         parts << whole (tr ("period %1/%2 s").arg (progressBar.value ()).arg (progressBar.maximum ()));
       auto const wd = watchdog_label.text ().trimmed ();
       if (!wd.isEmpty ()) parts << whole (wd.toHtmlEscaped ());

@@ -12,6 +12,7 @@
 #include <QFontMetrics>
 #include <QEvent>
 #include <QGuiApplication>
+#include <QVector>
 
 #include <algorithm>
 
@@ -19,11 +20,16 @@ namespace
 {
   // larghezza della pillola dal testo (in grassetto, come quando e' scelta) e non dal minimo di 80 px dello stile:
   // pillole compatte come nel bozzetto anche quando la fascia va a capo
-  void fitPill (QPushButton * b)
+  int pillWidth (QPushButton const * b)
   {
     QFont f = b->font ();
     f.setBold (true);
-    b->setFixedWidth (QFontMetrics {f}.horizontalAdvance (b->text ().remove ('&')) + 28);
+    return QFontMetrics {f}.horizontalAdvance (b->text ().remove ('&')) + 28;
+  }
+
+  void fitPill (QPushButton * b)
+  {
+    b->setFixedWidth (pillWidth (b));
   }
 
   QPushButton * pill (QString const& text, QWidget * parent)
@@ -403,12 +409,25 @@ namespace nbm
       for (int i = 0; i < l->count (); ++i)
         if (auto * b = qobject_cast<QPushButton *> (l->itemAt (i)->widget ())) pills << b;
     // larghezza della colonna: solo le pillole che si vedono (quelle spente dall'operatore non contano)
+    // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU
+    // e RAM»): la mainwindow chiama questa funzione ogni 500 ms. Prima ogni pillola passava dalla misura del testo
+    // alla larghezza della colonna e ritorno, e in fondo c'era sempre updateGeometry: due cambi di misura a pillola e
+    // la ridisposizione di tutta la finestra due volte al secondo. Ora le misure si calcolano prima e si applicano
+    // solo se cambiano (setFixedWidth con la stessa misura non fa niente)
+    auto const sizeKey = [&] {
+        QVector<int> k;
+        for (auto * b : pills) k << b->minimumWidth () << b->maximumWidth ();
+        k << minimumWidth () << maximumWidth ();
+        return k;
+      };
+    auto const before = sizeKey ();
     int col = 0, colAll = 0;
     for (auto * b : pills)
       {
-        fitPill (b);
-        colAll = std::max (colAll, b->width ());
-        if (!b->isHidden ()) col = std::max (col, b->width ());
+        int const w = pillWidth (b);
+        if (!side_) b->setFixedWidth (w);
+        colAll = std::max (colAll, w);
+        if (!b->isHidden ()) col = std::max (col, w);
       }
     if (col == 0) col = colAll;
     if (side_ && col > 0)
@@ -436,7 +455,7 @@ namespace nbm
         setMinimumWidth (0);
         setMaximumWidth (QWIDGETSIZE_MAX);
       }
-    updateGeometry ();
+    if (sizeKey () != before) updateGeometry ();
   }
 
   void TopBars::setCompact (bool compact)

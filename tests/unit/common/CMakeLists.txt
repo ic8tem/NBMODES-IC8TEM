@@ -764,6 +764,13 @@ target_link_libraries (test_nbm_multianswer_sim Qt5::Test)
 add_test (NAME test_nbm_multianswer_sim COMMAND test_nbm_multianswer_sim)
 set_tests_properties (test_nbm_multianswer_sim PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (12/12, voce 390 A1): database dei nominativi della fase tardiva con gli hash (widgets/NbmLateCallDb.hpp)
+add_executable (test_nbm_late_calldb test_nbm_late_calldb.cpp)
+target_include_directories (test_nbm_late_calldb PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_late_calldb Qt5::Test)
+add_test (NAME test_nbm_late_calldb COMMAND test_nbm_late_calldb)
+set_tests_properties (test_nbm_late_calldb PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (10/12, voci 181, 183, 184, 185): idee dal firmware sBITX di VU3EXH, funzioni pure scritte da zero
 # (TX nel buco libero, CQ persi, protezione SWR con valori finti, maschera delle portanti con il suo costo per riga)
 add_executable (test_nbm_sbitx_ideas test_nbm_sbitx_ideas.cpp)
