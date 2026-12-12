@@ -5801,15 +5801,21 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
       LOG_INFO ("Periodo TX cambiato col clic sul riquadro: " << (ui->txFirstCheckBox->isChecked () ? "primo" : "secondo"));
       return true;
     }
-  if (object == ui->labDialFreq && event->type () == QEvent::MouseButtonPress)
+  // IC8TEM-Claude (12/12, revisione di 5c18f5a00): il secondo di due clic ravvicinati arriva come MouseButtonDblClick:
+  // sulle cifre conta come un altro passo (4 clic veloci = 4 kHz, non 2); fuori dalle cifre no, il dialogo e' gia' in coda
+  bool const dialPress = event->type () == QEvent::MouseButtonPress
+    || (event->type () == QEvent::MouseButtonDblClick && (object == ui->labDialFreq || object->property ("nbmDialFreq").toBool ())
+        && nbmFreqDigitWeightAt (static_cast<QMouseEvent *> (event)->pos ().x (), object == ui->labDialFreq ? nullptr : qobject_cast<QLabel *> (object)) > 0);
+  if (object == ui->labDialFreq && dialPress)
     {
       auto * me = static_cast<QMouseEvent *> (event);
       if ((me->button () == Qt::LeftButton || me->button () == Qt::RightButton) && nbmDialDigitClick (me)) return true;
     }
-  // IC8TEM-Claude (12/12, IZ7NLJ): la frequenza grande della fascia (viste MSHV e compatta) come labDialFreq
-  if (object->property ("nbmDialFreq").toBool ())
+  // IC8TEM-Claude (12/12, IZ7NLJ): la frequenza grande della fascia (viste MSHV e compatta) come labDialFreq.
+  // Prima il tipo di evento, poi la proprieta': il filtro e' su tutti i widget e property() a ogni evento costa (PC vecchi)
+  if ((dialPress || event->type () == QEvent::Wheel) && object->property ("nbmDialFreq").toBool ())
     {
-      if (event->type () == QEvent::MouseButtonPress)
+      if (dialPress)
         {
           auto * me = static_cast<QMouseEvent *> (event);
           if ((me->button () == Qt::LeftButton || me->button () == Qt::RightButton)
