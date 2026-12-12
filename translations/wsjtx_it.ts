@@ -29867,8 +29867,8 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>Callsign of the station (portable variants such as /P included):</source>
-        <translation>Nominativo della stazione (comprese le varianti portatili come /P):</translation>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Nominativo della stazione (compresi /P, /M e /QRP; con un altro prefisso o suffisso solo quel nominativo):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -29914,6 +29914,11 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>CSV (*.csv)</source>
         <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Questo è il file del log: scegli un altro nome.</translation>
     </message>
 </context>
 <context>

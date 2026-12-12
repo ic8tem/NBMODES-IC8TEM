@@ -25885,8 +25885,8 @@ Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
-        <source>Callsign of the station (portable variants such as /P included):</source>
-        <translation>Rufzeichen der Station (auch Varianten wie /P):</translation>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Rufzeichen der Station (auch /P, /M und /QRP; mit anderem Präfix oder Suffix nur genau dieses Rufzeichen):</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
@@ -25932,6 +25932,11 @@ Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
         <source>CSV (*.csv)</source>
         <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Das ist die Logdatei selbst: wählen Sie einen anderen Dateinamen.</translation>
     </message>
 </context>
 <context>

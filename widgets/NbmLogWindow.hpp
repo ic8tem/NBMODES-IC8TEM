@@ -42,6 +42,7 @@ namespace nbm
     void exportCabrillo ();
     void exportEdi ();
     void oqrsExtract ();   // IC8TEM-Claude (12/12, IZ7NLJ): QSO con una stazione per l'OQRS
+    bool refuseLogPath (QString const& dst, QWidget * parent);   // vero (e avviso) se dst e' il file del log
     void findDuplicates ();
     void showStatistics ();
     void editQso (int record, bool isNew);
