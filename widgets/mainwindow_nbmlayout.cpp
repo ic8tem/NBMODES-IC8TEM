@@ -15766,6 +15766,61 @@ void MainWindow::nbmFsk441MsWindow ()
   else m_wideGraph->setNbmMsWindow (0, 0, {});
 }
 
+
+// popup 7 e secondo canale: mostra una riga dell'SDR (Attivita' di banda, ALL.TXT, display MS del secondo canale)
+void MainWindow::nbmSdrCh2Show (QString const& utc, double t, int db, int df, QString const& msg, bool same)
+{
+  auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
+    + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
+  m_nbmFastModeLabel = m_nbmMshv2->mode ();
+  m_nbmFastFreqOverride = same ? Frequency (0)
+    : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
+  m_nbmSecondChannelLine = true;
+  m_nbmSdrCh2Line = true;   // voce 396: non e' una riga della radio
+  if (m_nbmPing2)
+    {
+      nbm::PingDecode d;
+      d.utc = utc;
+      d.t = t;
+      d.snr = db;
+      d.df = df;
+      d.message = msg;
+      m_nbmPing2->addDecode (d);
+    }
+  LOG_INFO ("Doppio ascolto, " << m_nbmFastModeLabel << " " << m_nbmFastFreqOverride << " Hz: " << line);
+  nbmFastDecodeLine (line);
+  m_nbmSecondChannelLine = false;
+  m_nbmSdrCh2Line = false;
+  m_nbmFastFreqOverride = 0;
+  m_nbmFastModeLabel.clear ();
+}
+
+// revisione della sera (voce 396): la radio ha la stessa riga nello stesso periodo o in quello accanto
+bool MainWindow::nbmSrRadioHas (QString const& utc, QString const& msg) const
+{
+  auto const it = m_nbmRadioMsgs.constFind (nbm::dual::key (msg));
+  return it != m_nbmRadioMsgs.constEnd () && nbm::dual::samePeriod (it->second, nbm::dual::secondsOfDay (utc), m_TRperiod);
+}
+
+// fine decodifica della radio (o 4 s): le righe dell'SDR in attesa diventano S+R o «S»
+void MainWindow::nbmSrFlushPending ()
+{
+  if (m_nbmSrPending.isEmpty ()) return;
+  auto const pending = std::exchange (m_nbmSrPending, {});
+  bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  for (auto const& p : pending)
+    {
+      if (nbmSrRadioHas (p.utc, p.msg))
+        {
+          ++m_nbmSrBoth;
+          LOG_INFO ("Doppio ascolto SDR + radio: S+R dopo l'attesa " << p.msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
+          continue;
+        }
+      ++m_nbmSrSdrOnly;
+      nbmSdrCh2Show (p.utc, p.t, p.db, p.df, p.msg, same);
+    }
+}
+
 // venerdi' 4/12: doppio ascolto. Il secondo canale dell'SDR (es. FSK441 a 144,370 mentre la radio e'
 // su MSK144 a 144,360) si accumula per periodi e va al decoder di MSHV; le decodifiche entrano in
 // Attivita' di banda e in ALL.TXT con il loro modo e la loro frequenza, senza comandare la TX.
@@ -15784,6 +15839,9 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
         {
           m_nbmMshv2 = new nbm::MshvEngine {this};
           m_nbmMshv2->setAllowMsk144 (true);
+          // revisione della sera (voce 396): a fine decodifica della radio si ricontrollano le righe dell'SDR in attesa
+          connect (this, &MainWindow::decodeCycleCompleted, this, [this] (quint64) {nbmSrFlushPending ();});
+          connect (this, &MainWindow::decodeCycleAborted, this, [this] (quint64) {nbmSrFlushPending ();});
           connect (m_nbmMshv2.data (), &nbm::MshvEngine::decoded, this,
                    [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool) {
               if (msg.trimmed ().isEmpty ()) return;
@@ -15798,41 +15856,23 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
                       return;
                     }
                   // popup 7: gia' decodificata dalla radio = S+R (resta la riga della radio), altrimenti riga "S".
-                  // Voce 396: chiave con «<>» al posto dei nominativi in hash (prima 0 S+R con le parentesi)
-                  // e lo stesso periodo (o quello accanto), non piu' 2 minuti
-                  auto const it = m_nbmRadioMsgs.constFind (nbm::dual::key (msg));
-                  if (it != m_nbmRadioMsgs.constEnd ()
-                      && nbm::dual::samePeriod (it->second, nbm::dual::secondsOfDay (utc), int (m_TRperiod)))
+                  // Se la radio sta ancora decodificando, la riga aspetta (revisione della sera, punto 10)
+                  switch (nbm::dual::srVerdict (nbmSrRadioHas (utc, msg), decoderBusy ()))
                     {
+                    case nbm::dual::Sr::Both:
                       ++m_nbmSrBoth;
                       LOG_INFO ("Doppio ascolto SDR + radio: S+R " << msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
                       return;
+                    case nbm::dual::Sr::Hold:
+                      if (m_nbmSrPending.isEmpty ()) QTimer::singleShot (4000, this, [this] {nbmSrFlushPending ();});   // rete di sicurezza
+                      if (m_nbmSrPending.size () < 200) m_nbmSrPending.append ({utc, t, db, df, msg});
+                      return;
+                    case nbm::dual::Sr::SdrOnly:
+                      ++m_nbmSrSdrOnly;
+                      break;
                     }
-                  ++m_nbmSrSdrOnly;
                 }
-              auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
-                + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
-              m_nbmFastModeLabel = m_nbmMshv2->mode ();
-              m_nbmFastFreqOverride = same ? Frequency (0)
-                : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
-              m_nbmSecondChannelLine = true;
-              m_nbmSdrCh2Line = true;   // voce 396: non e' una riga della radio
-              if (m_nbmPing2)
-                {
-                  nbm::PingDecode d;
-                  d.utc = utc;
-                  d.t = t;
-                  d.snr = db;
-                  d.df = df;
-                  d.message = msg;
-                  m_nbmPing2->addDecode (d);
-                }
-              LOG_INFO ("Doppio ascolto, " << m_nbmFastModeLabel << " " << m_nbmFastFreqOverride << " Hz: " << line);
-              nbmFastDecodeLine (line);
-              m_nbmSecondChannelLine = false;
-              m_nbmSdrCh2Line = false;
-              m_nbmFastFreqOverride = 0;
-              m_nbmFastModeLabel.clear ();
+              nbmSdrCh2Show (utc, t, db, df, msg, same);
             });
         }
       if (m_nbmMshv2->mode () != mode.toUpper ()) m_nbmMshv2->setMode (mode);
