@@ -6802,6 +6802,12 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       QObject::connect (qApp, &QCoreApplication::aboutToQuit, p, [] {pickQuit.storeRelease (1);});
       return p;
     } ();
+  // IC8TEM-Claude (12/12, revisione delle correzioni 1.10.0): aboutToQuit arriva a OGNI uscita di a.exec(), anche al
+  // cambio di configurazione (Configurazioni › Passa a / Clona / Reimposta: main.cpp ricrea la MainWindow nello stesso
+  // processo) e pickQuit restava a 1: tutti i clic e i ping automatici del display MS della nuova finestra venivano
+  // scartati in silenzio fino al riavvio. Qui siamo nel thread principale con l'event loop attivo, quindi una chiusura
+  // vera non e' ancora cominciata: si rimette a 0
+  pickQuit.storeRelease (0);
   if (pickQueued.loadAcquire () >= 12)
     {
       LOG_INFO ("Display MS: clic ignorato, gia' 12 decodifiche in coda");
@@ -15825,6 +15831,19 @@ bool MainWindow::nbmSrRadioHas (QString const& utc, QString const& msg) const
   return it != m_nbmRadioMsgs.constEnd () && nbm::dual::samePeriod (it->second, nbm::dual::secondsOfDay (utc), m_TRperiod);
 }
 
+// rete di sicurezza (revisione delle correzioni 1.10.0): finche' la radio decodifica ancora (finale lunga sui PC lenti)
+// si riprova ogni secondo, al massimo 12 s dalla prima riga in attesa
+void MainWindow::nbmSrSafetyFlush ()
+{
+  if (m_nbmSrPending.isEmpty ()) return;
+  if (decoderBusy () && QDateTime::currentMSecsSinceEpoch () - m_nbmSrPendingSinceMs < 12000)
+    {
+      QTimer::singleShot (1000, this, [this] {nbmSrSafetyFlush ();});
+      return;
+    }
+  nbmSrFlushPending ();
+}
+
 // fine decodifica della radio (o 4 s): le righe dell'SDR in attesa diventano S+R o «S»
 void MainWindow::nbmSrFlushPending ()
 {
@@ -15863,8 +15882,11 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
           m_nbmMshv2 = new nbm::MshvEngine {this};
           m_nbmMshv2->setAllowMsk144 (true);
           // revisione della sera (voce 396): a fine decodifica della radio si ricontrollano le righe dell'SDR in attesa
-          connect (this, &MainWindow::decodeCycleCompleted, this, [this] (quint64) {nbmSrFlushPending ();});
-          connect (this, &MainWindow::decodeCycleAborted, this, [this] (quint64) {nbmSrFlushPending ();});
+          // IC8TEM-Claude (12/12, revisione delle correzioni 1.10.0): con la finale FT8 rimandata (DeferFinal, PC lenti)
+          // decodeCycleCompleted arriva alla fine della passata anticipata, prima che parta la finale: si aspetta che il
+          // decoder sia davvero libero (la endDecode della finale lo riemette), se no torna il doppione «S»
+          connect (this, &MainWindow::decodeCycleCompleted, this, [this] (quint64) {if (!decoderBusy ()) nbmSrFlushPending ();});
+          connect (this, &MainWindow::decodeCycleAborted, this, [this] (quint64) {if (!decoderBusy ()) nbmSrFlushPending ();});
           connect (m_nbmMshv2.data (), &nbm::MshvEngine::decoded, this,
                    [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool) {
               if (msg.trimmed ().isEmpty ()) return;
@@ -15887,7 +15909,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
                       LOG_INFO ("Doppio ascolto SDR + radio: S+R " << msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
                       return;
                     case nbm::dual::Sr::Hold:
-                      if (m_nbmSrPending.isEmpty ()) QTimer::singleShot (4000, this, [this] {nbmSrFlushPending ();});   // rete di sicurezza
+                      if (m_nbmSrPending.isEmpty ()) {m_nbmSrPendingSinceMs = QDateTime::currentMSecsSinceEpoch (); QTimer::singleShot (4000, this, [this] {nbmSrSafetyFlush ();});}   // rete di sicurezza
                       if (m_nbmSrPending.size () < 200) m_nbmSrPending.append ({utc, t, db, df, msg});
                       return;
                     case nbm::dual::Sr::SdrOnly:

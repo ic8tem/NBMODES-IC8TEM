@@ -2061,6 +2061,8 @@ private:
   // revisione della sera (voce 396): righe dell'SDR in attesa della fine della decodifica della radio
   struct NbmSrPending {QString utc; double t; int db; int df; QString msg;};
   QVector<NbmSrPending> m_nbmSrPending;
+  qint64 m_nbmSrPendingSinceMs {0};          // ora della prima riga in attesa (tetto di 12 s)
+  void nbmSrSafetyFlush ();
   bool nbmSrRadioHas (QString const& utc, QString const& msg) const;
   void nbmSrFlushPending ();
   void nbmSdrCh2Show (QString const& utc, double t, int db, int df, QString const& msg, bool same);                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
