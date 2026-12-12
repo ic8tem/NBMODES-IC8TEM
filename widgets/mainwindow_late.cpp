@@ -10,6 +10,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
+#include "Radio.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
@@ -320,6 +321,17 @@ void MainWindow::nbmLateMaybeStart ()
     }
   m_nbmLateProc->setProperty ("utc", m_nbmLateUtc);
   m_nbmLateProc->setWorkingDirectory (tmp.absolutePath ());
+  // IC8TEM-Claude (12/12, IC8TEM: «ok, poi fai anche la tabella hash su disco»): il decoder tardivo è un processo
+  // nuovo a ogni periodo e partiva con la tabella degli hash vuota (solo mio nominativo e DX): i rapporti dei call
+  // composti uscivano «<...>» e nbmLatePlausible li scartava. Gli passiamo la tabella che il decoder principale
+  // salva in nbm_hashcalls.txt (lib/decoder_engine.f90, nbm_hash_end): la legge e basta, non la riscrive.
+  {
+    auto env = m_nbmLateProc->processEnvironment ();
+    if (env.isEmpty ()) env = QProcessEnvironment::systemEnvironment ();
+    env.insert ("NBM_HASHCALLS",
+                QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
+    m_nbmLateProc->setProcessEnvironment (env);
+  }
   m_nbmLateStartMs = now;
   m_nbmLateProc->start (exe, args);
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
@@ -482,15 +494,15 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
         {
           QFile f {path};
           if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
+          // IC8TEM-Claude (12/12, voce 390 A1): circa 17 byte a riga nel CALL3 di serie (7 in ALLCALL7); la stima evita
+          // le copie del vettore mentre cresce (finish poi restituisce quello che avanza)
+          m_nbmLateDb.reserve (m_nbmLateDb.size () + std::size_t (f.size () / 16));
           while (!f.atEnd ())
-            {
-              auto const l = f.readLine ().trimmed ();
-              if (l.isEmpty () || l.startsWith ("//")) continue;
-              auto const c = QString::fromLatin1 (l.left (l.indexOf (',') < 0 ? l.size () : l.indexOf (','))).toUpper ();
-              if (c.size () >= 3) m_nbmLateDb.insert (c);
-            }
+            m_nbmLateDb.add (nbm::late::callOfLine (f.readLine ()));
         }
-      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi");
+      m_nbmLateDb.finish ();
+      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi, "
+                << m_nbmLateDb.bytes () / 1024 << " KB");
     }
   auto const w = message.split (' ', Qt::SkipEmptyParts);
   if (w.size () < 2) {*why = "messaggio corto"; return false;}
@@ -498,6 +510,13 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
   static QRegularExpression const callRe {R"(^[A-Z0-9]{1,3}/?[A-Z0-9]*\d[A-Z0-9/]*$)"};
   static QRegularExpression const gridRe {R"(^[A-R]{2}\d\d$)"};
   static QRegularExpression const rptRe {R"(^R?[+-]\d\d$|^(RR73|RRR|73)$)"};
+  // IC8TEM-Claude (12/12, IC8TEM: «per call composti parlo di 6W/IK2HKT oppure 7O73T oppure DL50SANTA»): un DX non
+  // standard che non è in ALLCALL7/CALL3 e che non ho ancora decodificato (preso dal cluster o scritto a mano) faceva
+  // scartare come «nominativo sconosciuto» proprio le righe tardive del mio QSO. Il nominativo nella casella DX lo
+  // ha scelto l'operatore: vale come noto, anche nella forma base (Radio::base_callsign da tutte e due le parti:
+  // DX 6W/IK2HKT, KH6/IK2HKT o IK2HKT/P e riga con IK2HKT, o il contrario).
+  auto const dxCall = ui->dxCallEntry->text ().trimmed ().toUpper ();
+  auto const dxBase = Radio::base_callsign (dxCall);
   int calls = 0;
   for (int i = 0; i < w.size (); ++i)
     {
@@ -509,7 +528,8 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
       if (!m_nbmLateDb.contains (x) && !m_nbmLateDb.contains (base) && !m_nbmLateCalls.contains (x) && !m_nbmLateCalls.contains (base)
-          && x != m_config.my_callsign ())
+          && x != m_config.my_callsign ()
+          && (dxCall.size () < 3 || (x != dxCall && Radio::base_callsign (x) != dxBase)))
         {*why = "nominativo sconosciuto: " + x; return false;}
     }
   if (!calls) {*why = "nessun nominativo"; return false;}

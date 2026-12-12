@@ -152,6 +152,15 @@ void TransceiverBase::set (TransceiverState const& s,
                                        // Tx to Rx
               }
 
+          // v360 (seconda revisione, 12/12, difetto 7): un set senza richiesta per un percorso dice comunque quale
+          // frequenza si vuole li'. Una richiesta ancora in attesa con un'altra frequenza (per esempio la TX del Fake It
+          // a fine TX) diventa superata: frequency_poll_complete non la rimanda
+          for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
+            if (!s.frequency_request (path))
+              {
+                auto const wanted = path == RigFrequency::Path::Tx ? s.tx_frequency () : s.frequency ();
+                if (wanted) last_wanted_[path == RigFrequency::Path::Tx] = wanted;
+              }
           if (s.frequency_request (RigFrequency::Path::Rx)
               || s.frequency_request (RigFrequency::Path::Tx))
             {
@@ -380,8 +389,13 @@ void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::
   auto const current = index ? actual_.tx_frequency () : actual_.frequency ();
   bool const arrangement_matches = (!index || actual_.split () == (value != 0))
     && (s.mode () == UNK || s.mode () == actual_.mode ());
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): al PTT-on (force sul percorso TX) una richiesta TX ancora
+  // in attesa (comando split perso, rinvii in corso fino a circa 4,5 s) non si salta: si rimanda do_tx_frequency
+  // prima di do_ptt(true), come il vecchio «about to tx split». Icom LAN, DXLab e CAT nativo in TX non rileggono la
+  // frequenza, quindi frequency_poll_complete non arriva mai al Failed e tutta la TX usciva sul VFO split vecchio
   if (same_operation (request, cached.request)
       && cached.outcome != Outcome::Deferred
+      && !(index && force && cached.outcome == Outcome::Pending)
       && (cached.outcome != Outcome::Established || (current == value && arrangement_matches && !force)))
     {
       Q_EMIT frequency_result (cached);
@@ -394,6 +408,9 @@ void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::
   Result result {request, Outcome::Pending, Basis::Retained, current};
   frequency_results_[index] = result;
   frequency_polls_remaining_[index] = polls_to_stabilize;
+  frequency_resends_remaining_[index] = frequency_resends;
+  frequency_modes_[index] = s.mode ();
+  last_wanted_[index] = value;
   if (request.target != value || (!index && !value))
     {
       result.outcome = Outcome::Rejected;
@@ -478,10 +495,79 @@ void TransceiverBase::frequency_poll_complete ()
           && frequency_readback_expected (path, result.request.target)
           && frequency_polls_remaining_[index] && !--frequency_polls_remaining_[index])
         {
+          // IC8TEM-Claude (12/12, IC8TEM: «pure con split rig correggi la qrg se c'è rientro o perdita dei
+          // pacchetti»; log di IK0NHT 11/12 05:48:16 UTC, split Rig su rigctl: «La radio non ha accettato via CAT la
+          // frequenza di trasmissione (split) 3.571 MHz» senza nessun errore di Hamlib): una frequenza che le letture
+          // non confermano entro polls_to_stabilize letture non e' per forza rifiutata. Col rientro di RF o con un
+          // pacchetto CAT perso il comando non e' arrivato, e prima si chiudeva la radio con l'avviso. Ora si rimanda
+          // lo stesso comando fino a frequency_resends volte (solo in ricezione: in TX si aspetta la fine) e solo
+          // dopo si da' per fallita come prima.
+          // v360 (seconda revisione avversaria del 12/12, 9 difetti): il rinvio vale SOLO in ricezione pulita e per una
+          // richiesta ancora attuale. In TX (PTT voluto o letto) si fa come la 1.9.0: Failed alla terza lettura, poi
+          // close_rig, shutdown e do_ptt(false). Cosi' una TX partita sul VFO split vecchio si ferma (difetto 1) e un
+          // PTT-off perso col Fake It non lascia la radio in TX senza limite (difetto 2). Una richiesta di un altro
+          // percorso (la TX del Fake It sullo slot RX, difetto 4) o superata da un set dopo (difetto 7) non si rimanda
+          // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): il «Failed in TX» qui sopra vale solo per i backend
+          // che in TX rileggono la frequenza (Hamlib): Icom LAN, DXLab e CAT nativo in TX non contano le letture
+          // (frequency_readback_expected falso col PTT), per loro la TX sul VFO giusto la garantisce apply_frequency,
+          // che al PTT-on rimanda la richiesta TX ancora in attesa. Anche il difetto 2 (PTT-off perso) si chiude cosi'
+          // solo se il PTT si legge dalla radio e c'e' una richiesta RX in attesa
+          bool const transmitting = requested_.ptt () || actual_.ptt ();
+          bool const current = result.request.path == path && last_wanted_[index]
+            && within_resolution (result.request.target, last_wanted_[index], frequency_resolution_);
+          if (frequency_resends_remaining_[index] && !transmitting && current)
+            {
+              --frequency_resends_remaining_[index];
+              frequency_polls_remaining_[index] = polls_to_stabilize;
+              CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
+                           << " Hz non confermata dalla radio (comando CAT perso? rientro di RF?): comando ripetuto, restano "
+                           << frequency_resends_remaining_[index] << " tentativi");
+              resend_frequency (path);
+              continue;
+            }
+          if (transmitting)
+            CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
+                         << " Hz non confermata dalla radio in TX: rifiutata (la radio si chiude e il PTT si spegne)");
           result.outcome = Outcome::Failed;
           Q_EMIT frequency_result (result);
         }
     }
+}
+
+void TransceiverBase::resend_frequency (RigFrequency::Path path)
+{
+  using namespace RigFrequency;
+  auto const index = path == Path::Tx;
+  auto& result = frequency_results_[index];
+  auto const request = result.request;
+  if (!request || result.outcome != Outcome::Pending) return;
+  // come apply_frequency: durante il comando le letture appartengono all'operazione in corso
+  auto const previous = active_frequency_[index];
+  auto const previous_result = active_frequency_result_[index];
+  active_frequency_[index] = request;
+  active_frequency_result_[index] = &result;
+  try
+    {
+      if (index)
+        {
+          do_tx_frequency (request.target, frequency_modes_[index], false);
+          if (result.outcome != Outcome::Deferred) do_post_tx_frequency (request.target, frequency_modes_[index]);
+        }
+      else
+        {
+          do_frequency (request.target, frequency_modes_[index], false);
+          if (result.outcome != Outcome::Deferred) do_post_frequency (request.target, frequency_modes_[index]);
+        }
+    }
+  catch (...)
+    {
+      active_frequency_[index] = previous;
+      active_frequency_result_[index] = previous_result;
+      throw;
+    }
+  active_frequency_[index] = previous;
+  active_frequency_result_[index] = previous_result;
+  if (result.outcome != Outcome::Pending) Q_EMIT frequency_result (result);
 }
 
 void TransceiverBase::frequency_evidence (RigFrequency::Path path, Frequency value,

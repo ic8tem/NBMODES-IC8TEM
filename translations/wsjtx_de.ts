@@ -14448,6 +14448,18 @@ Log-Auszug: die Mittwochs-QSOs in Ihrem ADIF-Log und in ALL.TXT.</translation>
         <translation>NBMODES verbindet sich alle 5 s selbst neu; das Senden bleibt aus, bis Sie es wieder aktivieren.</translation>
     </message>
     <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Audio verloren: die letzten %1 s der Periode kamen zu spät an und wurden nicht dekodiert. Ursachen: PC zu ausgelastet, Soundkarte oder USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Das Funkgerät antwortet nicht: Ist es eingeschaltet? Stimmen Kabel und Port? Benutzt ein anderes Programm (Ham Radio Deluxe, Log4OM, N1MM...) den Port des Funkgeräts?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Nach der ersten Minute versucht es alle 30 s.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
         <source>restarting the sound card: attempt %1, next in %2 s</source>
         <translation>Soundkarte wird neu gestartet: Versuch %1, nächster in %2 s</translation>

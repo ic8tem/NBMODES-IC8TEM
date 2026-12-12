@@ -17,6 +17,10 @@ namespace
   {
   public:
     explicit FrequencyRig (logger_type * logger) : TransceiverBase {logger, nullptr} {}
+    // IC8TEM-Claude (12/12): letture in piu' prima del rifiuto, per i comandi rimandati (frequency_resends)
+    static constexpr unsigned resend_polls = polls_to_stabilize * frequency_resends;
+    static constexpr unsigned resends = frequency_resends;
+    void transmitting (bool on) {update_PTT (on);}
     std::function<void (Frequency)> rx_operation;
     std::function<void (Frequency)> tx_operation;
     std::function<void ()> mode_refresh;
@@ -26,7 +30,15 @@ namespace
     bool readback_expected = false;
     bool mode_readable = false;
     bool readable = true;
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): falso come Icom LAN, DXLab e CAT nativo, che in TX non
+    // rileggono la frequenza; ptt_on_commands conta i do_ptt(true) per provare l'ordine frequenza TX / PTT
+    bool readback_in_tx = true;
+    int ptt_on_commands = 0;
     int resolution_code = 0;
+    // v360 (seconda revisione, 12/12): ultimo valore e modo comandati, per provare i casi 7 e 9
+    Frequency last_rx = 0;
+    MODE last_rx_mode = UNK;
+    MODE last_tx_mode = UNK;
     void observe_rx (Frequency value) {update_rx_frequency (value, Basis::Readback);}
     void observe_tx (Frequency value) {update_other_frequency (value, Basis::Readback);}
     void defer_rx () {defer_frequency (Path::Rx);}
@@ -45,22 +57,25 @@ namespace
   private:
     int do_start () override {observe_rx (14074000); observe_tx (0); return resolution_code;}
     void do_stop () override {}
-    void do_frequency (Frequency value, MODE, bool) override
+    void do_frequency (Frequency value, MODE mode, bool) override
     {
       ++rx_commands;
+      last_rx = value;
+      last_rx_mode = mode;
       if (rx_operation) rx_operation (value);
       else update_rx_frequency (value);
     }
-    void do_tx_frequency (Frequency value, MODE, bool) override
+    void do_tx_frequency (Frequency value, MODE mode, bool) override
     {
       ++tx_commands;
+      last_tx_mode = mode;
       if (tx_operation) tx_operation (value);
       else {update_other_frequency (value); update_split (value != 0);}
     }
     void do_mode (MODE mode) override {++mode_commands; update_mode (mode);}
-    void do_ptt (bool value) override {update_PTT (value);}
+    void do_ptt (bool value) override {if (value) ++ptt_on_commands; update_PTT (value);}
     bool frequency_readback_expected (Path, Frequency) const override
-    {return readback_expected && readable;}
+    {return readback_expected && readable && (readback_in_tx || !state ().ptt ());}
     bool mode_readback_expected () const override {return mode_readable;}
     void refresh_mode_observation () override {if (mode_refresh) mode_refresh ();}
   };
@@ -374,7 +389,7 @@ private Q_SLOTS:
         QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome,
                   established ? Outcome::Established : Outcome::Pending);
       }
-    rig.poll_complete ();
+    for (unsigned i = 0; i <= FrequencyRig::resend_polls; ++i) rig.poll_complete ();
     auto const result = qvariant_cast<Result> (results.last ().at (0));
     QCOMPARE (result.outcome, established ? Outcome::Established : Outcome::Failed);
     QCOMPARE (result.request.generation, quint64 {1});
@@ -485,7 +500,7 @@ private Q_SLOTS:
         auto const result = qvariant_cast<Result> (arguments.at (0));
         if (result.request.path == Path::Tx) QCOMPARE (result.outcome, Outcome::Pending);
       }
-    rig.poll_complete ();
+    for (unsigned i = 0; i <= FrequencyRig::resend_polls; ++i) rig.poll_complete ();
     auto const tx = qvariant_cast<Result> (results.last ().at (0));
     QCOMPARE (tx.request.id, quint64 {11});
     QCOMPARE (tx.request.path, Path::Tx);
@@ -512,8 +527,193 @@ private Q_SLOTS:
     rig.observe_rx (144200002);
     for (int i = 0; i < 2; ++i) rig.poll_complete ();
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
-    rig.poll_complete ();
+    for (unsigned i = 0; i <= FrequencyRig::resend_polls; ++i) rig.poll_complete ();
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
+  }
+
+  // IC8TEM-Claude (12/12, IC8TEM: «pure con split rig correggi la qrg se c'è rientro o perdita dei pacchetti»):
+  // la frequenza TX (split Rig) non confermata dalle letture si rimanda, e se il secondo invio arriva non c'e'
+  // nessun rifiuto (prima: radio chiusa con «La radio non ha accettato via CAT la frequenza di trasmissione»)
+  void lost_split_command_is_resent_before_failing ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    bool lose = true;
+    Radio::Frequency radio_tx = 0;
+    rig.tx_operation = [&] (Radio::Frequency value) { if (!lose) radio_tx = value; };   // il primo comando si perde
+    auto state = request (10, 3573000, 3571500);
+    state.frequency_request (Path::Rx, {});
+    state.mode (Transceiver::DIG_U);
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    rig.last_tx_mode = Transceiver::UNK;
+    for (unsigned i = 0; i < 3; ++i)
+      {
+        rig.observe_tx (radio_tx);
+        rig.poll_complete ();
+      }
+    QCOMPARE (rig.tx_commands, 2);   // rimandato, nessun rifiuto
+    QCOMPARE (rig.last_tx_mode, Transceiver::DIG_U);   // v360 (caso 9): il rinvio porta il modo dell'operazione
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    lose = false;
+    // il secondo e' andato perso anche lui: si rimanda ancora; il terzo arriva
+    for (unsigned i = 0; i < 3; ++i)
+      {
+        rig.observe_tx (radio_tx);
+        rig.poll_complete ();
+      }
+    QCOMPARE (rig.tx_commands, 3);
+    rig.observe_tx (radio_tx);
+    QCOMPARE (radio_tx, Radio::Frequency {3571500});
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Established);
+    for (int i = 0; i < 20; ++i) rig.poll_complete ();
+    QCOMPARE (rig.tx_commands, 3);
+  }
+
+  // v360 (seconda revisione del 12/12, caso 2): radio letta in TX senza che la TX sia voluta (PTT-off perso col
+  // rientro di RF). Niente rinvio e niente attesa: alla terza lettura Failed come nella 1.9.0, cosi' close_rig e
+  // shutdown rimandano do_ptt(false) invece di lasciare la radio in TX senza limite
+  void unconfirmed_frequency_fails_when_rig_reads_ptt ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    rig.rx_operation = [] (Radio::Frequency) {};   // la radio non cambia mai
+    auto state = request (10, 7074000, 0);
+    state.frequency_request (Path::Tx, {});
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    rig.transmitting (true);
+    for (unsigned i = 0; i < 2; ++i) rig.poll_complete ();
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 1);   // nessun comando di frequenza a una radio in TX
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
+  }
+
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): split Rig con un backend che in TX non rilegge la
+  // frequenza (Icom LAN, DXLab, CAT nativo). Il comando TX si perde e la richiesta resta in attesa (rinvii); la TX
+  // parte con la stessa richiesta: il comando di frequenza TX va rimandato prima del PTT, altrimenti tutta la TX
+  // esce sul VFO split vecchio (in TX le letture non contano e il Failed non arriva mai)
+  void pending_split_frequency_is_resent_before_ptt_on ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.readback_in_tx = false;
+    rig.start (1);
+    bool lose = true;
+    int tx_before_ptt = 0;
+    rig.tx_operation = [&] (Radio::Frequency value) {
+      if (!rig.ptt_on_commands) ++tx_before_ptt;
+      if (!lose) rig.observe_tx (value);
+    };
+    auto state = request (10, 3573000, 3571500);
+    state.frequency_request (Path::Rx, {});
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    lose = false;
+    state.ptt (true);
+    rig.set (state, 3);
+    QCOMPARE (rig.tx_commands, 2);      // rimandato al PTT-on
+    QCOMPARE (tx_before_ptt, 2);        // e prima del do_ptt(true)
+    QCOMPARE (rig.ptt_on_commands, 1);
+    auto const last = qvariant_cast<Result> (results.last ().at (0));
+    QCOMPARE (last.request.path, Path::Tx);
+    QCOMPARE (last.outcome, Outcome::Established);
+  }
+
+  // v360 (caso 1): split Rig, la frequenza TX dello split non arriva (comando perso al cambio banda) e la TX parte:
+  // PTT voluto ma non riletto (rigctl). Alla terza lettura Failed, quindi la radio si chiude e il PTT si spegne invece
+  // di trasmettere tutto il periodo sul VFO split vecchio
+  void unconfirmed_split_frequency_fails_while_transmitting ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    rig.tx_operation = [] (Radio::Frequency) {};   // il VFO TX resta sulla banda vecchia
+    auto state = request (10, 3573000, 3571500);
+    state.frequency_request (Path::Rx, {});
+    state.ptt (true);
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    rig.transmitting (false);   // rigctl: il PTT riletto resta spento anche in TX, conta il PTT voluto
+    for (unsigned i = 0; i < 2; ++i) rig.poll_complete ();
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    rig.poll_complete ();
+    QCOMPARE (rig.tx_commands, 1);
+    auto const last = qvariant_cast<Result> (results.last ().at (0));
+    QCOMPARE (last.request.path, Path::Tx);
+    QCOMPARE (last.outcome, Outcome::Failed);
+  }
+
+  // v360 (caso 4): la richiesta TX che il Fake It mette sullo slot RX durante la TX non si rimanda in ricezione
+  void resend_skips_request_of_another_path ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    rig.rx_operation = [] (Radio::Frequency) {};
+    State state;
+    state.online (true);
+    state.frequency (3571500);
+    state.frequency_request (Path::Rx, {1, 10, Path::Tx, 3571500});
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    QCOMPARE (rig.rx_commands, 1);
+    for (unsigned i = 0; i < 3 * (FrequencyRig::resends + 1); ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 1);
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
+  }
+
+  // v360 (caso 7): una richiesta superata da un set senza richiesta su un'altra frequenza non si rimanda
+  void superseded_request_is_not_resent ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    rig.rx_operation = [] (Radio::Frequency) {};
+    auto state = request (10, 7074000, 0);
+    state.frequency_request (Path::Tx, {});
+    rig.set (state, 2);
+    QCOMPARE (rig.last_rx, Radio::Frequency {7074000});
+    State later;
+    later.online (true);
+    later.frequency (7076000);
+    rig.set (later, 3);
+    auto const commands = rig.rx_commands;
+    for (unsigned i = 0; i < 3 * (FrequencyRig::resends + 1); ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, commands);
+    QVERIFY (rig.last_rx != Radio::Frequency {7074000});
+  }
+
+  // v360 (caso 9): in ricezione il rinvio porta anche il modo dell'operazione
+  void resend_in_receive_keeps_mode ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.start (1);
+    rig.rx_operation = [] (Radio::Frequency) {};
+    auto state = request (10, 7074000, 0);
+    state.frequency_request (Path::Tx, {});
+    state.mode (Transceiver::DIG_U);
+    rig.set (state, 2);
+    rig.last_rx_mode = Transceiver::UNK;
+    for (unsigned i = 0; i < 3; ++i) rig.poll_complete ();
+    QCOMPARE (rig.rx_commands, 2);
+    QCOMPARE (rig.last_rx, Radio::Frequency {7074000});
+    QCOMPARE (rig.last_rx_mode, Transceiver::DIG_U);
   }
 
   void both_paths_have_independent_results ()
@@ -731,11 +931,29 @@ private Q_SLOTS:
         for (auto const& arguments : results)
           QVERIFY (qvariant_cast<Result> (arguments.at (0)).outcome != Outcome::Failed);
       }
+    // IC8TEM-Claude (12/12): alla terza lettura il comando RX si rimanda (frequency_resends) invece di fallire;
+    // il rifiuto arriva dopo gli altri tentativi, sempre con letture che non tornano
     rig.observe_rx (14074000);
     rig.poll_complete ();
-    auto const failed = qvariant_cast<Result> (results.last ().at (0));
-    QCOMPARE (failed.request.id, quint64 {10});
-    QCOMPARE (failed.outcome, Outcome::Failed);
+    for (auto const& arguments : results)
+      QVERIFY (qvariant_cast<Result> (arguments.at (0)).outcome != Outcome::Failed
+               || qvariant_cast<Result> (arguments.at (0)).request.path != Path::Rx);
+    for (unsigned i = 0; i < FrequencyRig::resend_polls; ++i)
+      {
+        rig.observe_rx (14074000);
+        rig.poll_complete ();
+      }
+    bool rx_failed = false;
+    for (auto const& arguments : results)
+      {
+        auto const result = qvariant_cast<Result> (arguments.at (0));
+        if (result.request.path == Path::Rx && result.outcome == Outcome::Failed)
+          {
+            QCOMPARE (result.request.id, quint64 {10});
+            rx_failed = true;
+          }
+      }
+    QVERIFY (rx_failed);
   }
 
   void optimistic_current_value_does_not_establish_a_new_request ()

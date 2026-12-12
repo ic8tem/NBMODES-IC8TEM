@@ -49,6 +49,13 @@ void MainWindow::nbmCqReturnSetup ()
   nbmCqReturnUpdate ();
 }
 
+// 12/12 (IZ8DSX, IC-9700, MSK144 144,360 -> TX 144,277): «Tx CQ nnn» vale solo con la casella e la frequenza nnn in vista
+bool MainWindow::nbmCqTxActive () const
+{
+  return nbm::cqret::callingFrequencyActive (ui->cbCQTx->isEnabled (), nbm::shown (ui->cbCQTx), ui->cbCQTx->isChecked (),
+                                             nbm::shown (ui->sbCQTxFreq));
+}
+
 nbm::cqret::Now MainWindow::nbmCqReturnNow () const
 {
   nbm::cqret::Now n;

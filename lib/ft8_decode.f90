@@ -1,6 +1,7 @@
 module ft8_decode
   use packjt77, only: pack77_state
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
+  use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
   integer, parameter, private :: MAX_EARLY=200,NPTS=15*12000,NSAVED_TONES=79
@@ -510,51 +511,45 @@ end subroutine decode
 ! (blocchi da 1,3 ms oltre 5 volte il valore mediano) vengono azzerati in una copia
 ! dell'audio, poi un passaggio di decodifica sulla copia aggiunge solo i messaggi nuovi
 ! (quelli gia' decodificati senza blanker sono in known). nblanked = blocchi azzerati.
+! IC8TEM-Claude (12/12, voce 370, IC8TEM: «le altre 1 2 3 5 compila»): ifill/iref scelgono come si sostituisce
+! l'impulso (0 azzera, 1 linea retta, 2 LPC) e il riferimento (0 globale, 1 locale con tetto di durata): il primo
+! passaggio resta quello di prima (0,0), il passaggio di riparazione gira dopo gli altri motori (nbm_blank.f90).
   subroutine decode_blanked(this,callback,iwave,nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest, &
-       lft8apon,lapcqonly,napwid,mycall12,hiscall12,known,nknown,nblanked,nfound)
+       lft8apon,lapcqonly,napwid,mycall12,hiscall12,known,nknown,ifill,iref,nblanked,nfound,lnolimit)
     use ft8_codec_context, only: get_ft8_codec_state
     include 'ft8/ft8_params.f90'
     class(ft8_decoder), intent(inout) :: this
     procedure(ft8_decode_callback) :: callback
     integer*2, intent(in) :: iwave(NPTS)
-    integer, intent(in) :: nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest,napwid,nknown
+    integer, intent(in) :: nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest,napwid,nknown,ifill,iref
     logical, intent(in) :: lft8apon,lapcqonly
+    ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): lnolimit = file da disco o riprova dell'operatore,
+    ! nessun tempo limite; in aria il ciclo si ferma come il passaggio principale (timestamp/tseq, sotto).
+    logical, intent(in) :: lnolimit
+    real*8 tsec,tseq
+    character*12 ctime
     character*12, intent(in) :: mycall12,hiscall12
     character*37, intent(in) :: known(*)
     integer, intent(out) :: nblanked,nfound
-    parameter (MAXCAND=600,NBLK=16)
+    parameter (MAXCAND=600)
     real, allocatable :: ddb(:)
-    real sbase(NH1),candidate(3,MAXCAND),brms(NPTS/NBLK),srt(NPTS/NBLK)
+    real sbase(NH1),candidate(3,MAXCAND)
     integer apsym2(58),aph10(10),itone(NN)
     character*12 my12,his12
     character*37 msg37,newmsgs(100)
     logical newdat,lsub,lagain,dupe
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
-    integer nb,ib,i,j,ncand,maxc,icand,iaptype,nharderrors,nbadcrc,iappass,nsnr,ncont,nprog,nfq,nft,ndep,napw,nnew
-    real f1,xdt,xbase,dmin,xsnr,qual,sync,syncmin,med
+    integer i,j,ncand,maxc,icand,iaptype,nharderrors,nbadcrc,iappass,nsnr,ncont,nprog,nfq,nft,ndep,napw,nnew
+    real f1,xdt,xbase,dmin,xsnr,qual,sync,syncmin
 
     nblanked=0
     nfound=0
-    nb=NPTS/NBLK
-    do ib=1,nb
-       brms(ib)=sqrt(sum((real(iwave((ib-1)*NBLK+1:ib*NBLK)))**2)/NBLK)
-    enddo
-    srt=brms
-    call shell(nb,srt)
-    med=srt(nb/2)
-    if(med.le.0.0) return
     allocate(ddb(NPTS))
     ddb=real(iwave)
-    do ib=1,nb
-       if(brms(ib).gt.5.0*med) then
-          nblanked=nblanked+1
-          i=max(1,(ib-1)*NBLK+1)
-          j=min(NPTS,(ib+1)*NBLK)
-          ddb(i:j)=0.0
-       endif
-    enddo
-    if(nblanked.eq.0 .or. nblanked.gt.nb/3) then
+    call nbm_blank_real(ddb,NPTS,ifill,iref,nblanked)
+    if(nblanked.le.0) then
+       nblanked=0
        deallocate(ddb)
        return
     endif
@@ -571,6 +566,15 @@ end subroutine decode
     nnew=0
     newdat=.true.
     do icand=1,ncand
+       ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con impulsi (recinto elettrico, linea) il ciclo
+       ! su 600 candidati con AP e OSD, in un solo thread, costa 1-2 s sui PC a 2 core; ora i passaggi NB2 sono
+       ! due (azzeramento e riparazione ft8nb2r) e senza limite sforavano nel periodo di TX dopo, ritardando
+       ! risposte e Multi Answer. Ci fermiamo a 1 s dentro il periodo successivo (tseq 16,0: tseq va da 10 a 25,
+       ! 15 = confine del periodo), come il passaggio principale fa con 14,3/13,4 nelle passate 47 e 41.
+       if(.not.lnolimit) then
+          call timestamp(tsec,tseq,ctime)
+          if(tseq.ge.16.0d0) exit
+       endif
        sync=candidate(3,icand)
        f1=candidate(1,icand)
        xdt=candidate(2,icand)

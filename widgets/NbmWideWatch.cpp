@@ -19,6 +19,7 @@
 #include <QVBoxLayout>
 #include <QSettings>
 #include <QStyle>
+#include <QSpinBox>
 #include <algorithm>
 #include <cmath>
 #include <complex>
@@ -56,7 +57,7 @@ namespace nbm
     row->addWidget (new QLabel {tr ("Frequencies (MHz)"), this});
     edit_ = new QLineEdit {this};
     edit_->setToolTip (tr ("Comma separated dial frequencies in MHz; all must fall inside the SDR band. "
-                           "A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; "
+                           "A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; "
                            "without a mode it uses the mode chosen on the right"));
     row->addWidget (edit_, 1);
     modeBox_ = new QComboBox {this};
@@ -102,10 +103,14 @@ namespace nbm
         edit_->setText (t.join (", "));
         LOG_INFO ("Ascolto a banda larga: segmento " << g.name << ", " << t.size () << " canali");
       });
-    table_ = new QTableWidget {0, 6, this};
-    table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC")});
+    // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): colonna Modo visibile (prima stava solo nascosta nella colonna UTC),
+    // in fondo per non spostare le colonne che legge rowInfo
+    table_ = new QTableWidget {0, 7, this};
+    table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC"), tr ("Mode")});
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
-    table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster"));
+    table_->setColumnWidth (6, fontMetrics ().horizontalAdvance (QStringLiteral ("FT8 ")) + 16);   // revisione: non ruba spazio al messaggio a 1024x768
+    table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · "
+                            "red: a call to me, orange: Wanted, violet: new DXCC"));
     // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti, un rigo per nominativo e banda, il piu' recente in cima
     heard_ = new QTableWidget {0, 9, this};
     heard_->setHorizontalHeaderLabels ({tr ("Call"), tr ("Band"), tr ("Mode"), tr ("MHz"), tr ("dB"), tr ("UTC"), tr ("Count"), tr ("DXCC"), tr ("New")});
@@ -145,10 +150,55 @@ namespace nbm
                           "It also needs \"Enable PSK Reporter Spotting\" in Settings › Reporting. "
                           "Leave it off if the SDR frequency is not exact: the spots would be public and wrong."));
     connect (psk_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT pskReportingChanged (on);});
+    // IC8TEM-Claude (12/12, voce 392): avvisi della banda larga e «Pulisci» (JTSkimmer ha tutti e due)
+    alerts_ = new QCheckBox {tr ("Alerts"), this};
+    alerts_->setChecked (true);
+    alerts_->setToolTip (tr ("New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once "
+                             "every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: "
+                             "once every 10 minutes per station and band) also from these channels"));
+    connect (alerts_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT alertsChanged (on);});
+    auto * clear = new QPushButton {tr ("Clear"), this};
+    clear->setToolTip (tr ("Empties both lists"));
+    connect (clear, &QPushButton::clicked, this, [this] {
+        table_->setRowCount (0);
+        heard_->setRowCount (0);
+        decodes_ = 0;
+        status_->setText (tr ("%1 channels, %2").arg (dials_.size ()).arg (modesText ()));
+      });
     auto * bottom = new QHBoxLayout;
     bottom->addWidget (status_, 1);
+    bottom->addWidget (alerts_);
     bottom->addWidget (psk_);
+    bottom->addWidget (clear);
     v->addLayout (bottom);
+    // IC8TEM-Claude (12/12, voce 393, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, gruppo 2): uscite per gli altri
+    // programmi, tutte spente di serie
+    auto * feeds = new QHBoxLayout;
+    feeds->addWidget (new QLabel {tr ("Send to other programs:"), this});
+    feedUdp_ = new QCheckBox {tr ("UDP"), this};
+    feedUdp_->setToolTip (tr ("Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), "
+                              "as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. "
+                              "The client appears with the first wide decode; the extra UDP destinations do not get these lines"));
+    feedAll_ = new QCheckBox {tr ("ALL_WIDE file"), this};
+    feedAll_->setToolTip (tr ("Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. "
+                              "With many channels up to 100 MB a day: files older than 30 days are deleted"));
+    feedServer_ = new QCheckBox {tr ("DX cluster server, port"), this};
+    feedServer_->setToolTip (tr ("Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, "
+                                 "DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band "
+                                 "is spotted at most every 5 minutes"));
+    feedPort_ = new QSpinBox {this};
+    feedPort_->setRange (1024, 65535);
+    feedPort_->setValue (7300);
+    feedLan_ = new QCheckBox {tr ("also from the network"), this};
+    feedLan_->setToolTip (tr ("Also other computers of the local network can connect (Windows may ask to allow it in the firewall)"));
+    for (auto * w : {static_cast<QWidget *> (feedUdp_), static_cast<QWidget *> (feedAll_), static_cast<QWidget *> (feedServer_),
+                     static_cast<QWidget *> (feedPort_), static_cast<QWidget *> (feedLan_)})
+      feeds->addWidget (w);
+    feeds->addStretch (1);
+    v->addLayout (feeds);
+    for (auto * c : {feedUdp_, feedAll_, feedServer_, feedLan_})
+      connect (c, &QCheckBox::toggled, this, [this] {Q_EMIT feedsChanged ();});
+    connect (feedPort_, &QSpinBox::editingFinished, this, [this] {if (feedServer_->isChecked ()) Q_EMIT feedsChanged ();});
     connect (apply, &QPushButton::clicked, this, [this] {
         // IC8TEM-Claude (5/12, T3 multimodo): ogni frequenza puo' avere i suoi modi ("14.080 FT4")
         QList<double> d;
@@ -178,6 +228,35 @@ namespace nbm
   }
 
   bool WideWatch::pskReporting () const {return psk_->isChecked ();}
+
+  void WideWatch::setAlerts (bool on)
+  {
+    QSignalBlocker block {alerts_};
+    alerts_->setChecked (on);
+  }
+
+  bool WideWatch::alerts () const {return alerts_->isChecked ();}
+
+  void WideWatch::setFeeds (Feeds const& f)
+  {
+    QSignalBlocker b1 {feedUdp_}, b2 {feedAll_}, b3 {feedServer_}, b4 {feedLan_}, b5 {feedPort_};
+    feedUdp_->setChecked (f.udp);
+    feedAll_->setChecked (f.allWide);
+    feedServer_->setChecked (f.server);
+    feedLan_->setChecked (f.lan);
+    feedPort_->setValue (f.port);
+  }
+
+  WideWatch::Feeds WideWatch::feeds () const
+  {
+    Feeds f;
+    f.udp = feedUdp_->isChecked ();
+    f.allWide = feedAll_->isChecked ();
+    f.server = feedServer_->isChecked ();
+    f.lan = feedLan_->isChecked ();
+    f.port = feedPort_->value ();
+    return f;
+  }
 
   void WideWatch::callGridOf (QString const& message, QString& call, QString& grid)
   {
@@ -396,6 +475,9 @@ namespace nbm
       {
         if (l.ch != index) continue;
         wide::laneAdd (l.buf, l.period, l.mode, x, utcMs, [this, index, &l] (qint64 startMs, QVector<short> const& samples) {
+            // IC8TEM-Claude (12/12, voce 392, revisione): periodo soprattutto muto = coperto dalla propria TX (la
+            // sorgente SDR manda zeri, «Pausa in TX»): non si decodifica e non conta fra i saltati
+            if (wide::digitalSilence (samples) > 0.5) return;
             Job job;
             job.index = index;
             job.dialHz = dials_.value (index);
@@ -407,7 +489,8 @@ namespace nbm
               // IC8TEM-Claude (11/12, voce 11): N6 sotto il tetto comune di CPU delle reti; spenta, il canale ha
               // p=0,5 e non si salta mai per la rete
               nbm::NetBudget::Scope n6Cpu {nbm::Net::N6};
-              if (n6Cpu.on ())
+              // voce 394: la N6 ha imparato gli spettri FT8/FT4: un periodo MSK144 (ping di pochi decimi) non si giudica
+              if (n6Cpu.on () && job.mode != QLatin1String ("MSK144"))
                 {
                   n6Features (job);
                   job.p = n6Score (job.x);
@@ -441,8 +524,12 @@ namespace nbm
     if (!engine_)
       {
         engine_ = new MshvEngine {this};
+        engine_->setAllowMsk144 (true);   // IC8TEM-Claude (12/12, voce 394, F6): canali MSK144 (decoder di MSHV)
         connect (engine_.data (), &MshvEngine::decoded, this,
-                 [this] (QString const& utc, double, int, int db, int df, QString const& msg, bool) {onDecoded (utc, db, df, msg);});
+                 [this] (QString const& utc, double, int, int db, int df, QString const& msg, bool) {
+                     // voce 394, revisione: i dB MSK144 di MSHV (da -4 a +24) sulla scala di WSJT-X, come il secondo canale
+                     onDecoded (utc, cur_.mode == QLatin1String ("MSK144") ? MshvEngine::msk144DbToWsjtx (db) : db, df, msg);
+                   });
         connect (engine_.data (), &MshvEngine::finished, this, [this] {if (current_ >= 0) n6Learn (cur_, curDecodes_); decodeNext ();});
       }
     // N6: prima i canali con piu' probabilita' di segnale; quelli quasi certamente vuoti si saltano se c'e' coda,
@@ -577,12 +664,31 @@ namespace nbm
     bool newDxcc = false, newBand = false;
     // IC8TEM-Claude (4/12, T2): DXCC e novita' per la banda e il modo di questa finestra (prima: sempre FT8, senza banda)
     QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand) : QString {};
+    // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): una chiamata a me (rosso) o un Ricercato (arancio) si vedono
+    // subito anche qui, sopra il viola del DXCC nuovo. Il mio nominativo si confronta senza /P e prefissi (base)
+    bool toMe = false;
+    if (myCall)
+      {
+        auto const strip = [] (QString c) {
+            c.remove ('<').remove ('>');
+            auto const parts = c.split ('/');
+            QString best;
+            for (auto const& p : parts) if (p.size () > best.size ()) best = p;
+            return best;
+          };
+        auto const me = strip (myCall ().trimmed ().toUpper ());
+        // «IC8TEM K1ABC -10»: il primo nominativo e' il destinatario
+        toMe = !me.isEmpty () && w.value (0) != "CQ" && strip (w.value (0)) == me;
+      }
+    bool const isWanted = !call.isEmpty () && wanted && wanted (call, country, grid);
     table_->insertRow (0);
-    QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country};
+    QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country, mode};
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
-        if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});            // DXCC nuovo, come i colori delle decodifiche
+        if (toMe) it->setBackground (QColor {0xff, 0x30, 0x30, 70});
+        else if (isWanted) it->setBackground (QColor {0xff, 0x99, 0x00, 80});
+        else if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});       // DXCC nuovo, come i colori delle decodifiche
         if (w.value (0) == "CQ") {QFont f = it->font (); f.setBold (true); it->setFont (f);}
         if (c == 0) it->setData (Qt::UserRole, mode);
         if (c == 1) it->setData (Qt::UserRole, rf);   // la dial esatta (i canali del segmento hanno 4 decimali)
@@ -597,5 +703,6 @@ namespace nbm
                       .arg (call).arg (rf / 1e6, 0, 'f', 3)
                       + (skipped_ > 0 ? tr (" · %1 periods skipped").arg (skipped_) : QString {}));
     Q_EMIT spotted (utc, rf + df, db, words, mode);
+    Q_EMIT decodedRow (utc, rf, df, db, words, mode);     // voce 393
   }
 }

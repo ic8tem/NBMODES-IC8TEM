@@ -109,6 +109,14 @@ namespace nbm
         return State::AlreadyThere;
       return State::Ready;
     }
+
+    // 12/12 (IZ8DSX, IC-9700: «MSK144 144360 va a 277»): «Tx CQ nnn» manda il CQ su MHz + nnn kHz. Vale solo se
+    // l'operatore vede sia la casella sia la frequenza nnn: nella vista JTDX la casella era prestata da sola, senza
+    // scritta, e la TX andava su 144,277 senza che la frequenza si vedesse da nessuna parte.
+    inline bool callingFrequencyActive (bool boxEnabled, bool boxShown, bool boxChecked, bool frequencyShown)
+    {
+      return boxEnabled && boxShown && boxChecked && frequencyShown;
+    }
   }
 }
 

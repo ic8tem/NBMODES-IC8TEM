@@ -72,7 +72,7 @@ OperatingBand::Context MainWindow::operatingBandContext () const
       context.starting = programStart;
       context.bandHopping = ui->pbBandHopping->isChecked ();
       context.waitAndCall = ui->DX_Call_Button->isChecked ();
-      context.callingFrequency = ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) && ui->cbCQTx->isChecked ();
+      context.callingFrequency = nbmCqTxActive ();
       context.rememberTxPower = m_config.pwrBandTxMemory ();
       context.eraseActivity = m_config.erase_BandActivity ();
       context.preserveActivity = not_erase;

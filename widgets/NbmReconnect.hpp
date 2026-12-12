@@ -18,6 +18,10 @@ namespace nbm
   {
   public:
     static constexpr qint64 kIntervalMs = 5000;   // un tentativo ogni 5 s
+    // IC8TEM-Claude (12/12, log di IZ7NLJ): CAT perso per 33 minuti (18:59 -> 20:04, 369 tentativi ogni 5 s, FT-991
+    // che non rispondeva): con setSlowAfter (per il CAT 60 s) dopo il primo minuto un tentativo ogni 30 s
+    static constexpr qint64 kSlowIntervalMs = 30000;
+    void setSlowAfter (qint64 ms) {slowAfterMs_ = qMax<qint64> (0, ms);}
 
     // guasto visto all'ora now; il primo tentativo dopo firstDelayMs (0 = subito). Se la serie e'
     // gia' in corso non cambia nulla: i guasti dei tentativi falliti non rimandano il prossimo.
@@ -39,7 +43,7 @@ namespace nbm
     int attempt (qint64 now)
     {
       if (!retrying_) return 0;
-      next_ = now + kIntervalMs;
+      next_ = now + (slowAfterMs_ > 0 && now - downSince_ >= slowAfterMs_ ? kSlowIntervalMs : kIntervalMs);
       lastAttempt_ = now;
       return ++attempts_;
     }
@@ -84,6 +88,7 @@ namespace nbm
     qint64 lastAttempt_ {0};
     qint64 downSince_ {0};
     qint64 lastDownMs_ {0};
+    qint64 slowAfterMs_ {0};   // 0 = sempre ogni 5 s (scheda audio)
   };
 }
 

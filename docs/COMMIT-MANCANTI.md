@@ -7,6 +7,35 @@ IC8TEM, con la schermata della vista normale a 1024x768 (Attività di banda a tu
 - Non perdere le correzioni già fatte in nbmApplyMshvLayout, nbmMshvMsSide e nbmSetCardCompact (c3dac925e: JTDX con Tx1-Tx6 a 3 righe, minimi all'uscita dalla MSHV) e la MSHV ridisegnata da IC8TEM (v335).
 - Prove: foto con 33 decodifiche in Courier New 10 a 1366x768 e 1024x768, it/en/de, MSK144 e FT8, nessun taglio («tagliati: nessuno»).
 - **FATTA il 12/12** (vedi REQUISITI): resta da provare in aria e da far vedere a IC8TEM; non unita.
+## Voci 392, 393, 394 (12/12): funzioni di JTSkimmer (VE3NEA) scelte da IC8TEM, per dopo la 1.10.0
+
+IC8TEM: «studio per implementare le funzioni di jtskimmer di ve3nea», poi la scelta «1 2 3». Studio con 2 verifiche avversarie in `memoria/studio-jtskimmer-funzioni.md` (sezione «Scelta di IC8TEM»). Si parte dopo la pubblicazione della 1.10.0, un ramo `vNNN-…` per voce, mai durante le prove in aria. JTSkimmer è GPL-3.0 in C#: si prendono le idee riscritte in C++; se si traduce codice va conservata la nota «Copyright © 2024 Alex Shovkoplyas VE3NEA». Le voci 380 e 381 restano a parte (sono la base di F5/F7/F13).
+- **Voce 392, le facili (circa 5-8 giorni):** F20 pausa delle decodifiche SDR durante la TX (accesa di serie solo se serve; JTSkimmer la tiene spenta e ferma tutto), allarmi DXCC/Ricercati sulle righe della banda larga, F14 colori e colonne della banda larga, F2 correzione ppm dell'SDR (fattore 10⁻⁶; non applicarla due volte con rtl_tcp), F4 cursore della soglia del blanker.
+- **Voce 393, per altri programmi (circa 4-5 giorni):** F17 server cluster interno (TCP, porta di serie 7310), F16 UDP delle righe della banda larga (porta 7311), F15 file ALL_WIDE.TXT.
+- **Voce 394, EME e 6 m (circa 6-8 giorni):** F19 uscita I/Q in formato Linrad verso QMAP/MAP65 (coniugato e segno alternato per QMAP, buffer da 512, `userx_no=-1`; aggancio fuori dal thread col mutex), F6 MSK144/Q65/JT65 sui canali larghi (sottomodi Q65 per periodo, MSK144 a blocchi da 15 s). Misurare la CPU sui PC a 2 core prima di accenderla di serie.
+
+## Voce 390 (12/12): studio CPU e RAM sulla 1.10.0 (per la versione dopo la 1.10.0)
+
+IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e RAM, senza distruggere le prestazioni dell'intero programma».
+
+Studio con misure sull'eseguibile 1.10.0 (FT8, FT4, MSK144, FSK441, Q65; vista normale e compatta; corsa di 45 minuti) e sul registro dell'operatore (copia), con revisione avversaria. Nessun codice cambiato. Tabella completa: `NBMODES-build/memoria/studio-cpu-ram-12dic.md`. Da scegliere con IC8TEM; in ordine:
+- **Decodifiche identiche:**
+  - A1: database dei nominativi della fase tardiva (`QSet<QString>` di 1,32 M voci, `widgets/mainwindow_late.cpp:476-493`) sostituito da un vettore di hash. Risparmio −120 MB di RAM vera: nel registro il programma passa da 280 a 413 MB quando lo carica.
+  - A2: lavori periodici della GUI, tutti insieme (barra del periodo 5 volte/s, `displayDialFrequency` con unpolish/polish ogni secondo, orologio e riga «periodo» senza misura fissa, pillole delle bande ogni 500 ms). Valgono 50-70% della CPU della GUI a riposo.
+  - A3/A4/A6: picchi di CALL3 (`nbmVerifyCall3`, via completa di G7, reserve di `Call3Index`), da 35 a 165 MB.
+  - A5: TLS di 2,5 MB per thread nella sottrazione ft8var.
+  - A7: ricampionamento 11025 di MSHV fuori dalla GUI.
+  - A8: `.rodata` di ICU in sola lettura (−31,6 MB di impegnata).
+  - A9-A13: impegnata (d2, DecoderMs, .bss Fortran, motori MSHV non liberati).
+  - A14: storico dei pannelli più corto sui PC fino a 4 GB (`widgets/displaytext.cpp:161`, oggi 5000 righe). Nella corsa di 45 minuti la GUI cresce in modo lineare (+21 MB di RAM vera, +16 MB di impegnata); da misurare per 2-3 ore prima di decidere.
+- **Cambiano una funzione (decide IC8TEM):**
+  - B1: motore dei caratteri FreeType (−60% dei campioni attivi della GUI, aspetto un po' diverso).
+  - B2: motore MSHV della fase tardiva sui PC a 2 core (0,02 righe nuove a periodo per 1,6 s di CPU su i7).
+  - B3: fase tardiva saltata nei periodi trasmessi.
+  - B4: `mskrtd` fermo in TX.
+  - B5: difetto dei clic MSK144 mandati a MSHV a 11025 Hz invece di 12000.
+  - B6: ping automatici MSK144 più leggeri.
+- **Restano aperti come prima:** #17, #22, indici del logbook, motore della fase tardiva al cambio FT8↔FT4.
 
 ## Voce 381 (12/12 sera): sorgente SDR TCI visibile a chi la usa (IW2DNI, SunSDR), per la versione dopo la 1.10.0
 
@@ -18,6 +47,21 @@ IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente 
 5. Errore di apertura dell'SDR mostrato come «Errore nell'ingresso audio … riavvia da solo la scheda audio ogni 5 s» (non vero con l'SDR; testo non tradotto in inglese) (`Audio/NbmSdrTci.cpp:33-35`, `widgets/mainwindow_show_messages.cpp:18-19`); il segnale `error` dell'SDR invalida anche la scheda audio vera (`widgets/mainwindow.cpp:991`, `Configuration.cpp:2156-2159`).
 6. Registro: col doppio ascolto scrive «SDR: configurazione spenta» anche se il secondo canale gira; il secondo canale tace senza dirlo nei modi diversi da MSK144/FT8/FT4 (`widgets/mainwindow_nbmlayout.cpp:15213`).
 - Consiglio per IW2DNI già oggi: Strumenti › Ascolto a banda larga HF (SDR) (avvisi gialli sul flusso), « S» in Attività di banda, `localhost:40001#2` per il secondo ricevitore, righe «TCI I/Q: connesso» e «Doppio ascolto: periodo …» nel registro.
+## Voce 391 (12/12): numeri diversi per LDPC e superldpc in FT8, FT4, MSK144, poi «motore sensibile» (terzo motore, spento di serie)
+
+IC8TEM: «studia se numeri diversi applicati a ldpc o superldpc permettano comunque la decodifica del ft8, del ft4, del msk144: chiaramente se si riesca ad ottenere qualcosa di incrementale, non di decrementale rispetto all'attuale». Poi: «completa la compilazione, non fare exe, e manda alla generale per 1.10.0». Poi: «mi raccomando non voglio perdere lo status attuale. con nuovi parametri ldpc voglio un sistema alternativo ai due motori attuali».
+Ramo `claude/v391-ldpc-parametri-6942c5` (anche `v391-ldpc-parametri`), non unito, niente push. Resoconto e tabelle: `NBMODES-build/memoria/studio-ldpc-parametri.md`; banco fuori dal repository in `NBMODES-build/bench-v391`.
+- **Di serie non cambia nulla.** Il cambio FT4 `maxosd=3` di stamattina (0ed1c8e34) è tolto dal funzionamento di serie e spostato nel motore sensibile. A motore spento FT8 e FT4 danno righe identiche alla 1.10.0 (verificato riga per riga su set sintetici e 50 periodi veri).
+- **Fatto: «Motore sensibile (sperimentale)»**, voce del menu Decodifica, spento di serie (`NBM/SensitiveEngine`). Riprova solo ciò che originale e superldpc non hanno decodificato; le sue righe escono con «?» (grigie, come le decodifiche incerte).
+  - FT8 (decoder multithread, superldpc in modo 2 che è il predefinito): nell'ultimo giro di sottrazione, dopo che BP, OSD e superldpc falliscono, superldpc col preset sensibile (norder 6). Il risultato si tiene da parte e si usa solo se alla fine nessun decoder (anche SD/FT8S) ha trovato il segnale. Solo nella decodifica finale, non in quelle anticipate.
+  - FT4: un giro in più dopo quelli normali, con la sola terza passata OSD fuori dalla finestra RX.
+  - Si spegne da solo se «Adatta il decoder alla potenza del PC» ha già dovuto alleggerire il decoder.
+  - Banco: FT8 50 periodi veri +3 righe (1 confermata in aria, 2 con nominativi noti), nessuna persa, nessuna sospetta, CPU circa +4%; set sintetici A/B/DN e rumore: identici. FT4: +5 su 966 (sintetici), +4 su 1222 (banda affollata sintetica), nessuna persa, nessuna falsa nuova, rumore 0; CPU FT4 circa +45% a motore acceso.
+  - Provate e scartate per il motore: preset sensibile in tutti i giri (+7 ma 2 righe perse su 50 periodi veri), superldpc nei giri prima (anticipa righe che il decoder trova dopo la sottrazione e le segna «?» a torto).
+- **MSK144: resta com'è, anche nel motore sensibile.** OSD dopo il BP: false sui ping veri. BP 30 iterazioni: +3 sintetiche, nessuna falsa (rumore e 257 ping veri), nessuna riga vera in più: troppo poco per un motore a parte.
+- **FT8, numeri di serie: niente da cambiare.** BP 50 iterazioni: identico. OSD ordine 2 sempre: CPU ×4,5 e una falsa. superldpc preset 4: perde 9 righe vere. Scala LLR 3,00-3,20: più vere ma anche false nuove. superldpc spento: −42 righe su 2001 (conferma che serve).
+- Limiti noti: una riga «?» alimenta come le altre lo storico del periodo (suggerimenti per SD nel periodo dopo, storico AP); in modo superldpc 0 o 1 il motore FT8 non fa nulla; MSK144 non c'entra.
+- Da provare in aria: acceso il motore, FT8 e FT4 in banda affollata: le righe «?» devono essere poche e sensate, nessuna riga senza «?» deve sparire, la decodifica deve restare nel periodo sui PC lenti.
 
 ## Voce 380 (12/12 sera): TCI I/Q a 96 kHz, idee da JTSkimmer di VE3NEA (per la versione dopo la 1.10.0)
 
@@ -49,7 +93,8 @@ Richieste arrivate via WhatsApp il 10/12, nessun registro verboso di IK0NHT disp
 - **Lunga, altezza delle decodifiche** (IK0NHT, vocali del 10/12: «la parte bassa ... non è riducibile in altezza», «si vedono pochissime stazioni»): foto della voce 156 a 1366x768, vista normale classica: Attività di banda e Frequenza RX alte ~80 px, la scheda dei comandi ~420 px. Proposta: un divisore verticale fra i pannelli delle decodifiche e la scheda dei comandi (la scheda ha già la barra di scorrimento), memorizzato per vista. Tocca tutte le viste e il calcolo «non entra»: da decidere con IC8TEM. Vista JTDX: «Attività di banda a tutta altezza» nelle foto attuali entra già a 1024x768 (i 51/79 px di IK0NHT erano con la 1.6.0); il W&P della vista JTDX lo fa la voce 162 (`v162-jtdx-plancia`): non toccare il blocco basso senza avvisarla.
 - **Lunga, da diagnosticare col registro:** avviso «La radio non ha accettato via CAT la frequenza di trasmissione (split)» (14,072 con dial 14,074, e anche in 80 m). IK0NHT: «su jtdx non ho mai avuto questo problema». Serve il suo `NBMODES-verbose.log` attorno all'avviso (righe CAT, split Rig/Fake It, modello della radio).
 - Solo informazioni: TO9W in 80 m ricevuto meglio che con JTDX; 9Y4MD in 10 m decodificato da NBMODES e non da JTDX.
-- **11/12, nuove (ramo `ik0nht-110`):** fatta «poi attendi il DX» dopo la voce 250 (vedi REQUISITI). **Da diagnosticare col registro:** «ogni tanto compaiono ancora degli errori di controllo rig» (IK0NHT, 11/12 20:18 ora italiana): serve il suo `NBMODES-verbose.log` attorno all'errore (righe CAT/Hamlib, modello della radio, porta), insieme al caso split già sopra.
+- **11/12, nuove (ramo `ik0nht-110`):** fatta «poi attendi il DX» dopo la voce 250 (vedi REQUISITI). **Errori di controllo rig, DIAGNOSTICATI il 12/12** col registro di IK0NHT (10-11/12): l'unico errore vero è del 10/12 alle 21:37:12 UTC. Il programma CAT esterno su 127.0.0.1:4533 (Hamlib NET rigctl) smette di rispondere e poi rifiuta la connessione (errore 10061: nessun programma in ascolto); verso le 21:41 si ferma anche l'audio di VB-Audio Cable A. NBMODES ferma la TX, riprova ogni 5 s e si ricollega da solo alle 22:21:54 (407 tentativi). Da chiedere a IK0NHT quale programma serve la porta 4533. Da migliorare: il messaggio mostrato («Errore Hamlib: rig_token_lookup called for client») è testo di debug di Hamlib. Il caso split (11/12 05:48:16 UTC) è trattato: frequenza TX non confermata, ora il comando si rimanda (vedi REQUISITI del 12/12).
+- **12/12, CAT di IK0NHT tolto dalla 1.10.0 e rifatto per la versione dopo** (ramo `v360-cat-fakeit`, cartella `src-v360`): Fake It che rimette la RX e rinvio della frequenza non confermata (split Rig), con le correzioni dei 9 difetti della seconda revisione (vedi REQUISITI, «RIFATTE il 12/12»). Da unire dopo la 1.10.0 e provare in aria con split Rig e con Fake It.
 ## Voce 210 (11/12): secondo motore FSK441 «N» e scarto degli impulsi
 
 Ramo `v210-fsk441-n`, 5 commit (con questi documenti), non uniti; le unioni le decide IC8TEM.

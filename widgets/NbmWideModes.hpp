@@ -23,7 +23,10 @@ namespace nbm
     {
       QStringList out;
       QString const t = text.toUpper ();
-      for (auto const& m : {QStringLiteral ("FT8"), QStringLiteral ("FT4"), QStringLiteral ("FT2")})
+      // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F6): anche MSK144 (6 m e 2 m, es.
+      // «50.260 MSK144»), col decoder MSK144 di MSHV gia' usato dal secondo canale. Q65 e JT65 in EME passano invece
+      // dall'uscita I/Q verso QMAP/MAP65 (Audio/NbmIqOut.hpp): li' ci sono i loro decoder con la ricerca su 90 kHz.
+      for (auto const& m : {QStringLiteral ("FT8"), QStringLiteral ("FT4"), QStringLiteral ("FT2"), QStringLiteral ("MSK144")})
         if (t.contains (QRegularExpression {"(^|[^A-Z0-9])" + m + "($|[^A-Z0-9])"})) out << m;
       return out;
     }
@@ -190,7 +193,7 @@ namespace nbm
 
     inline qint64 periodMs (QString const& mode)
     {
-      return mode == "FT4" ? 7500 : mode == "FT2" ? 3750 : 15000;
+      return mode == "FT4" ? 7500 : mode == "FT2" ? 3750 : 15000;   // FT8 e MSK144 (periodi da 15 s, voce 394)
     }
 
     // una corsia (canale e modo): aggiunge l'audio a 12 kHz e, quando cambia il periodo, consegna quello finito
@@ -207,6 +210,27 @@ namespace nbm
         }
       period = idx;
       buf += x;
+    }
+
+    // IC8TEM-Claude (12/12, voce 392, revisione): parte del periodo fatta di «silenzio digitale» (tratti di almeno
+    // 10 ms di campioni esattamente zero). Durante la propria TX la sorgente SDR manda zeri al posto del canale (i tempi
+    // del periodo restano giusti): un periodo soprattutto muto non va al decoder. L'audio vero non ha mai 120 zeri di fila.
+    inline double digitalSilence (QVector<short> const& x, int minRun = 120)
+    {
+      if (x.isEmpty ()) return 0.0;
+      qint64 silent = 0;
+      int run = 0;
+      for (short v : x)
+        {
+          if (v == 0) ++run;
+          else
+            {
+              if (run >= minRun) silent += run;
+              run = 0;
+            }
+        }
+      if (run >= minRun) silent += run;
+      return double (silent) / double (x.size ());
     }
 
     // IC8TEM-Claude (7/12, voce 22, IC8TEM: «con Riempi a passi di 2,8 kHz un segnale … si vede anche nel canale

@@ -174,6 +174,10 @@ namespace nbm
             Q_EMIT finished ();
           }, Qt::QueuedConnection);
       }, Qt::QueuedConnection);
+    // IC8TEM-Claude (12/12, log di IZ7NLJ): il clic che aspettava il periodo parte dopo chi ascolta finished (che puo'
+    // chiedere subito il periodo seguente: allora il clic aspetta ancora)
+    connect (this, &MshvEngine::finished, this, &MshvEngine::startPendingPick,
+             static_cast<Qt::ConnectionType> (Qt::QueuedConnection | Qt::UniqueConnection));   // ensure dopo release: una sola
     LOG_INFO ("Modi MS di MSHV: decoder creato");
   }
 
@@ -273,6 +277,10 @@ namespace nbm
     dec_ = nullptr;
     mode_.clear ();
     ++modeSerial_;
+    // IC8TEM-Claude (12/12, revisione): la fine del periodo che girava non arrivera' piu' (decoder staccato): senza
+    // azzerare busy_ i clic dei 60 s dopo restavano in attesa di un periodo che non c'e'
+    busy_ = false;
+    pendingPick_ = PendingPick {};
     LOG_INFO ("Modi MS di MSHV: decoder liberato");
   }
 
@@ -313,6 +321,7 @@ namespace nbm
     if (m == "JT6M") jt6m::normalize (buf_);   // IC8TEM-Claude (10/12, voce 148): livello fisso (NbmJt6mLevel.hpp)
     picking_ = false;
     busy_ = true;
+    busySinceMs_ = QDateTime::currentMSecsSinceEpoch ();
     ++gen_;   // una richiesta nuova sostituisce quella che aspettava ancora il thread
     reqMode_ = m;
     reqSerial_ = modeSerial_;
@@ -325,7 +334,8 @@ namespace nbm
   // thread non ha ancora azzerato thred_busy SetDecode torna senza fare nulla e senza segnalare la fine.
   // Ora si aspetta (20 ms alla volta, al massimo 2 s) che il thread abbia finito; se non finisce si segnala
   // comunque la fine, cosi' chi aspetta non resta bloccato. La scelta col mouse (decodePick) passa di qui
-  // anche lei: se sostituisce un periodo in attesa, la fine arriva comunque dalla sua decodifica.
+  // anche lei: se sostituisce un clic in attesa, la fine arriva comunque dalla sua decodifica (revisione 12/12: un
+  // periodo in attesa non si sostituisce piu', il clic aspetta dietro di lui: startPendingPick).
   // Limite noto: SetDecode torna in silenzio anche sotto le lunghezze minime di MSHV (FT8 6 s, FT4 4 s, FT2 2 s);
   // oggi i periodi passati sono piu' lunghi (WideWatch almeno l'80% del periodo, fase tardiva periodi interi).
   // IC8TEM-Claude (5/12, T3 multimodo): il modo del periodo (banda larga FT8+FT4) si mette qui, a thread fermo;
@@ -376,16 +386,52 @@ namespace nbm
     if (!dec_ || mode_.isEmpty ()) return;
     int const a = std::max (0, int (t0 * 12000)), b = std::min (n, int (t1 * 12000));
     if (b - a < 2400) return;
-    buf_ = resample12kTo11025 (x + a, b - a);
+    // IC8TEM-Claude (12/12, voce 390 B5, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+    // RAM»; scelto «A1 A2 B1 B5»): in MSK144 (e MSKMS) MSHV lavora a 12000 Hz, come in decodePeriod qui sopra. Il clic
+    // e i ping automatici «doppi» o «solo MSHV» arrivavano invece ricampionati a 11025 Hz: frequenze e velocità
+    // sbagliate dell'8,8% (righe (M)/(WM) perse) e un ricampionamento inutile sulla GUI. Lo stesso per FT8/FT4/FT2
+    // (secondo canale, revisione). Gli altri modi MS di MSHV (FSK441, JTMS, ISCAT, JT6M) restano a 11025 Hz
+    bool const at12k = mode_ == QLatin1String ("MSK144") || mode_ == QLatin1String ("MSKMS") || mode_ == QLatin1String ("FT8")
+                       || mode_ == QLatin1String ("FT4") || mode_ == QLatin1String ("FT2");   // stessi modi di decodePeriod
+    std::vector<int> v;
+    if (at12k) v.assign (x + a, x + b);
+    else v = resample12kTo11025 (x + a, b - a);
     // voce 148 (revisione): la finestra del clic e' quasi tutta ping: il rumore si misura su tutto il periodo (12 kHz,
     // il ricampionamento a 11025 Hz lo cambia di poco)
-    if (mode_ == "JT6M") jt6m::normalize (buf_, jt6m::noiseRms (x, size_t (n)));
+    if (mode_ == "JT6M") jt6m::normalize (v, jt6m::noiseRms (x, size_t (n)));
+    // Left=1 Right=3, t_istart = inizio della zona in campioni alla frequenza di MSHV (11025 Hz, 12000 in MSK144)
+    int const istart = at12k ? a : int (a * 11025.0 / 12000.0), side = wide ? 3 : 1;
+    // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): prima il clic sostituiva la decodifica del periodo che
+    // aspettava il thread di MSHV (++gen_) e la fine di quella gia' partita non contava piu': cliccando vicino al cambio
+    // di periodo (IZ7NLJ cliccava di continuo, 12 clic in coda alle 09:28:29) MSHV perdeva il periodo intero. Ora il
+    // clic aspetta dietro al periodo (uno solo, l'ultimo) e parte alla sua fine. Oltre 60 s si considera finita.
+    // (Unione 1.10.0: sostituisce il «clic lasciato cadere» della revisione delle unioni, stesso caso.)
+    if (busy_ && !picking_ && QDateTime::currentMSecsSinceEpoch () - busySinceMs_ < 60000)
+      {
+        pendingPick_ = PendingPick {std::move (v), utc, istart, side, modeSerial_, true};
+        LOG_INFO ("Modi MS di MSHV: clic sul display in attesa della decodifica del periodo");
+        return;
+      }
+    buf_ = std::move (v);
     picking_ = true;
-    // Left=1 Right=3, t_istart = inizio della zona in campioni a 11025 Hz
-    // IC8TEM-Claude (5/12, T3): buf_ cambia, una decodifica del periodo in attesa viene sostituita da questa
+    ++gen_;   // sostituisce un clic precedente che aspettava ancora il thread
+    reqMode_ = mode_;
+    reqSerial_ = modeSerial_;
+    startDecode (utc, istart, side, 0, gen_);
+  }
+
+  void MshvEngine::startPendingPick ()
+  {
+    if (!pendingPick_.valid || busy_) return;
+    PendingPick p = std::move (pendingPick_);
+    pendingPick_ = PendingPick {};
+    if (!dec_ || mode_.isEmpty () || p.serial != modeSerial_) return;   // modo cambiato o decoder liberato nel frattempo
+    LOG_INFO ("Modi MS di MSHV: periodo decodificato, parte il clic sul display che aspettava");
+    buf_ = std::move (p.buf);
+    picking_ = true;
     ++gen_;
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;
-    startDecode (utc, int (a * 11025.0 / 12000.0), wide ? 3 : 1, 0, gen_);
+    startDecode (p.utc, p.istart, p.side, 0, gen_);
   }
 }

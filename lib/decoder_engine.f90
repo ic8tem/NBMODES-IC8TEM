@@ -2,13 +2,15 @@ module decoder_engine
   use, intrinsic :: iso_c_binding
   use decoder_engine_types
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-  use packjt77, only: pack77_state,initialize_pack77_state,reset_pack77_state
+  use packjt77, only: pack77_state,initialize_pack77_state,reset_pack77_state, &
+       ihashcall,MAXHASH
   use ft8_engine_kernel, only: ft8_kernel_state,params_block,run_ft8_kernel,reset_ft8_kernel,release_ft8_input
   use decoder_callbacks, only: decoder_callback_context,counting_ft4_decoder,ft4_decoded, &
        counting_jt9_decoder,jt9_decoded,counting_jt65_decoder,jt65_decoded, &
        counting_jt4_decoder,jt4_decoded, &
        counting_q65_decoder,q65_decoded,counting_fst4_decoder,fst4_decoded
   use q65_decode, only: q65_options
+  use nbm_blank, only: nbm_blank_enabled,nbm_blank_copy
   use fst4_decode, only: fst4_options
   use fst4_host_support, only: prepare_fst4_host,finish_fst4_host
   use q65_host_support, only: load_q65_history,save_q65_history,write_q65_curves,write_q65_diagnostic
@@ -20,7 +22,7 @@ module decoder_engine
   use jt65_decode, only: jt65_options,jt65_average_entry
   use jt65_host_support, only: load_jt65_calls,write_jt65_averages,emit_jt65_averages
   use decode_completion_module, only: decode_completion_result,set_decode_completion,write_decode_progress
-  use prog_args, only: temp_dir
+  use prog_args, only: temp_dir,data_dir,persist_hash
   use timer_module, only: timer
   use streaming_emit, only: streaming_emit_enabled, streaming_emit_decode, &
        streaming_emit_decode_rejected
@@ -218,12 +220,22 @@ module decoder_engine
      type(decode_completion_result) :: completion
   end type
   type(engine_session), allocatable, target, save :: session
+  ! IC8TEM-Claude (12/12, voce 370): copia dell'audio senza impulsi per il secondo passaggio NB2 di FT4 e Q65
+  ! (allocata al primo impulso trovato e riusata: al massimo l'audio di un periodo, 1,4 MB per Q65-60)
+  integer(c_int16_t), allocatable, save :: nb_audio(:)
   integer(c_int), target, save :: token=1
   type(c_ptr), save :: host_handle=c_null_ptr
   integer(c_int64_t), save :: fallback_input=0,fallback_analysis=0
   integer, save :: fallback_utc=-1
   ! Set by engine_begin_input; the next decode without ids that is not a decode again takes a new input.
   logical, save :: fallback_begin=.false.
+  ! IC8TEM-Claude (12/12, IC8TEM: <<ok, poi fai anche la tabella hash su disco>>, studio
+  ! memoria/studio-call-composti.md): la tabella degli hash a 22 bit si azzerava a ogni avvio o riavvio del decoder
+  ! e la fase tardiva partiva sempre vuota, quindi i rapporti dei call composti (7O73T, DL50SANTA) uscivano
+  ! <<...>>. Il decoder principale la ricarica e la salva (solo se cambiata) in data_dir/nbm_hashcalls.txt;
+  ! la fase tardiva la legge dal percorso nella variabile d'ambiente NBM_HASHCALLS, senza scriverla.
+  logical, save :: nbm_hash_loaded=.false.
+  character(len=13), allocatable, save :: nbm_hash_saved(:)
 
   interface
      integer(c_int) function wspr_create(state) bind(C,name='wspr_decoder_create')
@@ -315,6 +327,101 @@ contains
     call initialize_pack77_state(state%knowledge)
     call reset_ft8_kernel(state%kernel)
   end subroutine initialize_session
+
+  ! IC8TEM-Claude (12/12): una riga per nominativo, dal piu' vecchio al piu' recente, cosi' rileggendola in
+  ! ordine il piu' recente torna in cima. Righe strane (non A-Z 0-9 /, meno di 3 o piu' di 13 caratteri) ignorate.
+  ! Si carica SOLO la tabella a 22 bit (quella dei rapporti dei call composti), con la stessa regola di
+  ! save_hash_call_core: le tabelle a 10 e 12 bit (DXpedition, tipo 4) restano come prima, vuote all'avvio,
+  ! cosi' un hash corto sconosciuto continua a uscire <<...>> e il mio nominativo non ci entra (revisione).
+  ! Se manca il file c'e' forse il .tmp di un salvataggio interrotto prima della rinomina.
+  subroutine nbm_hash_load(state,path)
+    type(pack77_state), target, intent(inout) :: state
+    character(len=*), intent(in) :: path
+    character(len=64) :: line
+    character(len=13) :: c13
+    integer :: u,ios,l,k,nread,n22
+    open(newunit=u,file=trim(path),status='old',action='read',iostat=ios)
+    if(ios/=0) open(newunit=u,file=trim(path)//'.tmp',status='old',action='read',iostat=ios)
+    if(ios/=0) return
+    nread=0
+    do
+       read(u,'(a)',iostat=ios) line
+       if(ios/=0) exit
+       nread=nread+1
+       if(nread>2*MAXHASH) exit
+       k=index(line,achar(13))
+       if(k>0) line(k:)=' '
+       line=adjustl(line)
+       l=len_trim(line)
+       if(l<3 .or. l>13) cycle
+       if(verify(line(1:l),'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/')/=0) cycle
+       c13=line(1:l)
+       n22=ihashcall(c13,22)
+       if(any(state%ihash22==n22)) then
+          where(state%ihash22==n22) state%calls22=c13
+          cycle
+       endif
+       state%ihash22(MAXHASH:2:-1)=state%ihash22(MAXHASH-1:1:-1)
+       state%calls22(MAXHASH:2:-1)=state%calls22(MAXHASH-1:1:-1)
+       state%ihash22(1)=n22
+       state%calls22(1)=c13
+       if(state%nzhash<MAXHASH) state%nzhash=state%nzhash+1
+    enddo
+    close(u)
+  end subroutine nbm_hash_load
+
+  ! prima di ogni decodifica FT8/FT4: carica una volta sola (di nuovo dopo un reset della sessione)
+  subroutine nbm_hash_begin(state)
+    type(pack77_state), target, intent(inout) :: state
+    character(len=600) :: path
+    integer :: n,ios
+    if(nbm_hash_loaded) return
+    nbm_hash_loaded=.true.
+    if(.not.allocated(state%calls22)) return
+    if(persist_hash) then
+       path=trim(data_dir)//'/nbm_hashcalls.txt'
+    else
+       call get_environment_variable('NBM_HASHCALLS',path,n,ios)
+       if(ios/=0 .or. n<1) return
+    endif
+    call nbm_hash_load(state,path)
+    if(persist_hash) nbm_hash_saved=state%calls22
+  end subroutine nbm_hash_begin
+
+  ! dopo ogni decodifica FT8/FT4, solo nel decoder principale e solo se la tabella e' cambiata
+  ! (al massimo circa 13 KB scritti a periodo). Si scrive nbm_hashcalls.txt.tmp e poi lo si rinomina:
+  ! la fase tardiva che legge nello stesso momento, o un decoder chiuso a meta' scrittura, non trova
+  ! mai un file troncato (revisione). Su Windows rename non sovrascrive: prima si cancella il vecchio.
+  subroutine nbm_hash_end(state)
+    type(pack77_state), target, intent(inout) :: state
+    character(len=600) :: path
+    integer :: u,ios,i,st
+    if(.not.persist_hash) return
+    if(.not.allocated(state%calls22)) return
+    if(allocated(nbm_hash_saved)) then
+       if(size(nbm_hash_saved)==size(state%calls22)) then
+          if(all(nbm_hash_saved==state%calls22)) return
+       endif
+    endif
+    path=trim(data_dir)//'/nbm_hashcalls.txt'
+    open(newunit=u,file=trim(path)//'.tmp',status='replace',action='write',iostat=ios)
+    if(ios/=0) return
+    do i=min(state%nzhash,size(state%calls22)),1,-1
+       if(len_trim(state%calls22(i))<3) cycle
+       write(u,'(a)',iostat=ios) trim(state%calls22(i))
+       if(ios/=0) exit
+    enddo
+    if(ios/=0) then
+       close(u,status='delete')
+       return
+    endif
+    close(u)
+    open(newunit=u,file=trim(path),status='old',iostat=ios)
+    if(ios==0) close(u,status='delete')
+    call rename(trim(path)//'.tmp',trim(path),st)
+    if(st/=0) return
+    nbm_hash_saved=state%calls22
+  end subroutine nbm_hash_end
 
   logical function valid_handle(handle)
     type(c_ptr), value :: handle
@@ -471,7 +578,9 @@ contains
     else if(request%mode==engine_mode_jt4) then
        call run_jt4_attempt(request%jt4,request%phase,audio%sample_count,audio%sample_rate_hz,context,progress,status)
     else if(request%mode==engine_mode_ft4) then
+       call nbm_hash_begin(session%knowledge)
        call run_ft4_attempt(request%ft4,request%phase,context,progress)
+       call nbm_hash_end(session%knowledge)
     else if(request%mode==engine_mode_jt9) then
        call run_jt9_attempt(request%jt9,request%phase,audio%sample_count,context,progress)
     else if(request%mode==engine_mode_jt65) then
@@ -482,8 +591,10 @@ contains
        call run_fst4_attempt(request%fst4,request%mode,request%phase,context,progress,status)
     else
        call request_to_params(request,audio%sample_count,params)
+       call nbm_hash_begin(session%knowledge)
        call run_ft8_kernel(session%kernel,session%knowledge,session%audio(:180000), &
             params,session%completion,progress,context)
+       call nbm_hash_end(session%knowledge)
     endif
     outcome%observation_count=session%emitted
     outcome%retained_count=session%retained
@@ -516,6 +627,7 @@ contains
     type(decoder_callback_context), intent(in) :: callback_context
     type(decoder_callback_context) :: context
     character(len=12) :: mycall,hiscall
+    integer :: nb_blk
 
     context=callback_context
     context%nutc=options%utc
@@ -528,11 +640,27 @@ contains
     mycall=transfer(options%mycall,mycall)
     hiscall=transfer(options%hiscall,hiscall)
     if(any(session%audio(:72576)/=0)) then
+       session%ft4%nknown=0
+       session%ft4%only_new=.false.
        call timer('decft4  ',0)
        call session%ft4%decode(ft4_decoded,session%audio(:72576),options%qso_progress, &
             options%receive_frequency_hz,options%search_low_hz,options%search_high_hz, &
             options%depth,options%cq_only/=0,options%contest,mycall,hiscall,session%knowledge)
        call timer('decft4  ',1)
+       ! IC8TEM-Claude (12/12, voce 370, IC8TEM: «prova la proposta 1 su FT4 e Q65»): NB2 «con e senza» come in FT8.
+       ! Se nell'audio ci sono impulsi (blocchi da 1,3 ms oltre 5 volte la mediana) un secondo passaggio sulla copia
+       ! con gli impulsi azzerati aggiunge solo i messaggi che il primo non aveva. Senza impulsi: nessun passaggio.
+       if(nbm_blank_enabled()) then
+          if(nbm_blank_copy(session%audio,72576,72576,nb_audio,nb_blk)) then
+             session%ft4%only_new=.true.
+             call timer('ft4nb2  ',0)
+             call session%ft4%decode(ft4_decoded,nb_audio(:72576),options%qso_progress, &
+                  options%receive_frequency_hz,options%search_low_hz,options%search_high_hz, &
+                  options%depth,options%cq_only/=0,options%contest,mycall,hiscall,session%knowledge)
+             call timer('ft4nb2  ',1)
+             session%ft4%only_new=.false.
+          endif
+       endif
     endif
     call set_decode_completion(session%completion,0,session%ft4%decoded,0)
     call write_decode_progress(progress)
@@ -1210,7 +1338,7 @@ contains
     integer(c_int), intent(out) :: status
     type(decoder_callback_context) :: context
     type(q65_options) :: kernel_options
-    integer :: kernel_status,even_count,odd_count,count
+    integer :: kernel_status,even_count,odd_count,count,nb_blk,nb_status
     real :: df,dt,empty_current(0),empty_average(0)
 
     context=callback_context
@@ -1245,10 +1373,28 @@ contains
     kernel_options%mycall=transfer(options%mycall,kernel_options%mycall)
     kernel_options%hiscall=transfer(options%hiscall,kernel_options%hiscall)
     kernel_options%hisgrid=transfer(options%hisgrid,kernel_options%hisgrid)
+    session%q65%nknown=0
+    session%q65%only_new=.false.
     call timer('dec_q65 ',0)
     call session%q65%decode_pcm(q65_decoded,session%audio,sample_count,kernel_options, &
          session%input_id,kernel_status)
     call timer('dec_q65 ',1)
+    ! IC8TEM-Claude (12/12, voce 370): NB2 «con e senza» anche per Q65, come in FT8 (vedi run_ft4_attempt).
+    ! Secondo passaggio solo se ci sono impulsi, con un input_id diverso (gli spettri in cache del primo passaggio non
+    ! valgono per l'audio ripulito); alla fine release_input, cosi' una ripetizione (phase 3) rifa' gli spettri
+    ! sull'audio vero. NON con la media accesa: il secondo passaggio la sommerebbe due volte (e senza media q65.f90
+    ! libera s1a e butta i periodi gia' sommati).
+    if(kernel_status==0.and.phase/=3.and..not.kernel_options%average.and.nbm_blank_enabled()) then
+       if(nbm_blank_copy(session%audio,size(session%audio),sample_count,nb_audio,nb_blk)) then
+          session%q65%only_new=.true.
+          call timer('q65nb2  ',0)
+          call session%q65%decode_pcm(q65_decoded,nb_audio,sample_count,kernel_options, &
+               session%input_id+1,nb_status)
+          call timer('q65nb2  ',1)
+          session%q65%only_new=.false.
+          call session%q65%release_input()
+       endif
+    endif
     if(context%render_legacy) call write_q65_curves(session%q65,kernel_options)
     if(context%ios13==0) close(13)
     nullify(session%q65%diagnostic)
@@ -1464,6 +1610,7 @@ contains
     if(c_associated(session%wspr)) call wspr_reset(session%wspr)
     session%wspr_prepared=.false.
     call reset_pack77_state(session%knowledge)
+    nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): dopo il reset la tabella si ricarica dal disco
     session%input_id=0
     session%input_mode=0
     session%input_sample_count=0
@@ -1485,6 +1632,7 @@ contains
     call session%fst4%destroy()
     if(c_associated(session%wspr)) call wspr_destroy(session%wspr)
     deallocate(session)
+    nbm_hash_loaded=.false.   ! IC8TEM-Claude (12/12): una sessione nuova ricarica la tabella dal disco
     host_handle=c_null_ptr
     status=ok
   end function
@@ -1920,11 +2068,28 @@ subroutine run_decoder_engine(id2,params,nfsample,completion,progress_generation
   use decoder_engine, only: engine_host_decode
   use ft8_engine_kernel, only: params_block
   use decode_completion_module, only: decode_completion_result
+  use prog_args, only: temp_dir
   implicit none
   integer(c_short), target, intent(in) :: id2(*)
   type(params_block), intent(in) :: params
   integer(c_int), intent(in) :: nfsample,progress_generation,attempt_no,valid_samples
   integer(c_int64_t), intent(in) :: input_id,analysis_id
   type(decode_completion_result), intent(out) :: completion
+  integer :: nbm_lu,nbm_ios,nbm_sv
+  logical :: nbm_ex
+  ! IC8TEM-Claude (12/12, voce 391): motore sensibile acceso o spento, scritto dalla GUI prima di ogni
+  ! decodifica (MainWindow::nbmWriteDriftConfig). Senza il file resta il valore di partenza (NBM_SENS, di serie 0).
+  inquire(file=trim(temp_dir)//'/nbm_sens.cfg',exist=nbm_ex)
+  if(nbm_ex) then
+     open(newunit=nbm_lu,file=trim(temp_dir)//'/nbm_sens.cfg',status='old',action='read',iostat=nbm_ios)
+     if(nbm_ios.eq.0) then
+        read(nbm_lu,*,iostat=nbm_ios) nbm_sv
+        if(nbm_ios.ne.0) nbm_sv=0
+        close(nbm_lu)
+        call nbm_sens_set(nbm_sv)
+     endif
+  endif
+  ! voce 391: in FT8 il motore sensibile solo nella decodifica finale (nzhsym 50), non in quelle anticipate
+  call nbm_sens_phase(merge(0,1,params%nmode.eq.8 .and. params%nzhsym.lt.50))
   call engine_host_decode(id2,params,nfsample,completion,progress_generation,input_id,analysis_id,attempt_no,valid_samples)
 end subroutine

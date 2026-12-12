@@ -101,6 +101,36 @@ private Q_SLOTS:
     QVERIFY (r.dataAfterAttempt (10200));    // audio arrivato dopo il riavvio: tornato
   }
 
+  // IC8TEM-Claude (12/12, log di IZ7NLJ): CAT senza risposta per 33 minuti, 369 tentativi ogni 5 s
+  void slowAfterFirstMinute ()
+  {
+    Reconnect r;
+    r.setSlowAfter (60000);
+    r.failed (0);
+    qint64 t = 0;
+    int n = 0;
+    while (t < 60000)
+      {
+        QVERIFY (r.due (t));
+        n = r.attempt (t);
+        t += Reconnect::kIntervalMs;
+      }
+    QCOMPARE (n, 12);                        // primo minuto: ogni 5 s
+    QVERIFY (r.due (60000));
+    QCOMPARE (r.attempt (60000), 13);        // da qui ogni 30 s
+    QVERIFY (!r.due (65000));
+    QVERIFY (!r.due (89999));
+    QVERIFY (r.due (90000));
+    QVERIFY (r.restored (91000));
+    r.failed (100000);                       // un guasto nuovo riparte veloce
+    QCOMPARE (r.attempt (100000), 1);
+    QVERIFY (r.due (105000));
+    Reconnect a;                             // senza setSlowAfter (scheda audio): sempre 5 s
+    a.failed (0);
+    a.attempt (120000);
+    QVERIFY (a.due (125000));
+  }
+
   void logThrottle ()
   {
     QVERIFY (!Reconnect::shouldLog (0));

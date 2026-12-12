@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "ui_mainwindow.h"
 #include "widegraph.h"
 #include "commons.h"
@@ -680,7 +681,7 @@ void MainWindow::completeJttyTxEnqueue(qint64 requestId,
     QTimer::singleShot (0, this, [this, sessionId, generation, totalSamples] {
       LOG_INFO (QString ("TX playout evidence JTTY target commit session=%1 generation=%2 total=%3\n%4")
                 .arg (sessionId.value ()).arg (generation.value ())
-                .arg (totalSamples).arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+                .arg (totalSamples).arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), sessionId.value ())));   // voce 396
     });
   }
   updateModeControlLock ();

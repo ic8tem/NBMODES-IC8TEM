@@ -10,7 +10,7 @@ module decoder_callbacks
   use q65_decode
   use streaming_emit, only: streaming_emit_enabled, streaming_emit_decode, streaming_emit_flush
   use decoder_engine_types
-  use nbm_srcstat, only: nbm_src_note_total   ! IC8TEM-Claude (6/12): benchmark dei decoder
+  use nbm_srcstat, only: nbm_src_note_total, nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; voce 391
   use jt65_host_support, only: write_jt65_averages
   use, intrinsic :: iso_c_binding, only: c_ptr,c_null_ptr,c_char,c_null_char
 
@@ -75,9 +75,16 @@ module decoder_callbacks
      procedure :: timing_summary => ft8_timing_summary
   end type counting_ft8_decodervar
 
+  ! IC8TEM-Claude (12/12, voce 370): messaggi del primo passaggio; nel secondo passaggio (NB2 con e senza,
+  ! audio ripulito dagli impulsi) quelli gia' decodificati non si riemettono.
+  integer, parameter :: NBM_KNOWN_MAX = 100
+
   type, extends(ft4_decoder) :: counting_ft4_decoder
      type(decoder_callback_context) :: context
      integer :: decoded = 0
+     integer :: nknown = 0
+     logical :: only_new = .false.
+     character(len=37) :: known(NBM_KNOWN_MAX) = ' '
   end type counting_ft4_decoder
 
   type, extends(fst4_decoder) :: counting_fst4_decoder
@@ -89,6 +96,9 @@ module decoder_callbacks
   type, extends(q65_decoder) :: counting_q65_decoder
      type(decoder_callback_context) :: context
      integer :: decoded = 0
+     integer :: nknown = 0
+     logical :: only_new = .false.
+     character(len=37) :: known(NBM_KNOWN_MAX) = ' '
   end type counting_q65_decoder
 
 contains
@@ -498,7 +508,7 @@ contains
     endif
 
     fdiff=freq-context_nfqso
-    if(abs(fdiff).lt.3.0) ltry_a8=.false.
+    if(abs(fdiff).lt.3.0 .and. .not.nbm_last_sens) ltry_a8=.false.   ! voce 391: una riga «?» non toglie a8
 
     decoded0=decodedvar
     call nbm_period_note(context_nutc,decodedvar,freq)
@@ -512,6 +522,8 @@ contains
        endif
        if(qual.lt.0.17) decoded0(37:37)='?'
     endif
+    ! IC8TEM-Claude (12/12, voce 391): riga trovata dal motore sensibile, «?» come le decodifiche incerte
+    if(nbm_last_sens) decoded0(37:37)='?'
 
     if(context%render_legacy) then
     if (streaming_emit_enabled()) then
@@ -755,6 +767,16 @@ contains
 
     select type (typed_this => this)
     type is (counting_ft4_decoder)
+       ! IC8TEM-Claude (12/12, voce 370): secondo passaggio su audio ripulito: solo messaggi nuovi
+       if(typed_this%only_new) then
+          do i=1,typed_this%nknown
+             if(typed_this%known(i).eq.decoded) return
+          enddo
+       endif
+       if(typed_this%nknown.lt.NBM_KNOWN_MAX) then
+          typed_this%nknown=typed_this%nknown+1
+          typed_this%known(typed_this%nknown)=decoded
+       endif
        context=typed_this%context
        context_nutc = typed_this%context%nutc
        context_ios13 = typed_this%context%ios13
@@ -784,6 +806,7 @@ contains
        write(annot,'(a1,i1)') 'a',nap
        if(qual.lt.0.17) decoded0(37:37)='?'
     endif
+    if(nbm_last_sens) decoded0(37:37)='?'   ! IC8TEM-Claude (12/12, voce 391): motore sensibile
 
     if (streaming_emit_enabled()) then
        call streaming_emit_decode("FT4", context_nutc, snr, dt, nint(freq), decoded0, ap=nap)
@@ -940,6 +963,18 @@ contains
 
     select type (typed_this => this)
     type is (counting_q65_decoder)
+       ! IC8TEM-Claude (12/12, voce 370): secondo passaggio su audio ripulito: solo messaggi nuovi
+       if(idec.ge.0.and.len_trim(decoded).gt.0) then
+          if(typed_this%only_new) then
+             do i=1,typed_this%nknown
+                if(typed_this%known(i).eq.decoded) return
+             enddo
+          endif
+          if(typed_this%nknown.lt.NBM_KNOWN_MAX) then
+             typed_this%nknown=typed_this%nknown+1
+             typed_this%known(typed_this%nknown)=decoded
+          endif
+       endif
        context_ios13 = typed_this%context%ios13
        context=typed_this%context
     class default

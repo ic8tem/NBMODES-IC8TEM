@@ -4928,7 +4928,17 @@ void Configuration::impl::read_settings ()
     {
       next_font_ = font_;
     }
-  if (next_decoded_text_font_.fromString (settings_->value ("DecodedTextFont", "Courier, 10").toString ())
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con FreeType (B1, ora di serie) la famiglia
+  // "Courier" non viene piu' cambiata in "Courier New" come faceva il motore GDI di Qt (fontDefToLOGFONT),
+  // e finisce sul font a punti COURE.FON (niente antialias, misure fisse). Facciamo a mano la stessa
+  // sostituzione di GDI, anche per i .ini gia' salvati con "Courier,10,...", ma non se si chiede PreferBitmap.
+  bool decoded_font_ok = next_decoded_text_font_.fromString (settings_->value ("DecodedTextFont", "Courier New, 10").toString ());
+  if (decoded_font_ok && next_decoded_text_font_.family () == QLatin1String ("Courier")
+      && !(next_decoded_text_font_.styleStrategy () & QFont::PreferBitmap))
+    {
+      next_decoded_text_font_.setFamily (QStringLiteral ("Courier New"));
+    }
+  if (decoded_font_ok
       && next_decoded_text_font_ != decoded_text_font_)
     {
       decoded_text_font_ = next_decoded_text_font_;

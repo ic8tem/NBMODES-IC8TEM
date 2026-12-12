@@ -212,6 +212,7 @@ program jt9
         case ('s')
            read_files = .false.
            shm_key = optarg(:arglen)
+           persist_hash = .true.   ! IC8TEM-Claude (12/12): tabella hash su disco solo nel decoder principale
         case ('1')
            ipc_lock_path = optarg(:arglen)
         case ('0')

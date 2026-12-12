@@ -50,6 +50,9 @@ int main (int argc, char ** argv)
   if (argc < 3) return 2;
   auto * d = new DecoderMs {""};
   d->setMode (atoi (argv[1]));
+  // IC8TEM-Claude (12/12, voce 370): NBM_MSKNB=0/1/2/3 (niente, azzera impulsi, LPC, limitatore con fase) e NBM_MSKZAP=1 nei WAV MSK144 (modo 0) e MSKMS (modo 12, stesso percorso in MSHV; revisione 12/12)
+  if (std::getenv ("NBM_MSKNB") || std::getenv ("NBM_MSKZAP"))
+    d->SetMskNoise (std::getenv ("NBM_MSKNB") ? atoi (std::getenv ("NBM_MSKNB")) : 0, std::getenv ("NBM_MSKZAP") != nullptr);
   if (std::getenv ("NBM_SDB"))
     d->SetDfSdb (atoi (std::getenv ("NBM_SDB")), std::getenv ("NBM_DFTOL") ? atoi (std::getenv ("NBM_DFTOL")) : 400);
   QString cur;
@@ -69,7 +72,12 @@ int main (int argc, char ** argv)
       int const n = b.size () / 2;
       auto const * s = reinterpret_cast<short const *> (b.constData ());
       std::vector<int> raw;
-      if (rate == 12000) raw = resample12kTo11025 (s, n);
+      // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): si ricampiona solo nei modi che MSHV fa girare a 11025 Hz
+      // (1..6, stessa regola di DecoderMs::setMode, decoderms.cpp ~815). Prima restava a 12000 Hz solo il modo 0, e i WAV
+      // di MSKMS (12), FT8 (11), FT4 (13) e FT2 (18) arrivavano a 11025 Hz a un decoder a 12000: toni e velocita'
+      // sbagliati dell'8,8%, nessuna riga (prove del limitatore della voce 370 in MSKMS false)
+      int const mshvMode = atoi (argv[1]);
+      if (rate == 12000 && mshvMode > 0 && mshvMode < 7) raw = resample12kTo11025 (s, n);
       else
         {
           raw.resize (n);

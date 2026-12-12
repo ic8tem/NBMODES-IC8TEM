@@ -1,5 +1,11 @@
 #include "EmulateSplitTransceiver.hpp"
 
+#include <utility>
+
+#include <QMetaObject>
+
+#include "Logger.hpp"
+
 #include "moc_EmulateSplitTransceiver.cpp"
 
 EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
@@ -10,6 +16,7 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
   , rx_frequency_ {0}
   , tx_frequency_ {0}
   , split_ {false}
+  , log_ {logger}   // IC8TEM-Claude (12/12): nell'ordine dei membri (-Werror=reorder nella build dei test)
 {
   // Connect update signal of wrapped Transceiver object instance to ours.
   connect (wrapped_.get (), &Transceiver::update, this, &EmulateSplitTransceiver::handle_update);
@@ -37,7 +44,11 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
   connect (wrapped_.get (), &Transceiver::txSourceCommitted, this, &Transceiver::txSourceCommitted);
   connect (wrapped_.get (), &Transceiver::rawTxPlayoutSnapshot, this, &Transceiver::rawTxPlayoutSnapshot);
   connect (wrapped_.get (), &Transceiver::finished, this, &Transceiver::finished);
-  connect (wrapped_.get (), &Transceiver::failure, this, &Transceiver::failure);
+  // v360 (difetto 6): un guasto della radio avvolta disarma il ripristino del Fake It prima di essere passato su
+  connect (wrapped_.get (), &Transceiver::failure, this, [this] (QString const& reason) {
+    restore_armed_ = false;
+    Q_EMIT failure (reason);
+  });
   connect (wrapped_.get (), &Transceiver::rf_power_level, this, &Transceiver::rf_power_level);
 }
 
@@ -46,6 +57,7 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
 #if WSJT_TRACE_CAT
   qDebug () << "EmulateSplitTransceiver::set: state:" << s << "#:" << sequence_number;
 #endif
+  bool const was_tx = tx_requested_;
   // save for use in updates
   rx_frequency_ = s.frequency ();
   tx_frequency_ = s.tx_frequency ();
@@ -80,7 +92,104 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
   physical_request_ = emulated_state.frequency_request (RigFrequency::Path::Rx);
   emulated_state.split (false);
   emulated_state.tx_frequency (0);
+  // IC8TEM-Claude (12/12, fine TX col Fake It): si ricorda lo stato di ricezione da rimandare se la radio resta
+  // sulla frequenza di TX (comando CAT perso, per esempio per il rientro di RF). Si arma solo quando la TX ha
+  // spostato davvero la radio (TX diversa dalla RX); una nuova TX o il passaggio a simplex lo disarmano
+  if (tx_requested_ || !split_)
+    restore_armed_ = false;
+  else
+    {
+      last_rx_state_ = emulated_state;
+      last_rx_sequence_ = sequence_number;
+      if (was_tx && tx_frequency_ && rx_frequency_ && tx_frequency_ != rx_frequency_)
+        {
+          restore_armed_ = true;
+          restore_tries_ = 0;
+          tx_readback_ = 0;
+          restore_clock_.start ();
+        }
+    }
+  // revisione: salvato e rimesso, perche' il TCI puo' far girare un ciclo di eventi annidato dentro set
+  auto const was_in_set = std::exchange (in_wrapped_set_, true);
   wrapped_->set (emulated_state, sequence_number);
+  in_wrapped_set_ = was_in_set;
+  if (!in_wrapped_set_ && restore_after_set_)
+    {
+      restore_after_set_ = false;
+      QMetaObject::invokeMethod (this, [this] {restore_rx ();}, Qt::QueuedConnection);
+    }
+}
+
+// IC8TEM-Claude (12/12, revisione avversaria): si guardano solo le letture vere della radio (base Readback, fuori dal
+// comando appena mandato e senza un'operazione di frequenza in attesa). Un update del trasmettitore avvolto puo'
+// portare la frequenza voluta scritta in anticipo da do_frequency (Hamlib, nativo, Icom LAN) e disarmava il controllo;
+// una richiesta RX in attesa la segue gia' TransceiverBase (rinvio del comando, poi rifiuto): una regola sola
+void EmulateSplitTransceiver::check_rx_restored (Frequency f)
+{
+  if (!restore_armed_ || in_wrapped_set_) return;
+  if (tx_requested_ || !split_ || restore_clock_.elapsed () > restore_window_ms)
+    {
+      restore_armed_ = false;
+      return;
+    }
+  if (!f) return;
+  // tornata sulla RX, oppure mossa dall'operatore su un'altra frequenza: niente da rimettere
+  if (!RigFrequency::within_resolution (f, tx_frequency_, frequency_resolution_)
+      || RigFrequency::within_resolution (f, rx_frequency_, frequency_resolution_))
+    {
+      restore_armed_ = false;
+      return;
+    }
+  // v360 (seconda revisione, difetto 3, e terza revisione): qui non si decide ancora. PollingTransceiver legge la
+  // frequenza prima del PTT e dopo un set trattiene gli update fino a 3 letture: il PTT letto arriva solo con l'update
+  // vero della lettura (handle_update, fuori dai set). Se quell'update dice PTT acceso (PTT-off perso, MOX o TUNE dal
+  // pannello) non si manda niente alla radio
+  tx_readback_ = f;
+}
+
+void EmulateSplitTransceiver::queue_restore ()
+{
+  auto const f = std::exchange (tx_readback_, 0);
+  if (restore_tries_ >= restore_max_tries)
+    {
+      restore_armed_ = false;
+      if (log_)
+        LOG_LOG_LOCATION (*log_, warning, "FAKE IT: la radio resta sulla frequenza di TX " << f << " Hz dopo "
+                          << restore_max_tries << " tentativi di rimetterla in RX (" << rx_frequency_ << " Hz): lascio stare");
+      return;
+    }
+  // rimandato al giro dopo del ciclo di eventi: qui si e' dentro l'emissione del trasmettitore avvolto (lettura)
+  if (restore_queued_) return;
+  restore_queued_ = true;
+  ++restore_tries_;
+  if (log_)
+    LOG_LOG_LOCATION (*log_, warning, "FAKE IT: dopo la TX la radio e' rimasta sulla frequenza di TX " << f
+                      << " Hz invece di tornare in RX (" << rx_frequency_ << " Hz), forse un comando CAT perso"
+                      " (rientro di RF?): la rimetto in RX, tentativo " << restore_tries_ << "/" << restore_max_tries);
+  QMetaObject::invokeMethod (this, [this] {restore_rx ();}, Qt::QueuedConnection);
+}
+
+void EmulateSplitTransceiver::restore_rx ()
+{
+  restore_queued_ = false;
+  // v360 (difetto 3): mai un comando di frequenza a una radio che risulta in trasmissione (PTT-off perso, MOX/TUNE
+  // dal pannello): con Hamlib la frequenza si legge prima del PTT, quindi si guarda di nuovo qui
+  if (rig_ptt_) restore_armed_ = false;
+  if (!restore_armed_ || tx_requested_ || !split_) return;
+  if (in_wrapped_set_)   // v360 (difetto 8): dentro un set (ciclo annidato del TCI) si rifa' all'uscita, una volta sola
+    {
+      restore_queued_ = true;
+      restore_after_set_ = true;
+      return;
+    }
+  // senza richieste di frequenza: il trasmettitore avvolto confronta la RX voluta con l'ultima lettura (la TX) e
+  // rimanda il comando; una richiesta gia' chiusa (anche fallita) verrebbe invece solo ripetuta come esito
+  auto s = last_rx_state_;
+  s.frequency_request (RigFrequency::Path::Rx, {});
+  s.frequency_request (RigFrequency::Path::Tx, {});
+  in_wrapped_set_ = true;
+  wrapped_->set (s, last_rx_sequence_);
+  in_wrapped_set_ = false;
 }
 
 void EmulateSplitTransceiver::handle_frequency_result (RigFrequency::Result const& result)
@@ -94,6 +203,8 @@ void EmulateSplitTransceiver::handle_frequency_result (RigFrequency::Result cons
 
 void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Evidence const& report)
 {
+  if (report.path == RigFrequency::Path::Rx && report.basis == RigFrequency::Basis::Readback && !report.operation)
+    check_rx_restored (report.value);
   auto logical = report;
   if (!logical.operation && logical.path == RigFrequency::Path::Rx)
     {
@@ -124,6 +235,25 @@ void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Eviden
 void EmulateSplitTransceiver::handle_update (TransceiverState const& state,
                                              unsigned sequence_number)
 {
+  // v360 (difetto 3): solo gli update delle letture (fuori dai set) dicono il PTT vero; quelli emessi dentro un set
+  // portano il PTT scritto in anticipo da do_ptt, anche se il comando si e' perso
+  if (!in_wrapped_set_)
+    {
+      rig_ptt_ = state.ptt ();
+      if (restore_armed_ && tx_readback_)
+        {
+          if (rig_ptt_ || tx_requested_ || !split_ || restore_clock_.elapsed () > restore_window_ms)
+            {
+              restore_armed_ = false;
+              tx_readback_ = 0;
+              if (rig_ptt_ && log_)
+                LOG_LOG_LOCATION (*log_, warning, "FAKE IT: dopo la TX la radio risulta ancora in trasmissione"
+                                  " sulla frequenza di TX: nessun comando di frequenza");
+            }
+          else
+            queue_restore ();
+        }
+    }
 #if WSJT_TRACE_CAT
   qDebug () << "EmulateSplitTransceiver::handle_update: from wrapped:" << state;
 #endif

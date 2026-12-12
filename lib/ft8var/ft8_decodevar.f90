@@ -1,6 +1,6 @@
 module ft8_decodevar
   use packjt77, only: pack77_state
-  use nbm_srcstat, only: nbm_src_note,nbm_last_sldpc,NBM_SRC_LDPC,NBM_SRC_SLDPC,NBM_SRC_SD,NBM_SRC_S
+  use nbm_srcstat, only: nbm_src_note,nbm_last_sldpc,nbm_last_sens,NBM_SRC_LDPC,NBM_SRC_SLDPC,NBM_SRC_SD,NBM_SRC_S
   use decoder_engine_types, only: ft8_signal_evidence
   use ft8var_work_types
 
@@ -105,6 +105,7 @@ contains
     character msg37*37,msg37_2*37,msg26*37,call2*12 !ft8md msg26 was *26
     character*37 msgsrcvd(130)
     integer nsnr,nmsgcopy
+    integer icall2   ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): fine di '<...>' in call2
     type(pack77_state), pointer :: codec
     type(ft8_signal_evidence) :: evidence
 
@@ -228,6 +229,7 @@ contains
           i3=16
           n3=16
           nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark (ft8bvar lo accende se decide superldpc)
+          nbm_last_sens=.false.    ! IC8TEM-Claude (12/12, voce 391): idem per il motore sensibile
 
           call ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,      &
                napwid,lsubtract,tmpcqdec,tmpmyc,nagainfil,iaptype,f1,xdt,      &
@@ -282,6 +284,14 @@ contains
                 if(.not.ldupe) then
                    if(.not.ft8_store_decoded_message_locked(msg37,nsnr,f1)) cycle
                    if(.not.lFreeText .and. k.eq.1) call extract_callvar(msg37,call2)
+! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): extract_callvar da 'K1ABC <TM2024> -10' rende '<TM2024>' e
+! ft8_lookup_call_dt (confronto esatto) non lo trovava mai, quindi il CQ debole di TM2024 in chkfalse8var restava
+! scartato anche dopo un rapporto con l'hash risolto. Salviamo il nominativo senza parentesi; '<...>' (hash non
+! risolto) resta com'era.
+                   if(call2(1:1).eq.'<') then
+                      icall2=index(call2,'>')
+                      if(icall2.gt.2 .and. call2(2:2).ne.'.') call2=call2(2:icall2-1)
+                   endif
                    if(.not.lhidemsg) then
  ! simulated wav tests affected, structure contains data for at least previous and current even|odd intervals
                       if(levenint) then
@@ -298,6 +308,7 @@ contains
                    if(.not.lhidemsg) then
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
+                         if(lft8sd .or. lft8s) nbm_last_sens=.false.   ! voce 391: «?» solo per righe LDPC
                          call this%callback(nsnr,xdt,f1,msg26,iaptype2,qual,evidence)
                          ! IC8TEM-Claude (6/12, benchmark dei decoder): da quale decoder viene la riga
                          if(lft8sd) then

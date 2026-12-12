@@ -6,6 +6,7 @@
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmLiveTropo.hpp"
 #include <QMainWindow>
+#include <QCoreApplication>   // voce 396: blocco TX per ROS tenuto nell'applicazione
 #include <QByteArray>
 #include <QString>
 #include <QStringList>
@@ -79,6 +80,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
+#include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -149,7 +151,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
+namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
 namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
@@ -1399,6 +1401,7 @@ private:
   nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
   QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
   void nbmCqReturnSetup ();
+  bool nbmCqTxActive () const;   // «Tx CQ nnn» acceso e visibile (casella e frequenza), IZ8DSX 12/12
   nbm::cqret::Now nbmCqReturnNow () const;
   void nbmCqReturnUpdate ();
   void nbmCqReturnMemorize (QString const& message);
@@ -1539,7 +1542,7 @@ private:
   int m_nbmLateRejected {0};
   QHash<QString, qint64> m_nbmLateSeen;
   QHash<QString, qint64> m_nbmLateCalls;
-  QSet<QString> m_nbmLateDb;
+  nbm::late::CallDb m_nbmLateDb;   // IC8TEM-Claude (12/12, voce 390 A1): hash a 64 bit, non QSet<QString> (-120 MB)
   bool m_nbmLateDbLoaded {false};
   nbm::MultiAnswerSettings m_nbmMa;
   QList<NbmMaEntry> m_nbmMaQueue;
@@ -1805,6 +1808,7 @@ private:
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyDefaults ();   // IC8TEM-Claude (7/12): impostazioni di serie
   QString nbmTxSecsText () const;   // IC8TEM-Claude (7/12): «TX 00/30» / «TX 15/45»
+  int nbmShownAudioDb () const;   // IC8TEM-Claude (12/12, voce 390): dB della spia audio come nel riquadro Stato
   QPointer<nbm::LogWindow> m_nbmLogWindow;   // IC8TEM-Claude (7/12): finestra Log come MSHV-IC8TEM
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
@@ -1874,6 +1878,9 @@ private:
   void nbmDualSameFreqPopup ();                 // G4 popup 7
   void nbmWideWatch ();                         // T2 ascolto a banda larga
   QPointer<nbm::WideWatch> m_nbmWide;
+  // IC8TEM-Claude (12/12, voce 393): UDP, ALL_WIDE e server cluster per gli altri programmi (NBM/Feeds/*)
+  QPointer<nbm::WideFeeds> m_nbmFeeds;
+  void nbmApplyFeeds ();
   void nbmSyncMsPills ();
   QMap<QString, QAction *> m_nbmMsPills;
   QPointer<QWidget> m_nbmBars;
@@ -2009,6 +2016,7 @@ private:
   void nbmSyncViewActions ();
   void nbmFillCompactCombos (bool force);
   void nbmRefreshCompactBar ();
+  void nbmFitCompactDigits ();   // IC8TEM-Claude (12/12, voce 390 B1): cifre della fascia mai schiacciate, nome dell'istanza accorciato
   // IC8TEM-Claude (8/12, voce 60, G19): colonna destra, scheda Multi Answer, fascia in basso e colore dell'istanza
   void nbmApplyCompactSide (bool on);
   void nbmRefreshCompactMa ();
@@ -2037,9 +2045,15 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing2;             // display MS del secondo canale              // decoder del secondo canale SDR (doppio ascolto)
   QVector<short> m_nbmCh2Buf;
   qint64 m_nbmCh2Period {-1};
+  qint64 m_nbmCh2TxSamples {0};                      // voce 396: campioni del periodo arrivati mentre trasmettevamo
+  bool m_nbmSdrCh2Line {false};                      // voce 396: riga dell'SDR del doppio ascolto (non della radio)
+  // voce 396: TX fermata per ROS, i Reply UDP non la riaccendono finche' l'operatore non preme Abilita TX. Sta
+  // nell'applicazione, non nella finestra: un SwitchConfiguration via UDP ricrea MainWindow e non deve toglierlo
+  bool nbmSwrTxBlocked () const {return QCoreApplication::instance ()->property ("nbmSwrTxBlocked").toBool ();}
+  void nbmSetSwrTxBlocked (bool on) {QCoreApplication::instance ()->setProperty ("nbmSwrTxBlocked", on);}
   void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);
-  void nbmNoteRadioDecode (QString const& message);  // popup 7: decodifiche della radio del periodo
-  QHash<QString, qint64> m_nbmRadioMsgs;             // messaggio -> ms dell'ultima decodifica dalla radio
+  void nbmNoteRadioDecode (QString const& utc, QString const& message);  // popup 7: decodifiche della radio del periodo
+  QHash<QString, QPair<qint64, int>> m_nbmRadioMsgs;  // chiave -> (ms, secondi del giorno del periodo) dalla radio (voce 396)
   int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
   int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
   void nbmGenMsTxWave (char const * message, char * msgsent);
@@ -2082,6 +2096,7 @@ private:
   void nbmWsprTxStarted (QString const& message);
   void nbmWriteDriftConfig ();   // D2
   int nbmDriftMax () const;       // IC8TEM-Claude (5/12, D2 drift ampio): NBM/DriftMax, Hz/s
+  bool nbmSensOn () const;        // IC8TEM-Claude (12/12, voce 391): motore sensibile acceso per questa decodifica
   void nbmShowPileup (QStringList const& rows);   // D3
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
   // IC8TEM-Claude (5/12, B2): coppia crossband RX/TX (QO-100, RS-44, 160 m Asia), vedi NbmCrossband.hpp

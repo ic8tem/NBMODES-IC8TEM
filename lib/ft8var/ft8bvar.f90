@@ -18,7 +18,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   use decode_completion_module, only : write_decode_progress
   use ft8_symbol_spectrum, only : ft8_symbol_spectra
   use ft8_bit_metrics, only : ft8_bit_marginals
-  use nbm_srcstat, only : nbm_last_sldpc   ! IC8TEM-Claude (6/12): benchmark dei decoder
+  use nbm_srcstat, only : nbm_last_sldpc,nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; 12/12 voce 391
   use ft8_fft32, only : fft32_first_eight
   use ft8var_waveform_generator, only : gen_ft8wavevar_samples
   use ft8_mod1, only : ft8_message_seen,ft8_lookup_call_dt,apsym,mcq,m73,       &
@@ -61,6 +61,14 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   real qual !ft8md  
   integer*1 message77(77),apmask(174),cw(174),nsmax(8)
   integer, external :: nbm_sldpc_mode   ! NBMODES-IC8TEM: superldpc (Decodium)
+  integer, external :: nbm_sens         ! IC8TEM-Claude (12/12, voce 391): motore sensibile (spento di serie)
+  ! voce 391: risultato del motore sensibile tenuto da parte (iqso, isubp1, isubp2 dove e' stato trovato) e
+  ! ripetizione di quel solo punto se alla fine nessun decoder ha trovato il segnale
+  integer nbm_pq,nbm_p1,nbm_p2,nbm_nh
+  real nbm_dm,nbm_dms
+  logical nbm_replay
+  integer*1 nbm_m77(77),nbm_cw(174),nbm_m77s(77),nbm_cws(174)
+  complex nbm_cd0(-800:4000)   ! cd0 com'era prima del ciclo: il ciclo lo sposta in frequenza sul posto
   integer itone(79),ip(1),ka(1),nqsoend(3)
   integer, intent(in) :: nQSOProgress,nfqso,nftx,napwid,nthr,ipass,nft8rxfsens, &
        progress_generation
@@ -201,7 +209,16 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 !  6      CQ BB1BB PL35
 
   if(nqso.eq.4) cd1=cd0
-  do iqso=1,nqso
+  nbm_pq=0
+  nbm_p1=0
+  nbm_p2=0
+  nbm_nh=-1
+  nbm_dm=0.0
+  nbm_replay=.false.
+  if(nbm_sens().ne.0 .and. ipass.eq.npass) nbm_cd0=cd0
+7391 continue
+  if(nbm_replay) cd0=nbm_cd0
+  do iqso=merge(nbm_pq,1,nbm_replay),merge(nbm_pq,nqso,nbm_replay)
      lapcqonly=.false.
      if(iqso.gt.1 .and. iqso.lt.4 .and. nqso.eq.4) cycle
      if(xdt0.lt.-4.9 .or. xdt0.gt.4.9) cycle
@@ -871,24 +888,41 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      endif
 ! nonstd DXCall search in idle mode
      if(.not.lhiscallstd .and. len_trim(hiscall).gt.2) then ! nonstandard DXCall
+! IC8TEM-Claude (12/12, revisione avversaria degli AP del DX non standard): il conteggio originale di JTDX
+! (simboli 1..23, soglia fissa 6/7) scattava sui CQ di tipo 1 di qualunque altra stazione: in un tipo 4 il
+! nominativo e' allineato a destra, per un nominativo corto come 7O73T i simboli 1..14 hanno tutti il tono 0,
+! come i primi simboli del token CQ. Con gli AP 31/35/36 ora attivi (stophint) sarebbero stati fino a 12
+! tentativi LDPC in piu' per ogni CQ della banda (stima fino al 10% di CPU sui PC vecchi). Contiamo solo i
+! simboli in cui il tono atteso NON e' 0 e chiediamo una quota di quelli:
+! - CQ DX: tutti i 58 simboli di dati (il messaggio "CQ <DX>" e' noto per intero, CRC e parita' comprese,
+!   circa 50 simboli utili): almeno 8 e piu' di 1/4 (rumore: 1/8 a caso, probabilita' sotto l'1%);
+! - <...> DX 73/RR73: solo i simboli 5..23 (il nominativo; hash, coda e CRC dipendono dal destinatario):
+!   almeno 4 e piu' di 1/3. Vicino alla RX (napwid) una coincidenza in meno.
         ncqdxcnst=0
-        do i=1,4
-           ip=maxloc(s8(:,i+7))
+        nicq=0
+        do i=1,58
+           if(idtonecqdxcns(i).eq.0) cycle
+           nicq=nicq+1
+           ksym=i+7
+           if(i.gt.29) ksym=i+14
+           ip=maxloc(s8(:,ksym))
            if(ip(1).eq.idtonecqdxcns(i)+1) ncqdxcnst=ncqdxcnst+1
         enddo
         ndxt=0
+        nidx=0
         do i=5,23
+           if(idtonedxcns73(i).eq.0) cycle
+           nidx=nidx+1
            ip=maxloc(s8(:,i+7))
            if(ip(1).eq.idtonedxcns73(i)+1) ndxt=ndxt+1
-           if(ip(1).eq.idtonecqdxcns(i)+1) ncqdxcnst=ncqdxcnst+1
         enddo
         ldxcsig=.false.
         if(dfqso.lt.napwid) then
-           if(ndxt.gt.4) ldxcsig=.true. ! relaxed threshold for RXF napwid
-           if(ncqdxcnst.gt.5) lcqdxcnssig=.true.
+           if(ndxt.ge.3 .and. 3*(ndxt+1).gt.nidx) ldxcsig=.true. ! relaxed threshold for RXF napwid
+           if(ncqdxcnst.ge.7 .and. 4*(ncqdxcnst+1).gt.nicq) lcqdxcnssig=.true.
         else
-           if(ndxt.gt.5) ldxcsig=.true.
-           if(ncqdxcnst.gt.6) lcqdxcnssig=.true.
+           if(ndxt.ge.4 .and. 3*ndxt.gt.nidx) ldxcsig=.true.
+           if(ncqdxcnst.ge.8 .and. 4*ncqdxcnst.gt.nicq) lcqdxcnssig=.true.
         endif
      endif
 
@@ -1017,7 +1051,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         endif
      endif
 
-     do isubp1=1,nsubpasses
+     do isubp1=merge(nbm_p1,1,nbm_replay),merge(nbm_p1,nsubpasses,nbm_replay)
         call write_decode_progress(progress_generation)
         if(nweak.eq.1 .and. isubp1.eq.2) cycle
    
@@ -1381,7 +1415,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
     !  print*,'hiscall ',hiscall,hisbcall
     !  print*,'hisgrid is ',hisgrid
 
-        do isubp2=1,31
+        do isubp2=merge(nbm_p2,1,nbm_replay),merge(nbm_p2,31,nbm_replay)
            call write_decode_progress(progress_generation)
            if(isubp2.lt.5) then
               if(lapcqonly .or. lskipnotap) cycle
@@ -1614,7 +1648,13 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
                     iaptype2=iaptype
                     if(iaptype.eq.0) cycle
                     if(iaptype.eq.2 .and. lapcqonly) cycle ! skip weak CQ signals
-                    if(.not.stophint .and. iaptype.gt.30) cycle ! no DXCall searching at QSO, reduce Lag
+! IC8TEM-Claude (12/12, IC8TEM: <<non si riesce ad inserirli? possiamo pure pubblicare domenica sera>>, studio
+! memoria/studio-call-composti.md): NBMODES passa sempre stophint falso (mainwindow.cpp, nstophint=0), quindi
+! qui gli AP di ricerca del DX non standard (31 CQ DX, 35 DX 73, 36 DX RR73) non giravano MAI, mentre per il DX
+! standard la stessa riga e' gia' commentata (sopra, ramo lmycallstd/lhiscallstd). Li allineiamo: restano i
+! controlli sotto (lenabledxcsearch = DX nella casella, TX spenta, non e' l'ultimo registrato; frequenza; CQ
+! debole; segnale CQ/73/RR73 riconosciuto).
+                  !  if(.not.stophint .and. iaptype.gt.30) cycle ! no DXCall searching at QSO, reduce Lag
                     if((ft8_qso_hints_suppressed() .or. .not.lapmyc) .and. iaptype.gt.1 .and. iaptype.lt.15) cycle ! skip AP for mycall in 2..3 minutes after last TX
                     if(iaptype.eq.12 .and. .not.lqsorrr) cycle ! not RRR signal
                     if(iaptype.eq.13 .and. .not.lqso73) cycle ! not 73 signal
@@ -1774,7 +1814,12 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
                     iaptype2=iaptype
                     if(iaptype.eq.0) cycle
                     if(iaptype.gt.1 .and. iaptype.lt.31) cycle
-                    if(.not.stophint .and. iaptype.gt.1) cycle ! on air, QSO is not possible
+! IC8TEM-Claude (12/12): due nominativi non standard (es. io DL50SANTA, DX 7O73T). Con stophint sempre falso
+! la riga originale spegneva tutti gli AP del DX: ora, come nei rami sopra, decidono lenabledxcsearch e la
+! larghezza di ricerca.
+                  !  if(.not.stophint .and. iaptype.gt.1) cycle ! on air, QSO is not possible
+                    if(iaptype.gt.30 .and. .not.lenabledxcsearch) cycle ! in QSO or TXing CQ or last logged is DX Call
+                    if(iaptype.gt.30 .and. .not.lwidedxcsearch .and. loutapwid) cycle ! only RX freq DX Call searching
                     if(iaptype.gt.30 .and. lapcqonly) cycle ! skip weak CQ signals with std call
                     if(iaptype.eq.31 .and. .not.lcqdxcnssig) cycle ! it is not CQ signal of non-standard DXCall
                     if(iaptype.gt.34 .and. .not.ldxcsig) cycle ! not DXCall signal
@@ -1865,7 +1910,9 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
                     if(iaptype.gt.39 .and. .not.lapmyc) cycle
                     if(lnomycall .and. iaptype.gt.39 .and. iaptype.lt.45) cycle ! skip QSO signals if mycall is empty
                     if(lnohiscall .and. iaptype.ne.1 .and. iaptype.ne.40) cycle ! skip DXCall masks if empty
-                    if(iaptype.gt.30 .and. iaptype.lt.40 .and. .not.stophint) cycle ! in QSO, reduce number of CPU cycles
+! IC8TEM-Claude (12/12, revisione): mio nominativo non standard (es. DL50SANTA), DX standard. Con stophint sempre
+! falso anche qui la ricerca del DX (31/35/36) non girava mai: decide lenabledxcsearch, come negli altri rami.
+                    if(iaptype.gt.30 .and. iaptype.lt.40 .and. .not.lenabledxcsearch) cycle ! in QSO, reduce number of CPU cycles
                     if(iaptype.eq.31 .and. .not.lcqdxcsig) cycle ! not CQ signal from std DXCall
                     if(iaptype.gt.34 .and. iaptype.lt.37 .and. (.not.ldxcsig .or. lapcqonly)) cycle ! not DXCall signal, skip weak CQ signals
                     if(iaptype.gt.30 .and. iaptype.lt.40 .and. .not.lwidedxcsearch .and. loutapwid) cycle ! if wideband DX search disabled
@@ -2153,7 +2200,16 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            endif
            cw=0
            nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark, chi ha trovato questa parola di codice
-           if(nbm_sldpc_mode().eq.1) then
+           nbm_last_sens=.false.
+           if(nbm_replay) then
+             ! voce 391: ripetizione, si usa la parola di codice trovata prima dal motore sensibile
+             message77=nbm_m77
+             cw=nbm_cw
+             nharderrors=nbm_nh
+             dmin=nbm_dm
+             nbm_last_sldpc=.true.
+             nbm_last_sens=.true.
+           else if(nbm_sldpc_mode().eq.1) then
              call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
              if(nharderrors.ge.0) nbm_last_sldpc=.true.
            else
@@ -2182,6 +2238,32 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
                dmin=0.0
                call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
                if(nharderrors.ge.0) nbm_last_sldpc=.true.
+               ! IC8TEM-Claude (12/12, voce 391): motore sensibile, solo se anche superldpc ha fallito:
+               ! superldpc col preset sensibile (norder 6). Quello che trova si tiene da parte e qui si
+               ! prosegue come se avesse fallito: il giro resta identico a motore spento. Se alla fine nessun
+               ! decoder ha trovato il segnale, si ripete solo questo punto (sotto «nqso sync») con la parola
+               ! tenuta da parte; le regole di accettazione restano quelle di sempre. Solo nell'ultimo giro
+               ! (ipass=npass): nei giri prima anticiperebbe righe che il decoder trova dopo la sottrazione.
+               if(nharderrors.lt.0 .and. nbm_sens().ne.0 .and. nbm_pq.eq.0 .and. ipass.eq.npass) then
+                 nbm_m77s=message77
+                 nbm_cws=cw
+                 nbm_dms=dmin
+                 dmin=0.0
+                 call nbm_sldpc_decode_sens(llrz,apmask,message77,cw,nharderrors,dmin)
+                 if(nharderrors.ge.0) then
+                   nbm_pq=iqso
+                   nbm_p1=isubp1
+                   nbm_p2=isubp2
+                   nbm_m77=message77
+                   nbm_cw=cw
+                   nbm_nh=nharderrors
+                   nbm_dm=dmin
+                 endif
+                 message77=nbm_m77s
+                 cw=nbm_cws
+                 dmin=nbm_dms
+                 nharderrors=-1
+               endif
              endif
            endif
            
@@ -2403,6 +2485,10 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      enddo ! weak sigs
      if(nbadcrc.eq.0) exit
   enddo !nqso sync
+  if(nbadcrc.ne.0 .and. nbm_pq.gt.0 .and. .not.nbm_replay) then
+     nbm_replay=.true.   ! voce 391: nessun decoder l'ha trovato, si ripete il punto del motore sensibile
+     go to 7391
+  endif
   
 2 if(nbadcrc.eq.0) then
 ! check for the false FT8Svar decode

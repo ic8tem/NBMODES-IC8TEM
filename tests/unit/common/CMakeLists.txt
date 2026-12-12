@@ -269,6 +269,7 @@ add_executable (test_emulate_split_transceiver
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/TransceiverBase.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/EmulateSplitTransceiver.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/PollingTransceiver.cpp   # IC8TEM-Claude (12/12): il test v360 usa un PolledRig sopra PollingTransceiver
   ${CMAKE_SOURCE_DIR}/Transceiver/Transceiver.cpp
   ${CMAKE_SOURCE_DIR}/qt_helpers.cpp
 )
@@ -764,6 +765,13 @@ target_link_libraries (test_nbm_multianswer_sim Qt5::Test)
 add_test (NAME test_nbm_multianswer_sim COMMAND test_nbm_multianswer_sim)
 set_tests_properties (test_nbm_multianswer_sim PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (12/12, voce 390 A1): database dei nominativi della fase tardiva con gli hash (widgets/NbmLateCallDb.hpp)
+add_executable (test_nbm_late_calldb test_nbm_late_calldb.cpp)
+target_include_directories (test_nbm_late_calldb PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_late_calldb Qt5::Test)
+add_test (NAME test_nbm_late_calldb COMMAND test_nbm_late_calldb)
+set_tests_properties (test_nbm_late_calldb PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (10/12, voci 181, 183, 184, 185): idee dal firmware sBITX di VU3EXH, funzioni pure scritte da zero
 # (TX nel buco libero, CQ persi, protezione SWR con valori finti, maschera delle portanti con il suo costo per riga)
 add_executable (test_nbm_sbitx_ideas test_nbm_sbitx_ideas.cpp)
@@ -1095,6 +1103,12 @@ target_include_directories (test_nbm_reconnect PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_reconnect Qt5::Test)
 add_test (NAME test_nbm_reconnect COMMAND test_nbm_reconnect)
 set_tests_properties (test_nbm_reconnect PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (12/12, log di IZ7NLJ): coda dei clic del display MS e riepilogo delle righe ripetute del registro
+add_executable (test_nbm_ms_pick_queue test_nbm_ms_pick_queue.cpp)
+target_include_directories (test_nbm_ms_pick_queue PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ms_pick_queue Qt5::Test)
+add_test (NAME test_nbm_ms_pick_queue COMMAND test_nbm_ms_pick_queue)
+set_tests_properties (test_nbm_ms_pick_queue PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (9/12, voce 6): chiamata automatica dei Ricercati, decisione con CQ finti (niente radio)
 add_executable (test_nbm_wanted_call test_nbm_wanted_call.cpp)
 target_include_directories (test_nbm_wanted_call PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1445,3 +1459,31 @@ target_include_directories (test_nbm_txlog_index PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_txlog_index Qt5::Test)
 add_test (NAME test_nbm_txlog_index COMMAND test_nbm_txlog_index)
 set_tests_properties (test_nbm_txlog_index PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (12/12, voce 392): ppm, calibrazione e pausa in TX della sorgente SDR (solo intestazioni)
+add_executable (test_nbm_sdr_cal test_nbm_sdr_cal.cpp)
+target_include_directories (test_nbm_sdr_cal PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sdr_cal Qt5::Test)
+add_test (NAME test_nbm_sdr_cal COMMAND test_nbm_sdr_cal)
+set_tests_properties (test_nbm_sdr_cal PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (12/12, voce 394): uscita I/Q a 96 kHz per QMAP/MAP65 (Audio/NbmIqOut.hpp)
+add_executable (test_nbm_iq_out test_nbm_iq_out.cpp)
+target_include_directories (test_nbm_iq_out PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_iq_out Qt5::Test)
+add_test (NAME test_nbm_iq_out COMMAND test_nbm_iq_out)
+set_tests_properties (test_nbm_iq_out PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (12/12, voce 393): riga «DX de», doppioni e ALL_WIDE delle uscite per gli altri programmi (solo intestazioni)
+add_executable (test_nbm_spot_format test_nbm_spot_format.cpp)
+target_include_directories (test_nbm_spot_format PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_spot_format Qt5::Test)
+add_test (NAME test_nbm_spot_format COMMAND test_nbm_spot_format)
+set_tests_properties (test_nbm_spot_format PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (12/12, voce 396): doppio ascolto (S+R, nostra TX) e righe «TX playout evidence» della sola sessione
+add_executable (test_nbm_dual_listen test_nbm_dual_listen.cpp)
+target_include_directories (test_nbm_dual_listen PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_dual_listen Qt5::Test)
+add_test (NAME test_nbm_dual_listen COMMAND test_nbm_dual_listen)
+set_tests_properties (test_nbm_dual_listen PROPERTIES TIMEOUT 30)

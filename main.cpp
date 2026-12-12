@@ -112,6 +112,7 @@
 #include "Radio.hpp"
 #include "models/FrequencyList.hpp"
 #include "widgets/SplashScreen.hpp"
+#include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
 extern "C" {
@@ -354,7 +355,38 @@ int main(int argc, char *argv[])
 
   auto const env = QProcessEnvironment::systemEnvironment ();
 
+  // IC8TEM-Claude (12/12, voce 390 B1, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+  // RAM»; scelto «A1 A2 B1 B5»): motore dei caratteri FreeType al posto di GDI (widgets/NbmFontEngine.hpp). Si passa
+  // con QT_QPA_PLATFORM solo per la nascita di QApplication e poi si toglie: argv resta quello vero (Qt rilegge gli
+  // argomenti Unicode da Windows solo se argv non è cambiato: --rig-name con lettere accentate) e i processi figli
+  // non ereditano niente. Non se chi avvia ha già scelto la piattaforma (-platform o QT_QPA_PLATFORM)
+#ifdef Q_OS_WIN
+  bool nbm_freetype = false;
+  bool nbm_platform_given = false;   // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): per il menu Vista (nbmFontEngineForced)
+  {
+    bool platformGiven = qEnvironmentVariableIsSet ("QT_QPA_PLATFORM");
+    for (int i = 1; i < argc && !platformGiven; ++i)
+      platformGiven = 0 == std::strcmp (argv[i], "-platform") || 0 == std::strcmp (argv[i], "--platform");
+    nbm_platform_given = platformGiven;
+    if (!platformGiven && nbm::fontengine::wantFreeType (test_mode_requested (argc, argv)))
+      {
+        qputenv ("QT_QPA_PLATFORM", "windows:fontengine=freetype");
+        nbm_freetype = true;
+      }
+  }
+#endif
   ExceptionCatchingApplication a(argc, argv);
+#ifdef Q_OS_WIN
+  if (nbm_freetype) qunsetenv ("QT_QPA_PLATFORM");
+#endif
+#ifdef Q_OS_WIN
+  a.setProperty ("nbmFontEngine", nbm_freetype ? QStringLiteral ("FreeType") : QStringLiteral ("GDI"));   // voce 390 B1: per il registro e il menu Vista
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): piattaforma scelta da chi avvia (-platform o QT_QPA_PLATFORM):
+  // la voce FreeType del menu Vista non cambierebbe niente al riavvio, va disattivata come con NBM_FONT_ENGINE
+  a.setProperty ("nbmFontEngineForced", nbm_platform_given);
+  // revisione: il menu Vista scrive lo stesso file letto qui (le prove automatiche accendono il modo prova dopo)
+  a.setProperty ("nbmFontTestMode", test_mode_requested (argc, argv));
+#endif
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
   bool startup_smoke_test {false};

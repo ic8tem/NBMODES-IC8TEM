@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
@@ -1059,16 +1060,37 @@ MainWindow::MainWindow(QDir const& temp_directory,
                        && m_nbmShortDecodedEpoch != block->epoch && lateWarnedEpoch != block->epoch)
                 {
                   lateWarnedEpoch = block->epoch;
-                  LOG_WARN (QString {"Periodo perso: audio del periodo arrivato dopo il cambio di periodo "
-                                     "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
-                                     "passo %2 di %3: la decodifica finale non e' partita"}
-                            .arg (block->start).arg (m_ihsym).arg (m_hsymStop));
-                  // IC8TEM-Claude (7/12, voce 55, JTDX «blocchi audio persi»): avviso anche a video, non solo nel registro
-                  int const pct = m_hsymStop > 0 ? qBound (0, 100 * m_ihsym / m_hsymStop, 100) : 0;
-                  QMetaObject::invokeMethod (this, [this, pct] {
-                      showStatusMessage (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
-                                             "Causes: sound card or USB, PC too busy, or a mode/period change").arg (pct));
-                    }, Qt::QueuedConnection);
+                  // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): nei modi veloci (MSK144, JT9 veloce) si
+                  // decodifica in tempo reale e m_ihsym resta 0: la riga diceva «passo 0 di 179, la decodifica finale non
+                  // e' partita» e l'avviso «0% ricevuto» anche quando mancavano solo gli ultimi 0,4 s (09:55, campioni da
+                  // 351232 di 360000). Ora si scrive la parte persa vera; a video solo da 3 s in su.
+                  if (m_mode == "MSK144" || m_bFast9)
+                    {
+                      double const fromS = block->start / double (RX_SAMPLE_RATE);
+                      double const lostS = qMax (0.0, m_TRperiod - fromS);
+                      LOG_WARN (QString {"Periodo %1: audio dai %2 s in poi arrivato dopo il cambio di periodo (interfaccia "
+                                         "in ritardo, oppure cambio di modo/periodo): persi gli ultimi %3 s del periodo, il "
+                                         "resto era gia' decodificato in tempo reale"}
+                                .arg (m_mode).arg (fromS, 0, 'f', 1).arg (lostS, 0, 'f', 1));
+                      if (lostS >= 3.0)
+                        QMetaObject::invokeMethod (this, [this, lostS] {
+                            showStatusMessage (tr ("Audio lost: the last %1 s of the period arrived late and were not decoded. "
+                                                   "Causes: PC too busy, sound card or USB").arg (lostS, 0, 'f', 1));
+                          }, Qt::QueuedConnection);
+                    }
+                  else
+                    {
+                      LOG_WARN (QString {"Periodo perso: audio del periodo arrivato dopo il cambio di periodo "
+                                         "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
+                                         "passo %2 di %3: la decodifica finale non e' partita"}
+                                .arg (block->start).arg (m_ihsym).arg (m_hsymStop));
+                      // IC8TEM-Claude (7/12, voce 55, JTDX «blocchi audio persi»): avviso anche a video, non solo nel registro
+                      int const pct = m_hsymStop > 0 ? qBound (0, 100 * m_ihsym / m_hsymStop, 100) : 0;
+                      QMetaObject::invokeMethod (this, [this, pct] {
+                          showStatusMessage (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
+                                                 "Causes: sound card or USB, PC too busy, or a mode/period change").arg (pct));
+                        }, Qt::QueuedConnection);
+                    }
                 }
             }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
@@ -4181,6 +4203,15 @@ void MainWindow::nbmDualFlush ()
 
 void MainWindow::nbmFastDecodeLine (QString message, char source)
 {
+  // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
+  // in fastSink (MSK144): la riga del secondo canale ereditava quelli dell'ultima riga della radio (nascosta = anche la
+  // riga «S» nuova spariva, e cambiava l'invio UDP). Ora parte pulita e decidono i filtri qui sotto.
+  if (m_nbmSecondChannelLine)
+    {
+      filtered = false;
+      ignored = false;
+      m_muted = false;
+    }
   // IC8TEM-Claude (9/12, voce 97): righe MSK144/FSK441 di un periodo escluso dalla ricezione (RX solo 1o/2o, TX spento):
   // non arrivano ad Attivita' di banda, auto-sequenza, ALL.TXT, PSK Reporter. Restano quelle aperte dal clic
   // dell'operatore sul display MS. Il secondo canale SDR (altra radio) non c'entra.
@@ -4247,7 +4278,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // sempre, qualunque sia la scelta dei decoder
   nbm::decodeSourceMark () = (m_nbmMsk144Dual || m_mode == "MSK144") ? source : 0;
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
-  if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
+  // popup 7 (voce 396): righe della radio, anche della fase tardiva; non quelle dell'SDR del doppio ascolto
+  if (!m_nbmSdrCh2Line) nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
   nbm::n5LineMode () = m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel;   // N5 (voce 24): modo vero della riga
 
@@ -5451,7 +5483,12 @@ void MainWindow::bumpFqso(int n)                                 //bumpFqso()
 
 void MainWindow::displayDialFrequency ()
 {
-  if (ui->actionUse_Dark_Style->isChecked()) ui->bandComboBox->setStyleSheet("QLineEdit {background-color: #31363b}");
+  // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+  // RAM»): gira ogni secondo da guiUpdate. Foglio di stile e unpolish/polish solo quando cambiano davvero: rifatti
+  // a ogni giro davano un cambio di carattere e la ridisposizione di tutta la finestra (4-9% della CPU della GUI
+  // a riposo nelle misure, più la parte della ridisposizione)
+  static QString const darkCombo {QStringLiteral ("QLineEdit {background-color: #31363b}")};
+  if (ui->actionUse_Dark_Style->isChecked() && ui->bandComboBox->styleSheet () != darkCombo) ui->bandComboBox->setStyleSheet (darkCombo);
   auto const dial_frequency = displayedDialFrequency ();
   updateBandEditor ();
 
@@ -5476,7 +5513,10 @@ void MainWindow::displayDialFrequency ()
     valid = true;
   }
 
-  update_dynamic_property (ui->labDialFreq, "OOB", !valid);
+  {
+    auto const oob = ui->labDialFreq->property ("OOB");
+    if (!oob.isValid () || oob.toBool () != !valid) update_dynamic_property (ui->labDialFreq, "OOB", !valid);
+  }
   ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (dial_frequency));
   if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2)
   else nbmSatBandAlias ();   // 11/12, voce 300: QO-100 anche a coppia spenta
@@ -9146,6 +9186,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
       && decodedtext0.isStandardMessage () && parseDecodedMessage (decodedtext0.message ()).cq;
     if (!decodeContext.diskData) m_decodedGridHistory.observe(decodedtext0);
     Q_EMIT decodedMessageProcessed (decodedtext.message ().simplified ());
+    // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): il doppio ascolto confronta le righe dell'SDR con quelle
+    // della radio PRIMA dei filtri: le righe nascoste (gia' lavorati, continenti, Filtri) prima non si annotavano e
+    // la copia dell'SDR risultava «solo S» (362 su 368 il 12/12). Con le parentesi dei nominativi in hash e il periodo.
+    nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
 
     if (m_mode=="Q65" && m_specOp==SpecOp::Q65_PILEUP) {
       auto const fields = parseDecodedMessage (decodedtext.message ());
@@ -11171,7 +11215,7 @@ void MainWindow::beginTxEvidenceGeneration (qint64 committedEndSample, bool targ
     LOG_INFO (QString ("TX playout evidence begin session=%1 generation=%2 mode=%3 tuning=%4\n%5")
               .arg (sessionId.value ()).arg (generation.value ()).arg (mode)
               .arg (tuning)
-              .arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+              .arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), sessionId.value ())));   // voce 396
   });
 }
 
@@ -11195,7 +11239,7 @@ void MainWindow::recordTxSourceCommit (TxEvidence::TxStartSnapshot const& snapsh
     }
   LOG_INFO (QString ("TX playout evidence source commit session=%1 generation=%2\n%3")
             .arg (snapshot.session_id.value ()).arg (snapshot.generation.value ())
-            .arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+            .arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), snapshot.session_id.value ())));   // voce 396
 }
 
 void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& snapshot)
@@ -11206,7 +11250,11 @@ void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& sna
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 {
   // NBMODES: chi ferma la TX resta nel log verboso (IC-7300: PTT che cade dopo 2 s senza audio, 29/11)
-  if (reason != TxEvidence::TxStopReason::NormalEnd)
+  // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): ogni tentativo CAT fallito passa di qui (motivo 3, errore) e
+  // il registro aveva 101 righe «TX: motivo di arresto 3 ... g_iptt 0 trasmissione false auto false tune false» senza
+  // nessuna TX da fermare (18:59-20:04). Ora la riga solo se c'era qualcosa da fermare.
+  bool const active = g_iptt == 1 || m_transmitting || m_auto || m_tune;
+  if (reason != TxEvidence::TxStopReason::NormalEnd && active)
     // IC8TEM-Claude (4/12, log IK0NHT): aggiunto il motivo 5 (arresto automatico anti-QRM)
     LOG_WARN ("TX: motivo di arresto " << int (reason) << " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, "
               << "5 DX in QSO con un altro sulla mia frequenza TX), "
@@ -11284,7 +11332,7 @@ void MainWindow::stopTxEvidence (int tailMs)
   QTimer::singleShot (tailMs + 1, this, [this, sessionId, generation] {
     LOG_INFO (QString ("TX playout evidence stop session=%1 generation=%2\n%3")
               .arg (sessionId.value ()).arg (generation.value ())
-              .arg (m_txPlaybackDiagnostics.diagnosticDump ()));
+              .arg (nbm::txDumpForSession (m_txPlaybackDiagnostics.diagnosticDump (), sessionId.value ())));   // voce 396
   });
   m_txEvidenceSession = TxEvidence::TxSessionId::invalid ();
 }
@@ -12508,7 +12556,7 @@ void MainWindow::genCQMsg ()
   auto is_type_two = !is77BitMode () && is_compound && stdCall (m_baseCall) && !shortList (my_callsign);
   if(my_callsign.size () && m_config.my_grid().size ()) {
     auto const& grid = m_config.my_grid ();
-    if (ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) && ui->cbCQTx->isChecked ()) {
+    if (nbmCqTxActive ()) {
       if(stdCall (my_callsign)
          || is_type_two) {
         msgtype (QString {"CQ %1 %2 %3"}
@@ -14903,8 +14951,7 @@ void MainWindow::setXIT(int n, Frequency base)
   m_operatingFrequency.setConnectionGeneration (
     m_config.frequency_generation (), m_config.is_transceiver_online ());
   // If "CQ nnn ..." feature is active, set the proper Tx frequency
-  if(m_config.split_mode () && ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) &&
-     ui->cbCQTx->isChecked() && !nbmCrossbandEngaged ())   // IC8TEM-Claude (5/12, B2): non con la coppia crossband
+  if(m_config.split_mode () && nbmCqTxActive () && !nbmCrossbandEngaged ())   // IC8TEM-Claude (5/12, B2): non con la coppia crossband
     {
       if (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
         {
@@ -15071,6 +15118,13 @@ bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fr
   LOG_WARN ("TX fermata per ROS " << s.swr () / 100. << " oltre il limite " << limit / 100.
             << (holdMs > 0 ? " per " + std::to_string (holdMs / 1000) + " s di fila" : std::string {" (due letture di fila)"}));
   requestTxStop (TxEvidence::TxStopReason::Error);
+  nbmCallArmHalt ();   // voce 396: l'Aggancio armato non riaccende la TX quando il DX ricompare
+  // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI del 5-6/12): dopo lo stop per ROS un programma esterno
+  // (Reply UDP con «QuickCall») riaccendeva la TX al periodo dopo, fino a 14 TX di fila in ROS 3,2. Ora la TX resta
+  // spenta per i comandi automatici (Reply UDP, Aggancio, Wait…: canEnableAutoTx) finche' l'operatore non riaccende Abilita TX a mano (setAutoTxEnabled, origine Local)
+  if (!nbmSwrTxBlocked ())
+    LOG_WARN ("TX: bloccata per ROS alta, i comandi UDP non la riaccendono finche' l'operatore non preme Abilita TX");
+  nbmSetSwrTxBlocked (true);
   return true;
 }
 
@@ -15093,6 +15147,10 @@ void MainWindow::showHighSWRWarning (unsigned swr)
   warning->show ();
 }
 
+// IC8TEM-Claude (12/12, log di IZ7NLJ): ora in cui la radio e' passata in linea (per il nuovo tentativo silenzioso
+// della frequenza rifiutata subito dopo il collegamento, rigFailure)
+static qint64 s_nbmRigOnlineMs = 0;
+
 void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const& s)
 {
   if (!m_startup_rig_reported)
@@ -15103,6 +15161,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
         QString {"online=%1"}.arg (s.online () ? "true" : "false"));
     }
   Transceiver::TransceiverState old_state {m_rigState};
+  if (!old_state.online () && s.online ()) s_nbmRigOnlineMs = QDateTime::currentMSecsSinceEpoch ();   // voce IZ7NLJ 12/12
   // IC8TEM-Claude (9/12, voce 31): la radio risponde di nuovo dopo i tentativi automatici ogni 5 s
   if (s.online () && m_nbmCatReconnect.retrying ()) nbmCatReconnectDone ();
   bool const high_swr = stopForHighSWR (s);
@@ -15225,6 +15284,43 @@ void MainWindow::rigFailure (QString const& reason)
 {
   if (m_nbmFreqFailurePending)
     {
+      // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): con Ham Radio Deluxe la radio si e' collegata alle
+      // 20:04:22 e alle 20:04:24 ha rifiutato 144,174 MHz («Non è stato possibile impostare la frequenza», riquadro
+      // rosso e avviso), poi la stessa banda e' andata bene. Subito dopo il collegamento (entro 10 s) un rifiuto della
+      // frequenza RX si riprova una volta in silenzio dopo 2 s; se rifiuta ancora, l'avviso di sempre. Al piu' un nuovo
+      // tentativo ogni 30 s (ogni tentativo ricollega la radio: senza limite sarebbe un giro senza fine). Non col TCI,
+      // che ha la sua strada (frequency_failure).
+      static qint64 lastSilentRetryMs = 0;
+      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+      Frequency const dial = m_nbmFailedDial ? m_nbmFailedDial : m_operatingFrequency.rx ();
+      if (!m_config.is_tci () && !m_nbmFailedTxPath && dial && !m_transmitting
+          && s_nbmRigOnlineMs > 0 && nowMs - s_nbmRigOnlineMs < 10000 && nowMs - lastSilentRetryMs > 30000)
+        {
+          lastSilentRetryMs = nowMs;
+          m_nbmFreqFailurePending = false;
+          m_first_error = true;
+          m_nbmFailedDial = 0;
+          m_nbmFailedTxPath = false;
+          LOG_INFO ("CAT: la radio ha rifiutato " << dial << " Hz subito dopo il collegamento (" << reason.simplified ().toStdString ()
+                    << "): nuovo tentativo fra 2 s, senza avviso");
+          // revisione: se nei 2 s l'operatore cambia banda vale la sua scelta (ha gia' fatto ripartire la radio); se il
+          // tentativo non puo' partire, l'avviso di sempre invece di una radio chiusa senza dirlo
+          Frequency const nominal = m_operatingFrequency.rx ();
+          QTimer::singleShot (2000, this, [this, dial, nominal, reason] {
+              if (m_closing) return;
+              if (m_operatingFrequency.rx () != nominal)
+                {
+                  LOG_INFO ("CAT: frequenza cambiata dall'operatore nel frattempo, niente nuovo tentativo silenzioso");
+                  return;
+                }
+              if (!nbmRecoverWithFrequency (dial))
+                {
+                  nbmShowError (tr ("Rig Control Error"), reason);
+                  nbmRigBandWarning (dial, false, false);
+                }
+            });
+          return;
+        }
       // IC8TEM-Claude (4/12): la radio non ha accettato la frequenza (banda che non ha, o CAT che
       // non risponde su quella banda). Niente finestra bloccante: avviso, e la banda resta libera
       // di essere cambiata; la nuova frequenza fa ripartire il controllo della radio da sola.
@@ -15581,7 +15677,9 @@ void MainWindow::on_actionShort_list_of_add_on_prefixes_and_suffixes_triggered()
 {
   if (!m_prefixes) {
     m_prefixes.reset (new HelpTextWindow {tr ("Prefixes")
-                                            , Radio::HelpText::prefixes(), {"Courier", 10}});
+                                            // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con FreeType
+                                            // "Courier" resta il font a punti COURE.FON (GDI lo cambiava in "Courier New")
+                                            , Radio::HelpText::prefixes(), {"Courier New", 10}});
   }
   m_prefixes->showNormal();
   m_prefixes->raise ();
@@ -15978,6 +16076,14 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
                             , bool low_confidence, quint8 modifiers)
 {
   QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, false};
+  // IC8TEM-Claude (12/12, voce 396): dopo uno stop per ROS alta un programma esterno non riaccende la TX. La selezione
+  // del nominativo passa, la TX la rifiuta canEnableAutoTx (origine Automatic)
+  if (nbmSwrTxBlocked ())
+    {
+      LOG_WARN ("UDP Reply: TX bloccata per ROS alta, resta spenta finche' l'operatore non preme Abilita TX (messaggio \""
+                << message_text.trimmed () << "\")");
+      showStatusMessage (tr ("UDP reply refused: TX stopped for high SWR, press Enable Tx to resume"));
+    }
   auto const& time_string = time.toString ("~" == mode || "&" == mode || "+" == mode
                                            || (m_TRperiod < 60. && ("`" == mode || ":" == mode))
                                            ? "hhmmss" : "hhmm");
@@ -20479,7 +20585,6 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   // anche in MSK144/FSK441/...; le righe per me e quelle del DX in corso passano sempre (nbmFilterAccepts) e «solo
   // nuovi» resta spento nei modi MS, come «nascondi gia' lavorati».
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
-  nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};

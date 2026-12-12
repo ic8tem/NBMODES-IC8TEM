@@ -2,6 +2,7 @@ module ft4_decode
    use packjt77, only: pack77_state,pack77_for_state,unpack77_for_state
    use decoder_engine_types, only: ft4_signal_evidence,engine_payload_decoded
    use ft4_codec, only: ft4_tones_from_77bits
+   use nbm_srcstat, only: nbm_last_sens   ! IC8TEM-Claude (12/12, voce 391): motore sensibile
 
    type :: ft4_decoder
       procedure(ft4_decode_callback), pointer :: callback => null()
@@ -84,6 +85,8 @@ contains
       logical dosubtract,doosd
       logical badsync
       logical, intent(in) :: lapcqonly
+      integer, external :: nbm_sens   ! IC8TEM-Claude (12/12, voce 391)
+      logical lnbmsens,lnbmskip
 
       data first/.true./
       data     mcq/0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0/
@@ -220,13 +223,27 @@ contains
          doosd=.false.
       endif
 
-      do isp = 1,nsp
-         if(isp.eq.2) then
-            if(ndecodes.eq.0) exit
+      ! IC8TEM-Claude (12/12, voce 391): motore sensibile (spento di serie), un giro in piu' DOPO i giri
+      ! normali (anche quando questi finiscono prima), sul segnale rimasto dopo le sottrazioni: cosi' non
+      ! anticipa mai una riga che il decoder normale troverebbe. A motore spento il ciclo fa esattamente
+      ! quello di prima (le uscite anticipate diventano giri saltati fino alla fine).
+      lnbmskip=.false.
+      do isp = 1,nsp+1
+         lnbmsens=isp.gt.nsp
+         if(lnbmsens .and. (nbm_sens().eq.0 .or. .not.doosd)) exit
+         if(lnbmskip .and. .not.lnbmsens) cycle
+         if(isp.eq.2 .and. .not.lnbmsens) then
+            if(ndecodes.eq.0) then
+               lnbmskip=.true.
+               cycle
+            endif
             nd1=ndecodes
-         elseif(isp.eq.3) then
+         elseif(isp.eq.3 .and. .not.lnbmsens) then
             nd2=ndecodes-nd1
-            if(nd2.eq.0) exit
+            if(nd2.eq.0) then
+               lnbmskip=.true.
+               cycle
+            endif
          endif
 
          candidate=0.0
@@ -435,8 +452,20 @@ contains
                   if(.not.doosd) maxosd = -1
                   call timer('dec174_9',0)
                   Keff=91
-                  call decode174_91(llr,Keff,maxosd,ndeep,apmask,message91,cw, &
-                                    ntype,nharderror,dmin)
+                  nbm_last_sens=.false.
+                  if(.not.lnbmsens) then
+                     call decode174_91(llr,Keff,maxosd,ndeep,apmask,message91,cw, &
+                                       ntype,nharderror,dmin)
+                  else
+                     ! voce 391, giro del motore sensibile: fuori dalla finestra RX la terza passata OSD
+                     ! (quella che entro napwid c'e' gia'); il resto l'hanno gia' provato i giri normali.
+                     if(maxosd.ne.2) then
+                        call timer('dec174_9',1)
+                        cycle
+                     endif
+                     call nbm_osd3_174_91(llr,Keff,ndeep,apmask,message91,cw,nharderror,dmin)
+                     if(nharderror.ge.0) nbm_last_sens=.true.
+                  endif
                   message77=message91(1:77)
                   call timer('dec174_9',1)
 
@@ -487,5 +516,74 @@ contains
       end associate
       return
    end subroutine decode
+
+   ! IC8TEM-Claude (12/12, voce 391): solo la terza passata OSD di decode174_91 (lib/ft8/decode174_91.f90),
+   ! per un candidato su cui decode174_91 con maxosd=2 ha gia' fallito: stesse 3 iterazioni BP iniziali
+   ! (la somma zsave(:,3)), poi osd174_91. Cosi' il costo e' quello della sola passata in piu'.
+   subroutine nbm_osd3_174_91(llr,Keff,norder,apmask,message91,cw,nharderror,dmin)
+      implicit none
+      integer, parameter :: N=174, K=91, M=N-K
+      real, intent(in) :: llr(N)
+      integer, intent(in) :: Keff,norder
+      integer*1, intent(in) :: apmask(N)
+      integer*1, intent(out) :: message91(91),cw(N)
+      integer, intent(out) :: nharderror
+      real, intent(out) :: dmin
+      integer*1 nxor(N),hdec(N)
+      integer nrw(M),ncw
+      integer Nm(7,M)
+      integer Mn(3,N)
+      real tov(3,N),toc(7,M),tanhtoc(7,M),zn(N),zsum(N),Tmn,y,dminosd
+      integer i,j,kk,ibj,ichk,iter
+      include "ft8/ldpc_174_91_c_parity.f90"
+
+      toc=0.0
+      tov=0.0
+      tanhtoc=0.0
+      zsum=0.0
+      do iter=0,3
+         do i=1,N
+            if(apmask(i).ne.1) then
+               zn(i)=llr(i)+sum(tov(1:ncw,i))
+            else
+               zn(i)=llr(i)
+            endif
+         enddo
+         zsum=zsum+zn
+         if(iter.eq.3) exit
+         do j=1,M
+            do i=1,nrw(j)
+               ibj=Nm(i,j)
+               toc(i,j)=zn(ibj)
+               do kk=1,ncw
+                  if(Mn(kk,ibj).eq.j) toc(i,j)=toc(i,j)-tov(kk,ibj)
+               enddo
+            enddo
+         enddo
+         do i=1,M
+            tanhtoc(1:7,i)=tanh(-toc(1:7,i)/2)
+         enddo
+         do j=1,N
+            do i=1,ncw
+               ichk=Mn(i,j)
+               Tmn=product(tanhtoc(1:nrw(ichk),ichk),mask=Nm(1:nrw(ichk),ichk).ne.j)
+               call platanh(-Tmn,y)
+               tov(i,j)=2*y
+            enddo
+         enddo
+      enddo
+
+      zn=zsum
+      call osd174_91(zn,Keff,apmask,norder,message91,cw,nharderror,dminosd)
+      if(nharderror.gt.0) then
+         hdec=0
+         where(llr .ge. 0) hdec=1
+         nxor=ieor(hdec,cw)
+         dmin=sum(nxor*abs(llr))
+      else
+         nharderror=-1
+         dmin=0.0
+      endif
+   end subroutine nbm_osd3_174_91
 
 end module ft4_decode
