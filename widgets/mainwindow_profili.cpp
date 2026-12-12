@@ -171,9 +171,10 @@ void MainWindow::nbmProfFollowSettings ()
 
 void MainWindow::nbmProfRefresh ()
 {
-  bool const small = nbmProfSmallView ();
-  if (m_nbmProfRow) m_nbmProfRow->setVisible (!small);
-  if (m_nbmProfSmallRow) m_nbmProfSmallRow->setVisible (small);
+  int const view = nbmProfView ();
+  if (m_nbmProfRow) m_nbmProfRow->setVisible (view == 0);
+  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1);
+  if (m_nbmProfCombo2) m_nbmProfCombo2->setVisible (view == 2);
 }
 
 void MainWindow::nbmProfRebuild ()
@@ -196,6 +197,7 @@ void MainWindow::nbmProfRebuild ()
         {
           auto * b = new QPushButton {QString {list[i].name}.replace ('&', "&&"), m_nbmProfRow};   // «&» non e' una scorciatoia
           b->setCheckable (true);
+          b->setProperty ("nbmPill", true);   // stesso aspetto delle pillole di Modo e Banda: l'attiva e' piena
           b->setChecked (i == active);
           b->setFocusPolicy (Qt::NoFocus);
           b->setToolTip (QString {"%1 · %2"}.arg (list[i].call, list[i].grid));
@@ -219,16 +221,17 @@ void MainWindow::nbmProfRebuild ()
       l->addWidget (plus);
       l->addStretch (1);
     }
-  if (m_nbmProfCombo)
+  for (auto const& combo : {m_nbmProfCombo, m_nbmProfCombo2})
     {
-      QSignalBlocker b {m_nbmProfCombo.data ()};
-      m_nbmProfCombo->clear ();
-      for (auto const& p : list) m_nbmProfCombo->addItem (QString {"%1 · %2"}.arg (p.name, p.call));
-      m_nbmProfCombo->setCurrentIndex (active);
-      m_nbmProfCombo->insertSeparator (list.size ());
-      m_nbmProfCombo->addItem (tr ("New profile…"), -1);
-      m_nbmProfCombo->addItem (tr ("Edit this profile…"), -2);
-      if (list.size () > 1) m_nbmProfCombo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
+      if (!combo) continue;
+      QSignalBlocker b {combo.data ()};
+      combo->clear ();
+      for (auto const& p : list) combo->addItem (p.call.isEmpty () ? p.name : QString {"%1 · %2"}.arg (p.name, p.call));
+      combo->setCurrentIndex (active);
+      combo->insertSeparator (list.size ());
+      combo->addItem (tr ("New profile…"), -1);
+      combo->addItem (tr ("Edit this profile…"), -2);
+      if (list.size () > 1) combo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
     }
   nbmProfRefresh ();
 }
@@ -255,26 +258,26 @@ void MainWindow::nbmProfSetup ()
       l->setSpacing (6);
       bars->addExtraRow (m_nbmProfRow);
     }
-  // tendina nelle viste senza fasce in alto (compatta, JTDX, barre in colonna): riga sua sotto la fascia compatta;
-  // la barra di stato li' e' nascosta
-  m_nbmProfSmallRow = new QWidget {this};
-  auto * sl = new QHBoxLayout {m_nbmProfSmallRow};
-  sl->setContentsMargins (8, 2, 8, 2);
-  sl->addWidget (new QLabel {tr ("Profiles"), m_nbmProfSmallRow});
-  m_nbmProfCombo = new QComboBox {m_nbmProfSmallRow};
-  sl->addWidget (m_nbmProfCombo);
-  sl->addStretch (1);
-  ui->verticalLayout_6->insertWidget (1, m_nbmProfSmallRow);
-  m_nbmProfCombo->setToolTip (tr ("Profile (callsign and grid locator); the decodes stay"));
-  m_nbmProfCombo->setFocusPolicy (Qt::NoFocus);
-  connect (m_nbmProfCombo.data (), QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
-      auto const what = m_nbmProfCombo->itemData (i).toInt ();
-      auto const active = loadActive (m_settings, loadList (m_settings).size ());
-      if (what == -1) nbmProfEdit (-1);
-      else if (what == -2) nbmProfEdit (active);
-      else if (what == -3) nbmProfRemove (active);
-      else nbmProfSwitch (i);
-      nbmProfRebuild ();
-    });
+  // tendina nelle viste senza la riga delle linguette: dentro barre che ci sono gia' (nbmProfPlaceCombos), senza etichetta
+  auto makeCombo = [this] () {
+      auto * c = new QComboBox {this};
+      c->setToolTip (tr ("Profile (callsign and grid locator); the decodes stay"));
+      c->setFocusPolicy (Qt::NoFocus);
+      c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+      c->setMaximumWidth (190);
+      connect (c, QOverload<int>::of (&QComboBox::activated), this, [this, c] (int i) {
+          auto const what = c->itemData (i).toInt ();
+          auto const active = loadActive (m_settings, loadList (m_settings).size ());
+          if (what == -1) nbmProfEdit (-1);
+          else if (what == -2) nbmProfEdit (active);
+          else if (what == -3) nbmProfRemove (active);
+          else nbmProfSwitch (i);
+          nbmProfRebuild ();
+        });
+      return c;
+    };
+  m_nbmProfCombo = makeCombo ();
+  m_nbmProfCombo2 = makeCombo ();
+  nbmProfPlaceCombos ();
   nbmProfRebuild ();
 }

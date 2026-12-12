@@ -8501,11 +8501,26 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
   nbmSyncViewActions ();
 }
 
-bool MainWindow::nbmProfSmallView () const
+int MainWindow::nbmProfView () const
 {
-  // vista compatta, JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): li' la riga delle linguette non ci sta
-  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView || m_nbmMock->mshvView
-                       || (m_settings->value ("NBM/Layout/Side", false).toBool () && !m_nbmMock->mshvView));
+  if (!m_nbmMock) return 0;
+  if (m_nbmMock->compactView || m_nbmMock->mshvView) return 1;
+  // JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): la barra dei menu c'e', la riga delle linguette non ci sta
+  if (m_nbmMock->jtdxView || m_settings->value ("NBM/Layout/Side", false).toBool ()) return 2;
+  return 0;
+}
+
+// sottoprofili: la tendina non aggiunge righe (a 1024x768 la finestra JTDX cresceva da 768 a 794 px). Va nella fascia
+// compatta accanto a DXCC… (compatta e MSHV) e nella barra dei menu a sinistra di «Apri spettro» (JTDX, colonna)
+void MainWindow::nbmProfPlaceCombos ()
+{
+  if (m_nbmMock && m_nbmMock->compactBar && m_nbmMock->compactGrid && m_nbmProfCombo)
+    if (auto * l = qobject_cast<QBoxLayout *> (m_nbmMock->compactBar->layout ()))
+      l->insertWidget (l->indexOf (m_nbmMock->compactGrid) + 1, m_nbmProfCombo);
+  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
+    if (m_nbmProfCombo2)
+      if (auto * l = qobject_cast<QBoxLayout *> (bars->headerRight ()->layout ()))
+        l->insertWidget (0, m_nbmProfCombo2);
 }
 
 void MainWindow::nbmApplyCompact (bool on)

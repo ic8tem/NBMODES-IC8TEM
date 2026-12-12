@@ -1896,8 +1896,8 @@ private:
   QString m_nbmProfGuardCall;            // nominativo a cui appartengono le guardie dei doppioni in uso
   QHash<QString, QPair<QHash<QString, qint64>, QHash<QString, qint64>>> m_nbmProfGuards;   // guardie degli altri nominativi
   QString m_nbmQsoMyCall, m_nbmQsoMyGrid;   // nominativo e locatore all'inizio dell'ultimo QSO (registrazione a mano dopo un cambio)
-  QPointer<QComboBox> m_nbmProfCombo;
-  QPointer<QWidget> m_nbmProfSmallRow;
+  QPointer<QComboBox> m_nbmProfCombo;       // nella fascia compatta, accanto a DXCC… (compatta e MSHV)
+  QPointer<QComboBox> m_nbmProfCombo2;      // nella barra dei menu, a sinistra di Apri spettro (JTDX e fasce in colonna)
   void nbmProfSetup ();
   void nbmProfRebuild ();
   void nbmProfRefresh ();
@@ -1908,7 +1908,8 @@ private:
   bool nbmProfRefuse ();                 // se occupato: avviso visibile con la causa, true
   void nbmProfApplyStation ();           // dopo un cambio di nominativo o locatore
   void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
-  bool nbmProfSmallView () const;
+  int nbmProfView () const;              // 0 normale, 1 compatta o MSHV, 2 JTDX o fasce in colonna
+  void nbmProfPlaceCombos ();            // mette le due tendine nelle barre che ci sono gia' (niente riga nuova)
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();
