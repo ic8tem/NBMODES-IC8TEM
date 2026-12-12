@@ -321,6 +321,17 @@ void MainWindow::nbmLateMaybeStart ()
     }
   m_nbmLateProc->setProperty ("utc", m_nbmLateUtc);
   m_nbmLateProc->setWorkingDirectory (tmp.absolutePath ());
+  // IC8TEM-Claude (12/12, IC8TEM: «ok, poi fai anche la tabella hash su disco»): il decoder tardivo è un processo
+  // nuovo a ogni periodo e partiva con la tabella degli hash vuota (solo mio nominativo e DX): i rapporti dei call
+  // composti uscivano «<...>» e nbmLatePlausible li scartava. Gli passiamo la tabella che il decoder principale
+  // salva in nbm_hashcalls.txt (lib/decoder_engine.f90, nbm_hash_end): la legge e basta, non la riscrive.
+  {
+    auto env = m_nbmLateProc->processEnvironment ();
+    if (env.isEmpty ()) env = QProcessEnvironment::systemEnvironment ();
+    env.insert ("NBM_HASHCALLS",
+                QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
+    m_nbmLateProc->setProcessEnvironment (env);
+  }
   m_nbmLateStartMs = now;
   m_nbmLateProc->start (exe, args);
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
