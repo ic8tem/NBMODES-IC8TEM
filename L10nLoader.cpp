@@ -52,6 +52,14 @@ public:
 
   void install (std::unique_ptr<QTranslator> translator)
   {
+#if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
+    // IC8TEM-Claude (12/12, voce 390 D3, IC8TEM: «C1 C2 C3 C4 D1 D3»): con l'italiano «wsjtx_it» e la ricerca per
+    // lingua trovano lo stesso file, che si installava due volte (risorsa compressa: due copie decompresse, circa
+    // 1,1 MB in piu'). Si salta solo se e' lo stesso file dell'ultimo installato: allora non cambia niente nell'ordine.
+    if (!translators_.empty () && !translator->filePath ().isEmpty ()
+        && translator->filePath () == translators_.back ()->filePath ())
+      return;
+#endif
     app_->installTranslator (translator.get ());
     translators_.push_back (std::move (translator));
   }

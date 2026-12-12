@@ -329,7 +329,10 @@ QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
   {
     static int const loaded = [] {
       int n = 0;
-      for (auto const* f : {":/nbm/fonts/Inter-Regular.ttf", ":/nbm/fonts/Inter-Medium.ttf",
+      // IC8TEM-Claude (12/12, voce 390 D3, IC8TEM: «C1 C2 C3 C4 D1 D3»): Qt tiene in memoria una copia di ogni
+      // carattere aggiunto (circa 520 KB l'uno). Inter-Medium (peso 500) non lo chiede nessuno: fogli di stile e
+      // codice usano solo 400, 600, 700 e bold. Resta nelle risorse ma non si carica piu'.
+      for (auto const* f : {":/nbm/fonts/Inter-Regular.ttf",
                             ":/nbm/fonts/Inter-SemiBold.ttf", ":/nbm/fonts/Inter-Bold.ttf"})
         if (QFontDatabase::addApplicationFont (f) >= 0) ++n;
       return n;

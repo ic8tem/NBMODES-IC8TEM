@@ -45,6 +45,30 @@ nbm::MsVerdict MainWindow::nbmMsPrioriJudge (DecodedText const& dt, QString cons
       m_nbmMsPrioriSaved = m_nbmMsPriori->gate ().updates (nbm::MsFamily::Msk) + m_nbmMsPriori->gate ().updates (nbm::MsFamily::Text);
     }
   auto& core = *m_nbmMsPriori;
+  // IC8TEM-Claude (12/12, voce 390 D1, IC8TEM: «C1 C2 C3 C4 D1 D3»): l'indice di CALL3.TXT (1,27 milioni di
+  // nominativi, circa 20 MB) restava in memoria per tutta la sessione anche dopo il ritorno a FT8. Ora si libera
+  // dopo 10 minuti fuori dai modi MS e senza righe MS (anche quelle del secondo canale SDR contano come uso); i pesi appresi
+  // restano in memoria, quindi non serve salvarli. Alla prima riga MS dopo si reindicizza nel thread a parte
+  // (qualche secondo, intanto valgono DX del QSO e PSKReporter come al primo avvio).
+  m_nbmMsPrioriUsed.start ();
+  if (!m_nbmMsPrioriFree)
+    {
+      m_nbmMsPrioriFree = new QTimer {this};
+      m_nbmMsPrioriFree->setInterval (60 * 1000);
+      connect (m_nbmMsPrioriFree, &QTimer::timeout, this, [this] {
+          // revisione: in un modo MS l'indice resta anche se i ping mancano da piu' di 10 minuti (il primo ping
+          // dopo il silenzio deve trovare CALL3); si conta solo il tempo passato fuori dai modi MS
+          if (nbm::msFamilyOf (m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel) != nbm::MsFamily::None)
+            m_nbmMsPrioriUsed.start ();
+          if (!m_nbmMsPriori || m_nbmMsPrioriUsed.elapsed () < 10 * 60 * 1000) return;
+          m_nbmMsPrioriFree->stop ();
+          int const count = m_nbmMsPriori->call3Count ();
+          m_nbmMsPriori->setCall3 (nullptr);
+          m_nbmMsPrioriCall3Time = QDateTime {};   // alla prossima riga MS si rifa' l'indice
+          if (count) LOG_INFO ("MS a priori: indice di CALL3.TXT liberato (" << count << " nominativi), 10 minuti senza righe MS");
+        });
+    }
+  if (!m_nbmMsPrioriFree->isActive ()) m_nbmMsPrioriFree->start ();
 
   // CALL3.TXT (1,3 milioni di nominativi): si indicizza in un thread a parte, la prima volta e quando il file cambia
   // (aggiornamento dalle fonti in rete). Finche' non e' pronto vale l'indice precedente (o nessuno)

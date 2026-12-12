@@ -426,11 +426,15 @@ namespace
       if (!h_.logDir) return;
       for (auto const& fi : QDir {h_.logDir ()}.entryInfoList ({QStringLiteral ("*ALL.TXT")}, QDir::Files))
         {
-          qint64 off = allOffsets_.value (fi.fileName (), 0);
-          if (fi.size () < off) off = 0;   // cancellato e ricominciato
-          if (fi.size () == off) continue;
+          // IC8TEM-Claude (12/12, voce 390 C1, revisione): NBMODES ora tiene ALL.TXT aperto per 1 s mentre scrive e
+          // su NTFS la dimensione letta dalla cartella (fi.size) si aggiorna solo alla chiusura: sembrava un file
+          // ricominciato e si rileggeva tutto (eventi doppi). La dimensione vera si legge dal file aperto.
           QFile f {fi.absoluteFilePath ()};
           if (!f.open (QIODevice::ReadOnly)) continue;
+          qint64 const size = f.size ();
+          qint64 off = allOffsets_.value (fi.fileName (), 0);
+          if (size < off) off = 0;   // cancellato e ricominciato
+          if (size == off) continue;
           f.seek (off);
           auto const chunk = f.read (4 * 1024 * 1024);
           int const lastNl = chunk.lastIndexOf ('\n');

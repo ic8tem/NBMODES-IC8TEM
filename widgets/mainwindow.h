@@ -25,6 +25,7 @@
 #include <QStringList>
 #include <QScopedPointer>
 #include <QDir>
+#include <QFile>
 #include <QAbstractSocket>
 #include <QHostAddress>
 #include <QPointer>
@@ -1544,6 +1545,8 @@ private:
   QHash<QString, qint64> m_nbmLateCalls;
   nbm::late::CallDb m_nbmLateDb;   // IC8TEM-Claude (12/12, voce 390 A1): hash a 64 bit, non QSet<QString> (-120 MB)
   bool m_nbmLateDbLoaded {false};
+  QFile m_allTxtFile;                 // IC8TEM-Claude (12/12, voce 390 C1): ALL.TXT aperto per la raffica del periodo
+  QTimer * m_allTxtClose {nullptr};   // lo chiude 1 s dopo la prima riga
   nbm::MultiAnswerSettings m_nbmMa;
   QList<NbmMaEntry> m_nbmMaQueue;
   QHash<QString, qint64> m_nbmMaRecent;      // W2: chi ho chiamato e quando
@@ -1956,6 +1959,8 @@ private:
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
   QDateTime m_nbmMsPrioriCall3Time;
   int m_nbmMsPrioriSaved {0};
+  QElapsedTimer m_nbmMsPrioriUsed;            // IC8TEM-Claude (12/12, voce 390 D1): ultima riga MS giudicata
+  QTimer * m_nbmMsPrioriFree {nullptr};       // libera l'indice di CALL3.TXT dopo 10 minuti senza righe MS
   // IC8TEM-Claude (11/12, voce 11): reti neurali, apprendimento locale e tetto di CPU (widgets/mainwindow_reti.cpp)
   void nbmNetsSetup ();
   void nbmNetsSave ();

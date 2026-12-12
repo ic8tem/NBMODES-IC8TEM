@@ -37,6 +37,17 @@ Studio con misure sull'eseguibile 1.10.0 (FT8, FT4, MSK144, FSK441, Q65; vista n
   - B5: difetto dei clic MSK144 mandati a MSHV a 11025 Hz invece di 12000.
   - B6: ping automatici MSK144 più leggeri.
 - **Restano aperti come prima:** #17, #22, indici del logbook, motore della fase tardiva al cambio FT8↔FT4.
+- **Fatti sul ramo `v390-cpu-ram-studio`:** A1, A2, B1, B5 (scelti da IC8TEM).
+- **Secondo giro (12/12 sera, IC8TEM: «cerca altri miglioramenti possibili»):** tabella in fondo allo stesso file di studio. È uno studio sul codice con revisione avversaria, senza misure nuove.
+  - C1: ALL.TXT aperto e chiuso a ogni riga decodificata (`widgets/mainwindow.cpp:18440`).
+  - C2: `DisplayText::insertText` senza edit block.
+  - C3: «Ignora oggi» con regex su tutto wsjtx.log per riga CQ (`mainwindow.cpp:9326`).
+  - C4: in Caccia, `txLog.contains` prima della politica.
+  - C5-C10: piccoli costi per riga, `nbmRefreshMockup` 2 volte ogni 2 s, fotografia delle opzioni, `measureProcesses`, cascata, timer inutili.
+  - D1: indice a priori MS (20 MB) mai liberato.
+  - D2-D6: indici WorkedBefore, Inter-Medium e `.qm` doppio, ALLCALL7, Call Info, cache dei locatori.
+  - E1: registro verboso svuotato a ogni riga (decide IC8TEM).
+  - E2: Hamlib a 500 ms anche in ricezione (decide IC8TEM).
 
 ## Voce 381 (12/12 sera): sorgente SDR TCI visibile a chi la usa (IW2DNI, SunSDR), per la versione dopo la 1.10.0
 
