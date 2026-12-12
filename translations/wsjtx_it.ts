@@ -17755,8 +17755,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16008"/>
-        <source>UDP reply refused: TX stopped for high SWR, press Enable Tx to resume</source>
-        <translation>Risposta UDP rifiutata: TX fermata per ROS alta, premi Abilita TX per riprendere</translation>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>Risposta UDP: nominativo selezionato, TX spenta (fermata per ROS alta), premi Abilita TX per riprendere</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13361"/>

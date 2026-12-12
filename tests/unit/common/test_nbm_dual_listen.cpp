@@ -79,6 +79,21 @@ private slots:
     QVERIFY (!samePeriod (n, n + 120, 15));
     QVERIFY (samePeriod (secondsOfDay ("235945"), secondsOfDay ("000000"), 15));   // mezzanotte
     QVERIFY (!samePeriod (-1, n, 15));
+    // FT4, 7,5 s: orari 120000, 120007, 120015; i periodi accanto distano 7 o 8 s, il N+2 15 s
+    QVERIFY (samePeriod (secondsOfDay ("120015"), secondsOfDay ("120007"), 7.5));
+    QVERIFY (samePeriod (secondsOfDay ("120000"), secondsOfDay ("120007"), 7.5));
+    QVERIFY (!samePeriod (secondsOfDay ("120000"), secondsOfDay ("120015"), 7.5));
+    QVERIFY (!samePeriod (n, n, 0.0));
+  }
+
+  void holdsSdrLinesWhileRadioDecodes ()
+  {
+    using nbm::dual::srVerdict;
+    using nbm::dual::Sr;
+    QVERIFY (srVerdict (true, true) == Sr::Both);
+    QVERIFY (srVerdict (true, false) == Sr::Both);
+    QVERIFY (srVerdict (false, true) == Sr::Hold);      // passata finale della radio ancora in corso: si aspetta
+    QVERIFY (srVerdict (false, false) == Sr::SdrOnly);  // radio ferma (anche al ricontrollo): riga «S»
   }
 
   void txDumpKeepsOnlyTheSession ()

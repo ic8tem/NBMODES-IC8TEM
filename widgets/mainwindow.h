@@ -2057,7 +2057,13 @@ private:
   void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);
   void nbmNoteRadioDecode (QString const& utc, QString const& message);  // popup 7: decodifiche della radio del periodo
   QHash<QString, QPair<qint64, int>> m_nbmRadioMsgs;  // chiave -> (ms, secondi del giorno del periodo) dalla radio (voce 396)
-  int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
+  int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S
+  // revisione della sera (voce 396): righe dell'SDR in attesa della fine della decodifica della radio
+  struct NbmSrPending {QString utc; double t; int db; int df; QString msg;};
+  QVector<NbmSrPending> m_nbmSrPending;
+  bool nbmSrRadioHas (QString const& utc, QString const& msg) const;
+  void nbmSrFlushPending ();
+  void nbmSdrCh2Show (QString const& utc, double t, int db, int df, QString const& msg, bool same);                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
   int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
   void nbmGenMsTxWave (char const * message, char * msgsent);
   // IC8TEM-Claude (8/12, voce 10, proposte FSK441 1-4): auto-sequenza IARU, messaggi, rapporto dai ping e log

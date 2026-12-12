@@ -8,6 +8,7 @@
 #include <QString>
 #include <QStringList>
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 
 namespace nbm
@@ -88,12 +89,25 @@ namespace nbm
 
     // S+R: la radio ha la stessa riga nello stesso periodo o in quello accanto (orologi un po' diversi). Prima valeva
     // tutto entro 2 minuti: un CQ ripetuto, sentito solo dall'SDR al periodo N+2, risultava S+R e spariva.
-    inline bool samePeriod (int radioSod, int sdrSod, int periodS)
+    // periodS col decimale (m_TRperiod): in FT4 (7,5 s) gli orari dei periodi sono 120000, 120007, 120015, quindi
+    // due periodi accanto distano 7 o 8 s; si arrotonda per eccesso (revisione della sera: con int () era 7 e 8 s
+    // davano «solo S»). Il periodo N+2 (15 s) resta escluso.
+    inline bool samePeriod (int radioSod, int sdrSod, double periodS)
     {
-      if (radioSod < 0 || sdrSod < 0 || periodS <= 0) return false;
+      if (radioSod < 0 || sdrSod < 0 || !(periodS > 0)) return false;
       int d = std::abs (radioSod - sdrSod);
       d = std::min (d, 86400 - d);   // mezzanotte
-      return d <= periodS;
+      return d <= int (std::ceil (periodS));
+    }
+
+    // S+R, S o in attesa (revisione della sera, punto 10): MSHV puo' dare la riga dell'SDR prima che la radio finisca
+    // la passata finale dello stesso periodo (su un PC a 2 core la radio trova le deboli verso i 16-17 s). Se la radio
+    // non l'ha ancora e sta decodificando, la riga aspetta la fine della decodifica (o 4 s) e si ricontrolla.
+    enum class Sr {Both, Hold, SdrOnly};
+    inline Sr srVerdict (bool radioHasIt, bool radioDecoding)
+    {
+      if (radioHasIt) return Sr::Both;
+      return radioDecoding ? Sr::Hold : Sr::SdrOnly;
     }
   }
 }

@@ -16078,14 +16078,6 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
                             , bool low_confidence, quint8 modifiers)
 {
   QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, false};
-  // IC8TEM-Claude (12/12, voce 396): dopo uno stop per ROS alta un programma esterno non riaccende la TX. La selezione
-  // del nominativo passa, la TX la rifiuta canEnableAutoTx (origine Automatic)
-  if (nbmSwrTxBlocked ())
-    {
-      LOG_WARN ("UDP Reply: TX bloccata per ROS alta, resta spenta finche' l'operatore non preme Abilita TX (messaggio \""
-                << message_text.trimmed () << "\")");
-      showStatusMessage (tr ("UDP reply refused: TX stopped for high SWR, press Enable Tx to resume"));
-    }
   auto const& time_string = time.toString ("~" == mode || "&" == mode || "+" == mode
                                            || (m_TRperiod < 60. && ("`" == mode || ":" == mode))
                                            ? "hhmmss" : "hhmm");
@@ -16119,6 +16111,15 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
   auto const plan = DecodedMessageReaction::planProcessMessage (message, snapshot);
   if (plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted)
     setBestSPArmed (false);
+  // IC8TEM-Claude (12/12, voce 396, revisione della sera): dopo uno stop per ROS alta un programma esterno non riaccende
+  // la TX (la rifiuta canEnableAutoTx, origine Automatic), ma il nominativo si seleziona lo stesso: il testo lo dice e
+  // compare solo quando il Reply viene davvero eseguito
+  if (nbmSwrTxBlocked () && plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted)
+    {
+      LOG_WARN ("UDP Reply: nominativo selezionato, TX bloccata per ROS alta, resta spenta finche' l'operatore non preme"
+                " Abilita TX (messaggio \"" << message_text.trimmed () << "\")");
+      showStatusMessage (tr ("UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume"));
+    }
   if (plan.disposition != DecodedMessageReaction::ReactionDisposition::Reacted)
     {
       LOG_DEBUG ("UDP Reply refused: " << plan.reason
