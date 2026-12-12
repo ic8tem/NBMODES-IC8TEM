@@ -9,6 +9,13 @@ IC8TEM, alle 4 domande: «Decodifica più leggera, Timer inutili, Meno RAM». Vo
 ## Voce 398 (12/12 sera): sottoprofili con file di log e Club Log/LoTW propri, per dopo la 1.10.0
 
 IC8TEM: «Solo nominativo e locatore, Anche il file di log, Anche Club Log/LoTW». Nella 1.10.0 il profilo cambia solo nominativo e locatore. Dopo: ogni profilo può avere il suo file ADIF (per esempio il /P separato da casa) e il suo invio a Club Log (account o nominativo) e LoTW (stazione di TQSL). La configurazione di WSJT-X resta unica (decisione «poi la configurazione profilo di wsjtx io vorrei fosse unica sempre»): i campi nuovi vanno nel gruppo NBM/SubProfiles, vuoti = come oggi. Attenzione: QSO in coda per Club Log e caricamenti LoTW vanno legati al profilo del QSO, non a quello attivo.
+## Voce 323 (12/12 sera): vista MSHV con lo spettro sopra e sotto Attività di banda a tutta altezza (per la versione dopo la 1.10.0)
+
+IC8TEM, con la schermata della vista normale a 1024x768 (Attività di banda a tutta altezza a sinistra con 31 righe, scheda a destra): «una del genere con lo spettro di mshv sopra non ce la fai a produrla?»; poi «Sì, comincia». Ramo `v323-mshv-spettro-sopra` da rel1100 (0e5f27a44), cartella `src-v320`; da non unire per la 1.10.0.
+- Nella vista MSHV oggi la disposizione è sempre la classica (decodifiche sopra la scheda, 4-5 righe a 1024x768). Da fare: sotto lo spettro/display MS, Attività di banda a tutta altezza a sinistra e a destra Messaggi Tx (Frequenza RX) con la scheda sotto, se entra in larghezza; altrimenti la classica di adesso.
+- Non perdere le correzioni già fatte in nbmApplyMshvLayout, nbmMshvMsSide e nbmSetCardCompact (c3dac925e: JTDX con Tx1-Tx6 a 3 righe, minimi all'uscita dalla MSHV) e la MSHV ridisegnata da IC8TEM (v335).
+- Prove: foto con 33 decodifiche in Courier New 10 a 1366x768 e 1024x768, it/en/de, MSK144 e FT8, nessun taglio («tagliati: nessuno»).
+- **FATTA il 12/12** (vedi REQUISITI): resta da provare in aria e da far vedere a IC8TEM; non unita.
 
 ## Voci 392, 393, 394 (12/12): funzioni di JTSkimmer (VE3NEA) scelte da IC8TEM, per dopo la 1.10.0
 
