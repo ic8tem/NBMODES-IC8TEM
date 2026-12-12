@@ -25873,6 +25873,66 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC-Datum JJJJMMTT, optional gefolgt von hhmmss; Trennzeichen werden ignoriert.
 Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Auszug für eine Station (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Auszug für OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (portable variants such as /P included):</source>
+        <translation>Rufzeichen der Station (auch Varianten wie /P):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Kein QSO mit %1 im Log.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSOs mit %1 (für OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSOs mit %2. Kopieren Sie die Zeilen in das OQRS-Formular der Station (oder ihres QSL-Managers) oder speichern Sie sie als ADIF oder CSV zum Hochladen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Kopieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>ADIF speichern…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>CSV speichern…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>ADIF speichern</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>CSV speichern</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

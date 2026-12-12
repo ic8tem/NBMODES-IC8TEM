@@ -222,6 +222,87 @@ namespace nbm
       l << QStringLiteral ("END-OF-LOG:");
       return l.join (QStringLiteral ("\r\n")) + QStringLiteral ("\r\n");
     }
+
+    // IC8TEM-Claude (12/12, IZ7NLJ via IC8TEM: «chiede anche l'estratto di log per stazioni che vengono collegate in
+    // ft8/ft4 o altri modi per fare oqrs sui siti diversi da clublog»): i QSO con una stazione, in ogni modo, da copiare
+    // nel modulo OQRS del sito della stazione (o del suo QSL manager) o da salvare in ADIF/CSV per caricarli.
+
+    // nominativo senza prefisso o suffisso di portatile: la parte piu' lunga con una cifra («EA8/OZ7UV/P» -> OZ7UV)
+    inline QString baseCall (QString const& call)
+    {
+      QString const c = call.trimmed ().toUpper ();
+      QString best;
+      for (auto const& p : c.split (QLatin1Char ('/'), Qt::SkipEmptyParts))
+        if (p.size () > best.size () && std::any_of (p.begin (), p.end (), [] (QChar ch) {return ch.isDigit ();})) best = p;
+      return best.isEmpty () ? c : best;
+    }
+
+    // indici dei QSO con quella stazione (anche /P, /M, EA8/...), dal piu' vecchio
+    inline QList<int> stationQsos (QStringList const& records, QString const& call)
+    {
+      QString const want = baseCall (call);
+      QList<int> out;
+      if (want.isEmpty ()) return out;
+      for (int i = 0; i < records.size (); ++i)
+        if (baseCall (field (records[i], QStringLiteral ("CALL"))) == want) out << i;
+      auto const when = [&records] (int i) {
+          return field (records[i], QStringLiteral ("QSO_DATE")).left (8)
+              + field (records[i], QStringLiteral ("TIME_ON")).leftJustified (6, QLatin1Char ('0'));
+        };
+      std::stable_sort (out.begin (), out.end (), [&when] (int a, int b) {return when (a) < when (b);});
+      return out;
+    }
+
+    // modo come lo chiedono i moduli OQRS: FT4 e Q65 stanno in SUBMODE (MODE MFSK)
+    inline QString shownMode (QString const& rec)
+    {
+      auto const s = field (rec, QStringLiteral ("SUBMODE"));
+      return s.isEmpty () ? field (rec, QStringLiteral ("MODE")) : s;
+    }
+
+    // righe a colonne fisse da copiare: data, ora UTC, nominativo, banda, frequenza in MHz, modo, rapporti
+    inline QString oqrsText (QStringList const& records)
+    {
+      auto row = [] (QString const& d, QString const& t, QString const& c, QString const& b, QString const& f,
+                     QString const& m, QString const& s, QString const& r) {
+          return QStringLiteral ("%1  %2  %3 %4 %5  %6 %7 %8").arg (d, -10).arg (t, -5).arg (c, -13).arg (b, -6).arg (f, 11)
+              .arg (m, -7).arg (s, -5).arg (r).trimmed ();
+        };
+      QStringList l {row (QStringLiteral ("Date"), QStringLiteral ("UTC"), QStringLiteral ("Call"), QStringLiteral ("Band"),
+                          QStringLiteral ("MHz"), QStringLiteral ("Mode"), QStringLiteral ("Sent"), QStringLiteral ("Rcvd"))};
+      for (auto const& r : records)
+        {
+          auto const d = QDate::fromString (field (r, QStringLiteral ("QSO_DATE")).left (8), QStringLiteral ("yyyyMMdd"));
+          auto const t = field (r, QStringLiteral ("TIME_ON"));
+          double const mhz = field (r, QStringLiteral ("FREQ")).toDouble ();
+          l << row (d.isValid () ? d.toString (Qt::ISODate) : field (r, QStringLiteral ("QSO_DATE")),
+                    t.size () >= 4 ? t.left (2) + QLatin1Char (':') + t.mid (2, 2) : t,
+                    field (r, QStringLiteral ("CALL")).toUpper (), field (r, QStringLiteral ("BAND")).toLower (),
+                    mhz > 0 ? QString::number (mhz, 'f', 3) : QString {}, shownMode (r),
+                    field (r, QStringLiteral ("RST_SENT")), field (r, QStringLiteral ("RST_RCVD")));
+        }
+      return l.join (QLatin1Char ('\n')) + QLatin1Char ('\n');
+    }
+
+    // CSV (campi ADIF come intestazione) per i siti che lo accettano o per un foglio di calcolo
+    inline QString oqrsCsv (QStringList const& records)
+    {
+      QStringList const names {QStringLiteral ("CALL"), QStringLiteral ("QSO_DATE"), QStringLiteral ("TIME_ON"),
+                               QStringLiteral ("BAND"), QStringLiteral ("FREQ"), QStringLiteral ("MODE"),
+                               QStringLiteral ("SUBMODE"), QStringLiteral ("RST_SENT"), QStringLiteral ("RST_RCVD")};
+      auto quote = [] (QString v) {
+          if (!v.contains (QLatin1Char (',')) && !v.contains (QLatin1Char ('"')) && !v.contains (QLatin1Char ('\n'))) return v;
+          return QLatin1Char ('"') + v.replace (QLatin1Char ('"'), QStringLiteral ("\"\"")) + QLatin1Char ('"');
+        };
+      QStringList l {names.join (QLatin1Char (','))};
+      for (auto const& r : records)
+        {
+          QStringList v;
+          for (auto const& n : names) v << quote (field (r, n));
+          l << v.join (QLatin1Char (','));
+        }
+      return l.join (QStringLiteral ("\r\n")) + QStringLiteral ("\r\n");
+    }
   }
 }
 

@@ -6,7 +6,11 @@
 #include "NbmImport.hpp"
 #include "logbook/WorkedBefore.hpp"
 
+#include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
+#include <QFontDatabase>
+#include <QPlainTextEdit>
 #include <QDateTime>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -98,6 +102,7 @@ namespace nbm
     connect (menu->addAction (tr ("Export all in ADIF…")), &QAction::triggered, this, [this] {exportAdif (false);});
     connect (menu->addAction (tr ("Export in Cabrillo…")), &QAction::triggered, this, [this] {exportCabrillo ();});
     connect (menu->addAction (tr ("Export in EDI (VHF/UHF contests)…")), &QAction::triggered, this, [this] {exportEdi ();});
+    connect (menu->addAction (tr ("Extract for one station (OQRS)…")), &QAction::triggered, this, [this] {oqrsExtract ();});
     // IC8TEM-Claude (7/12, voce 57, IC8TEM: «invio a Club Log, LoTW ed eQSL dalla finestra Log … ok inserisci»):
     // i QSO selezionati (o tutti, dopo conferma) al servizio scelto
     if (hooks_.upload)
@@ -312,6 +317,70 @@ namespace nbm
         out.write (nbm::logbook::serialize ({QString {}, recs}).toUtf8 ());
         if (out.commit ()) QMessageBox::information (this, windowTitle (), tr ("%1 QSOs exported.").arg (recs.size ()));
       }
+  }
+
+  // IC8TEM-Claude (12/12, IZ7NLJ via IC8TEM: «chiede anche l'estratto di log per stazioni che vengono collegate in
+  // ft8/ft4 o altri modi per fare oqrs sui siti diversi da clublog»): tutti i QSO con una stazione (ogni modo e banda,
+  // anche /P), da copiare nel modulo OQRS o da salvare in ADIF/CSV. Il nominativo proposto e' quello della riga scelta
+  // o della ricerca. La logica e' in nbm::logbook (stationQsos, oqrsText, oqrsCsv; prova test_nbm_logbook)
+  void LogWindow::oqrsExtract ()
+  {
+    QString call;
+    auto const sel = selectedRecords ();
+    if (!sel.isEmpty ()) call = field (records_.value (sel.first ()), QStringLiteral ("CALL"));
+    if (call.isEmpty ()) call = find_->text ().trimmed ();
+    bool ok = false;
+    call = QInputDialog::getText (this, tr ("Extract for OQRS"), tr ("Callsign of the station (portable variants such as /P included):"),
+                                  QLineEdit::Normal, call.toUpper (), &ok).trimmed ().toUpper ();
+    if (!ok || call.isEmpty ()) return;
+    QStringList recs;
+    for (int i : nbm::logbook::stationQsos (records_, call)) recs << records_.value (i);
+    QString const base = nbm::logbook::baseCall (call);
+    if (recs.isEmpty ())
+      {
+        QMessageBox::information (this, windowTitle (), tr ("No QSO with %1 in the log.").arg (base));
+        return;
+      }
+    LOG_INFO ("Log: estratto per l'OQRS di " << base.toStdString () << ", " << recs.size () << " QSO");
+    QDialog dlg {this};
+    dlg.setWindowTitle (tr ("QSOs with %1 (for OQRS)").arg (base));
+    dlg.resize (760, 420);
+    auto * v = new QVBoxLayout {&dlg};
+    auto * info = new QLabel {tr ("%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), "
+                                  "or save them in ADIF or CSV to upload them.").arg (recs.size ()).arg (base), &dlg};
+    info->setWordWrap (true);
+    v->addWidget (info);
+    auto * text = new QPlainTextEdit {&dlg};
+    text->setReadOnly (true);
+    text->setLineWrapMode (QPlainTextEdit::NoWrap);
+    text->setFont (QFontDatabase::systemFont (QFontDatabase::FixedFont));
+    text->setPlainText (nbm::logbook::oqrsText (recs));
+    v->addWidget (text, 1);
+    auto * row = new QHBoxLayout;
+    auto * copy = new QPushButton {tr ("Copy"), &dlg};
+    auto * adif = new QPushButton {tr ("Save ADIF…"), &dlg};
+    auto * csv = new QPushButton {tr ("Save CSV…"), &dlg};
+    auto * close = new QPushButton {tr ("Close"), &dlg};
+    for (auto * b : {copy, adif, csv}) row->addWidget (b);
+    row->addStretch (1);
+    row->addWidget (close);
+    v->addLayout (row);
+    connect (copy, &QPushButton::clicked, &dlg, [text] {QApplication::clipboard ()->setText (text->toPlainText ());});
+    auto saveAs = [this, &dlg, base] (QString const& title, QString const& ext, QString const& filter, QString const& content) {
+        auto const dst = QFileDialog::getSaveFileName (&dlg, title, QDir::homePath () + '/' + base + QStringLiteral ("-qso.") + ext, filter);
+        if (dst.isEmpty ()) return;
+        QSaveFile out {dst};
+        if (!out.open (QIODevice::WriteOnly) || out.write (content.toUtf8 ()) < 0 || !out.commit ())
+          QMessageBox::warning (&dlg, windowTitle (), out.errorString ());
+      };
+    connect (adif, &QPushButton::clicked, &dlg, [saveAs, recs, this] {
+        saveAs (tr ("Save ADIF"), QStringLiteral ("adi"), tr ("ADIF (*.adi)"), nbm::logbook::serialize ({QString {}, recs}));
+      });
+    connect (csv, &QPushButton::clicked, &dlg, [saveAs, recs, this] {
+        saveAs (tr ("Save CSV"), QStringLiteral ("csv"), tr ("CSV (*.csv)"), nbm::logbook::oqrsCsv (recs));
+      });
+    connect (close, &QPushButton::clicked, &dlg, &QDialog::accept);
+    dlg.exec ();
   }
 
   void LogWindow::exportCabrillo ()

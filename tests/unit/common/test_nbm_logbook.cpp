@@ -56,6 +56,35 @@ private Q_SLOTS:
     QCOMPARE (s.value ("70cm").value ("FT8"), 1);
     QCOMPARE (s.value ("2m").value ("Q65"), 1);
   }
+  // IC8TEM-Claude (12/12, IZ7NLJ): estratto dei QSO con una stazione per l'OQRS
+  void oqrsExtract ()
+  {
+    QCOMPARE (baseCall ("EA8/OZ7UV/P"), QStringLiteral ("OZ7UV"));
+    QCOMPARE (baseCall ("oz7uv/qrp"), QStringLiteral ("OZ7UV"));
+    QCOMPARE (baseCall ("TX5EU"), QStringLiteral ("TX5EU"));
+    QStringList const recs {
+      QStringLiteral ("<CALL:5>OZ7UV <QSO_DATE:8>20261212 <TIME_ON:6>144900 <BAND:2>2m <FREQ:10>144.360000 <MODE:6>MSK144 <RST_SENT:2>26 <RST_RCVD:2>27"),
+      QStringLiteral ("<CALL:6>OZ1HDF <QSO_DATE:8>20261212 <TIME_ON:6>150200 <BAND:2>2m <MODE:6>MSK144"),
+      QStringLiteral ("<CALL:7>OZ7UV/P <QSO_DATE:8>20261101 <TIME_ON:4>0930 <BAND:3>20m <FREQ:9>14.080000 <MODE:4>MFSK <SUBMODE:3>FT4 <RST_SENT:3>-05 <RST_RCVD:3>+02"),
+      QStringLiteral ("<CALL:6>OZ7UVX <QSO_DATE:8>20261101 <TIME_ON:4>0931 <BAND:3>20m <MODE:3>FT8")};
+    auto const idx = stationQsos (recs, "oz7uv");
+    QCOMPARE (idx, (QList<int> {2, 0}));                    // anche /P, non OZ7UVX; dal piu' vecchio
+    QStringList sel;
+    for (int i : idx) sel << recs[i];
+    auto const t = oqrsText (sel).split ('\n', Qt::SkipEmptyParts);
+    QCOMPARE (t.size (), 3);
+    QVERIFY (t[0].startsWith ("Date"));
+    QVERIFY (t[1].startsWith ("2026-11-01  09:30  OZ7UV/P"));
+    QVERIFY (t[1].contains ("14.080  FT4"));               // FT4 dal SUBMODE
+    QVERIFY (t[1].endsWith ("-05   +02"));
+    QVERIFY (t[2].contains ("144.360  MSK144"));
+    auto const c = oqrsCsv (sel).split ("\r\n", Qt::SkipEmptyParts);
+    QCOMPARE (c[0], QStringLiteral ("CALL,QSO_DATE,TIME_ON,BAND,FREQ,MODE,SUBMODE,RST_SENT,RST_RCVD"));
+    QCOMPARE (c[1], QStringLiteral ("OZ7UV/P,20261101,0930,20m,14.080000,MFSK,FT4,-05,+02"));
+    QCOMPARE (oqrsCsv ({QStringLiteral ("<CALL:5>I0ABC <MODE:5>a,b\"c")}).split ("\r\n")[1], QStringLiteral ("I0ABC,,,,,\"a,b\"\"c\",,,"));
+    QVERIFY (stationQsos (recs, "").isEmpty ());
+  }
+
   void ediExport ()
   {
     auto const e = edi (parse (text).records, "IC8TEM", "JN70CN", "2m", "Test", [] (QString const&) {return 200;});
