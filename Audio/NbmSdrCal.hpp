@@ -52,6 +52,16 @@ namespace nbm
       double const tol = radioRfHz * 0.05 > 1e6 ? radioRfHz * 0.05 : 1e6;
       return std::abs (channelRfHz - radioRfHz) < tol;
     }
+
+    // IC8TEM-Claude (12/12, voce 392, revisione della sera 1.10.0 punto 9): lo stato di TX va alla sorgente SDR solo
+    // quando cambia rispetto all'ultimo mandato (sent: -1 = mai, 0 = RX, 1 = TX). Chiamata a ogni cambio di
+    // m_transmitting e ogni 500 ms: la seconda chiamata con lo stesso stato non manda niente.
+    inline bool txNotifyNeeded (int& sent, bool transmitting)
+    {
+      if (int (transmitting) == sent) return false;
+      sent = int (transmitting);
+      return true;
+    }
   }
 }
 

@@ -687,6 +687,7 @@ void MainWindow::completeJttyTxEnqueue(qint64 requestId,
   updateModeControlLock ();
   if (!m_transmitting) {
     m_transmitting = true;
+    nbmSdrTxNotify ();   // IC8TEM-Claude (12/12, voce 392, revisione della sera punto 9): pausa SDR subito
     transmitDisplay (true);
   }
   updateJttyTransmitDisplay (progress.served_samples);

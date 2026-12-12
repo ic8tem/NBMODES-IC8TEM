@@ -10715,6 +10715,7 @@ void MainWindow::guiUpdate()
       default: break;             // determined elsewhere
     }
     m_transmitting = true;
+    nbmSdrTxNotify ();   // IC8TEM-Claude (12/12, voce 392, revisione della sera punto 9): pausa SDR subito, non al giro del timer
     transmitDisplay (true);
     statusUpdate ();
   }
@@ -11394,6 +11395,7 @@ void MainWindow::stopTx()
   }
   m_btxok = false;
   m_transmitting = false;
+  nbmSdrTxNotify ();   // IC8TEM-Claude (12/12, voce 392, revisione della sera punto 9): fine vera della TX alla sorgente SDR
   g_iptt=0;
   updateModeControlLock ();
   if (!m_tx_watchdog && !m_generated_message_error) {

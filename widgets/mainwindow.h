@@ -1885,6 +1885,9 @@ private:
   QMap<QString, QAction *> m_nbmMsPills;
   QPointer<QWidget> m_nbmBars;
   void nbmApplySdrConfig (bool restart);
+  // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
+  void nbmSdrTxNotify ();
+  int m_nbmSdrTxSent {-1};
   double m_nbmSdrDial {0};
   void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni

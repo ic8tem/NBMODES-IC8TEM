@@ -4,6 +4,7 @@
 #include <QtTest>
 #include "Audio/NbmSdrCal.hpp"
 #include "widgets/NbmWideModes.hpp"
+#include "widgets/NbmClockFix.hpp"   // revisione della sera punto 8: corsie sull'orologio corretto
 
 using namespace nbm::sdrcal;
 
@@ -92,6 +93,64 @@ private Q_SLOTS:
     QVERIFY (periods[1].second > 0.5);       // periodo della TX: non va al decoder
     QCOMPARE (periods[2].first, t0 + 30000);
     QVERIFY (periods[2].second < 0.01);
+  }
+
+  // IC8TEM-Claude (12/12, voce 392, revisione della sera 1.10.0 punto 8): MS a periodi alterni (TX vera 0-15 s e
+  // 30-45 s) col PC avanti di 1,5 s e la correzione dell'orologio attiva. La sorgente SDR manda zeri durante la TX
+  // (ora del PC, come in NbmSdrInput). Con le corsie sull'ora del PC (prima) l'ultimo 1,5 s di ogni periodo di RX
+  // finiva nella corsia della TX seguente, scartata come muta: ping persi. Con clockfix::fromPc nessun campione di RX
+  // finisce in una corsia scartata.
+  void wide_lanes_follow_corrected_clock ()
+  {
+    auto lost = [] (bool corrected) {
+      nbm::clockfix::setCorrectionSeconds (1.5);   // PC avanti di 1,5 s
+      qint64 const t0 = 15000 * 1000;              // inizio vero di un periodo di TX
+      QVector<short> buf;
+      qint64 period = -1;
+      QMap<qint64, double> silence;                // inizio corsia -> parte muta
+      QList<QPair<qint64, bool>> blocks;           // corsia del blocco, blocco con audio di RX
+      bool txBefore = false;
+      qint64 txEndPc = 0;
+      for (qint64 pc = t0 + 1500; pc <= t0 + 1500 + 75000; pc += 50)
+        {
+          qint64 const vero = nbm::clockfix::fromPc (pc) - t0;
+          bool const tx = (vero >= 0 && vero < 15000) || (vero >= 30000 && vero < 45000);
+          if (txBefore && !tx) txEndPc = pc;
+          txBefore = tx;
+          QVector<short> block (600);
+          for (int i = 0; i < block.size (); ++i) block[i] = short ((i % 7) - 3 + (i % 2 ? 1 : 0) + 1);
+          bool const muto = txPaused (true, tx, pc, txEndPc);
+          if (muto) block.fill (0);
+          qint64 const laneMs = corrected ? nbm::clockfix::fromPc (pc) : pc;
+          blocks << qMakePair (laneMs / 15000 * 15000, !muto);
+          nbm::wide::laneAdd (buf, period, "FT8", block, laneMs, [&silence] (qint64 start, QVector<short> const& s) {
+              silence[start] = nbm::wide::digitalSilence (s);
+            });
+        }
+      nbm::clockfix::setCorrectionSeconds (0.0);
+      int n = 0;
+      for (auto const& b : blocks)
+        if (b.second && silence.value (b.first, 0.0) > 0.5) ++n;   // audio di RX in una corsia scartata
+      return n;
+    };
+    QVERIFY (lost (false) >= 25);   // prima: circa 1,5 s (30 blocchi da 50 ms) persi per periodo di RX
+    QCOMPARE (lost (true), 0);
+    QCOMPARE (nbm::clockfix::fromPc (1234), qint64 (1234));   // correzione rimessa a 0
+  }
+
+  // IC8TEM-Claude (12/12, voce 392, revisione della sera 1.10.0 punto 9): lo stato di TX va alla sorgente SDR a ogni
+  // cambio, una volta sola (la chiamata del timer da 500 ms con lo stesso stato non manda niente)
+  void tx_notify_on_change ()
+  {
+    int sent = -1;
+    QVERIFY (txNotifyNeeded (sent, false));    // primo giro: si manda anche la RX
+    QCOMPARE (sent, 0);
+    QVERIFY (!txNotifyNeeded (sent, false));   // timer: niente
+    QVERIFY (txNotifyNeeded (sent, true));     // inizio TX: subito
+    QCOMPARE (sent, 1);
+    QVERIFY (!txNotifyNeeded (sent, true));    // il timer subito dopo non ripete
+    QVERIFY (txNotifyNeeded (sent, false));    // stopTx: subito
+    QVERIFY (!txNotifyNeeded (sent, false));
   }
 
   void digital_silence ()

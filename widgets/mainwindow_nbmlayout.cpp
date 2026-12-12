@@ -4792,7 +4792,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {
         connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
         connect (sdr, &nbm::SdrAudioInput::wideChannel, this, [this] (int i, QVector<short> x, qint64 ms) {
-            if (m_nbmWide) m_nbmWide->addSamples (i, x, ms);
+            // IC8TEM-Claude (12/12, voce 392, revisione della sera 1.10.0 punto 8): periodi delle corsie sull'orologio
+            // corretto, come la TX, il decoder della radio e il secondo canale (voce 396). Prima l'ora del PC: con la
+            // correzione di ±1-3 s gli zeri della «Pausa in TX» cadevano a cavallo dei periodi di RX e una corsia di RX
+            // finiva scartata come muta (ping MSK144 persi). Correzione 0: fromPc (ms) == ms, non cambia niente
+            if (m_nbmWide) m_nbmWide->addSamples (i, x, nbm::clockfix::fromPc (ms));
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
         connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
@@ -4819,16 +4823,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (&m_config, &Configuration::udp_id_wsjtx_changed, this, [reapply] (bool) {reapply ();});
     auto * t = new QTimer {this};
     t->setInterval (500);
-    auto txSent = std::make_shared<int> (-1);   // voce 13: ultimo stato di TX passato alla sorgente SDR
-    connect (t, &QTimer::timeout, this, [this, txSent] {
+    connect (t, &QTimer::timeout, this, [this] {
         // IC8TEM-Claude (11/12, revisione voce 13): la sorgente SDR sa quando si trasmette (solo lettura di
-        // m_transmitting): la correzione automatica del TCI I/Q non scambia la TX per un flusso guasto
-        if (int (m_transmitting) != *txSent)
-          if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-            {
-              *txSent = int (m_transmitting);
-              QMetaObject::invokeMethod (sdr, "setTransmitting", Qt::QueuedConnection, Q_ARG (bool, m_transmitting));
-            }
+        // m_transmitting): la correzione automatica del TCI I/Q non scambia la TX per un flusso guasto.
+        // Voce 392, revisione della sera punto 9: l'avviso parte subito dove m_transmitting cambia; qui resta come
+        // rete di sicurezza (un confronto fra interi)
+        nbmSdrTxNotify ();
         nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
         if (m_nbmGridWin && m_nbmGridWin->isVisible ())
           {
@@ -15313,6 +15313,18 @@ void MainWindow::nbmFsk441ModeQsy (QString const& msMode)
       qint64 const later = nbm::fsk441::randomDialHz (qint64 (m_operatingFrequency.rx ()), true);
       if (later) nbmFsk441Qsy (later, false, QStringLiteral ("FSK441 random di serie"));
     });
+}
+
+// IC8TEM-Claude (12/12, voce 392, revisione della sera 1.10.0 punto 9): lo stato di TX va alla sorgente SDR subito,
+// chiamato dove m_transmitting cambia (guiUpdate, stopTx, JTTY) e dal timer da 500 ms come rete di sicurezza.
+// Prima solo il timer: il primo mezzo secondo della propria TX passava non silenziato ai canali sulla stessa banda e
+// txEndMs_ della sorgente arrivava fino a 500 ms dopo la fine vera, piu' la coda, tagliando l'inizio del periodo di RX.
+// Solo informazione: setTransmitting non tocca il PTT.
+void MainWindow::nbmSdrTxNotify ()
+{
+  if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+    if (nbm::sdrcal::txNotifyNeeded (m_nbmSdrTxSent, m_transmitting))
+      QMetaObject::invokeMethod (sdr, "setTransmitting", Qt::QueuedConnection, Q_ARG (bool, m_transmitting));
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
