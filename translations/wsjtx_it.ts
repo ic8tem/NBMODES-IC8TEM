@@ -20468,6 +20468,21 @@ Avvio?</translation>
         <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
         <translation>Banda larga verso UDP: imposta il server UDP in Impostazioni › Segnalazione</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>Uscita I/Q per QMAP/MAP65, centro (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its LO above). About 5-10% of an old CPU at 2.4 MS/s.</source>
+        <translation>Manda 96 kHz di I/Q attorno a questa frequenza nel formato di rete di Linrad: in QMAP o MAP65 scegli l&apos;ingresso dalla rete (porta 50004). Per Q65 e JT65 in EME senza Linrad. L&apos;SDR deve coprire la frequenza (con un transverter imposta sopra il suo LO). Circa il 5-10% di una CPU vecchia a 2,4 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>Computer dove gira QMAP/MAP65 (127.0.0.1 = questo)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32143,8 +32158,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
-        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell&apos;SDR. Dopo una frequenza puoi scrivere i suoi modi, per esempio 14.074, 14.080 FT4, 14.090 FT8+FT4; senza modo usa quello scelto a destra</translation>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell&apos;SDR. Dopo una frequenza puoi scrivere i suoi modi, per esempio 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; senza modo usa quello scelto a destra</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>

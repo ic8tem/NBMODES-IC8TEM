@@ -45,6 +45,11 @@ private Q_SLOTS:
     QCOMPARE (parseModes ("FT4+FT4"), QStringList {"FT4"});
     QVERIFY (parseModes ("FT8FT4").isEmpty ());                          // parole intere
     QVERIFY (parseModes ("JT65").isEmpty ());
+    // voce 394 (F6 di JTSkimmer): MSK144 sui canali larghi, periodo da 15 s; JT65 e Q65 restano a QMAP/MAP65
+    QCOMPARE (parseModes ("50.260 msk144"), QStringList {"MSK144"});
+    QCOMPARE (parseModes ("FT8+MSK144"), (QStringList {"FT8", "MSK144"}));
+    QVERIFY (parseModes ("MSK1444").isEmpty ());
+    QCOMPARE (nbm::wide::periodMs ("MSK144"), qint64 (15000));
     QVERIFY (parseModes ("").isEmpty ());
   }
 

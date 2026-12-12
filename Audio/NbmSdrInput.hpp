@@ -22,7 +22,8 @@
 
 class QTimer;
 class SoundInput;
-namespace nbm {class IqChannel; class SmartBlanker;}
+namespace nbm {class IqChannel; class IqOut; class SmartBlanker;}
+class QUdpSocket;
 
 namespace nbm
 {
@@ -111,6 +112,8 @@ namespace nbm
     // IC8TEM-Claude (12/12, voce 392, F2 di JTSkimmer): correzione in ppm del quarzo dell'SDR (config ppm). Zero col
     // QO-100 (corregge gia' il beacon), con IC-7610 e TCI (I/Q della radio) e con rtl_tcp se l'indirizzo ha gia' ppm=
     double ppmEff () const;
+    bool iqOnlyNeeded () const;                         // voce 394: secondo canale, banda larga o uscita I/Q
+    void sendIqOut (std::vector<std::complex<float>>& iq, bool mute);
     double ifOf (double rfHz) const;                   // FI del canale per una frequenza RF, con LO e ppm
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
     void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
@@ -152,6 +155,15 @@ namespace nbm
     bool txMuted_ {false};                             // pausa in corso (solo per il registro)
     double widePpm_ {0};                               // ppm con cui sono stati fatti i canali larghi
     double ppmLogged_ {0};
+    // IC8TEM-Claude (12/12, voce 394, F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65 (Linrad UDP)
+    std::unique_ptr<IqOut> iqOut_;                     // protetto da mutex_
+    std::vector<std::complex<float>> pendingIq_;       // protetto da mutex_
+    QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
+    double iqOutRf_ {0};
+    bool iqOutWarned_ {false};
+    std::vector<std::complex<float>> iqRest_;          // meno di un pacchetto, per il giro dopo (thread di pump)
+    QUdpSocket * iqSock_ {nullptr};
+    quint16 iqBlock_ {0};
     // IC8TEM-Claude (9/12, QO-100)
     std::vector<std::complex<float>> qoRing_;          // ultimi campioni I/Q (protetto da mutex_)
     size_t qoPos_ {0};

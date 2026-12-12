@@ -57,7 +57,7 @@ namespace nbm
     row->addWidget (new QLabel {tr ("Frequencies (MHz)"), this});
     edit_ = new QLineEdit {this};
     edit_->setToolTip (tr ("Comma separated dial frequencies in MHz; all must fall inside the SDR band. "
-                           "A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; "
+                           "A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; "
                            "without a mode it uses the mode chosen on the right"));
     row->addWidget (edit_, 1);
     modeBox_ = new QComboBox {this};
@@ -489,7 +489,8 @@ namespace nbm
               // IC8TEM-Claude (11/12, voce 11): N6 sotto il tetto comune di CPU delle reti; spenta, il canale ha
               // p=0,5 e non si salta mai per la rete
               nbm::NetBudget::Scope n6Cpu {nbm::Net::N6};
-              if (n6Cpu.on ())
+              // voce 394: la N6 ha imparato gli spettri FT8/FT4: un periodo MSK144 (ping di pochi decimi) non si giudica
+              if (n6Cpu.on () && job.mode != QLatin1String ("MSK144"))
                 {
                   n6Features (job);
                   job.p = n6Score (job.x);
@@ -523,6 +524,7 @@ namespace nbm
     if (!engine_)
       {
         engine_ = new MshvEngine {this};
+        engine_->setAllowMsk144 (true);   // IC8TEM-Claude (12/12, voce 394, F6): canali MSK144 (decoder di MSHV)
         connect (engine_.data (), &MshvEngine::decoded, this,
                  [this] (QString const& utc, double, int, int db, int df, QString const& msg, bool) {onDecoded (utc, db, df, msg);});
         connect (engine_.data (), &MshvEngine::finished, this, [this] {if (current_ >= 0) n6Learn (cur_, curDecodes_); decodeNext ();});

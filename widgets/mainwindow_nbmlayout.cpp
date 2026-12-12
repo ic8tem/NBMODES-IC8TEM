@@ -15094,6 +15094,11 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // pausa dei canali SDR durante la propria TX (F20, accesa di serie)
   c["ppm"] = m_settings->value ("NBM/Sdr/Ppm", 0.0).toDouble ();
   c["txPause"] = m_settings->value ("NBM/Sdr/TxPause", true).toBool ();
+  // voce 394 (F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65, spenta di serie
+  c["iqOut"] = m_settings->value ("NBM/Sdr/IqOut", false).toBool ();
+  c["iqOutCenterHz"] = m_settings->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble () * 1e6;
+  c["iqOutHost"] = m_settings->value ("NBM/Sdr/IqOutHost", QStringLiteral ("127.0.0.1")).toString ();
+  c["iqOutPort"] = m_settings->value ("NBM/Sdr/IqOutPort", 50004).toInt ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -15144,7 +15149,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // ma subito dopo mainwindow.cpp rifa' il giro con quello nuovo e corregge. Lo stato si tiene come proprieta' della
   // finestra (non static: al cambio di profilo MainWindow si ricrea nello stesso processo).
   bool const sdrIgnored = m_tci_audio && c["enabled"].toBool () && !c["ch2Enabled"].toBool ()
-    && c.value ("wideDials").toList ().isEmpty ();
+    && c.value ("wideDials").toList ().isEmpty () && !c["iqOut"].toBool ();
   bool const banner = m_nbmMock && m_nbmMock->errorBanner;
   bool const wasIgnored = property ("nbmSdrIgnored").toBool ();
   if (banner) setProperty ("nbmSdrIgnored", sdrIgnored);
@@ -15166,7 +15171,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // IC8TEM-Claude (11/12, voce 13): anche con la sola banda larga (prima solo col secondo canale: con l'audio TCI e la
   // finestra a banda larga aperta il flusso I/Q non partiva mai). Con l'audio dal TCI la sorgente audio dell'SDR non
   // parte, quindi «Ricevi dall'SDR» qui non conta: l'SDR serve solo per secondo canale e banda larga.
-  bool const wideOn = !c.value ("wideDials").toList ().isEmpty ();
+  bool const wideOn = !c.value ("wideDials").toList ().isEmpty () || c["iqOut"].toBool ();   // voce 394: anche l'uscita I/Q
   if (nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
     {
       if (c["enabled"].toBool ())
@@ -15318,6 +15323,29 @@ void MainWindow::nbmSdrDialog ()
   txPause->setToolTip (tr ("With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods "
                            "are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100."));
   form->addRow (txPause);
+  // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F19): uscita I/Q per QMAP/MAP65
+  auto * iqOut = new QCheckBox {tr ("I/Q output for QMAP/MAP65, centre (MHz)")};
+  iqOut->setChecked (m_settings->value ("NBM/Sdr/IqOut", false).toBool ());
+  iqOut->setToolTip (tr ("Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the "
+                         "network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency "
+                         "(with a transverter set its LO above). About 5-10% of an old CPU at 2.4 MS/s."));
+  auto * iqCenter = new QDoubleSpinBox;
+  iqCenter->setRange (0.1, 11000.0);
+  iqCenter->setDecimals (3);
+  iqCenter->setValue (m_settings->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble ());
+  auto * iqHost = new QLineEdit {m_settings->value ("NBM/Sdr/IqOutHost", QStringLiteral ("127.0.0.1")).toString ()};
+  iqHost->setToolTip (tr ("Computer running QMAP/MAP65 (127.0.0.1 = this one)"));
+  auto * iqPort = new QSpinBox;
+  iqPort->setRange (1024, 65535);
+  iqPort->setValue (m_settings->value ("NBM/Sdr/IqOutPort", 50004).toInt ());
+  {
+    auto * row = new QHBoxLayout;
+    row->addWidget (iqOut);
+    row->addWidget (iqCenter);
+    row->addWidget (iqHost);
+    row->addWidget (iqPort);
+    form->addRow (row);
+  }
   auto * lna = new QSpinBox;
   lna->setRange (0, 27);
   lna->setValue (m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ());
@@ -15389,6 +15417,10 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/NbSmartDb", nbDb->value ());       // voce 392
   m_settings->setValue ("NBM/Sdr/Ppm", ppm->value ());
   m_settings->setValue ("NBM/Sdr/TxPause", txPause->isChecked ());
+  m_settings->setValue ("NBM/Sdr/IqOut", iqOut->isChecked ());       // voce 394
+  m_settings->setValue ("NBM/Sdr/IqOutCenterMHz", iqCenter->value ());
+  m_settings->setValue ("NBM/Sdr/IqOutHost", iqHost->text ().trimmed ().isEmpty () ? QStringLiteral ("127.0.0.1") : iqHost->text ().trimmed ());
+  m_settings->setValue ("NBM/Sdr/IqOutPort", iqPort->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());
@@ -15727,7 +15759,9 @@ void MainWindow::nbmWideWatch ()
           if (unsure.match (message).hasMatch ()) return;
           auto const band = m_config.bands ()->find (Frequency (qRound64 (rf)));
           if (band.isEmpty ()) return;
-          DecodedText const d {utc.left (6) + QString::asprintf ("%4d%5.1f%5d ~  ", qBound (-99, db, 99), 0.0, 1500) + message};
+          // voce 394: «&» per MSK144, come le righe di WSJT-X
+          DecodedText const d {utc.left (6) + QString::asprintf ("%4d%5.1f%5d %c  ", qBound (-99, db, 99), 0.0, 1500,
+                                                                 mode == QLatin1String ("MSK144") ? '&' : '~') + message};
           auto const c = classifyDecode (d, mode, band, m_logBook);
           if (c.sender.isEmpty () || Radio::base_callsign (c.sender) == Radio::base_callsign (m_config.my_callsign ())) return;
           nbm::dxccDesktopAlert (c, band, m_logBook, this);

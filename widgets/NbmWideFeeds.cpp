@@ -288,7 +288,8 @@ namespace nbm
           }
         static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
         udp_->decode (true, QTime::fromString (utc.left (6), QStringLiteral ("hhmmss")), db, 0.0f, quint32 (qMax (0, audioHz)),
-                      mode == QLatin1String ("FT4") ? QStringLiteral ("+") : QStringLiteral ("~"), message,
+                      mode == QLatin1String ("FT4") ? QStringLiteral ("+")
+                      : mode == QLatin1String ("MSK144") ? QStringLiteral ("&") : QStringLiteral ("~"), message,   // voce 394: «&» come WSJT-X
                       unsure.match (message).hasMatch (), false);
       }
     spot (utc, dialHz, audioHz, db, message, mode);
