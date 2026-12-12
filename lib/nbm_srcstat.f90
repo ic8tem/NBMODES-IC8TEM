@@ -15,7 +15,7 @@
 module nbm_srcstat
   implicit none
   private
-  public :: nbm_src_note_total, nbm_src_note, nbm_src_write, nbm_last_sldpc
+  public :: nbm_src_note_total, nbm_src_note, nbm_src_write, nbm_last_sldpc, nbm_last_sens
   public :: NBM_SRC_B8P1, NBM_SRC_B8P2, NBM_SRC_B8P3, NBM_SRC_LDPC, NBM_SRC_SLDPC, NBM_SRC_SD, NBM_SRC_S
 
   integer, parameter :: NBM_SRC_B8P1=1, NBM_SRC_B8P2=2, NBM_SRC_B8P3=3, NBM_SRC_LDPC=4, &
@@ -28,6 +28,11 @@ module nbm_srcstat
   ! vero se l'ultima parola di codice accettata da ft8bvar l'ha trovata superldpc (un valore per thread)
   logical, save :: nbm_last_sldpc=.false.
 !$omp threadprivate(nbm_last_sldpc)
+
+  ! IC8TEM-Claude (12/12, voce 391): vero se l'ultima parola di codice l'ha trovata il motore sensibile
+  ! (FT8 ft8bvar, FT4 ft4_decode): la riga esce con «?» (decoder_callbacks.f90). Un valore per thread.
+  logical, save :: nbm_last_sens=.false.
+!$omp threadprivate(nbm_last_sens)
 
 contains
 

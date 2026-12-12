@@ -1,6 +1,6 @@
 module ft8_decodevar
   use packjt77, only: pack77_state
-  use nbm_srcstat, only: nbm_src_note,nbm_last_sldpc,NBM_SRC_LDPC,NBM_SRC_SLDPC,NBM_SRC_SD,NBM_SRC_S
+  use nbm_srcstat, only: nbm_src_note,nbm_last_sldpc,nbm_last_sens,NBM_SRC_LDPC,NBM_SRC_SLDPC,NBM_SRC_SD,NBM_SRC_S
   use decoder_engine_types, only: ft8_signal_evidence
   use ft8var_work_types
 
@@ -228,6 +228,7 @@ contains
           i3=16
           n3=16
           nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark (ft8bvar lo accende se decide superldpc)
+          nbm_last_sens=.false.    ! IC8TEM-Claude (12/12, voce 391): idem per il motore sensibile
 
           call ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,      &
                napwid,lsubtract,tmpcqdec,tmpmyc,nagainfil,iaptype,f1,xdt,      &
@@ -298,6 +299,7 @@ contains
                    if(.not.lhidemsg) then
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
+                         if(lft8sd .or. lft8s) nbm_last_sens=.false.   ! voce 391: «?» solo per righe LDPC
                          call this%callback(nsnr,xdt,f1,msg26,iaptype2,qual,evidence)
                          ! IC8TEM-Claude (6/12, benchmark dei decoder): da quale decoder viene la riga
                          if(lft8sd) then

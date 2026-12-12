@@ -16695,6 +16695,16 @@ Controlla l&apos;antenna</translation>
         <translation>Noise blanker doppio</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Motore sensibile (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT8 multithread/FT4 · riprova ciò che gli altri non hanno decodificato, righe con «?»</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3119"/>
         <source>Drift recovery (MadModem)</source>
         <translation>Recupero drift (MadModem)</translation>

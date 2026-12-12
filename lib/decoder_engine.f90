@@ -1920,11 +1920,28 @@ subroutine run_decoder_engine(id2,params,nfsample,completion,progress_generation
   use decoder_engine, only: engine_host_decode
   use ft8_engine_kernel, only: params_block
   use decode_completion_module, only: decode_completion_result
+  use prog_args, only: temp_dir
   implicit none
   integer(c_short), target, intent(in) :: id2(*)
   type(params_block), intent(in) :: params
   integer(c_int), intent(in) :: nfsample,progress_generation,attempt_no,valid_samples
   integer(c_int64_t), intent(in) :: input_id,analysis_id
   type(decode_completion_result), intent(out) :: completion
+  integer :: nbm_lu,nbm_ios,nbm_sv
+  logical :: nbm_ex
+  ! IC8TEM-Claude (12/12, voce 391): motore sensibile acceso o spento, scritto dalla GUI prima di ogni
+  ! decodifica (MainWindow::nbmWriteDriftConfig). Senza il file resta il valore di partenza (NBM_SENS, di serie 0).
+  inquire(file=trim(temp_dir)//'/nbm_sens.cfg',exist=nbm_ex)
+  if(nbm_ex) then
+     open(newunit=nbm_lu,file=trim(temp_dir)//'/nbm_sens.cfg',status='old',action='read',iostat=nbm_ios)
+     if(nbm_ios.eq.0) then
+        read(nbm_lu,*,iostat=nbm_ios) nbm_sv
+        if(nbm_ios.ne.0) nbm_sv=0
+        close(nbm_lu)
+        call nbm_sens_set(nbm_sv)
+     endif
+  endif
+  ! voce 391: in FT8 il motore sensibile solo nella decodifica finale (nzhsym 50), non in quelle anticipate
+  call nbm_sens_phase(merge(0,1,params%nmode.eq.8 .and. params%nzhsym.lt.50))
   call engine_host_decode(id2,params,nfsample,completion,progress_generation,input_id,analysis_id,attempt_no,valid_samples)
 end subroutine

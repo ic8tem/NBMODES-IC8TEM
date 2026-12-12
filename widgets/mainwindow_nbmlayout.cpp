@@ -3491,6 +3491,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               [] {return true;}, {}, tr ("always on"));
       addRow (tr ("superldpc + OSD (Decodium)"), tr ("FT8/FT4/FT2, OSD order 0–3 · always on"), 3, false,
               [] {return true;}, {}, tr ("always on"));
+      // IC8TEM-Claude (12/12, voce 391, IC8TEM: «con nuovi parametri ldpc voglio un sistema alternativo ai due
+      // motori attuali»): terzo motore, spento di serie. Riprova solo cio' che originale e superldpc non hanno
+      // decodificato (nessuna riga di oggi si perde); le sue righe escono con «?», in grigio.
+      addRow (tr ("Sensitive engine (experimental)"), tr ("FT8 multithread/FT4 · retries what the others missed, lines with «?»"), 3, true,
+              [this] {return m_settings->value ("NBM/SensitiveEngine", false).toBool ();},
+              [this] {
+                  bool const on = !m_settings->value ("NBM/SensitiveEngine", false).toBool ();
+                  m_settings->setValue ("NBM/SensitiveEngine", on);
+                  nbmWriteDriftConfig ();
+                  LOG_INFO ("Menu Decodifica: motore sensibile " << (on ? "acceso" : "spento"));
+                });
       boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
       boxRow (tr ("Drift recovery (MadModem)"), {}, 3, driftBox);
       // IC8TEM-Claude (5/12, D2 drift ampio): la riga riporta il drift massimo scelto, aggiornata a ogni apertura
@@ -12332,6 +12343,19 @@ void MainWindow::nbmWriteDriftConfig ()
   QTextStream out {&f};
   // IC8TEM-Claude (5/12, D2 drift ampio): drift massimo scelto nella scheda Decodifica (prima 2 fisso)
   out << (on ? 1 : 0) << ' ' << nbmDriftMax () << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0) << '\n';
+  // IC8TEM-Claude (12/12, voce 391): motore sensibile per il decoder (letto in run_decoder_engine)
+  QFile fs {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_sens.cfg")};
+  if (fs.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+    QTextStream {&fs} << (nbmSensOn () ? 1 : 0) << '\n';
+}
+
+// IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT8 e FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
+// decoder: sui PC lenti si spegne da solo e torna quando il PC ce la fa.
+bool MainWindow::nbmSensOn () const
+{
+  if (!m_settings->value ("NBM/SensitiveEngine", false).toBool ()) return false;
+  if (m_mode != "FT8" && m_mode != "FT4") return false;
+  return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
 }
 
 // IC8TEM-Claude (5/12, D2 drift ampio): drift massimo del recupero (Hz/s, in piu' o in meno). Il valore

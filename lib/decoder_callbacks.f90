@@ -10,7 +10,7 @@ module decoder_callbacks
   use q65_decode
   use streaming_emit, only: streaming_emit_enabled, streaming_emit_decode, streaming_emit_flush
   use decoder_engine_types
-  use nbm_srcstat, only: nbm_src_note_total   ! IC8TEM-Claude (6/12): benchmark dei decoder
+  use nbm_srcstat, only: nbm_src_note_total, nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; voce 391
   use jt65_host_support, only: write_jt65_averages
   use, intrinsic :: iso_c_binding, only: c_ptr,c_null_ptr,c_char,c_null_char
 
@@ -498,7 +498,7 @@ contains
     endif
 
     fdiff=freq-context_nfqso
-    if(abs(fdiff).lt.3.0) ltry_a8=.false.
+    if(abs(fdiff).lt.3.0 .and. .not.nbm_last_sens) ltry_a8=.false.   ! voce 391: una riga «?» non toglie a8
 
     decoded0=decodedvar
     call nbm_period_note(context_nutc,decodedvar,freq)
@@ -512,6 +512,8 @@ contains
        endif
        if(qual.lt.0.17) decoded0(37:37)='?'
     endif
+    ! IC8TEM-Claude (12/12, voce 391): riga trovata dal motore sensibile, «?» come le decodifiche incerte
+    if(nbm_last_sens) decoded0(37:37)='?'
 
     if(context%render_legacy) then
     if (streaming_emit_enabled()) then
@@ -784,6 +786,7 @@ contains
        write(annot,'(a1,i1)') 'a',nap
        if(qual.lt.0.17) decoded0(37:37)='?'
     endif
+    if(nbm_last_sens) decoded0(37:37)='?'   ! IC8TEM-Claude (12/12, voce 391): motore sensibile
 
     if (streaming_emit_enabled()) then
        call streaming_emit_decode("FT4", context_nutc, snr, dt, nint(freq), decoded0, ap=nap)

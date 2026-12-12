@@ -2082,6 +2082,7 @@ private:
   void nbmWsprTxStarted (QString const& message);
   void nbmWriteDriftConfig ();   // D2
   int nbmDriftMax () const;       // IC8TEM-Claude (5/12, D2 drift ampio): NBM/DriftMax, Hz/s
+  bool nbmSensOn () const;        // IC8TEM-Claude (12/12, voce 391): motore sensibile acceso per questa decodifica
   void nbmShowPileup (QStringList const& rows);   // D3
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
   // IC8TEM-Claude (5/12, B2): coppia crossband RX/TX (QO-100, RS-44, 160 m Asia), vedi NbmCrossband.hpp

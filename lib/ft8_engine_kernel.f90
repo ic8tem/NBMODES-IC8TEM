@@ -18,7 +18,7 @@ module ft8_engine_kernel
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
   use nbm_sfprobe, only: nbm_sfprobe_run,nbm_sfprobe_flag   ! IC8TEM-Claude (10/12, voce 117)
-  use nbm_srcstat, only: nbm_src_write   ! IC8TEM-Claude (6/12): benchmark dei decoder
+  use nbm_srcstat, only: nbm_src_write, nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; voce 391
   use ft8_mod1, only : mycall12_0,         &
        mycall12_00,hiscall12_0,nmsg,odd,even,prepare_ft8_hint_history,nlasttx,          &
        begin_ft8_qso_attempt,suppress_ft8_qso_hints,mycalllen1,msgroot,msgrootlen,lapmyc,sumxdtt,avexdt,          &
@@ -676,6 +676,7 @@ contains
           iaptype=8
           qual=1.0
           if(plog.lt.-147.0) qual=0.16
+          nbm_last_sens=.false.   ! voce 391: la riga a8 non viene dal motore sensibile
           call state%my_ft8var%callback(nsnr,xdt,fbest,msg37,iaptype,qual,evidence)
        endif
     endif
