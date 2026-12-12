@@ -2393,8 +2393,8 @@ El Hamlib revertit s&apos;utilitzarà després del reinici</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Pantalla petita: botons i camps més prims, lletra per defecte MS Shell Dlg 2 a 8 pt. S&apos;aplica en el proper inici.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Pantalla petita: botons i camps més prims, lletra per defecte MS Shell Dlg 2 a 10 pt. S&apos;aplica en el proper inici.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

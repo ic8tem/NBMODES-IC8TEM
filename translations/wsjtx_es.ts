@@ -2437,8 +2437,8 @@ Hamlib restaurado estará disponible en el siguiente reinicio</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Pantalla pequeña: botones y campos más finos, fuente predeterminada MS Shell Dlg 2 a 8 pt. Se aplica en el próximo inicio.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Pantalla pequeña: botones y campos más finos, fuente predeterminada MS Shell Dlg 2 a 10 pt. Se aplica en el próximo inicio.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

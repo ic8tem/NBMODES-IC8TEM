@@ -2406,8 +2406,8 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Kleiner Bildschirm: schmalere Schaltflächen und Felder, Standardschrift MS Shell Dlg 2 mit 8 pt. Wirksam ab dem nächsten Start.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Kleiner Bildschirm: schmalere Schaltflächen und Felder, Standardschrift MS Shell Dlg 2 mit 10 pt. Wirksam ab dem nächsten Start.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

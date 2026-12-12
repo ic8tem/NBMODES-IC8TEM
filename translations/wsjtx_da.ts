@@ -2426,8 +2426,8 @@ Gendannet Hamlib vil blive brugt efter genstart</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Lille skærm: smallere knapper og felter, standardskrifttype MS Shell Dlg 2 i 8 pkt. Træder i kraft ved næste start.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Lille skærm: smallere knapper og felter, standardskrifttype MS Shell Dlg 2 i 10 pkt. Træder i kraft ved næste start.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

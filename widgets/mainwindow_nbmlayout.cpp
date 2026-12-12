@@ -595,6 +595,18 @@ struct MainWindow::NbmMockup
   // in colonna a destra di Tx1-Tx6, la colonna (strumento + 3 volumi su due righe) era piu' alta del blocco DX e di
   // Tx1-Tx6 e sotto di loro restavano ~60 px vuoti. Li' vanno su una riga: «Vol RX 0 dB ━━━»
   QList<QPointer<QBoxLayout>> volLabelCols;
+  // IC8TEM-Claude (11/12, IZ7NLJ, seconda parte; IC8TEM: «Sì, toglilo», cioe' lo spazio vuoto a destra delle righe dei
+  // comandi): nella MSHV, con i comandi sotto Tx1-Tx6, la riga 3 (BP, Menu', Watchdog TX) va in coda alla riga 2 (Sh,
+  // Auto Seq, Genera messaggi standard... Ignora), che a 1256 px finiva a 815 px lasciando mezza riga vuota, e la barra
+  // di livello MS lascia la cima della colonna dei volumi per la riga dei pulsanti grandi (anche li' mezza riga vuota):
+  // la scheda perde una riga e la colonna dei volumi non e' piu' alta del blocco DX. nbmJoinCmdRows / nbmSetCardCompact
+  QBoxLayout * cmdHome {nullptr};          // layout delle righe dei comandi (riga 1, riga 2, stato Caccia, riga 3)
+  QSpacerItem * cmdJoinGap {nullptr};      // stacco fra Ignora e BP quando la riga 3 e' in coda alla riga 2
+  // IC8TEM-Claude (12/12, IZ7NLJ, versione disegnata da IC8TEM: «ti correggo la versione della finestra, produci»)
+  QSpacerItem * msStatusGap1 {nullptr};    // stacco prima della barra di livello nella riga «TX:» del display MS
+  QSpacerItem * msStatusGap2 {nullptr};    // stacco prima di Menu'
+  QSpacerItem * row1FormGap {nullptr};     // stacco fra Stop e F Tol
+  QPointer<QWidget> cmdMore;               // widget delle righe dei comandi (nbmMoreBar)
   QBoxLayout * modePanelLayout {nullptr};  // Tx pari/1o e Blocca la Freq Tx accanto (o sopra) ai parametri del modo
   QBoxLayout * seqLayout {nullptr};        // Auto Seq accanto (o sopra) alla risposta al CQ
   int loggedW {-1};                        // larghezza della colonna nell'ultima riga di registro
@@ -1324,6 +1336,14 @@ namespace
   void nbmCapTxTabs (QTabWidget * tabs, QWidget * tx1, QWidget * txb1, bool column)
   {
     nbm::txrows::capTabs (tabs, tx1, txb1, column);
+    // IC8TEM-Claude (12/12, IZ7NLJ, revisione): nella MSHV larga sotto Tx1-Tx6 c'e' anche la riga «Tx CQ, SWL, RX: periodi»
+    // (QSO_controls_widget, nbmSplitCmdRow1): il massimo cresce di quella riga, se no Tx1-Tx6 si schiacciavano (foto a 1256
+    // px: una riga ogni 25 px invece di 30)
+    if (tabs && tabs->maximumHeight () < QWIDGETSIZE_MAX)
+      if (auto * page = tabs->currentWidget ())
+        if (auto * q = page->findChild<QWidget *> (QStringLiteral ("QSO_controls_widget"), Qt::FindDirectChildrenOnly))
+          if (!q->isHidden ())
+            tabs->setMaximumHeight (tabs->maximumHeight () + q->sizeHint ().height () + 6);
   }
 
   // IC8TEM-Claude (9/12, voce 98, IZ7NLJ a 1440x900 con carattere grande): larghezza di Attivita' di banda nella
@@ -1603,6 +1623,234 @@ namespace
 }
 
 bool nbmIsSelectedPill (QWidget const * w);   // mainwindow.cpp
+
+// IC8TEM-Claude (11/12, IZ7NLJ, seconda parte): riga 3 dei comandi (BP, Menu', Watchdog TX...) in coda alla riga 2 (on)
+// o di nuovo al suo posto sotto lo stato della Caccia (after). Si sposta il layout intero: widget, segnali e visibilita'
+// restano quelli di prima. Lo stacco e' uno spaziatore (nbmMshvTighten non tocca gli spaziatori, solo le spaziature)
+namespace
+{
+  void nbmJoinCmdRows (QBoxLayout * home, QBoxLayout * row2, QBoxLayout * row3, QWidget * after, QSpacerItem *& gap, bool on)
+  {
+    if (!home || !row2 || !row3) return;
+    bool const joined = row2->indexOf (row3) >= 0;
+    if (on == joined) return;
+    // «Ignora» ha da WSJT-X la politica orizzontale Ignored (updateMainWindowControlSizes): ultimo della riga va bene,
+    // ma con la riga 3 dopo di lui la riga gli dava 0 px e «BP» gli finiva sopra (misura LAYOUTDBG a 1256 px: x=730,
+    // poi lo stacco a x=732). Da unite, Preferred; da separate si rimette com'era
+    for (int i = 0; i < row2->count (); ++i)
+      if (auto * w = row2->itemAt (i)->widget ())
+        {
+          QSizePolicy sp = w->sizePolicy ();
+          if (on && sp.horizontalPolicy () == QSizePolicy::Ignored)
+            {
+              w->setProperty ("nbmJoinIgnored", true);
+              sp.setHorizontalPolicy (QSizePolicy::Preferred);
+              w->setSizePolicy (sp);
+            }
+          else if (!on && w->property ("nbmJoinIgnored").toBool ())
+            {
+              w->setProperty ("nbmJoinIgnored", QVariant {});
+              sp.setHorizontalPolicy (QSizePolicy::Ignored);
+              w->setSizePolicy (sp);
+            }
+        }
+    if (on)
+      {
+        home->removeItem (row3);
+        row3->setParent (nullptr);
+        int at = row2->count ();
+        while (at > 0 && row2->itemAt (at - 1)->spacerItem ()) --at;   // prima del riempitivo finale
+        gap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
+        row2->insertItem (at, gap);
+        row2->insertLayout (at + 1, row3, 1);
+      }
+    else
+      {
+        row2->removeItem (row3);
+        row3->setParent (nullptr);
+        if (gap)
+          {
+            row2->removeItem (gap);
+            delete gap;
+            gap = nullptr;
+          }
+        int const i = after ? home->indexOf (after) : -1;
+        home->insertLayout (i >= 0 ? i + 1 : home->count (), row3);
+      }
+    row2->invalidate ();
+    home->invalidate ();
+  }
+
+  // toglie w dal layout del genitore (removeWidget non scende nei layout annidati)
+  void nbmTakeOutOfLayout (QWidget * w)
+  {
+    std::function<void (QLayout *)> take = [&take, w] (QLayout * l) {
+        if (!l) return;
+        l->removeWidget (w);
+        for (int i = 0; i < l->count (); ++i) take (l->itemAt (i)->layout ());
+      };
+    if (w && w->parentWidget ()) take (w->parentWidget ()->layout ());
+  }
+
+  // sposta w nel layout l alla posizione at tenendo il suo stato nascosto/visibile
+  void nbmMoveInto (QWidget * w, QBoxLayout * l, int at, Qt::Alignment a = {})
+  {
+    if (!w || !l) return;
+    bool const hidden = w->isHidden ();
+    nbmTakeOutOfLayout (w);
+    l->insertWidget (at, w, 0, a);
+    w->setVisible (!hidden);
+  }
+
+  // IC8TEM-Claude (12/12, IZ7NLJ; IC8TEM ha ridisegnato la schermata: «ti correggo la versione della finestra, produci»):
+  // nella MSHV con il display MS dentro la finestra, barra di livello MS, Menu' e Watchdog TX vanno nella riga del
+  // display «MSK144 / Decodifica tutto / Tempo reale / TX:», dopo il testo TX (li' a destra c'era mezza riga vuota).
+  // Fuori (on = false) tornano a casa: la barra in cima ai volumi, Menu' e Watchdog nella riga 3 dopo BP. Va chiamata
+  // con on = false anche prima che il display esca dalla finestra, se no se li porterebbe dietro.
+  void nbmMsStatusExtras (QWidget * status, QBoxLayout * volRow, QBoxLayout * row3, QWidget * bypass, QWidget * bar,
+                          QWidget * menus, QWidget * wdl, QWidget * wd, QSpacerItem *& g1, QSpacerItem *& g2, bool on)
+  {
+    auto * sl = status ? qobject_cast<QBoxLayout *> (status->layout ()) : nullptr;
+    if (!volRow || !row3 || !menus) return;
+    bool const there = sl && sl->indexOf (menus) >= 0;
+    if (on == there || (on && !sl)) return;
+    auto dropGap = [sl] (QSpacerItem *& g) {
+        if (!g) return;
+        if (sl) sl->removeItem (g);
+        delete g;
+        g = nullptr;
+      };
+    if (on)
+      {
+        int at = sl->indexOf (status->findChild<QWidget *> (QStringLiteral ("nbmPingTxBox")));
+        at = at < 0 ? std::max (0, sl->count () - 2) : at + 1;   // dopo il testo TX (prima del riempitivo e del livello)
+        if (bar)
+          {
+            int const bi = volRow->indexOf (bar);
+            if (bi >= 0)
+              // lo spazio di 14 px che la seguiva diventa nullo (in cima alla colonna dei volumi sarebbe un vuoto)
+              if (auto * sp = bi + 1 < volRow->count () ? volRow->itemAt (bi + 1)->spacerItem () : nullptr) sp->changeSize (0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+            g1 = new QSpacerItem {14, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
+            sl->insertItem (at++, g1);
+            nbmMoveInto (bar, sl, at++, Qt::AlignVCenter);
+          }
+        g2 = new QSpacerItem {12, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
+        sl->insertItem (at++, g2);
+        for (QWidget * w : {menus, wdl, wd}) if (w) nbmMoveInto (w, sl, at++, Qt::AlignVCenter);
+      }
+    else
+      {
+        dropGap (g1);
+        dropGap (g2);
+        if (bar && volRow->indexOf (bar) < 0)
+          {
+            nbmMoveInto (bar, volRow, 0);
+            if (auto * sp = volRow->count () > 1 ? volRow->itemAt (1)->spacerItem () : nullptr)
+              sp->changeSize (14, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);   // come addSpacing (14)
+          }
+        // riga 3: CQ/73, BP, Menu', (12 px) Watchdog TX [min], ...
+        int at = row3->indexOf (bypass);
+        at = at < 0 ? 0 : at + 1;
+        nbmMoveInto (menus, row3, at);
+        if (wdl && wd && sl && sl->indexOf (wdl) >= 0)
+          {
+            nbmMoveInto (wdl, row3, at + 2);   // dopo lo spazio di 12 px
+            nbmMoveInto (wd, row3, at + 3);
+          }
+      }
+    volRow->invalidate ();
+    row3->invalidate ();
+    if (sl) sl->invalidate ();
+  }
+
+  // IC8TEM-Claude (12/12, IZ7NLJ, versione disegnata da IC8TEM): nella MSHV la riga 1 dei comandi si divide: «Tx CQ, Tx
+  // pari/1o, Blocca, SWL, RX: periodi» (il widget QSO_controls_widget) sotto Tx1-Tx6, dove a destra di Az/Ricerca/
+  // Aggiungi c'era il vuoto, e «F Tol, Rx, Rapporto, T/R» (modeParameterForm) nella riga dei pulsanti grandi dopo Stop.
+  // La scheda perde un'altra riga. Fuori tornano dov'erano. Si spostano i widget interi (segnali e nomi restano).
+  void nbmSplitCmdRow1 (QBoxLayout * moreV, QWidget * qsoCtl, QGridLayout * tabGrid, QWidget * panel, QWidget * form,
+                        QBoxLayout * bigRow, QWidget * stop, QSpacerItem *& gap, bool on)
+  {
+    if (!moreV || !qsoCtl || !tabGrid || !panel || !form || !bigRow) return;
+    auto * pl = qobject_cast<QBoxLayout *> (panel->layout ());
+    if (!pl) return;
+    bool const split = tabGrid->indexOf (qsoCtl) >= 0;
+    if (on == split) return;
+    if (on)
+      {
+        bool const hidden = qsoCtl->isHidden ();
+        nbmTakeOutOfLayout (qsoCtl);
+        tabGrid->addWidget (qsoCtl, 1, 0);
+        qsoCtl->setVisible (!hidden);
+        form->setProperty ("nbmHomeIdx", pl->indexOf (form));
+        int at = bigRow->indexOf (stop);
+        at = at < 0 ? bigRow->count () : at + 1;
+        gap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
+        bigRow->insertItem (at, gap);
+        nbmMoveInto (form, bigRow, at + 1, Qt::AlignVCenter);
+        // «F Tol» ha la larghezza della colonna delle etichette (Sottomodo, Deriva max: alignFormColumn) e restava
+        // staccato dalla sua casella di 100 px: in fila basta la sua
+        // (la misura preferita dell'etichetta restava 118 px anche col minimo a 0: si limita il massimo al testo)
+        for (auto * l : form->findChildren<QLabel *> ())
+          {
+            l->setProperty ("nbmSplitMinW", l->minimumWidth ());
+            l->setMinimumWidth (0);
+            l->setMaximumWidth (l->fontMetrics ().horizontalAdvance (l->text ()) + 2 * l->margin () + 6);
+          }
+      }
+    else
+      {
+        if (gap)
+          {
+            bigRow->removeItem (gap);
+            delete gap;
+            gap = nullptr;
+          }
+        for (auto * l : form->findChildren<QLabel *> ())
+          if (l->property ("nbmSplitMinW").isValid ())
+            {
+              l->setMaximumWidth (QWIDGETSIZE_MAX);
+              if (l->minimumWidth () == 0) l->setMinimumWidth (l->property ("nbmSplitMinW").toInt ());
+              l->setProperty ("nbmSplitMinW", QVariant {});
+            }
+        int const home = form->property ("nbmHomeIdx").toInt ();
+        nbmMoveInto (form, pl, std::max (0, std::min (home, pl->count ())));
+        bool const hidden = qsoCtl->isHidden ();
+        tabGrid->removeWidget (qsoCtl);
+        moreV->insertWidget (0, qsoCtl);
+        qsoCtl->setVisible (!hidden);
+      }
+    bigRow->invalidate ();
+    moreV->invalidate ();
+    tabGrid->invalidate ();
+  }
+
+  // Riga 3 in coda alla riga 2 solo se ci entra nella larghezza vera delle righe dei comandi: il loro widget sta in un
+  // riquadro che scorre e non si allarga per il contenuto, quindi una riga troppo lunga finirebbe sopra i pulsanti
+  // (prima prova a 1256 px: «BP» sopra «Ignora»). La misura e' la stessa con la riga unita o no (niente altalena).
+  bool nbmCheckCmdJoin (QWidget * more, QBoxLayout * home, QBoxLayout * row2, QBoxLayout * row3, QWidget * after,
+                        QSpacerItem *& gap, bool cond, bool log = true)
+  {
+    if (!more || !home || !row2 || !row3) return false;
+    bool const joined = row2->indexOf (row3) >= 0;
+    int need = 0;
+    if (joined) need = more->minimumSizeHint ().width ();
+    else
+      {
+        QMargins const m = home->contentsMargins ();
+        int const sp = std::max (0, row2->spacing ());
+        need = std::max (more->minimumSizeHint ().width (),
+                         m.left () + m.right () + row2->minimumSize ().width () + 2 * sp + 16 + row3->minimumSize ().width ());
+      }
+    bool const on = cond && more->width () > 0 && need <= more->width ();
+    if (on != joined)
+      {
+        nbmJoinCmdRows (home, row2, row3, after, gap, on);
+        if (log) LOG_INFO ("Vista MSHV: riga BP/Menu'/Watchdog " << (on ? "in coda a quella di Auto Seq" : "su una riga propria")
+                  << " (servono " << need << " px, ci sono " << more->width () << " px)");
+      }
+    return on;
+  }
+}
 
 void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 {
@@ -2595,6 +2843,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     moreV->addLayout (row3);
     mk.cmdRow2 = row2;   // voce 95
     mk.cmdRow3 = row3;
+    mk.cmdHome = moreV;   // IZ7NLJ (11/12): per rimettere la riga 3 al suo posto
+    mk.cmdMore = more;
+    // la larghezza vera delle righe dei comandi si sa solo quando Qt le ridimensiona: li' si ricontrolla l'unione (MSHV)
+    more->installEventFilter (new NbmArrangeWatch {[this] {
+        QTimer::singleShot (0, this, [this] {
+            if (!m_nbmMock || !m_nbmMock->mshvView) return;
+            auto& m = *m_nbmMock;
+            nbmCheckCmdJoin (m.cmdMore, m.cmdHome, m.cmdRow2, m.cmdRow3, m_nbmHuntStatus, m.cmdJoinGap,
+                             !m.compactView && !m.jtdxView && !m.msCard.side && !m.wspr && m.compact <= 1);
+          });
+      }, more});
     auto syncQso = [this] (int page) {ui->QSO_controls_widget->setVisible (page == 0);};
     connect (ui->controls_stack_widget, &QStackedWidget::currentChanged, this, syncQso);
     syncQso (ui->controls_stack_widget->currentIndex ());
@@ -6974,6 +7233,18 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   if (on && mk.compact >= 4) nbmSetCardCompact (3);
   bool const changed = mk.mshvView != on;
   mk.mshvView = on;
+  // IC8TEM-Claude (12/12, IZ7NLJ, revisione): uscendo dalla MSHV le righe dei comandi, Menu', Watchdog e la barra MS
+  // tornano a casa subito: verso la vista compatta o la JTDX la scheda e' nascosta e nbmSetCardCompact non gira, e
+  // QSO_controls_widget restava nel tab che quelle viste prendono in prestito
+  if (!on)
+    {
+      nbmMsStatusExtras (m_nbmPing ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr, mk.volRow, mk.cmdRow3,
+                         ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
+      nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
+                       findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, false);
+      if (!mk.jtdxView && !mk.g19) nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
+      nbmJoinCmdRows (mk.cmdHome, mk.cmdRow2, mk.cmdRow3, m_nbmHuntStatus, mk.cmdJoinGap, false);
+    }
   if (on)
     {
       if (!mk.mshvTop)
@@ -7017,15 +7288,37 @@ void MainWindow::nbmApplyMshvLayout (bool on)
               return;
             }
           auto * sp = ui->decodes_splitter;
+          if (!on) sp->setProperty ("nbmMshvAuto", false);   // IZ7NLJ (12/12): fuori dalla MSHV il divisore e' dell'operatore
           if (on)
             {
               if (m.qsoRight) return;   // classica non entra: resta la disposizione che entra
               int const tot = std::max (sp->width () - sp->handleWidth (), 2);
               // IC8TEM-Claude (11/12, IZ7NLJ, schermata 1.9.0 MSK144 a 1280 px): a meta' l'Attivita' di banda tagliava il
               // paese («Netherlands (…») e Messaggi Tx restava quasi sempre vuoto: 65% alle decodifiche, 35% a Messaggi Tx
-              // (a 1024 px Messaggi Tx resta sui 350 px, quanto una riga MSK144 tipica)
-              int const band = tot * 65 / 100;
+              // (a 1024 px Messaggi Tx resta sui 350 px, quanto una riga MSK144 tipica).
+              // 12/12, IC8TEM ha ridisegnato la schermata con una freccia che porta il divisore a meta' circa (x=560 su
+              // 1240): 45% all'Attivita' di banda, 55% a Messaggi Tx
+              int const band = tot * 45 / 100;
               sp->setSizes ({band, tot - band});
+              // e la proporzione resta quando la finestra cambia misura, finche' l'operatore non sposta lui il divisore:
+              // il divisore si metteva con la finestra non ancora alla sua misura e poi tutto il calo andava a Messaggi Tx
+              // (foto a 1256 px: 1063/169 px)
+              sp->setProperty ("nbmMshvAuto", true);
+              if (!sp->property ("nbmMshvWatch").toBool ())
+                {
+                  sp->setProperty ("nbmMshvWatch", true);
+                  connect (sp, &QSplitter::splitterMoved, this, [sp] {sp->setProperty ("nbmMshvAuto", false);});
+                  sp->installEventFilter (new NbmArrangeWatch {[this, sp] {
+                      QTimer::singleShot (0, this, [this, sp] {
+                          if (!m_nbmMock || !m_nbmMock->mshvView || m_nbmMock->qsoRight || !sp->property ("nbmMshvAuto").toBool ()) return;
+                          auto const s = sp->sizes ();
+                          if (s.size () != 2) return;
+                          int const tot = s[0] + s[1];
+                          int const band = tot * 45 / 100;
+                          if (std::abs (s[0] - band) > 4) sp->setSizes ({band, tot - band});
+                        });
+                    }, sp});
+                }
             }
           else if (m.mshvSplit.size () == 2 && m.mshvSplit[0] > 0 && m.mshvSplit[1] > 0)
             {
@@ -7992,10 +8285,14 @@ void MainWindow::nbmMshvSyncContent ()
           m_nbmPing->setEmbedded (true);
           m_nbmPing->show ();
           nbmMshvTighten (m_nbmPing, true);
+          nbmSetCardCompact (mk.compact);   // IC8TEM-Claude (12/12, IZ7NLJ): livello, Menu' e Watchdog nella riga «TX:»
         }
     }
   else if (m_nbmPing && m_nbmPing->embedded ())
     {
+      // IC8TEM-Claude (12/12, IZ7NLJ): barra di livello, Menu' e Watchdog tornano nella scheda prima che il display esca
+      nbmMsStatusExtras (m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")), mk.volRow, mk.cmdRow3, ui->cbBypass,
+                         mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin, mk.msStatusGap1, mk.msStatusGap2, false);
       nbmMshvTighten (m_nbmPing, false);
       if (mk.mshvTop) mk.mshvTop->layout ()->removeWidget (m_nbmPing);
       m_nbmPing->hide ();
@@ -8063,6 +8360,9 @@ void MainWindow::nbmMshvMsSide (bool on)
   // IC8TEM-Claude (11/12, voce 320): passando dalla vista normale stretta alla MSHV, prima i volumi escono dalla parte
   // alta della scheda: setMshvMsSide ricorda il posto dei comandi in quella colonna e ce li rimette allo stesso indice
   if (on && mk.compact >= 4) nbmSetCardCompact (3);
+  // IC8TEM-Claude (11/12, IZ7NLJ): i comandi a destra di Tx1-Tx6 usano la riga 3 dal suo posto: prima la si toglie dalla
+  // coda della riga 2 (nbmJoinCmdRows)
+  if (on) nbmJoinCmdRows (mk.cmdHome, mk.cmdRow2, mk.cmdRow3, m_nbmHuntStatus, mk.cmdJoinGap, false);
   nbm::setMshvMsSide (c, on, w);
   nbmSetCardCompact (mk.compact);   // volumi accanto ai pulsanti grandi (la riga di Tx1-Tx6 e' piena)
   if (!on) nbmPlaceTxRows (mk.txColumn);   // minimo dei campi come prima
@@ -9831,6 +10131,14 @@ void MainWindow::nbmFitMainArrangement ()
       left->setUpdatesEnabled (true);
     }
   if (overflow != mk.overflow && mk.setOverflow) mk.setOverflow (overflow);
+  // IC8TEM-Claude (11/12, IZ7NLJ): nella MSHV la riga BP/Menu'/Watchdog va in coda a quella di Auto Seq solo se ci entra;
+  // la larghezza vera si sa dopo il ridisegno (stessa compattazione, finestra piu' larga o piu' stretta)
+  if (mk.mshvView)
+    QTimer::singleShot (0, this, [this] {
+        if (!m_nbmMock) return;
+        auto& m = *m_nbmMock;
+        nbmCheckCmdJoin (m.cmdMore, m.cmdHome, m.cmdRow2, m.cmdRow3, m_nbmHuntStatus, m.cmdJoinGap, m.mshvView && !m.compactView && !m.jtdxView && !m.msCard.side && !m.wspr && m.compact <= 1);
+      });
   bool const column = colOk && tall < 2 && !mk.msCard.side;
   mk.bandNarrow = narrow;   // IC8TEM-Claude (5/12, scelta disposizione): prima di spostare la scheda (minimo della banda)
   nbmSetMainArrangement (right, column);
@@ -10033,7 +10341,8 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
         for (int i = r->count () - 1; i >= 0; --i)
           if (!r->itemAt (i)->widget ()) delete r->takeAt (i);
       // riga 3: ... Menu', (12 px) Watchdog TX [min], riempitivo, W&P, Caccia W&P+, ⚙
-      if (wdl && wd)
+      // (solo se sono davvero sotto i volumi: nella MSHV possono stare nella riga «TX:» del display, nbmMsStatusExtras)
+      if (wdl && wd && mk.sideRowB->indexOf (wdl) >= 0)
         {
           int at = row3->indexOf (ui->cbMenus);
           at = at < 0 ? 0 : at + 2;   // dopo lo spazio di 12 px
@@ -10187,6 +10496,22 @@ void MainWindow::nbmSetCardCompact (int level)
           if (auto * it = c->count () > 1 ? c->itemAt (1) : nullptr)
             if (auto * v = qobject_cast<QLabel *> (it->widget ())) v->setIndent (oneLine ? 6 : -1);
         }
+    // IZ7NLJ, versione disegnata da IC8TEM (12/12): nella MSHV larga (compattazioni 0 e 1) riga 1 divisa fra Tx1-Tx6 e la
+    // riga dei pulsanti grandi; barra di livello, Menu' e Watchdog nella riga «TX:» del display MS (se e' nella finestra)
+    {
+      // (solo con la pagina 0 del tab: con Coda Fox o Salti di banda QSO_controls_widget nel tab sparirebbe)
+      bool const mshvWide = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr && level <= 1
+          && ui->tabWidget->currentIndex () == 0;
+      nbmSplitCmdRow1 (mk.cmdHome, ui->QSO_controls_widget, ui->gridLayout_7, findChild<QWidget *> (QStringLiteral ("modeParameterPanel")),
+                       findChild<QWidget *> (QStringLiteral ("modeParameterForm")), mk.bigRow, ui->stopButton, mk.row1FormGap, mshvWide);
+      nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, mk.txColumn);
+      QWidget * const status = m_nbmPing && m_nbmPing->embedded () ? m_nbmPing->findChild<QWidget *> (QStringLiteral ("nbmPingStatus")) : nullptr;
+      nbmMsStatusExtras (status, mk.volRow, mk.cmdRow3, ui->cbBypass, mk.msBar, ui->cbMenus, mk.wdLabel, m_nbmWatchdogSpin,
+                         mk.msStatusGap1, mk.msStatusGap2, mshvWide && status);
+    }
+    // IZ7NLJ, seconda parte: nella MSHV, comandi sotto Tx1-Tx6 e scheda larga (compattazioni 0 e 1), la riga 3 in coda
+    // alla riga 2; dalla 2 in su (finestre piu' strette) resta sotto, come prima
+    nbmCheckCmdJoin (mk.cmdMore, mk.cmdHome, mk.cmdRow2, mk.cmdRow3, m_nbmHuntStatus, mk.cmdJoinGap, mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr && level <= 1, false);
   }
   mk.compact = level;
   nbmPlaceSideExtra (mk, want == 2 || want == 3);   // voce 111; voce 320: restano sotto i volumi anche sotto Tx1-Tx6
