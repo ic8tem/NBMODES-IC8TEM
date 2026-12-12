@@ -26410,7 +26410,7 @@ Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
         <source>NB2 (spares the pings)</source>
-        <translation>NB2 (schont die Pings)</translation>
+        <translation>NB2 (Pings)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
