@@ -1461,6 +1461,7 @@ private:
   QWidget * tci_sr_row_ {nullptr};                 // IC8TEM-Claude (11/12, voce 254): ritardo dell'audio TX TCI
   QSpinBox * tci_tx_buffer_spin_ {nullptr};        // NBM/TciTxBufferMs  // pagina Radio, sotto il riquadro CAT, solo con TCI
   QCheckBox * tci_audio12k_check_ {nullptr};       // NBM/TciAudio12k (12/12, JTDX rc8): audio TCI a 12000 Hz
+  bool tci_sent12k_loaded_ {false};                // NBM/TciAudio12kSent letta una volta per sessione (revisione 2)
   bool erase_BandActivity_;
   bool set_RXtoTX_;
   bool alert_CQ_;
@@ -4735,9 +4736,11 @@ void Configuration::impl::initialize_models ()
       tci_audio12k_check_->setChecked (nbm::tciopt::audio12k);
       // SDR forse lasciato a 12000 da una sessione chiusa male; con l'opzione accesa lo si segna subito (se NBMODES si
       // chiude male dopo aver chiesto 12000, al prossimo avvio a opzione spenta si manda 48000)
-      nbm::tciopt::sent12k = nbm::tciopt::sent12k || nbm::tciopt::audio12k
-        || settings_->value ("NBM/TciAudio12kSent", false).toBool ();
-      settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
+      // revisione 2: una volta sola per sessione (initialize_models gira anche a ogni apertura/Annulla delle
+      // Impostazioni), prima del thread della radio: niente riarmo del segno e niente gara con rateOnStop
+      if (nbm::tciopt::loadSentOnce (tci_sent12k_loaded_, nbm::tciopt::sent12k, nbm::tciopt::audio12k,
+                                     settings_->value ("NBM/TciAudio12kSent", false).toBool ()))
+        settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
     }
   ui_->cbEraseBandActivity->setChecked(erase_BandActivity_);
   ui_->cbRxToTxAfterQSO->setChecked(set_RXtoTX_);

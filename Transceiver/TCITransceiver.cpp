@@ -628,7 +628,7 @@ void TCITransceiver::do_stop ()
   agc_gain_manual_ = false;
   // IC8TEM-Claude (12/12, revisione della sessione generale): chiudendo la radio l'SDR lasciato a 12000 torna a 48000
   if (tci_Ready && inConnected)
-    if (auto const rate = nbm::tciopt::rateOnStop (nbm::tciopt::sent12k))
+    if (auto const rate = nbm::tciopt::rateOnStop (nbm::tciopt::sent12k, stream_audio_ || requested_stream_audio_))
       sendTextMessage (CmdAudioSR + SmDP + QString::number (rate) + SmTZ);
   if (stream_audio_ && tci_Ready && inConnected && _power_) {
     stream_audio (false);
