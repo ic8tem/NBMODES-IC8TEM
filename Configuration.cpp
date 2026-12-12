@@ -3970,7 +3970,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_screen_size_->addItem (tr ("Automatic (small below 1600x900)"));
     nbm_screen_size_->addItem (tr ("Small screen (e.g. 1440x900, 1366x768)"));
     nbm_screen_size_->addItem (tr ("Normal screen"));
-    nbm_screen_size_->setToolTip (tr ("Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start."));
+    nbm_screen_size_->setToolTip (tr ("Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start."));
     auto * lbl = new QLabel {tr ("Screen (at next start):")};
     lbl->setBuddy (nbm_screen_size_);
     int const row = ui_->gridLayout_4->rowCount ();
@@ -4828,9 +4828,11 @@ void Configuration::impl::read_settings ()
 
   // IC8TEM-Claude (5/12, schermi piccoli): sotto 1600x900, se l'operatore non ha scelto un carattere,
   // quello di serie e' MS Shell Dlg 2 a 8 punti (NBM_SMALL_SCREEN=1/0 per le prove)
+  // IC8TEM-Claude (12/12, IC8TEM: «con schermi di risoluzione piccola consiglia di base ms shell dlg 10», dopo la schermata
+  // di IZ7NLJ a 1280x1024 con Arial 10): di serie MS Shell Dlg 2 a 10 punti (a 8 si leggeva poco)
   QString defaultFont = QGuiApplication::font ().toString ();
   {
-    if (nbm::isSmallScreen ()) defaultFont = QFont {QStringLiteral ("MS Shell Dlg 2"), 8}.toString ();
+    if (nbm::isSmallScreen ()) defaultFont = QFont {QStringLiteral ("MS Shell Dlg 2"), 10}.toString ();
   }
   if (next_font_.fromString (settings_->value ("Font", defaultFont).toString ())
       && next_font_ != font_)

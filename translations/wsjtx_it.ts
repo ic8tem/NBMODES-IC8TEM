@@ -2638,8 +2638,8 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Schermo piccolo: pulsanti e campi più sottili, carattere di serie MS Shell Dlg 2 a 8 punti. Vale dal prossimo avvio.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Schermo piccolo: pulsanti e campi più sottili, carattere di serie MS Shell Dlg 2 a 10 punti. Vale dal prossimo avvio.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

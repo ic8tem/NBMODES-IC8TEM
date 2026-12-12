@@ -2392,8 +2392,8 @@ Kas rakendada?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Väike ekraan: kitsamad nupud ja väljad, vaikefont MS Shell Dlg 2, 8 pt. Jõustub järgmisel käivitamisel.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Väike ekraan: kitsamad nupud ja väljad, vaikefont MS Shell Dlg 2, 10 pt. Jõustub järgmisel käivitamisel.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

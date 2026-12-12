@@ -2366,8 +2366,8 @@ Reverted Hamlib will be used after restart</source>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Малий екран: вужчі кнопки й поля, типовий шрифт MS Shell Dlg 2, 8 пт. Діє з наступного запуску.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Малий екран: вужчі кнопки й поля, типовий шрифт MS Shell Dlg 2, 10 пт. Діє з наступного запуску.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

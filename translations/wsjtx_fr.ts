@@ -2394,8 +2394,8 @@ Les appliquer ?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Petit écran : boutons et champs plus fins, police par défaut MS Shell Dlg 2 en 8 pt. Prend effet au prochain démarrage.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Petit écran : boutons et champs plus fins, police par défaut MS Shell Dlg 2 en 10 pt. Prend effet au prochain démarrage.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>

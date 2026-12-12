@@ -2390,8 +2390,8 @@ Uygulansın mı?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
-        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
-        <translation>Küçük ekran: daha ince düğmeler ve alanlar, varsayılan yazı tipi 8 punto MS Shell Dlg 2. Bir sonraki başlatmada geçerli olur.</translation>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
+        <translation>Küçük ekran: daha ince düğmeler ve alanlar, varsayılan yazı tipi 10 punto MS Shell Dlg 2. Bir sonraki başlatmada geçerli olur.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>
