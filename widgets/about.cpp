@@ -156,7 +156,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
-      "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ" + br
+      "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
     + QCoreApplication::translate ("CAboutDlg", "NBMODES-IC8TEM and WSJT-X are distributed under the") + br
     + QCoreApplication::translate ("CAboutDlg", "GNU General Public License version 3 (GPL)") + br + br
