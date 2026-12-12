@@ -13,10 +13,10 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
                                                   QObject * parent)
   : Transceiver {logger, parent}
   , wrapped_ {std::move (wrapped)}
-  , log_ {logger}
   , rx_frequency_ {0}
   , tx_frequency_ {0}
   , split_ {false}
+  , log_ {logger}   // IC8TEM-Claude (12/12): nell'ordine dei membri (-Werror=reorder nella build dei test)
 {
   // Connect update signal of wrapped Transceiver object instance to ours.
   connect (wrapped_.get (), &Transceiver::update, this, &EmulateSplitTransceiver::handle_update);
