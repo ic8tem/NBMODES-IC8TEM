@@ -1073,7 +1073,7 @@ private:
     void analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,double complex *c,double *dpc,bool bseq,bool bdeq,
                            bool fclean = false,bool frtd = false);//IC8TEM: fclean = noise tools, frtd = real time
     //IC8TEM: MSK144 noise tools (menu Decode)
-    int s_msk_nb_mode;              // 0 off, 1 impulse blanker (NR0V NB2 style), 2 linear prediction (DL2FW)
+    int s_msk_nb_mode;              // 0 off, 1 impulse blanker (NR0V NB2 style), 2 linear prediction (DL2FW), 3 limiter that keeps the phase (voce 370, experimental)
     bool s_msk_zap;                 // carrier notch
     bool s_msk_zap_reset;
     HvMskNoise::ZapState s_msk_zap_st;
