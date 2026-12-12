@@ -34,6 +34,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QComboBox>
+#include <QToolButton>
 
 extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
                          int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
@@ -228,6 +229,23 @@ void MainWindow::nbmSetupNewFeatures ()
     menu->setToolTipsVisible (true);
     connect (menu, &QMenu::aboutToShow, this, [this, menu] {
         menu->clear ();
+        // IC8TEM-Claude (13/12, foto 1024x768 della vista JTDX della -13dic-d): il pulsante «▾» dei sottoprofili nella barra
+        // dei menu tagliava ancora «Apri spettro» e «Apri display MS». I sottoprofili (nominativo e locatore) stanno qui in
+        // testa al menu Profili, in tutte le viste; il pulsante resta nascosto. Azioni nuove che richiamano quelle del «▾»
+        // (che nbmProfRebuild ricrea), cosi' clear () qui non tocca le sue
+        if (m_nbmProfBtn && m_nbmProfBtn->menu () && !m_nbmProfBtn->menu ()->actions ().isEmpty ())
+          {
+            menu->addSection (tr ("Callsign sub-profiles"));
+            for (auto * src : m_nbmProfBtn->menu ()->actions ())
+              {
+                if (src->isSeparator ()) {menu->addSeparator (); continue;}
+                auto * a = menu->addAction (src->text ());
+                a->setCheckable (src->isCheckable ());
+                a->setChecked (src->isChecked ());
+                connect (a, &QAction::triggered, src, &QAction::trigger);
+              }
+            menu->addSection (tr ("Configurations (radio, audio, everything)"));
+          }
         // nomi come memorizzati nell'INI (ampersand gia' in forma escaped: vanno bene
         // sia per il confronto sia come testo del menu, dove '&&' e' un '&' letterale)
         QString current = m_multi_settings->configuration_name ();

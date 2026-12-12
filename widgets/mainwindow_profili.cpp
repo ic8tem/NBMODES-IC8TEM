@@ -178,7 +178,10 @@ void MainWindow::nbmProfRefresh ()
   if (m_nbmProfRow) m_nbmProfRow->setVisible (view == 0);
   // se la fascia compatta l'ha fatta cedere per mancanza di spazio, resta nascosta (nbm::compactbar::Fitter)
   if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1 && !nbm::compactbar::Fitter::yielded (m_nbmProfCombo));
-  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (view == 2);
+  // IC8TEM-Claude (13/12, foto JTDX 1024x768 della -13dic-d): il «▾» tagliava ancora i pulsanti della barra; i sottoprofili
+  // sono in testa al menu Profili (mainwindow_nbmnew.cpp), il pulsante resta solo come contenitore del menu
+  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (false);
+  Q_UNUSED (view);
 }
 
 void MainWindow::nbmProfRebuild ()

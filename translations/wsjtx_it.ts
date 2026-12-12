@@ -21223,6 +21223,16 @@ Avvio?</translation>
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>Split libero: la radio fa solo il PTT. Impostazioni › Radio: Rig «None» e PTT DTR o RTS sulla porta COM della radio (o VOX), Operazione in Split «Nessuno». Il programma non manda nessuna frequenza di TX: regola la radio a mano perché trasmetta sulla salita %1 MHz al dial (dial della radio = salita meno l&apos;oscillatore dell&apos;up-converter, es. 2400,040 − 1968 = 432,040 MHz). La frequenza mostrata è la discesa: «OK e vai alla frequenza RX» la porta a %2 MHz. Il QSO si registra sulla salita (FREQ/BAND) con la discesa in FREQ_RX/BAND_RX; la trasmissione è rifiutata solo se la salita esce dal trasponder.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Sottoprofili (nominativo e locatore)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Configurazioni (radio, audio, tutto)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
