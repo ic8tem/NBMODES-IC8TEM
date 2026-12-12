@@ -23,7 +23,10 @@ namespace nbm
       QString const khz = QString::number (rfHz / 1000.0, 'f', 1).rightJustified (8);
       QString c = call.leftJustified (12);
       if (call.size () >= 12) c += QLatin1Char {' '};
-      return de + khz + QStringLiteral ("  ") + c + QLatin1Char {' '} + comment.left (29).leftJustified (29) + hhmm.left (4) + QLatin1Char {'Z'};
+      // revisione: commento di 30 e uno spazio prima dell'ora (riga di 75 come DXSpider e RBN, ora alla colonna 71):
+      // prima un commento di 29 si attaccava all'ora («…JN701234Z») e chi divide per spazi la perdeva
+      return de + khz + QStringLiteral ("  ") + c + QLatin1Char {' '} + comment.left (30).leftJustified (30) + QLatin1Char {' '}
+        + hhmm.left (4) + QLatin1Char {'Z'};
     }
 
     // commento: «FT8 -12 dB 1234 Hz», piu' «CQ» e il locatore se ci sono

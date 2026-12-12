@@ -177,10 +177,11 @@ namespace nbm
     feeds->addWidget (new QLabel {tr ("Send to other programs:"), this});
     feedUdp_ = new QCheckBox {tr ("UDP"), this};
     feedUdp_->setToolTip (tr ("Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), "
-                              "as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change"));
+                              "as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. "
+                              "The client appears with the first wide decode; the extra UDP destinations do not get these lines"));
     feedAll_ = new QCheckBox {tr ("ALL_WIDE file"), this};
     feedAll_->setToolTip (tr ("Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. "
-                              "With many channels it grows by 5-30 MB a day"));
+                              "With many channels up to 100 MB a day: files older than 30 days are deleted"));
     feedServer_ = new QCheckBox {tr ("DX cluster server, port"), this};
     feedServer_->setToolTip (tr ("Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, "
                                  "DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band "

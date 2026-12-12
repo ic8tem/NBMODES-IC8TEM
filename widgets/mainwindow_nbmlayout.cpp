@@ -183,6 +183,7 @@
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmWideFeeds.hpp"        // voce 393: uscite per gli altri programmi
+#include "Decoder/DecoderAnnotations.hpp"
 #include "Network/NbmUdpId.hpp"
 #include "widgets/NbmDxccAlert.hpp"      // voce 392: avvisi DXCC anche dalla banda larga
 #include "Audio/NbmSdrCal.hpp"          // voce 392: calibrazione in ppm dell'SDR
@@ -4742,6 +4743,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
     nbmApplySdrConfig (false);
     nbmApplyFeeds ();   // voce 393: server cluster e uscite della banda larga (spenti di serie)
+    // voce 393, revisione: il client UDP della banda larga segue le Impostazioni › Segnalazione come quello principale
+    // (prima restava sul server e sulla porta vecchi fino al riavvio). Rifatto al giro dopo, a configurazione aggiornata
+    // (collegamento diretto: udp_server_changed ha un QString& che una connessione in coda non puo' portare)
+    auto const reapply = [this] {QMetaObject::invokeMethod (this, [this] {nbmApplyFeeds ();}, Qt::QueuedConnection);};
+    connect (&m_config, &Configuration::udp_server_changed, this, [reapply] (QString&, QStringList const&) {reapply ();});
+    connect (&m_config, &Configuration::udp_server_port_changed, this, [reapply] (Configuration::port_type) {reapply ();});
+    connect (&m_config, &Configuration::udp_TTL_changed, this, [reapply] (int) {reapply ();});
+    connect (&m_config, &Configuration::udp_id_wsjtx_changed, this, [reapply] (bool) {reapply ();});
     auto * t = new QTimer {this};
     t->setInterval (500);
     auto txSent = std::make_shared<int> (-1);   // voce 13: ultimo stato di TX passato alla sorgente SDR
@@ -15841,7 +15850,11 @@ void MainWindow::nbmApplyFeeds ()
   u.port = m_config.udp_server_port ();
   u.interfaces = m_config.udp_interface_names ();
   u.ttl = m_config.udp_TTL ();
-  m_nbmFeeds->setUdp (m_settings->value ("NBM/Feeds/Udp", false).toBool (), u);
+  bool const udpOn = m_settings->value ("NBM/Feeds/Udp", false).toBool ();
+  m_nbmFeeds->setUdp (udpOn, u);
+  // revisione: con il server UDP vuoto nelle Impostazioni la casella non fa niente: lo si dice
+  if (udpOn && (u.server.isEmpty () || !u.port))
+    showStatusMessage (tr ("Wide listening to UDP: set the UDP server in Settings › Reporting"));
   m_nbmFeeds->setAllWide (m_settings->value ("NBM/Feeds/AllWide", false).toBool (), m_config.writeable_data_dir ().absolutePath ());
 }
 
@@ -15851,8 +15864,15 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
   if (m_nbmFeeds && !m_diskData && m_nbmFeeds->spotServerOn ())
     {
       m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
-      m_nbmFeeds->mainDecode (d.string ().left (6).trimmed (), double (m_freqNominalPeriod), d.frequencyOffset (), d.snr (),
-                              d.message ().trimmed (), m_mode);
+      // revisione: message () ha gia' tolto le marche a priori, «?» e le righe tardive (L): si guardano sulla riga intera
+      // (niente spot pubblici di righe incerte); il secondo canale SDR ha la sua dial
+      static QRegularExpression const apMark {DecoderAnnotations::ap_suffix_pattern () + R"(\s*$)"};
+      auto const full = d.string ();
+      auto const text = full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ();
+      bool const unsure = d.isLowConfidence () || apMark.match (text).hasMatch () || text.contains (QStringLiteral ("(L)"));
+      m_nbmFeeds->mainDecode (d.string ().left (6).trimmed (),
+                              double (m_nbmFastFreqOverride ? m_nbmFastFreqOverride : m_freqNominalPeriod),
+                              d.frequencyOffset (), d.snr (), d.message ().trimmed (), m_mode, unsure);
     }
   auto const key = d.string ().left (6).trimmed ();
   if (key != m_nbmStatKey)

@@ -19,14 +19,15 @@ private Q_SLOTS:
     QCOMPARE (l.mid (26, 5), QStringLiteral ("K1ABC"));                    // il nominativo parte dalla colonna 27
     QVERIFY (l.mid (39).startsWith (QStringLiteral ("FT8 -12 dB 1234 Hz CQ FN42")));
     QVERIFY (l.endsWith (QStringLiteral ("1234Z")));
-    QCOMPARE (l.size (), 73);
+    QCOMPARE (l.mid (70, 5), QStringLiteral ("1234Z"));                    // l'ora alla colonna 71, come RBN
+    QCOMPARE (l.size (), 75);
   }
 
   void dx_line_long_call_and_comment ()
   {
     auto const l = dxLine ("IC8TEM-#", 7074000.0, "VP2V/K1ABCDEF", QString (40, 'x'), "235959");
     QVERIFY (l.contains (QStringLiteral ("VP2V/K1ABCDEF ")));             // nominativo lungo non tagliato, seguito da uno spazio
-    QVERIFY (l.endsWith (QString (29, 'x') + QStringLiteral ("2359Z")));  // commento tagliato a 29
+    QVERIFY (l.endsWith (QString (30, 'x') + QStringLiteral (" 2359Z"))); // commento tagliato a 30, spazio prima dell'ora
   }
 
   void five_minutes_dupes ()

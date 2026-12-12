@@ -20463,6 +20463,11 @@ Avvio?</translation>
         <source>DX cluster server not started on port %1: %2</source>
         <translation>Server cluster DX non avviato sulla porta %1: %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Banda larga verso UDP: imposta il server UDP in Impostazioni › Segnalazione</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32253,8 +32258,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
-        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change</source>
-        <translation>Manda queste decodifiche al server UDP di Impostazioni › Segnalazione (formato WSJT-X, per GridTracker e i programmi di log), come client a parte «… - WIDE» con la frequenza del canale, così la frequenza della radio non sembra cambiare</translation>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Manda queste decodifiche al server UDP di Impostazioni › Segnalazione (formato WSJT-X, per GridTracker e i programmi di log), come client a parte «… - WIDE» con la frequenza del canale, così la frequenza della radio non sembra cambiare. Il client compare con la prima decodifica larga; le destinazioni UDP in più non ricevono queste righe</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
@@ -32263,8 +32268,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
-        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels it grows by 5-30 MB a day</source>
-        <translation>Scrive queste decodifiche in ALL_WIDE_aaaammgg.TXT (un file al giorno) accanto ad ALL.TXT. Con molti canali cresce di 5-30 MB al giorno</translation>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Scrive queste decodifiche in ALL_WIDE_aaaammgg.TXT (un file al giorno) accanto ad ALL.TXT. Con molti canali fino a 100 MB al giorno: i file più vecchi di 30 giorni si cancellano</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
