@@ -15589,7 +15589,9 @@ void MainWindow::on_actionShort_list_of_add_on_prefixes_and_suffixes_triggered()
 {
   if (!m_prefixes) {
     m_prefixes.reset (new HelpTextWindow {tr ("Prefixes")
-                                            , Radio::HelpText::prefixes(), {"Courier", 10}});
+                                            // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con FreeType
+                                            // "Courier" resta il font a punti COURE.FON (GDI lo cambiava in "Courier New")
+                                            , Radio::HelpText::prefixes(), {"Courier New", 10}});
   }
   m_prefixes->showNormal();
   m_prefixes->raise ();

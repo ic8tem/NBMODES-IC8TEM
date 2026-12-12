@@ -63,6 +63,11 @@ subroutine chkfalse8var(msg37,i3,n3,nbadcrc,iaptype,lcall1hash)
 ! la cifra finale scartava ogni CQ di tipo 4 debole come TM2024 o DL2024 (prova ft8sim a -21 dB, 1000 Hz: 0/10
 ! contro 8/10 del decoder WSJT-X). Se il nominativo e' gia' stato decodificato come mittente nei periodi
 ! precedenti (calldteven/calldtodd, 150 voci ciascuna) non e' un falso: lo teniamo, come fa MSHV.
+! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): lo 0/10 qui sopra e' la causa della modifica, non un risultato.
+! Il primo CQ debole di una stazione mai sentita resta scartato (scelta voluta contro le false decodifiche): la
+! prova ft8sim con 10 CQ deboli resta 0/10 col decoder JTDX. Il nominativo diventa noto da una riga gia' accettata
+! (un CQ forte, '<K1ABC> TM2024 RR73' o, da ora, anche 'K1ABC <TM2024> -10' con l'hash risolto: in
+! ft8_decodevar.f90 call2 si salva senza parentesi angolari).
            if(callsign(nlencall:nlencall).lt.':') then
               lknowncq=.false.
               dtknowncq=0.

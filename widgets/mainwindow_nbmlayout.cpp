@@ -4583,7 +4583,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setCheckable (true);
     act->setChecked (nbm::fontengine::wantFreeType (QStandardPaths::isTestModeEnabled ()));
     // revisione: con NBM_FONT_ENGINE la scelta la fa la variabile, la voce non cambierebbe niente
-    if (qEnvironmentVariableIsSet ("NBM_FONT_ENGINE")) act->setEnabled (false);
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): anche con -platform/--platform o QT_QPA_PLATFORM (main.cpp,
+    // proprieta' nbmFontEngineForced) il motore lo sceglie chi avvia: la voce scriverebbe l'ini senza effetto al riavvio
+    if (qEnvironmentVariableIsSet ("NBM_FONT_ENGINE") || qApp->property ("nbmFontEngineForced").toBool ())
+      act->setEnabled (false);
     act->setToolTip (tr ("On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). "
                          "Off: Windows GDI as in the past. Takes effect at the next start of the program"));
     connect (act, &QAction::toggled, this, [this] (bool on) {
@@ -12539,7 +12542,11 @@ void MainWindow::nbmWriteDriftConfig ()
   QFile f {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_drift.cfg")};
   if (!f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) return;
   bool const on = m_settings->value ("NBM/DriftRecovery", false).toBool () && m_mode == "FT8";
-  bool const nb = m_settings->value ("NBM/NoiseBlanker", false).toBool () && m_mode == "FT8";
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): NB2 vale anche per FT4 e Q65 (voce 370): lib/nbm_blank.f90
+  // legge questo flag e run_ft4_attempt / il ramo Q65 fanno il secondo passaggio solo se vale 1. Con "solo FT8" il
+  // NB2 in FT4 e Q65 non partiva mai, anche con la casella accesa. Il drift resta solo FT8 (lo usa solo il kernel FT8)
+  bool const nb = m_settings->value ("NBM/NoiseBlanker", false).toBool ()
+                  && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "Q65");
   QTextStream out {&f};
   // IC8TEM-Claude (5/12, D2 drift ampio): drift massimo scelto nella scheda Decodifica (prima 2 fisso)
   out << (on ? 1 : 0) << ' ' << nbmDriftMax () << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0) << '\n';
@@ -15529,6 +15536,14 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
       for (auto * b : m_nbmPing2->findChildren<QPushButton *> ())
         if (b->objectName ().startsWith ("nbmPingMode_")) b->setEnabled (false);   // il modo si sceglie in Sorgente SDR
       connect (m_nbmPing2.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
+          // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): in FT8/FT4/FT2 MSHV prende l'inizio della finestra
+          // cliccata come inizio del periodo e l'ora del clic come UTC: righe con DT e ora sbagliati (o niente sotto i
+          // 6 s). Questi modi li decodifica gia' la fine del periodo (decodePeriod), il clic non serve
+          if (m_nbmMshv2)
+            {
+              auto const m = m_nbmMshv2->mode ();
+              if (m == "FT8" || m == "FT4" || m == "FT2") return;
+            }
           if (m_nbmMshv2 && !m_nbmCh2Buf.isEmpty ())
             m_nbmMshv2->decodePick (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), t0, t1, wide,
                                     QDateTime::currentDateTimeUtc ().toString ("hhmmss"));

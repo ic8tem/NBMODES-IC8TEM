@@ -515,7 +515,7 @@ end subroutine decode
 ! l'impulso (0 azzera, 1 linea retta, 2 LPC) e il riferimento (0 globale, 1 locale con tetto di durata): il primo
 ! passaggio resta quello di prima (0,0), il passaggio di riparazione gira dopo gli altri motori (nbm_blank.f90).
   subroutine decode_blanked(this,callback,iwave,nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest, &
-       lft8apon,lapcqonly,napwid,mycall12,hiscall12,known,nknown,ifill,iref,nblanked,nfound)
+       lft8apon,lapcqonly,napwid,mycall12,hiscall12,known,nknown,ifill,iref,nblanked,nfound,lnolimit)
     use ft8_codec_context, only: get_ft8_codec_state
     include 'ft8/ft8_params.f90'
     class(ft8_decoder), intent(inout) :: this
@@ -523,6 +523,11 @@ end subroutine decode
     integer*2, intent(in) :: iwave(NPTS)
     integer, intent(in) :: nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest,napwid,nknown,ifill,iref
     logical, intent(in) :: lft8apon,lapcqonly
+    ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): lnolimit = file da disco o riprova dell'operatore,
+    ! nessun tempo limite; in aria il ciclo si ferma come il passaggio principale (timestamp/tseq, sotto).
+    logical, intent(in) :: lnolimit
+    real*8 tsec,tseq
+    character*12 ctime
     character*12, intent(in) :: mycall12,hiscall12
     character*37, intent(in) :: known(*)
     integer, intent(out) :: nblanked,nfound
@@ -561,6 +566,15 @@ end subroutine decode
     nnew=0
     newdat=.true.
     do icand=1,ncand
+       ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): con impulsi (recinto elettrico, linea) il ciclo
+       ! su 600 candidati con AP e OSD, in un solo thread, costa 1-2 s sui PC a 2 core; ora i passaggi NB2 sono
+       ! due (azzeramento e riparazione ft8nb2r) e senza limite sforavano nel periodo di TX dopo, ritardando
+       ! risposte e Multi Answer. Ci fermiamo a 1 s dentro il periodo successivo (tseq 16,0: tseq va da 10 a 25,
+       ! 15 = confine del periodo), come il passaggio principale fa con 14,3/13,4 nelle passate 47 e 41.
+       if(.not.lnolimit) then
+          call timestamp(tsec,tseq,ctime)
+          if(tseq.ge.16.0d0) exit
+       endif
        sync=candidate(3,icand)
        f1=candidate(1,icand)
        xdt=candidate(2,icand)

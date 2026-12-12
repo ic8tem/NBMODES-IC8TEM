@@ -30,6 +30,10 @@ namespace
     bool readback_expected = false;
     bool mode_readable = false;
     bool readable = true;
+    // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): falso come Icom LAN, DXLab e CAT nativo, che in TX non
+    // rileggono la frequenza; ptt_on_commands conta i do_ptt(true) per provare l'ordine frequenza TX / PTT
+    bool readback_in_tx = true;
+    int ptt_on_commands = 0;
     int resolution_code = 0;
     // v360 (seconda revisione, 12/12): ultimo valore e modo comandati, per provare i casi 7 e 9
     Frequency last_rx = 0;
@@ -69,9 +73,9 @@ namespace
       else {update_other_frequency (value); update_split (value != 0);}
     }
     void do_mode (MODE mode) override {++mode_commands; update_mode (mode);}
-    void do_ptt (bool value) override {update_PTT (value);}
+    void do_ptt (bool value) override {if (value) ++ptt_on_commands; update_PTT (value);}
     bool frequency_readback_expected (Path, Frequency) const override
-    {return readback_expected && readable;}
+    {return readback_expected && readable && (readback_in_tx || !state ().ptt ());}
     bool mode_readback_expected () const override {return mode_readable;}
     void refresh_mode_observation () override {if (mode_refresh) mode_refresh ();}
   };
@@ -589,6 +593,40 @@ private Q_SLOTS:
     rig.poll_complete ();
     QCOMPARE (rig.rx_commands, 1);   // nessun comando di frequenza a una radio in TX
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
+  }
+
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): split Rig con un backend che in TX non rilegge la
+  // frequenza (Icom LAN, DXLab, CAT nativo). Il comando TX si perde e la richiesta resta in attesa (rinvii); la TX
+  // parte con la stessa richiesta: il comando di frequenza TX va rimandato prima del PTT, altrimenti tutta la TX
+  // esce sul VFO split vecchio (in TX le letture non contano e il Failed non arriva mai)
+  void pending_split_frequency_is_resent_before_ptt_on ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.readback_expected = true;
+    rig.readback_in_tx = false;
+    rig.start (1);
+    bool lose = true;
+    int tx_before_ptt = 0;
+    rig.tx_operation = [&] (Radio::Frequency value) {
+      if (!rig.ptt_on_commands) ++tx_before_ptt;
+      if (!lose) rig.observe_tx (value);
+    };
+    auto state = request (10, 3573000, 3571500);
+    state.frequency_request (Path::Rx, {});
+    QSignalSpy results {&rig, &Transceiver::frequency_result};
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    lose = false;
+    state.ptt (true);
+    rig.set (state, 3);
+    QCOMPARE (rig.tx_commands, 2);      // rimandato al PTT-on
+    QCOMPARE (tx_before_ptt, 2);        // e prima del do_ptt(true)
+    QCOMPARE (rig.ptt_on_commands, 1);
+    auto const last = qvariant_cast<Result> (results.last ().at (0));
+    QCOMPARE (last.request.path, Path::Tx);
+    QCOMPARE (last.outcome, Outcome::Established);
   }
 
   // v360 (caso 1): split Rig, la frequenza TX dello split non arriva (comando perso al cambio banda) e la TX parte:

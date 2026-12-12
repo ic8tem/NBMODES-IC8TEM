@@ -362,10 +362,12 @@ int main(int argc, char *argv[])
   // non ereditano niente. Non se chi avvia ha già scelto la piattaforma (-platform o QT_QPA_PLATFORM)
 #ifdef Q_OS_WIN
   bool nbm_freetype = false;
+  bool nbm_platform_given = false;   // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): per il menu Vista (nbmFontEngineForced)
   {
     bool platformGiven = qEnvironmentVariableIsSet ("QT_QPA_PLATFORM");
     for (int i = 1; i < argc && !platformGiven; ++i)
       platformGiven = 0 == std::strcmp (argv[i], "-platform") || 0 == std::strcmp (argv[i], "--platform");
+    nbm_platform_given = platformGiven;
     if (!platformGiven && nbm::fontengine::wantFreeType (test_mode_requested (argc, argv)))
       {
         qputenv ("QT_QPA_PLATFORM", "windows:fontengine=freetype");
@@ -379,6 +381,9 @@ int main(int argc, char *argv[])
 #endif
 #ifdef Q_OS_WIN
   a.setProperty ("nbmFontEngine", nbm_freetype ? QStringLiteral ("FreeType") : QStringLiteral ("GDI"));   // voce 390 B1: per il registro e il menu Vista
+  // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): piattaforma scelta da chi avvia (-platform o QT_QPA_PLATFORM):
+  // la voce FreeType del menu Vista non cambierebbe niente al riavvio, va disattivata come con NBM_FONT_ENGINE
+  a.setProperty ("nbmFontEngineForced", nbm_platform_given);
 #endif
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
