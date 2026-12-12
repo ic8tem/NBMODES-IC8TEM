@@ -3,6 +3,8 @@
 
 #include <memory>
 
+#include <QElapsedTimer>
+
 #include "Transceiver.hpp"
 
 //
@@ -39,8 +41,10 @@ public:
             unsigned sequence_number) noexcept override;
 
   // forward everything else to wrapped Transceiver
-  void start (unsigned sequence_number) noexcept override {wrapped_->start (sequence_number);}
-  void stop () noexcept override {wrapped_->stop ();}
+  // v360 (seconda revisione, difetti 5 e 6): fermare o riaprire la radio disarma il ripristino del Fake It, cosi' un
+  // restore_rx gia' in coda non riapre la porta CAT
+  void start (unsigned sequence_number) noexcept override {restore_armed_ = false; wrapped_->start (sequence_number);}
+  void stop () noexcept override {restore_armed_ = false; wrapped_->stop ();}
   void receive_discontinuity (JttyReceiveReason reason) override
   { wrapped_->receive_discontinuity (reason); }
   void receive_stop_reason (JttyReceiveReason reason) override
@@ -58,6 +62,9 @@ private:
   void handle_update (TransceiverState const&, unsigned seqeunce_number);
   void handle_frequency_result (RigFrequency::Result const&);
   void handle_frequency_observation (RigFrequency::Evidence const&);
+  void check_rx_restored (Frequency read_back);
+  void restore_rx ();
+  void queue_restore ();
 
   std::unique_ptr<Transceiver> wrapped_;
   Frequency rx_frequency_;        // requested Rx frequency
@@ -73,6 +80,24 @@ private:
   RigFrequency::Request logical_tx_;
   RigFrequency::Request physical_request_;
   RigFrequency::Path physical_path_ = RigFrequency::Path::Rx;
+  // IC8TEM-Claude (12/12, IC8TEM: «se è attivo fake it ... se non torna indietro la frequenza che si è spostata,
+  // rimetti tu a posto la frequenza. magari ... c'è rientro di radiofrequenza e quindi saltano i pacchetti di
+  // controllo CAT»): dopo la fine della TX si controlla che la radio sia davvero tornata sulla frequenza RX
+  logger_type * log_ = nullptr;
+  bool in_wrapped_set_ = false;   // aggiornamenti emessi dentro wrapped_->set: eco del comando, non lettura della radio
+  bool restore_armed_ = false;
+  bool restore_queued_ = false;
+  bool restore_after_set_ = false;   // v360 (difetto 8): restore_rx arrivato dentro un set, si rifa' all'uscita
+  bool rig_ptt_ = false;             // v360 (difetto 3): PTT letto dalla radio (ultimo update fuori dai set)
+  Frequency tx_readback_ = 0;        // v360 (difetto 3): lettura sulla TX, in attesa dell'update col PTT letto
+  int restore_tries_ = 0;
+  QElapsedTimer restore_clock_;
+  TransceiverState last_rx_state_;
+  unsigned last_rx_sequence_ = 0;
+
+public:
+  static constexpr int restore_max_tries = 3;
+  static constexpr qint64 restore_window_ms = 15000;
 };
 
 #endif
