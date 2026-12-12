@@ -379,6 +379,8 @@ int main(int argc, char *argv[])
 #endif
 #ifdef Q_OS_WIN
   a.setProperty ("nbmFontEngine", nbm_freetype ? QStringLiteral ("FreeType") : QStringLiteral ("GDI"));   // voce 390 B1: per il registro e il menu Vista
+  // revisione: il menu Vista scrive lo stesso file letto qui (le prove automatiche accendono il modo prova dopo)
+  a.setProperty ("nbmFontTestMode", test_mode_requested (argc, argv));
 #endif
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic

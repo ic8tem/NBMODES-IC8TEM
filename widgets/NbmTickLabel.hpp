@@ -28,6 +28,7 @@ namespace nbm
     {
       if (t == tick_) return;
       tick_ = t;
+      setAccessibleName (t);   // revisione: text() resta il campione, i lettori di schermo leggono l'ora vera
       update ();
     }
     QString tick () const {return tick_;}
