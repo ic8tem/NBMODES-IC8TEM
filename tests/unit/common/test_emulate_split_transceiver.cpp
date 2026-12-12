@@ -1,9 +1,11 @@
+#include <functional>
 #include <memory>
 
 #include <QtTest>
 
 #include "Transceiver/EmulateSplitTransceiver.hpp"
 #include "Transceiver/TransceiverBase.hpp"
+#include "Transceiver/PollingTransceiver.hpp"
 #include "OperatingFrequency.hpp"
 
 class ReadbackTransceiver final : public TransceiverBase
@@ -13,10 +15,12 @@ public:
   bool delayed = false;
   Frequency commanded = 0;
   int commands = 0;
+  int starts = 0;
   void readback (Frequency value) { update_rx_frequency (value, RigFrequency::Basis::Readback); }
+  void polled (Frequency value) { readback (value); update_complete (true); }   // v360: lettura e update, come un poll
 
 private:
-  int do_start () override { readback (14074000); return 0; }
+  int do_start () override { ++starts; readback (14074000); return 0; }
   void do_stop () override {}
   void do_frequency (Frequency value, MODE, bool) override
   {
@@ -27,6 +31,46 @@ private:
   void do_tx_frequency (Frequency, MODE, bool) override {}
   void do_mode (MODE mode) override { update_mode (mode); }
   void do_ptt (bool value) override { update_PTT (value); }
+  bool frequency_readback_expected (RigFrequency::Path, Frequency) const override { return true; }
+};
+
+// v360 (terza revisione, difetto 3): radio interrogata come Hamlib. do_poll legge prima la frequenza e poi il PTT,
+// PollingTransceiver trattiene gli update dopo un set; do_ptt e do_frequency scrivono il valore in anticipo, anche se
+// il comando si perde (rientro di RF)
+class PolledRig final : public PollingTransceiver
+{
+public:
+  explicit PolledRig (logger_type * logger) : PollingTransceiver {logger, 60, nullptr} {}
+  Frequency radio_frequency = 14074000;
+  bool radio_ptt = false;
+  bool lose_frequency = false;
+  bool lose_ptt = false;
+  int commands = 0;
+  Frequency commanded = 0;
+  void poll () { QMetaObject::invokeMethod (this, "handle_timeout", Qt::DirectConnection); }
+
+private:
+  int do_start () override { update_rx_frequency (radio_frequency, RigFrequency::Basis::Readback); return 0; }
+  void do_stop () override {}
+  void do_poll () override
+  {
+    update_rx_frequency (radio_frequency, RigFrequency::Basis::Readback);
+    update_PTT (radio_ptt);
+  }
+  void do_frequency (Frequency value, MODE, bool) override
+  {
+    ++commands;
+    commanded = value;
+    if (!lose_frequency) radio_frequency = value;
+    update_rx_frequency (value);
+  }
+  void do_tx_frequency (Frequency, MODE, bool) override {}
+  void do_mode (MODE mode) override { update_mode (mode); }
+  void do_ptt (bool value) override
+  {
+    if (!lose_ptt) radio_ptt = value;
+    update_PTT (value);
+  }
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override { return true; }
 };
 
@@ -46,6 +90,7 @@ public:
     last_state = state;
     last_sequence_number = sequence_number;
     ++sets;
+    if (during_set) during_set ();   // v360: ciclo di eventi annidato come in TCITransceiver
   }
 
   void start (unsigned sequence_number) noexcept override
@@ -61,6 +106,7 @@ public:
   }
 
   void send_receive_audio (ReceiveAudio audio) { Q_EMIT receiveAudio (audio); }
+  void send_failure (QString const& reason) { Q_EMIT failure (reason); }
   void send_resolution (int code) { Q_EMIT resolution (code); }
   void send_result (RigFrequency::Result const& result) { Q_EMIT frequency_result (result); }
   void send_observation (RigFrequency::Evidence const& evidence)
@@ -71,6 +117,19 @@ public:
   TransceiverState last_state;
   unsigned last_sequence_number {0};
   int sets {0};
+  std::function<void ()> during_set;
+};
+
+// v360: conta le chiamate in coda (QMetaCallEvent) consegnate a un oggetto
+class MetaCallCounter final : public QObject
+{
+public:
+  int calls {0};
+  bool eventFilter (QObject *, QEvent * e) override
+  {
+    if (e->type () == QEvent::MetaCall) ++calls;
+    return false;
+  }
 };
 
 class TestEmulateSplitTransceiver : public QObject
@@ -398,8 +457,9 @@ private:
   static void radioReads (FakeTransceiver * fake, Transceiver::Frequency f)
   {
     static quint64 serial = 100;
-    fake->send_update (rigReads (f), 0);
+    // v360: ordine del poll vero, prima la frequenza letta e poi l'update (che porta anche il PTT letto)
     fake->send_observation ({1, ++serial, RigFrequency::Path::Rx, f, RigFrequency::Basis::Readback, {}});
+    fake->send_update (rigReads (f), 0);
   }
 
   // revisione: una frequenza «scritta in anticipo» (base BackendOperation o con un'operazione in attesa) non conta
@@ -472,6 +532,143 @@ private:
     QCoreApplication::processEvents ();
     QCOMPARE (fake->sets, 6);
     QVERIFY (fake->last_state.ptt ());
+  }
+
+  // v360 (seconda revisione del 12/12, caso 3): radio letta in TX (PTT-off perso, MOX o TUNE dal pannello): nessun
+  // comando di frequenza, sia se il PTT arriva prima della lettura sia se arriva dopo, con restore_rx gia' in coda
+  Q_SLOT void fakeItNeverRestoresWhileRigReadsPtt ()
+  {
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    transceiver.set (fakeItState (true), 1);
+    transceiver.set (fakeItState (false), 2);
+    auto keyed = rigReads (3571500);
+    keyed.ptt (true);
+    fake->send_observation ({1, 900, RigFrequency::Path::Rx, 3571500, RigFrequency::Basis::Readback, {}});
+    fake->send_update (keyed, 0);
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 2);
+    // di nuovo, PTT letto dopo la frequenza (ordine del poll di Hamlib): il restore_rx in coda si annulla
+    transceiver.set (fakeItState (true), 3);
+    transceiver.set (fakeItState (false), 4);
+    radioReads (fake, 3571500);
+    fake->send_update (keyed, 0);
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 4);
+    radioReads (fake, 3571500);   // disarmato: anche col PTT tornato spento non si manda niente
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 4);
+  }
+
+  // v360 (casi 5 e 6): restore_rx in coda non parte dopo stop(), start() o un guasto della radio avvolta
+  Q_SLOT void fakeItQueuedRestoreCancelledByStopOrFailure_data ()
+  {
+    QTest::addColumn<int> ("how");
+    QTest::newRow ("stop") << 0;
+    QTest::newRow ("start") << 1;
+    QTest::newRow ("failure") << 2;
+  }
+  Q_SLOT void fakeItQueuedRestoreCancelledByStopOrFailure ()
+  {
+    QFETCH (int, how);
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    QSignalSpy failures {&transceiver, &Transceiver::failure};
+    transceiver.set (fakeItState (true), 1);
+    transceiver.set (fakeItState (false), 2);
+    radioReads (fake, 3571500);   // restore_rx in coda
+    if (how == 0) transceiver.stop ();
+    else if (how == 1) transceiver.start (7);
+    else fake->send_failure (QStringLiteral ("CAT"));
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 2);
+    QCOMPARE (failures.size (), how == 2 ? 1 : 0);
+  }
+
+  // v360 (caso 8): restore_rx consegnato dentro un set (ciclo annidato del TCI) non si rimette in coda a ogni giro
+  // (100% di CPU) ma si rifa' una volta sola all'uscita dal set
+  Q_SLOT void fakeItRestoreInsideNestedSetDoesNotSpin ()
+  {
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    transceiver.set (fakeItState (true), 1);
+    transceiver.set (fakeItState (false), 2);
+    radioReads (fake, 3571500);   // restore_rx in coda
+    MetaCallCounter counter;
+    transceiver.installEventFilter (&counter);
+    fake->during_set = [] { for (int i = 0; i < 50; ++i) QCoreApplication::processEvents (); };
+    transceiver.set (fakeItState (false), 3);
+    fake->during_set = {};
+    QVERIFY2 (counter.calls <= 2, qPrintable (QString::number (counter.calls)));
+    QCOMPARE (fake->sets, 3);
+    QCoreApplication::processEvents ();
+    QCOMPARE (fake->sets, 4);   // il ripristino arriva dopo il set
+    QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {3573000});
+    transceiver.removeEventFilter (&counter);
+  }
+
+  // v360 (caso 9): col TransceiverBase vero il ripristino rimanda davvero la RX, e dopo stop() non riapre la radio
+  Q_SLOT void fakeItRestoreWithRealTransceiverBase ()
+  {
+    Transceiver::logger_type logger;
+    auto * rig = new ReadbackTransceiver {&logger};
+    rig->delayed = true;   // i comandi non si rileggono da soli: la radio dice solo cio' che diciamo noi
+    EmulateSplitTransceiver transceiver {&logger, std::unique_ptr<Transceiver> {rig}};
+    transceiver.start (1);
+    QCOMPARE (rig->starts, 1);
+    transceiver.set (fakeItState (true), 2);
+    QCOMPARE (rig->commanded, Transceiver::Frequency {3571500});
+    rig->readback (3571500);
+    transceiver.set (fakeItState (false), 3);
+    auto const commands = rig->commands;
+    QCOMPARE (rig->commanded, Transceiver::Frequency {3573000});
+    rig->polled (3571500);   // comando perso: la radio e' rimasta sulla TX
+    QCoreApplication::processEvents ();
+    QCOMPARE (rig->commands, commands + 1);
+    QCOMPARE (rig->commanded, Transceiver::Frequency {3573000});
+    rig->polled (3571500);   // perso di nuovo, ma la radio si ferma prima del ripristino
+    transceiver.stop ();
+    QCoreApplication::processEvents ();
+    QCOMPARE (rig->commands, commands + 1);
+    QCOMPARE (rig->starts, 1);
+  }
+
+  // v360 (terza revisione, difetto 3): col PollingTransceiver vero il PTT letto arriva dopo la frequenza e l'update
+  // e' trattenuto dopo il set. PTT-off e QSY persi: nessun comando di frequenza; solo QSY persa: si rimette la RX
+  Q_SLOT void fakeItWithPolledRig_data ()
+  {
+    QTest::addColumn<bool> ("losePtt");
+    QTest::newRow ("ptt-off perso") << true;
+    QTest::newRow ("solo qsy persa") << false;
+  }
+  Q_SLOT void fakeItWithPolledRig ()
+  {
+    QFETCH (bool, losePtt);
+    Transceiver::logger_type logger;
+    auto * rig = new PolledRig {&logger};
+    EmulateSplitTransceiver transceiver {&logger, std::unique_ptr<Transceiver> {rig}};
+    transceiver.start (1);
+    transceiver.set (fakeItState (true), 2);
+    QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3571500});
+    QVERIFY (rig->radio_ptt);
+    for (int i = 0; i < 4; ++i) { rig->poll (); QCoreApplication::processEvents (); }
+    rig->lose_frequency = true;
+    rig->lose_ptt = losePtt;
+    transceiver.set (fakeItState (false), 3);
+    auto const commands = rig->commands;
+    rig->lose_frequency = false;
+    rig->lose_ptt = false;
+    for (int i = 0; i < 6; ++i) { rig->poll (); QCoreApplication::processEvents (); }
+    if (losePtt)
+      {
+        QCOMPARE (rig->commands, commands);   // mai una frequenza a una radio in trasmissione
+        QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3571500});
+      }
+    else
+      {
+        QCOMPARE (rig->commands, commands + 1);
+        QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3573000});
+      }
   }
 
   Q_SLOT void fakeItWithoutDialShiftNeverRestores ()

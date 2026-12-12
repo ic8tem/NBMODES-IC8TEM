@@ -152,6 +152,15 @@ void TransceiverBase::set (TransceiverState const& s,
                                        // Tx to Rx
               }
 
+          // v360 (seconda revisione, 12/12, difetto 7): un set senza richiesta per un percorso dice comunque quale
+          // frequenza si vuole li'. Una richiesta ancora in attesa con un'altra frequenza (per esempio la TX del Fake It
+          // a fine TX) diventa superata: frequency_poll_complete non la rimanda
+          for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
+            if (!s.frequency_request (path))
+              {
+                auto const wanted = path == RigFrequency::Path::Tx ? s.tx_frequency () : s.frequency ();
+                if (wanted) last_wanted_[path == RigFrequency::Path::Tx] = wanted;
+              }
           if (s.frequency_request (RigFrequency::Path::Rx)
               || s.frequency_request (RigFrequency::Path::Tx))
             {
@@ -396,6 +405,7 @@ void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::
   frequency_polls_remaining_[index] = polls_to_stabilize;
   frequency_resends_remaining_[index] = frequency_resends;
   frequency_modes_[index] = s.mode ();
+  last_wanted_[index] = value;
   if (request.target != value || (!index && !value))
     {
       result.outcome = Outcome::Rejected;
@@ -487,24 +497,27 @@ void TransceiverBase::frequency_poll_complete ()
           // pacchetto CAT perso il comando non e' arrivato, e prima si chiudeva la radio con l'avviso. Ora si rimanda
           // lo stesso comando fino a frequency_resends volte (solo in ricezione: in TX si aspetta la fine) e solo
           // dopo si da' per fallita come prima.
-          // Revisione avversaria: in TX (voluta o letta: con rigctl il PTT letto puo' essere spento in TX) non si
-          // manda niente e il tentativo NON si consuma, si aspetta la ricezione; prima il rifiuto arrivava a meta' TX
-          if (frequency_resends_remaining_[index])
+          // v360 (seconda revisione avversaria del 12/12, 9 difetti): il rinvio vale SOLO in ricezione pulita e per una
+          // richiesta ancora attuale. In TX (PTT voluto o letto) si fa come la 1.9.0: Failed alla terza lettura, poi
+          // close_rig, shutdown e do_ptt(false). Cosi' una TX partita sul VFO split vecchio si ferma (difetto 1) e un
+          // PTT-off perso col Fake It non lascia la radio in TX senza limite (difetto 2). Una richiesta di un altro
+          // percorso (la TX del Fake It sullo slot RX, difetto 4) o superata da un set dopo (difetto 7) non si rimanda
+          bool const transmitting = requested_.ptt () || actual_.ptt ();
+          bool const current = result.request.path == path && last_wanted_[index]
+            && within_resolution (result.request.target, last_wanted_[index], frequency_resolution_);
+          if (frequency_resends_remaining_[index] && !transmitting && current)
             {
+              --frequency_resends_remaining_[index];
               frequency_polls_remaining_[index] = polls_to_stabilize;
-              if (requested_.ptt () || actual_.ptt ())
-                CAT_TRACE ("frequenza " << (index ? "TX " : "RX ") << result.request.target
-                           << " Hz non confermata dalla radio durante la TX: si riprova in ricezione");
-              else
-                {
-                  --frequency_resends_remaining_[index];
-                  CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
-                               << " Hz non confermata dalla radio (comando CAT perso? rientro di RF?): comando ripetuto, restano "
-                               << frequency_resends_remaining_[index] << " tentativi");
-                  resend_frequency (path);
-                }
+              CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
+                           << " Hz non confermata dalla radio (comando CAT perso? rientro di RF?): comando ripetuto, restano "
+                           << frequency_resends_remaining_[index] << " tentativi");
+              resend_frequency (path);
               continue;
             }
+          if (transmitting)
+            CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
+                         << " Hz non confermata dalla radio in TX: rifiutata (la radio si chiude e il PTT si spegne)");
           result.outcome = Outcome::Failed;
           Q_EMIT frequency_result (result);
         }

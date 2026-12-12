@@ -206,6 +206,9 @@ private:
   unsigned frequency_polls_remaining_[2] {0, 0};
   unsigned frequency_resends_remaining_[2] {0, 0};
   MODE frequency_modes_[2] {UNK, UNK};   // modo dell'operazione, per il rinvio
+  // v360 (seconda revisione, 12/12): ultima frequenza voluta per percorso (comandata o chiesta da un set senza
+  // richiesta). Una richiesta in attesa con un'altra frequenza e' superata e non si rimanda
+  Frequency last_wanted_[2] {0, 0};
   void resend_frequency (RigFrequency::Path);
   quint64 frequency_generation_ {0};
   quint64 frequency_serial_ {0};

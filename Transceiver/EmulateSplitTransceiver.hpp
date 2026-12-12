@@ -41,8 +41,10 @@ public:
             unsigned sequence_number) noexcept override;
 
   // forward everything else to wrapped Transceiver
-  void start (unsigned sequence_number) noexcept override {wrapped_->start (sequence_number);}
-  void stop () noexcept override {wrapped_->stop ();}
+  // v360 (seconda revisione, difetti 5 e 6): fermare o riaprire la radio disarma il ripristino del Fake It, cosi' un
+  // restore_rx gia' in coda non riapre la porta CAT
+  void start (unsigned sequence_number) noexcept override {restore_armed_ = false; wrapped_->start (sequence_number);}
+  void stop () noexcept override {restore_armed_ = false; wrapped_->stop ();}
   void receive_discontinuity (JttyReceiveReason reason) override
   { wrapped_->receive_discontinuity (reason); }
   void receive_stop_reason (JttyReceiveReason reason) override
@@ -62,6 +64,7 @@ private:
   void handle_frequency_observation (RigFrequency::Evidence const&);
   void check_rx_restored (Frequency read_back);
   void restore_rx ();
+  void queue_restore ();
 
   std::unique_ptr<Transceiver> wrapped_;
   Frequency rx_frequency_;        // requested Rx frequency
@@ -84,6 +87,9 @@ private:
   bool in_wrapped_set_ = false;   // aggiornamenti emessi dentro wrapped_->set: eco del comando, non lettura della radio
   bool restore_armed_ = false;
   bool restore_queued_ = false;
+  bool restore_after_set_ = false;   // v360 (difetto 8): restore_rx arrivato dentro un set, si rifa' all'uscita
+  bool rig_ptt_ = false;             // v360 (difetto 3): PTT letto dalla radio (ultimo update fuori dai set)
+  Frequency tx_readback_ = 0;        // v360 (difetto 3): lettura sulla TX, in attesa dell'update col PTT letto
   int restore_tries_ = 0;
   QElapsedTimer restore_clock_;
   TransceiverState last_rx_state_;
